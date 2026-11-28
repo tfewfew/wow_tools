@@ -115,6 +115,17 @@
         "fixedEvidence": []
       }
     ],
+    "Plater": [
+      {
+        "id": "initial-nameplate-refresh",
+        "description": "普通姓名板的首次完整刷新遵守每帧预算，保留目标、焦点、个人资源条和预览的即时刷新。",
+        "variants": [
+          "initial-nameplate-refresh/Plater-v664-Forever/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "Questie": [
       {
         "id": "profession-panel-close",
