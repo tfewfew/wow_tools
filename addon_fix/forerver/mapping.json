@@ -14,9 +14,19 @@
       },
       {
         "id": "all-character-items",
-        "description": "角色数据物品页汇总所选角色的银行、背包和邮箱，支持名称搜索、来源/类型/部位筛选以及列排序。",
+        "description": "角色数据物品页汇总银行、背包与邮箱，支持名称搜索、来源/种类/型号/部位筛选及列排序。",
         "variants": [
-          "all-character-items/11.401/manifest.json"
+          "all-character-items/11.401/manifest.json",
+          "all-character-items/11.401-model-upgrade/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "salt-shaker-cooldown",
+        "description": "采集筛盐器和原生专业配方冷却，使用服务器到期时间，并在所有角色中汇总已追踪专业的剩余时间。",
+        "variants": [
+          "salt-shaker-cooldown/11.401/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

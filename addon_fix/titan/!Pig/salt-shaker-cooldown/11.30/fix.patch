@@ -1,0 +1,451 @@
+diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/SkillCD.lua
+--- a/!Pig/Business/StatsInfo/SkillCD.lua
++++ b/!Pig/Business/StatsInfo/SkillCD.lua
+@@ -65,17 +65,18 @@
+ 		if Allyijiazai then return end
+ 		Allyijiazai=true
+ 		for k,v in pairs(oldSkillList) do
++			v.CdSpells={}
+ 			local name=C_TradeSkillUI.GetTradeSkillDisplayName(k)
+ 			if name and name~=UNKNOWN then
+ 				v.name=name
+ 				skillLineName[name]=k
+ 				v.icon=oldSkillIcon[k] or C_TradeSkillUI.GetTradeSkillTexture(k)
+-				v.CdSpells={}
+-			end
+-		end
+-		if PIG_MaxTocversion(20000) then
++			end
++		end
++		if PIG_MaxTocversion(20000) or PIG_MaxTocversion("f") then
+ 			table.insert(oldSkillList[165].CdSpells,{19566})
+-			table.insert(oldSkillList[171].CdSpells,{11480,11479,17187,17559,17560,17561,17562,17563,17564,17565,17566,25146})
++			table.insert(oldSkillList[171].CdSpells,{11480,11479,17559,17560,17561,17562,17563,17564,17565,17566,25146})
++			table.insert(oldSkillList[171].CdSpells,{17187})
+ 			table.insert(oldSkillList[197].CdSpells,{18560})
+ 		elseif PIG_MaxTocversion(30000) then
+ 			table.insert(oldSkillList[165].CdSpells,{19566})
+@@ -224,12 +225,64 @@
+ 
+ 	local function _GetSkillname(SpellID)
+ 		local Skillname=PIGGetSpellInfo(SpellID)
++		if not Skillname then return UNKNOWN end
+ 		if PIGmatch(Skillname,L["TRADECHARDATA_SKILLT5"]) then Skillname=L["TRADECHARDATA_SKILLT5"] end
+ 		if PIGmatch(Skillname,L["TRADECHARDATA_SKILLT6"]) then Skillname=L["TRADECHARDATA_SKILLT6"] end
+ 		return Skillname
+ 	end
+ 
+ 	----
++	local importantCooldowns = {
++		[19566] = {"筛盐", 250},
++		[17187] = {"奥金锭", 275},
++		[18560] = {"月布", 230},
++	}
++	local classicCooldowns = PIG_MaxTocversion(20000) or PIG_MaxTocversion("f")
++
++	local function GetRemaining(data, spellID)
++		local expires = data.CDexpires and data.CDexpires[spellID]
++		if type(expires) == "number" then return math.max(0, expires - GetServerTime()) end
++		local legacy = data.CDlist and data.CDlist[spellID]
++		if type(legacy) == "number" then return math.max(0, legacy - GetTime()) end
++	end
++
++	local function GetGroupCooldown(data, spells)
++		local bestSpell, bestRemaining
++		for _, spellID in ipairs(spells) do
++			local remaining = GetRemaining(data, spellID)
++			if remaining ~= nil and (bestRemaining == nil or remaining > bestRemaining) then
++				bestSpell, bestRemaining = spellID, remaining
++			end
++		end
++		return bestSpell, bestRemaining
++	end
++
++	local function GetCooldownLabel(spellID)
++		local important = importantCooldowns[spellID]
++		if important then return important[1] end
++		local itemID = Spell_Item[spellID] or ItemList[spellID]
++		return (itemID and GetItemNameByID(itemID)) or _GetSkillname(spellID)
++	end
++
++	local function UpdateProfessionCD(row)
++		local labels = {}
++		for _, learned in ipairs(row.cooldownData.morenList or {}) do
++			local skill = oldSkillList[learned[1]]
++			for _, spells in ipairs(skill and skill.CdSpells or {}) do
++				local spellID, remaining = GetGroupCooldown(row.cooldownData, spells)
++				local important = importantCooldowns[spells[1]]
++				if remaining ~= nil then
++					local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
++					labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
++				elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
++					labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
++				end
++			end
++		end
++		local text = #labels > 0 and table.concat(labels, "    ") or "—"
++		if row.ProfessionCD:GetText() ~= text then row.ProfessionCD:SetText(text) end
++	end
++
+ 	local CZdataver,cdbutWWW=10.82,120
+ 	local hang_Height  = StatsUI.hang_Height
+ 	fujiF.NR=PIGFrame(fujiF)
+@@ -240,6 +293,8 @@
+ 		self.Update_List();
+ 	end)
+ 	fujiF.NR.Scroll = Create.PIGScrollFrame(fujiF.NR,hang_Height*2)
++	fujiF.NR.ProfessionCDHeader = PIGFontString(fujiF.NR, {"TOPLEFT", fujiF.NR, "TOPLEFT", 240, -4}, "专业CD")
++	fujiF.NR.ProfessionCDHeader:Hide()
+ 	local function IsExistCD(dataT)
+ 		if fujiF.guolvtype==1 then
+ 			return true
+@@ -270,7 +325,11 @@
+ 		for _,buexx in pairs(hangL.TimeCDBut) do
+ 			buexx:Hide()
+ 		end
+-		local Newver,morenList,CDlist=dataT.ver,dataT.morenList,dataT.CDlist
++		local showSummary = fujiF.guolvtype == 1
++		hangL.cooldownData = showSummary and dataT or nil
++		hangL.ProfessionCD:SetShown(showSummary)
++		if showSummary then UpdateProfessionCD(hangL) end
++		local morenList = dataT.morenList
+ 		local indexcd=0
+ 		for ixx=1,2 do
+ 			if not hangL.lineBut[ixx] then
+@@ -294,14 +353,15 @@
+ 			end
+ 			local Skbut=hangL.lineBut[ixx]
+ 			local SkillDax=morenList and morenList[ixx]
+-			if SkillDax then
++			local SkillDD = SkillDax and oldSkillList[SkillDax[1]]
++			if SkillDD then
+ 				Skbut.icon:SetDesaturated(false)
+-				local SkillDD=oldSkillList[SkillDax[1]]
+ 				Skbut.icon:SetTexture(SkillDD.icon);
+ 				Skbut.name:SetText(((SkillDax[2]<SkillDax[3] and "|cff808080") or "|cff00ff00")..SkillDax[2].."/"..SkillDax[3].."|r");
+-				local splist=SkillDD.CdSpells
+-				for i=1,#splist do
+-					local SpellID=splist[i][1]
++				local splist = SkillDD.CdSpells or {}
++				for _, spells in ipairs(showSummary and {} or splist) do
++					local spell, remaining = GetGroupCooldown(dataT, spells)
++					local SpellID = spell or spells[1]
+ 					indexcd=indexcd+1
+ 					local CDbut = hangL.TimeCDBut[indexcd]
+ 					if not hangL.TimeCDBut[indexcd] then
+@@ -328,15 +388,13 @@
+ 					end
+ 					CDbut.name:SetText(_GetSkillname(SpellID));
+ 					CDbut:Noxuexi()
+-					local oldsaveCD=CDlist[SpellID]
+-					if oldsaveCD then
++					if remaining ~= nil then
+ 						CDbut:PIGSetBackdrop(0.08,0.1,{0, 0.8, 0})
+ 						CDbut.icon:SetDesaturated(false)
+ 						CDbut.name:SetTextColor(1,1,1)
+ 						CDbut.cdxx:SetTextColor(1,1,1)
+-						local shengyu=oldsaveCD-GetTime()
+-						if shengyu>0 then
+-							CDbut.cdxx:SetText(disp_time(shengyu));
++						if remaining > 0 then
++							CDbut.cdxx:SetText(disp_time(remaining));
+ 						else	
+ 							CDbut.cdxx:SetText("|cff00ff00"..string.format(CALENDAR_EVENTNAME_FORMAT_END,"CD").."|r");
+ 						end
+@@ -371,6 +429,11 @@
+ 			hangL.nameDQ:SetPoint("LEFT", hangL.level, "RIGHT", 1,0);
+ 			hangL.nameDQ:SetSize(hang_Height,hang_Height);
+ 			hangL.name = PIGFontString(hangL,{"TOPLEFT", hangL.Faction, "BOTTOMLEFT", 0, -2})
++			hangL.ProfessionCD = PIGFontString(hangL, {"TOPLEFT", hangL, "TOPLEFT", 240, -2}, nil, nil, 12)
++			hangL.ProfessionCD:SetPoint("BOTTOMRIGHT", hangL, "BOTTOMRIGHT", -8, 2)
++			hangL.ProfessionCD:SetJustifyH("LEFT")
++			hangL.ProfessionCD:SetJustifyV("MIDDLE")
++			hangL.ProfessionCD:SetTextColor(1, 1, 1)
+ 			hangL.lineBut={}
+ 			hangL.TimeCDBut={}			
+ 		end
+@@ -396,13 +459,11 @@
+ 			local pname=pmuli[i]
+ 			if PData[pname] then
+ 				local pData=PData[pname]
+-				local SkData=SkillData[pname]
+-				if (SkData.ver or SkData.ver~=CZdataver) then
+-			   		if IsExistCD(SkData) then
+-			   			table.insert(cdmulu,{pname,pData[1],pData[2],pData[3],pData[4],pData[5],SkData,pname==StatsUI.allname})
+-			   		end
+-			   	end
+-		   	end
++				local SkData = SkillData[pname] or {}
++				if IsExistCD(SkData) then
++					table.insert(cdmulu,{pname,pData[1],pData[2],pData[3],pData[4],pData[5],SkData,pname==StatsUI.allname})
++				end
++			end
+ 		end
+ 		self.addData(function(dataProvider)
+ 			for i=1,#cdmulu do
+@@ -410,8 +471,28 @@
+ 			end
+ 		end)
+ 	end
++	local summaryTicker
++	local function StopSummaryTicker()
++		if summaryTicker then
++			summaryTicker:Cancel()
++			summaryTicker = nil
++		end
++	end
++	fujiF.NR:HookScript("OnHide", StopSummaryTicker)
+ 	function fujiF.NR.Update_List()
+-		fujiF.NR.Scroll:Update_list()	
++		local showSummary = fujiF.guolvtype == 1
++		fujiF.NR.ProfessionCDHeader:SetShown(showSummary)
++		fujiF.NR.Scroll:SetPoint("TOPLEFT", fujiF.NR, "TOPLEFT", 0, showSummary and -23 or 0)
++		fujiF.NR.Scroll:Update_list()
++		if showSummary and fujiF.NR:IsVisible() then
++			summaryTicker = summaryTicker or C_Timer.NewTicker(1, function()
++				fujiF.NR.Scroll.ScrollBox:ForEachFrame(function(row)
++					if row.cooldownData then UpdateProfessionCD(row) end
++				end)
++			end)
++		else
++			StopSummaryTicker()
++		end
+ 	end
+ 
+ 	--
+@@ -419,7 +500,7 @@
+ 	local oldtoc=PIG_MaxTocversion(40000)
+ 	local function GetPlayerLearnedSkill()
+ 		GetAllSkillCDList()
+-		local NewLearned={ver=CZdataver,morenList={},CDlist={}}
++		local NewLearned={ver=CZdataver,morenList={},CDlist={},CDexpires={}}
+ 		if oldtoc then
+ 			for skillIndex = 1, GetNumSkillLines() do
+ 				local skillName, isHeader, isExpanded, skillRank, numTempPoints, skillModifier,skillMaxRank, isAbandonable= GetSkillLineInfo(skillIndex)
+@@ -431,11 +512,15 @@
+ 			local prof1, prof2, archaeology, fishing, cooking = GetProfessions()
+ 			if prof1 then
+ 				local name, icon, skillLevel, maxSkillLevel, numAbilities, spelloffset, skillLine, skillModifier = GetProfessionInfo(prof1)
+-				table.insert(NewLearned.morenList,{skillLine, skillLevel, maxSkillLevel})
++				if oldSkillList[skillLine] then
++					table.insert(NewLearned.morenList,{skillLine, skillLevel, maxSkillLevel})
++				end
+ 			end
+ 			if prof2 then
+ 				local name, icon, skillLevel, maxSkillLevel, numAbilities, spelloffset, skillLine, skillModifier = GetProfessionInfo(prof2)
+-				table.insert(NewLearned.morenList,{skillLine, skillLevel, maxSkillLevel})
++				if oldSkillList[skillLine] then
++					table.insert(NewLearned.morenList,{skillLine, skillLevel, maxSkillLevel})
++				end
+ 			end
+ 		end
+ 		--获取当前专业CD技能
+@@ -447,30 +532,65 @@
+ 				end
+ 			end
+ 		end
+-		local CDlist=PIGA["StatsInfo"][GNcfName][StatsUI.allname].CDlist
+-		if CDlist then
+-			for k,v in pairs(playerCDList) do
+-				if CDlist[k] then NewLearned.CDlist[k]=CDlist[k] end
+-			end
++		local old = PIGA["StatsInfo"][GNcfName][StatsUI.allname]
++		for spellID in pairs(playerCDList) do
++			NewLearned.CDlist[spellID] = old.CDlist and old.CDlist[spellID]
++			NewLearned.CDexpires[spellID] = old.CDexpires and old.CDexpires[spellID]
+ 		end
+ 		PIGA["StatsInfo"][GNcfName][StatsUI.allname]=NewLearned	
+ 	end
+ 
+-	local function addspellCD(spellID,startTime, duration)
+-		if startTime and duration then
+-			local SkillData=PIGA["StatsInfo"][GNcfName][StatsUI.allname]
+-			SkillData.CDlist[spellID]=startTime+duration
+-		end
+-	end
+-	local function GetBagItemCD(spellID,ItemID)
+-		if GetItemCount(ItemID,true)==0 then return end
+-		for Bagid=0,NUM_BAG_SLOTS,1 do
+-			local numberOfSlots = PIGGetContainerNumSlots(Bagid);
+-			for Slots=1,numberOfSlots,1 do
+-				if PIGGetContainerItemID(Bagid, Slots)==ItemID then
+-					local startTime, duration=PIGGetContainerItemCooldown(Bagid, Slots)
+-					addspellCD(spellID,startTime, duration)
+-					return
++	local viewUpdateQueued
++	local function QueueCooldownViewUpdate()
++		if viewUpdateQueued or not fujiF.NR:IsVisible() then return end
++		viewUpdateQueued = true
++		C_Timer.After(0, function()
++			viewUpdateQueued = false
++			if fujiF.NR:IsVisible() then fujiF.NR.Update_List() end
++		end)
++	end
++
++	local function SaveCooldown(spellID, remaining)
++		local data = PIGA["StatsInfo"][GNcfName][StatsUI.allname]
++		if not data.CDlist then return end
++		local previous = GetRemaining(data, spellID)
++		if remaining == 0 and previous and previous > 0 then return end
++		local expires = remaining > 0 and math.ceil(GetServerTime() + remaining) or 0
++		data.CDexpires = data.CDexpires or {}
++		if data.CDexpires[spellID] == expires then return end
++		data.CDexpires[spellID] = expires
++		data.CDlist[spellID] = remaining > 0 and (GetTime() + remaining) or 0
++		QueueCooldownViewUpdate()
++	end
++
++	local function ReadActiveCooldown(startTime, duration)
++		if issecretvalue and (issecretvalue(startTime) or issecretvalue(duration)) then return end
++		if type(startTime) ~= "number" or type(duration) ~= "number" or duration <= 2 then return end
++		local remaining = startTime + duration - GetTime()
++		if remaining > 0 then return remaining end
++	end
++
++	local function SaveItemCooldown(spellID, startTime, duration, hasItem)
++		local remaining = ReadActiveCooldown(startTime, duration)
++		if remaining then
++			SaveCooldown(spellID, remaining)
++		elseif hasItem and not (issecretvalue and (issecretvalue(startTime) or issecretvalue(duration))) and startTime == 0 and duration == 0 then
++			SaveCooldown(spellID, 0)
++		else
++			return
++		end
++		return true
++	end
++	local function GetBagItemCD(spellID, ItemID)
++		-- Item cooldowns can already be known by ID when the slot is not loaded.
++		local startTime, duration = C_Container.GetItemCooldown(ItemID)
++		if SaveItemCooldown(spellID, startTime, duration) then return end
++		if GetItemCount(ItemID) == 0 then return end
++		for _, bagID in ipairs(Data.bagData["bagID"]) do
++			for slot = 1, PIGGetContainerNumSlots(bagID) do
++				if PIGGetContainerItemID(bagID, slot) == ItemID then
++					startTime, duration = PIGGetContainerItemCooldown(bagID, slot)
++					if SaveItemCooldown(spellID, startTime, duration, true) then return end
+ 				end
+ 			end
+ 		end
+@@ -480,8 +600,13 @@
+ 		if ItemID then
+ 			GetBagItemCD(spellID,ItemID)
+ 		else
+-			local startTime, duration = PIGGetSpellCooldown(spellID);
+-			addspellCD(spellID,startTime, duration)
++			local startTime, duration = PIGGetSpellCooldown(spellID)
++			local remaining = ReadActiveCooldown(startTime, duration)
++			if remaining then
++				SaveCooldown(spellID, remaining)
++			elseif not (issecretvalue and (issecretvalue(startTime) or issecretvalue(duration))) and startTime == 0 and duration == 0 then
++				SaveCooldown(spellID, 0)
++			end
+ 		end
+ 	end
+ 	local function GetAllBagItemCD()
+@@ -492,42 +617,54 @@
+ 			end
+ 		end
+ 	end
++	local function GetAllLearnedCooldowns()
++		for spellID in pairs(playerCDList) do
++			if ItemList[spellID] or C_SpellBook.IsSpellKnown(spellID) then
++				addSpellCDdata(spellID)
++			end
++		end
++	end
++	local itemCDRefreshQueued
++	local function QueueBagItemCDRefresh()
++		if itemCDRefreshQueued or not playerCDList[19566] then return end
++		itemCDRefreshQueued = true
++		C_Timer.After(0, function()
++			itemCDRefreshQueued = false
++			GetAllBagItemCD()
++		end)
++	end
+ 	local SkillUpdateE=PIG_MaxTocversion() and "TRADE_SKILL_UPDATE" or "TRADE_SKILL_LIST_UPDATE"
+ 	local function OLDTradeSkillCooldowns()
+ 		for id=1,GetNumTradeSkills() do
+ 			local Cooldown= GetTradeSkillCooldown(id)
+-			if Cooldown then
++			if Cooldown and Cooldown > 0 then
+ 				local link = GetTradeSkillItemLink(id)
+ 				if link then					
+ 					local spellID=tonumber(PIGmatch(link, "item:(%d+)"))
+ 					if Item_Spell[spellID] then
+-						addspellCD(Item_Spell[spellID], GetTime()+Cooldown, 0)
++						SaveCooldown(Item_Spell[spellID], Cooldown)
+ 					end
+ 				else
+ 					local Skillname,skillType= GetTradeSkillInfo(id);
+ 					if C_Spell.GetSpellName(61177)==Skillname then
+-						addspellCD(61177, GetTime()+Cooldown, 0)
++						SaveCooldown(61177, Cooldown)
+ 					end
+ 				end
+ 			end
+ 		end
+ 	end
+ 	local function TradeSkillCooldowns()
+-	    local recipeIDs = C_TradeSkillUI.GetAllRecipeIDs()
+-	    if not recipeIDs then return end
+-	    for _, recipeID in ipairs(recipeIDs) do
+-	        local recipeInfo = C_TradeSkillUI.GetRecipeInfo(recipeID)
+-	        if recipeInfo and recipeInfo.learned then
+-	        	local Cooldown = C_TradeSkillUI.GetRecipeCooldown(recipeID)
+-	            if Cooldown and Cooldown>0 and Item_Spell[recipeID] then
+-	                addspellCD(
+-	                    Item_Spell[recipeID], 
+-	                    GetTime() + recipeInfo.cooldownRemaining, 
+-	                    0
+-	                )
+-	            end
+-	        end
+-	    end
++		local recipeIDs = C_TradeSkillUI.GetAllRecipeIDs()
++		if not recipeIDs then return end
++		for _, recipeID in ipairs(recipeIDs) do
++			if playerCDList[recipeID] and not ItemList[recipeID] then
++				local recipeInfo = C_TradeSkillUI.GetRecipeInfo(recipeID)
++				if recipeInfo and recipeInfo.learned then
++					local remaining = C_TradeSkillUI.GetRecipeCooldown(recipeID)
++					if remaining and remaining > 0 then SaveCooldown(recipeID, remaining) end
++				end
++			end
++		end
+ 	end
+ 	local NewTradeSkillCooldowns=PIG_MaxTocversion() and OLDTradeSkillCooldowns or TradeSkillCooldowns
+ 	fujiF:RegisterEvent("PLAYER_ENTERING_WORLD")
+@@ -536,14 +673,22 @@
+ 		if event=="PLAYER_ENTERING_WORLD" then
+ 			C_Timer.After(2,function()
+ 				GetPlayerLearnedSkill()
+-				GetAllBagItemCD()
++				GetAllLearnedCooldowns()
+ 				self:UnregisterEvent("PLAYER_ENTERING_WORLD")
+ 				self:RegisterEvent("SKILL_LINES_CHANGED")
++				self:RegisterEvent("BAG_UPDATE_COOLDOWN")
++				self:RegisterEvent("BAG_UPDATE_DELAYED")
+ 				self:RegisterUnitEvent("UNIT_SPELLCAST_SUCCEEDED","player");    
+ 				self:RegisterEvent(SkillUpdateE)
+ 			end)
+ 		elseif event=="SKILL_LINES_CHANGED" then
+-			C_Timer.After(0.1,GetPlayerLearnedSkill)
++			C_Timer.After(0.1, function()
++				GetPlayerLearnedSkill()
++				GetAllLearnedCooldowns()
++				QueueCooldownViewUpdate()
++			end)
++		elseif event == "BAG_UPDATE_COOLDOWN" or event == "BAG_UPDATE_DELAYED" then
++			QueueBagItemCDRefresh()
+ 		elseif event==SkillUpdateE then
+ 			C_Timer.After(0.15,function()
+ 				NewTradeSkillCooldowns()
+@@ -551,7 +696,7 @@
+ 		elseif event=="UNIT_SPELLCAST_SUCCEEDED" and arg1=="player" then
+ 			C_Timer.After(0.1,function()
+ 				if playerCDList[arg3] then
+-					addSpellCDdata(arg3, startTime, duration)
++					addSpellCDdata(arg3)
+ 				end
+ 			end)
+ 		end
