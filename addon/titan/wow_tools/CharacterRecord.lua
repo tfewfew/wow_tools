@@ -179,6 +179,9 @@ local function CharacterSkills()
 end
 -- Cache only this login's valid live values. Disk records are not used as fresh data.
 local cached, sampling, leavingWorld, enteredSnapshotSaved
+if WoWTools then
+    function WoWTools.GetCharacterSnapshot() return cached end
+end
 local function LogoutIdentity()
     local name,realm=Read(UnitName,"player"),Read(GetRealmName)
     local hasName=type(name)=="string" and name~=""
