@@ -118,8 +118,11 @@
     "Plater": [
       {
         "id": "initial-nameplate-refresh",
-        "description": "姓名板在单位加入事件中立即接管并绑定，普通姓名板的首次完整刷新遵守每帧预算。目标、焦点、个人资源条和预览仍即时刷新。",
+        "description": "普通姓名板通过 Plater 现有逐帧处理器分摊绑定，最多尝试 8 个并在耗时约 1.5 毫秒后让出当前帧。未就绪的框体留待后续帧，首次完整刷新沿用现有预算。",
         "variants": [
+          "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-upgrade/manifest.json",
+          "initial-nameplate-refresh/Plater-v664-Forever-bind-retry/manifest.json",
+          "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-from-trial/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-restore-binding/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever/manifest.json"
         ],
