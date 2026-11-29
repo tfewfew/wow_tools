@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "client": "forerver",
   "plugins": {
+    "!Pig": [
+      {
+        "id": "bank-item-labels",
+        "description": "在无限服原生银行生成或刷新物品格后显示 !Pig 装等与装备绑定提示，延后到原生调用结束并在物品资料就绪后补刷。",
+        "variants": [
+          "bank-item-labels/11.401/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "DungeonsForever": [
       {
         "id": "background-scans",
@@ -20,7 +31,8 @@
           "background-scans/2.1.132/manifest.json",
           "background-scans/2.1.133/manifest.json",
           "background-scans/2.1.136/manifest.json",
-          "background-scans/2.1.141/manifest.json"
+          "background-scans/2.1.141/manifest.json",
+          "background-scans/2.1.142/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -45,7 +57,8 @@
           "background-scans/2.0.3-20261119/manifest.json",
           "background-scans/2.0.3-20261122/manifest.json",
           "background-scans/2.0.3-20261123/manifest.json",
-          "background-scans/2.0.3-20261126/manifest.json"
+          "background-scans/2.0.3-20261126/manifest.json",
+          "background-scans/2.0.3-20261129/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -68,7 +81,8 @@
           "background-scans/2.0.3-20261123/manifest.json",
           "background-scans/2.0.3-20261124/manifest.json",
           "background-scans/2.0.3-20261126/manifest.json",
-          "background-scans/2.0.3-20261129/manifest.json"
+          "background-scans/2.0.3-20261129/manifest.json",
+          "background-scans/2.0.3-20261129-b/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
