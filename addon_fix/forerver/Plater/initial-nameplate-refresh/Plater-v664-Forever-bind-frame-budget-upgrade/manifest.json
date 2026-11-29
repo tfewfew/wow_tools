@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Plater",
+  "id": "initial-nameplate-refresh",
+  "version": "Plater-v664-Forever [AllowLoadGameType camelot][ExcludeLoadGameType standard, classic]",
+  "patch": "fix.patch",
+  "patchSha256": "1652e2b439b65b5f191e4ec948e2bb472a26d82e449361391eb5a50a4948898b",
+  "files": [
+    {
+      "path": "Plater/Plater.lua",
+      "originalSha256": "490f1f6e29f963ec66b9305cc77e732f87c93bc6d51790e92d1396dff5b84d91",
+      "patchedSha256": "a6a9ea255dbab09b93e6a19c141af70676be1a67a2ba2a35b5a1e3ee08c2adb5"
+    }
+  ],
+  "loadOrder": [
+    "Plater_DefaultSettings.lua",
+    "Plater.lua",
+    "Plater_Profiling.lua",
+    "Plater_Auras.lua"
+  ]
+}

@@ -118,8 +118,9 @@
     "Plater": [
       {
         "id": "initial-nameplate-refresh",
-        "description": "普通姓名板通过 Plater 现有逐帧处理器分摊绑定，最多尝试 8 个并在耗时约 1.5 毫秒后让出当前帧。未就绪的框体留待后续帧，首次完整刷新沿用现有预算。",
+        "description": "普通姓名板通过 Plater 现有逐帧处理器分摊绑定，每帧最多尝试 8 个，分配帧时长的 18% 并以 Plater 的采样帧时长抑制偶发长帧。未就绪的框体留待后续帧，首次完整刷新沿用现有预算。",
         "variants": [
+          "initial-nameplate-refresh/Plater-v664-Forever-bind-frame-budget-upgrade/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-upgrade/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-from-trial/manifest.json",
