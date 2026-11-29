@@ -243,7 +243,7 @@ end
 BankFrame = Region("Frame")
 local reagentOpens, reagentCloses = 0, 0
 function OpenBag(id)
-    assert(id == 5 and container:IsShown(), "Backpack companion must open only the native reagent bag")
+    assert(id == 5, "Backpack companion must open only the native reagent bag")
     reagentOpens = reagentOpens + 1
     reagent:Show()
     reagent:UpdateItemLayout()
@@ -253,13 +253,23 @@ function CloseBag(id)
     reagentCloses = reagentCloses + 1
     reagent:Hide()
 end
+function OpenBackpack()
+    if not container:IsShown() then ContainerFrame_GenerateFrame(container, 0, 0) end
+end
+function CloseBackpack()
+    container:Hide()
+end
 function ToggleBackpack_Combined()
-    if container:IsShown() then container:Hide() else container:Show() end
+    if container:IsShown() then CloseBackpack() else OpenBackpack() end
 end
 function ToggleBackpack() ToggleBackpack_Combined() end
+function ToggleBag_Individual(id)
+    assert(id == 5, "The equipped reagent bag must use the native individual toggle")
+    if slots[id] == 0 then return end
+    if reagent:IsShown() then reagent:Hide() else OpenBag(id) end
+end
 function ToggleBag(id)
-    assert(id >= 1 and id <= 4, "Equipped bag buttons must use their native bag ID")
-    ToggleBackpack_Combined()
+    if id == 5 then ToggleBag_Individual(id) else ToggleBackpack_Combined() end
 end
 ContainerFrameSettingsManager = {
     IsUsingCombinedBags = function(_, bagID) return (not bagID or bagID <= 4) and cvar == "1" end,
@@ -297,7 +307,8 @@ NineSliceUtil = {UpdateCornerCropping = function(frame, height)
 end}
 function hooksecurefunc(target, method, callback)
     if type(target) == "string" then
-        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors" or target == "ToggleBackpack_Combined")
+        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors"
+            or target == "ToggleBackpack_Combined" or target == "ToggleBag_Individual")
             and type(_G[target]) == "function" and type(method) == "function",
             "Native generation and window placement must use post-hooks")
         local native = _G[target]
@@ -576,6 +587,32 @@ assert(reagent:IsShown() and reagent.anchor[1] == "BOTTOMRIGHT" and reagent.anch
     and reagent.clamped and reagentButton:GetParent() == reagent and reagentButton.anchor[2] == reagent
     and reagentButton:GetFrameLevel() == 10,
     "Disabling must restore the native window and return the item button to its native parent and frame level")
+container:Hide()
+ToggleBag(5)
+ToggleBag(5)
+assert(reagent:IsShown() and not container:IsShown(),
+    "The reagent toggle must retain its native routing when integration is disabled")
+ToggleBag(5)
+assert(bags.SetEnabled(true) and bags.active, "The reagent toggle must reuse installed hooks when re-enabled")
+BankFrame:Show()
+ToggleBag(5)
+assert(reagent:IsShown() and not container:IsShown(),
+    "A reagent toggle at the bank must retain the native individual window")
+ToggleBag(5)
+BankFrame:Hide()
+ToggleBag(5)
+assert(container:IsShown() and reagentButton:GetParent() == container and reagentButton.containerFrame == reagent,
+    "The native reagent toggle must open the combined window with the original reagent button")
+ToggleBag(5)
+assert(not container:IsShown() and not reagent:IsShown() and reagentButton:GetParent() == reagent,
+    "Closing the native reagent bag must close the combined window and restore the native button")
+pending = {}
+ToggleBag(5)
+ToggleBag(1)
+for _, callback in ipairs(pending) do callback() end
+pending = {}
+assert(not container:IsShown() and not reagent:IsShown(),
+    "An ordinary bag toggle must close a combined window opened via the reagent bag")
 loaded.Baganator = true
 assert(bags.SetEnabled(true) and not bags.active and cvar == "1", "A full bag replacement must retain native UI ownership")
 print("PASS: forerver native bag routing, combined CVar event and presentation interface contracts.")
