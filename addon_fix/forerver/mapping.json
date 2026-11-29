@@ -118,8 +118,10 @@
     "Plater": [
       {
         "id": "initial-nameplate-refresh",
-        "description": "普通姓名板的首次完整刷新遵守每帧预算，保留目标、焦点、个人资源条和预览的即时刷新。",
+        "description": "普通姓名板的绑定每帧最多处理 8 个，累计耗时约 1.5 毫秒后让出当前帧。首次完整刷新沿用每帧预算，保留目标、焦点、个人资源条和预览的即时处理。",
         "variants": [
+          "initial-nameplate-refresh/Plater-v664-Forever-binding-upgrade/manifest.json",
+          "initial-nameplate-refresh/Plater-v664-Forever-binding/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever/manifest.json"
         ],
         "skipFromVersion": null,
