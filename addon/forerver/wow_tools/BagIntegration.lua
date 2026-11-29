@@ -7,7 +7,7 @@ local installed, applying = false, false
 local layoutTimer
 local openedWithBackpack = false
 local retryLayout = false
-local opening = false
+local opening
 local status = "背包整合已关闭。"
 local decorations = {}
 local dockedReagent
@@ -275,13 +275,15 @@ ScheduleLayout = function()
     -- Run after native and !Pig layout hooks, including hooks installed later.
     layoutTimer = C_Timer.NewTimer(0, function()
         layoutTimer = nil
-        opening = false
+        local restoreBankPosition = opening == "bank"
+        opening = nil
         Layout()
+        if restoreBankPosition and ContainerFrameCombinedBags:IsShown() then RestorePosition() end
     end)
 end
 
 local function FinishOpeningLayout()
-    opening = false
+    opening = nil
     if layoutTimer then
         layoutTimer:Cancel()
         layoutTimer = nil
@@ -290,9 +292,12 @@ local function FinishOpeningLayout()
     RestorePosition()
 end
 
+local function IsBankShown()
+    return BankFrame and BankFrame:IsShown()
+end
+
 local function CanSyncBagWindows()
-    -- The bank opens bags itself before selecting a protected tab.
-    return module.active and not InputUtil.IsGamepadUIEnabled() and not (BankFrame and BankFrame:IsShown())
+    return module.active and not InputUtil.IsGamepadUIEnabled() and not IsBankShown()
 end
 
 local function SyncBackpackReagent()
@@ -343,10 +348,10 @@ local function InstallHooks()
     if installed then return end
     installed = true
     local frame = ContainerFrameCombinedBags
-    -- BankFrameBaseMixin opens bags before selecting its tab. Leave native bag routing intact
-    -- so that the subsequent protected first-tab purchase stays in the Blizzard execution path.
+    -- The bank's OnShow runs OpenAllBags before the protected first-tab purchase.
+    -- Defer geometry writes during that native call; ordinary bag opens still finish synchronously.
     hooksecurefunc(frame, "UpdateItemSlots", function(self)
-        if not module.active or InputUtil.IsGamepadUIEnabled() then return end
+        if not CanSyncBagWindows() then return end
         -- Native generation creates the slots before Show, so prepare the opening anchor here.
         if not self:IsShown() then RestorePosition() end
     end)
@@ -366,20 +371,21 @@ local function InstallHooks()
         end)
     end
     frame:HookScript("OnShow", function()
-        opening = module.active
-        RestorePosition()
+        if not module.active then return end
+        opening = IsBankShown() and "bank" or "bag"
+        if opening == "bag" then RestorePosition() end
         ScheduleLayout()
     end)
     hooksecurefunc("ContainerFrame_GenerateFrame", function(container)
-        if container ~= frame or not opening then return end
+        if container ~= frame or opening ~= "bag" then return end
         -- Generation reanchors after Show. Finish in this call, before the first rendered frame.
         FinishOpeningLayout()
     end)
     -- Native OnHide emits this event before rearranging windows and !Pig's saved-point hook.
     EventRegistry:RegisterCallback("ContainerFrame.CloseBag", function(_, container)
         if container == frame then
-            SavePosition(container)
-            opening = false
+            if opening ~= "bank" then SavePosition(container) end
+            opening = nil
             RestoreReagentLayout()
         elseif container == ContainerFrame6 then
             -- The reagent frame reanchors open bags after this event and before its toggle returns.
@@ -410,6 +416,7 @@ local function ApplyActive(enabled)
     else
         HideDecorations()
         RestoreReagentLayout()
+        opening = nil
         openedWithBackpack = false
         retryLayout = false
         events:UnregisterEvent("BAG_UPDATE_DELAYED")
