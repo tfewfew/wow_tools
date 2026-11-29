@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "all-character-items",
+  "version": "11.30",
+  "patch": "fix.patch",
+  "patchSha256": "fc22a43a2b6b1c3f5d36608978b0ad9f5a39242c348482edc6d6e360120c8844",
+  "files": [
+    {
+      "path": "!Pig/Business/StatsInfo/Item.lua",
+      "originalSha256": "7a25aa1ad380b0e3cc3aa5236a078d39a6dc0aad1e5acb6b8bb7a24625977325",
+      "patchedSha256": "bb33d1a4aae9c5dfcc9b8a3aae19e1ba68745e25bb0ae37b313057d2f81218c4"
+    }
+  ]
+}

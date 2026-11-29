@@ -2,6 +2,17 @@
   "schemaVersion": 1,
   "client": "titan",
   "plugins": {
+    "!Pig": [
+      {
+        "id": "all-character-items",
+        "description": "角色数据物品页汇总所选角色的银行、背包和邮箱，支持名称搜索、来源/类型/部位筛选以及列排序。",
+        "variants": [
+          "all-character-items/11.30/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "Accountant_Classic": [
       {
         "id": "cursor-repair-hook",
