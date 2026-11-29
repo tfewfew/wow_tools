@@ -313,7 +313,10 @@ local function SyncFromReagentToggle(bagID)
         openedWithBackpack = frame:IsShown()
     elseif frame:IsShown() then
         local slots = C_Container.GetContainerNumSlots(reagentBag)
-        if Integer(slots) and slots > 0 then CloseBackpack() end
+        if Integer(slots) and slots > 0 then
+            RestorePosition()
+            CloseBackpack()
+        end
     end
 end
 
@@ -381,6 +384,10 @@ local function InstallHooks()
             opening = false
             RestoreReagentLayout()
         elseif container == ContainerFrame6 then
+            -- The reagent frame reanchors open bags after this event and before its toggle returns.
+            if container:GetBagID() == reagentBag and frame:IsShown() and CanSyncBagWindows() then
+                SavePosition(frame)
+            end
             openedWithBackpack = false
             RestoreReagentLayout()
             ScheduleLayout()

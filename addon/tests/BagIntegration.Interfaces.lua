@@ -233,7 +233,13 @@ function reagent:UpdateItemLayout()
 end
 reagent.scale, reagent.clamped = 0.75, true
 reagent:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -42, 85)
-reagent.scripts.OnHide = function(self) EventRegistry:TriggerEvent("ContainerFrame.CloseBag", self) end
+reagent.scripts.OnHide = function(self)
+    EventRegistry:TriggerEvent("ContainerFrame.CloseBag", self)
+    if container:IsShown() then
+        UpdateContainerFrameAnchors()
+        container.left, container.top = 10, 20
+    end
+end
 local backpack = Region("ItemButton")
 MainMenuBarBackpackButton = backpack
 function backpack:HookScript(event, callback)
@@ -603,9 +609,15 @@ BankFrame:Hide()
 ToggleBag(5)
 assert(container:IsShown() and reagentButton:GetParent() == container and reagentButton.containerFrame == reagent,
     "The native reagent toggle must open the combined window with the original reagent button")
+container.left, container.top = 180, 400
+ratio = container:GetEffectiveScale() / UIParent:GetEffectiveScale()
+expectedX, expectedY = container.left * ratio, container.top * ratio - UIParent:GetTop()
 ToggleBag(5)
 assert(not container:IsShown() and not reagent:IsShown() and reagentButton:GetParent() == reagent,
     "Closing the native reagent bag must close the combined window and restore the native button")
+assert(math.abs(positionConfig.position.x - expectedX) < 0.000001
+    and math.abs(positionConfig.position.y - expectedY) < 0.000001,
+    "The reagent close event must capture the combined position before native anchoring moves it")
 pending = {}
 ToggleBag(5)
 ToggleBag(1)
