@@ -11,6 +11,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "all-character-items",
+        "description": "角色数据物品页汇总所选角色的银行、背包和邮箱，支持名称搜索、来源/类型/部位筛选以及列排序。",
+        "variants": [
+          "all-character-items/11.401/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "DungeonsForever": [
