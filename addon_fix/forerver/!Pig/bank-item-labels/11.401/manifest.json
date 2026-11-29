@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "bank-item-labels",
+  "version": "11.401",
+  "patch": "fix.patch",
+  "patchSha256": "333faa61f7fe68689547e9b98608f3c01778bf62430eec4b7a31587edda070a0",
+  "files": [
+    {
+      "path": "!Pig/BagBank/BagBank.lua",
+      "originalSha256": "09ce89a6745667b321609380a3b08e44c018f92c86908f3b76d2fc68f6d54c8a",
+      "patchedSha256": "e2081feff9c5587404fa198cf96f297573b508028de8f15aa260be08ebd17dd3"
+    },
+    {
+      "path": "!Pig/Shared/Create/ItemButton.lua",
+      "originalSha256": "2e97971a3e026fe40cc2739135bfc8036ab5ba39ec493899e4e6b434c67ccb5e",
+      "patchedSha256": "9aafb58f065c0d6034df68fc27707c2af03647813869f6951be4d4a258960c33"
+    }
+  ]
+}
