@@ -1113,7 +1113,7 @@ do
         assert(FindStatus("本地化撕咬", unlearnedStatus) and FindStatus("爪击", learnedStatus)
             and FindStatus("狂怒之嚎", learnedStatus),
             "Pet skill rows must append the correct icon for the highest teaching rank")
-        assert(not FindLabel("低吼"), "NPC trainer spells must stay out of the list")
+        assert(not FindLabel("低吼") and not FindLabel("畏缩"), "NPC trainer spells must stay out of the list")
         do
             local wolf, carrionBird = assert(FindLabel("狼")), assert(FindLabel("食腐鸟"))
             local howl = assert(FindLabel("狂怒之嚎", wolf))

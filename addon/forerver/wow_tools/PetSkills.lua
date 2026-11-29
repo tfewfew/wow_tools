@@ -2,6 +2,7 @@ local module = {}
 WoWTools.modules.pet_skills = module
 
 -- Taming sources: https://www.wow-petopia.com/forever/abilities.php.
+-- Cower ranks 1–6 are listed under pet trainer skills at https://www.wx-wow.com/tips.html?v=519.
 -- Max ranks and family assignments use the 1.60.1.71139 client SpellEffect,
 -- SkillLineAbility and zhCN CreatureFamily tables.
 -- Sonic Blast uses a server-granted teaching spell outside skill line 261.
@@ -9,7 +10,6 @@ local skills = {
     -- Chinese fallback, pet spell, hunter teaching spell, max rank, required pet level, exclusive family
     {"撕咬",       17261,   17268, 8, 56},
     {"爪击",        3009,    3666, 8, 56},
-    {"畏缩",       16697,   16698, 6, 55},
     {"突进",       23110,   23112, 3, 50},
     {"俯冲",       23148,   23150, 3, 50},
     {"狂怒之嚎",   24597,   24599, 4, 56, "狼"},
