@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "plugin": "QuestieTrace",
+  "id": "skill-scan-read-only",
+  "version": "1.15.0",
+  "patch": "fix.patch",
+  "patchSha256": "db0598fc84765d63592d9c56559debf3ddc4d943d6869c1dd6ff188a90e02a65",
+  "files": [
+    {
+      "path": "QuestieTrace/Modules/Trackers/SkillLines.lua",
+      "originalSha256": "b0b0c9a6fa8e43ea46fbec0d492078b8bc2ad362f2b9069c0749f57aaf4f111e",
+      "patchedSha256": "9dca33137f71228302a57acb9eba2223a20f9d5325068aa8834145557da934ab"
+    }
+  ]
+}
