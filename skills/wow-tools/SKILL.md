@@ -32,6 +32,12 @@ description: 维护titan时光服、forerver无限服的独立wow_tools插件合
 
 更新受影响客户端维护表的来源、版本、基线、适配和日期，运行 `scripts/third_party_catalog.py --write` 生成各自 `ThirdPartyCatalog.lua`，同批提交并通过统一本地检查。“三方插件”首个 tab 为“插件列表”，名称后显示表中的版本及更新日期，设置按钮和加载开关沿用现有入口。
 
+### 客户端资源包
+
+每次更新第三方插件时一并核对两服维护表中的客户端资源包。Clean Icons 按 [上游发布页](https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases) 核对版本、发布包 SHA-256 和客户端适用范围。有新版时，先检查压缩包内的 `ICONS/*.tga` 文件和代表性物品图标，再更新 `scripts/clean-icons-release.json` 的版本、下载地址、SHA-256 和图标数量，并记录两份维护表各自的核对依据和更新日期。发布包一致时沿用现有版本和更新日期。
+
+合入 main 并同步正式工作区后，在持锁状态下运行 `scripts/sync-clean-icons.ps1 -ArchivePath <已核对的ZIP> -Flavor all`，按实际适用范围选择两服或指定单服。安装入口校验发布包与客户端身份，将现有图标目录归档到 `.local-backups` 后部署各自的 `Interface\ICONS`，内容一致时跳过写入。提交版本元数据、安装脚本和维护记录。压缩包、解出的图标及备份留在本地，客户端完整重启后读取新资源。
+
 以下为实现与发布历史，其中的测试名称和通过数量保留为历史记录，当前本地测试采用上述范围。
 
 ## 无限服已装备背包按钮接入分区（2026-11-21）

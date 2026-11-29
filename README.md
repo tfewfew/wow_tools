@@ -114,6 +114,18 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 升级为 wow_tools 时，同步程序备份并移走旧 wowDetector、Inner_graphic_config 目录，避免重复加载。检测配置仍使用 wowDetectorDB；首次部署复制各账号已落盘的旧配置到 wow_tools.lua，已有新配置不覆盖。图形设置保留在游戏 CVar 中。
 
+### 第三方图标资源
+
+Clean Icons – Mechagnome Edition 提供物品、技能和界面图标的高清替换。发布包的版本、下载地址、SHA-256 和图标数量见 [Clean Icons 版本记录](skills/wow-tools/scripts/clean-icons-release.json)。第三方插件维护时一并核对图标资源的上游版本，更新记录分别放在[时光服对照表](addon/titan/THIRD_PARTY.md#客户端资源包)和[无限服对照表](addon/forerver/THIRD_PARTY.md#客户端资源包)。
+
+下载锁定版本的 ZIP 后，从仓库根目录运行以下命令，将 `-ArchivePath` 指向下载文件。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -ArchivePath .\work\CleanIcons.zip -Flavor all
+```
+
+该命令校验 ZIP 的 SHA-256 和游戏版本，默认安装到两服各自的 `Interface\ICONS`，已有内容一致时直接跳过，替换前将旧目录归档到 `.local-backups`。单服使用 `-Flavor titan` 或 `-Flavor forerver`，只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。
+
 ## 自动战斗
 
 两服均增加独立 `fight_detector` 模块（时光服2.1.8，永恒服 / 无限服2.2.7）。右键小地图图标选择它即可显示并启动，面板“关闭”停止检测并隐藏；`/fightdetector on|off|status` 可控制。插件用主色驱动开怪 / 正常战斗，用额外独立色块驱动非战斗恢复 / 战斗紧急恢复；生命值进入 / 退出阈值在插件按职业配置。检测 / 开怪距离按职业保存，默认30码；开始战斗距离按客户端账号全局保存，默认5码。发现怪物后开怪一次，等待接近期间不下发按键，进入攻击距离才攻击；怪物退远后重新等待。怪物死亡后按可拾取 → 拾取完成 → 可剥皮的检测状态驱动交互，四向移动暂仅响应面板单次请求，自动移动规则待定。独立自动拾取模块在打开战利品时拾取未锁定槽位，并自动确认拾取绑定提示。
