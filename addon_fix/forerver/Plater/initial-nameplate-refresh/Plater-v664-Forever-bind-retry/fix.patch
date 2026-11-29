@@ -26,7 +26,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  				plateFrame.OnTickFrame:SetScript ("OnUpdate", nil)
  				plateFrame.unitFrame.HighlightFrame:SetScript ("OnUpdate", nil)
  				
-@@ -4572,20 +4579,103 @@
+@@ -4572,20 +4579,105 @@
  		return eventFunctions[event]
  	end
  
@@ -74,10 +74,12 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
 +			return true
 +		end
 +
-+		function platerInternal.Events.ProcessNameplateBinds()
++		function platerInternal.Events.ProcessNameplateBinds (elapsed, sampledFPS)
 +			local attempts = min (#nameplateBindQueue, 8)
 +			if attempts == 0 then return end
 +
++			-- Limit long frames using Plater's sampled frame time.
++			local budgetMs = min (elapsed, 1 / sampledFPS) * 1000 * 0.18
 +			local started = debugprofilestop()
 +			for _ = 1, attempts do
 +				if not nameplateBindQueue[1] then break end
@@ -86,7 +88,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
 +					local unit = table.remove (nameplateBindQueue, 1)
 +					nameplateBindQueue[#nameplateBindQueue + 1] = unit
 +				end
-+				if debugprofilestop() - started >= 1.5 then break end
++				if debugprofilestop() - started >= budgetMs then break end
 +			end
 +		end
 +
@@ -138,17 +140,26 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  	Plater.EventHandlerFrame:RegisterEvent ("NAME_PLATE_CREATED")
  	Plater.EventHandlerFrame:RegisterEvent ("NAME_PLATE_UNIT_ADDED")
  	Plater.EventHandlerFrame:RegisterEvent ("FORBIDDEN_NAME_PLATE_UNIT_ADDED")
-@@ -7321,6 +7411,9 @@
+@@ -7304,7 +7396,7 @@
+ 	}
+ 	
+ 	platerInternal.EveryFrameFPSCheck = CreateFrame("Frame")
+-	platerInternal.EveryFrameFPSCheck:SetScript("OnUpdate", function()
++	platerInternal.EveryFrameFPSCheck:SetScript("OnUpdate", function (_, elapsed)
+ 		local curTime = GetTime()
+ 		local curFPSData = Plater.FPSData
+ 		if (curFPSData.startTime + 0.25) < curTime then
+@@ -7321,6 +7413,9 @@
  		
  		--ViragDevTool_AddData(curFPSData.platesUpdatedThisFrame, "platesUpdatedThisFrame")
  		curFPSData.platesUpdatedThisFrame = 0
 +		if IS_WOW_PROJECT_FOREVER then
-+			platerInternal.Events.ProcessNameplateBinds()
++			platerInternal.Events.ProcessNameplateBinds (elapsed, curFPSData.curFPS)
 +		end
  	end)
  	
  	-- ~ontick ~onupdate ~tick
-@@ -7335,13 +7428,25 @@
+@@ -7335,13 +7430,25 @@
  		--throttle updates, things on this block update with the interval set in the advanced tab
  		local shouldUpdate = tickFrame.ThrottleUpdate < 0
  		local curFPSData = Plater.FPSData
@@ -175,7 +186,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  			Plater.StartLogPerformanceCore("Plater-Core", "Update", "NameplateTick-Full")
  		
  			curFPSData.platesUpdatedThisFrame = curFPSData.platesUpdatedThisFrame + 1
-@@ -7538,7 +7643,7 @@
+@@ -7538,7 +7645,7 @@
  			end
  			
  			--perform a range check
