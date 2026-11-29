@@ -19,7 +19,8 @@
           "background-scans/2.1.126/manifest.json",
           "background-scans/2.1.132/manifest.json",
           "background-scans/2.1.133/manifest.json",
-          "background-scans/2.1.136/manifest.json"
+          "background-scans/2.1.136/manifest.json",
+          "background-scans/2.1.141/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -66,7 +67,8 @@
           "background-scans/2.0.3-20261122/manifest.json",
           "background-scans/2.0.3-20261123/manifest.json",
           "background-scans/2.0.3-20261124/manifest.json",
-          "background-scans/2.0.3-20261126/manifest.json"
+          "background-scans/2.0.3-20261126/manifest.json",
+          "background-scans/2.0.3-20261129/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -109,7 +111,8 @@
           "texture-fade-steps/0.8.10/manifest.json",
           "texture-fade-steps/0.8.10-16-step-trial/manifest.json",
           "texture-fade-steps/0.8.12/manifest.json",
-          "texture-fade-steps/0.8.13/manifest.json"
+          "texture-fade-steps/0.8.13/manifest.json",
+          "texture-fade-steps/0.8.14/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -138,7 +141,8 @@
         "variants": [
           "profession-panel-close/12.10.0/manifest.json",
           "profession-panel-close/12.12.0/manifest.json",
-          "profession-panel-close/12.15.0/manifest.json"
+          "profession-panel-close/12.15.0/manifest.json",
+          "profession-panel-close/12.16.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -162,7 +166,8 @@
           "tracker-details-on-open-map/12.13.0/manifest.json",
           "tracker-details-on-open-map/12.13.0/upgrade-popup.json",
           "tracker-details-on-open-map/12.14.0/manifest.json",
-          "tracker-details-on-open-map/12.15.0/manifest.json"
+          "tracker-details-on-open-map/12.15.0/manifest.json",
+          "tracker-details-on-open-map/12.16.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -173,7 +178,8 @@
         "id": "skill-scan-read-only",
         "description": "技能追踪按当前可见行记录原生返回值，移除采集前展开全部技能分类的副作用。",
         "variants": [
-          "skill-scan-read-only/1.12.0/manifest.json"
+          "skill-scan-read-only/1.12.0/manifest.json",
+          "skill-scan-read-only/1.15.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

@@ -1,0 +1,159 @@
+diff --git a/QuestieTrace/Modules/Trackers/SkillLines.lua b/QuestieTrace/Modules/Trackers/SkillLines.lua
+index 13063f1..82999ca 100644
+--- a/QuestieTrace/Modules/Trackers/SkillLines.lua
++++ b/QuestieTrace/Modules/Trackers/SkillLines.lua
+@@ -63,8 +63,6 @@ local prevProfessionInfo
+ local knownSkillLineIndices
+ ---@type table<number, boolean>
+ local knownProfessionIndices
+----@type boolean While this tracker opens or closes headers, which fires SKILL_LINES_CHANGED during the call
+-local changingSkillHeaders
+ ---@type SkillInfoApi?
+ local skillInfoApi
+ 
+@@ -83,7 +81,6 @@ local isSamplePending
+ ---@class SkillInfoRow
+ ---@field skillID number
+ ---@field isHeader boolean
+----@field isCollapsed boolean
+ ---@field rank number
+ ---@field maxRank number
+ ---@field modifier number
+@@ -93,8 +90,6 @@ local isSamplePending
+ ---@field GetNumSkillLines fun(): number
+ ---@field GetSkillLineInfo fun(index: number): SkillInfoRow?
+ ---@field GetSkillLineInfoByID fun(skillID: number): SkillInfoRow?
+----@field ExpandSkillHeader fun(index: number)
+----@field CollapseSkillHeader fun(index: number)
+ 
+ ---C_SkillInfo on clients that list their skills through it. Looked for before
+ ---the old functions, since other addons bring those back on Forever.
+@@ -105,15 +100,6 @@ local function FindSkillInfoApi()
+   if type(api) == "table" and type(api.GetSkillLineInfo) == "function" then return api end
+ end
+ 
+---- Expand all skill headers so all visible rows can be sampled.
+-local function ExpandAllSkillHeaders()
+-  if type(ExpandSkillHeader) ~= "function" then return end
+-
+-  changingSkillHeaders = true
+-  ExpandSkillHeader(0)
+-  changingSkillHeaders = false
+-end
+-
+ ---Safely call a function and return the first result.
+ ---@param fn function?
+ ---@param ... any
+@@ -249,68 +235,22 @@ local function AppendSkillIfChanged(skillID, t, tp, row)
+   AppendPackedIfChanged("C_SkillInfo.GetSkillLineInfoByID", skillID, prevSkillLineInfo, t, tp, numbers)
+ end
+ 
+---- Append the skills the client lists, by skill ID: a row's index changes when
+---- a skill is learned or a header collapsed.
++--- Sample visible C_SkillInfo rows by skill ID without changing the native list.
+ ---@param api SkillInfoApi
+ ---@param t number
+ ---@param tp number
+----@param seenSkillIDs table<number, boolean> Filled with the skills listed
+----@return table<number, boolean>? collapsedHeaderIDs Headers whose skills are not listed
+-local function AppendListedSkills(api, t, tp, seenSkillIDs)
+-  ---@type table<number, boolean>?
+-  local collapsedHeaderIDs
++local function SampleSkillInfo(api, t, tp)
++  ---@type table<number, boolean>
++  local seenSkillIDs = {}
+   for index = 1, api.GetNumSkillLines() do
+     local row = api.GetSkillLineInfo(index)
+-    if row and row.isHeader then
+-      if row.isCollapsed then
+-        collapsedHeaderIDs = collapsedHeaderIDs or {}
+-        collapsedHeaderIDs[row.skillID] = true
+-      end
+-    elseif row then
++    if row and not row.isHeader then
+       seenSkillIDs[row.skillID] = true
+       AppendSkillIfChanged(row.skillID, t, tp, row)
+     end
+   end
+-  return collapsedHeaderIDs
+-end
+-
+---- Goes from the last row to the first: opening or closing a header moves the
+---- rows after it.
+----@param api SkillInfoApi
+----@param headerIDs table<number, boolean>
+----@param isCollapsed boolean
+-local function SetSkillHeadersCollapsed(api, headerIDs, isCollapsed)
+-  for index = api.GetNumSkillLines(), 1, -1 do
+-    local row = api.GetSkillLineInfo(index)
+-    if row and row.isHeader and headerIDs[row.skillID] and row.isCollapsed ~= isCollapsed then
+-      if isCollapsed then
+-        api.CollapseSkillHeader(index)
+-      else
+-        api.ExpandSkillHeader(index)
+-      end
+-    end
+-  end
+-end
+-
+---- Sample the skills through C_SkillInfo. The client does not list skills under
+---- a collapsed header, so those headers are opened for the read and closed again.
+----@param api SkillInfoApi
+----@param t number
+----@param tp number
+-local function SampleSkillInfo(api, t, tp)
+-  ---@type table<number, boolean>
+-  local seenSkillIDs = {}
+-  local collapsedHeaderIDs = AppendListedSkills(api, t, tp, seenSkillIDs)
+-  if collapsedHeaderIDs then
+-    changingSkillHeaders = true
+-    local ok, err = pcall(function()
+-      SetSkillHeadersCollapsed(api, collapsedHeaderIDs, false)
+-      AppendListedSkills(api, t, tp, seenSkillIDs)
+-    end)
+-    SetSkillHeadersCollapsed(api, collapsedHeaderIDs, true)
+-    if not ok then error(err, 0) end
+-  end
+ 
++  -- Previously listed skills can still be read by ID under collapsed headers.
+   local streams = functions["C_SkillInfo.GetSkillLineInfoByID"]
+   ---@cast streams table<number, FunctionStreamEntry[]>
+   for skillID in pairs(streams) do
+@@ -359,8 +299,6 @@ end
+ local function SampleSkills(capture)
+   if not functions then return end
+ 
+-  if not skillInfoApi then ExpandAllSkillHeaders() end
+-
+   ---@type number
+   local t = GetTime() - capture.startedAt
+   ---@type number
+@@ -369,7 +307,6 @@ local function SampleSkills(capture)
+   if skillInfoApi then
+     -- Reported like any Lua error, but the capture and the other trackers go on.
+     local ok, err = pcall(SampleSkillInfo, skillInfoApi, t, tp)
+-    changingSkillHeaders = false
+     if not ok then geterrorhandler()(err) end
+   else
+     SampleSkillLines(t, tp)
+@@ -414,7 +351,6 @@ Core.RegisterTracker({
+     prevProfessionInfo = {}
+     knownSkillLineIndices = {}
+     knownProfessionIndices = {}
+-    changingSkillHeaders = false
+     skillInfoApi = FindSkillInfoApi()
+     lastSampleAt = nil
+     isSamplePending = false
+@@ -440,11 +376,7 @@ Core.RegisterTracker({
+   end,
+ 
+   ---@param capture CaptureState
+-  ---@param event string
+-  OnEvent = function(capture, event)
+-    if event == "SKILL_LINES_CHANGED" and changingSkillHeaders then
+-      return
+-    end
++  OnEvent = function(capture)
+     RequestSample(capture)
+   end,
+ 
