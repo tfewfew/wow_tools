@@ -618,6 +618,38 @@ ToggleBag(5)
 ToggleBag(1)
 assert(not container:IsShown() and not reagent:IsShown(),
     "An ordinary bag toggle must close a combined window opened via the reagent bag")
+pending = {}
+closedPosition = positionConfig.position
+previousPoints, previousWindowPoints, previousReads = itemPointWrites, windowPointWrites, familyReads
+-- Forever's bank is shown before OnShow opens the native bags and selects the first tab.
+BankFrame:Show()
+OpenBackpack()
+assert(itemPointWrites == previousPoints and windowPointWrites == previousWindowPoints and familyReads == previousReads,
+    "Bank-driven combined bag generation must leave the native geometry alone until bank initialization returns")
+OpenBag(5)
+assert(#pending == 1 and windowPointWrites == previousWindowPoints and familyReads == previousReads
+    and reagentButton:GetParent() == reagent,
+    "The native bank open must keep item ownership and queue only one deferred layout")
+pending[1]()
+pending = {}
+ratio = container:GetEffectiveScale() / UIParent:GetEffectiveScale()
+assert(reagentButton:GetParent() == container and reagentButton.containerFrame == reagent
+    and math.abs(container:GetLeft() * ratio - UIParent:GetLeft() - closedPosition.x) < 0.000001
+    and math.abs(container:GetTop() * ratio - UIParent:GetTop() - closedPosition.y) < 0.000001,
+    "The deferred bank layout must restore the user's position and show the native reagent section")
+BankFrame:Hide()
+container:Hide()
+reagent:Hide()
+pending = {}
+closedPosition = positionConfig.position
+BankFrame:Show()
+OpenBackpack()
+BankFrame:Hide()
+container:Hide()
+assert(positionConfig.position == closedPosition, "A bank close before the deferred layout must preserve the saved position")
+previousWindowPoints = windowPointWrites
+pending[1]()
+assert(windowPointWrites == previousWindowPoints, "The pending bank layout must not reposition a closed bag")
 loaded.Baganator = true
 assert(bags.SetEnabled(true) and not bags.active and cvar == "1", "A full bag replacement must retain native UI ownership")
 print("PASS: forerver native bag routing, combined CVar event and presentation interface contracts.")
