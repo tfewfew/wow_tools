@@ -280,13 +280,17 @@ ScheduleLayout = function()
     end)
 end
 
+local function CanSyncBagWindows()
+    -- The bank opens bags itself before selecting a protected tab.
+    return module.active and not InputUtil.IsGamepadUIEnabled() and not (BankFrame and BankFrame:IsShown())
+end
+
 local function ScheduleBackpackReagent()
     if not module.active or backpackUpdatePending then return end
     backpackUpdatePending = true
     C_Timer.After(0, function()
         backpackUpdatePending = false
-        -- Opening the bank already runs its own OpenAllBags before selecting a protected tab.
-        if not module.active or InputUtil.IsGamepadUIEnabled() or (BankFrame and BankFrame:IsShown()) then return end
+        if not CanSyncBagWindows() then return end
         if ContainerFrameCombinedBags:IsShown() then
             local slots = C_Container.GetContainerNumSlots(reagentBag)
             if not GetShownReagent() and Integer(slots) and slots > 0 then
@@ -301,6 +305,18 @@ local function ScheduleBackpackReagent()
     end)
 end
 
+local function SyncFromReagentToggle(bagID)
+    if bagID ~= reagentBag or not CanSyncBagWindows() then return end
+    local frame = ContainerFrameCombinedBags
+    if GetShownReagent() then
+        if not frame:IsShown() then OpenBackpack() end
+        openedWithBackpack = frame:IsShown()
+    elseif frame:IsShown() then
+        local slots = C_Container.GetContainerNumSlots(reagentBag)
+        if Integer(slots) and slots > 0 then CloseBackpack() end
+    end
+end
+
 local function NativeReady()
     local frame = ContainerFrameCombinedBags
     return frame and type(frame.EnumerateValidItems) == "function" and type(frame.UpdateItemSlots) == "function"
@@ -309,6 +325,7 @@ local function NativeReady()
         and type(ContainerFrame_GenerateFrame) == "function" and type(UpdateContainerFrameAnchors) == "function"
         and MainMenuBarBackpackButton and type(MainMenuBarBackpackButton.HookScript) == "function"
         and type(ToggleBackpack_Combined) == "function" and type(OpenBag) == "function" and type(CloseBag) == "function"
+        and type(ToggleBag_Individual) == "function" and type(OpenBackpack) == "function" and type(CloseBackpack) == "function"
         and type(C_Timer.NewTimer) == "function"
 end
 
@@ -328,6 +345,8 @@ local function InstallHooks()
     if ContainerFrame6 then
         -- Both ToggleBackpack and ToggleBag for equipped bags call this combined toggle.
         hooksecurefunc("ToggleBackpack_Combined", ScheduleBackpackReagent)
+        -- The reagent slot bypasses the combined toggle. Follow its native open or close.
+        hooksecurefunc("ToggleBag_Individual", SyncFromReagentToggle)
         MainMenuBarBackpackButton:HookScript("OnClick", function(_, button)
             if button == "LeftButton" then ScheduleBackpackReagent() end
         end)
@@ -448,7 +467,7 @@ function module.BuildSettings(parent)
     local hint = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", 8, -48)
     hint:SetJustifyH("LEFT")
-    hint:SetText("整合窗口按普通背包、材料袋、弹药袋分区，空分区自动隐藏。点击行囊或已装备的背包打开整合窗口时，一并显示材料袋。战斗中切换此开关在脱战后生效。")
+    hint:SetText("整合窗口按普通背包、材料袋、弹药袋分区，空分区自动隐藏。点击行囊、已装备的背包或材料袋可打开整合窗口。战斗中切换此开关在脱战后生效。")
     local compatibility = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     compatibility:SetPoint("TOPLEFT", 8, -110)
     compatibility:SetJustifyH("LEFT")
