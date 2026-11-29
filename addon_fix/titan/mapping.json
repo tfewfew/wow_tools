@@ -15,9 +15,10 @@
       },
       {
         "id": "salt-shaker-cooldown",
-        "description": "采集筛盐器和原生专业配方冷却，使用服务器到期时间，并在所有角色中汇总已追踪专业的剩余时间。",
+        "description": "采集筛盐器和原生专业配方冷却，使用服务器到期时间，并在所有角色中将剩余时间与对应专业对齐显示。",
         "variants": [
-          "salt-shaker-cooldown/11.30/manifest.json"
+          "salt-shaker-cooldown/11.30/manifest.json",
+          "salt-shaker-cooldown/11.30-row-alignment-upgrade/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
