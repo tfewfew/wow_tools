@@ -240,12 +240,6 @@ reagent.scripts.OnHide = function(self)
         container.left, container.top = 10, 20
     end
 end
-local backpack = Region("ItemButton")
-MainMenuBarBackpackButton = backpack
-function backpack:HookScript(event, callback)
-    assert(event == "OnClick" and type(callback) == "function")
-    self.scripts[event] = callback
-end
 BankFrame = Region("Frame")
 local reagentOpens, reagentCloses = 0, 0
 function OpenBag(id)
@@ -253,6 +247,8 @@ function OpenBag(id)
     reagentOpens = reagentOpens + 1
     reagent:Show()
     reagent:UpdateItemLayout()
+    UpdateContainerFrameAnchors()
+    if container:IsShown() then container.left, container.top = 10, 20 end
 end
 function CloseBag(id)
     assert(id == 5 and not container:IsShown(), "Backpack companion must close only the native reagent bag")
@@ -544,44 +540,43 @@ assert(bags.SetEnabled(true) and bags.active and combinedChanges == 3,
 assert(#closeCallbacks == 1, "Re-enabling integration must reuse its native close callback")
 BankFrame:Show()
 ToggleBag(3)
-backpack.scripts.OnClick(backpack, "LeftButton")
 for _, callback in ipairs(pending) do callback() end
 pending = {}
 assert(reagentOpens == 0 and not reagent:IsShown(), "The backpack hooks must leave the open bank's native bag routing alone")
 BankFrame:Hide()
 container:Hide()
-container:Show()
-backpack.scripts.OnClick(backpack, "LeftButton")
-for _, callback in ipairs(pending) do callback() end
-pending = {}
-assert(reagentOpens == 1 and reagent:IsShown(), "Clicking the backpack must open its equipped native reagent bag")
+closedPosition = positionConfig.position
+-- The backpack button's BagSlotOnClick calls ToggleBag with bag ID 0.
+ToggleBag(0)
+assert(reagentOpens == 1 and reagent:IsShown(), "The native backpack click must open its equipped reagent bag")
 assert(reagentButton:GetParent() == container and reagentButton.anchor[2] == container
     and reagentButton.containerFrame == reagent and reagentButton:GetBagID() == 5 and reagentButton:GetID() == 1,
     "The native button must participate in the combined window's input hierarchy while retaining its bag and slot identity")
 assert(reagent.anchor[1] == "TOPRIGHT" and reagent.anchor[2] == UIParent and reagent.anchor[3] == "BOTTOMLEFT"
     and reagentButton:GetFrameLevel() > container:GetFrameLevel(), "The visible item must be above the combined window's chrome")
-ToggleBag(3)
+ratio = container:GetEffectiveScale() / UIParent:GetEffectiveScale()
+assert(math.abs(container:GetLeft() * ratio - UIParent:GetLeft() - closedPosition.x) < 0.000001
+    and math.abs(container:GetTop() * ratio - UIParent:GetTop() - closedPosition.y) < 0.000001,
+    "Opening the reagent bag must restore the combined window after its native anchor update")
+pointsBeforeTimers, windowPointsBeforeTimers = itemPointWrites, windowPointWrites
 for _, callback in ipairs(pending) do callback() end
 pending = {}
+assert(itemPointWrites == pointsBeforeTimers and windowPointWrites == windowPointsBeforeTimers,
+    "The opening hooks must finish layout synchronously and cancel queued opening reflows")
+ToggleBag(3)
 assert(reagentCloses == 1 and not reagent:IsShown() and reagentButton:GetParent() == reagent,
     "Closing via an equipped bag must close a reagent bag automatically opened by the backpack button")
 for index, bagID in ipairs({3, 1}) do
     ToggleBag(bagID)
-    for _, callback in ipairs(pending) do callback() end
-    pending = {}
     assert(container:IsShown() and reagentOpens == index + 1 and reagentButton:GetParent() == container,
-        "Ammo and ordinary bag buttons must use the combined toggle and display native reagent items")
+        "Ammo and ordinary bag buttons must lay out native reagent items before the native toggle returns")
     ToggleBag(bagID)
-    for _, callback in ipairs(pending) do callback() end
-    pending = {}
     assert(not container:IsShown() and reagentCloses == index + 1 and reagentButton:GetParent() == reagent,
         "The combined toggle must also close the automatically opened reagent bag for each equipped bag")
 end
 ToggleBackpack()
-backpack.scripts.OnClick(backpack, "LeftButton")
-for _, callback in ipairs(pending) do callback() end
-pending = {}
-assert(reagentOpens == 4, "The keyboard and click hooks must share the same native bag request")
+assert(reagentOpens == 4 and reagentButton.anchor[2] == container,
+    "The backpack binding must use the same synchronous native bag layout as the click")
 UpdateContainerFrameAnchors()
 for _, callback in ipairs(pending) do callback() end
 pending = {}
@@ -621,8 +616,6 @@ assert(math.abs(positionConfig.position.x - expectedX) < 0.000001
 pending = {}
 ToggleBag(5)
 ToggleBag(1)
-for _, callback in ipairs(pending) do callback() end
-pending = {}
 assert(not container:IsShown() and not reagent:IsShown(),
     "An ordinary bag toggle must close a combined window opened via the reagent bag")
 loaded.Baganator = true

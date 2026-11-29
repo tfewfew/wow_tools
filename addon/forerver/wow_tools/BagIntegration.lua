@@ -5,7 +5,7 @@ WoWTools.bagIntegration = module
 local reagentBag = Enum.BagIndex.ReagentBag
 local installed, applying = false, false
 local layoutTimer
-local backpackUpdatePending, openedWithBackpack = false, false
+local openedWithBackpack = false
 local retryLayout = false
 local opening = false
 local status = "背包整合已关闭。"
@@ -280,29 +280,37 @@ ScheduleLayout = function()
     end)
 end
 
+local function FinishOpeningLayout()
+    opening = false
+    if layoutTimer then
+        layoutTimer:Cancel()
+        layoutTimer = nil
+    end
+    Layout()
+    RestorePosition()
+end
+
 local function CanSyncBagWindows()
     -- The bank opens bags itself before selecting a protected tab.
     return module.active and not InputUtil.IsGamepadUIEnabled() and not (BankFrame and BankFrame:IsShown())
 end
 
-local function ScheduleBackpackReagent()
-    if not module.active or backpackUpdatePending then return end
-    backpackUpdatePending = true
-    C_Timer.After(0, function()
-        backpackUpdatePending = false
-        if not CanSyncBagWindows() then return end
-        if ContainerFrameCombinedBags:IsShown() then
-            local slots = C_Container.GetContainerNumSlots(reagentBag)
-            if not GetShownReagent() and Integer(slots) and slots > 0 then
-                OpenBag(reagentBag)
-                openedWithBackpack = GetShownReagent() and true or false
-                if openedWithBackpack then RestorePosition() end
-            end
-        elseif openedWithBackpack then
-            openedWithBackpack = false
-            if GetShownReagent() then CloseBag(reagentBag) end
+local function SyncBackpackReagent()
+    if not CanSyncBagWindows() then return end
+    if ContainerFrameCombinedBags:IsShown() then
+        if GetShownReagent() then return end
+        local slots = C_Container.GetContainerNumSlots(reagentBag)
+        if not Integer(slots) or slots == 0 then return end
+        OpenBag(reagentBag)
+        if GetShownReagent() then
+            openedWithBackpack = true
+            -- Native generation and its layout hooks have finished for both bags.
+            FinishOpeningLayout()
         end
-    end)
+    elseif openedWithBackpack then
+        openedWithBackpack = false
+        if GetShownReagent() then CloseBag(reagentBag) end
+    end
 end
 
 local function SyncFromReagentToggle(bagID)
@@ -326,7 +334,6 @@ local function NativeReady()
         and type(frame.UpdateItemLayout) == "function" and type(frame.UpdateFrameSize) == "function"
         and EventRegistry and type(EventRegistry.RegisterCallback) == "function"
         and type(ContainerFrame_GenerateFrame) == "function" and type(UpdateContainerFrameAnchors) == "function"
-        and MainMenuBarBackpackButton and type(MainMenuBarBackpackButton.HookScript) == "function"
         and type(ToggleBackpack_Combined) == "function" and type(OpenBag) == "function" and type(CloseBag) == "function"
         and type(ToggleBag_Individual) == "function" and type(OpenBackpack) == "function" and type(CloseBackpack) == "function"
         and type(C_Timer.NewTimer) == "function"
@@ -346,13 +353,10 @@ local function InstallHooks()
     hooksecurefunc(frame, "UpdateItemLayout", ScheduleLayout)
     hooksecurefunc(frame, "UpdateFrameSize", ScheduleLayout)
     if ContainerFrame6 then
-        -- Both ToggleBackpack and ToggleBag for equipped bags call this combined toggle.
-        hooksecurefunc("ToggleBackpack_Combined", ScheduleBackpackReagent)
+        -- The backpack binding and all standard bag buttons, including bag 0, share this toggle.
+        hooksecurefunc("ToggleBackpack_Combined", SyncBackpackReagent)
         -- The reagent slot bypasses the combined toggle. Follow its native open or close.
         hooksecurefunc("ToggleBag_Individual", SyncFromReagentToggle)
-        MainMenuBarBackpackButton:HookScript("OnClick", function(_, button)
-            if button == "LeftButton" then ScheduleBackpackReagent() end
-        end)
         hooksecurefunc(ContainerFrame6, "UpdateItemLayout", function(container)
             if container:GetBagID() == reagentBag then ScheduleLayout() end
         end)
@@ -368,14 +372,8 @@ local function InstallHooks()
     end)
     hooksecurefunc("ContainerFrame_GenerateFrame", function(container)
         if container ~= frame or not opening then return end
-        opening = false
-        if layoutTimer then
-            layoutTimer:Cancel()
-            layoutTimer = nil
-        end
         -- Generation reanchors after Show. Finish in this call, before the first rendered frame.
-        Layout()
-        RestorePosition()
+        FinishOpeningLayout()
     end)
     -- Native OnHide emits this event before rearranging windows and !Pig's saved-point hook.
     EventRegistry:RegisterCallback("ContainerFrame.CloseBag", function(_, container)
