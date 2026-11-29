@@ -1,0 +1,139 @@
+diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/SkillCD.lua
+--- a/!Pig/Business/StatsInfo/SkillCD.lua
++++ b/!Pig/Business/StatsInfo/SkillCD.lua
+@@ -265,26 +265,32 @@
+ 	end
+ 
+ 	local function UpdateProfessionCD(row)
+-		local labels = {}
+-		for _, learned in ipairs(row.cooldownData.morenList or {}) do
+-			local skill = oldSkillList[learned[1]]
+-			for _, spells in ipairs(skill and skill.CdSpells or {}) do
+-				local spellID, remaining = GetGroupCooldown(row.cooldownData, spells)
+-				local important = importantCooldowns[spells[1]]
+-				if remaining ~= nil then
+-					local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
+-					labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
+-				elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
+-					labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
+-				end
+-			end
+-		end
+-		local text = #labels > 0 and table.concat(labels, "    ") or "—"
+-		if row.ProfessionCD:GetText() ~= text then row.ProfessionCD:SetText(text) end
++		local data = row.cooldownData
++		local professions = data.morenList or {}
++		for index, line in ipairs(row.lineBut) do
++			local learned = professions[index]
++			local labels = {}
++			if learned then
++				local skill = oldSkillList[learned[1]]
++				for _, spells in ipairs(skill and skill.CdSpells or {}) do
++					local spellID, remaining = GetGroupCooldown(data, spells)
++					local important = importantCooldowns[spells[1]]
++					if remaining ~= nil then
++						local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
++						labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
++					elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
++						labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
++					end
++				end
++			end
++			local text = #labels > 0 and table.concat(labels, "    ") or (learned and "—" or "")
++			if line.ProfessionCD:GetText() ~= text then line.ProfessionCD:SetText(text) end
++		end
+ 	end
+ 
+ 	local CZdataver,cdbutWWW=10.82,120
+ 	local hang_Height  = StatsUI.hang_Height
++	local professionColumnX, cooldownColumnX = 160, 284
+ 	fujiF.NR=PIGFrame(fujiF)
+ 	fujiF.NR:SetPoint("TOPLEFT",fujiF,"TOPLEFT",4,-40);
+ 	fujiF.NR:SetPoint("BOTTOMRIGHT",fujiF,"BOTTOMRIGHT",-4,4);
+@@ -293,7 +299,9 @@
+ 		self.Update_List();
+ 	end)
+ 	fujiF.NR.Scroll = Create.PIGScrollFrame(fujiF.NR,hang_Height*2)
+-	fujiF.NR.ProfessionCDHeader = PIGFontString(fujiF.NR, {"TOPLEFT", fujiF.NR, "TOPLEFT", 240, -4}, "专业CD")
++	fujiF.NR.LearnedProfessionHeader = PIGFontString(fujiF.NR, {"TOPLEFT", fujiF.NR, "TOPLEFT", professionColumnX, -4}, "所学专业")
++	fujiF.NR.ProfessionCDHeader = PIGFontString(fujiF.NR, {"TOPLEFT", fujiF.NR, "TOPLEFT", cooldownColumnX, -4}, "专业CD")
++	fujiF.NR.LearnedProfessionHeader:Hide()
+ 	fujiF.NR.ProfessionCDHeader:Hide()
+ 	local function IsExistCD(dataT)
+ 		if fujiF.guolvtype==1 then
+@@ -327,24 +335,24 @@
+ 		end
+ 		local showSummary = fujiF.guolvtype == 1
+ 		hangL.cooldownData = showSummary and dataT or nil
+-		hangL.ProfessionCD:SetShown(showSummary)
+-		if showSummary then UpdateProfessionCD(hangL) end
+ 		local morenList = dataT.morenList
+ 		local indexcd=0
+ 		for ixx=1,2 do
+ 			if not hangL.lineBut[ixx] then
+ 				local Skbut = CreateFrame("Frame", nil, hangL);
+ 				hangL.lineBut[ixx]=Skbut
+-				if ixx==1 then
+-					Skbut:SetPoint("TOPLEFT", hangL, "TOPLEFT", 160,-1);
+-				else
+-					Skbut:SetPoint("BOTTOMLEFT", hangL, "BOTTOMLEFT", 160, 1);
+-				end
++				local side = ixx == 1 and "TOP" or "BOTTOM"
++				Skbut:SetPoint(side .. "LEFT", hangL, side .. "LEFT", professionColumnX, ixx == 1 and -1 or 1)
+ 				Skbut:SetSize(hang_Height-2,hang_Height-2);
+ 				Skbut.icon = Skbut:CreateTexture();
+ 				Skbut.icon:SetPoint("LEFT", Skbut, "LEFT", 0,0);
+ 				Skbut.icon:SetSize(hang_Height-2,hang_Height-2);
+ 				Skbut.name = PIGFontString(Skbut,{"LEFT",Skbut.icon, "RIGHT", 0, 0})
++				Skbut.ProfessionCD = PIGFontString(hangL, {"TOPLEFT", Skbut, "TOPLEFT", cooldownColumnX - professionColumnX, 0}, nil, nil, 12)
++				Skbut.ProfessionCD:SetPoint("BOTTOMRIGHT", hangL, side .. "RIGHT", -8, ixx == 1 and 1 - hang_Height or 1)
++				Skbut.ProfessionCD:SetJustifyH("LEFT")
++				Skbut.ProfessionCD:SetWordWrap(false)
++				Skbut.ProfessionCD:SetTextColor(1, 1, 1)
+ 				function Skbut:Noxuexi()
+ 					self.icon:SetTexture(130775);
+ 					self.name:SetText("|cffa4a4a4"..TRADE_SKILLS_UNLEARNED_TAB.."|r");
+@@ -352,12 +360,14 @@
+ 				end
+ 			end
+ 			local Skbut=hangL.lineBut[ixx]
++			Skbut.ProfessionCD:SetShown(showSummary)
+ 			local SkillDax=morenList and morenList[ixx]
+ 			local SkillDD = SkillDax and oldSkillList[SkillDax[1]]
+ 			if SkillDD then
+ 				Skbut.icon:SetDesaturated(false)
+ 				Skbut.icon:SetTexture(SkillDD.icon);
+-				Skbut.name:SetText(((SkillDax[2]<SkillDax[3] and "|cff808080") or "|cff00ff00")..SkillDax[2].."/"..SkillDax[3].."|r");
++				local rank = (SkillDax[2] < SkillDax[3] and "|cff808080" or "|cff00ff00") .. SkillDax[2] .. "/" .. SkillDax[3] .. "|r"
++				Skbut.name:SetText(showSummary and SkillDD.name and (SkillDD.name .. " " .. rank) or rank)
+ 				local splist = SkillDD.CdSpells or {}
+ 				for _, spells in ipairs(showSummary and {} or splist) do
+ 					local spell, remaining = GetGroupCooldown(dataT, spells)
+@@ -407,6 +417,7 @@
+ 				Skbut:Noxuexi()
+ 			end		
+ 		end
++		if showSummary then UpdateProfessionCD(hangL) end
+ 	end
+ 	function fujiF.NR.Scroll.Update_Hang(hangL, elementData)
+ 		if not hangL.bg then
+@@ -429,11 +440,6 @@
+ 			hangL.nameDQ:SetPoint("LEFT", hangL.level, "RIGHT", 1,0);
+ 			hangL.nameDQ:SetSize(hang_Height,hang_Height);
+ 			hangL.name = PIGFontString(hangL,{"TOPLEFT", hangL.Faction, "BOTTOMLEFT", 0, -2})
+-			hangL.ProfessionCD = PIGFontString(hangL, {"TOPLEFT", hangL, "TOPLEFT", 240, -2}, nil, nil, 12)
+-			hangL.ProfessionCD:SetPoint("BOTTOMRIGHT", hangL, "BOTTOMRIGHT", -8, 2)
+-			hangL.ProfessionCD:SetJustifyH("LEFT")
+-			hangL.ProfessionCD:SetJustifyV("MIDDLE")
+-			hangL.ProfessionCD:SetTextColor(1, 1, 1)
+ 			hangL.lineBut={}
+ 			hangL.TimeCDBut={}			
+ 		end
+@@ -481,6 +487,7 @@
+ 	fujiF.NR:HookScript("OnHide", StopSummaryTicker)
+ 	function fujiF.NR.Update_List()
+ 		local showSummary = fujiF.guolvtype == 1
++		fujiF.NR.LearnedProfessionHeader:SetShown(showSummary)
+ 		fujiF.NR.ProfessionCDHeader:SetShown(showSummary)
+ 		fujiF.NR.Scroll:SetPoint("TOPLEFT", fujiF.NR, "TOPLEFT", 0, showSummary and -23 or 0)
+ 		fujiF.NR.Scroll:Update_list()
