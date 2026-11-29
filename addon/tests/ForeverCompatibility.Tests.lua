@@ -156,7 +156,7 @@ local function widget(name, parent, kind)
     function object:CloseMenu() self.menuClosed = true end
     local harmless = {
         "SetBackdrop", "SetBackdropColor", "SetBackdropBorderColor", "SetHitRectInsets", "SetFrameLevel", "SetScale", "SetButtonState", "LockHighlight", "UnlockHighlight", "SetClampedToScreen", "SetMovable", "EnableMouse",
-        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture",
+        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
         "ClearAllPoints", "SetFont", "SetAutoFocus",
         "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
         "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
@@ -465,6 +465,10 @@ for _, name in ipairs({"wowDetector", "fight_detector", "pet_tamer", "button_sty
     assert(type(WoWTools.modules[name]) == "table", "Missing module export " .. name)
 end
 assert(WoWTools.settings and type(WoWTools.settings.Open) == "function", "Missing settings interface")
+local characterInfo = assert(WoWTools.modules.character_info, "Missing character information module")
+assert(type(characterInfo.BuildSettings) == "function" and characterInfo.Database() == wowToolsCharacterInfoDB
+    and type(wowToolsCharacterInfoDB.characters) == "table" and not next(wowToolsCharacterInfoDB.characters),
+    "Character information must initialize its own empty account storage")
 assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
 if flavor == "forerver" then
@@ -1022,7 +1026,7 @@ local expectedCategories = {
     button_style="game_settings", inner_graphic_config="game_settings", ui_addons="game_settings", sound_control="game_settings",
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
     raynna_bestiary="third_party", prr="third_party",
-    pet_skills="information",
+    pet_skills="information", character_info="information",
 }
 assert(#WoWTools.settings.categories == 4, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
@@ -1064,6 +1068,30 @@ end
 do
     local settings = WoWTools.settings
     local previous = settings.selected
+    assert(settings.tabs.character_info.Text:GetText() == "角色信息", "Missing character information label")
+    ScrollBoxConstants = {RetainScrollPosition={}}
+    function CreateScrollBoxListLinearView()
+        return {
+            SetElementExtent=function(_, height) assert(height > 0) end,
+            SetElementInitializer=function(_, template, initialize)
+                assert(template == "Button" and type(initialize) == "function", "Invalid item row template")
+            end,
+        }
+    end
+    function CreateDataProvider() return {Insert=function() end} end
+    ScrollUtil = ScrollUtil or {}
+    function ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
+        assert(scroll.template == "WowScrollBoxList" and bar.template == "MinimalScrollBar" and view.SetElementInitializer,
+            "Character information list has incompatible native scroll interfaces")
+        function scroll:SetDataProvider(provider, retain)
+            assert(provider.Insert and retain == ScrollBoxConstants.RetainScrollPosition)
+        end
+        function scroll:ScrollToBegin() end
+    end
+    settings.Open("character_info")
+    assert(type(settings.pages.character_info.frame.RefreshCharacterView) == "function",
+        "Character information list was not built through its settings entry")
+    settings.Open(previous)
     assert(settings.tabs.pet_skills.Text:GetText() == "宠物技能", "Pet skills secondary tab is not labeled")
     local panel = settings.pages.pet_skills.frame
     local function FindLabel(text, sameRow)

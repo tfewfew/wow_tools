@@ -18,6 +18,7 @@ local groups = {
     { key="ui_addons", label="UI插件", category="game_settings" },
     { key="sound_control", label="声音控制", category="game_settings" },
     { key="pet_skills", label="宠物技能", category="information" },
+    { key="character_info", label="角色信息", category="information" },
     { key="third_party", label="插件列表", category="third_party" },
     { key="bigfoot_channel", label="大脚聊天", category="third_party", app="WoWToolsBigFootChannel" },
     { key="ls_toasts", label="lsToast", category="third_party", app="ls_Toasts" },
