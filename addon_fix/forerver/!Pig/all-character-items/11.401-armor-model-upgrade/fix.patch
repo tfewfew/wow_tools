@@ -1,0 +1,22 @@
+diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
+--- a/!Pig/Business/StatsInfo/Item.lua
++++ b/!Pig/Business/StatsInfo/Item.lua
+@@ -138,6 +138,7 @@
+ 				cell:SetWidth(width - inset - 5)
+ 				cell:SetJustifyH((key == "name" or key == "category" or key == "model" or key == "slot") and "LEFT" or "CENTER")
+ 				cell:SetWordWrap(false)
++				if key ~= "name" then cell:SetTextColor(1, 1, 1) end
+ 				row.cells[key] = cell
+ 			end
+ 			row:SetScript("OnEnter", function(self)
+@@ -194,8 +195,8 @@
+ 						local name, link, quality, level, required, category, subtype, _, equipLoc, icon, _, classID = PIGGetItemInfo(query)
+ 						local slot = equipLoc and equipLoc ~= "" and _G[equipLoc] or nil
+ 						local model = subtype and subtype ~= "" and subtype ~= category and subtype or nil
+-						-- Weapons and shields use their subtype. Other armor uses its equipment slot.
+-						if classID == Enum.ItemClass.Armor and equipLoc ~= "INVTYPE_SHIELD" then
++						-- Rings and necklaces use their equipment slot instead of the generic armor subtype.
++						if classID == Enum.ItemClass.Armor and (equipLoc == "INVTYPE_FINGER" or equipLoc == "INVTYPE_NECK") then
+ 							model = slot or model
+ 						end
+ 						model = model or slot

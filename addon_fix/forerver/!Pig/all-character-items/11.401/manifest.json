@@ -4,12 +4,12 @@
   "id": "all-character-items",
   "version": "11.401",
   "patch": "fix.patch",
-  "patchSha256": "64098873ba9cac277d121cb07461373b9b46455de13033a7a44e73ca174cc9c2",
+  "patchSha256": "65b5444a087401dc47bd4d9c58a0402e868dfad78c1afb72e3103558dc1441df",
   "files": [
     {
       "path": "!Pig/Business/StatsInfo/Item.lua",
       "originalSha256": "5395afd46fabad710312427c9c07a2aad3c6c601f596e5d815c3d3c61bd35c22",
-      "patchedSha256": "36fc7267953d6f4cc8d2f2b83ab9ebb6c153b4075c6de8d3386361e50b303c36"
+      "patchedSha256": "64425fee4c4417fa313846ec1b71f0f614fae4b0987078fe83fd0e8c2c1cfbb1"
     }
   ]
 }

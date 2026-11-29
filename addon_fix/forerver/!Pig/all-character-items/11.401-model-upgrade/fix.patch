@@ -52,16 +52,18 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	search:SetScript("OnTextChanged", function(self)
  		SearchBoxTemplate_OnTextChanged(self)
  		Render(true)
-@@ -133,7 +136,7 @@
+@@ -133,8 +136,9 @@
  				local inset = key == "name" and 29 or 5
  				local cell = Create.PIGFontString(row, {"LEFT", row, "LEFT", column.offset + inset, 0})
  				cell:SetWidth(width - inset - 5)
 -				cell:SetJustifyH((key == "name" or key == "kind" or key == "slot") and "LEFT" or "CENTER")
 +				cell:SetJustifyH((key == "name" or key == "category" or key == "model" or key == "slot") and "LEFT" or "CENTER")
  				cell:SetWordWrap(false)
++				if key ~= "name" then cell:SetTextColor(1, 1, 1) end
  				row.cells[key] = cell
  			end
-@@ -156,7 +159,8 @@
+ 			row:SetScript("OnEnter", function(self)
+@@ -156,7 +160,8 @@
  		row.cells.name:SetTextColor(r, g, b)
  		local name = item.name or ("物品 #%d"):format(item.id)
  		row.cells.name:SetText(item.count > 1 and (name .. " ×" .. item.count) or name)
@@ -71,7 +73,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		row.cells.slot:SetText(item.slot or "—")
  		row.cells.required:SetText(item.required and item.required > 0 and item.required or "—")
  		row.cells.level:SetText(item.level or "—")
-@@ -187,16 +191,18 @@
+@@ -187,16 +192,18 @@
  				if query then
  					local info = descriptions[query]
  					if not info then
@@ -82,8 +84,8 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 +						local name, link, quality, level, required, category, subtype, _, equipLoc, icon, _, classID = PIGGetItemInfo(query)
 +						local slot = equipLoc and equipLoc ~= "" and _G[equipLoc] or nil
 +						local model = subtype and subtype ~= "" and subtype ~= category and subtype or nil
-+						-- Weapons and shields use their subtype. Other armor uses its equipment slot.
-+						if classID == Enum.ItemClass.Armor and equipLoc ~= "INVTYPE_SHIELD" then
++						-- Rings and necklaces use their equipment slot instead of the generic armor subtype.
++						if classID == Enum.ItemClass.Armor and (equipLoc == "INVTYPE_FINGER" or equipLoc == "INVTYPE_NECK") then
 +							model = slot or model
  						end
 +						model = model or slot
@@ -96,7 +98,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  						}
  						descriptions[query] = info
  						if not name then waiting[itemID] = true end
-@@ -273,7 +279,7 @@
+@@ -273,7 +280,7 @@
  		end
  	end
  	local lixianNum,meihang=(#bagData["bankID"])*MAX_CONTAINER_ITEMS+bagData["bankmun"],22
@@ -105,7 +107,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	fujiF.LF=PIGFrame(fujiF)
  	fujiF.LF:SetWidth(190)
  	fujiF.LF:PIGSetBackdrop(0)
-@@ -391,7 +397,7 @@
+@@ -391,7 +398,7 @@
  		if self.SelectName==ACCOUNT_BANK_PANEL_TITLE then
  			lixiandata=lyData["WBank"]
  		else
@@ -114,7 +116,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  			for _,tab in pairs(fujiF.RF.tabbut) do
  				tab:Selected(tab.tabname==self.ItemSelect)
  			end
-@@ -441,11 +447,10 @@
+@@ -441,11 +448,10 @@
  		if self:IsShown() then
  			self:Hide()
  		else

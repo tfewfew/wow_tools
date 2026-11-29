@@ -94,7 +94,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
 +
  	local CZdataver,cdbutWWW=10.82,120
  	local hang_Height  = StatsUI.hang_Height
-+	local professionColumnX, cooldownColumnX = 160, 284
++	local professionColumnX, cooldownColumnX = 160, 312
  	fujiF.NR=PIGFrame(fujiF)
  	fujiF.NR:SetPoint("TOPLEFT",fujiF,"TOPLEFT",4,-40);
  	fujiF.NR:SetPoint("BOTTOMRIGHT",fujiF,"BOTTOMRIGHT",-4,4);
