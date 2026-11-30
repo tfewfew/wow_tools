@@ -58,15 +58,6 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	end)
  	search:SetScript("OnEnterPressed", search.ClearFocus)
  
-@@ -286,7 +304,7 @@
- 	fujiF.LF:PIGSetBackdrop(0)
- 	fujiF.LF:SetPoint("TOPLEFT",fujiF,"TOPLEFT",0,0);
- 	fujiF.LF:SetPoint("BOTTOMLEFT",fujiF,"BOTTOMLEFT",0,0);
--	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE)
-+	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE, true)
- 	
- 	-------
- 	fujiF.RF=PIGFrame(fujiF)
 @@ -374,8 +392,11 @@
  		end)
  	end
@@ -93,26 +84,467 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 diff --git a/!Pig/Business/StatsInfo/UI.lua b/!Pig/Business/StatsInfo/UI.lua
 --- a/!Pig/Business/StatsInfo/UI.lua
 +++ b/!Pig/Business/StatsInfo/UI.lua
-@@ -144,7 +144,7 @@
+@@ -7,7 +7,7 @@
+ local SyncData=Data.SyncData
+ local function GetPlayerSyncData(lycf)
+ 	if not lycf then return end
+-	local lyData = PIGA["StatsInfo"][lycf]
++	local lyData = PIGA["StatsInfo"][lycf] or {}
+ 	local lyDataAll = CopyTable(lyData)
+ 	local StatsInfo=SyncData and SyncData.StatsInfo
+ 	if StatsInfo and StatsInfo[lycf] then
+@@ -19,6 +19,20 @@
+ 		end
  	end
- 
- 	--目录左侧
--	function BusinessInfo.addhangMode1(LF,lycf,WBank)
-+	function BusinessInfo.addhangMode1(LF,lycf,WBank,sortByLevel)
- 		local Parent=LF:GetParent()
- 		local hang_NUM  = hang_NUM or 14
- 		local hang_Height = StatsUI.hang_Height-3
-@@ -229,6 +229,13 @@
- 			   		table.insert(cdmulu,{pname,pData[1],pData[2],pData[3],pData[4],pData[5],pname==StatsUI.allname})
- 			   	end
- 			end
-+			if sortByLevel then
-+				table.sort(cdmulu, function(left, right)
-+					local leftLevel, rightLevel = tonumber(left[6]) or 0, tonumber(right[6]) or 0
-+					if leftLevel == rightLevel then return left[1] < right[1] end
-+					return leftLevel > rightLevel
-+				end)
+ 	return lyDataAll
++end
++function Fun.SortStatsCharacterNames(names, players)
++	local rank = {}
++	for index, name in ipairs(PIGA["StatsInfo"]["PlayerSort"]) do
++		rank[name] = rank[name] or index
++	end
++	table.sort(names, function(left, right)
++		local leftLevel = tonumber(players[left][5]) or 0
++		local rightLevel = tonumber(players[right][5]) or 0
++		if leftLevel ~= rightLevel then return leftLevel > rightLevel end
++		local leftRank, rightRank = rank[left] or math.huge, rank[right] or math.huge
++		if leftRank ~= rightRank then return leftRank < rightRank end
++		return left < right
++	end)
+ end
+ function Fun.GetPlayerSortData(lycf)
+ 	local Players = PIGA["StatsInfo"]["Players"]
+@@ -30,7 +44,10 @@
+    		end
+ 	end
+ 	if lycf=="Played" then
+-		return PlayerAll,GetPlayerSyncData("Played")
++		local names = {}
++		for name in pairs(PlayerAll) do names[#names + 1] = name end
++		Fun.SortStatsCharacterNames(names, PlayerAll)
++		return PlayerAll,GetPlayerSyncData("Played"),names
+ 	else
+ 		local PlayerSH = PIGA["StatsInfo"]["PlayerSH"]
+ 		local PlayerSHAll = CopyTable(PlayerSH)
+@@ -44,7 +61,7 @@
+ 		local PlayerSort = PIGA["StatsInfo"]["PlayerSort"]
+ 		local pmuli,added,Sortnum = {},{},0
+ 		for _, name in ipairs(PlayerSort) do
+-		    if PlayerAll[name] and not PlayerSHAll[name] then
++		    if PlayerAll[name] and not PlayerSHAll[name] and not added[name] then
+ 		        table.insert(pmuli, name)
+ 		        Sortnum=Sortnum+1
+ 		        added[name] = true
+@@ -55,8 +72,207 @@
+ 		       	table.insert(pmuli, name)
+ 		    end
+ 		end
++		Fun.SortStatsCharacterNames(pmuli, PlayerAll)
+ 		return pmuli,PlayerAll,added,GetPlayerSyncData(lycf),Sortnum
+ 	end
++end
++local function CreateCharacterOverview(statsUI, tabWidth)
++	local Create = PD.Create
++	local page, tab = Create.PIGOptionsList_R(statsUI.F, "总览", tabWidth, "LeftH")
++	local settings = PIGA["StatsInfo"]
++	settings.Overview = settings.Overview or {}
++
++	local red, green, blue, windowAlpha = statsUI:GetBackdropColor()
++	local panelRed, panelGreen, panelBlue, panelAlpha = statsUI.F:GetBackdropColor()
++	local defaultTransparency = math.floor((1 - windowAlpha) * (1 - panelAlpha) * 100 + 0.5) / 100
++	local stored = tonumber(settings.OverviewTransparency)
++	if stored then stored = math.max(0, math.min(1, stored)) end
++	local function ApplyTransparency(transparency)
++		statsUI:SetBackdropColor(red, green, blue, 1 - transparency)
++		statsUI.F:SetBackdropColor(panelRed, panelGreen, panelBlue, 0)
++	end
++	if stored then ApplyTransparency(stored) end
++	local sliderPosition = {"TOPRIGHT", page, "TOPRIGHT", -66, -4}
++	local slider = Create.PIGSlider(page, sliderPosition, {0, 1, 0.01, stored or defaultTransparency}, 116)
++	slider.RightText:Hide()
++	Create.PIGFontString(page, {"RIGHT", slider, "LEFT", -9, 0}, "背景透明度")
++	local opacityText = Create.PIGFontString(page, {"LEFT", slider, "RIGHT", 17, 0})
++	local function ShowTransparency(transparency)
++		opacityText:SetText(("%d%%"):format(math.floor(transparency * 100 + 0.5)))
++	end
++	ShowTransparency(stored or defaultTransparency)
++	function slider:PIGOnValueChange(transparency)
++		PIGA["StatsInfo"].OverviewTransparency = transparency
++		ApplyTransparency(transparency)
++		ShowTransparency(transparency)
++	end
++
++	local function Plain(value)
++		return not (issecretvalue and issecretvalue(value))
++	end
++	local function Number(value)
++		if Plain(value) and type(value) == "number" and value >= 0 and value < math.huge then return value end
++	end
++	local function Text(value)
++		if Plain(value) and type(value) == "string" and value ~= "" then return value end
++	end
++	local function Sample()
++		local level = Number(UnitLevel("player"))
++		if not level or level == 0 then return end
++		local db = PIGA["StatsInfo"]
++		if not db.Players[statsUI.allname] then return end
++		db.Players[statsUI.allname][5] = level
++		db.Overview = db.Overview or {}
++		local record = db.Overview[statsUI.allname] or {}
++		db.Overview[statsUI.allname] = record
++		local maximum = Number(UnitXPMax("player"))
++		local maxLevel = GameRulesUtil and GameRulesUtil.IsPlayerAtEffectiveMaxLevel
++		if maximum == 0 or maxLevel and maxLevel() then
++			record.maximum, record.xp, record.rested = 0, nil, nil
++		elseif maximum then
++			local xp = Number(UnitXP("player"))
++			local rested = GetXPExhaustion()
++			if xp and Plain(rested) then
++				record.maximum, record.xp, record.rested = maximum, xp, Number(rested) or 0
 +			end
- 		    self.addData(function(dataProvider)
- 		    	if self.WBank then
- 	 				 dataProvider:Insert({self.WBank});
++		end
++		local zone, subzone = Text(GetRealZoneText()), Text(GetSubZoneText())
++		if zone then
++			record.location = subzone and subzone ~= zone and (zone .. " · " .. subzone) or zone
++		end
++		record.bind = Text(GetBindLocation()) or record.bind
++		record.money = Number(GetMoney()) or record.money
++	end
++
++	local columns = {
++		{"角色", 0.125}, {"等级", 0.055}, {"当前经验", 0.13}, {"双倍经验", 0.137},
++		{"金币", 0.106}, {"专业CD", 0.166}, {"所处位置", 0.148}, {"炉石绑定位置", 0.133},
++	}
++	local scroll = Create.PIGScrollFrame(page, 31, {8, -60, -8, 10})
++	local header = Create.PIGFrame(page)
++	header:SetPoint("TOPLEFT", scroll.ScrollBox, "TOPLEFT", 0, 28)
++	header:SetPoint("TOPRIGHT", scroll.ScrollBox, "TOPRIGHT", 0, 28)
++	header:SetHeight(24)
++	local function PlaceCells(row)
++		local offset, width = 0, math.max(row:GetWidth(), 1)
++		for index, column in ipairs(columns) do
++			local cell = row.fields[index]
++			local size = column[2] * width
++			cell:SetPoint("LEFT", row, "LEFT", offset + 4, 0)
++			cell:SetWidth(math.max(1, size - 8))
++			offset = offset + size
++		end
++	end
++	header.fields = {}
++	for index, column in ipairs(columns) do
++		local label = Create.PIGFontString(header, nil, column[1])
++		label:SetJustifyH("LEFT")
++		header.fields[index] = label
++	end
++	header:SetScript("OnSizeChanged", PlaceCells)
++
++	local function UpdateCD(row, skillData)
++		local getText = BusinessInfo.GetOverviewCooldownText
++		local text = getText and getText(skillData) or "—"
++		if row.fields[6]:GetText() ~= text then row.fields[6]:SetText(text) end
++	end
++	local function NumberText(value)
++		return BreakUpLargeNumbers and BreakUpLargeNumbers(value) or tostring(value)
++	end
++	function scroll.Update_Hang(row, entry)
++		if not row.fields then
++			row.fields = {}
++			for index in ipairs(columns) do
++				local cell = Create.PIGFontString(row, nil, nil, nil, 13)
++				cell:SetTextColor(1, 1, 1)
++				cell:SetJustifyH("LEFT")
++				cell:SetWordWrap(false)
++				row.fields[index] = cell
++			end
++			row:SetScript("OnSizeChanged", PlaceCells)
++			row:SetScript("OnEnter", function(self)
++				GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
++				GameTooltip:SetText(self.roleName)
++				for index = 3, #columns do
++					GameTooltip:AddDoubleLine(columns[index][1], self.fields[index]:GetText() or "—",
++						1, 0.84, 0, 1, 1, 1)
++				end
++				GameTooltip:Show()
++			end)
++			local function HideTooltip(self)
++				if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
++			end
++			row:SetScript("OnLeave", HideTooltip)
++			row:SetScript("OnHide", HideTooltip)
++		end
++		row.roleName = entry.name
++		local record = entry.record
++		local maximum, xp, rested = Number(record.maximum), Number(record.xp), Number(record.rested)
++		row.fields[1]:SetText(Fun.PruningServerName(entry.name))
++		row.fields[2]:SetText(entry.level or "—")
++		row.fields[3]:SetText(maximum == 0 and "满级" or maximum and xp
++			and (NumberText(xp) .. " / " .. NumberText(maximum)) or "—")
++		row.fields[4]:SetText(maximum and maximum > 0 and rested
++			and ("%s（%.1f%%）"):format(NumberText(rested), 100 * rested / maximum) or "—")
++		local money = Number(record.money) or Number(entry.money)
++		row.fields[5]:SetText(money and GetMoneyString(money) or "—")
++		UpdateCD(row, entry.skill)
++		row.fields[7]:SetText(record.location or "—")
++		row.fields[8]:SetText(record.bind or "—")
++		PlaceCells(row)
++	end
++
++	local function Refresh()
++		local names, players, _, skills = Fun.GetPlayerSortData("SkillData")
++		local records = GetPlayerSyncData("Overview")
++		local tokens = GetPlayerSyncData("Token")
++		scroll.addData(function(provider)
++			for _, name in ipairs(names) do
++				provider:Insert({name=name, level=players[name][5], record=records[name] or {},
++					skill=skills[name], money=tokens[name] and tokens[name][99999999]})
++			end
++		end)
++		PlaceCells(header)
++	end
++
++	local ticker
++	page:SetScript("OnShow", function(self)
++		Sample()
++		Refresh()
++		if ticker then ticker:Cancel() end
++		ticker = C_Timer.NewTicker(1, function()
++			local skills = PIGA["StatsInfo"].SkillData
++			local shared = SyncData and SyncData.StatsInfo and SyncData.StatsInfo.SkillData
++			scroll.ScrollBox:ForEachFrame(function(row)
++				if row.roleName then
++					UpdateCD(row, skills[row.roleName] or shared and shared[row.roleName])
++				end
++			end)
++		end)
++	end)
++	page:SetScript("OnHide", function()
++		if ticker then ticker:Cancel(); ticker = nil end
++	end)
++
++	local events = CreateFrame("Frame", nil, statsUI)
++	for _, event in ipairs({"PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "PLAYER_XP_UPDATE", "UPDATE_EXHAUSTION",
++		"PLAYER_MONEY", "PLAYER_UPDATE_RESTING", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA",
++		"HEARTHSTONE_BOUND", "PLAYER_LOGOUT"}) do
++		pcall(events.RegisterEvent, events, event)
++	end
++	local refreshQueued
++	events:SetScript("OnEvent", function(_, event, unit)
++		if event == "PLAYER_XP_UPDATE" and unit and unit ~= "player" then return end
++		Sample()
++		if page:IsVisible() and not refreshQueued and event ~= "PLAYER_LOGOUT" then
++			refreshQueued = true
++			C_Timer.After(0, function()
++				refreshQueued = nil
++				if page:IsVisible() then Refresh() end
++			end)
++		end
++	end)
++	return page, tab
+ end
+ function BusinessInfo.StatsInfo_ADDUI(setly)
+ 	if not PIGA["StatsInfo"]["Open"] then return end
+@@ -243,6 +459,7 @@
+ 		end)
+ 		return ScrollF
+ 	end
++	local overview, overviewTab = CreateCharacterOverview(StatsUI, nil)
+ 	BusinessInfo.FBCD(StatsUI,setly)
+ 	BusinessInfo.SkillCD(StatsUI,setly)
+ 	BusinessInfo.Token(StatsUI,setly)
+@@ -253,4 +470,9 @@
+ 	BusinessInfo.Time(StatsUI,setly)
+ 	BusinessInfo.Played(StatsUI,setly)
+ 	BusinessInfo.Admin(StatsUI,setly)
++	local function ShowOverview()
++		Create.Show_TabBut_R(StatsUI.F, overview, overviewTab)
++	end
++	StatsUI:HookScript("OnShow", ShowOverview)
++	ShowOverview()
+ end
+\ No newline at end of file
+diff --git a/!Pig/Business/StatsInfo/FBCD.lua b/!Pig/Business/StatsInfo/FBCD.lua
+--- a/!Pig/Business/StatsInfo/FBCD.lua
++++ b/!Pig/Business/StatsInfo/FBCD.lua
+@@ -318,15 +318,12 @@
+ 	end
+ 	--
+ 	local fujiF,fujiTabBut=PIGOptionsList_R(StatsUI.F,INSTANCE,nil,"LeftH")
+-	fujiF:Show()
+-	fujiTabBut:Selected(true)
+ 	fujiF.CZdataBut = PIGDiyBut(fujiF,{"TOPLEFT", fujiF, "TOPLEFT", 10, -2},{17,17,nil,nil,"common-icon-undo"})
+ 	PIGEnter(fujiF.CZdataBut,L["TRADECHARDATA_FBCD1"])
+ 	fujiF.CZdataBut:SetScript("OnClick", function (self)
+ 		CZTabList_Data()
+ 		GetPlayerData(StatsUI.allname)
+-		StatsUI:Hide()
+-		StatsUI:Show()
++		fujiF.Update_List()
+ 		PIGErrorMsg(L["TRADECHARDATA_FBCD2"])
+ 	end);
+ 	local OldMode = PIGA["StatsInfo"]["FBCDMode"]==2
+@@ -587,7 +584,11 @@
+ 			GetTabListAllData()
+ 		   	local cdmulu={{},{}};
+ 		   	local PlayerData = PIGA["StatsInfo"]["Players"]
+-		   	for allname,datav in pairs(PlayerData) do
++		   	local playerNames = {}
++			for allname in pairs(PlayerData) do playerNames[#playerNames + 1] = allname end
++			Fun.SortStatsCharacterNames(playerNames, PlayerData)
++			for _, allname in ipairs(playerNames) do
++				local datav = PlayerData[allname]
+ 		   		fujiF.raidyou=false
+ 	   			fujiF.partyyou=false
+ 		   		local fubenData  = PIGA["StatsInfo"][GNcfName][allname]
+diff --git a/!Pig/Business/StatsInfo/Played.lua b/!Pig/Business/StatsInfo/Played.lua
+--- a/!Pig/Business/StatsInfo/Played.lua
++++ b/!Pig/Business/StatsInfo/Played.lua
+@@ -92,10 +92,12 @@
+ 			end
+ 			function AdminL.ScrollF:Update_list()
+ 				local alltimenum,cdmulu=0,{};
+-				local PlayerAll,lyData=Fun.GetPlayerSortData(GNcfName)
+-		   		for pname,_ in pairs(PlayerAll) do
++				local PlayerAll,lyData,playerNames=Fun.GetPlayerSortData(GNcfName)
++				local largestTime = 1
++		   		for _,pname in ipairs(playerNames) do
+ 		   			if lyData[pname] and lyData[pname][1] then
+ 		   				alltimenum=alltimenum+lyData[pname][1]
++						largestTime = math.max(largestTime, lyData[pname][1])
+ 				   		table.insert(cdmulu,{pname,PlayerAll[pname],lyData[pname][1],lyData[pname][2],pname==StatsUI.allname})
+ 				   	end
+ 			   	end
+@@ -103,15 +105,9 @@
+ 			   	if datanum==0 then return end
+ 			    local d, h, m, s = ChatFrameUtil.TimeBreakDown(alltimenum);
+ 				AdminL.alltimeTXT:SetText(format(TIME_PLAYED_TOTAL, format(TIME_DAYHOURMINUTESECOND, d, h, m, s)))
+-				table.sort(cdmulu, function(a, b)
+-				    local timeA = a[3] or 0
+-				    local timeB = b[3] or 0
+-				    return timeA > timeB
+-				end)
+-				local jishuchuB=cdmulu[1][3]
+ 				self.addData(function(dataProvider)
+ 			    	for i=1,datanum do
+-						dataProvider:Insert({data=cdmulu[i],jichu=jishuchuB});
++						dataProvider:Insert({data=cdmulu[i],jichu=largestTime});
+ 					end
+ 				end)
+ 			end
+diff --git a/!Pig/Business/StatsInfo/Admin.lua b/!Pig/Business/StatsInfo/Admin.lua
+--- a/!Pig/Business/StatsInfo/Admin.lua
++++ b/!Pig/Business/StatsInfo/Admin.lua
+@@ -98,37 +98,34 @@
+ 				hangL.nameDQ:SetShown(data[3])
+ 				hangL.hide:SetText(i==1 and HIDE or SHOW)
+ 				if i==1 then
+-					hangL.up.icon:SetDesaturated(not data[4])
+-					hangL.up:SetShown(id~=1)
+-					if data[4] then
+-						hangL.down:SetShown(id~=data[5])
+-					else
+-						hangL.down:SetShown(false)
+-					end
++					hangL.up:SetShown(data[4])
++					hangL.down:SetShown(data[5])
+ 				end
+ 			end
+ 			function AdminL.ScrollF:Update_list()
+-				local pmuli,PData,added,_,Sortnum=Fun.GetPlayerSortData()
++				local pmuli,PData=Fun.GetPlayerSortData()
+ 				local cdmulu = {}
+ 				if i==1 then
+ 				   	for i=1,#pmuli do
+ 						local pname=pmuli[i]
+ 						if PData[pname] then
+ 							local pData=PData[pname]
+-					   		table.insert(cdmulu,{pname,pData,pname==StatsUI.allname,added[pname],Sortnum})
++					   		local previous, following = PData[pmuli[i - 1]], PData[pmuli[i + 1]]
++							table.insert(cdmulu,{pname,pData,pname==StatsUI.allname,
++								previous ~= nil and tonumber(previous[5]) == tonumber(pData[5]),
++								following ~= nil and tonumber(following[5]) == tonumber(pData[5])})
+ 					   	end
+ 					end
+ 				else
+ 					local PlayerSH = PIGA["StatsInfo"]["PlayerSH"]
+-			   		for k,v in pairs(PData) do
+-			   			if PlayerSH[k] then
+-					   		if k==StatsUI.allname then
+-								table.insert(cdmulu,1,{k,v,true})
+-					   		else
+-					   			table.insert(cdmulu,{k,v})
+-					   		end
+-					   	end
+-				   	end
++					local hidden = {}
++					for name in pairs(PData) do
++						if PlayerSH[name] then hidden[#hidden + 1] = name end
++					end
++					Fun.SortStatsCharacterNames(hidden, PData)
++					for _, name in ipairs(hidden) do
++						table.insert(cdmulu, {name,PData[name],name==StatsUI.allname})
++					end
+ 				end
+ 				self.addData(function(dataProvider)
+ 					for i=1,#cdmulu do
+@@ -156,6 +153,7 @@
+ 		"MailData",
+ 		"TradeData",
+ 		"Played",
++		"Overview",
+ 	}
+ 	function fujiF.caozuoshuaxin(ly,name,updo)
+ 		if ly=="del" then
+@@ -164,35 +162,30 @@
+ 			local PlayerData = PIGA["StatsInfo"]["Players"]
+ 			local PlayerSH = PIGA["StatsInfo"]["PlayerSH"]	
+ 			for _,leix in pairs(CZpeizhiList) do
+-				PIGA["StatsInfo"][leix][name]= nil
++				local records = PIGA["StatsInfo"][leix]
++				if records then records[name] = nil end
+ 			end		
+ 		elseif ly=="hide" then
+ 			PIGA["StatsInfo"]["PlayerSH"][name]=true
+ 		elseif ly=="show" then
+ 			PIGA["StatsInfo"]["PlayerSH"][name]=nil
+ 		elseif ly=="sort" then
+-			local PlayerSort = PIGA["StatsInfo"]["PlayerSort"]
+-			if updo == "+" then
+-				local found = false
+-			    for i, v in ipairs(PlayerSort) do
+-			    	if v == name then
+-			        	if i > 1 then
+-				            PlayerSort[i], PlayerSort[i - 1] = PlayerSort[i - 1], PlayerSort[i] 
+-				        end
+-				        found = true
+-				        break
+-			        end
+-			    end
+-			    if not found then
+-			        table.insert(PlayerSort, name)
+-			    end
+-			elseif updo == "-" then
+-			    for i, v in ipairs(PlayerSort) do
+-			        if v == name and i < #PlayerSort then
+-			            PlayerSort[i], PlayerSort[i + 1] = PlayerSort[i + 1], PlayerSort[i]
+-			            break
+-			        end
+-			    end
++			local names, players = Fun.GetPlayerSortData()
++			for index, candidate in ipairs(names) do
++				if candidate == name then
++					local nextIndex = index + (updo == "+" and -1 or 1)
++					local neighbor = names[nextIndex]
++					if neighbor and tonumber(players[neighbor][5]) == tonumber(players[name][5]) then
++						names[index], names[nextIndex] = names[nextIndex], names[index]
++						local visible = {}
++						for _, visibleName in ipairs(names) do visible[visibleName] = true end
++						for _, savedName in ipairs(PIGA["StatsInfo"]["PlayerSort"]) do
++							if not visible[savedName] then names[#names + 1] = savedName end
++						end
++						PIGA["StatsInfo"]["PlayerSort"] = names
++					end
++					break
++				end
+ 			end
+ 		end
+ 		fujiF.Update_List();

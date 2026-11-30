@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "all-character-items",
+  "version": "11.401",
+  "patch": "fix.patch",
+  "patchSha256": "3e03fb31eebabe9d9d9995f1d4c42153f24a1aebef4cf71969551e85942f1ff3",
+  "files": [
+    {
+      "path": "!Pig/Business/StatsInfo/Item.lua",
+      "originalSha256": "c161307f3607678f110f69818f5ce3dcff9583778de9505b5bf145d530a75b6f",
+      "patchedSha256": "93a86de1cf301488476f9b892d23e9695b782fe3306817ecb9262da590bb7fdc"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/UI.lua",
+      "originalSha256": "57e2abad89c094d299801082fef6e9d5a324a89d1d392f5587fe63b7a09676ac",
+      "patchedSha256": "0a760efbf7870ad4f97ebf645eaad385623fd1e5bbb073a25641711363b84ada"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/FBCD.lua",
+      "originalSha256": "59a8bbbb7f68a549414df47db27954e9f6e1d4941914bd38d03f5c21d3768a8f",
+      "patchedSha256": "5772690ef823ca41486674ac4c0477a43cb7c326e7d6de6463d3851d2b1b4af3"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/Played.lua",
+      "originalSha256": "a53fea4930c9da91401053b63dbf65ed3cc35bcdbc63be84b14992e82409b164",
+      "patchedSha256": "fcca8d75d9110eadfc6d0a345616d345d0d54c94e46eee3dfd622c552676f9d1"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/Admin.lua",
+      "originalSha256": "c28fe34dab65a5ce73e56e982aea21aca237467b10161bfc6f934f032b06b51b",
+      "patchedSha256": "9edec17cbbbbe6d5bca7acf8718734b7edb634e1b569d760591982769047fb3c"
+    }
+  ]
+}
