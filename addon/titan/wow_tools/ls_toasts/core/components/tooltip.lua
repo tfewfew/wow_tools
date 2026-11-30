@@ -43,10 +43,21 @@ local tonumber = _G.tonumber
 -- 	tooltip.shoppingTooltips[i] = tt
 -- end
 
-function addon.Tooltip:SetAnchor(frame, p, rP, x, y)
+function addon.Tooltip:SetToastAnchor(frame)
+	local quadrant = addon.E:GetScreenQuadrant(frame)
+	local point, relativePoint, x, y = "TOPLEFT", "BOTTOMRIGHT", -2, 2
+
+	if quadrant == "BOTTOMLEFT" or quadrant == "BOTTOM" then
+		point, relativePoint, x, y = "BOTTOMLEFT", "TOPRIGHT", -2, -2
+	elseif quadrant == "TOPRIGHT" or quadrant == "RIGHT" then
+		point, relativePoint, x, y = "TOPRIGHT", "BOTTOMLEFT", 2, 2
+	elseif quadrant == "BOTTOMRIGHT" then
+		point, relativePoint, x, y = "BOTTOMRIGHT", "TOPLEFT", 2, -2
+	end
+
 	GameTooltip:Hide()
 	GameTooltip:SetOwner(frame, "ANCHOR_NONE")
-	GameTooltip:SetPoint(p, frame, rP, x, y)
+	GameTooltip:SetPoint(point, frame, relativePoint, x, y)
 end
 
 function addon.Tooltip:ShowHyperlink(link)
@@ -80,9 +91,13 @@ local function FindLootItemSlot(itemString)
 end
 
 function addon.Tooltip:ShowLootItem(frame, link)
-	GameTooltip:SetOwner(frame, "ANCHOR_NONE")
-	GameTooltip:ClearAllPoints()
-	ContainerFrameItemButton_CalculateItemTooltipAnchors(frame, GameTooltip)
+	if ContainerFrameItemButton_CalculateItemTooltipAnchors then
+		GameTooltip:SetOwner(frame, "ANCHOR_NONE")
+		GameTooltip:ClearAllPoints()
+		ContainerFrameItemButton_CalculateItemTooltipAnchors(frame, GameTooltip)
+	else
+		self:SetToastAnchor(frame)
+	end
 
 	-- Keep the full item variant and verify the slot before reusing it.
 	local itemString = GetItemString(link)
@@ -94,7 +109,8 @@ function addon.Tooltip:ShowLootItem(frame, link)
 
 	if cachedBag then
 		GameTooltip:SetBagItem(cachedBag, cachedSlot)
-	else
+	end
+	if not cachedBag or GameTooltip:NumLines() == 0 then
 		GameTooltip:SetHyperlink(link)
 	end
 

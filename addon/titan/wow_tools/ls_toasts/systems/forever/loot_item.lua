@@ -75,10 +75,8 @@ local function Toast_OnClick(self)
 	end
 end
 
-local function Toast_OnEnter(self)
-	if self._data.tooltip_link then
-		addon.Tooltip:ShowLootItem(self, self._data.tooltip_link)
-	end
+local function Toast_UpdateTooltip(self)
+	addon.Tooltip:ShowLootItem(self, self._data.tooltip_link)
 end
 
 local function PostSetAnimatedValue(self, value)
@@ -208,8 +206,7 @@ local function Toast_SetUp(event, link, quantity, rollType, roll)
 		toast._data.tooltip_link = originalLink
 
 		if settings.tooltip then
-			toast.UpdateTooltip = Toast_OnEnter
-			toast:HookScript("OnEnter", Toast_OnEnter)
+			toast.UpdateTooltip = Toast_UpdateTooltip
 		end
 
 		toast:HookScript("OnClick", Toast_OnClick)
