@@ -171,15 +171,24 @@ end
 local function ModelFileReady(model)
 	if not model.GetModelFileID then return end
 	local id = model:GetModelFileID()
-	if Secret(id) then return end
-	return id ~= nil and id ~= 0
+	if Secret(id) or type(id) ~= "number" then return end
+	return id > 0
 end
 
-local function LostModelFile(e)
-	if not (e.shown and IsTargetOfTarget(e.unit)) then return false end
-	local ready = ModelFileReady(e.model)
-	if ready == true then e.hadModelFile = true end
-	return ready == false and e.hadModelFile and not Hidden(e.unit)
+local function UnitModelReady(unit)
+	return not IsUnitModelReadyForUI or Is(IsUnitModelReadyForUI, unit)
+end
+
+-- When the target-chain unit is the player, bind the stable player token.
+-- Compare public GUIDs so a hidden or unmatched unit keeps its own token.
+local function PortraitModelUnit(e)
+	if e.guid then
+		local playerGUID = UnitGUID("player")
+		if not Secret(playerGUID) and playerGUID == e.guid and not Hidden("player") and UnitModelReady("player") then
+			return "player"
+		end
+	end
+	if UnitModelReady(e.unit) then return e.unit end
 end
 
 local function SetPortraitCamera(e)
@@ -189,14 +198,16 @@ local function SetPortraitCamera(e)
 end
 
 local function ModelLoaded(e, signal)
-	e.loaded = true
 	if IsTargetOfTarget(e.unit) then
+		-- A notification can arrive while this model still has no drawable file.
+		if ModelFileReady(e.model) == false then return false end
 		e.loadSignal = signal
-		if ModelFileReady(e.model) == true then e.hadModelFile = true end
 		if e.model.SetModelAlpha then e.model:SetModelAlpha(1) end
 		SetPortraitCamera(e)
 	end
+	e.loaded = true
 	ns.style.Animate(e)
+	return true
 end
 
 -- Showing --------------------------------------------------------------------------
@@ -208,7 +219,6 @@ local function Flat(texture)
 	if not e.shown and not (e.model and e.model:IsShown()) then return end
 	e.shown = false
 	e.away = nil
-	e.hadModelFile = nil
 	if e.model then
 		e.model:SetAlpha(0)
 		e.model:Hide()
@@ -322,8 +332,7 @@ local function Build(texture, e)
 	model:SetScript("OnModelLoaded", function()
 		local entry = entries[texture]
 		if not entry or not entry.unit or entry.dirty then return end
-		ModelLoaded(entry, "OnModelLoaded")
-		if Wanted(texture, entry) then Show3D(texture) end
+		if ModelLoaded(entry, "OnModelLoaded") and Wanted(texture, entry) then Show3D(texture) end
 	end)
 	-- Hidden with its frame (a party frame put away, the interface hidden) the
 	-- model stays loaded, so nothing comes back empty. Once it is on screen
@@ -452,6 +461,11 @@ local function Refresh(texture, force)
 	local resized = w ~= e.w or h ~= e.h
 	if e.shown and not e.dirty and not force and not resized and not styleChanged then return end
 
+	local targetChain = IsTargetOfTarget(e.unit)
+	-- Show the native picture during every target-chain rebind, including
+	-- updates to the same unit, where SetUnit can discard the previous model.
+	if targetChain and e.dirty then Flat(texture) end
+
 	-- no model for a hidden identity: the picture stays until the next swap
 	-- or the end of combat
 	if e.dirty and (e.blocked or Hidden(e.unit)) then
@@ -475,12 +489,15 @@ local function Refresh(texture, force)
 		return
 	end
 
-	local loadingUnit = e.dirty and IsTargetOfTarget(e.unit) and ns.style.Source(e.unit) == "unit"
-	if loadingUnit and e.retryUnitAt and GetTime() < e.retryUnitAt then return end
-	local unitReady = loadingUnit and Is(IsUnitModelReadyForUI, e.unit)
-	if loadingUnit and IsUnitModelReadyForUI and not unitReady then
-		e.modelError = "等待客户端准备单位模型"
-		return
+	local loadingUnit = e.dirty and targetChain and ns.style.Source(e.unit) == "unit"
+	local modelUnit
+	if loadingUnit then
+		if e.retryUnitAt and GetTime() < e.retryUnitAt then return end
+		modelUnit = PortraitModelUnit(e)
+		if not modelUnit then
+			e.modelError = "等待客户端准备单位模型"
+			return
+		end
 	end
 
 	if force or resized or styleChanged then
@@ -488,22 +505,22 @@ local function Refresh(texture, force)
 		Layout(texture, e)
 	end
 	local model = e.model
-	-- Clear a previous unit or an instance that has actually lost its model.
+	-- Drop stale files before loading while the native picture is visible.
 	-- Keep the load marked dirty through ClearModel and Show.
 	local fresh = e.dirty and not e.shown
-	local missing = e.dirty and e.reloadMissing and ModelFileReady(model) == false
-	if fresh or missing then model:ClearModel() end
+	if fresh then model:ClearModel() end
 	if not model:IsShown() then model:Show() end
 	if e.dirty then
 		e.dirty, e.loaded = false, false
-		e.checking, e.loadSignal, e.reloadMissing = nil, nil, nil
-		local ok, set = ns.style.Load(model, e.unit)
+		e.checking, e.loadSignal = nil, nil
+		e.modelUnit = modelUnit
+		local ok, set = ns.style.Load(model, e.unit, modelUnit)
 		if not ok or (not Secret(set) and set == false) then
 			e.modelError = not ok and tostring(set) or "客户端拒绝加载该单位模型"
 			e.dirty = true
 			if loadingUnit and ok then
 				-- The same unit can become available after a native redraw.
-				-- Keep a previously shown model while retrying the binding.
+				Flat(texture)
 				e.retryUnitAt = GetTime() + RETRY_DELAY
 				return
 			end
@@ -524,11 +541,9 @@ local function Refresh(texture, force)
 		-- OnModelLoaded or a populated model file even when it returns true.
 	end
 
-	-- a model already on screen stays while the same unit loads again
 	if e.loaded or e.shown then Show3D(texture) end
-	if not e.loaded and not e.checking and (not e.shown or IsTargetOfTarget(e.unit)) then
-		-- A cached model can skip OnModelLoaded. Check even an already shown
-		-- target-chain portrait so the new model gets its portrait camera.
+	if not e.loaded and not e.checking and not e.shown then
+		-- A cached model can skip OnModelLoaded.
 		local tries = 0
 		local function Check()
 			local entry = entries[texture]
@@ -570,6 +585,11 @@ local function Recheck()
 	local now = GetTime()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
+		if e.shown and IsTargetOfTarget(e.unit) and texture:IsVisible()
+			and (not e.model:IsShown() or ModelFileReady(e.model) == false) then
+			Flat(texture)
+			e.dirty, e.loaded, e.loadSignal = true, false, nil
+		end
 		-- under a model the flat picture stays hidden, whatever gave it its alpha back
 		if e.shown then
 			local alpha = texture:GetAlpha()
@@ -581,14 +601,12 @@ local function Recheck()
 		end
 		if e.unit and e.framed and not e.checking and not e.retrying
 			and now - (e.tried or 0) >= RETRY_MODEL and texture:IsVisible()
-			and (not e.shown or LostModelFile(e))
-			and Wanted(texture, e) then
+			and not e.shown and Wanted(texture, e) then
 			e.tried = now
 			-- in combat a failed load waits for its end
 			if not (combat and (e.blocked or pending[texture])) then
 				if not combat then e.blocked, e.retries = nil, nil end
-				-- A shown entry only reaches this branch after losing its model.
-				e.dirty, e.reloadMissing = true, e.shown or nil
+				e.dirty = true
 				Refresh(texture)
 			end
 		end
@@ -705,7 +723,7 @@ local function OnPortrait(texture, unit)
 	if e.unit ~= unit or e.guid ~= guid then
 		Flat(texture)
 		e.unit, e.guid, e.events = unit, guid, nil
-		e.retryUnitAt, e.reloadMissing = nil, nil
+		e.retryUnitAt, e.modelUnit = nil, nil
 		e.dirty, e.blocked, e.retries = true, nil, nil
 	end
 	-- a party frame can draw its portrait before it is set up as a unit frame
@@ -780,8 +798,9 @@ function ns.Debug()
 					local display = e.model.GetDisplayInfo and e.model:GetDisplayInfo()
 					if Secret(alpha) then alpha = "secret" end
 					if Secret(display) then display = "secret" end
-					ns.Print(("  unit model ready=%s, status=%s, confirmed by=%s"):format(
-						tostring(Is(IsUnitModelReadyForUI, e.unit)), e.modelError or "-", e.loadSignal or "-"))
+					ns.Print(("  model token=%s, unit model ready=%s, status=%s, confirmed by=%s"):format(
+						e.modelUnit or "-", tostring(UnitModelReady(e.modelUnit or e.unit)),
+						e.modelError or "-", e.loadSignal or "-"))
 					ns.Print(("  model visible=%s, model alpha=%s, display ID=%s"):format(
 						tostring(e.model:IsVisible()), tostring(alpha), tostring(display)))
 				end

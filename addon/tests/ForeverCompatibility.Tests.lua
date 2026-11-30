@@ -1653,40 +1653,72 @@ do
 
         local createFrame = CreateFrame
         local unitExists, unitVisible, unitReady, getTime = UnitExists, UnitIsVisible, IsUnitModelReadyForUI, GetTime
-        local model, cameraConfigured, modelAlpha
+        local model, cameraConfigured, modelAlpha, boundModelUnit
+        local modelFile, portraitGUID, playerGUID = 0, "test-target-of-target", secret
         CreateFrame = function(kind, ...)
             local frame = createFrame(kind, ...)
             if kind == "PlayerModel" then
                 model = frame
-                frame.ClearModel = function() end
-                frame.GetModelFileID = function() return 0 end
+                frame.ClearModel = function() modelFile = 0 end
+                frame.GetModelFileID = function() return modelFile end
                 frame.SetModelAlpha = function(_, alpha) modelAlpha = alpha end
                 frame.SetCamDistanceScale = function(_, value) assert(type(value) == "number") end
                 frame.SetPosition = function(_, x, y, z) assert(x == 0 and y == 0 and z == 0) end
                 frame.SetPortraitZoom = function(_, zoom) cameraConfigured = zoom == 1 end
                 frame.SetUnit = function(_, unit, blend, ...)
-                    assert(unit == "targettarget" and blend == false and select("#", ...) == 0)
+                    assert(blend == false and select("#", ...) == 0)
+                    boundModelUnit = unit
                     return true
                 end
             end
             return frame
         end
         local function TargetOfTargetAPI(unit, ...)
-            assert(unit == "targettarget" and select("#", ...) == 0, "Invalid target-of-target model unit argument")
+            assert(unit == "targettarget" and select("#", ...) == 0, "Invalid target-of-target unit argument")
             return true
         end
-        UnitExists, UnitIsVisible, IsUnitModelReadyForUI = TargetOfTargetAPI, TargetOfTargetAPI, TargetOfTargetAPI
-        UnitGUID, GetTime = function() return "test-target-of-target" end, function() return 0 end
+        UnitExists, UnitIsVisible = TargetOfTargetAPI, TargetOfTargetAPI
+        IsUnitModelReadyForUI = function(unit, ...)
+            assert((unit == "targettarget" or unit == "player") and select("#", ...) == 0,
+                "Unexpected model readiness unit argument")
+            return unit == "player" or playerGUID == secret
+        end
+        UnitGUID = function(unit)
+            assert(unit == "targettarget" or unit == "player", "Unexpected model identity query")
+            return unit == "player" and playerGUID or portraitGUID
+        end
+        GetTime = function() return 0 end
         unitFrame.unit = "targettarget"
         function unitFrame:GetAttribute(key) if key == "unit" then return self.unit end end
         unitFrame.portrait = unitFrame:CreateTexture()
         unitFrame.portrait.GetObjectType = function() return "Texture" end
         unitFrame.portrait.GetSize = function() return 36, 36 end
         unitPortraitHook(unitFrame)
-        assert(model and cameraConfigured, "Target-of-target PlayerModel contract failed")
-        assert(modelAlpha == nil, "SetUnit success is not a model-loaded signal")
+        assert(model and cameraConfigured and boundModelUnit == "targettarget",
+            "Target-of-target must bind the chain token when aliases lack a public match")
         model:GetScript("OnModelLoaded")(model)
-        assert(modelAlpha == 1, "The native model-loaded callback must configure the portrait with no file ID")
+        assert(modelAlpha == nil and unitFrame.portrait:GetAlpha() == 1,
+            "A model-loaded callback with file ID zero must keep the native portrait visible")
+        modelFile = 123
+        model:GetScript("OnModelLoaded")(model)
+        assert(modelAlpha == 1 and unitFrame.portrait:GetAlpha() == 0,
+            "A loaded model must configure and replace the native portrait")
+
+        local portraitWatcher
+        for _, frame in ipairs(frames) do
+            if frame.events.UNIT_MODEL_CHANGED then portraitWatcher = frame; break end
+        end
+        assert(portraitWatcher, "Missing native model-change binding")
+        portraitWatcher:GetScript("OnEvent")(portraitWatcher, "UNIT_MODEL_CHANGED", "targettarget")
+        assert(modelFile == 0 and unitFrame.portrait:GetAlpha() == 1,
+            "A same-unit model change must clear the old file and restore the native portrait")
+
+        portraitGUID, playerGUID = "test-player", "test-player"
+        wowDetectorDB.foreverFaces.db.style = {source="display", displayID=123}
+        unitPortraitHook(unitFrame)
+        assert(boundModelUnit == "player" and unitFrame.portrait:GetAlpha() == 1,
+            "A matching direct model unit must bind without using player-only style overrides")
+        wowDetectorDB.foreverFaces.db.style = savedStyle
         CreateFrame, UnitGUID, GetTime = createFrame, originalGUID, getTime
         UnitExists, UnitIsVisible, IsUnitModelReadyForUI = unitExists, unitVisible, unitReady
     end
