@@ -1,4 +1,4 @@
-"""Generate the in-game version/date catalog from each client's maintenance table."""
+"""Generate the in-game third-party catalog from each client's maintenance table."""
 
 import argparse
 from datetime import date
@@ -22,7 +22,7 @@ def read_catalog(table):
             raise ValueError(f'{table}: invalid or duplicate module {key}')
         if date.fromisoformat(updated).isoformat() != updated:
             raise ValueError(f'{table}: invalid update date {updated}')
-        records[key] = {'version': version, 'updatedAt': updated}
+        records[key] = {'name': name, 'version': version, 'updatedAt': updated}
     if not records:
         raise ValueError(f'{table}: no plugins recorded')
     return records
@@ -32,9 +32,10 @@ def render_catalog(records):
     lines = ['-- Generated from ../THIRD_PARTY.md by third_party_catalog.py.\n',
              'WoWTools.thirdPartyCatalog = {\n']
     for key, metadata in records.items():
+        name = json.dumps(metadata['name'], ensure_ascii=False)
         version = json.dumps(metadata['version'], ensure_ascii=False)
         updated = json.dumps(metadata['updatedAt'])
-        lines.append(f'    {key} = {{ version = {version}, updatedAt = {updated} }},\n')
+        lines.append(f'    {key} = {{ name = {name}, version = {version}, updatedAt = {updated} }},\n')
     lines.append('}\n')
     return ''.join(lines)
 
@@ -63,4 +64,4 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true')
     arguments = parser.parse_args()
     sync_catalogs(Path(__file__).resolve().parents[3], arguments.write)
-    print('PASS: third-party maintenance tables and runtime version/date catalogs.')
+    print('PASS: third-party maintenance tables and runtime name, version and date catalogs.')
