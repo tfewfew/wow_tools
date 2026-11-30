@@ -472,12 +472,10 @@ end}, {__index=originalAddonAPI})
 for _, frame in ipairs(frames) do
     if frame.events.ADDON_LOADED then frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools") end
 end
-if TEST_THIRD_PARTY_DISABLED then
-    assert(not wowToolsCharacterInfoDB, "Disabled character module initialized its database")
-else
-    assert(characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
-        "Character data did not initialize its own empty database")
-end
+assert(characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
+    "Character data did not initialize its own empty database")
+assert((characterInfo.Preferences().recordingPaused == true) == (TEST_THIRD_PARTY_DISABLED == true),
+    "Character data did not honor the saved collection preference")
 assert(WoWTools and type(WoWTools.modules) == "table", "Addon namespace failed to initialize")
 for _, name in ipairs({"wowDetector", "fight_detector", "pet_tamer", "button_style", "ui_addons"}) do
     assert(type(WoWTools.modules[name]) == "table", "Missing module export " .. name)
@@ -1040,7 +1038,7 @@ local expectedCategories = {
     button_style="game_settings", inner_graphic_config="game_settings", ui_addons="game_settings", sound_control="game_settings",
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
     raynna_bestiary="third_party", prr="third_party",
-    pet_skills="information",
+    pet_skills="information", character_info="information",
 }
 assert(#WoWTools.settings.categories == 4, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
@@ -1251,7 +1249,8 @@ end
 assert(firstThirdPartyGroup.key == "third_party", "Plugin list must be the top third-party tab")
 assert(WoWTools.settings.pages.third_party and WoWTools.modules.third_party.BuildSettings,
     "Missing third-party settings interface")
-assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 8 or 6), "Wrong client plugin list")
+assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 7 or 5), "Wrong client plugin list")
+assert(not WoWTools.thirdPartyCatalog.character_info, "Character data is still in the third-party catalog")
 for _, row in ipairs(WoWTools.thirdParty.panel.rows) do
     local entry = row.entry
     local metadata = assert(WoWTools.thirdPartyCatalog[entry.key], "Missing plugin catalog entry")
@@ -1260,7 +1259,7 @@ for _, row in ipairs(WoWTools.thirdParty.panel.rows) do
     assert(row.label:GetText() == entry.label .. "  " .. metadata.version .. "  " .. metadata.updatedAt,
         "Plugin name must be followed by its version and update date")
 end
-if not TEST_THIRD_PARTY_DISABLED then
+do
     function CreateScrollBoxListLinearView()
         return {
             SetElementExtent=function(_, height) assert(height > 0) end,
@@ -1302,17 +1301,32 @@ if not TEST_THIRD_PARTY_DISABLED then
         instances={{name="副本", expires=12345978, progress=1, bosses=2, size=10}},
     }
     characterDB.auctionPrices[123] = {{at=12345678, price=420}}
-    local characterEntry
-    for _, entry in ipairs(WoWTools.thirdParty.entries) do
-        if entry.key == "character_info" then characterEntry = entry; break end
+    local settings = WoWTools.settings
+    local previous = settings.selected
+    settings.Open("pet_skills")
+    local tab = settings.tabs.character_info
+    assert(tab:IsVisible() and tab.Text:GetText() == "角色数据"
+        and tab.point[3] == settings.tabs.pet_skills.point[3] - 45, "Missing character data tab beside pet skills")
+    tab:GetScript("OnClick")(tab)
+    local viewport = settings.pages.character_info.frame
+    assert(settings.IsGroupShown("character_info") and viewport:IsVisible()
+        and not settings.pages.pet_skills:IsVisible(), "Character data was not shown within information display")
+    local embedded
+    for _, object in ipairs(widgets) do
+        if object.kind == "FontString" and object:GetText() == "角色数据" and object:IsVisible() then
+            local frame = object:GetParent()
+            if frame and frame:GetParent() and frame:GetParent():GetParent() == viewport then
+                embedded = frame
+                break
+            end
+        end
     end
-    assert(characterEntry and type(characterEntry.openSettings) == "function", "Missing character data launcher")
-    characterEntry.openSettings()
-    local characterWindow = characterInfo.GetWindow()
-    assert(characterWindow:IsShown() and characterWindow.TitleText:GetText() == "角色数据",
-        "The third-party launcher did not open its independent character data window")
-    assert(characterWindow:GetWidth() == 970 and characterWindow:GetHeight() == 540,
-        "Incorrect character data window dimensions")
+    assert(embedded and embedded:GetWidth() == 970 and embedded:GetHeight() == 540,
+        "Character data layout is missing from the settings canvas")
+    assert(not names.WoWToolsCharacterDataWindow, "Character data opened a separate window")
+    settings.Open("pet_skills")
+    SlashCmdList.WOWTOOLSCHARACTERDATA()
+    assert(settings.IsGroupShown("character_info") and embedded:IsVisible(), "Character data shortcut did not select the embedded tab")
     local function SectionButton(label)
         for _, object in ipairs(widgets) do
             if object.kind == "Button" and object.label and object.GetText and object:GetText() == label
@@ -1325,7 +1339,8 @@ if not TEST_THIRD_PARTY_DISABLED then
         local button = SectionButton(label)
         button:GetScript("OnClick")(button)
     end
-    characterWindow:Hide()
+    settings.Open(previous)
+    assert(not embedded:IsVisible(), "Character data remained visible after selecting another settings tab")
     characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil
 end
 PIGA, PIG = nil, nil

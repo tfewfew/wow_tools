@@ -265,17 +265,6 @@ local function BuildInfo(rows, state, refresh)
     end
 end
 
-local panel
-function module.BuildSettings(parent)
-    panel = CreateFrame("Frame", nil, parent)
-    panel:SetAllPoints(parent)
-    panel:SetScript("OnShow", function(frame)
-        frame:SetScript("OnShow", nil)
-        module.BuildCharacterView(frame)
-    end)
-    return panel
-end
-
 function module.BuildCharacterView(host)
     local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="", view="all", sort=0}
     local frame = CreateFrame("Frame", nil, host)
@@ -807,7 +796,6 @@ function module.BuildCharacterView(host)
     end)
     host:SetScript("OnShow", function() Reload(false) end)
     host:SetScript("OnHide", function() search:ClearFocus() end)
-    host.ShowOverview = function() SelectSection("总览") end
     host.ShowOptions = function() SelectSection("数据设置") end
     host.ShowOfflineBank = function()
         SelectSection("物品")
@@ -826,39 +814,23 @@ function module.BuildCharacterView(host)
     Reload(true)
 end
 
-local window
-function module.GetWindow()
-    if window then return window end
-    local frame = CreateFrame("Frame", "WoWToolsCharacterDataWindow", UIParent, "BackdropTemplate")
-    window = frame
-    style.Backdrop(frame, 0.5)
-    frame:SetSize(970, 540)
-    frame:SetPoint("CENTER", UIParent, "CENTER", 0, 60)
-    frame:SetFrameStrata("DIALOG")
-    frame:SetClampedToScreen(true)
-    frame:SetMovable(true)
-    frame:EnableMouse(true)
-    frame:RegisterForDrag("LeftButton")
-    frame:SetScript("OnDragStart", frame.StartMoving)
-    frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
-    frame:Hide()
-    UISpecialFrames[#UISpecialFrames + 1] = "WoWToolsCharacterDataWindow"
+local panel
+local panelWidth, panelHeight, tabGutter = 970, 540, 47
 
-    frame.TitleText = style.Font(frame)
-    frame.TitleText:SetPoint("TOP", 0, -3)
-    frame.TitleText:SetText("角色数据")
-    local close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-    close:SetSize(22, 22)
-    close:SetPoint("TOPRIGHT", -1, -1)
-    close:SetScript("OnClick", function() frame:Hide() end)
+local function BuildPanel(parent)
+    local frame = style.Frame(parent, 0.5)
+    frame:SetSize(panelWidth, panelHeight)
+    frame:SetPoint("TOPLEFT", tabGutter, 0)
+
+    local title = style.Font(frame)
+    title:SetPoint("TOP", 0, -3)
+    title:SetText("角色数据")
     local settings = CreateFrame("Button", nil, frame)
     settings:SetSize(20, 20)
-    settings:SetPoint("TOPRIGHT", -50, -1)
+    settings:SetPoint("TOPRIGHT", -12, -1)
     settings:SetNormalTexture(132054)
     settings:SetHighlightTexture(130718)
-    settings:SetScript("OnClick", function()
-        if panel and panel.ShowOptions then panel.ShowOptions() end
-    end)
+    settings:SetScript("OnClick", function() panel.ShowOptions() end)
 
     local content = style.Frame(frame, 0.5)
     content:SetPoint("TOPLEFT", 0, -22)
@@ -890,7 +862,8 @@ function module.GetWindow()
         ApplyTransparency(value)
         valueText:SetText(("%d%%"):format(value))
     end)
-    local host = module.BuildSettings(content)
+    local host = CreateFrame("Frame", nil, content)
+    host:SetAllPoints(content)
     host.OnPageChanged = function(activePage)
         local visible = activePage == "总览"
         slider:SetShown(visible)
@@ -898,33 +871,47 @@ function module.GetWindow()
         valueText:SetShown(visible)
     end
 
-    local elapsed = 0
-    frame:SetScript("OnShow", function(self)
-        local scale = math.min(1, (UIParent:GetWidth() - 64) / self:GetWidth(),
-            (UIParent:GetHeight() - 120) / self:GetHeight())
-        self:SetScale(math.max(0.1, scale))
-        if panel and panel.ShowOverview then panel.ShowOverview() end
+    module.BuildCharacterView(host)
+    return host
+end
+
+function module.BuildSettings(parent)
+    local viewport = CreateFrame("Frame", nil, parent)
+    viewport:SetAllPoints(parent)
+    local layout
+    local function Fit()
+        if not layout then return end
+        local scale = math.min(1, (viewport:GetWidth() - 16) / (panelWidth + tabGutter),
+            (viewport:GetHeight() - 16) / panelHeight)
+        layout:SetScale(math.max(0.01, scale))
+    end
+    viewport:SetScript("OnSizeChanged", Fit)
+    viewport:SetScript("OnShow", function()
+        if not layout then
+            layout = CreateFrame("Frame", nil, viewport)
+            layout:SetSize(panelWidth + tabGutter, panelHeight)
+            layout:SetPoint("TOPLEFT", 8, -8)
+            Fit()
+            panel = BuildPanel(layout)
+        else
+            Fit()
+        end
     end)
-    frame:SetScript("OnUpdate", function(_, delta)
-        elapsed = elapsed + delta
-        if elapsed >= 0.5 then elapsed = 0; module.RefreshSettings() end
-    end)
-    return frame
+    return viewport
 end
 
 function module.Show()
-    if module.IsActive() then module.GetWindow():Show() end
+    WoWTools.settings.Open("character_info")
 end
 
 SLASH_WOWTOOLSCHARACTERDATA1 = "/wtcharacters"
 SlashCmdList.WOWTOOLSCHARACTERDATA = module.Show
 SLASH_WOWTOOLSCHARACTERBANK1 = "/wtbank"
 SlashCmdList.WOWTOOLSCHARACTERBANK = function()
-    if not module.IsActive() then return end
     module.Show()
-    if panel and panel.ShowOfflineBank then panel.ShowOfflineBank() end
+    if panel then panel.ShowOfflineBank() end
 end
 
 function module.RefreshSettings()
-    if panel and panel:IsVisible() and panel.RefreshCharacterView then panel.RefreshCharacterView() end
+    if panel and panel:IsVisible() then panel.RefreshCharacterView() end
 end

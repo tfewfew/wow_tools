@@ -516,7 +516,7 @@ local function RequestSnapshots()
 end
 
 function module.PauseRecording(paused)
-    module.Preferences().recordingPaused = paused or nil
+    module.Preferences().recordingPaused = not not paused
     if paused then
         mailDraft, sentMail, pendingReceived, tradeDraft = nil, nil, nil, nil
     elseif inWorld then
@@ -659,8 +659,11 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
     if event == "ADDON_LOADED" then
         if addon ~= "wow_tools" then return end
         self:UnregisterEvent("ADDON_LOADED")
-        if not module.IsActive() then return end
-        Database()
+        local preferences = module.Preferences()
+        local oldSwitches = type(wowDetectorDB) == "table" and wowDetectorDB.thirdPartyAddons
+        if preferences.recordingPaused == nil and type(oldSwitches) == "table" and oldSwitches.character_info == false then
+            preferences.recordingPaused = true
+        end
         module.InstallInventoryTooltip()
         for name in pairs(handlers) do pcall(self.RegisterEvent, self, name) end
         for _, name in ipairs(module.client.recipeEvents) do

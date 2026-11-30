@@ -13,13 +13,14 @@
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
 | prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9779397) | 1.6.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-28 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16 | 正式包 9779397 提供采集和分解、材料搜索和专业面板熟练度区间。2026-11-28 移除本地添加的追踪配方旁熟练度文字 |
-| character_info | 角色数据 | wow_tools 独立实现，边框素材经用户确认授权采用 !Pig | 1.1.1 | 本仓库采集与界面代码，外观基准为本机 !Pig 11.30 / 11.401 | 2026-11-30 | 通过本服原生 API 采集并独立存档，由 wow_tools 注册界面入口 | 2026-11-30 核对本服 TOC、采集器和独立入口，移除 !Pig 运行时接管及加载依赖。内置边框 SHA-256 为 92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4 |
 
 ## 客户端资源包
 
 - **Clean Icons – Mechagnome Edition**。当前版本 `12.1.5.70688-V5-1`，2026-11-29 安装到 `_forever_\Interface\ICONS`。上游发布说明明确加入 Forever `1.60.1` 图标，已核对本机客户端 `1.60.1.71139` 和安装的 33,412 张 TGA 图标，游戏内显示待重启核对。[上游发布包](https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases/tag/12.1.5.70688-V5-1) · [锁定版本与 SHA-256](../../skills/wow-tools/scripts/clean-icons-release.json) · [安装与更新](../../README.md#第三方图标资源)
 
 ## 当前本地适配
+
+- 角色数据现为 wow_tools「信息展示」内置页。内置边框素材经用户确认授权采用 !Pig 11.30 / 11.401，SHA-256 为 `92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4`。
 
 - LS-06 减少拾取通知的同步开销。两服 TOC 加载的 `systems/forever/loot_item.lua` 先查合并目标，再检查物品过滤和可用数据，通过后才取弹窗。`core/toast.lua` 登录后分次预建最多四个可复用弹窗。`core/components/tooltip.lua` 核对完整链接后复用背包格位，格位失效时重新定位，未命中缓存在 `BAG_UPDATE_DELAYED` 清除。继续使用本服的背包范围、原生锚点与装备比较。
 
