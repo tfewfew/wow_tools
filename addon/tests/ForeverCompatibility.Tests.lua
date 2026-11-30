@@ -911,9 +911,6 @@ xpEvents.scripts.OnEvent(xpEvents, "PLAYER_LEVEL_UP", 61)
 C_Timer.After = originalAfter
 assert(levelRefresh, "Missing XP level-up refresh callback")
 levelRefresh()
-local experienceControl = assert(WoWTools.displayFonts.controls[1], "Missing experience font controls")
-assert(experienceControl.key == "experience" and experienceControl.percent.kind == "CheckButton"
-    and experienceControl.rested.kind == "CheckButton", "XP text options require independent checkboxes")
 local settingsWindow, settingsCanvas = WoWTools.settings.window, WoWTools.settings.canvas
 for _, texture in ipairs({settingsWindow.Bg, settingsWindow.InsetBg, settingsWindow.TitleBg, settingsCanvas.background}) do
     assert(texture.color and texture.color[1] == 32 / 255 and texture.color[2] == 32 / 255
@@ -953,6 +950,52 @@ for _, name in ipairs({"缓存与分配", "界面", "字体", "Lua"}) do
 end
 assert(hoverControl and framerateControl and hoverControl:GetParent() == framerateControl:GetParent(),
     "Chat item hover must share the UI interface tab")
+do
+    local keys = {xpPercent = true, restedXP = true, xpJourney = true}
+    local xpControls = {}
+    for _, frame in ipairs(frames) do
+        local key = frame.definition and frame.definition.key
+        if keys[key] then
+            assert(not xpControls[key] and frame:GetParent() == framerateControl:GetParent()
+                and frame.template == "UICheckButtonTemplate", "XP option must be a unique Interface checkbox " .. key)
+            xpControls[key] = frame
+        end
+    end
+    local percent = assert(xpControls.xpPercent, "Missing XP percent checkbox")
+    local rested = assert(xpControls.restedXP, "Missing rested XP checkbox")
+    local journey = assert(xpControls.xpJourney, "Missing XP journey checkbox")
+    uiTabs["界面"].scripts.OnClick(uiTabs["界面"])
+    assert(percent:GetChecked() and rested:GetChecked() and not journey:GetChecked(),
+        "XP checkboxes must reflect the existing account values and default journey to disabled")
+
+    local originalLevel = UnitLevel
+    function UnitLevel(unit)
+        assert(unit == "player", "XP journey must query the player level")
+        return 59
+    end
+    journey:SetChecked(true)
+    journey.scripts.OnClick(journey)
+    local progress = flavor == "titan" and "5275725/5516005(95.64%)" or "3875000/4084700(94.87%)"
+    assert(wowDetectorDB.displayFonts.showXPJourney and
+        xpText:GetText() == "100 / 1000-10.0%（12345-1234.5%）    " .. progress,
+        "XP journey must append the client-specific cumulative XP, with two decimal places")
+    percent:SetChecked(false)
+    percent.scripts.OnClick(percent)
+    rested:SetChecked(false)
+    rested.scripts.OnClick(rested)
+    assert(xpEvents.events.PLAYER_XP_UPDATE and xpText:GetText() == "100 / 1000    " .. progress,
+        "The journey checkbox must be independent of the other XP options")
+
+    UnitLevel = originalLevel
+    xpBar:SetBarText("100 / 1000")
+    local total = flavor == "titan" and "5516005" or "4084700"
+    assert(xpText:GetText() == "100 / 1000    " .. total .. "/" .. total .. "(100.00%)",
+        "XP past the level 60 goal must be capped at the goal")
+    journey:SetChecked(false)
+    journey.scripts.OnClick(journey)
+    assert(wowDetectorDB.displayFonts.showXPJourney == false and not xpEvents.events.PLAYER_XP_UPDATE
+        and xpText:GetText() == "100 / 1000", "Disabling the last XP option must restore native text")
+end
 assert(hoverControl.template == "UICheckButtonTemplate" and not hoverControl:GetChecked(),
     "Chat item hover must initially be optional")
 hoverControl:SetChecked(true)
