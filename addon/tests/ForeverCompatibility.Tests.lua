@@ -1078,6 +1078,13 @@ do
             end,
         }
     end
+    function CreateScrollBoxListGridView(stride, top, bottom, left, right, horizontalSpacing, verticalSpacing)
+        assert(stride == 11 and top >= 0 and bottom >= 0 and left >= 0 and right >= 0
+            and horizontalSpacing >= 0 and verticalSpacing >= 0, "Invalid inventory grid arguments")
+        local view = CreateScrollBoxListLinearView()
+        function view:SetElementSize(width, height) assert(width > 0 and height > 0) end
+        return view
+    end
     function CreateDataProvider() return {Insert=function() end} end
     ScrollUtil = ScrollUtil or {}
     function ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
@@ -1089,8 +1096,24 @@ do
         function scroll:ScrollToBegin() end
     end
     settings.Open("character_info")
-    assert(type(settings.pages.character_info.frame.RefreshCharacterView) == "function",
-        "Character information list was not built through its settings entry")
+    local characterPanel = settings.pages.character_info.frame
+    assert(type(characterPanel.RefreshCharacterView) == "function"
+        and type(characterPanel.ShowOfflineBank) == "function"
+        and type(SlashCmdList.WOWTOOLSCHARACTERBANK) == "function",
+        "Character information and offline bank UI contracts are missing")
+    local allItemsTab, bankTab
+    for _, candidate in ipairs(widgets) do
+        local parent = candidate:GetParent()
+        if candidate.kind == "Button" and parent and parent:GetParent() == characterPanel then
+            if candidate:GetText() == "所有物品" then allItemsTab = candidate end
+            if candidate:GetText() == "银行" then bankTab = candidate end
+        end
+    end
+    assert(allItemsTab and bankTab and allItemsTab.point[4] < bankTab.point[4],
+        "The all-items view must precede the bank view")
+    assert(type(characterInfo.CharacterKeys) == "function" and type(characterInfo.ManageCharacter) == "function"
+        and type(characterInfo.DeleteJournalDay) == "function" and type(characterInfo.PauseRecording) == "function",
+        "Character management and journal interfaces are missing")
     settings.Open(previous)
     assert(settings.tabs.pet_skills.Text:GetText() == "宠物技能", "Pet skills secondary tab is not labeled")
     local panel = settings.pages.pet_skills.frame

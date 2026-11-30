@@ -10,7 +10,7 @@ local trackedCooldowns = {
     [17187] = {name="奥金锭", profession="炼金术"},
     [18560] = {name="月布", profession="裁缝"},
 }
-local mailDraft, sentMail, tradeDraft
+local mailDraft, sentMail, pendingReceived, tradeDraft
 local sources = {"背包", "银行", "邮箱"}
 module.inventorySources = sources
 
@@ -104,6 +104,8 @@ local function CollectContainers(bags)
             if info then
                 local row = Item(info.itemID, info.hyperlink, info.stackCount)
                 if not row then return nil end
+                row.bag, row.slot = bag, slot
+                if Plain(info.isBound) and type(info.isBound) == "boolean" then row.bound = info.isBound end
                 rows[#rows + 1] = row
             end
         end
@@ -150,7 +152,16 @@ function collect.equipment(record)
     end
     SaveItems(record, "装备", items)
     local talents = Safe(module.client.Talents)
-    if talents then record.talents = talents; changed = true end
+    if talents then record.talents = talents end
+    if module.client.Glyphs then
+        local glyphs = Safe(module.client.Glyphs)
+        if glyphs then record.glyphs = glyphs end
+    end
+    if module.client.Runes then
+        local runes = Safe(module.client.Runes)
+        if runes then record.runes = runes end
+    end
+    changed = true
 end
 
 function collect.guildBank(record)
@@ -164,7 +175,10 @@ function collect.guildBank(record)
         if link then
             local _, count = GetGuildBankItemInfo(active, slot)
             local item = Item(nil, link, count)
-            if item then items[#items + 1] = item end
+            if item then
+                item.bag, item.slot = active, slot
+                items[#items + 1] = item
+            end
         end
     end
     record.guildBankTabs[active] = items
@@ -188,12 +202,14 @@ function collect.mail(record)
             local _, id, _, quantity, _, _, isCurrency = GetInboxItem(index, slot)
             local item = not isCurrency and Item(id, Safe(GetInboxItemLink, index, slot), quantity)
             if item then
-                item.cod = (Number(cod) or 0) > 0
+                item.cod, item.slot = (Number(cod) or 0) > 0, slot
                 items[#items + 1], attachments[#attachments + 1] = item, item
             end
         end
+        local remainingDays = Number(days)
         envelopes[#envelopes + 1] = {sender=Text(sender), subject=Text(subject), money=Number(money),
-            cod=Number(cod), days=Number(days), items=attachments}
+            cod=Number(cod), expires=remainingDays and Now() + math.floor(remainingDays * 86400),
+            items=attachments}
     end
     SaveItems(record, "邮箱", items, envelopes)
 end
@@ -216,27 +232,37 @@ local function CaptureMailDraft()
 end
 
 local function TrackSendMail(recipient, subject)
-    if not mailboxOpen or not Text(recipient) then return end
+    if not mailboxOpen or not Text(recipient) or module.Preferences().recordingPaused then return end
     sentMail = mailDraft or {items={}}
     sentMail.recipient, sentMail.subject, sentMail.at = recipient, Text(subject), Now()
 end
 
-local function TrackReceivedMail(index)
+local function TrackReceivedMail(index, slot, all, money)
     local record = Current()
-    local inbox = record and record.inventory and record.inventory["邮箱"]
-    local envelope = inbox and inbox.details and inbox.details[index]
-    if envelope and not envelope.taken then
-        envelope.taken = true
-        Append(record, "receivedMail", {at=Now(), sender=envelope.sender, subject=envelope.subject,
-            money=envelope.money, cod=envelope.cod, items=envelope.items})
+    if not record or not mailboxOpen or module.Preferences().recordingPaused then return end
+    local _, _, sender, subject, coins, cod = GetInboxHeaderInfo(index)
+    local envelope = {at=Now(), sender=Text(sender), subject=Text(subject), cod=Number(cod),
+        money=(all or money) and Number(coins), items={}}
+    if all or slot then
+        for attachment = slot or 1, slot or ATTACHMENTS_MAX_RECEIVE or 16 do
+            local _, id, _, count, _, _, currency = GetInboxItem(index, attachment)
+            local item = not currency and Item(id, Safe(GetInboxItemLink, index, attachment), count)
+            if item then envelope.items[#envelope.items + 1] = item end
+        end
+    end
+    if #envelope.items > 0 or (envelope.money or 0) > 0 then
+        pendingReceived = pendingReceived or {}
+        pendingReceived[#pendingReceived + 1] = envelope
     end
 end
 
 local function CaptureTrade()
-    local target = Text(Safe(UnitName, "NPC"))
-    if TradeFrameRecipientNameText then target = Text(TradeFrameRecipientNameText:GetText()) or target end
+    local recipient = Text(Safe(GetUnitName, "NPC", true)) or Text(Safe(UnitName, "NPC"))
+    local target = TradeFrameRecipientNameText and Text(TradeFrameRecipientNameText:GetText()) or recipient
     if not target then return end
-    tradeDraft = {at=Now(), partner=target, outgoing={}, incoming={},
+    tradeDraft = {at=Now(), partner=target, outgoing={}, incoming={}, location=Text(Safe(GetZoneText)),
+        level=Number(Safe(UnitLevel, "NPC")), class=Text(Safe(UnitClass, "NPC")),
+        recipient=recipient or target, guid=Text(Safe(UnitGUID, "NPC")),
         paid=Number(Safe(GetPlayerTradeMoney)), received=Number(Safe(GetTargetTradeMoney))}
     for slot = 1, MAX_TRADABLE_ITEMS or 6 do
         local _, _, outgoing = GetTradePlayerItemInfo(slot)
@@ -275,7 +301,7 @@ local function SaveCooldown(record, id, name, remaining, profession)
 end
 
 function collect.salt(record)
-    if not C_Container.GetItemCooldown then return end
+    if not C_Container or not C_Container.GetItemCooldown then return end
     local start, duration = C_Container.GetItemCooldown(15846)
     if Plain(start) and Plain(duration) and type(start) == "number" and type(duration) == "number" then
         local remaining = start + duration - GetTime()
@@ -344,14 +370,18 @@ function collect.instances(record)
             end
         end
     end
-    record.instances, changed = rows, true
+    record.instances, record.instancesAt, changed = rows, Now(), true
 end
 
 function collect.auctions(record)
     if not auctionOpen then return end
     local raw = Safe(C_AuctionHouse and C_AuctionHouse.GetOwnedAuctions)
-    if type(raw) ~= "table" then return end
     local rows = {}
+    if type(raw) ~= "table" then
+        local legacy = Safe(module.client.OwnedAuctions)
+        if legacy then record.auctions, changed = legacy, true end
+        return
+    end
     for _, auction in ipairs(raw) do
         local row = Item(auction.itemKey and auction.itemKey.itemID, auction.itemLink, auction.quantity)
         if row then
@@ -363,25 +393,46 @@ function collect.auctions(record)
     record.auctions, changed = rows, true
 end
 
-local function SamplePrice(key, commodity)
-    if not auctionOpen then return end
-    local api = C_AuctionHouse
-    local result = commodity and Safe(api.GetCommoditySearchResultInfo, key, 1)
-        or not commodity and key and Safe(api.GetItemSearchResultInfo, key, 1)
-    local id = Number(commodity and key or key and key.itemID)
-    if not id or type(result) ~= "table" then return end
-    local quantity = Number(result.quantity) or 1
-    local price = Number(result.unitPrice) or (Number(result.buyoutAmount) and result.buyoutAmount / math.max(1, quantity))
-    if not price or price <= 0 then return end
+local function SaveAuctionPrice(id, price, link)
+    if not Number(id) or not Number(price) or price <= 0 then return end
     local db, stamp = Database(), Now()
     db.auctionPrices[id] = db.auctionPrices[id] or {}
     local entries = db.auctionPrices[id]
     local last = entries[#entries]
     if not last or price ~= last.price or stamp - last.at >= 3600 then
-        entries[#entries + 1] = {at=stamp, price=math.floor(price), link=Text(result.itemLink)}
+        entries[#entries + 1] = {at=stamp, price=math.floor(price), link=Text(link)}
         if #entries > 100 then table.remove(entries, 1) end
         changed = true
     end
+end
+
+local function SamplePrice(key, commodity)
+    if not auctionOpen or not C_AuctionHouse or not Plain(key) then return end
+    local api = C_AuctionHouse
+    local id = Number(commodity and key or type(key) == "table" and key.itemID)
+    if not id then return end
+    local getCount = commodity and api.GetNumCommoditySearchResults or api.GetNumItemSearchResults
+    local getResult = commodity and api.GetCommoditySearchResultInfo or api.GetItemSearchResultInfo
+    local count = Number(Safe(getCount, key)) or 1
+    local best, link
+    for index = 1, count do
+        local result = Safe(getResult, key, index)
+        if type(result) == "table" then
+            local total = Number(result.buyoutAmount)
+            local price = Number(result.unitPrice) or total and total / math.max(1, Number(result.quantity) or 1)
+            if price and price > 0 and (not best or price < best) then
+                best, link = price, result.itemLink
+                if commodity then break end
+            end
+        end
+    end
+    SaveAuctionPrice(id, best, link)
+end
+
+local function SampleLegacyPrices()
+    if not auctionOpen or not module.client.AuctionPrices then return end
+    local prices = Safe(module.client.AuctionPrices)
+    for id, item in pairs(prices or {}) do SaveAuctionPrice(id, item.price, item.link) end
 end
 
 local function SampleToken()
@@ -410,7 +461,7 @@ end
 local function Flush()
     local work = pending
     pending, queued = {}, nil
-    if not inWorld then return end
+    if not inWorld or module.Preferences().recordingPaused then return end
     local record = Current() or SetIdentity()
     if not record then return end
     if work.identity then collect.identity(); record = Current() or record end
@@ -426,11 +477,43 @@ local function Queue(...)
     C_Timer.After(0, Flush)
 end
 
+local function RequestSnapshots()
+    Queue("identity", "bags", "equipment", "profile", "currency", "salt", "cooldowns")
+    Safe(RequestRaidInfo)
+    Safe(RequestTimePlayed)
+end
+
+function module.PauseRecording(paused)
+    module.Preferences().recordingPaused = paused or nil
+    if paused then
+        mailDraft, sentMail, pendingReceived, tradeDraft = nil, nil, nil, nil
+    elseif inWorld then
+        RequestSnapshots()
+    end
+end
+
+local function TradeNotice(trade, reason)
+    local prefs = module.Preferences()
+    if not prefs.tradeNotice or reason and prefs.tradeSuccessOnly then return end
+    if prefs.tradeSkipFriends and trade.guid and Safe(C_FriendList and C_FriendList.IsFriend, trade.guid) then return end
+    local text = reason and ("交易取消 · %s · %s"):format(trade.partner, reason)
+        or ("交易完成 · %s · 给出 %d 件 · 收到 %d 件"):format(trade.partner, #trade.outgoing, #trade.incoming)
+    local channel = prefs.tradeChannel
+    if channel == "WHISPER" or channel == "SAY"
+        or channel == "PARTY" and Safe(IsInGroup) or channel == "RAID" and Safe(IsInRaid) then
+        local send = C_ChatInfo and C_ChatInfo.SendChatMessage or SendChatMessage
+        Safe(send, text, channel, nil, channel == "WHISPER" and trade.recipient or nil)
+    elseif DEFAULT_CHAT_FRAME then
+        DEFAULT_CHAT_FRAME:AddMessage(text)
+    end
+end
+
 local handlers = {
     PLAYER_ENTERING_WORLD = function(_, initial, reload)
         inWorld = true
-        Queue("identity", "bags", "equipment", "profile", "currency", "salt", "cooldowns")
-        if initial or reload then Safe(RequestRaidInfo) end
+        if module.Preferences().recordingPaused then return end
+        if initial or reload or not currentKey then RequestSnapshots()
+        else Queue("identity", "bags", "equipment", "profile", "currency", "salt", "cooldowns") end
     end,
     PLAYER_LEAVING_WORLD = function() inWorld = false end,
     PLAYER_LOGOUT = function() Flush() end,
@@ -446,6 +529,8 @@ local handlers = {
     GUILDBANKBAGSLOTS_CHANGED = function() Queue("guildBank") end,
     PLAYER_EQUIPMENT_CHANGED = function() Queue("equipment") end,
     PLAYER_TALENT_UPDATE = function() Queue("equipment") end,
+    GLYPH_UPDATED = function() if module.client.Glyphs then Queue("equipment") end end,
+    RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)
         if unit == "player" and (trackedCooldowns[id] or module.client.IsCraftingOpen()) then
@@ -454,15 +539,34 @@ local handlers = {
     end,
     HEARTHSTONE_BOUND = function() Queue("profile") end,
     MAIL_SHOW = function() mailboxOpen = true end,
-    MAIL_CLOSED = function() mailboxOpen, mailDraft = false, nil end,
+    MAIL_CLOSED = function() mailboxOpen, mailDraft, pendingReceived = false, nil, nil end,
     MAIL_INBOX_UPDATE = function() if mailboxOpen then Queue("mail") end end,
-    MAIL_SEND_INFO_UPDATE = function() CaptureMailDraft() end,
+    MAIL_SEND_INFO_UPDATE = CaptureMailDraft,
+    SEND_MAIL_MONEY_CHANGED = CaptureMailDraft,
+    SEND_MAIL_COD_CHANGED = CaptureMailDraft,
     MAIL_SEND_SUCCESS = function()
         local record = Current()
         if record and sentMail then Append(record, "sentMail", sentMail); sentMail = nil end
     end,
-    MAIL_FAILED = function() sentMail = nil end,
-    TRADE_SHOW = function() tradeDraft = nil; CaptureTrade() end,
+    MAIL_SUCCESS = function()
+        local record = Current()
+        if record and pendingReceived and #pendingReceived > 0 then
+            local envelope = table.remove(pendingReceived, 1)
+            if Now() - envelope.at <= 10 then Append(record, "receivedMail", envelope) end
+        end
+    end,
+    MAIL_FAILED = function() sentMail, pendingReceived = nil, nil end,
+    TRADE_SHOW = function()
+        tradeDraft = nil
+        CaptureTrade()
+        local prefs = module.Preferences()
+        if prefs.openTradeBags and not Safe(InCombatLockdown) then Safe(OpenAllBags) end
+        if prefs.tradePartnerInfo and tradeDraft and DEFAULT_CHAT_FRAME then
+            local partner = tradeDraft.partner
+            local summary = ("%s  %s  %s"):format(partner, tradeDraft.class or "", tradeDraft.level or "")
+            DEFAULT_CHAT_FRAME:AddMessage(summary)
+        end
+    end,
     TRADE_ACCEPT_UPDATE = function() CaptureTrade() end,
     TRADE_PLAYER_ITEM_CHANGED = function() CaptureTrade() end,
     TRADE_TARGET_ITEM_CHANGED = function() CaptureTrade() end,
@@ -473,21 +577,38 @@ local handlers = {
     end,
     UI_INFO_MESSAGE = function(_, _, text)
         local record = Current()
-        if record and tradeDraft and text == ERR_TRADE_COMPLETE then Append(record, "trades", tradeDraft); tradeDraft = nil end
+        if not record or not tradeDraft or not Text(text) then return end
+        local trade = tradeDraft
+        if text == ERR_TRADE_COMPLETE then
+            tradeDraft = nil
+            TradeNotice(trade)
+            trade.at, trade.guid, trade.recipient = Now(), nil, nil
+            Append(record, "trades", trade)
+        elseif text == ERR_TRADE_CANCELLED then
+            tradeDraft = nil
+            TradeNotice(trade, text)
+        end
     end,
     PLAYER_MONEY = function() Queue("currency") end,
     CURRENCY_DISPLAY_UPDATE = function() Queue("currency") end,
     UPDATE_INSTANCE_INFO = function() Queue("instances") end,
-    AUCTION_HOUSE_SHOW = function() auctionOpen = true end,
+    AUCTION_HOUSE_SHOW = function() auctionOpen = true; Queue("auctions") end,
     AUCTION_HOUSE_CLOSED = function() auctionOpen = false end,
     AUCTION_OWNED_LIST_UPDATE = function() Queue("auctions") end,
+    OWNED_AUCTIONS_UPDATED = function() Queue("auctions") end,
+    AUCTION_ITEM_LIST_UPDATE = SampleLegacyPrices,
     COMMODITY_SEARCH_RESULTS_UPDATED = function(_, id) SamplePrice(id, true) end,
     ITEM_SEARCH_RESULTS_UPDATED = function(_, key) SamplePrice(key, false) end,
     TOKEN_MARKET_PRICE_UPDATED = SampleToken,
+    TOKEN_DISTRIBUTIONS_UPDATED = SampleToken,
     TIME_PLAYED_MSG = function(_, total, level)
         local record = Current()
         if record and Number(total) and Number(level) then record.played = {total, level}; changed = true end
     end,
+}
+local sessionEvents = {
+    PLAYER_ENTERING_WORLD=true, PLAYER_LEAVING_WORLD=true, BANKFRAME_OPENED=true, BANKFRAME_CLOSED=true,
+    MAIL_SHOW=true, MAIL_CLOSED=true, AUCTION_HOUSE_SHOW=true, AUCTION_HOUSE_CLOSED=true,
 }
 local events = CreateFrame("Frame")
 events:RegisterEvent("ADDON_LOADED")
@@ -506,10 +627,16 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
             end
         end
         if type(SendMail) == "function" then hooksecurefunc("SendMail", TrackSendMail) end
-        for _, name in ipairs({"TakeInboxItem", "TakeInboxMoney", "AutoLootMailItem"}) do
-            if type(_G[name]) == "function" then hooksecurefunc(name, TrackReceivedMail) end
+        if type(TakeInboxItem) == "function" then
+            hooksecurefunc("TakeInboxItem", function(index, slot) TrackReceivedMail(index, slot or 1) end)
         end
-    elseif handlers[event] then
+        if type(TakeInboxMoney) == "function" then
+            hooksecurefunc("TakeInboxMoney", function(index) TrackReceivedMail(index, nil, false, true) end)
+        end
+        if type(AutoLootMailItem) == "function" then
+            hooksecurefunc("AutoLootMailItem", function(index) TrackReceivedMail(index, nil, true) end)
+        end
+    elseif handlers[event] and (sessionEvents[event] or not module.Preferences().recordingPaused) then
         handlers[event](self, addon, ...)
     end
 end)
