@@ -60,91 +60,203 @@ function client.RecipeCooldowns(store)
     end
 end
 
-function client.Talents()
-    local api = C_SpecializationInfo
-    if not api or not api.GetSpecializationInfo or not api.GetTalentInfo then return nil end
-    local tabCount = GetNumTalentTabs or api.GetNumSpecializations
-    local talentCount = GetNumTalents or api.GetNumTalents
-    if not tabCount or not talentCount then return nil end
-    local tabs = {}
-    local group = api.GetActiveSpecGroup and api.GetActiveSpecGroup()
-    for index = 1, tabCount(false, false) or 0 do
-        local _, name, _, icon, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
-        if name then
-            local row = {name=name, icon=icon, spent=spent, entries={}}
-            for talent = 1, talentCount(index, false, false) or 0 do
-                local info = api.GetTalentInfo({specializationIndex=index, talentIndex=talent,
-                    isInspect=false, isPet=false, groupIndex=group})
-                if info and type(info.name) == "string" then
-                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank or 0, maximum=info.maxRank,
-                        tier=info.tier, column=info.column, icon=info.icon or info.iconID, spell=info.spellID}
-                end
-            end
-            tabs[#tabs + 1] = row
+
+local function ReadTalent(fn, ...)
+    if type(fn) ~= "function" then return end
+    local ok, value = pcall(fn, ...)
+    if ok and not (issecretvalue and issecretvalue(value)) then return value end
+end
+
+local function Glyphs(group)
+    if not GetGlyphSocketInfo then return end
+    local rows = {}
+    for slot = 1, NUM_GLYPH_SLOTS or 6 do
+        local ok, enabled, kind, _, spell, icon = pcall(GetGlyphSocketInfo, slot, group)
+        if ok and enabled and type(spell) == "number" and spell > 0 then
+            rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon}
         end
     end
-    return #tabs > 0 and tabs or nil
+    return rows
+end
+
+local function TalentTab(index, group)
+    local api = C_SpecializationInfo
+    local _, name, _, icon, spent, background
+    if GetTalentTabInfo then
+        _, name, _, icon, spent, background = GetTalentTabInfo(index, false, false, group)
+    elseif api and api.GetSpecializationInfo then
+        _, name, _, icon, _, _, spent, background = api.GetSpecializationInfo(index, false, false, nil, nil, group)
+    end
+    if not name then return end
+
+    local tab = {name=name, icon=icon, spent=spent or 0, background=background, entries={}}
+    local count = ReadTalent(GetNumTalents or api and api.GetNumTalents, index, false, false) or MAX_NUM_TALENTS or 40
+    for number = 1, count do
+        local info
+        if api and api.GetTalentInfo then
+            info = ReadTalent(api.GetTalentInfo, {specializationIndex=index, talentIndex=number,
+                isInspect=false, isPet=false, groupIndex=group})
+        end
+        local talent, texture, tier, column, rank, maxRank
+        if GetTalentInfo then
+            local ok, nameValue, iconValue, tierValue, columnValue, rankValue, maximum =
+                pcall(GetTalentInfo, index, number, false, false, group)
+            if ok then talent, texture, tier, column, rank, maxRank = nameValue, iconValue, tierValue, columnValue, rankValue, maximum end
+        end
+        if not talent and info then
+            talent, texture, tier, column, rank, maxRank =
+                info.name, info.icon, info.tier, info.column, info.rank, info.maxRank
+        end
+        if talent and type(tier) == "number" and tier > 0 and tier <= 15
+            and type(column) == "number" and column >= 1 and column <= 4 then
+            local link = ReadTalent(GetTalentLink, index, number, false, false, group)
+            local prerequisites = {}
+            if GetTalentPrereqs then
+                local result = {pcall(GetTalentPrereqs, index, number, false, false, group)}
+                if result[1] then
+                    for i = 2, #result, 3 do
+                        if type(result[i]) == "number" and result[i] > 0
+                            and type(result[i + 1]) == "number" and result[i + 1] > 0 then
+                            prerequisites[#prerequisites + 1] = {tier=result[i], column=result[i + 1]}
+                        end
+                    end
+                end
+            end
+            tab.entries[#tab.entries + 1] = {name=talent, icon=texture, tier=tier, column=column, rank=rank or 0,
+                maximum=maxRank, link=link, spell=info and info.spellID, prerequisites=prerequisites}
+        end
+    end
+    if #tab.entries > 0 then return tab end
+end
+
+local function ClassicTalentLoadouts()
+    local api = C_SpecializationInfo
+    local tabCount = ReadTalent(GetNumTalentTabs or api and api.GetNumSpecializations, false, false)
+    if type(tabCount) ~= "number" or tabCount <= 0 then return end
+    local groupCount = ReadTalent(GetNumTalentGroups or api and api.GetNumSpecGroups, false, false) or 1
+    local active = ReadTalent(GetActiveTalentGroup or api and api.GetActiveSpecGroup, false, false) or 1
+    local loadouts = {}
+    for group = 1, math.max(1, groupCount) do
+        local trees, spent = {}, 0
+        for index = 1, tabCount do
+            local tab = TalentTab(index, group)
+            if tab then
+                trees[#trees + 1] = tab
+                spent = spent + tab.spent
+            end
+        end
+        if #trees > 0 then
+            local points = ReadTalent(GetUnspentTalentPoints, false, false, group)
+            loadouts[#loadouts + 1] = {name=group == 1 and (TALENT_SPEC_PRIMARY or "主天赋")
+                or (TALENT_SPEC_SECONDARY or "副天赋"), active=group == active,
+                trees=trees, glyphs=Glyphs(group), available=type(points) == "number" and (spent + points) or nil}
+        end
+    end
+    if #loadouts > 0 then return loadouts end
 end
 
 
-function client.TraitTalents()
-    local api = C_Traits
-    local getConfig = C_ClassTalents and C_ClassTalents.GetActiveConfigID
-    if not getConfig or not api or not api.GetConfigInfo or not api.GetTreeNodes or not api.GetNodeInfo
-        or not api.GetEntryInfo or not api.GetDefinitionInfo then return nil end
-    local configID = getConfig()
-    local config = configID and api.GetConfigInfo(configID)
-    if not config or not config.treeIDs then return nil end
-    local groups, nodes, seen = {}, {}, {}
+local function TraitLoadout(api, configID, active)
+    local config = api.GetConfigInfo(configID)
+    if not config or not config.treeIDs then return end
+    local groups, nodes, seen, available, spent = {}, {}, {}, 0, 0
     for _, treeID in ipairs(config.treeIDs) do
-        local displays = api.GetGroupDisplayInfoByTreeID and api.GetGroupDisplayInfoByTreeID(treeID) or {}
+        local displays = ReadTalent(api.GetGroupDisplayInfoByTreeID, treeID) or {}
         local groupIDs = {}
         for _, display in ipairs(displays) do groupIDs[#groupIDs + 1] = display.groupID end
         local amounts = {}
-        if #groupIDs > 0 and api.GetGroupCurrencyInfo then
-            for _, group in ipairs(api.GetGroupCurrencyInfo(configID, groupIDs) or {}) do
-                local spent = 0
-                for _, currency in ipairs(group.currencyInfos or {}) do spent = spent + (currency.spent or 0) end
-                if group.traitNodeGroupID then amounts[group.traitNodeGroupID] = spent end
+        if #groupIDs > 0 then
+            for _, group in ipairs(ReadTalent(api.GetGroupCurrencyInfo, configID, groupIDs) or {}) do
+                local used, maximum = 0, 0
+                for _, currency in ipairs(group.currencyInfos or {}) do
+                    used = used + (currency.spent or 0)
+                    maximum = maximum + (currency.maxQuantity or (currency.quantity or 0) + (currency.spent or 0))
+                end
+                if group.traitNodeGroupID then
+                    amounts[group.traitNodeGroupID] = used
+                    spent, available = spent + used, available + maximum
+                end
             end
         end
-        table.sort(displays, function(a, b) return (a.orderIndex or 0) < (b.orderIndex or 0) end)
         for _, display in ipairs(displays) do
             if type(display.displayName) == "string" then
-                groups[#groups + 1] = {name=display.displayName, icon=display.icon, spent=amounts[display.groupID], entries={}}
+                groups[#groups + 1] = {id=display.groupID, name=display.displayName, icon=display.icon,
+                    spent=amounts[display.groupID], order=display.orderIndex or 0}
             end
         end
         for _, id in ipairs(api.GetTreeNodes(treeID) or {}) do
             local node = not seen[id] and api.GetNodeInfo(configID, id)
             seen[id] = true
             if node and node.isVisible ~= false and type(node.posX) == "number" and type(node.posY) == "number" then
-                local entryID = node.activeEntry and node.activeEntry.entryID or node.entryIDs and node.entryIDs[1]
-                local entry = entryID and api.GetEntryInfo(configID, entryID)
-                local definition = entry and entry.definitionID and api.GetDefinitionInfo(entry.definitionID)
-                if definition then
-                    local spell = definition.spellID
-                    local name = definition.overrideName or (spell and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell))
-                    if name then
-                        nodes[#nodes + 1] = {name=name, icon=definition.overrideIcon, spell=spell, rank=node.activeRank or 0,
-                            maximum=node.maxRanks, x=node.posX, y=node.posY, size=24}
+                local activeEntry = node.activeEntry and node.activeEntry.entryID
+                local choices, selected = {}, nil
+                for _, entryID in ipairs(node.entryIDs or {}) do
+                    local entry = api.GetEntryInfo(configID, entryID)
+                    local definition = entry and entry.definitionID and api.GetDefinitionInfo(entry.definitionID)
+                    if definition then
+                        local spell = definition.spellID
+                        local name = definition.overrideName or ReadTalent(C_Spell and C_Spell.GetSpellName, spell)
+                        if name then
+                            local option = {name=name, icon=definition.overrideIcon, spell=spell}
+                            choices[#choices + 1] = option
+                            if activeEntry == entryID then selected = option end
+                        end
+                    end
+                end
+                selected = selected or choices[1]
+                if selected then
+                    local edges = {}
+                    for _, edge in ipairs(node.visibleEdges or {}) do
+                        if edge.targetNode then edges[#edges + 1] = {target=edge.targetNode, active=edge.isActive == true} end
+                    end
+                    nodes[#nodes + 1] = {id=id, group=node.groupIDs and node.groupIDs[1], name=selected.name,
+                        icon=selected.icon, spell=selected.spell, rank=node.activeRank or 0, maximum=node.maxRanks,
+                        x=node.posX, y=node.posY, choices=#choices > 1 and choices or nil, edges=edges}
+                end
+            end
+        end
+    end
+    if #nodes == 0 then return end
+    table.sort(groups, function(a, b) return a.order < b.order end)
+    return {active=active, name=config.name, trees=groups, nodes=nodes, spent=spent,
+        available=available > 0 and available or nil}
+end
+
+local function TraitLoadouts()
+    local api = C_Traits
+    local talents = C_ClassTalents
+    if not talents or not api or not api.GetConfigInfo or not api.GetTreeNodes or not api.GetNodeInfo
+        or not api.GetEntryInfo or not api.GetDefinitionInfo then return end
+    local active = ReadTalent(talents.GetActiveConfigID)
+    if not active then return end
+
+    local current = ReadTalent(TraitLoadout, api, active, true)
+    if not current then return end
+    current.name = current.name or TALENT_SPEC_PRIMARY or "当前天赋"
+    local loadouts, seen = {current}, {[active]=true}
+    local specs = C_SpecializationInfo
+    local count = ReadTalent(GetNumSpecializations or specs and specs.GetNumSpecializations, false, false) or 0
+    local specLookup = GetSpecializationInfo or specs and specs.GetSpecializationInfo
+    for index = 1, count do
+        local specID = ReadTalent(specLookup, index, false, false)
+        if specID then
+            for _, id in ipairs(ReadTalent(talents.GetConfigIDsBySpecID, specID) or {}) do
+                if not seen[id] then
+                    seen[id] = true
+                    local saved = ReadTalent(TraitLoadout, api, id, false)
+                    if saved then
+                        saved.name = saved.name or ("天赋方案 " .. id)
+                        loadouts[#loadouts + 1] = saved
                     end
                 end
             end
         end
     end
-    if #nodes > 0 then return {groups=groups, nodes=nodes} end
+    return loadouts
 end
 
-function client.Glyphs()
-    if not GetGlyphSocketInfo then return nil end
-    local rows = {}
-    local group = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
-    group = group and group() or GetActiveTalentGroup and GetActiveTalentGroup()
-    for slot = 1, NUM_GLYPH_SLOTS or 6 do
-        local enabled, kind, _, spell, icon, id = GetGlyphSocketInfo(slot, group)
-        if enabled and spell then rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon, id=id} end
-    end
-    return rows
+function client.TalentLoadouts()
+    return TraitLoadouts() or ClassicTalentLoadouts()
 end
 
 function client.Runes()

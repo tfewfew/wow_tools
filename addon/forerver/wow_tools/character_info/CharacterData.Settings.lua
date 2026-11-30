@@ -8,8 +8,8 @@ local sections = {
 }
 local itemColumns = {{"物品名称", 204}, {"种类", 84}, {"型号", 110}, {"物品部位", 90},
     {"需求等级", 77}, {"物品等级", 77}, {"来源", 90}}
-local overviewColumns = {{"角色", 13}, {"等级", 6}, {"当前经验", 13}, {"双倍经验", 13},
-    {"金币", 11}, {"专业CD", 17}, {"所处位置", 14}, {"炉石绑定位置", 13}}
+local overviewColumns = {{"角色", 13}, {"等级", 5}, {"当前经验", 12}, {"双倍经验", 12},
+    {"金币", 9}, {"专业", 12}, {"专业CD", 14}, {"所处位置", 12}, {"炉石绑定位置", 11}}
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
@@ -93,7 +93,7 @@ local function ItemMetadata(query)
     end
     if name and C_Item.GetDetailedItemLevelInfo then level = C_Item.GetDetailedItemLevelInfo(query) or level end
     return {name=name, link=link, quality=quality, level=level, required=required, category=category,
-        model=model or slot, slot=slot, icon=icon}
+        model=model or slot, slot=slot, equipLocation=loc, class=class, icon=icon}
 end
 
 ItemName = function(item)
@@ -117,7 +117,8 @@ local function ItemRows(rows, role, selectedSource)
                 local count = item.count or 1
                 rows[#rows + 1] = {values={count > 1 and (name .. " ×" .. count) or name,
                     data.category, data.model, data.slot, data.required, data.level, item.cod and "邮箱（付款）" or source},
-                    id=item.id, link=data.link or item.link, icon=data.icon, quality=data.quality, source=source}
+                    id=item.id, link=data.link or item.link, icon=data.icon, quality=data.quality, source=source,
+                    metadata=data}
                 local entry = rows[#rows]
                 entry.detail = {slot=item.slot, count=count, link=entry.link, bound=item.bound,
                     bag=item.bag, source=source}
@@ -247,11 +248,16 @@ local function OverviewRows(rows)
             cooldowns[#cooldowns + 1] = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
         end
         local cooldownText = table.concat(cooldowns, "、")
+        local skills = {}
+        for _, skill in ipairs(module.ProfessionEntries(role.professions)) do
+            skills[#skills + 1] = skill.name
+        end
+        local professionText = table.concat(skills, "、")
         rows[#rows + 1] = {
-            values={DisplayName(role), role.level, xp, restedText, Amount(role.money), cooldownText,
+            values={DisplayName(role), role.level, xp, restedText, Amount(role.money), professionText, cooldownText,
                 role.location, role.bindLocation},
             detail={["等级"]=role.level, ["当前经验"]=xp, ["双倍经验"]=restedText, ["金币"]=Amount(role.money),
-                ["专业CD"]=cooldownText, ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
+                ["专业"]=professionText, ["专业CD"]=cooldownText, ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
         }
     end
 end
@@ -266,7 +272,7 @@ local function BuildInfo(rows, state, refresh)
 end
 
 function module.BuildCharacterView(host)
-    local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="", view="all", sort=0}
+    local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="", usable=false, view="all", sort=0}
     local frame = CreateFrame("Frame", nil, host)
     frame:SetPoint("TOPLEFT", host, "TOPLEFT", 0, 0)
     frame:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
@@ -277,14 +283,9 @@ function module.BuildCharacterView(host)
     local pendingItemInfo
 
     local function SelectMenu(label, x, y, width, setup)
-        local menu = CreateFrame("DropdownButton", nil, frame, "WowStyle1DropdownTemplate")
+        local menu = style.Dropdown(frame, label, setup)
         menu:SetPoint("TOPLEFT", frame, "TOPLEFT", x, y)
         menu:SetSize(width, 24)
-        menu:SetDefaultText(label)
-        menu:SetupMenu(function(_, root)
-            root:SetScrollMode(280)
-            setup(root)
-        end)
         return menu
     end
     local function Options(root, key, choices, refresh)
@@ -297,7 +298,7 @@ function module.BuildCharacterView(host)
         end
     end
     local function ResetFilters()
-        state.category, state.model, state.slot, state.itemSource = "", "", "", ""
+        state.category, state.model, state.slot, state.itemSource, state.usable = "", "", "", "", false
     end
 
     local function ClearSearch()
@@ -390,22 +391,25 @@ function module.BuildCharacterView(host)
         end)
     end)
     local function FilterMenu(title, x, key, column)
-        return SelectMenu(title, x, -31, 100, function(root)
+        return SelectMenu(title, x, -31, 94, function(root)
             local choices, seen = {{"",title}}, {}
             for _, row in ipairs(rows) do
                 local name = row.values[column]
                 if name then seen[name] = true end
             end
             for _, name in ipairs(SortedKeys(seen)) do choices[#choices + 1] = {name,name} end
-            Options(root, key, choices, function() Render(true) end)
+            Options(root, key, choices, function() Reload(true) end)
         end)
     end
-    local categoryMenu = FilterMenu("全部种类", 275, "category", 2)
-    local modelMenu = FilterMenu("全部型号", 385, "model", 3)
-    local slotMenu = FilterMenu("全部部位", 500, "slot", 4)
-    local sourceMenu = SelectMenu("全部来源", 165, -31, 100, function(root)
+    local categoryMenu = FilterMenu("全部种类", 241, "category", 2)
+    local modelMenu = FilterMenu("全部型号", 342, "model", 3)
+    local slotMenu = FilterMenu("全部部位", 443, "slot", 4)
+    local sourceMenu = SelectMenu("全部来源", 145, -31, 89, function(root)
         Options(root, "itemSource", {{"", "全部来源"}, {"银行", "银行"}, {"背包", "背包"}, {"邮箱", "邮箱"}},
-            function() Render(true) end)
+            function() Reload(true) end)
+    end)
+    local usabilityMenu = SelectMenu("全部物品", 545, -31, 112, function(root)
+        Options(root, "usable", {{false, "全部物品"}, {true, "我能用的"}}, function() Reload(true) end)
     end)
     local function Button(label, x, script)
         local button = style.Button(frame, label, script)
@@ -413,12 +417,12 @@ function module.BuildCharacterView(host)
         button:SetSize(110, 22)
         return button
     end
-    local clearFilters = Button("清除筛选", 617, function()
+    local clearFilters = Button("清除筛选", 668, function()
         ResetFilters()
         ClearSearch()
         Reload(true)
     end)
-    clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", 617, -31)
+    clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", 668, -31)
     clearFilters:SetSize(90, 22)
     local back = Button("返回上一级", 9, function() table.remove(trail); Reload(true) end)
     local deleteDay = Button(DELETE or "删除", 306, function()
@@ -609,6 +613,7 @@ function module.BuildCharacterView(host)
         local query = (search:GetText() or ""):match("^%s*(.-)%s*$"):lower()
         local filtered = {}
         local itemPage = columns == itemColumns
+        local playerLevel = itemPage and state.usable and UnitLevel and UnitLevel("player")
         for index, row in ipairs(rows) do
             local matches = query == "" or row.id and tostring(row.id) == query
             if not matches then
@@ -619,8 +624,13 @@ function module.BuildCharacterView(host)
             if matches and (not itemPage or ((state.category == "" or row.values[2] == state.category)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (state.itemSource == "" or row.source == state.itemSource))) then
-                row.index = index
-                filtered[#filtered + 1] = row
+                if itemPage and state.usable and row.usable == nil then
+                    row.usable = module.CanWearItem(row.metadata, row.link or row.id, playerLevel)
+                end
+                if not itemPage or not state.usable or row.usable then
+                    row.index = index
+                    filtered[#filtered + 1] = row
+                end
             end
         end
         if state.sort > 0 and not fixedOrder then table.sort(filtered, function(a, b)
@@ -708,7 +718,11 @@ function module.BuildCharacterView(host)
         end
         rows, state.note = {}, nil
         local inventoryPage = module.OpenInventoryPage(frame, isRoot and inventory and not shared and state.source or false,
-            role, {itemMetadata=ItemMetadata, showTalents=function() state.source = "天赋"; ResetView() end})
+            role, {
+                itemMetadata=ItemMetadata,
+                showTalents=function() state.source = "天赋"; ResetView() end,
+                hideTalents=function() state.source = "装备"; ResetView() end,
+            })
         local itemPage = isRoot and inventory and not inventoryPage
         local allItems = itemPage and not shared and state.source == "所有物品"
         useGrid = itemPage and not allItems
@@ -737,6 +751,8 @@ function module.BuildCharacterView(host)
         modelMenu:SetShown(allItems)
         slotMenu:SetShown(allItems)
         sourceMenu:SetShown(allItems)
+        usabilityMenu:SetShown(allItems)
+        usabilityMenu:SetDefaultText(state.usable and "我能用的" or "全部物品")
         clearFilters:SetShown(allItems)
         categoryMenu:SetDefaultText(state.category ~= "" and state.category or "全部种类")
         modelMenu:SetDefaultText(state.model ~= "" and state.model or "全部型号")
@@ -745,7 +761,7 @@ function module.BuildCharacterView(host)
         search:ClearAllPoints()
         search:SetShown(allItems)
         search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, -30)
-        search:SetWidth(147)
+        search:SetWidth(130)
         local modes = displayModes[state.section]
         modeMenu:SetShown(isRoot and modes ~= nil)
         modeMenu:ClearAllPoints()
