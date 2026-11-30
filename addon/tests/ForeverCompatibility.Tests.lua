@@ -1490,5 +1490,46 @@ assert(#registeredCategories == 1 and #addonCategories == 1, "Settings category 
 for _, name in ipairs({"WOWDETECTOR", "FIGHTDETECTOR", "WOWTOOLS"}) do
     assert(type(SlashCmdList[name]) == "function", "Missing slash-command interface " .. name)
 end
+if not TEST_THIRD_PARTY_DISABLED then
+    local recording
+    for _, frame in ipairs(frames) do
+        if frame.events.PLAYER_ENTERING_WORLD and frame.events.MAIL_INBOX_UPDATE
+            and frame.events.BANKFRAME_OPENED then
+            recording = frame
+            break
+        end
+    end
+    assert(recording, "Missing character data world-entry interface")
+    local qualifier = flavor == "forerver" and "霜" or "时光测试"
+    function UnitFullName(unit) assert(unit == "player"); return "采集测试", qualifier end
+    function UnitName() return secret end
+    function GetRealmName() return "" end
+    function GetNormalizedRealmName() return "" end
+    if flavor == "forerver" then
+        function RegionalUniqueNamesEnabled() return true end
+        Enum.GameRule = {HardcoreRuleset=10, PvPRuleset=213, RPRuleset=214}
+        C_GameRules = {IsGameRuleActive=function(rule) return rule == Enum.GameRule.PvPRuleset end}
+    end
+    local name, realm = WoWTools.GetCharacterIdentity()
+    local expectedName, expectedRealm = "采集测试", "时光测试"
+    if flavor == "forerver" then expectedName, expectedRealm = "采集测试 霜", "PvP" end
+    assert(name == expectedName and realm == expectedRealm, "Native player identity fallback failed")
+    recording.scripts.OnEvent(recording, "PLAYER_ENTERING_WORLD", true, false)
+    local characters = characterInfo.Database().characters
+    local key = expectedName .. "@" .. expectedRealm
+    assert(characterInfo.CurrentKey() == key and characters[key] and characters[key].level == 60,
+        "A missing GetRealmName value blocked the account character record")
+
+    if flavor == "forerver" then
+        qualifier = "雪"
+        recording.scripts.OnEvent(recording, "PLAYER_ENTERING_WORLD", true, false)
+        assert(characters[key] ~= characters["采集测试 雪@PvP"] and characters["采集测试 雪@PvP"],
+            "Regional names with different surnames share an account character record")
+    else
+        function GetRealmName() return "原有服务器" end
+        local legacyName, legacyRealm = WoWTools.GetCharacterIdentity()
+        assert(legacyName == expectedName and legacyRealm == "原有服务器", "The standard realm key changed")
+    end
+end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")
     .. " module exports, native templates and typed UI/API compatibility.")

@@ -177,13 +177,51 @@ local function CharacterSkills()
     end
     return Encode("primary"),Encode("secondary")
 end
+local function IdentityText(value)
+    return Readable(value) and type(value) == "string" and value ~= "?"
+        and value ~= UNKNOWNOBJECT and value:find("%S") and value or nil
+end
+local function NameFrom(api)
+    if type(api) ~= "function" then return end
+    local ok, name, qualifier = pcall(api, "player")
+    if ok then return IdentityText(name), IdentityText(qualifier) end
+end
+local function RegionalRealm()
+    local rules = Enum and Enum.GameRule
+    local isRuleActive = C_GameRules and C_GameRules.IsGameRuleActive
+    if not rules or type(isRuleActive) ~= "function" then return end
+    local hardcore = rules.HardcoreRuleset and Read(isRuleActive, rules.HardcoreRuleset)
+    local pvp = rules.PvPRuleset and Read(isRuleActive, rules.PvPRuleset)
+    local rp = rules.RPRuleset and Read(isRuleActive, rules.RPRuleset)
+    if hardcore then return "Hardcore" end
+    if pvp and rp then return "RP-PvP" end
+    if rp then return "RP" end
+    if pvp then return "PvP" end
+    if hardcore == false and pvp == false and rp == false then return "PvE" end
+end
+local function PlayerIdentity()
+    local name, qualifier = NameFrom(UnitFullName)
+    if not name then name, qualifier = NameFrom(UnitNameUnmodified) end
+    if not name then name, qualifier = NameFrom(UnitName) end
+
+    local realm = IdentityText(Read(GetRealmName))
+    if realm then return name, realm end
+    -- Regional names can return a surname in the second unit-name field.
+    -- Keep that surname as part of the name and use the native ruleset as its scope.
+    if Read(RegionalUniqueNamesEnabled) == true then
+        if not name then return end
+        return qualifier and (name .. " " .. qualifier) or name, RegionalRealm()
+    end
+    return name, qualifier or IdentityText(Read(GetNormalizedRealmName))
+end
 -- Cache only this login's valid live values. Disk records are not used as fresh data.
 local cached, sampling, leavingWorld, enteredSnapshotSaved
 if WoWTools then
+    WoWTools.GetCharacterIdentity = PlayerIdentity
     function WoWTools.GetCharacterSnapshot() return cached end
 end
 local function LogoutIdentity()
-    local name,realm=Read(UnitName,"player"),Read(GetRealmName)
+    local name,realm=PlayerIdentity()
     local hasName=type(name)=="string" and name~=""
     local hasRealm=type(realm)=="string" and realm~=""
     if hasName and hasRealm then return name,realm end
@@ -210,7 +248,7 @@ local function Sample(bags,skills,bind,forLogout)
     if not initialized or sampling then return end
     local name,realm
     if forLogout then name,realm=LogoutIdentity()
-    else name,realm=Read(UnitName,"player"),Read(GetRealmName) end
+    else name,realm=PlayerIdentity() end
     if type(name)~="string" or name=="" or type(realm)~="string" or realm=="" then return end
     if not cached or cached.name~=name or cached.realm~=realm then
         cached={name=name,realm=realm};enteredSnapshotSaved=false
