@@ -156,7 +156,7 @@ local function widget(name, parent, kind)
     function object:CloseMenu() self.menuClosed = true end
     local harmless = {
         "SetBackdrop", "SetBackdropColor", "SetBackdropBorderColor", "SetHitRectInsets", "SetFrameLevel", "SetScale", "SetButtonState", "LockHighlight", "UnlockHighlight", "SetClampedToScreen", "SetMovable", "EnableMouse",
-        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
+        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture",
         "ClearAllPoints", "SetFont", "SetAutoFocus",
         "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
         "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
@@ -465,10 +465,6 @@ for _, name in ipairs({"wowDetector", "fight_detector", "pet_tamer", "button_sty
     assert(type(WoWTools.modules[name]) == "table", "Missing module export " .. name)
 end
 assert(WoWTools.settings and type(WoWTools.settings.Open) == "function", "Missing settings interface")
-local characterInfo = assert(WoWTools.modules.character_info, "Missing character information module")
-assert(type(characterInfo.BuildSettings) == "function" and characterInfo.Database() == wowToolsCharacterInfoDB
-    and type(wowToolsCharacterInfoDB.characters) == "table" and not next(wowToolsCharacterInfoDB.characters),
-    "Character information must initialize its own empty account storage")
 assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
 if flavor == "forerver" then
@@ -1026,7 +1022,7 @@ local expectedCategories = {
     button_style="game_settings", inner_graphic_config="game_settings", ui_addons="game_settings", sound_control="game_settings",
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
     raynna_bestiary="third_party", prr="third_party",
-    pet_skills="information", character_info="information",
+    pet_skills="information",
 }
 assert(#WoWTools.settings.categories == 4, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
@@ -1068,53 +1064,6 @@ end
 do
     local settings = WoWTools.settings
     local previous = settings.selected
-    assert(settings.tabs.character_info.Text:GetText() == "角色信息", "Missing character information label")
-    ScrollBoxConstants = {RetainScrollPosition={}}
-    function CreateScrollBoxListLinearView()
-        return {
-            SetElementExtent=function(_, height) assert(height > 0) end,
-            SetElementInitializer=function(_, template, initialize)
-                assert(template == "Button" and type(initialize) == "function", "Invalid item row template")
-            end,
-        }
-    end
-    function CreateScrollBoxListGridView(stride, top, bottom, left, right, horizontalSpacing, verticalSpacing)
-        assert(stride == 11 and top >= 0 and bottom >= 0 and left >= 0 and right >= 0
-            and horizontalSpacing >= 0 and verticalSpacing >= 0, "Invalid inventory grid arguments")
-        local view = CreateScrollBoxListLinearView()
-        function view:SetElementSize(width, height) assert(width > 0 and height > 0) end
-        return view
-    end
-    function CreateDataProvider() return {Insert=function() end} end
-    ScrollUtil = ScrollUtil or {}
-    function ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
-        assert(scroll.template == "WowScrollBoxList" and bar.template == "MinimalScrollBar" and view.SetElementInitializer,
-            "Character information list has incompatible native scroll interfaces")
-        function scroll:SetDataProvider(provider, retain)
-            assert(provider.Insert and retain == ScrollBoxConstants.RetainScrollPosition)
-        end
-        function scroll:ScrollToBegin() end
-    end
-    settings.Open("character_info")
-    local characterPanel = settings.pages.character_info.frame
-    assert(type(characterPanel.RefreshCharacterView) == "function"
-        and type(characterPanel.ShowOfflineBank) == "function"
-        and type(SlashCmdList.WOWTOOLSCHARACTERBANK) == "function",
-        "Character information and offline bank UI contracts are missing")
-    local allItemsTab, bankTab
-    for _, candidate in ipairs(widgets) do
-        local parent = candidate:GetParent()
-        if candidate.kind == "Button" and parent and parent:GetParent() == characterPanel then
-            if candidate:GetText() == "所有物品" then allItemsTab = candidate end
-            if candidate:GetText() == "银行" then bankTab = candidate end
-        end
-    end
-    assert(allItemsTab and bankTab and allItemsTab.point[4] < bankTab.point[4],
-        "The all-items view must precede the bank view")
-    assert(type(characterInfo.CharacterKeys) == "function" and type(characterInfo.ManageCharacter) == "function"
-        and type(characterInfo.DeleteJournalDay) == "function" and type(characterInfo.PauseRecording) == "function",
-        "Character management and journal interfaces are missing")
-    settings.Open(previous)
     assert(settings.tabs.pet_skills.Text:GetText() == "宠物技能", "Pet skills secondary tab is not labeled")
     local panel = settings.pages.pet_skills.frame
     local function FindLabel(text, sameRow)
