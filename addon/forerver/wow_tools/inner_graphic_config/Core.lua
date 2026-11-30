@@ -1,5 +1,6 @@
 local ADDON = ...
 local minimumRenderScale, maximumRenderScale = GetMinRenderScale(), GetMaxRenderScale()
+local experienceText = WoWTools.experienceText
 local definitions = {
     {
         cvar = "ffxGlow",
@@ -105,6 +106,15 @@ local definitions = {
       description = "启用团队图形设置时使用的反射降采样档位，范围 0 至 4。数值越高，反射内部渲染分辨率越低，性能开销越小。" },
     { key = "frameratePosition", label = "帧率显示位置", action = true, defaultX = 0, defaultY = 180,
       description = "锨点固定为屏幕底部居中。X 控制左右偏移：正数向右，负数向左；Y 控制上下偏移：正数向上，负数向下。默认填入 X=0、Y=180。" },
+    { key = "xpPercent", label = "显示百分比",
+      isEnabled = experienceText.IsPercentEnabled, setEnabled = experienceText.SetPercentEnabled,
+      description = "在经验条文字后显示本级经验百分比。" },
+    { key = "restedXP", label = "显示剩余双倍经验",
+      isEnabled = experienceText.IsEnabled, setEnabled = experienceText.SetEnabled,
+      description = "在经验条文字后显示剩余双倍经验及其占本级升级所需经验的百分比。" },
+    { key = "xpJourney", label = "显示旅途终结",
+      isEnabled = experienceText.IsJourneyEnabled, setEnabled = experienceText.SetJourneyEnabled,
+      description = "在经验条文字后显示累计经验/升至 60 级所需总经验，百分比保留两位小数。" },
     { key = "chatItemHover", label = "聊天物品悬停显示详情",
       description = "鼠标移到聊天框的物品链接时显示完整物品属性、物品 ID、堆叠上限和卖店价（适用时）。不改变点击行为，按账号保存，勾选后立即生效。" },
     { key = "categoryCollapse", label = "分类右键全部收起", categoryCollapse = true,
@@ -222,7 +232,8 @@ local uiCategories = {
         FrameBufferCacheForceNoHeaps = true,
         worldPreloadHighResTextures = true,
     } },
-    { name = "界面", cvars = { frameratePosition = true, categoryCollapse = true, chatItemHover = true } },
+    { name = "界面", cvars = { frameratePosition = true, categoryCollapse = true, chatItemHover = true,
+        xpPercent = true, restedXP = true, xpJourney = true } },
     { name = "字体", cvars = {}, fonts = true },
     { name = "背包整合", cvars = {}, bags = true },
     { name = "Lua", cvars = {}, luaGC = true },
@@ -247,7 +258,9 @@ end
 local function Refresh(force)
     if force and WoWTools.luaGC then WoWTools.luaGC.Refresh() end
     for _, control in ipairs(controls) do
-        if control.definition.key == "chatItemHover" then
+        if control.definition.isEnabled then
+            control:SetChecked(control.definition.isEnabled())
+        elseif control.definition.key == "chatItemHover" then
             control:SetChecked(WoWTools.chatItemHover.IsEnabled())
         elseif control.definition.categoryCollapse then
             control:SetChecked(WoWTools.categoryCollapse.IsEnabled())
@@ -326,6 +339,11 @@ local function ApplyFrameratePosition(control)
 end
 
 local function Apply(control)
+    if control.definition.setEnabled then
+        control.definition.setEnabled(control:GetChecked() == true)
+        Refresh()
+        return
+    end
     if control.definition.key == "chatItemHover" then
         WoWTools.chatItemHover.SetEnabled(control:GetChecked())
         Refresh()

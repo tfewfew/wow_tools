@@ -2,6 +2,22 @@
 local module = {}
 WoWTools.experienceText = module
 
+-- Total column in GameTables/xp.txt (file 1391661), client 1.60.1.71139.
+-- https://wago.tools/api/casc/1391661?download&version=1.60.1.71139
+-- Each entry is the XP required to advance from that level to the next.
+local levelXP = {
+    400, 900, 1400, 2100, 2800, 3600, 4500, 5400, 6500, 7600, 8800, 10100, 11400, 12900, 14400,
+    16000, 17700, 19400, 21300, 23200, 25200, 27300, 29400, 31700, 34000, 36400, 38900, 41400,
+    44300, 47400, 50800, 54500, 58600, 62800, 67100, 71600, 76100, 80800, 85700, 90700, 95800,
+    101000, 106300, 111800, 117500, 123200, 129100, 135100, 141200, 147500, 153900, 160400,
+    167100, 173900, 180800, 187900, 195000, 202300, 209800,
+}
+local goalLevel = 60
+local cumulativeXP = {0}
+for level, required in ipairs(levelXP) do
+    cumulativeXP[level + 1] = cumulativeXP[level] + required
+end
+
 local bars = {}
 local events = CreateFrame("Frame")
 local refreshEvents = {
@@ -19,8 +35,13 @@ function module.IsPercentEnabled()
     return type(config) == "table" and config.showXPPercent == true
 end
 
+function module.IsJourneyEnabled()
+    local config = wowDetectorDB and wowDetectorDB.displayFonts
+    return type(config) == "table" and config.showXPJourney == true
+end
+
 local function IsActive()
-    return module.IsEnabled() or module.IsPercentEnabled()
+    return module.IsEnabled() or module.IsPercentEnabled() or module.IsJourneyEnabled()
 end
 
 local function RequiredXP()
@@ -47,13 +68,29 @@ local function RemainingXP(maximum)
     return text
 end
 
-local function CurrentXPPercent(maximum)
+local function CurrentXP(maximum)
     if not maximum or type(UnitXP) ~= "function" then return nil end
     local currentOK, current = pcall(UnitXP, "player")
     if not currentOK or (issecretvalue and issecretvalue(current)) then return nil end
     if type(current) ~= "number" or current ~= current or current < 0 or current >= math.huge
         or current > maximum then return nil end
-    return string.format("%.1f%%", current / maximum * 100)
+    return current
+end
+
+local function JourneyProgress(current)
+    if type(UnitLevel) ~= "function" then return nil end
+    local ok, level = pcall(UnitLevel, "player")
+    if not ok or (issecretvalue and issecretvalue(level)) then return nil end
+    if type(level) ~= "number" or level < 1 or level >= math.huge
+        or level ~= math.floor(level) then return nil end
+
+    local total = cumulativeXP[goalLevel]
+    local earned = total
+    if level < goalLevel then
+        if not current then return nil end
+        earned = cumulativeXP[level] + current
+    end
+    return string.format("%.0f/%.0f(%.2f%%)", earned, total, earned / total * 100)
 end
 
 local function AppendExperienceInfo(bar, nativeText)
@@ -63,11 +100,16 @@ local function AppendExperienceInfo(bar, nativeText)
     if type(nativeText) ~= "string" or nativeText == "" then return end
     local maximum = RequiredXP()
     local suffix = module.IsEnabled() and RemainingXP(maximum) or nil
-    local percent = module.IsPercentEnabled() and CurrentXPPercent(maximum) or nil
-    if suffix or percent then
+    local showPercent = module.IsPercentEnabled()
+    local showJourney = module.IsJourneyEnabled()
+    local current = (showPercent or showJourney) and CurrentXP(maximum) or nil
+    local percent = showPercent and current and string.format("%.1f%%", current / maximum * 100) or nil
+    local journey = showJourney and JourneyProgress(current) or nil
+    if suffix or percent or journey then
         local decoratedText = nativeText
         if percent then decoratedText = decoratedText .. "-" .. percent end
         if suffix then decoratedText = decoratedText .. "（" .. suffix .. "）" end
+        if journey then decoratedText = decoratedText .. "    " .. journey end
         record.decoratedText = decoratedText
         bar.OverlayFrame.Text:SetText(record.decoratedText)
     end
@@ -97,7 +139,6 @@ local function Refresh()
             end
             record.decoratedText = nil
         end
-        -- Titan skips UpdateCurrentText at maxBar == 0, so remove our own text first.
         bar:UpdateCurrentText()
         if IsActive() and not record.decoratedText then
             AppendExperienceInfo(bar, bar.OverlayFrame.Text:GetText())
@@ -128,6 +169,10 @@ end
 
 function module.SetPercentEnabled(enabled)
     return SetOption("showXPPercent", enabled)
+end
+
+function module.SetJourneyEnabled(enabled)
+    return SetOption("showXPJourney", enabled)
 end
 
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
