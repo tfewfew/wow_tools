@@ -192,6 +192,7 @@ local function widget(name, parent, kind)
     if kind == "Texture" then
         function object:SetTexture(value) self.texture = value end
         function object:GetTexture() return self.texture end
+        function object:SetAtlas(atlas) self.atlas = atlas end
         function object:SetDesaturated(value) self.desaturated = value end
         function object:SetTexCoord(...) self.coordinates = {...} end
         function object:GetTexCoord() return unpack(self.coordinates or {0, 1, 0, 1}) end
@@ -1351,6 +1352,15 @@ do
     function SearchBoxTemplate_OnTextChanged() end
     local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
     local originalClass, originalLevel, originalClassesAllowed = UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED
+    local originalTextureAPI = C_Texture
+    local rogueAtlases = {
+        ["talents-background-rogue-assassination"] = {},
+        ["talents-background-rogue-outlaw"] = {},
+        ["talents-background-rogue-subtlety"] = {},
+    }
+    if flavor == "forerver" then
+        C_Texture = {GetAtlasInfo=function(atlas) return rogueAtlases[atlas] end}
+    end
     function UnitClass(unit) assert(unit == "player"); return "德鲁伊", "DRUID", 11 end
     function UnitLevel(unit) if unit == "player" then return 8 end; return originalLevel(unit) end
     ITEM_CLASSES_ALLOWED = "职业：%s"
@@ -1395,16 +1405,18 @@ do
         cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
         inventory={["背包"]={at=12345678, items={{id=14365, count=1},{id=2310, count=1},{id=123, count=1},
             {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1},{id=128, count=1}}},
-            ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
+            ["装备"]={at=12345678, items={{id=123, count=1, slot=1},
+                {id=2310, count=1, slot=10}, {id=127, count=1, slot=16}}}},
         sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
         trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
-        talents={{name="制式天赋", spent=1, entries={{name="天赋", tier=1, column=1, rank=1, maximum=1}}}},
+        talents={{name="制式天赋", spent=1, background="RogueAssassination",
+            entries={{name="天赋", tier=1, column=1, rank=1, maximum=1}}}},
         instances={{name="副本", expires=12345978, progress=1, bosses=2, size=10}},
     }
     if flavor == "forerver" then
         characterDB.characters["fixture@realm"].talentLoadouts = {{
             name="当前", active=true,
-            trees={{id=1,name="奇袭"},{id=2,name="战斗"},{id=3,name="敏锐"}},
+            trees={{id=1,name="奇袭",order=0},{id=2,name="战斗",order=1},{id=3,name="敏锐",order=2}},
             nodes={{name="天赋一", group=1, x=20, y=20, rank=0},
                    {name="天赋二", group=2, x=30, y=20, rank=1},
                    {name="天赋三", group=3, x=40, y=20, rank=0}},
@@ -1487,17 +1499,51 @@ do
             wearButton:GetScript("OnClick")(wearButton)
             assert(wearButton.selected == false and #itemList.contractEntries == 8,
                 "Turning off the usability filter must clear selection and restore items")
-        elseif label == "天赋" and flavor == "forerver" then
+        elseif label == "装备" then
+            local itemButtons = {}
+            for _, object in ipairs(widgets) do
+                if object.kind == "Button" and object:IsVisible() and object.item and object.item.id then
+                    itemButtons[object.item.id] = object
+                end
+            end
+            local left = assert(itemButtons[123]).point
+            local right = assert(itemButtons[2310]).point
+            local weapon = assert(itemButtons[127]).point
+            assert(left[2] == 22 and left[3] == -60 and right[2] == 307 and right[3] == -60
+                and weapon[1] == "TOPLEFT" and weapon[3] == "BOTTOMLEFT" and weapon[4] == 122 and weapon[5] == 95,
+                "Equipment buttons must use the paper doll's left, right and weapon slot coordinates")
+            local head, hands = assert(VisibleText("item:123")), assert(VisibleText("item:2310"))
+            assert(head.point[1] == "RIGHT" and hands.point[1] == "RIGHT"
+                and head:GetParent():GetParent() == hands:GetParent():GetParent(),
+                "Equipment names must share a right bound in the details panel")
+            local level, slot
+            for _, object in ipairs(widgets) do
+                if object.kind == "FontString" and object:GetParent() == head:GetParent() then
+                    if object.justifyH == "RIGHT" then level = object end
+                    if object:GetText() == (HEADSLOT or "HeadSlot") then slot = object end
+                end
+            end
+            assert(level and level:GetText():match("^%d+$") and slot,
+                "Each equipment row must have separate labels for its slot, level and item")
+        elseif label == "天赋" then
             local displayed = {}
             for _, object in ipairs(widgets) do
-                if object.kind == "Texture" and object:IsVisible() then displayed[object:GetTexture() or false] = true end
+                if object.kind == "Texture" and object:IsVisible() then
+                    displayed[object.atlas or object:GetTexture() or false] = true
+                end
             end
-            assert(displayed[136936] and displayed[136940] and displayed[136944],
-                "Assassination, Combat and Subtlety did not get distinct backgrounds")
+            if flavor == "forerver" then
+                for atlas in pairs(rogueAtlases) do assert(displayed[atlas], "Missing native talent background " .. atlas) end
+            else
+                assert(displayed["Interface/TalentFrame/RogueAssassination-TopLeft"]
+                    and displayed["Interface/TalentFrame/RogueAssassination-BottomRight"],
+                    "Classic talents must use the background returned by the native specialization API")
+            end
         end
     end
     C_Item.GetItemInfo, C_Item.IsUsableItem, C_TooltipInfo = originalItemInfo, nil, originalTooltipInfo
     UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED = originalClass, originalLevel, originalClassesAllowed
+    C_Texture = originalTextureAPI
     settings.Open(previous)
     assert(not embedded:IsVisible(), "Character data remained visible after selecting another settings tab")
     characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil
