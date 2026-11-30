@@ -8,13 +8,6 @@ local backgrounds = {
     ROGUE={136936,136940,136944}, SHAMAN={136948,136952,136956}, WARLOCK={136965,136973,136969},
     WARRIOR={136981,136985,136989},
 }
-local traitBackgrounds = {
-    DEATHKNIGHT={"blood", "frost", "unholy"}, DRUID={"balance", "feral", "restoration"},
-    HUNTER={"beastmastery", "marksmanship", "survival"}, MAGE={"arcane", "fire", "frost"},
-    PALADIN={"holy", "protection", "retribution"}, PRIEST={"discipline", "holy", "shadow"},
-    ROGUE={"assassination", "outlaw", "subtlety"}, SHAMAN={"elemental", "enhancement", "restoration"},
-    WARLOCK={"affliction", "demonology", "destruction"}, WARRIOR={"arms", "fury", "protection"},
-}
 local tileNames = {"BottomLeft", "BottomRight", "TopLeft", "TopRight"}
 local classicOrigins = {20, 236, 444}
 local glyphRows = {
@@ -191,54 +184,6 @@ local function BackgroundForTree(classFile, index, treeCount)
     return images[index]
 end
 
-local function TalentBackgroundAtlas(classFile, index, treeCount)
-    local choices = traitBackgrounds[classFile]
-    if not choices then return end
-    if classFile == "DRUID" and treeCount == 4 then choices = {"balance", "feral", "guardian", "restoration"} end
-    local spec = choices[index]
-    local atlas = spec and ("talents-background-" .. classFile:lower() .. "-" .. spec)
-    if atlas and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas) then return atlas end
-end
-
-local function DrawTraitBackground(board, pool, index, atlas, fileID, left, right, height)
-    local tiles = pool[index]
-    if right <= left or height <= 0 then atlas, fileID = nil, nil end
-    if not tiles then
-        if not atlas and not fileID then return end
-        tiles = {}
-        for piece = 1, 5 do
-            local tile = board:CreateTexture(nil, "ARTWORK", nil, -2)
-            tiles[piece] = tile
-        end
-        pool[index] = tiles
-    end
-    local background = tiles[5]
-    background:SetShown(atlas ~= nil)
-    local width = right - left
-    if atlas then
-        background:SetAtlas(atlas)
-        background:ClearAllPoints()
-        background:SetPoint("TOPLEFT", board, "TOPLEFT", left, -43)
-        background:SetSize(width, height)
-    end
-    local showTiles = atlas == nil and fileID ~= nil
-    local mainWidth, mainHeight = width * 0.85, height * 0.86
-    for piece = 1, 4 do
-        local tile = tiles[piece]
-        tile:SetShown(showTiles)
-        if showTiles then
-            local isLeft = piece == 1 or piece == 3
-            local isTop = piece > 2
-            tile:ClearAllPoints()
-            tile:SetPoint("TOPLEFT", board, "TOPLEFT", left + (isLeft and 0 or mainWidth),
-                -43 - (isTop and 0 or mainHeight))
-            tile:SetSize(isLeft and mainWidth or (width - mainWidth), isTop and mainHeight or (height - mainHeight))
-            tile:SetTexCoord(0, isLeft and 1 or 0.6875, 0, isTop and 1 or 0.5859375)
-            tile:SetTexture(fileID + piece - 1)
-        end
-    end
-end
-
 local function DrawClassic(parent)
     local board = style.Frame(parent, 1)
     board:SetSize(640, 570)
@@ -308,7 +253,11 @@ local function DrawTraits(parent)
     board:SetPoint("TOPLEFT", 4, -30)
     board:SetPoint("BOTTOMRIGHT", -4, 4)
     local points = AddPointLabel(board)
-    local glyphs, edges, nodes, labels, art = {}, {}, {}, {}, {}
+    local glyphs, edges, nodes, labels = {}, {}, {}, {}
+    -- Forever's class atlas contains the backgrounds for all three trees.
+    local background = board:CreateTexture(nil, "ARTWORK", nil, -2)
+    background:SetPoint("TOPLEFT", board, "TOPLEFT", 5, -24)
+    background:Hide()
     return board, function(snapshot, role)
         local choices = snapshot.nodes
         local left, top, right, bottom, total = math.huge, math.huge, -math.huge, -math.huge, 0
@@ -319,6 +268,15 @@ local function DrawTraits(parent)
         end
         ShowPoints(points, snapshot.spent and snapshot.spent > 0 and snapshot.spent or total, snapshot.available)
         local runes = role.runes or {}
+        local classFile = ClassFile(role)
+        local atlas = classFile and ("talent-background-" .. classFile:lower())
+        if atlas and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas) then
+            background:SetAtlas(atlas, false)
+            background:SetPoint("BOTTOMRIGHT", board, "BOTTOMRIGHT", -5, #runes > 0 and 33 or 6)
+            background:Show()
+        else
+            background:Hide()
+        end
         local width, height = board:GetWidth(), board:GetHeight()
         local scale = math.min((width - 64) / math.max(1, right-left), (height - (#runes > 0 and 98 or 64)) / math.max(1, bottom-top))
         local xInset = (width - (right-left)*scale - 24) / 2
@@ -341,35 +299,15 @@ local function DrawTraits(parent)
             end
         end
         local trees = snapshot.trees or {}
-        local centers = {}
         for index, group in ipairs(trees) do
             local label = labels[index] or style.Font(board)
             labels[index] = label
             local bounds = group.id and headings[group.id]
             local x = bounds and (bounds.low + bounds.high) / 2 + 12 or (index-0.5) * width / #trees
-            centers[index] = {x=x, tree=index}
             label:ClearAllPoints()
             label:SetPoint("TOP", board, "TOPLEFT", x, -27)
             label:SetText(group.name .. " (" .. (group.spent or 0) .. ")")
             label:Show()
-        end
-        table.sort(centers, function(a, b) return a.x < b.x end)
-        local classFile = ClassFile(role)
-        local artHeight = height - (#runes > 0 and 76 or 50)
-        for index, center in ipairs(centers) do
-            local previous, following = centers[index - 1], centers[index + 1]
-            local startX = previous and (previous.x + center.x) / 2 + 2 or 5
-            local endX = following and (center.x + following.x) / 2 - 2 or width - 5
-            local tree = trees[center.tree]
-            local treeIndex = tree.order and tree.order + 1 or center.tree
-            local atlas = TalentBackgroundAtlas(classFile, treeIndex, #trees)
-            local fileID = BackgroundForTree(classFile, treeIndex, #trees)
-            DrawTraitBackground(board, art, center.tree, atlas, fileID, startX, endX, artHeight)
-        end
-        for index, tiles in pairs(art) do
-            if index > #trees then
-                for _, tile in ipairs(tiles) do tile:Hide() end
-            end
         end
         for index, rune in ipairs(runes) do
             local icon = glyphs[index] or IconButton(board, 22)

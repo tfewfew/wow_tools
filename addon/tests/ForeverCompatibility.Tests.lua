@@ -1415,7 +1415,9 @@ do
     local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
     local originalClass, originalLevel, originalClassesAllowed = UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED
     local originalTextureAPI = C_Texture
+    local rogueAtlas = "talent-background-rogue"
     local rogueAtlases = {
+        [rogueAtlas] = {},
         ["talents-background-rogue-assassination"] = {},
         ["talents-background-rogue-outlaw"] = {},
         ["talents-background-rogue-subtlety"] = {},
@@ -1603,7 +1605,12 @@ do
             if flavor == "forerver" then
                 assert(VisibleText("奇袭 (0)") and VisibleText("战斗 (0)") and VisibleText("敏锐 (0)"),
                     "Talent tree headings must render for snapshots containing connections")
-                for atlas in pairs(rogueAtlases) do assert(displayed[atlas], "Missing native talent background " .. atlas) end
+                assert(displayed[rogueAtlas], "Forever must use its native panoramic rogue talent background")
+                for atlas in pairs(rogueAtlases) do
+                    if atlas ~= rogueAtlas then
+                        assert(not displayed[atlas], "Mainline talent art must stay hidden on Forever: " .. atlas)
+                    end
+                end
             else
                 assert(displayed["Interface/TalentFrame/RogueAssassination-TopLeft"]
                     and displayed["Interface/TalentFrame/RogueAssassination-BottomRight"],
