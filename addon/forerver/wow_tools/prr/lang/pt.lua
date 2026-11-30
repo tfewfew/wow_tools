@@ -127,7 +127,7 @@ ns.Localization.Add("pt", [==[
             "gathering": "Coleta e esfolamento",
             "profession": "Janela de profissão",
             "window": "Janela de item",
-            "planner": "Planejador de criação",
+            "planner": "Leilão e planejador",
             "interface": "Interface",
             "language": "Idioma"
         },
@@ -202,6 +202,14 @@ ns.Localization.Add("pt", [==[
             "all": "Criaturas vivas e mortas",
             "dead": "Só cadáveres"
         },
+        "show_gathering_levels": {
+            "name": "Níveis de perícia",
+            "description": "Depois da profissão na dica de ervas, veios de minério e feras para esfolar: a perícia necessária e onde começam as faixas laranja, amarela, verde e cinza, como [90][115][140][190]."
+        },
+        "show_gathering_skill_up": {
+            "name": "Chance de subir",
+            "description": "A linha \"Chance de subir: 83%\" (\"Requer perícia N\" enquanto for baixa) na dica de ervas, veios de minério e feras para esfolar."
+        },
         "show_possible_loot": {
             "name": "Saque possível",
             "description": "O que a criatura ou o nó pode dar: cada item com sua chance pelos dados de saque do WoW Forever."
@@ -225,6 +233,17 @@ ns.Localization.Add("pt", [==[
         "gathering_history": {
             "name": "Saques guardados",
             "description": "Quantos dos últimos saques de cada criatura e nó contam para as suas chances. Os mais antigos são descartados."
+        },
+        "use_auctionator_prices": {
+            "name": "Preços do Auctionator",
+            "description": "Toda vez que o planejador abre, carrega os preços que o Auctionator salvou nas varreduras dele (um preço mais recente de uma varredura do PRR fica). Precisa do Auctionator; também é ligado pelo botão dele no planejador."
+        },
+        "delete_auction_prices": {
+            "name": "Preços do leilão",
+            "button": "Excluir",
+            "description": "Exclui todos os preços do leilão salvos pelas suas varreduras: o planejador fica sem preços até a próxima varredura.",
+            "confirm": "Excluir os preços do leilão salvos (%d itens)?",
+            "done": "Os preços do leilão salvos foram excluídos"
         },
         "gathering_reset": {
             "name": "Saque registrado",
@@ -254,6 +273,10 @@ ns.Localization.Add("pt", [==[
         "copy_link": {
             "name": "Ctrl+C copia um link do Wowhead",
             "description": "Sobre um ícone ou receita da janela de item: uma caixa com o link do Wowhead pronta para copiar."
+        },
+        "show_auction_panel": {
+            "name": "Painel da casa de leilões",
+            "description": "Um pequeno painel do PRR junto à casa de leilões: Verificar, Verificar faltantes, o progresso da verificação e a data da última."
         },
         "auction_cut": {
             "name": "Taxa da Casa de Leilões",
@@ -326,6 +349,7 @@ ns.Localization.Add("pt", [==[
         "stopped": "Parado: %d de %d itens verificados, preços encontrados: %d",
         "tab_prices": "Preços",
         "tab_planner": "Planejador",
+        "tab_trainers": "Instrutores",
         "skill": "Perícia",
         "include_yellow": "Incluir receitas amarelas",
         "include_yellow_hint": "Uma receita amarela nem sempre dá um ponto de perícia: o plano calcula quantas criações são necessárias em média",
@@ -398,12 +422,30 @@ ns.Localization.Add("pt", [==[
         "open_recipe_combat": "Em combate: a janela de profissão abre depois",
         "open_recipe_failed": "O jogo não conseguiu abrir a receita: abra a profissão e procure lá",
         "craft": "Criar",
+        "no_prices_title": "Ainda sem preços do leilão",
+        "no_prices_text": "O planejador escolhe as receitas mais baratas e calcula o custo pelos preços do leilão: o plano só é tão bom quanto os preços. Abra a casa de leilões e clique em Varrer no painel do PRR ao lado (ou na aba Preços): leva cerca de um minuto.\n\nOs preços mudam todo dia: faça a varredura antes de cada sessão de subir uma profissão.",
+        "no_prices_close": "OK",
+        "no_prices_auctionator": "Carregar do Auctionator (%d preços)",
+        "no_prices_auctionator_title": "Preços do Auctionator",
+        "no_prices_auctionator_hint": "Pega os preços que o Auctionator salvou nas varreduras dele para os itens do planejador (%d), com a data em que os viu. Uma varredura do PRR os atualiza depois.",
+        "auctionator_age_today": "Os mais recentes: hoje",
+        "auctionator_age_days": "Os mais recentes: há %d dias",
+        "auctionator_imported": "%d preços importados do Auctionator.",
+        "auctionator_auto_on": "A partir de agora o planejador carrega os preços do Auctionator toda vez que abre (para desligar: Opções > Leilão e planejador)",
+        "learn": "Aprender",
+        "learn_hint": "Clique para aprender a receita de %s",
+        "learn_combat": "Não é possível fazer isso em combate.",
+        "current_step": "Passo atual",
+        "current_step_crafts": "%d criações",
         "craft_started": "Criando %d x %s",
         "craft_no_reagents": "Reagentes insuficientes nas bolsas para esta receita",
         "craft_failed": "O jogo não conseguiu iniciar a criação: abra a profissão e crie lá",
         "craft_combat": "Em combate: crie depois",
         "craft_opening": "A janela de profissão está abrindo: pressione Criar de novo",
-        "craft_hint": "Cria o que a etapa precisa, tanto quanto as bolsas têm reagentes (não mais). Com a janela de profissão fechada o primeiro clique a abre, o próximo cria.",
+        "craft_hint": "Cria %d x %s",
+        "craft_limit": "Não mais do que os reagentes das bolsas permitem",
+        "craft_click_ready": "Clique para criar",
+        "craft_click_closed": "A janela de profissão está fechada:\no primeiro clique a abre, o segundo cria",
         "open_profession_hint": "Clique: abrir a profissão",
         "auto_replace_enchant": "Substituir encantamento automaticamente",
         "auto_replace_enchant_hint": "Encantar com o botão Criar do plano: o mesmo clique responde sim a \"Substituir o encantamento?\"; quando o jogo ainda pergunta (as próximas conjurações), o próximo clique em Criar responde. Cuidado com o equipamento que você está usando.",
@@ -411,11 +453,41 @@ ns.Localization.Add("pt", [==[
         "enchant_no_items": "Nenhum dos seus itens aceita este encantamento: arranje um item barato para esse espaço.",
         "enchant_started": "Encantando %d x %s em %s",
         "enchant_target": "Em: %s",
-        "enchant_target_hint": "Um clique encanta na hora. Clique direito: escolher outro item.",
-        "enchant_pick_first": "O primeiro clique abre a lista dos seus itens: o escolhido é lembrado.",
+        "enchant_target_hint": "Clique para encantá-lo\nClique direito para escolher outro item",
+        "enchant_pick_first": "Clique para escolher o item\nA escolha fica salva",
+        "enchant_loop_title": "Dica: encante um item sem encantamento",
+        "enchant_loop_hint": "Assim todos os lançamentos vão seguidos, sem \"Substituir encantamento?\" após cada um",
         "enchant_target_cleared": "O item do encantamento foi esquecido: o próximo clique pergunta de novo",
         "enchant_replace_click": "Substituir o encantamento: clique em Criar no plano mais uma vez (o jogo só aceita a resposta de um clique)",
         "enchant_replaced_continue": "O encantamento foi substituído. As conjurações em sequência pararam na pergunta: clique em Criar mais uma vez, o resto continua sem perguntas."
+    },
+    "auction_panel": {
+        "title": "Preços do leilão",
+        "collapse": "Recolher em um ícone",
+        "expand": "Clique para abrir o painel",
+        "never": "Ainda não verificado",
+        "position": "Posição do painel",
+        "positions": {
+            "above_left": "Acima à esquerda",
+            "above_right": "Acima à direita",
+            "below_left": "Abaixo à esquerda",
+            "below_right": "Abaixo à direita",
+            "left_top": "À esquerda, em cima",
+            "left_bottom": "À esquerda, embaixo",
+            "right_top": "À direita, em cima",
+            "right_bottom": "À direita, embaixo"
+        },
+        "unlock": "Destravar: arraste o painel",
+        "lock": "Travar aqui",
+        "hide": "Ocultar completamente",
+        "hidden": "O painel do leilão está desligado. Ligue-o de novo nas configurações do PRR, página \"%s\".",
+        "help": {
+            "title": "Para que serve a verificação?",
+            "what": "A verificação lê os preços da casa de leilões dos reagentes e dos itens criados de todas as profissões, numa passada rápida por toda a casa de leilões.",
+            "used": "O PRR usa esses preços nas dicas dos itens (preço no leilão, materiais de desencantamento, ervas, minério e couros), sob uma receita na janela da profissão (quanto custam os materiais e por quanto o resultado é vendido), na aba Preços do planejador (custo, venda e lucro) e no plano de evolução (o caminho mais barato e a lista de compras).",
+            "missing": "«Verificar faltantes» procura só os itens de que a casa de leilões ainda não deu resposta.",
+            "saved": "Os preços ficam guardados entre sessões com a data da verificação. Verifique de novo de vez em quando: o leilão muda."
+        }
     },
     "language": {
         "native_name": "Português"
@@ -430,6 +502,7 @@ ns.Localization.Add("pt", [==[
         "locked": "Aprende-se com %d",
         "gear_title": "Zonas de perícia da receita",
         "gear_hint": "Podem ser desligadas nas configurações, na página «%s». Clica para abri-la.",
+        "planner_title": "Planejador de criação",
         "planner_hint": "Planeja o jeito mais barato de evoluir a profissão: quais receitas criar em cada nível e quantas, os reagentes a comprar e o custo pelos preços de leilão. Clica para abrir o plano.",
         "materials": "Materiais:",
         "sale": "Venda:",
@@ -444,6 +517,42 @@ ns.Localization.Add("pt", [==[
         "possible": "Saque possível:",
         "own": "Seu saque:",
         "own_last": "Seu saque (últimos %d):"
+    },
+    "trainers": {
+        "trainer": "Instrutor",
+        "teaches": "Ensina",
+        "zone": "Zona",
+        "distance": "Distância",
+        "rank_75": "Aprendiz",
+        "rank_150": "Oficial",
+        "rank_225": "Especialista",
+        "rank_300": "Artesão",
+        "kind_book": "(vende o livro)",
+        "kind_quest": "(missão)",
+        "yards": "%d m",
+        "far": "outro continente",
+        "go_title": "Instrutor mais próximo",
+        "go_teaches": "Ensina: %s",
+        "go_none": "Nenhum instrutor para sua perícia e facção",
+        "go_click": "Clique para colocar um marcador no mapa (e uma seta do TomTom)",
+        "go_shift": "Shift-clique para abrir também o mapa",
+        "go_learn_hint": "Fale com o instrutor, e este botão aprenderá a receita",
+        "go_guess": "Estimativa: este instrutor pode não ensinar a receita",
+        "learn_title": "Aprender",
+        "learn_trainer": "Instrutor: %s",
+        "learn_cost": "Custo: %s",
+        "learn_click": "Clique para aprender",
+        "learn_requires": "Requer %s (%d)",
+        "learn_money": "Dinheiro insuficiente",
+        "learn_unavailable": "Você ainda não pode aprendê-la",
+        "faction_A": "Aliança",
+        "faction_H": "Horda",
+        "faction_both": "Todos",
+        "click_hint": "Clique num instrutor para colocar um marcador no mapa. Shift-clique abre também o mapa.",
+        "pin_put": "Marcador colocado: %s (%s).",
+        "arrow_put": "Marcador e seta do TomTom colocados: %s (%s).",
+        "pin_failed": "Não foi possível colocar o marcador: %s (%s), %.1f, %.1f.",
+        "none": "Nenhum instrutor conhecido para esta profissão"
     }
 }
 ]==])

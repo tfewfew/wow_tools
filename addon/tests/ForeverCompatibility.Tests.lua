@@ -58,6 +58,26 @@ local function widget(name, parent, kind)
     function object:ClearTextureSlice() self.sliceMargins=nil end
     function object:CreateFontString() return widget(nil, self, "FontString") end
     function object:GetParent() return self.mockParent end
+    function object:GetChildren()
+        local children = {}
+        for _, child in ipairs(widgets) do
+            if child.mockParent == self and child.kind ~= "FontString" and child.kind ~= "Texture" then
+                children[#children + 1] = child
+            end
+        end
+        return unpack(children)
+    end
+    function object:GetRegions()
+        local regions = {}
+        for _, region in ipairs(widgets) do
+            if region.mockParent == self and (region.kind == "FontString" or region.kind == "Texture") then
+                regions[#regions + 1] = region
+            end
+        end
+        return unpack(regions)
+    end
+    function object:GetObjectType() return self.kind end
+    function object:GetNumPoints() return self.point and 1 or 0 end
     function object:SetFrameStrata(value) self.strata = value end
     function object:GetFrameStrata()
         return self.strata or (self.mockParent and self.mockParent:GetFrameStrata()) or "MEDIUM"
@@ -128,6 +148,11 @@ local function widget(name, parent, kind)
         function object:SetTextInsets(...) self.textInsets = {...} end
     elseif kind == "ScrollFrame" then
         function object:UpdateScrollChildRect() self.scrollRectUpdated = true end
+        function object:GetVerticalScroll() return self.verticalScroll or 0 end
+        function object:SetVerticalScroll(value)
+            assert(type(value) == "number", "Vertical scroll expects a numeric offset")
+            self.verticalScroll = value
+        end
     end
     function object:GetScript(event) return self.scripts[event] end
     function object:SetEnabled(value) self.enabled = value end
@@ -487,7 +512,7 @@ if flavor == "forerver" then
     local bestiary, prr = WoWTools.raynnaBestiary, WoWTools.prr
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
-    assert(bestiary.sourceVersion == "2.4.8" and prr.sourceVersion == "1.6.0", "Adopted source versions differ")
+    assert(bestiary.sourceVersion == "2.4.8" and prr.sourceVersion == "1.8.0", "Adopted source versions differ")
     if TEST_THIRD_PARTY_DISABLED then
         assert(not bestiary.db and not bestiary.BuildBestiary and not RaynnaBestiaryAPI,
             "Disabled Bestiary initialized its runtime")
@@ -509,8 +534,19 @@ if flavor == "forerver" then
             "PRR tooltip component load order failed")
         local options = chatMock.options.WoWToolsPRR().args
         assert(options.gathering.args.recordGathering.type == "toggle"
-            and options.profession.args.showSkillZones.type == "toggle",
-            "PRR 1.6 options did not bind to the shared settings canvas")
+            and options.gathering.args.showGatheringLevels.type == "toggle"
+            and options.gathering.args.showGatheringSkillUp.type == "toggle"
+            and options.profession.args.showSkillZones.type == "toggle"
+            and options.planner.args.showAuctionPanel.type == "toggle"
+            and options.planner.args.useAuctionatorPrices.type == "toggle"
+            and options.planner.args.deleteAuctionPrices.type == "execute",
+            "PRR controls did not bind to the shared settings canvas")
+        assert(type(prr.Components.AuctionPanel.Place) == "function"
+            and type(prr.Dataflows.AuctionPrices.ImportAuctionator) == "function"
+            and type(prr.Dataflows.Trainers.List) == "function"
+            and prr.Database.ProfessionTrainers.Npcs[514].name == "Smith Argus"
+            and prr.Database.Trainers[11097].faction == "Alliance",
+            "PRR trainer and auction components or recipe-specific trainer data failed to load")
         assert(type(bestiary.AdvanceHoverLoot) == "function", "Bestiary progressive source interface did not load")
         assert(prr.GameData.RememberLearnedRecipe(2149)
             and prr.GameData.IsRecipeKnown(2149), "PRR learned recipe event data binding failed")
@@ -816,7 +852,7 @@ if flavor == "forerver" then
         local aboveYellow = prr.Dataflows.RecipeIndex.Get(10619)
         assert(prr.SkillRange.Zone(aboveYellow, 224).zone == "locked"
             and prr.SkillRange.Zone(aboveYellow, 225).zone ~= "locked",
-            "PRR 1.6 skill zones did not honor a verified above-yellow learning requirement")
+            "PRR skill zones did not honor a verified above-yellow learning requirement")
         local nativeTrainerRank = 150
         function GetTrainerServiceSkillReq(serviceIndex)
             assert(serviceIndex == 7, "PRR did not use the tooltip's trainer service index")

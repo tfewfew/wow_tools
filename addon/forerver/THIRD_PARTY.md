@@ -7,12 +7,12 @@
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.2（整合包） | 6b8e7466470cd2daf4c8c647eb8f97f141caafb6，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-11-17 官方 latest 仍为 1.60.1.2，manifest commit、整包 MD5 和 SHA256 与 SOURCE.json 一致，当前宿主、聊天及运行库适配继续适用 |
-| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.07 | 105214a4cc0f2d13a4c9deef57614f30cff79b33 | 2026-11-20 | LS-01、LS-02、LS-04、LS-05、LS-06 | 2026-11-20 核对 120105.06 到 120105.07 的源码差异，合并默认关闭的 Slug 字体渲染开关。宿主接入、客户端接口、拾取队列、弹窗预建及背包提示适配继续沿用 |
+| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-11-30 | LS-01、LS-02、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，沿用本服回调、原生背包提示和弹窗预建 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-11-30 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 2026-11-30 核对 Core、Minimap 及设置页的显隐链路，小地图图标改为默认隐藏 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9779397) | 1.6.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-28 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16 | 正式包 9779397 提供采集和分解、材料搜索和专业面板熟练度区间。2026-11-28 移除本地添加的追踪配方旁熟练度文字 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-30 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
 
 ## 客户端资源包
 
@@ -22,7 +22,7 @@
 
 - 角色数据现为 wow_tools「信息展示」内置页。内置边框素材经用户确认授权采用 !Pig 11.30 / 11.401，SHA-256 为 `92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4`。
 
-- LS-06 减少拾取通知的同步开销。两服 TOC 加载的 `systems/forever/loot_item.lua` 先查合并目标，再检查物品过滤和可用数据，通过后才取弹窗。`core/toast.lua` 登录后分次预建最多四个可复用弹窗。`core/components/tooltip.lua` 核对完整链接后复用背包格位，格位失效时重新定位，未命中缓存在 `BAG_UPDATE_DELAYED` 清除。继续使用本服的背包范围、原生锚点与装备比较。
+- LS-06 减少拾取通知的同步开销。两服 TOC 加载的 `systems/forever/loot_item.lua` 先查合并目标，再检查物品过滤和可用数据，通过后才取弹窗。`core/toast.lua` 登录后分次预建最多四个可复用弹窗。`core/components/tooltip.lua` 核对完整链接后复用背包格位，格位失效时重新定位，未命中缓存在 `BAG_UPDATE_DELAYED` 清除。继续使用本服的背包范围、原生锚点与装备比较。 120105.08 接入掷骰事件后继续在分配弹窗前完成过滤，普通拾取沿用完整链接合并。
 
 - BF-01 保留收编宿主接入。`bigfoot_channel/Bootstrap.lua`、`core.lua`、`frame.xml` 将命名空间、媒体、加载事件及 Ace 设置接入 wow_tools，账号配置为 `wowDetectorDB.bigfootChannel`。插件开关在加载时控制初始化，旧命令进入统一设置。当前安装基线仍需这些接入。
 - BF-02 保留频道及原配置接入。`ChannelFilter.lua`、`WorldChannel.lua`、`Copy.lua` 使用宿主设置，部署脚本直接迁移 BigFootChat 与 ChannelFilter 配置，验证后归档原独立目录和无限服 !!!Libs，复用宿主内嵌 Ace3。依据为 4502573、34e091f、a98c774。
@@ -52,9 +52,9 @@
 - PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3/LDB/DBIcon 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
 - PR-02 保留设置与迁移接入。Ace 设置以 WoWToolsPRR 嵌入统一页面，部署按账号直接迁移 PRRDB 并归档原目录，收编源码移除旧配置导入入口。依据为 7c38572、e3a1ac8。1.6.0 的新增选项由原版声明提供，由宿主 AceConfig 渲染。
 - PR-03 保留中文默认与补译。`prr/config/defaults.lua`、`core.lua`、`components/options_panel.lua`、`lang/en.lua`、`lang/zh.lua` 默认使用中文，首次将旧自动语言配置转为中文，保留用户明确指定的其他语言，中文优先列出并补齐标题。依据为收编后的 f09b9c4。
-- PR-05 增加已学配方标记。`prr/components/recipe_row.lua` 在配方主图标和图纸图标上使用与 Better Vendor UI 一致的去色覆盖及 136814 绿色勾，勾图四边内缩 4px，每次填充行时按当前角色的已学状态更新。`utilities/game_data.lua` 按本服 NEW_RECIPE_LEARNED 的 recipeID 记录本角色已学配方，`events/items.lua` 在学习、技能及法术变化和专业窗口读取后沿用可见窗口合并刷新。1.6.0 的 RecipeRow.Fill 仍无已学标记，材料搜索继续复用相同配方行。
+- PR-05 增加已学配方标记。`prr/components/recipe_row.lua` 在配方主图标和图纸图标上使用与 Better Vendor UI 一致的去色覆盖及 136814 绿色勾，勾图四边内缩 4px，每次填充行时按当前角色的已学状态更新。`utilities/game_data.lua` 按本服 NEW_RECIPE_LEARNED 的 recipeID 记录本角色已学配方，`events/items.lua` 在学习、技能及法术变化和专业窗口读取后沿用可见窗口合并刷新。1.8.0 吸收新学配方的事件记录，收编版复用同一记录入口并保留 ID 校验、原生事件及物品窗刷新。上游配方行仍未显示已学勾标。
 - PR-06 补齐缺失的专业学习等级。`database/recipe_details.lua` 由 `skills/wow-tools/scripts/build_prr_recipe_details.py` 从 MIT 的 LibProfessionDB 1.10.1 Forever 数据及 CC BY 4.0 的 Efficient Games 实测记录生成，固定发布包 SHA256、数据完整 commit 和输入文件指纹。2026-11-18 经 PR-09、PR-10、PR-11、PR-12 核对后，原 PRR 的 318 个缺项中 156 个采用无限服资料、162 个保留未知。`dataflows/recipe_index.lua` 在既有修正后补缺，显式用户修正及明确未知保持优先。原始上游包未含此数据接入。1.6.0 已吸收的具体数值及剩余覆盖见更新核对。
-- PR-07 显示配方学习地点。`utilities/recipe_sources.lua`、`components/recipe_row.lua`、`recipe_picker.lua` 与 `item_tooltip.lua` 复用 387 个配方与 142 位训练师的关联，行内摘要和悬停列表仅显示地点，已收录地图记录附百分比坐标。同一地点去重，摘要中的其他地点按处计数。位置按 NPC ID 缓存，缺少已收录位置时按 QuestieDB 的 zoneID 获取区域，仍缺失时显示“位置未收录”。PR-11 起运行时采用已核对的无限服观察与明确配方资料，缺失来源显示尚未收录。数据许可随模块附带，运行时采用离线表。2026-11-17 按用户要求调整为地点显示，并核对本服 C_Map.GetMapInfo / GetAreaInfo 与 QuestieDB 字段契约。
+- PR-07 显示配方学习地点。`utilities/recipe_sources.lua`、`components/recipe_row.lua`、`recipe_picker.lua` 与 `item_tooltip.lua` 复用 387 个配方与 142 位训练师的关联，行内摘要和悬停列表仅显示地点，已收录地图记录附百分比坐标。同一地点去重，摘要中的其他地点按处计数。位置按 NPC ID 缓存，缺少已收录位置时按 QuestieDB 的 zoneID 获取区域，仍缺失时显示“位置未收录”。PR-11 起运行时采用已核对的无限服观察与明确配方资料，缺失来源显示尚未收录。数据许可随模块附带，运行时采用离线表。2026-11-17 按用户要求调整为地点显示，并核对本服 C_Map.GetMapInfo / GetAreaInfo 与 QuestieDB 字段契约。 1.8.0 新增按专业、阶级和距离推断的训练师导航，原发布包没有逐配方教学关系。
 
 - PR-09 校正学习起始等级与变黄等级的冲突。生成器核对 2,523 个配方，使用 Efficient Games 的 06b4cc7b814c1cb16ff56b746181c2c62944fbc9 实测记录，以及 Forever 1.60.1.70938 的 SkillLineAbility 与 ItemSparse 指纹，逐条记录原有 78 项冲突的来源和处理结果。25 项采用实测学习要求，其中粗制磨刀石与重磨刀石分别由 75/125 修正为 40/100。37 项缺乏本服依据的经典旧世补值恢复未知。16 项经图纸要求、训练师或本服资料确认，允许学习时已进入黄色、绿色或灰色。原生黄色与灰色阈值按 CSV 逐项校验，显式用户/内置修正维持优先，生成的基础修正通过既有索引应用到物品提示、规划和原生制作页。输入 URL、SHA256、旧数据基线及逐条审查记录保存到 RECIPE-SOURCES.json，接口检查覆盖完整有效库与修正优先级。
 
@@ -100,3 +100,9 @@
 - Raynna’s Bestiary 2.4.8（9784268）的 LootSources.lua 和 ForeverSources.lua 增量构建索引及悬停掉落。加载调用接入宿主登录和来源窗刷新。官方 ItemsUI.lua、设置注册表和 Codex 迁移入口属于独立版界面，收编版沿用已有配置迁移。新版误弹通知修复位于独立版 VersionCheck.lua。比较两版 ReferenceMonster 和物品入口后，保留中文、剥皮独立数据与栏位、配方商人及主提示数据解析（RB-01 至 RB-03、RB-05 至 RB-08）。
 - PRR 1.6.0（9779397）的 PRR.toc、components/options_panel.lua 和 events/profession_window.lua 增加了采集、分解、材料查找与专业页区间，改用独立的原生设置注册。新控件转接宿主 AceConfig，保留账号保存、语言和加载开关。RecipeRow.Fill、ItemTooltip.Fill 及 Trainer Tooltip 后置入口保留已学标记、阵营地点、训练师实时门槛和现有制作页文本。分解、采集和制作页区间按本服加载顺序接入。
 - PRR 1.6.0 的 database/recipes.lua 吸收 95 条学习等级补值、89 条学习等级校准及 25 条黄灰阈值校准。同值覆盖从运行时生成表移除，原审查清单及逐项吸收记录在 RECIPE-SOURCES.json。按无限服 71139 的 SkillLineAbility 核对新增 6 条配方的黄灰阈值。皮革鞣制架按既有服务器热修，经证实高于黄色阈值的学习门槛按本服资料，显式用户修正保持优先。
+
+## 2026-11-30 正式版更新核对
+
+- ls_Toasts 120105.08 使用上游提交 `c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d`，发布包 SHA-256 为 `a82c792cd7b5cd393ce088230e4328747fd96745995c14bc5e056c5d8a249ea9`。两服原生 LootDocumentation 均声明 LOOT_ITEM_ROLL_WON 的物品链接、数量、掷骰类型和点数，按各服现有拾取入口接入。保留宿主设置、金币勿扰迁移、背包悬停及拾取性能适配。发布包的 LibSharedMedia 差异为注释，沿用宿主库。
+- PRR 1.8.0 发布包 9874805 的 SHA-256 和逐文件指纹见 SOURCE.json。核对原版 TOC、设置和语言声明，拍卖行扫描面板、采集提示开关、Auctionator 价格导入和价格清理接入宿主设置与账号数据。逐配方来源继续使用已核实的 387 个配方和 142 位训练师。上游独立的训练师名录记录专业可教阶级，用于地图和最近候选；两表使用各自的数据结构。
+- 1.8.0 的 events/items.lua 与 utilities/game_data.lua 吸收 PR-05 的新学配方即时记录，沿用一处实现并保留无限服的事件签名及已学标记。重新运行配方生成器，学习门槛与颜色数据的吸收清单仍为 95 条学习补值、89 条学习校准和 25 条阈值校准；保留其余学习路线、阵营地点、训练师提示、语言及修正优先级。新版 346 条不可学习标记未覆盖已有核实训练师的配方。

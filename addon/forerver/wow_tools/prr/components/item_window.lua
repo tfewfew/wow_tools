@@ -326,9 +326,10 @@ function ItemWindow.ApplySize()
         frame:SetSize(RecipesSize())
     else
         local width = ns.Components.PlannerWindow.Width()
+        local height = ns.Components.PlannerWindow.Height()
         resizeBounds.minWidth = width
-        resizeBounds.minHeight = Config.PLANNER_HEIGHT
-        frame:SetSize(width, Config.PLANNER_HEIGHT)
+        resizeBounds.minHeight = height
+        frame:SetSize(width, height)
     end
     if frame.resizeGrip then
         frame.resizeGrip:SetShown(IsRecipesTab())

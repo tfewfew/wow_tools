@@ -3,6 +3,7 @@ local E, L, C = addon.E, addon.L, addon.C
 
 -- Lua
 local _G = getfenv(0)
+local m_random = _G.math.random
 local next = _G.next
 local t_insert = _G.table.insert
 local t_sort = _G.table.sort
@@ -96,13 +97,37 @@ local MAT_SUBCLASS_IDS = {
 	[12] = true, -- Enchanting
 }
 
-local function Toast_SetUp(event, link, quantity)
+local ROLL_EVENT = "LOOT_ITEM_ROLL_WON"
+local CHAT_LOOT_EVENT = "CHAT_MSG_LOOT"
+local CHAT_LOOT_DELAY = 0.2
+local ROLL_TEMPLATE = "%s|A:lootroll-icon-%s:0:0:0:0|a"
+local rollTypes = {
+	[1] = "need",
+	[2] = "greed",
+	[3] = "disenchant",
+	[4] = "transmog",
+}
+
+local function Toast_SetUp(event, link, quantity, rollType, roll)
 	local sanitizedLink, originalLink, _, itemID = E:SanitizeLink(link)
+	if not originalLink then
+		return
+	end
+
+	if event == CHAT_LOOT_EVENT then
+		local rollToast = E:FindToast(ROLL_EVENT, "item_id", itemID)
+		local rollData = rollToast and rollToast._data
+		if rollData and rollData.rollQuantity == quantity and GetTime() - rollData.rollTime <= 2 * CHAT_LOOT_DELAY then
+			rollData.rollQuantity = nil
+			return
+		end
+	end
+
 	local toast, isQueued = E:FindToast(event, "link", sanitizedLink)
 	if not toast then
 		local settings = C.db.profile.types.loot_item
 		local filter = settings.filters[itemID]
-		if not originalLink or filter == false then
+		if filter == false then
 			return
 		end
 
@@ -155,6 +180,15 @@ local function Toast_SetUp(event, link, quantity)
 			end
 		end
 
+		if rollType then
+			title = L["YOU_WON"] or title
+			local rollIcon = rollTypes[rollType]
+			if rollIcon and roll then
+				toast.IconText3:SetFormattedText(ROLL_TEMPLATE, roll, rollIcon)
+				toast.IconText3BG:Show()
+			end
+		end
+
 		if not toast.IconHL.isHidden then
 			toast.IconHL:SetShown(isQuestItem)
 		end
@@ -196,6 +230,11 @@ local function Toast_SetUp(event, link, quantity)
 			toast.AnimOut:Play()
 		end
 	end
+
+	if event == ROLL_EVENT then
+		toast._data.rollQuantity = quantity
+		toast._data.rollTime = GetTime()
+	end
 end
 
 local function CHAT_MSG_LOOT(message, _, _, _, _, _, _, _, _, _, _, guid)
@@ -224,7 +263,17 @@ local function CHAT_MSG_LOOT(message, _, _, _, _, _, _, _, _, _, _, guid)
 		return
 	end
 
-	Toast_SetUp("CHAT_MSG_LOOT", link, tonumber(quantity) or 0)
+	-- Give the native roll event priority over the matching chat message.
+	local count = tonumber(quantity) or 0
+	C_Timer.After(CHAT_LOOT_DELAY, function()
+		if C.db.profile.types.loot_item.enabled then
+			Toast_SetUp(CHAT_LOOT_EVENT, link, count)
+		end
+	end)
+end
+
+local function LOOT_ITEM_ROLL_WON(link, quantity, rollType, roll)
+	Toast_SetUp(ROLL_EVENT, link, quantity, rollType, roll)
 end
 
 local newID
@@ -345,7 +394,8 @@ local function Enable()
 	updatePatterns()
 
 	if C.db.profile.types.loot_item.enabled then
-		E:RegisterEvent("CHAT_MSG_LOOT", CHAT_MSG_LOOT)
+		E:RegisterEvent(CHAT_LOOT_EVENT, CHAT_MSG_LOOT)
+		E:RegisterEvent(ROLL_EVENT, LOOT_ITEM_ROLL_WON)
 		E:RegisterEvent("PLAYER_ENTERING_WORLD", delayedUpdatePatterns)
 
 		updateFilterOptions()
@@ -353,7 +403,8 @@ local function Enable()
 end
 
 local function Disable()
-	E:UnregisterEvent("CHAT_MSG_LOOT", CHAT_MSG_LOOT)
+	E:UnregisterEvent(CHAT_LOOT_EVENT, CHAT_MSG_LOOT)
+	E:UnregisterEvent(ROLL_EVENT, LOOT_ITEM_ROLL_WON)
 	E:UnregisterEvent("PLAYER_ENTERING_WORLD", delayedUpdatePatterns)
 end
 
@@ -382,10 +433,10 @@ local function Test()
 		Toast_SetUp("COMMON_LOOT_TEST", link, 1)
 	end
 
-	-- rare, Arcanite Reaper
+	-- roll, Arcanite Reaper
 	_, link = C_Item.GetItemInfo(12784)
 	if link then
-		Toast_SetUp("COMMON_LOOT_TEST", link, 1)
+		Toast_SetUp("COMMON_LOOT_TEST", link, 1, m_random(1, 4), m_random(1, 100))
 	end
 
 	-- legendary, Atiesh, Greatstaff of the Guardian

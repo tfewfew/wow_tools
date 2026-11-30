@@ -738,7 +738,7 @@ def main():
     write_utf8(target / 'LICENSE-ProfessionDB.txt', archive.read('ProfessionDB/LICENSE').decode('utf8').rstrip() + '\n')
     write_utf8(target / 'LICENSE-EfficientGames.txt', (args.forever_data / 'LICENSE').read_text(encoding='utf8').rstrip() + '\n')
     provenance = {
-        'updatedAt': '2026-11-27',
+        'updatedAt': '2026-11-30',
         'prrUpstreamMerge': {
             'auditBaselineCommit': PRR_AUDIT_BASELINE,
             'adoptedVersion': adopted_source['version'],

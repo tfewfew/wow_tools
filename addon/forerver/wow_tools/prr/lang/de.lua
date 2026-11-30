@@ -127,7 +127,7 @@ ns.Localization.Add("de", [==[
             "gathering": "Sammeln & Kürschnerei",
             "profession": "Berufsfenster",
             "window": "Gegenstandsfenster",
-            "planner": "Handwerksplaner",
+            "planner": "Auktionshaus & Planer",
             "interface": "Interface",
             "language": "Sprache"
         },
@@ -202,6 +202,14 @@ ns.Localization.Add("de", [==[
             "all": "Lebenden und toten Kreaturen",
             "dead": "Nur Leichen"
         },
+        "show_gathering_levels": {
+            "name": "Fertigkeitsstufen",
+            "description": "Nach dem Beruf im Tooltip von Kräutern, Erzvorkommen und Tieren zum Häuten: die benötigte Fertigkeit und wo die orangen, gelben, grünen und grauen Bereiche beginnen, etwa [90][115][140][190]."
+        },
+        "show_gathering_skill_up": {
+            "name": "Skill-Chance",
+            "description": "Die Zeile „Skill-Chance: 83%“ („Benötigt Fertigkeit N“, solange sie zu niedrig ist) im Tooltip von Kräutern, Erzvorkommen und Tieren zum Häuten."
+        },
         "show_possible_loot": {
             "name": "Mögliche Beute",
             "description": "Was die Kreatur oder das Vorkommen geben kann: jeder Gegenstand mit seiner Dropchance aus den Beutedaten von WoW Forever."
@@ -225,6 +233,17 @@ ns.Localization.Add("de", [==[
         "gathering_history": {
             "name": "Gespeicherte Plünderungen",
             "description": "Wie viele der letzten Plünderungen jeder Kreatur und jedes Vorkommens deine Chancen zählen. Ältere werden verworfen."
+        },
+        "use_auctionator_prices": {
+            "name": "Preise aus Auctionator",
+            "description": "Bei jedem Öffnen des Planers werden die Preise geladen, die Auctionator bei seinen Scans gespeichert hat (ein neuerer Preis eines PRR-Scans bleibt). Benötigt Auctionator; wird auch über seine Schaltfläche im Planer eingeschaltet."
+        },
+        "delete_auction_prices": {
+            "name": "Auktionspreise",
+            "button": "Löschen",
+            "description": "Löscht alle von deinen Scans gespeicherten Auktionspreise: der Planer zeigt bis zum nächsten Scan keine Preise.",
+            "confirm": "Gespeicherte Auktionspreise löschen (%d Gegenstände)?",
+            "done": "Die gespeicherten Auktionspreise sind gelöscht"
         },
         "gathering_reset": {
             "name": "Aufgezeichnete Beute",
@@ -254,6 +273,10 @@ ns.Localization.Add("de", [==[
         "copy_link": {
             "name": "Strg+C kopiert einen Wowhead-Link",
             "description": "Über einem Symbol oder Rezept im Gegenstandsfenster: ein Feld mit dem Wowhead-Link zum Kopieren."
+        },
+        "show_auction_panel": {
+            "name": "Auktionshaus-Fenster",
+            "description": "Ein kleines PRR-Fenster am Auktionshaus: Scannen, Fehlende scannen, der Fortschritt des Scans und das Datum des letzten."
         },
         "auction_cut": {
             "name": "Gebühr des Auktionshauses",
@@ -326,6 +349,7 @@ ns.Localization.Add("de", [==[
         "stopped": "Gestoppt: %d von %d Gegenständen geprüft, gefundene Preise: %d",
         "tab_prices": "Preise",
         "tab_planner": "Planer",
+        "tab_trainers": "Lehrer",
         "skill": "Fertigkeit",
         "include_yellow": "Gelbe Rezepte einbeziehen",
         "include_yellow_hint": "Ein gelbes Rezept gibt nicht immer einen Fertigkeitspunkt: der Plan rechnet, wie viele Herstellungen es im Schnitt braucht",
@@ -398,12 +422,30 @@ ns.Localization.Add("de", [==[
         "open_recipe_combat": "Im Kampf: das Berufsfenster öffnet sich danach",
         "open_recipe_failed": "Das Spiel konnte das Rezept nicht öffnen: öffne den Beruf und suche es dort",
         "craft": "Erstellen",
+        "no_prices_title": "Noch keine Auktionspreise",
+        "no_prices_text": "Der Planer wählt die günstigsten Rezepte und berechnet die Kosten nach Auktionspreisen: der Plan ist nur so gut wie die Preise. Öffne das Auktionshaus und klicke auf dem PRR-Fenster daneben (oder im Tab „Preise“) auf Scannen – das dauert etwa eine Minute.\n\nPreise ändern sich täglich: scanne vor jeder Sitzung, in der du einen Beruf levelst.",
+        "no_prices_close": "Okay",
+        "no_prices_auctionator": "Aus Auctionator laden (%d Preise)",
+        "no_prices_auctionator_title": "Preise aus Auctionator",
+        "no_prices_auctionator_hint": "Übernimmt die Preise, die Auctionator bei seinen eigenen Scans für die Gegenstände des Planers gespeichert hat (%d), mit dem Datum, an dem er sie sah. Ein späterer PRR-Scan aktualisiert sie.",
+        "auctionator_age_today": "Die neuesten: heute",
+        "auctionator_age_days": "Die neuesten: vor %d Tagen",
+        "auctionator_imported": "%d Preise aus Auctionator importiert.",
+        "auctionator_auto_on": "Ab jetzt lädt der Planer bei jedem Öffnen die Preise von Auctionator (ausschalten: Einstellungen > Auktionshaus & Planer)",
+        "learn": "Erlernen",
+        "learn_hint": "Klicken, um das Rezept aus %s zu erlernen",
+        "learn_combat": "Das könnt Ihr im Kampf nicht tun.",
+        "current_step": "Aktueller Schritt",
+        "current_step_crafts": "%d Herstellungen",
         "craft_started": "Stelle %d x %s her",
         "craft_no_reagents": "Nicht genug Reagenzien in den Taschen für dieses Rezept",
         "craft_failed": "Das Spiel konnte die Herstellung nicht starten: öffne den Beruf und stelle dort her",
         "craft_combat": "Im Kampf: danach herstellen",
         "craft_opening": "Das Berufsfenster öffnet sich: drücke Erstellen noch einmal",
-        "craft_hint": "Stellt her, was der Schritt braucht, so viel wie die Taschen Reagenzien haben (nicht mehr). Bei geschlossenem Berufsfenster öffnet der erste Klick es, der nächste stellt her.",
+        "craft_hint": "Stellt %d x %s her",
+        "craft_limit": "Nicht mehr, als eure Reagenzien in den Taschen erlauben",
+        "craft_click_ready": "Klicken zum Herstellen",
+        "craft_click_closed": "Berufsfenster ist geschlossen:\nerster Klick öffnet es, zweiter stellt her",
         "open_profession_hint": "Klick: den Beruf öffnen",
         "auto_replace_enchant": "Verzauberung automatisch ersetzen",
         "auto_replace_enchant_hint": "Verzaubern mit dem Erstellen-Button des Plans: derselbe Klick beantwortet \"Verzauberung ersetzen?\" mit Ja; fragt das Spiel trotzdem (die nächsten Zauber), beantwortet der nächste Klick auf Erstellen die Frage. Vorsicht mit der Ausrüstung, die du trägst.",
@@ -411,11 +453,41 @@ ns.Localization.Add("de", [==[
         "enchant_no_items": "Keiner deiner Gegenstände kann diese Verzauberung aufnehmen: besorge einen billigen für den passenden Platz.",
         "enchant_started": "Verzaubere %d x %s auf %s",
         "enchant_target": "Auf: %s",
-        "enchant_target_hint": "Ein Klick verzaubert sofort. Rechtsklick: einen anderen Gegenstand wählen.",
-        "enchant_pick_first": "Der erste Klick öffnet die Liste deiner Gegenstände: der gewählte wird gemerkt.",
+        "enchant_target_hint": "Klicken zum Verzaubern\nRechtsklick, um einen anderen Gegenstand zu wählen",
+        "enchant_pick_first": "Klicken, um den Gegenstand zu wählen\nDie Wahl wird gemerkt",
+        "enchant_loop_title": "Tipp: einen Gegenstand ohne Verzauberung verzaubern",
+        "enchant_loop_hint": "Dann laufen alle Zauber am Stück, ohne \"Verzauberung ersetzen?\" nach jedem",
         "enchant_target_cleared": "Der Gegenstand der Verzauberung ist vergessen: der nächste Klick fragt erneut",
         "enchant_replace_click": "Verzauberung ersetzen: klicke im Plan noch einmal auf Erstellen (das Spiel nimmt die Antwort nur von einem Klick)",
         "enchant_replaced_continue": "Die Verzauberung ist ersetzt. Die Zauber in Folge hielten bei der Frage an: klicke noch einmal auf Erstellen, der Rest läuft ohne Fragen."
+    },
+    "auction_panel": {
+        "title": "Auktionspreise",
+        "collapse": "Zu einem Symbol einklappen",
+        "expand": "Klicken, um das Fenster zu öffnen",
+        "never": "Noch nicht gescannt",
+        "position": "Position des Fensters",
+        "positions": {
+            "above_left": "Oben links",
+            "above_right": "Oben rechts",
+            "below_left": "Unten links",
+            "below_right": "Unten rechts",
+            "left_top": "Links oben",
+            "left_bottom": "Links unten",
+            "right_top": "Rechts oben",
+            "right_bottom": "Rechts unten"
+        },
+        "unlock": "Lösen: Fenster ziehen",
+        "lock": "Hier fixieren",
+        "hide": "Ganz ausblenden",
+        "hidden": "Das Auktionsfenster ist aus. Wieder einschalten: PRR-Einstellungen, Seite \"%s\".",
+        "help": {
+            "title": "Wozu dient der Scan?",
+            "what": "Der Scan liest die Auktionshauspreise der Reagenzien und der hergestellten Gegenstände aller Berufe – in einem schnellen Durchgang durch das ganze Auktionshaus.",
+            "used": "PRR nutzt diese Preise in Gegenstands-Tooltips (Auktionspreis, Entzauberungsmaterialien, Kräuter, Erz und Leder), unter einem Rezept im Berufsfenster (was die Materialien kosten und wofür das Ergebnis verkauft wird), im Tab „Preise“ des Planers (Herstellungskosten, Verkauf und Gewinn) und im Levelplan (der günstigste Weg und die Einkaufsliste).",
+            "missing": "„Fehlende scannen“ sucht nur die Gegenstände, auf die das Auktionshaus noch nicht geantwortet hat.",
+            "saved": "Die Preise bleiben mit dem Datum des Scans zwischen den Sitzungen erhalten. Scanne ab und zu neu: das Auktionshaus ändert sich."
+        }
     },
     "language": {
         "native_name": "Deutsch"
@@ -430,6 +502,7 @@ ns.Localization.Add("de", [==[
         "locked": "Erlernbar ab %d",
         "gear_title": "Fertigkeitszonen des Rezepts",
         "gear_hint": "Sie lassen sich in den Einstellungen auf der Seite „%s“ ausschalten. Klicken, um sie zu öffnen.",
+        "planner_title": "Handwerksplaner",
         "planner_hint": "Plant den günstigsten Weg, den Beruf zu leveln: welche Rezepte auf welcher Stufe wie oft, welche Reagenzien zu kaufen sind und was es nach Auktionspreisen kostet. Klicken, um den Plan zu öffnen.",
         "materials": "Materialien:",
         "sale": "Verkauf:",
@@ -444,6 +517,42 @@ ns.Localization.Add("de", [==[
         "possible": "Mögliche Beute:",
         "own": "Deine Beute:",
         "own_last": "Deine Beute (letzte %d):"
+    },
+    "trainers": {
+        "trainer": "Lehrer",
+        "teaches": "Lehrt",
+        "zone": "Gebiet",
+        "distance": "Entfernung",
+        "rank_75": "Lehrling",
+        "rank_150": "Geselle",
+        "rank_225": "Experte",
+        "rank_300": "Fachmann",
+        "kind_book": "(Buchhändler)",
+        "kind_quest": "(Quest)",
+        "yards": "%d m",
+        "far": "anderer Kontinent",
+        "go_title": "Nächster Lehrer",
+        "go_teaches": "Lehrt: %s",
+        "go_none": "Kein Lehrer für eure Fertigkeit und Fraktion gefunden",
+        "go_click": "Klicken für eine Kartenmarkierung (und einen TomTom-Pfeil)",
+        "go_shift": "Shift-Klick, um auch die Karte zu öffnen",
+        "go_learn_hint": "Sprecht mit dem Lehrer, dann erlernt diese Schaltfläche das Rezept",
+        "go_guess": "Schätzung: dieser Lehrer lehrt das Rezept vielleicht nicht",
+        "learn_title": "Erlernen",
+        "learn_trainer": "Lehrer: %s",
+        "learn_cost": "Kosten: %s",
+        "learn_click": "Klicken zum Erlernen",
+        "learn_requires": "Benötigt %s (%d)",
+        "learn_money": "Nicht genug Geld",
+        "learn_unavailable": "Noch nicht erlernbar",
+        "faction_A": "Allianz",
+        "faction_H": "Horde",
+        "faction_both": "Alle",
+        "click_hint": "Lehrer anklicken, um eine Kartenmarkierung zu setzen. Umschalt-Klick öffnet zusätzlich die Karte.",
+        "pin_put": "Kartenmarkierung gesetzt: %s (%s).",
+        "arrow_put": "Kartenmarkierung und TomTom-Pfeil gesetzt: %s (%s).",
+        "pin_failed": "Kartenmarkierung konnte nicht gesetzt werden: %s (%s), %.1f, %.1f.",
+        "none": "Für diesen Beruf sind keine Lehrer bekannt"
     }
 }
 ]==])

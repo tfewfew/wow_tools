@@ -214,6 +214,7 @@ function ns.UI.Panel(name, parent, options)
         closeButton:SetPoint("TOPRIGHT", -3, -3)
     end
     frame.title:SetText(options.title or "")
+    frame.closeButton = closeButton
 
     -- icon buttons, right to left from the close button
     local headerButtons = {}

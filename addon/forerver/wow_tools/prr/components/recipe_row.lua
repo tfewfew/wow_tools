@@ -166,7 +166,7 @@ local function TitleText(recipe)
     if ns.db.settings.developer then
         name = name .. Config.COLOR_HINT .. "  #" .. recipe.spellID .. "|r"
     end
-    if recipe.ignored then
+    if recipe.ignored or recipe.isUnavailable then
         name = Config.COLOR_IGNORED .. Text("dev.ignored_mark") .. "|r " .. name
     end
     return name
@@ -188,7 +188,7 @@ function RecipeRow.Fill(row, recipe, itemID, markedItems)
     local trainers = ns.RecipeSources.Summary(recipe)
     row.trainers:SetText(trainers or "")
     row.trainers:SetShown(trainers ~= nil)
-    if recipe.ignored then
+    if recipe.ignored or recipe.isUnavailable then
         row:SetAlpha(Config.IGNORED_ROW_ALPHA)
     else
         row:SetAlpha(1)

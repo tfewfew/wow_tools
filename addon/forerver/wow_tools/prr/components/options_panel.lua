@@ -9,6 +9,7 @@ ns.Components.OptionsPanel = OptionsPanel
 
 local OPTIONS_NAME = "WoWToolsPRR"
 local RESET_POPUP = "WOW_TOOLS_PRR_RESET_GATHERING"
+local DELETE_PRICES_POPUP = "WOW_TOOLS_PRR_DELETE_AUCTION_PRICES"
 local loadedLanguage
 
 local function Saved()
@@ -190,6 +191,8 @@ local function GatheringPage()
                 set = function(value) Saved().skinningUnits = value end,
             },
             Section("loot"),
+            Toggle("showGatheringLevels", "show_gathering_levels", { enabled = IsGatheringShown }),
+            Toggle("showGatheringSkillUp", "show_gathering_skill_up", { enabled = IsGatheringShown }),
             Toggle("showPossibleLoot", "show_possible_loot", { enabled = IsGatheringShown }),
             Toggle("showGatheringOwn", "show_gathering_own", { enabled = IsGatheringShown }),
             Toggle("showGatheringStacks", "show_gathering_stacks", { enabled = IsGatheringShown }),
@@ -265,28 +268,70 @@ local function WindowPage()
     }
 end
 
+-- The saved auction prices gone, and every window that shows them redrawn.
+local function DeleteAuctionPrices()
+    ns.Dataflows.AuctionPrices.Clear()
+    ns.Components.PlannerWindow.Refresh()
+    ns.Components.AuctionPanel.Refresh()
+    ns.Components.NoPricesBanner.Refresh()
+    ns.Utilities.Print(Text("options.delete_auction_prices.done"))
+end
+
+-- "Delete the saved auction prices (N items)?" -- yes deletes them.
+local function AskDeleteAuctionPrices()
+    if not (StaticPopupDialogs and StaticPopup_Show) then
+        return
+    end
+    StaticPopupDialogs[DELETE_PRICES_POPUP] = {
+        text = Text("options.delete_auction_prices.confirm", ns.Dataflows.AuctionPrices.Count()),
+        button1 = YES,
+        button2 = NO,
+        OnAccept = DeleteAuctionPrices,
+        timeout = 0,
+        whileDead = true,
+        hideOnEscape = true,
+        preferredIndex = 3,
+    }
+    StaticPopup_Show(DELETE_PRICES_POPUP)
+end
+
 local function PlannerPage()
     return {
         key = "planner",
         title = Text("options.pages.planner"),
         rows = {
             Section("auction"),
+            Toggle("showAuctionPanel", "show_auction_panel", {
+                set = function(value)
+                    Saved().showAuctionPanel = value
+                    ns.Components.AuctionPanel.Place()
+                end,
+            }),
             {
                 kind = "slider",
                 id = "auctionCut",
                 label = Text("options.auction_cut.name"),
                 tooltip = Text("options.auction_cut.description"),
-
                 min = 0,
                 max = 30,
                 step = 1,
-
                 get = function() return Saved().planner.auctionCut end,
                 set = function(value)
                     Saved().planner.auctionCut = value
                     ns.Components.PlannerWindow.Refresh()
                 end,
             },
+            -- gray without Auctionator; on -- its prices now and on every opening of the planner
+            Toggle("useAuctionatorPrices", "use_auctionator_prices", {
+                enabled = function() return ns.Dataflows.AuctionPrices.HasAuctionator() end,
+                set = function(value)
+                    Saved().useAuctionatorPrices = value
+                    if value then
+                        ns.Components.NoPricesBanner.LoadAuctionator(true)
+                    end
+                end,
+            }),
+            Button("deleteAuctionPrices", "delete_auction_prices", AskDeleteAuctionPrices),
         },
     }
 end

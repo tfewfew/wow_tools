@@ -127,7 +127,7 @@ ns.Localization.Add("it", [==[
             "gathering": "Raccolta e scuoiatura",
             "profession": "Finestra professione",
             "window": "Finestra oggetto",
-            "planner": "Pianificatore di creazione",
+            "planner": "Asta e pianificatore",
             "interface": "Interfaccia",
             "language": "Lingua"
         },
@@ -202,6 +202,14 @@ ns.Localization.Add("it", [==[
             "all": "Creature vive e morte",
             "dead": "Solo cadaveri"
         },
+        "show_gathering_levels": {
+            "name": "Livelli di abilità",
+            "description": "Dopo la professione nel tooltip di erbe, vene di minerale e bestie da scuoiare: l'abilità richiesta e dove iniziano le fasce arancione, gialla, verde e grigia, come [90][115][140][190]."
+        },
+        "show_gathering_skill_up": {
+            "name": "Probabilità di salire",
+            "description": "La riga «Probabilità di salire: 83%» («Richiede abilità N» finché è troppo bassa) nel tooltip di erbe, vene di minerale e bestie da scuoiare."
+        },
         "show_possible_loot": {
             "name": "Bottino possibile",
             "description": "Cosa può dare la creatura o il nodo: ogni oggetto con la sua probabilità secondo i dati di bottino di WoW Forever."
@@ -225,6 +233,17 @@ ns.Localization.Add("it", [==[
         "gathering_history": {
             "name": "Bottini conservati",
             "description": "Quanti degli ultimi bottini di ogni creatura e nodo contano per le tue probabilità. I più vecchi vengono scartati."
+        },
+        "use_auctionator_prices": {
+            "name": "Prezzi da Auctionator",
+            "description": "A ogni apertura del pianificatore carica i prezzi che Auctionator ha salvato con le sue scansioni (un prezzo più recente di una scansione PRR resta). Richiede Auctionator; si attiva anche con il suo pulsante nel pianificatore."
+        },
+        "delete_auction_prices": {
+            "name": "Prezzi d'asta",
+            "button": "Elimina",
+            "description": "Elimina tutti i prezzi d'asta salvati dalle tue scansioni: il pianificatore non mostra prezzi fino alla prossima scansione.",
+            "confirm": "Eliminare i prezzi d'asta salvati (%d oggetti)?",
+            "done": "I prezzi d'asta salvati sono stati eliminati"
         },
         "gathering_reset": {
             "name": "Bottino registrato",
@@ -254,6 +273,10 @@ ns.Localization.Add("it", [==[
         "copy_link": {
             "name": "Ctrl+C copia un link Wowhead",
             "description": "Sopra un'icona o una ricetta della finestra oggetto: un riquadro con il link Wowhead pronto da copiare."
+        },
+        "show_auction_panel": {
+            "name": "Pannello della casa d'aste",
+            "description": "Un piccolo pannello PRR accanto alla casa d'aste: Scansiona, Scansiona mancanti, l'avanzamento della scansione e la data dell'ultima."
         },
         "auction_cut": {
             "name": "Commissione della casa d'aste",
@@ -326,6 +349,7 @@ ns.Localization.Add("it", [==[
         "stopped": "Fermato: %d su %d oggetti controllati, prezzi trovati: %d",
         "tab_prices": "Prezzi",
         "tab_planner": "Pianificatore",
+        "tab_trainers": "Istruttori",
         "skill": "Competenza",
         "include_yellow": "Includi le ricette gialle",
         "include_yellow_hint": "Una ricetta gialla non dà sempre un punto competenza: il piano calcola quante creazioni servono in media",
@@ -398,12 +422,30 @@ ns.Localization.Add("it", [==[
         "open_recipe_combat": "In combattimento: la finestra della professione si apre dopo",
         "open_recipe_failed": "Il gioco non è riuscito ad aprire la ricetta: apri la professione e cercala lì",
         "craft": "Crea",
+        "no_prices_title": "Ancora nessun prezzo d'asta",
+        "no_prices_text": "Il pianificatore sceglie le ricette più economiche e calcola il costo con i prezzi d'asta: il piano è buono quanto i prezzi. Apri la casa d'aste e premi Scansiona nel pannello PRR accanto (o nella scheda Prezzi): ci vuole circa un minuto.\n\nI prezzi cambiano ogni giorno: scansiona prima di ogni sessione in cui alzi una professione.",
+        "no_prices_close": "Ok",
+        "no_prices_auctionator": "Carica da Auctionator (%d prezzi)",
+        "no_prices_auctionator_title": "Prezzi da Auctionator",
+        "no_prices_auctionator_hint": "Prende i prezzi che Auctionator ha salvato con le sue scansioni per gli oggetti del pianificatore (%d), con la data in cui li ha visti. Una scansione di PRR li aggiorna poi.",
+        "auctionator_age_today": "I più recenti: oggi",
+        "auctionator_age_days": "I più recenti: %d giorni fa",
+        "auctionator_imported": "Importati %d prezzi da Auctionator.",
+        "auctionator_auto_on": "D'ora in poi il pianificatore carica i prezzi di Auctionator a ogni apertura (per disattivarlo: Opzioni > Asta e pianificatore)",
+        "learn": "Impara",
+        "learn_hint": "Clicca per imparare la ricetta da %s",
+        "learn_combat": "Non puoi farlo in combattimento.",
+        "current_step": "Passo attuale",
+        "current_step_crafts": "%d creazioni",
         "craft_started": "Creazione di %d x %s",
         "craft_no_reagents": "Reagenti insufficienti nelle borse per questa ricetta",
         "craft_failed": "Il gioco non è riuscito ad avviare la creazione: apri la professione e crea lì",
         "craft_combat": "In combattimento: crea dopo",
         "craft_opening": "La finestra della professione si sta aprendo: premi di nuovo Crea",
-        "craft_hint": "Crea ciò che serve al passo, quanto permettono i reagenti nelle borse (non di più). Con la finestra della professione chiusa il primo clic la apre, il successivo crea.",
+        "craft_hint": "Crea %d x %s",
+        "craft_limit": "Non più di quanto permettono i reagenti nelle borse",
+        "craft_click_ready": "Clicca per creare",
+        "craft_click_closed": "La finestra della professione è chiusa:\nil primo clic la apre, il secondo crea",
         "open_profession_hint": "Clic: apri la professione",
         "auto_replace_enchant": "Sostituisci l'incantamento automaticamente",
         "auto_replace_enchant_hint": "Incantare con il pulsante Crea del piano: lo stesso clic risponde sì a \"Sostituire l'incantamento?\"; quando il gioco chiede ancora (i lanci successivi), il clic successivo su Crea risponde. Attenzione all'equipaggiamento che indossi.",
@@ -411,11 +453,41 @@ ns.Localization.Add("it", [==[
         "enchant_no_items": "Nessuno dei tuoi oggetti può ricevere questo incantamento: procurati un oggetto economico per quello spazio.",
         "enchant_started": "Incantamento %d x %s su %s",
         "enchant_target": "Su: %s",
-        "enchant_target_hint": "Un clic lo incanta subito. Clic destro: scegli un altro oggetto.",
-        "enchant_pick_first": "Il primo clic apre l'elenco dei tuoi oggetti: quello che scegli viene ricordato.",
+        "enchant_target_hint": "Clicca per incantarlo\nClic destro per scegliere un altro oggetto",
+        "enchant_pick_first": "Clicca per scegliere l'oggetto\nLa scelta viene ricordata",
+        "enchant_loop_title": "Consiglio: incanta un oggetto senza incantamento",
+        "enchant_loop_hint": "Così tutti i lanci vanno di fila, senza \"Sostituire l'incantamento?\" dopo ognuno",
         "enchant_target_cleared": "L'oggetto dell'incantamento è dimenticato: il prossimo clic chiede di nuovo",
         "enchant_replace_click": "Sostituisci l'incantamento: fai clic ancora una volta su Crea nel piano (il gioco accetta la risposta solo da un clic)",
         "enchant_replaced_continue": "L'incantamento è sostituito. I lanci in serie si sono fermati alla domanda: fai clic ancora una volta su Crea, il resto continua senza domande."
+    },
+    "auction_panel": {
+        "title": "Prezzi dell'asta",
+        "collapse": "Riduci a icona",
+        "expand": "Clicca per aprire il pannello",
+        "never": "Non ancora scansionato",
+        "position": "Posizione del pannello",
+        "positions": {
+            "above_left": "In alto a sinistra",
+            "above_right": "In alto a destra",
+            "below_left": "In basso a sinistra",
+            "below_right": "In basso a destra",
+            "left_top": "A sinistra, in alto",
+            "left_bottom": "A sinistra, in basso",
+            "right_top": "A destra, in alto",
+            "right_bottom": "A destra, in basso"
+        },
+        "unlock": "Sblocca: trascina il pannello",
+        "lock": "Blocca qui",
+        "hide": "Nascondi del tutto",
+        "hidden": "Il pannello dell'asta è disattivato. Riattivalo nelle impostazioni di PRR, pagina \"%s\".",
+        "help": {
+            "title": "A cosa serve la scansione?",
+            "what": "La scansione legge i prezzi della casa d'aste dei reagenti e degli oggetti creati di tutte le professioni, con un rapido passaggio su tutta la casa d'aste.",
+            "used": "PRR usa questi prezzi nei tooltip degli oggetti (prezzo all'asta, materiali di disincantamento, erbe, minerali e pelli), sotto una ricetta nella finestra della professione (quanto costano i materiali e a quanto si vende il risultato), nella scheda Prezzi del pianificatore (costo, vendita e profitto) e nel piano di avanzamento (la via più economica e la lista della spesa).",
+            "missing": "«Scansiona mancanti» cerca solo gli oggetti per cui la casa d'aste non ha ancora risposto.",
+            "saved": "I prezzi restano salvati tra le sessioni con la data della scansione. Ripeti la scansione ogni tanto: la casa d'aste cambia."
+        }
     },
     "language": {
         "native_name": "Italiano"
@@ -430,6 +502,7 @@ ns.Localization.Add("it", [==[
         "locked": "Si impara a %d",
         "gear_title": "Zone di abilità della ricetta",
         "gear_hint": "Si possono disattivare nelle impostazioni, alla pagina «%s». Clicca per aprirla.",
+        "planner_title": "Pianificatore di creazione",
         "planner_hint": "Pianifica il modo più economico di far salire la professione: quali ricette creare a ogni livello e quante, i reagenti da comprare e il costo secondo i prezzi d'asta. Clicca per aprire il piano.",
         "materials": "Materiali:",
         "sale": "Vendita:",
@@ -444,6 +517,42 @@ ns.Localization.Add("it", [==[
         "possible": "Bottino possibile:",
         "own": "Il tuo bottino:",
         "own_last": "Il tuo bottino (ultimi %d):"
+    },
+    "trainers": {
+        "trainer": "Istruttore",
+        "teaches": "Insegna",
+        "zone": "Zona",
+        "distance": "Distanza",
+        "rank_75": "Apprendista",
+        "rank_150": "Esperto",
+        "rank_225": "Specialista",
+        "rank_300": "Artigiano",
+        "kind_book": "(vende il libro)",
+        "kind_quest": "(missione)",
+        "yards": "%d m",
+        "far": "altro continente",
+        "go_title": "Istruttore più vicino",
+        "go_teaches": "Insegna: %s",
+        "go_none": "Nessun istruttore per la tua abilità e fazione",
+        "go_click": "Clicca per mettere un segnalino sulla mappa (e una freccia TomTom)",
+        "go_shift": "Maiusc-clic per aprire anche la mappa",
+        "go_learn_hint": "Parla con l'istruttore e questo pulsante imparerà la ricetta",
+        "go_guess": "Stima: questo istruttore potrebbe non insegnare la ricetta",
+        "learn_title": "Impara",
+        "learn_trainer": "Istruttore: %s",
+        "learn_cost": "Costo: %s",
+        "learn_click": "Clicca per imparare",
+        "learn_requires": "Richiede %s (%d)",
+        "learn_money": "Denaro insufficiente",
+        "learn_unavailable": "Non puoi ancora impararla",
+        "faction_A": "Alleanza",
+        "faction_H": "Orda",
+        "faction_both": "Tutti",
+        "click_hint": "Clic su un istruttore per mettere un segnalino sulla mappa. Maiusc-clic apre anche la mappa.",
+        "pin_put": "Segnalino posizionato: %s (%s).",
+        "arrow_put": "Segnalino e freccia di TomTom posizionati: %s (%s).",
+        "pin_failed": "Impossibile mettere il segnalino: %s (%s), %.1f, %.1f.",
+        "none": "Nessun istruttore noto per questa professione"
     }
 }
 ]==])

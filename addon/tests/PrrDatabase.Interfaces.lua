@@ -236,9 +236,9 @@ for _, group in pairs(current.previousLearnEqualsYellow) do
     end
 end
 local upstream = assert(provenance.prrUpstreamMerge)
-assert(upstream.adoptedVersion == "1.6.0" and #upstream.addedSpellIDs == 6)
+assert(upstream.adoptedVersion == "1.8.0" and #upstream.addedSpellIDs == 6)
 for _, spellID in ipairs(upstream.addedSpellIDs) do
-    assert(index.Get(spellID), "A recipe added by upstream 1.6.0 is missing from the runtime index")
+    assert(index.Get(spellID), "A recipe added by upstream is missing from the runtime index")
 end
 assert(#index.AllRecipes() == current.recipesChecked + #upstream.addedSpellIDs,
     "The calibrated baseline and the new upstream recipe list do not reconcile")

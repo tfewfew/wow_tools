@@ -29,10 +29,21 @@ ns.Events.On("SKILL_LINES_CHANGED", function()
     ns.Components.ItemWindow.RefreshSoon()
 end)
 
+local function RefreshLearnedRecipe(spellID)
+    if ns.GameData.RememberLearnedRecipe(spellID) then
+        ns.Components.LevelingTab.Refresh()
+    end
+    ns.Components.ItemWindow.RefreshSoon()
+end
+
 ns.Events.On("NEW_RECIPE_LEARNED", function(recipeID)
     if not ns.db then return end
-    ns.GameData.RememberLearnedRecipe(recipeID)
-    ns.Components.ItemWindow.RefreshSoon()
+    RefreshLearnedRecipe(recipeID)
+end)
+
+ns.Events.On("LEARNED_SPELL_IN_SKILL_LINE", function(spellID)
+    if not ns.db or not ns.Dataflows.RecipeIndex.Get(spellID) then return end
+    RefreshLearnedRecipe(spellID)
 end)
 
 ns.Events.On("SPELLS_CHANGED", function()
@@ -49,4 +60,27 @@ local function RememberLearned()
 end
 ns.Events.On("TRADE_SKILL_SHOW", RememberLearned)
 ns.Events.On("TRADE_SKILL_LIST_UPDATE", RememberLearned)
+
+-- a trainer's window: the Current step learns its recipe from it (Learn)
+local isTrainerDumped = false
+ns.Events.On("TRAINER_SHOW", function()
+    if not ns.db then return end
+    ns.Dataflows.Trainers.SetWindowOpen(true)
+    isTrainerDumped = false
+    ns.Components.LevelingTab.Refresh()
+end)
+-- the list comes after TRAINER_SHOW: the test dump on its first update
+ns.Events.On("TRAINER_UPDATE", function()
+    if not ns.db then return end
+    ns.Components.LevelingTab.Refresh()
+    if ns.Config.DEBUG_TRAINER_WINDOW and not isTrainerDumped then
+        isTrainerDumped = true
+        ns.Dataflows.Trainers.DebugDump(ns.Components.LevelingTab.CurrentStepRecipe())
+    end
+end)
+ns.Events.On("TRAINER_CLOSED", function()
+    if not ns.db then return end
+    ns.Dataflows.Trainers.SetWindowOpen(false)
+    ns.Components.LevelingTab.Refresh()
+end)
 end)

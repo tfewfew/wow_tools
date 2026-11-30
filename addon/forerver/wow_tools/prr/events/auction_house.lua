@@ -10,6 +10,7 @@ local PlannerWindow = ns.Components.PlannerWindow
 local function SetOpen(isOpen)
     AuctionScan.SetAuctionHouseOpen(isOpen)
     PlannerWindow.OnAuctionHouseChanged()
+    ns.Components.AuctionPanel.OnAuctionHouseChanged(isOpen)
 end
 
 ns.Events.On("AUCTION_HOUSE_SHOW", function()

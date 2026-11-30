@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-11-30",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
-    "adoptedVersion": "1.6.0",
-    "adoptedPackageSHA256": "1d2915619220a17d18e1340bebc39106fce36d4c91a53b6dfb81419bc8b81652",
+    "adoptedVersion": "1.8.0",
+    "adoptedPackageSHA256": "b7c3f907b78a3f8f3910d75521c589f7e8b6ac36521eb2d3285bd572dffdf577",
     "addedSpellIDs": [
       424641,
       470349,

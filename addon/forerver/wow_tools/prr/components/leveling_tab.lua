@@ -59,7 +59,7 @@ local STEP_ICON_SIZE = 32
 local SKILL_COLUMN_WIDTH = 70
 local CRAFTS_COLUMN_WIDTH = 64
 local CRAFT_COLUMN_WIDTH = 30     -- the Craft button of a learned recipe
-local REAGENTS_HEIGHT = 170      -- the reagents to buy, under the steps
+local REAGENTS_HEIGHT = 204      -- the reagents to buy, under the steps (layout 1)
 local REAGENTS_TITLE_HEIGHT = 16
 local YELLOW_CHANCE_SELECT_WIDTH = 250   -- the chance of yellow crafts, under their checkbox: the whole text fits
 local YELLOW_CHANCE_SELECT_HEIGHT = 22
@@ -86,6 +86,27 @@ local YELLOW_COLOR = { 1, 1, 0 }
 local LOADING_NAME = "..."
 local FORCED_MARK = "|cffffd100>|r "
 local COLOR_CUSTOM_PRICE = "|cff66bbff"
+-- the current step card (RefreshCurrentStep): one table, Create has no room for more upvalues
+local CURRENT_STEP = {
+    GAP = 24,          -- between the skill bar and the card
+    MIN_WIDTH = 220,   -- less room right of the skill bar: the card under it (layouts 1, 3)
+    HEIGHT = 54,       -- under the skill bar (layouts 1, 3); right of it the card fills the room
+    ROW = 62,          -- the card under the skill bar: the summary goes down by it
+    MARGIN = 9,        -- right of the skill bar: to the selects above and to "Reagents to buy" below
+    LEFT = 14,         -- the text and the icon, right of the accent
+    ICON_SIZE = 36,
+    BUTTON_SIZE = 36,  -- as the icon; the buttons of the table stay 24
+    TEXT_GAP = 10,     -- between the icon, the lines and the button
+    LINE_GAP = 3,      -- between the title, the name and the details
+    BUTTON_RIGHT = -10,
+    ACCENT_WIDTH = 3,  -- the gold stripe at the left edge
+    EDGE = "Interface\\Buttons\\WHITE8X8",
+    EDGE_COLOR = { 0.5, 0.4, 0.2, 0.9 },          -- muted bronze
+    ACCENT_COLOR = { 1, 0.82, 0, 0.95 },          -- gold
+    FILL_FROM = { 0.3, 0.21, 0.05, 0.65 },        -- warm on the left ...
+    FILL_TO = { 0.04, 0.03, 0.02, 0.45 },         -- ... dark on the right
+    RANGE_COLOR = "|cffffd100",
+}
 
 local tab = nil
 -- the current plan: forced recipes and prices set by the player
@@ -148,13 +169,16 @@ local function RecipePrice(recipe)
 end
 
 -- The recipes the plan may use (settings.planner.recipeSource): "all"; "trainer"
--- -- the ones a trainer teaches (no pattern in the base), learned ones, and the
+-- -- the ones a trainer teaches (no pattern in the base and no other source --
+-- quest, vendor, drop: recipe.source), learned ones, and the
 -- ones whose pattern is in the bags or the bank; "auction" -- those and the ones
 -- whose pattern is on the auction house (by the last scan, not bound).
 function LevelingTab.IsRecipeAvailable(recipe)
     local source = ns.db.settings.planner.recipeSource
     if source ~= "trainer" and source ~= "auction" then return true end
-    if not recipe.recipeItem then return true end
+    if not recipe.recipeItem then
+        return not recipe.source or ns.GameData.IsRecipeKnown(recipe.spellID)
+    end
     local isOwned = ns.GameData.IsRecipeKnown(recipe.spellID) or ns.Utilities.ItemCount(recipe.recipeItem) > 0
     if isOwned then return true end
     return source == "auction" and not recipe.recipeItemBound and AuctionPrices.Get(recipe.recipeItem) ~= nil
@@ -223,6 +247,12 @@ local function CountPurchases()
     return counted
 end
 
+-- Craft for a learned recipe; Learn for one whose pattern is in the bags.
+local function HasCraftButton(recipe)
+    if ns.Components.CraftButton.LearnItem(recipe) then return true end
+    return ns.GameData.IsRecipeKnown(recipe.spellID) and ns.Services.CraftService.CanCraft(recipe)
+end
+
 local function FillRow(row, step)
     local PlannerWindow = ns.Components.PlannerWindow
     local recipe = step.recipe
@@ -238,7 +268,7 @@ local function FillRow(row, step)
     -- the item that teaches it, when the base knows one
     row.isKnown = ns.GameData.IsRecipeKnown(recipe.spellID)
     row.knownTint:SetShown(row.isKnown)
-    row.craftButton:SetShown(row.isKnown and ns.Services.CraftService.CanCraft(recipe))
+    row.craftButton:SetShown(HasCraftButton(recipe))
     row.craftButton:SetStep(step)
     if not row.isKnown and recipe.recipeItem then
         row.recipeButton:SetItem(recipe.recipeItem)
@@ -420,6 +450,38 @@ local function RefreshReagents()
     end)
 end
 
+local reagentsBaseHeight = nil   -- the fixed height of the reagents in layout 1 (LAYOUTS), nil in the others
+local LayoutHeader   -- below
+
+-- "Current step" with From profession on: the first step of the plan (it
+-- starts at the skill of the character), its recipe, the skill it goes to and
+-- the crafts, and the same Craft (Learn) button as its row. Right of the skill
+-- bar where there is room for it (layout 2), else under it (the summary lower).
+local function RefreshCurrentStep()
+    local block = tab.currentStep
+    local step = result and result.steps and result.steps[1]
+    local room = (tab.header:GetWidth() or 0) - (tab.skillBar:GetWidth() or 0) - CURRENT_STEP.GAP
+    local isShown = step ~= nil and ns.db.settings.planner.fromCurrentSkill == true and tab.skillBar:IsShown()
+    block:SetShown(isShown)
+    block.isBelow = room < CURRENT_STEP.MIN_WIDTH
+    LayoutHeader()
+    if not isShown then return end
+    local recipe = step.recipe
+    ns.Components.PlannerWindow.SetRecipeIcon(block.icon, recipe)
+    block.name:SetText(ns.Components.PlannerWindow.RecipeTitle(recipe))
+    block.details:SetText(CURRENT_STEP.RANGE_COLOR .. Text("planner.skill_range", step.from, step.to) .. "|r   "
+        .. Text("planner.current_step_crafts", SkillPlanner.StepCrafts(step)))
+    block.craftButton:SetStep(step)
+    local hasCraft = HasCraftButton(recipe)
+    block.craftButton:SetShown(hasCraft)
+    local isNotLearned = not hasCraft and not ns.GameData.IsRecipeKnown(recipe.spellID)
+    -- the trainer's window open, and it teaches the recipe: Learn right here
+    local isAtTrainer = block.learnButton:SetRecipe(isNotLearned and recipe or nil)
+    -- not learned, no pattern in the base (a trainer's recipe): the way to the nearest trainer
+    local isTrainerRecipe = isNotLearned and not isAtTrainer and not recipe.recipeItem and not recipe.source
+    block.goButton:SetRecipe(isTrainerRecipe and recipe or nil, step.from)
+end
+
 local function RefreshView()
     purchases = CountPurchases()
     tab.summary:SetText(SummaryText())
@@ -428,6 +490,8 @@ local function RefreshView()
         FillRow(row, steps[index])
     end)
     RefreshReagents()
+    RefreshCurrentStep()
+    ns.Components.NoPricesBanner.Refresh()
 end
 
 -- "Auto", "Yellow skill-up chance: 10%" ... for the select of the chance of yellow crafts.
@@ -442,13 +506,38 @@ end
 -- The lines of the header under the skill row: the selects (the recipes, the
 -- chance of yellow crafts while they are on), then the skill bar (a learned
 -- profession), then the summary.
-local function LayoutHeader()
+LayoutHeader = function()
     local top = -SECOND_ROW
     tab.skillBar:SetPoint("TOPLEFT", 0, SKILL_BAR_TOP + top)
     if tab.skillBar:IsShown() then
         top = top - SKILL_BAR_ROW
     end
+    local block = tab.currentStep
+    if block then
+        block:ClearAllPoints()
+        if block.isBelow then
+            -- in the place of the summary, the summary under it
+            block:SetPoint("TOPLEFT", tab.header, "TOPLEFT", 0, SUMMARY_TOP + top)
+            block:SetPoint("RIGHT", tab.header, "RIGHT", 0, 0)
+            if block:IsShown() then
+                top = top - CURRENT_STEP.ROW
+            end
+        elseif tab.reagentsBlock then
+            -- right of the skill bar (layout 2): over the reagents column, as wide as
+            -- it, the same room to the selects above and to its title below
+            block:SetPoint("TOP", tab.recipeSourceSelect, "BOTTOM", 0, -CURRENT_STEP.MARGIN)
+            block:SetPoint("LEFT", tab.reagentsBlock, "LEFT", 0, 0)
+            block:SetPoint("RIGHT", tab.reagentsBlock, "RIGHT", 0, 0)
+            block:SetPoint("BOTTOM", tab.reagentsBlock, "TOP", 0, CURRENT_STEP.MARGIN)
+        end
+    end
     tab.summary:SetPoint("TOPLEFT", 0, SUMMARY_TOP + top)
+    -- layout 1: the reagents under the steps have a fixed height; the card under
+    -- the skill bar takes its row from them, not from the steps (else one row was left)
+    if reagentsBaseHeight then
+        local isCardBelow = block ~= nil and block.isBelow and block:IsShown()
+        tab.reagentsBlock:SetHeight(reagentsBaseHeight - (isCardBelow and CURRENT_STEP.ROW or 0))
+    end
 end
 
 -- The chance select only with yellow recipes on.
@@ -687,6 +776,68 @@ local function CreateSkillInput(parent)
     return input
 end
 
+-- A texture of one color fading to another along the card; flat on a client
+-- without gradients.
+local function SetFade(texture, from, to)
+    texture:SetColorTexture(1, 1, 1, 1)
+    local isDone = CreateColor ~= nil and pcall(texture.SetGradient, texture, "HORIZONTAL",
+        CreateColor(unpack(from)), CreateColor(unpack(to)))
+    if not isDone then
+        texture:SetColorTexture(unpack(from))
+    end
+end
+
+-- The current step card: a thin bronze edge, a warm fill fading to the right, a
+-- gold accent at the left; the title, the icon of the recipe, its name, the
+-- skill range and the crafts, the points bar, the Craft (Learn) button.
+local function CreateCurrentStep(header)
+    local block = CreateFrame("Frame", nil, header, BackdropTemplateMixin and "BackdropTemplate" or nil)
+    block:SetHeight(CURRENT_STEP.HEIGHT)
+    block:Hide()
+    if block.SetBackdrop then
+        block:SetBackdrop({ edgeFile = CURRENT_STEP.EDGE, edgeSize = 1 })
+        block:SetBackdropBorderColor(unpack(CURRENT_STEP.EDGE_COLOR))
+    end
+    local fill = block:CreateTexture(nil, "BACKGROUND")
+    fill:SetPoint("TOPLEFT", 1, -1)
+    fill:SetPoint("BOTTOMRIGHT", -1, 1)
+    SetFade(fill, CURRENT_STEP.FILL_FROM, CURRENT_STEP.FILL_TO)
+    local accent = block:CreateTexture(nil, "BORDER")
+    accent:SetPoint("TOPLEFT", 1, -1)
+    accent:SetPoint("BOTTOMLEFT", 1, 1)
+    accent:SetWidth(CURRENT_STEP.ACCENT_WIDTH)
+    accent:SetColorTexture(unpack(CURRENT_STEP.ACCENT_COLOR))
+
+    -- everything centered on the middle of the card, whatever its height: the
+    -- icon at the left, the three lines next to it, the button at the right
+    block.icon = ns.UI.IconButton(block, {
+        size = CURRENT_STEP.ICON_SIZE,
+        onClick = ns.Components.PlannerWindow.OpenItem,
+    })
+    block.icon:SetPoint("LEFT", block, "LEFT", CURRENT_STEP.LEFT, 0)
+    block.craftButton = ns.Components.CraftButton.Create(block, CURRENT_STEP.BUTTON_SIZE)
+    block.craftButton:SetPoint("RIGHT", block, "RIGHT", CURRENT_STEP.BUTTON_RIGHT, 0)
+    -- in its place for a recipe a trainer teaches, not learned yet: to the nearest trainer
+    block.goButton = ns.Components.TrainersTab.CreateGoButton(block, CURRENT_STEP.BUTTON_SIZE)
+    block.goButton:SetPoint("CENTER", block.craftButton, "CENTER")
+    -- with the window of a trainer who teaches it open: learn it from here
+    block.learnButton = ns.Components.TrainersTab.CreateLearnButton(block, CURRENT_STEP.BUTTON_SIZE)
+    block.learnButton:SetPoint("CENTER", block.craftButton, "CENTER")
+    block.name = block:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    block.name:SetPoint("LEFT", block.icon, "RIGHT", CURRENT_STEP.TEXT_GAP, 0)
+    block.name:SetPoint("RIGHT", block.craftButton, "LEFT", -CURRENT_STEP.TEXT_GAP, 0)
+    block.name:SetJustifyH("LEFT")
+    block.name:SetWordWrap(false)
+    block.title = block:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    block.title:SetPoint("BOTTOMLEFT", block.name, "TOPLEFT", 0, CURRENT_STEP.LINE_GAP)
+    block.title:SetText(string.upper(Text("planner.current_step")))
+    block.details = block:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    block.details:SetPoint("TOPLEFT", block.name, "BOTTOMLEFT", 0, -CURRENT_STEP.LINE_GAP)
+    block.details:SetPoint("RIGHT", block.name, "RIGHT", 0, 0)
+    block.details:SetJustifyH("LEFT")
+    return block
+end
+
 -- The tab inside parent (the content area of the planner window).
 function LevelingTab.Create(parent)
     local settings = ns.db.settings.planner
@@ -818,11 +969,18 @@ function LevelingTab.Create(parent)
         GameTooltip:Hide()
     end)
 
+    -- the current step, right of the skill bar or under it (RefreshCurrentStep, LayoutHeader)
+    tab.currentStep = CreateCurrentStep(header)
+
     tab.summary = header:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     tab.summary:SetPoint("TOPLEFT", 0, SUMMARY_TOP)
     tab.summary:SetPoint("RIGHT", header, "RIGHT", 0, 0)
     tab.summary:SetJustifyH("LEFT")
+    tab.summary:SetJustifyV("TOP")
     tab.summary:SetSpacing(SUMMARY_LINE_SPACING)
+    -- always the room of its three lines: the tables under it (and the Current step
+    -- card that ends at "Reagents to buy") do not move when the overspend line comes and goes
+    tab.summary:SetHeight(SUMMARY_LINE_HEIGHT * 3 + SUMMARY_LINE_SPACING * 2)
     RefreshYellowChance()
 
     -- the steps of the plan
@@ -935,6 +1093,20 @@ function LevelingTab.Create(parent)
         end,
     })
     tab.reagents:SetPoint("TOPLEFT", tab.reagentsTitle, "BOTTOMLEFT", 0, -TITLE_TABLE_GAP)
+    -- no auction prices saved: a banner over the plan says how to scan them
+    ns.Components.NoPricesBanner.Create(tab)
+    -- a safety net for what no event tells (a recipe learned, the bags): the rows
+    -- and the Current step drawn again every few seconds while the tab is open
+    local sinceRedraw = 0
+    tab:SetScript("OnUpdate", function(_, elapsed)
+        sinceRedraw = sinceRedraw + elapsed
+        if sinceRedraw >= Config.PLANNER_REDRAW_SECONDS then
+            sinceRedraw = 0
+            if result then
+                RefreshView()
+            end
+        end
+    end)
     tab.reagents:SetPoint("BOTTOMRIGHT")
 
     LevelingTab.ApplyLayout()
@@ -959,7 +1131,8 @@ local LAYOUTS = {
         tab.header:SetPoint("RIGHT", tab.picker, "LEFT", -GAP * 2, 0)
         tab.reagentsBlock:SetPoint("BOTTOMLEFT")
         tab.reagentsBlock:SetPoint("RIGHT", tab.picker, "LEFT", -GAP * 2, 0)
-        tab.reagentsBlock:SetHeight(REAGENTS_HEIGHT + REAGENTS_TITLE_HEIGHT + TITLE_TABLE_GAP)
+        reagentsBaseHeight = REAGENTS_HEIGHT + REAGENTS_TITLE_HEIGHT + TITLE_TABLE_GAP
+        tab.reagentsBlock:SetHeight(reagentsBaseHeight)
         PlaceStepsUnderSummary()
         tab.list:SetPoint("BOTTOMRIGHT", tab.reagentsBlock, "TOPRIGHT", 0, REAGENTS_TITLE_GAP)
     end,
@@ -999,8 +1172,12 @@ function LevelingTab.ApplyLayout()
     for _, block in ipairs({ tab.picker, tab.header, tab.list, tab.reagentsBlock, tab.split }) do
         block:ClearAllPoints()
     end
+    reagentsBaseHeight = nil   -- set by a layout whose reagents have a fixed height
     place()
     tab.picker:Show()
+    if tab.currentStep then
+        RefreshCurrentStep()
+    end
 end
 
 local ALGORITHMS = { "standard", "smart" }
@@ -1030,6 +1207,12 @@ function LevelingTab.Layouts()
         table.insert(choices, { value = index, text = Text("planner.layout_" .. index) })
     end
     return choices
+end
+
+-- The recipe of the first step of the plan (the Current step), nil -- no plan.
+function LevelingTab.CurrentStepRecipe()
+    local step = result and result.steps and result.steps[1]
+    return step and step.recipe
 end
 
 function LevelingTab.Refresh()

@@ -23,6 +23,7 @@
     <Script file="database\fixes.lua"/>
     <Script file="database\gathering.lua"/>
     <Script file="database\gathering_wowhead.lua"/>
+    <Script file="database\trainers.lua"/>
     <Script file="database\recipe_details.lua"/>
     <Script file="utilities\recipe_sources.lua"/>
     <Script file="dataflows\item_names.lua"/>
@@ -33,6 +34,7 @@
     <Script file="dataflows\disenchant.lua"/>
     <Script file="dataflows\gathering.lua"/>
     <Script file="dataflows\craft_planner.lua"/>
+    <Script file="dataflows\trainers.lua"/>
     <Script file="dataflows\skill_planner.lua"/>
     <Script file="services\recipe_scan_service.lua"/>
     <Script file="services\item_name_warmup.lua"/>
@@ -85,11 +87,14 @@
     <Script file="components\loot_glow.lua"/>
     <Script file="components\skill_zones.lua"/>
     <Script file="components\prices_tab.lua"/>
+    <Script file="components\auction_panel.lua"/>
     <Script file="components\recipe_picker.lua"/>
     <Script file="components\craft_button.lua"/>
+    <Script file="components\no_prices_banner.lua"/>
     <Script file="components\crafting_skill_range.lua"/>
     <Script file="components\leveling_tab.lua"/>
     <Script file="components\enchant_target_window.lua"/>
+    <Script file="components\trainers_tab.lua"/>
     <Script file="components\planner_window.lua"/>
     <Script file="components\item_window.lua"/>
     <Script file="components\minimap_button.lua"/>

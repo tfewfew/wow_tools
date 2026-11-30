@@ -11,7 +11,9 @@ WoWTools.prr.RegisterSource(function(...)
 -- planner tab). The profession select (ui/select.lua) is the same as in Dkp.
 --
 -- Prices -- auction prices, craft cost and profit (components/prices_tab.lua);
--- Planner -- the cheapest way to level the profession (components/leveling_tab.lua).
+-- Planner -- the cheapest way to level the profession (components/leveling_tab.lua);
+-- Trainers -- who teaches the profession and where, nearest first (components/trainers_tab.lua):
+-- its own profession (the gathering ones have trainers too), the select shows it there.
 -- The helpers for money and recipe titles are shared by the tabs.
 
 local ADDON, ns = ...
@@ -45,6 +47,7 @@ local MAX_REAGENT_ICONS = 8
 local TABS = {
     { id = "prices", title = "planner.tab_prices", component = "PricesTab" },
     { id = "planner", title = "planner.tab_planner", component = "LevelingTab" },
+    { id = "trainers", title = "planner.tab_trainers", component = "TrainersTab" },
 }
 
 local frame = nil
@@ -167,6 +170,11 @@ function PlannerWindow.Width()
     return Config.PLANNER_LAYOUT_WIDTHS[ns.db.settings.planner.layout] or Config.PLANNER_WIDTH
 end
 
+-- ... and as tall (layout 1: the plan and the reagents one over the other).
+function PlannerWindow.Height()
+    return Config.PLANNER_LAYOUT_HEIGHTS[ns.db.settings.planner.layout] or Config.PLANNER_HEIGHT
+end
+
 local function SelectedTab()
     local selected = ns.db.settings.planner.tab
     for _, tab in ipairs(TABS) do
@@ -192,7 +200,16 @@ local function RefreshTabs()
     ns.Components[selected.component].Refresh()
 end
 
+local function IsTrainersTab()
+    return SelectedTab().id == "trainers"
+end
+
 local function SetProfession(profession)
+    if IsTrainersTab() then
+        ns.Components.TrainersTab.SetProfession(profession)
+        frame.professionSelect:Refresh()
+        return
+    end
     ns.db.settings.planner.profession = profession
     for _, tab in ipairs(TABS) do
         ns.Components[tab.component].OnProfessionChanged()
@@ -211,12 +228,18 @@ local function Create(window)
         emptyText = Text("planner.no_profession"),
         choices = function()
             local choices = {}
-            for _, profession in ipairs(CraftPlanner.Professions()) do
+            local professions = IsTrainersTab() and ns.Components.TrainersTab.Professions() or CraftPlanner.Professions()
+            for _, profession in ipairs(professions) do
                 table.insert(choices, { value = profession, text = ns.GameData.ProfessionName(profession) })
             end
             return choices
         end,
-        selected = PlannerWindow.CurrentProfession,
+        selected = function()
+            if IsTrainersTab() then
+                return ns.Components.TrainersTab.CurrentProfession()
+            end
+            return PlannerWindow.CurrentProfession()
+        end,
         onChange = SetProfession,
     })
     frame.professionSelect:SetPoint("TOPLEFT", PADDING, -HEADER_HEIGHT)
@@ -272,8 +295,14 @@ local function Create(window)
     for _, tab in ipairs(TABS) do
         frame.tabFrames[tab.id] = ns.Components[tab.component].Create(content)
     end
+    -- the faction select of the Trainers tab: in the row of the profession select
+    ns.Components.TrainersTab.PlaceBy(frame.professionSelect)
 
-    frame:HookScript("OnShow", RefreshTabs)
+    -- the prices of Auctionator first (settings.useAuctionatorPrices), then the tabs with them
+    frame:HookScript("OnShow", function()
+        ns.Components.NoPricesBanner.OnPlannerOpened()
+        RefreshTabs()
+    end)
 end
 
 -- The planner tabs for the tab bar of the item window: { { id, text }, ... }.
