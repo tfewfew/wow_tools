@@ -3,6 +3,10 @@ local client = {recipeEvents={"TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE"},
     bankEvents={"PLAYERBANKBAGSLOTS_CHANGED"}}
 WoWTools.modules.character_info.client = client
 
+-- Wrath includes the Rogue axe and Druid polearm proficiencies.
+client.rogueOneHandedAxes = true
+client.druidPolearms = true
+
 function client.CarriedBags()
     local bags = {}
     for id = 0, NUM_BAG_SLOTS or 4 do bags[#bags + 1] = id end

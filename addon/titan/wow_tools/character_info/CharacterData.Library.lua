@@ -19,39 +19,62 @@ local function Readable(value)
 end
 
 
-local requirementFormats = {"ITEM_CLASSES_ALLOWED", "ITEM_RACES_ALLOWED", "ITEM_MIN_LEVEL", "ITEM_MIN_SKILL",
-    "ITEM_REQ_SKILL", "ITEM_REQ_REPUTATION", "ITEM_REQ_SPECIALIZATION"}
 
-local function IsRed(color, text)
-    if Readable(color) and color and Readable(color.r) and Readable(color.g) and Readable(color.b) then
-        if (color.r or 0) >= 0.75 and (color.g or 1) <= 0.33 and (color.b or 1) <= 0.33 then return true end
-    end
-    local hex = type(text) == "string" and text:match("^|c%x%x(%x%x%x%x%x%x)")
-    return hex and tonumber(hex:sub(1, 2), 16) >= 191
-        and tonumber(hex:sub(3, 4), 16) <= 84 and tonumber(hex:sub(5), 16) <= 84
-end
+-- Blizzard ItemArmorSubclass: Cloth 1, Leather 2, Mail 3, Plate 4.
+local armorProficiency = {
+    WARRIOR=4, PALADIN=4, HUNTER=3, ROGUE=2, PRIEST=1, DEATHKNIGHT=4,
+    SHAMAN=3, MAGE=1, WARLOCK=1, MONK=2, DRUID=2, DEMONHUNTER=2, EVOKER=3,
+}
+local universalArmorSlots = {
+    INVTYPE_CLOAK=true, INVTYPE_NECK=true, INVTYPE_FINGER=true, INVTYPE_TRINKET=true, INVTYPE_BODY=true,
+    INVTYPE_TABARD=true, INVTYPE_HOLDABLE=true,
+}
+local dualWield = {WARRIOR=true, HUNTER=true, ROGUE=true, DEATHKNIGHT=true, SHAMAN=true, MONK=true, DEMONHUNTER=true}
+local specializedArmor = {
+    [6]={WARRIOR=true,PALADIN=true,SHAMAN=true}, -- Shield
+    [7]={PALADIN=true}, -- Libram
+    [8]={DRUID=true}, -- Idol
+    [9]={SHAMAN=true}, -- Totem
+    [10]={DEATHKNIGHT=true}, -- Sigil
+    [11]={PALADIN=true,DRUID=true,SHAMAN=true,DEATHKNIGHT=true}, -- Relic
+}
 
-local function UnmetRequirement(line, metadata)
-    if not Readable(line) or type(line) ~= "table" then return false end
-    if TooltipUtil and TooltipUtil.SurfaceArgs then pcall(TooltipUtil.SurfaceArgs, line) end
-    local kind, left, right = line.type, line.leftText, line.rightText
-    if not Readable(kind) or not Readable(left) or not Readable(right) then return false end
-    local leftRed, rightRed = IsRed(line.leftColor, left), IsRed(line.rightColor, right)
-    if not leftRed and not rightRed then return false end
-    local kinds = Enum and Enum.TooltipDataLineType
-    if kind ~= nil and kinds and (kind == kinds.UsageRequirement or kind == kinds.ErrorLine or kind == kinds.EquipSlot) then
-        return true
+local weaponProficiency = {
+    [0]={WARRIOR=true,PALADIN=true,HUNTER=true,SHAMAN=true,DEATHKNIGHT=true,MONK=true,DEMONHUNTER=true,EVOKER=true}, -- Axe
+    [1]={WARRIOR=true,PALADIN=true,HUNTER=true,SHAMAN=true,DEATHKNIGHT=true,EVOKER=true}, -- Two-handed axe
+    [2]={WARRIOR=true,HUNTER=true,ROGUE=true}, -- Bow
+    [3]={WARRIOR=true,HUNTER=true,ROGUE=true}, -- Gun
+    [4]={WARRIOR=true,PALADIN=true,ROGUE=true,PRIEST=true,DEATHKNIGHT=true,SHAMAN=true,MONK=true,DRUID=true,EVOKER=true}, -- Mace
+    [5]={WARRIOR=true,PALADIN=true,DEATHKNIGHT=true,SHAMAN=true,DRUID=true,EVOKER=true}, -- Two-handed mace
+    [6]={WARRIOR=true,PALADIN=true,HUNTER=true,DEATHKNIGHT=true,MONK=true,DRUID=true}, -- Polearm
+    [7]={WARRIOR=true,PALADIN=true,HUNTER=true,ROGUE=true,DEATHKNIGHT=true,MAGE=true,WARLOCK=true,
+        MONK=true,DEMONHUNTER=true,EVOKER=true}, -- Sword
+    [8]={WARRIOR=true,PALADIN=true,HUNTER=true,DEATHKNIGHT=true,EVOKER=true}, -- Two-handed sword
+    [9]={DEMONHUNTER=true}, -- Warglaive
+    [10]={WARRIOR=true,HUNTER=true,PRIEST=true,SHAMAN=true,MAGE=true,WARLOCK=true,MONK=true,DRUID=true,EVOKER=true}, -- Staff
+    [13]={WARRIOR=true,HUNTER=true,ROGUE=true,SHAMAN=true,MONK=true,DRUID=true,DEMONHUNTER=true,EVOKER=true}, -- Fist weapon
+    [15]={WARRIOR=true,HUNTER=true,ROGUE=true,PRIEST=true,SHAMAN=true,MAGE=true,WARLOCK=true,DRUID=true,EVOKER=true}, -- Dagger
+    [16]={WARRIOR=true,HUNTER=true,ROGUE=true}, -- Thrown
+    [18]={WARRIOR=true,HUNTER=true,ROGUE=true}, -- Crossbow
+    [19]={PRIEST=true,MAGE=true,WARLOCK=true}, -- Wand
+}
+
+local function ClassCanEquip(metadata, weapon, classFile)
+    local subtype, slot = metadata.subclass, metadata.equipLocation
+    if weapon then
+        if slot == "INVTYPE_WEAPONOFFHAND" and not dualWield[classFile] then return false end
+        if subtype == 14 or subtype == 20 then return true end -- Miscellaneous weapons and fishing poles
+        local classes = weaponProficiency[subtype]
+        if module.client.rogueOneHandedAxes and subtype == 0 and classFile == "ROGUE" then return true end
+        if not module.client.druidPolearms and subtype == 6 and classFile == "DRUID" then return false end
+        return classes and classes[classFile] == true
     end
-    local text = leftRed and left or right
-    if type(text) ~= "string" then return false end
-    text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
-    if text == metadata.subclassLabel or text == metadata.slot then return true end
-    for _, localized in ipairs(requirementFormats) do
-        local format = _G[localized]
-        local prefix = type(format) == "string" and format:match("^([^%%]+)")
-        if prefix and text:sub(1, #prefix) == prefix then return true end
+    if universalArmorSlots[slot] or subtype == 0 or subtype == 5 then return true end
+    if type(subtype) == "number" and subtype >= 1 and subtype <= 4 then
+        return subtype <= (armorProficiency[classFile] or 0)
     end
-    return false
+    local classes = specializedArmor[subtype]
+    return classes and classes[classFile] == true
 end
 
 local function TooltipLines(reader, item)
@@ -62,30 +85,44 @@ local function TooltipLines(reader, item)
     if Readable(lines) and type(lines) == "table" and #lines > 0 then return lines end
 end
 
-function module.CanWearItem(metadata, link, itemID, level)
-    if not metadata or not metadata.name or not Readable(level) or type(level) ~= "number" or level < 1 then return false end
+local function MeetsItemClassRestriction(lines, className, classFile)
+    local format = ITEM_CLASSES_ALLOWED
+    local prefix = type(format) == "string" and format:match("^([^%%]+)")
+    if not prefix then return true end
+    local male = LOCALIZED_CLASS_NAMES_MALE and LOCALIZED_CLASS_NAMES_MALE[classFile]
+    local female = LOCALIZED_CLASS_NAMES_FEMALE and LOCALIZED_CLASS_NAMES_FEMALE[classFile]
+    for _, line in ipairs(lines or {}) do
+        if Readable(line) and type(line) == "table" then
+            if TooltipUtil and TooltipUtil.SurfaceArgs then pcall(TooltipUtil.SurfaceArgs, line) end
+            local text = line.leftText
+            if Readable(text) and type(text) == "string" then
+                text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+                if text:sub(1, #prefix) == prefix then
+                    local classes = text:sub(#prefix + 1):gsub("、", ","):gsub("，", ",")
+                    for name in classes:gmatch("[^,]+") do
+                        local token = name:match("^%s*(.-)%s*$")
+                        if token == className or token == male or token == female then return true end
+                    end
+                    return false
+                end
+            end
+        end
+    end
+    return true
+end
+
+function module.CanWearItem(metadata, link, itemID, className, classFile)
+    if not metadata or not metadata.name or not Readable(classFile) or type(classFile) ~= "string" then return false end
     local classes = Enum and Enum.ItemClass
     local weapon, armor = classes and classes.Weapon or 2, classes and classes.Armor or 4
     if metadata.class ~= weapon and metadata.class ~= armor then return false end
-    if not metadata.equipLocation or metadata.equipLocation == "" or type(metadata.required) ~= "number"
-        or metadata.required > level then return false end
+    if not metadata.equipLocation or metadata.equipLocation == "" then return false end
+    if not ClassCanEquip(metadata, metadata.class == weapon, classFile) then return false end
 
     local tooltip = C_TooltipInfo
     local lines = tooltip and (TooltipLines(tooltip.GetHyperlink, link) or TooltipLines(tooltip.GetItemByID, itemID))
-    if lines then
-        for _, line in ipairs(lines) do
-            if UnmetRequirement(line, metadata) then return false end
-        end
-        return true
-    end
-
-    -- Ordinary cloaks have no armor or weapon proficiency requirement. The
-    -- action-bar API can return false for equipment in another character's bags.
-    if metadata.class == armor and metadata.equipLocation == "INVTYPE_CLOAK" then return true end
-    local usable = C_Item and C_Item.IsUsableItem or IsUsableItem
-    if type(usable) ~= "function" then return false end
-    local ok, allowed = pcall(usable, link or itemID)
-    return ok and Readable(allowed) and allowed == true
+    className = Readable(className) and className or nil
+    return MeetsItemClassRestriction(lines, className, classFile)
 end
 
 function module.RestedExperience(record, online, now)

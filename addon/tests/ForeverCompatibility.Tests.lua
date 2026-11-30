@@ -1327,29 +1327,35 @@ do
     function GetMoneyString(value) assert(type(value) == "number"); return tostring(value) end
     function SearchBoxTemplate_OnTextChanged() end
     local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
+    local originalClass, originalLevel, originalClassesAllowed = UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED
+    function UnitClass(unit) assert(unit == "player"); return "德鲁伊", "DRUID", 11 end
+    function UnitLevel(unit) if unit == "player" then return 8 end; return originalLevel(unit) end
+    ITEM_CLASSES_ALLOWED = "职业：%s"
     local sampleGear = {
-        [14365]={name="秘术师斗篷", level=10, class=4, slot="INVTYPE_CLOAK"},
-        [2310]={name="雕花皮质披风", level=8, class=4, slot="INVTYPE_CLOAK"},
-        [123]={name="可用护甲", level=50, class=4, slot="INVTYPE_CHEST"},
-        [127]={name="未学的武器", level=10, class=2, slot="INVTYPE_WEAPON"},
-        [124]={name="其他职业", level=10, class=2, slot="INVTYPE_WEAPON"},
-        [125]={name="等级不足", level=70, class=4, slot="INVTYPE_CHEST"},
-        [126]={name="材料", level=1, class=7},
+        [14365]={name="秘术师斗篷", level=10, class=4, subclass=1, slot="INVTYPE_CLOAK"},
+        [2310]={name="雕花皮质披风", level=8, class=4, subclass=1, slot="INVTYPE_CLOAK"},
+        [123]={name="高等级皮甲", level=50, class=4, subclass=2, slot="INVTYPE_CHEST"},
+        [127]={name="单手剑", level=10, class=2, subclass=7, slot="INVTYPE_WEAPON"},
+        [124]={name="其他职业", level=10, class=4, subclass=1, slot="INVTYPE_CLOAK"},
+        [125]={name="板甲", level=70, class=4, subclass=4, slot="INVTYPE_CHEST"},
+        [126]={name="材料", level=1, class=7, subclass=0},
+        [128]={name="高等级法杖", level=50, class=2, subclass=10, slot="INVTYPE_2HWEAPON"},
     }
     C_Item.IsUsableItem = function() return false end
     C_Item.GetItemInfo = function(query)
         local id = tonumber(query) or tonumber(query:match("item:(%d+)"))
         local gear = sampleGear[id]
         if not gear then return originalItemInfo(query) end
-        return gear.name, "item:" .. id, 1, 60, gear.level, "种类", "型号", 1, gear.slot, 134400, 0, gear.class
+        return gear.name, "item:" .. id, 1, 60, gear.level, "种类", "型号", 1,
+            gear.slot, 134400, 0, gear.class, gear.subclass
     end
     Enum.TooltipDataLineType = Enum.TooltipDataLineType or {}
     Enum.TooltipDataLineType.UsageRequirement = 43
     Enum.TooltipDataLineType.EquipSlot = 21
     C_TooltipInfo = {
         GetHyperlink=function(link)
-            if link == "item:124" then return {lines={{type=43, leftColor={r=1,g=0.1,b=0.1}}}} end
-            if link == "item:127" then return {lines={{type=21, rightColor={r=1,g=0.1,b=0.1}}}} end
+            if link == "item:124" then return {lines={{type=43, leftText="职业：法师、牧师"}}} end
+            if link == "item:128" then return {lines={{type=43, leftText="需要等级 50", leftColor={r=1,g=0.1,b=0.1}}}} end
             if link == "item:123" then return {lines={{type=21, leftText="胸部"}}} end
         end,
         GetItemByID=function(id)
@@ -1363,7 +1369,7 @@ do
         offlineRest={amount=450, maximum=10000, resting=true, at=12345678-8*3600},
         professions="165|制皮|300|300", secondarySkills="185|烹饪|125|150", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
         inventory={["背包"]={at=12345678, items={{id=14365, count=1},{id=2310, count=1},{id=123, count=1},
-            {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1}}},
+            {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1},{id=128, count=1}}},
             ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
         sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
         trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
@@ -1447,10 +1453,9 @@ do
                 if child:IsVisible() and child.contractEntries and child.contractEntries[1]
                     and child.contractEntries[1].metadata then results = child.contractEntries end
             end
-            assert(results and #results == 3 and results[1].id == 14365 and results[2].id == 2310 and results[3].id == 123,
-                "Gear in an alt's bag was filtered out or an unmet equip requirement was ignored")
-            local cloak = {name="秘术师斗篷", class=4, equipLocation="INVTYPE_CLOAK", required=10}
-            assert(not characterInfo.CanWearItem(cloak, "item:14365", 14365, 8), "Minimum level was ignored")
+            assert(results and #results == 4 and results[1].id == 14365 and results[2].id == 2310
+                and results[3].id == 123 and results[4].id == 128,
+                "Item filtering should depend on class rather than level or the action-bar usability flag")
         elseif label == "天赋" and flavor == "forerver" then
             local displayed = {}
             for _, object in ipairs(widgets) do
@@ -1461,6 +1466,7 @@ do
         end
     end
     C_Item.GetItemInfo, C_Item.IsUsableItem, C_TooltipInfo = originalItemInfo, nil, originalTooltipInfo
+    UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED = originalClass, originalLevel, originalClassesAllowed
     settings.Open(previous)
     assert(not embedded:IsVisible(), "Character data remained visible after selecting another settings tab")
     characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil

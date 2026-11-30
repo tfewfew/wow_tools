@@ -85,7 +85,7 @@ end
 local function ItemMetadata(query)
     local get = C_Item.GetItemInfo or GetItemInfo
     if not get then return {} end
-    local name, link, quality, level, required, category, subtype, _, loc, icon, _, class = get(query)
+    local name, link, quality, level, required, category, subtype, _, loc, icon, _, class, subclass = get(query)
     local slot = loc and loc ~= "" and _G[loc] or nil
     local model = subtype and subtype ~= "" and subtype ~= category and subtype or nil
     if class and Enum.ItemClass and class == Enum.ItemClass.Armor and (loc == "INVTYPE_FINGER" or loc == "INVTYPE_NECK") then
@@ -93,7 +93,7 @@ local function ItemMetadata(query)
     end
     if name and C_Item.GetDetailedItemLevelInfo then level = C_Item.GetDetailedItemLevelInfo(query) or level end
     return {name=name, link=link, quality=quality, level=level, required=required, category=category,
-        model=model or slot, slot=slot, equipLocation=loc, class=class, subclassLabel=subtype, icon=icon}
+        model=model or slot, slot=slot, equipLocation=loc, class=class, subclass=subclass, icon=icon}
 end
 
 ItemName = function(item)
@@ -617,7 +617,8 @@ function module.BuildCharacterView(host)
         local query = (search:GetText() or ""):match("^%s*(.-)%s*$"):lower()
         local filtered = {}
         local itemPage = columns == itemColumns
-        local playerLevel = itemPage and state.usable and UnitLevel and UnitLevel("player")
+        local playerClass, playerClassFile
+        if itemPage and state.usable and UnitClass then playerClass, playerClassFile = UnitClass("player") end
         for index, row in ipairs(rows) do
             local matches = query == "" or row.id and tostring(row.id) == query
             if not matches then
@@ -629,7 +630,7 @@ function module.BuildCharacterView(host)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (state.itemSource == "" or row.source == state.itemSource))) then
                 if itemPage and state.usable and row.usable == nil then
-                    row.usable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerLevel)
+                    row.usable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerClass, playerClassFile)
                 end
                 if not itemPage or not state.usable or row.usable then
                     row.index = index
