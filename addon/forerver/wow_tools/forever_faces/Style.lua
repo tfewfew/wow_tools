@@ -69,7 +69,7 @@ function style.Source(unit)
     return style.Applies(unit) and style.Config().source or "unit"
 end
 
-function style.Load(model, unit)
+function style.Load(model, unit, modelUnit)
     local config = style.Config()
     local applies = style.Applies(unit)
     local source = style.Source(unit)
@@ -81,7 +81,7 @@ function style.Load(model, unit)
         if config.fileID == 0 then return false, "请填写大于 0 的模型 FileID" end
         ok, result = pcall(model.SetModel, model, config.fileID, config.noMip)
     else
-        ok, result = pcall(model.SetUnit, model, unit, false)
+        ok, result = pcall(model.SetUnit, model, modelUnit or unit, false)
     end
     if model.SetPaused then model:SetPaused(applies and config.animation == "paused") end
     if applies and config.animation == "idle" and model.SetAnimation then model:SetAnimation(0) end
