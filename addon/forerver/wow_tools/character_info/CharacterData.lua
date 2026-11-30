@@ -3,6 +3,7 @@ local module = WoWTools.modules.character_info
 local collect = {}
 local currentKey, changed, bankOpen, mailboxOpen, auctionOpen, inWorld
 local pending = {}
+local lastRestSample
 local queued
 local trackedCooldowns = {
     [19566] = {name="筛盐", profession="制皮"},
@@ -293,17 +294,28 @@ function collect.overview(record)
     local level = Number(Safe(UnitLevel, "player"))
     if level and level > 0 then record.level = level end
     local maximum = Number(Safe(UnitXPMax, "player"))
-    local maxLevel = GameRulesUtil and GameRulesUtil.IsPlayerAtEffectiveMaxLevel
-    if maximum == 0 or Safe(maxLevel) == true then
-        record.xpMaximum, record.xp, record.restedXP = 0, nil, nil
-    elseif maximum then
+    if maximum and maximum > 0 and level and level > 0 then
         local xp = Number(Safe(UnitXP, "player"))
-        if xp then
-            record.xpMaximum, record.xp = maximum, xp
-            if GetXPExhaustion then
-                local ok, rested = pcall(GetXPExhaustion)
-                if ok and Plain(rested) then record.restedXP = Number(rested) or 0 end
+        if xp and xp <= maximum then record.xpMaximum, record.xp = maximum, xp end
+        if xp and xp <= maximum and type(GetXPExhaustion) == "function" then
+            local ok, amount = pcall(GetXPExhaustion)
+            if ok and Plain(amount) then
+                local rested = amount == nil and 0 or Number(amount)
+                if rested ~= nil then
+                    record.restedXP = rested
+                    local resting = Safe(IsResting)
+                    if type(resting) == "boolean" then
+                        lastRestSample = {record=record, maximum=maximum, resting=resting, amount=rested}
+                    end
+                end
             end
+        end
+    elseif maximum == 0 and level and level > 0 then
+        -- During world teardown UnitXPMax can return zero on an uncapped character.
+        local cap = Number(Safe(GetEffectivePlayerMaxLevel)) or Number(Safe(GetMaxPlayerLevel))
+            or Number(Safe(GetMaxLevelForLatestExpansion))
+        if cap and cap > 0 and level >= cap then
+            record.xpMaximum, record.xp, record.restedXP, lastRestSample = 0, nil, nil, nil
         end
     end
     local zone = Text(Safe(GetRealZoneText)) or Text(Safe(GetZoneText))
@@ -541,15 +553,32 @@ local handlers = {
         inWorld = true
         if module.Preferences().recordingPaused then return end
         if initial or reload or not currentKey then
-            SetIdentity()
+            lastRestSample = nil
+            local role = SetIdentity()
+            if role then
+                role.offlineRest = nil
+                collect.overview(role)
+            end
             RequestSnapshots()
         else Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns") end
     end,
-    PLAYER_LEAVING_WORLD = function() inWorld = false end,
-    PLAYER_LOGOUT = function()
-        Flush()
+    PLAYER_LEAVING_WORLD = function()
         local role = Current()
-        if role then collect.overview(role) end
+        if inWorld and role and not module.Preferences().recordingPaused then collect.overview(role) end
+        inWorld = false
+    end,
+    PLAYER_LOGOUT = function()
+        local role = Current()
+        if role then
+            if inWorld then collect.overview(role) end
+            local sample = lastRestSample
+            if sample and sample.record == role and sample.maximum == role.xpMaximum then
+                role.offlineRest = {at=Now(), maximum=sample.maximum, amount=sample.amount, resting=sample.resting}
+            else
+                role.offlineRest = nil
+            end
+        end
+        Flush()
     end,
     PLAYER_LEVEL_UP = function(_, level)
         local record = Current()
@@ -581,6 +610,7 @@ local handlers = {
     ZONE_CHANGED_NEW_AREA = function() Queue("overview") end,
     PLAYER_XP_UPDATE = function(_, unit) if not unit or unit == "player" then Queue("overview") end end,
     UPDATE_EXHAUSTION = function() Queue("overview") end,
+    PLAYER_UPDATE_RESTING = function() Queue("overview") end,
     MAIL_SHOW = function() mailboxOpen = true end,
     MAIL_CLOSED = function() mailboxOpen, mailDraft, pendingReceived = false, nil, nil end,
     MAIL_INBOX_UPDATE = function() if mailboxOpen then Queue("mail") end end,

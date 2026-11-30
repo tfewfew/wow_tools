@@ -162,6 +162,56 @@ local function BuildGlyphs(board)
     end
 end
 
+local function ClassFile(role)
+    if role.classFile then return role.classFile end
+    if not role.classId then return nil end
+    local classInfo = C_CreatureInfo and C_CreatureInfo.GetClassInfo and C_CreatureInfo.GetClassInfo(role.classId)
+    if classInfo and classInfo.classFile then return classInfo.classFile end
+    if GetClassInfo then
+        local _, token = GetClassInfo(role.classId)
+        return token
+    end
+end
+
+local function BackgroundForTree(classFile, index, treeCount)
+    local images = backgrounds[classFile]
+    if not images then return nil end
+    if classFile == "DRUID" and treeCount == 4 then
+        local druidOrder = {1, 2, 2, 3}
+        return images[druidOrder[index]]
+    end
+    return images[index]
+end
+
+local function DrawTraitBackground(board, pool, index, fileID, left, right, height)
+    local tiles = pool[index]
+    if not fileID or right <= left or height <= 0 then
+        for _, tile in ipairs(tiles or {}) do tile:Hide() end
+        return
+    end
+    if not tiles then
+        tiles = {}
+        for piece = 1, 4 do
+            local tile = board:CreateTexture(nil, "BORDER", nil, -2)
+            tile:SetAlpha(0.72)
+            tiles[piece] = tile
+        end
+        pool[index] = tiles
+    end
+    local width = right - left
+    local mainWidth, mainHeight = width * 0.73, height * 0.86
+    for piece, tile in ipairs(tiles) do
+        local isLeft = piece == 1 or piece == 3
+        local isTop = piece > 2
+        tile:ClearAllPoints()
+        tile:SetPoint("TOPLEFT", board, "TOPLEFT", left + (isLeft and 0 or mainWidth),
+            -43 - (isTop and 0 or mainHeight))
+        tile:SetSize(isLeft and mainWidth or (width - mainWidth), isTop and mainHeight or (height - mainHeight))
+        tile:SetTexture(fileID + piece - 1)
+        tile:Show()
+    end
+end
+
 local function DrawClassic(parent)
     local board = style.Frame(parent, 1)
     board:SetSize(640, 570)
@@ -185,15 +235,10 @@ local function DrawClassic(parent)
     end
     return board, function(snapshot, role)
         local trees, total, used, edgeIndex = snapshot.trees or {}, 0, 0, 1
-        local classFile = role.classFile
-        if not classFile and role.classId and GetClassInfo then
-            local _, classToken = GetClassInfo(role.classId)
-            classFile = classToken
-        end
-        local classArt = backgrounds[classFile]
+        local classFile = ClassFile(role)
         for index, origin in ipairs(classicOrigins) do
             local tree = trees[index]
-            local groupArt = classArt and classArt[index]
+            local groupArt = BackgroundForTree(classFile, index, #trees)
             for piece, texture in ipairs(art[index]) do
                 texture:SetTexture(tree and groupArt and (groupArt + piece - 1) or nil)
             end
@@ -229,7 +274,7 @@ local function DrawTraits(parent)
     board:SetPoint("TOPLEFT", 4, -30)
     board:SetPoint("BOTTOMRIGHT", -4, 4)
     local points = AddPointLabel(board)
-    local glyphs, edges, nodes, labels = {}, {}, {}, {}
+    local glyphs, edges, nodes, labels, art = {}, {}, {}, {}, {}
     return board, function(snapshot, role)
         local choices = snapshot.nodes
         local left, top, right, bottom, total = math.huge, math.huge, -math.huge, -math.huge, 0
@@ -262,15 +307,30 @@ local function DrawTraits(parent)
             end
         end
         local trees = snapshot.trees or {}
+        local centers = {}
         for index, group in ipairs(trees) do
             local label = labels[index] or style.Font(board)
             labels[index] = label
             local bounds = group.id and headings[group.id]
             local x = bounds and (bounds.low + bounds.high) / 2 + 12 or (index-0.5) * width / #trees
+            centers[index] = {x=x, tree=index}
             label:ClearAllPoints()
             label:SetPoint("TOP", board, "TOPLEFT", x, -27)
             label:SetText(group.name .. " (" .. (group.spent or 0) .. ")")
             label:Show()
+        end
+        table.sort(centers, function(a, b) return a.x < b.x end)
+        local classFile = ClassFile(role)
+        local artHeight = height - (#runes > 0 and 76 or 50)
+        for index, center in ipairs(centers) do
+            local previous, following = centers[index - 1], centers[index + 1]
+            local startX = previous and (previous.x + center.x) / 2 + 2 or 5
+            local endX = following and (center.x + following.x) / 2 - 2 or width - 5
+            DrawTraitBackground(board, art, center.tree, BackgroundForTree(classFile, center.tree, #trees),
+                startX, endX, artHeight)
+        end
+        for index = #trees + 1, #art do
+            for _, tile in ipairs(art[index]) do tile:Hide() end
         end
         for index, rune in ipairs(runes) do
             local icon = glyphs[index] or IconButton(board, 22)

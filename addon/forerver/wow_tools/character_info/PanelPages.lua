@@ -16,6 +16,29 @@ local function Button(parent, text, x, y, width, action)
     return button
 end
 
+local function IconButton(parent, atlas, text, x, action)
+    local button = CreateFrame("Button", nil, parent)
+    button:SetSize(18, 20)
+    button:SetPoint("TOPLEFT", x, -2)
+    button:SetHighlightTexture("Interface/Buttons/ButtonHilight-Square")
+    local icon = button:CreateTexture(nil, "ARTWORK")
+    icon:SetAtlas(atlas)
+    icon:SetSize(17, 17)
+    icon:SetPoint("CENTER")
+    button:SetScript("OnClick", action)
+    button:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(text)
+        GameTooltip:Show()
+    end)
+    local function Clear(self)
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end
+    button:SetScript("OnLeave", Clear)
+    button:SetScript("OnHide", Clear)
+    return button
+end
+
 local function Dropdown(parent, text, x, y, width, populate)
     local menu = style.Dropdown(parent, text, populate)
     menu:SetSize(width, 24)
@@ -344,8 +367,8 @@ local function Instances(page)
     raids:SetPoint("BOTTOMRIGHT", -4, 4)
     local partyList, raidsList = RaidList(party), RaidList(raids)
     local refresh
-    Button(page, "↺", 10, -2, 18, function() module.Request("副本") end)
-    Button(page, "⇄", 32, -2, 18, function()
+    IconButton(page, "common-icon-undo", "刷新副本锁定", 10, function() module.Request("副本") end)
+    IconButton(page, "loottoast-arrow-orange", "切换副本显示方式", 32, function()
         local prefs = module.Preferences()
         prefs.splitInstances = not prefs.splitInstances
         refresh()
@@ -490,7 +513,7 @@ local function LocalizedSpellIcon(id)
 end
 
 local function Professions(page)
-    local pane = Pane(page, 4, -40, -4, 4)
+    local pane = Pane(page, 4, -54, -4, 4)
     local heading = Label(page, "所学专业")
     heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 161, 2)
     heading = Label(page, "专业CD")
