@@ -4,7 +4,7 @@
 ## Author: Ray
 ## Version: 2.2.181
 ## X-WoWTools-Flavor: forerver
-## SavedVariables: wowDetectorDB, fightDetectorDB, wowToolsRealmLevels, wowToolsCharacterInfoDB
+## SavedVariables: wowDetectorDB, fightDetectorDB, wowToolsRealmLevels
 ## SavedVariablesPerCharacter: wowToolsCharacterRecord, wowToolsCharacterSettings
 ## OptionalDeps: QuestieDB
 

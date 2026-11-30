@@ -4,7 +4,7 @@
 ## Author: Ray
 ## Version: 2.1.122
 ## X-WoWTools-Flavor: titan
-## SavedVariables: wowDetectorDB, fightDetectorDB, wowToolsRealmLevels, wowToolsCharacterInfoDB
+## SavedVariables: wowDetectorDB, fightDetectorDB, wowToolsRealmLevels
 ## SavedVariablesPerCharacter: wowToolsCharacterRecord
 
 bigfoot_channel\Libs\LibStub\LibStub.lua
