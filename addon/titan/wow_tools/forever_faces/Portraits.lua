@@ -47,20 +47,6 @@ local Reload -- loads a portrait's unit again, defined after Refresh
 local pending = {} -- [texture] = true, waiting for combat to end
 local hooked = {}
 
-
--- Temporary target-of-target capture. Keep counts and the last few transitions
--- in memory and persist one snapshot only when the player asks for it.
-local targetPortraitTexture
-local traceCounts, traceEvents, traceNext = {}, {}, 1
-local TRACE_LIMIT = 24
-
-local function Trace(unit, event)
-	if unit ~= "targettarget" then return end
-	traceCounts[event] = (traceCounts[event] or 0) + 1
-	traceEvents[traceNext] = event
-	traceNext = traceNext % TRACE_LIMIT + 1
-end
-
 local function DB() return ns.DB() end
 
 local function Secret(v)
@@ -179,6 +165,13 @@ end
 
 local function IsTargetOfTarget(unit)
 	return unit == "targettarget" or unit == "focustarget"
+end
+
+local function IsNativeTargetChainPortrait(texture, unit)
+	local frame
+	if unit == "targettarget" then frame = TargetFrameToT end
+	if unit == "focustarget" then frame = FocusFrameToT end
+	return frame and (frame.portrait == texture or frame.Portrait == texture)
 end
 
 -- nil means the client did not expose a readable status for this ID.
@@ -359,7 +352,6 @@ local function Build(texture, e)
 	model:SetScript("OnModelLoaded", function()
 		local entry = entries[texture]
 		if not entry or not entry.unit or entry.dirty then return end
-		Trace(entry.unit, "modelLoaded")
 		ModelLoaded(entry, "OnModelLoaded")
 		if Wanted(texture, entry) then Show3D(texture) end
 	end)
@@ -451,9 +443,29 @@ local function Build(texture, e)
 	e.model, e.back, e.cover, e.fade, e.shade, e.tint, e.ring, e.disc = model, back, cover, fade, shade, tint, ring, disc
 end
 
+local function PrepareModel(texture, e)
+	if InCombatLockdown() and texture:GetParent():IsProtected() then
+		pending[texture] = true
+		return false
+	end
+	pending[texture] = nil
+	Build(texture, e)
+	e.dirty = true
+	return true
+end
+
 local function Refresh(texture, force)
 	local e = entries[texture]
 	if not e then return end
+	local db = DB()
+	-- The protected target-chain frame can first appear during combat. Prepare
+	-- its model and anchors at login even if the native frame is still hidden.
+	if e.nativeTargetChain and not e.model and db and db.enabled and db.units then
+		if not PrepareModel(texture, e) then return end
+		e.styleConfig = ns.style.Config()
+		e.w, e.h = texture:GetSize()
+		Layout(texture, e)
+	end
 	if not Wanted(texture, e) then
 		Flat(texture)
 		return
@@ -474,15 +486,9 @@ local function Refresh(texture, force)
 		e.dirty, e.blocked, e.retries = true, nil, nil
 	end
 
-	if not e.model then
-		local parent = texture:GetParent()
-		if InCombatLockdown() and parent:IsProtected() then
-			pending[texture] = true
-			Flat(texture)
-			return
-		end
-		Build(texture, e)
-		e.dirty = true
+	if not e.model and not PrepareModel(texture, e) then
+		Flat(texture)
+		return
 	end
 
 	-- the target of target is redrawn every frame: nothing new, nothing to do
@@ -538,10 +544,8 @@ local function Refresh(texture, force)
 		-- Only count a DisplayID if ClearModel proved it wasn't left over.
 		e.checkDisplayID = loadingUnit and HasModelID(model, model.GetDisplayInfo) == false
 		e.modelUnit = loadingUnit and PortraitModelUnit(e) or nil
-		Trace(e.unit, "bind")
 		local ok, set = ns.style.Load(model, e.unit, e.modelUnit)
 		if not ok or (not Secret(set) and set == false) then
-			Trace(e.unit, "bindRejected")
 			e.modelError = not ok and tostring(set) or "客户端拒绝加载该单位模型"
 			e.dirty = true
 			if loadingUnit and ok then
@@ -577,10 +581,7 @@ local function Refresh(texture, force)
 			tries = tries + 1
 			if entry.unit and not entry.loaded and not entry.dirty then
 				local signal = ModelLoadSignal(entry)
-				if signal then
-					Trace(entry.unit, signal)
-					ModelLoaded(entry, signal)
-				end
+				if signal then ModelLoaded(entry, signal) end
 			end
 			if not entry.loaded and not entry.dirty and tries < RETRIES then
 				C_Timer.After(LOAD_CHECK * tries * 2, Check)
@@ -615,7 +616,6 @@ local function Recheck()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
 		if e.shown and IsTargetOfTarget(e.unit) and texture:IsVisible() and LostTargetModel(e) then
-			Trace(e.unit, "modelLost")
 			Flat(texture)
 			e.dirty, e.loaded, e.loadSignal = true, false, nil
 		end
@@ -648,11 +648,11 @@ local function Hook(texture)
 	if hooked[texture] then return end
 	hooked[texture] = true
 
-	-- the game put a plain picture here (book, class or buyback icon)
+	-- A book or buyback icon replaces the unit. A native target-chain
+	-- portrait owns its unit token, even when EasyFrames redraws its class icon.
 	local function Picture()
 		local e = entries[texture]
-		if e then
-			Trace(e.unit, "replaceTexture")
+		if e and not e.nativeTargetChain then
 			e.unit = nil
 			Flat(texture)
 		end
@@ -750,11 +750,10 @@ local function OnPortrait(texture, unit)
 	-- a hidden identity can't be compared; a new unit is then told by the
 	-- target / focus / group events instead (see Swapped)
 	if Secret(guid) then guid = nil end
-	if unit == "targettarget" then targetPortraitTexture = texture end
 	if e.unit ~= unit or e.guid ~= guid then
-		Trace(unit, guid and e.guid == guid and "rebindSameGUID" or "unitChange")
 		Flat(texture)
 		e.unit, e.guid, e.events = unit, guid, nil
+		e.nativeTargetChain = IsNativeTargetChainPortrait(texture, unit)
 		e.retryUnitAt, e.modelUnit = nil, nil
 		e.dirty, e.blocked, e.retries = true, nil, nil
 	end
@@ -772,9 +771,9 @@ ns.OnPortrait = OnPortrait
 local function OnUnitPortrait(frame)
 	if not frame or (frame.IsForbidden and frame:IsForbidden()) then return end
 	local unit = frame.unit
-	if Secret(unit) or type(unit) ~= "string" or not frame.portrait then return end
-	Trace(unit, "unitFrameUpdate")
-	OnPortrait(frame.portrait, unit)
+	if Secret(unit) or type(unit) ~= "string" then return end
+	local texture = frame.portrait or (IsTargetOfTarget(unit) and frame.Portrait)
+	if texture then OnPortrait(texture, unit) end
 end
 
 local refreshQueued = false
@@ -790,65 +789,6 @@ local function QueueUnitPortraits()
 		OnUnitPortrait(TargetFrameToT)
 		OnUnitPortrait(FocusFrameToT)
 	end)
-end
-
-local function CaptureValue(object, getter)
-	if not getter then return "unavailable" end
-	local value = getter(object)
-	if Secret(value) then return "restricted" end
-	return value
-end
-
-local function CaptureLayer(frame)
-	return frame:GetFrameStrata() .. ":" .. frame:GetFrameLevel()
-end
-
-function ns.CaptureTargetPortrait()
-	local native = TargetFrameToT and (TargetFrameToT.portrait or TargetFrameToT.Portrait)
-	local texture = native or targetPortraitTexture
-	local e = texture and entries[texture]
-	if not e or not texture:IsVisible() then
-		ns.Print("目标的目标头像当前不可见。空圆出现时输入 /ff capture。")
-		return
-	end
-
-	local counts, recent = {}, {}
-	for event, count in pairs(traceCounts) do counts[event] = count end
-	for offset = 0, TRACE_LIMIT - 1 do
-		local event = traceEvents[(traceNext + offset - 1) % TRACE_LIMIT + 1]
-		if event then recent[#recent + 1] = event end
-	end
-	local width, height = texture:GetSize()
-	local record = {
-		capturedAt = time(),
-		counts = counts,
-		recent = recent,
-		unit = e.unit or "-",
-		modelUnit = e.modelUnit or "-",
-		signal = e.loadSignal or "-",
-		nativeReady = Is(IsUnitModelReadyForUI, "targettarget"),
-		shown = e.shown == true,
-		loaded = e.loaded == true,
-		dirty = e.dirty == true,
-		blocked = e.blocked == true,
-		portraitAlpha = CaptureValue(texture, texture.GetAlpha),
-		hostLayer = CaptureLayer(texture:GetParent()),
-		portraitWidth = width,
-		portraitHeight = height,
-	}
-	if e.model then
-		local model = e.model
-		record.modelVisible = model:IsVisible()
-		record.frameAlpha = CaptureValue(model, model.GetEffectiveAlpha or model.GetAlpha)
-		record.modelAlpha = CaptureValue(model, model.GetModelAlpha)
-		record.fileID = CaptureValue(model, model.GetModelFileID)
-		record.displayID = CaptureValue(model, model.GetDisplayInfo)
-		record.modelLayer = CaptureLayer(model)
-		record.coverLayer = CaptureLayer(e.cover)
-		record.coverVisible = e.cover:IsVisible()
-	end
-	ns.GetSettings().targetPortraitCapture = record
-	ns.Print("已抓取目标的目标头像。输入 /reload 写入本机。")
 end
 
 -- /ff debug: the real numbers of every portrait, so the look can be tuned to
@@ -1049,6 +989,7 @@ function ns.InitPortraits()
 			QueueUnitPortraits()
 		elseif event == "UNIT_TARGET" then
 			if unit == "target" then Swapped("^targettarget$") end
+			if unit == "focus" then Swapped("^focustarget$") end
 		elseif event == "UNIT_PET" then
 			if unit == "player" then Swapped("^pet$") end
 		elseif event == "GROUP_ROSTER_UPDATE" then

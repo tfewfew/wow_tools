@@ -1739,7 +1739,10 @@ do
         local createFrame = CreateFrame
         local unitExists, unitVisible, unitReady, getTime = UnitExists, UnitIsVisible, IsUnitModelReadyForUI, GetTime
         local model, cameraConfigured, modelAlpha, boundModelUnit
-        local modelFile, displayID = 0, 0
+        local modelFile, displayID, binds = 0, 0, 0
+        local combat, unitPresent = false, false
+        local oldLockdown, oldTargetFrameToT = InCombatLockdown, TargetFrameToT
+        InCombatLockdown = function() return combat end
         local portraitGUID, playerGUID = "test-target-of-target", secret
         local checkCachedModel, after = nil, C_Timer.After
         C_Timer.After = function(delay, callback)
@@ -1749,6 +1752,7 @@ do
         CreateFrame = function(kind, ...)
             local frame = createFrame(kind, ...)
             if kind == "PlayerModel" then
+                assert(not combat, "The protected target chain must not allocate a model in combat")
                 model = frame
                 frame.ClearModel = function() modelFile, displayID = 0, 0 end
                 frame.GetModelFileID = function() return modelFile end
@@ -1760,6 +1764,7 @@ do
                 frame.SetUnit = function(_, unit, blend, ...)
                     assert(blend == false and select("#", ...) == 0)
                     boundModelUnit = unit
+                    binds = binds + 1
                     return true
                 end
             end
@@ -1767,7 +1772,7 @@ do
         end
         local function TargetOfTargetAPI(unit, ...)
             assert(unit == "targettarget" and select("#", ...) == 0, "Invalid target-of-target unit argument")
-            return true
+            return unitPresent
         end
         UnitExists, UnitIsVisible = TargetOfTargetAPI, TargetOfTargetAPI
         IsUnitModelReadyForUI = function(unit, ...)
@@ -1781,10 +1786,32 @@ do
         end
         GetTime = function() return 0 end
         unitFrame.unit = "targettarget"
+        TargetFrameToT = unitFrame
         function unitFrame:GetAttribute(key) if key == "unit" then return self.unit end end
-        unitFrame.portrait = unitFrame:CreateTexture()
-        unitFrame.portrait.GetObjectType = function() return "Texture" end
-        unitFrame.portrait.GetSize = function() return 36, 36 end
+        function unitFrame:IsProtected() return true end
+        unitFrame:Hide()
+        local portrait = unitFrame:CreateTexture()
+        unitFrame.portrait = portrait
+        portrait.GetObjectType = function() return "Texture" end
+        portrait.GetSize = function() return 36, 36 end
+        local hook = hooksecurefunc
+        hooksecurefunc = function(target, method, callback)
+            if target == portrait and (method == "SetTexture" or method == "SetAtlas") then
+                local setter = target[method]
+                target[method] = function(self, ...)
+                    setter(self, ...)
+                    callback(self, ...)
+                end
+            else
+                hook(target, method, callback)
+            end
+        end
+        unitPortraitHook(unitFrame)
+        hooksecurefunc = hook
+        assert(model and model:GetWidth() < 36 and not model:IsShown() and binds == 0,
+            "The native target-chain hook must prepare its hidden model and anchors before a unit exists")
+        combat, unitPresent = true, true
+        unitFrame:Show()
         unitPortraitHook(unitFrame)
         assert(model and cameraConfigured and boundModelUnit == "targettarget",
             "Target-of-target must bind the chain token when aliases lack a public match")
@@ -1794,6 +1821,13 @@ do
         recheckPortraits()
         assert(modelAlpha == 1 and unitFrame.portrait:GetAlpha() == 0,
             "OnModelLoaded must show an assembled unit even when its file ID remains zero")
+        portrait:SetTexture("Interface\\TargetingFrame\\UI-Classes-Circles")
+        unitPortraitHook(unitFrame)
+        portrait:SetAtlas("classicon-rogue")
+        unitPortraitHook(unitFrame)
+        assert(binds == 1 and portrait:GetAlpha() == 0,
+            "Class texture and atlas post-hooks must preserve the unchanged native unit-model binding")
+        combat = false
 
         local portraitWatcher
         for _, frame in ipairs(frames) do
@@ -1817,17 +1851,10 @@ do
         unitPortraitHook(unitFrame)
         assert(boundModelUnit == "player" and unitFrame.portrait:GetAlpha() == 1,
             "A matching direct model unit must bind without using player-only style overrides")
-        SlashCmdList.FOREVERFACES("capture")
-        local capture = WoWTools.foreverFaces.GetSettings().targetPortraitCapture
-        assert(capture and capture.unit == "targettarget" and capture.modelUnit == "player"
-            and capture.fileID == 0 and capture.portraitAlpha == 1 and #capture.recent <= 24
-            and capture.counts.unitFrameUpdate and capture.counts.bind,
-            "Target-of-target capture command must save only the bounded portrait state")
-        WoWTools.foreverFaces.GetSettings().targetPortraitCapture = nil
         wowDetectorDB.foreverFaces.db.style = savedStyle
         CreateFrame, UnitGUID, GetTime = createFrame, originalGUID, getTime
         UnitExists, UnitIsVisible, IsUnitModelReadyForUI = unitExists, unitVisible, unitReady
-        C_Timer.After = after
+        InCombatLockdown, TargetFrameToT, C_Timer.After = oldLockdown, oldTargetFrameToT, after
     end
 end
 assert(#registeredCategories == 1 and #addonCategories == 1, "Settings category interface failed")

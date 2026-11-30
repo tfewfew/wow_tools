@@ -76,6 +76,7 @@ local events = {}
 function events.ADDON_LOADED(name)
 	if name ~= "wow_tools" then return end
 	local settings = ns.GetSettings()
+	settings.targetPortraitCapture = nil
 	db = settings.db
 	if not settings.minimapDefaultHiddenMigrated then
 		db.minimapShow = DEFAULTS.minimapShow
@@ -131,8 +132,6 @@ local function Command(msg)
 		ns.SetEnabled(not db.enabled)
 	elseif cmd == "lang" and (arg == "auto" or ns.LanguageCode(arg)) then
 		ns.SetLanguage(arg ~= "auto" and ns.LanguageCode(arg) or nil)
-	elseif cmd == "capture" then
-		ns.CaptureTargetPortrait()
 	elseif cmd == "debug" then
 		ns.Debug()
 	elseif cmd == "reset" then
