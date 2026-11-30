@@ -15,8 +15,6 @@ local DEFAULTS = {
 	background = true, -- dark circle behind the model
 	classColor = false, -- that circle in a dark shade of the class (players) or reaction (NPCs) colour
 	size = 80,         -- model size in a round portrait, percent (70-85)
-	minimapShow = false,
-	minimapAngle = 180,
 }
 
 local PREFIX = "|cffebbd61Forever 3D Portraits|r: "
@@ -77,10 +75,6 @@ function events.ADDON_LOADED(name)
 	if name ~= "wow_tools" then return end
 	local settings = ns.GetSettings()
 	db = settings.db
-	if not settings.minimapDefaultHiddenMigrated then
-		db.minimapShow = DEFAULTS.minimapShow
-		settings.minimapDefaultHiddenMigrated = true
-	end
 	for k, v in pairs(DEFAULTS) do
 		if db[k] == nil then db[k] = v end
 	end

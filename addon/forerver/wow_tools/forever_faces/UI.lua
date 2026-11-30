@@ -2,7 +2,7 @@ local ns = WoWTools.foreverFaces
 local L = ns.L
 
 -- The original portrait controls share one card inside the host settings.
--- The slash command, minimap and third-party entry all select this page.
+-- The slash command and third-party entry select this page.
 
 local WIDTH = 380
 local PAD = 18
@@ -348,7 +348,6 @@ local function Refresh()
 		widgets[key].switch:SetChecked(db[key])
 		widgets[key]:SetActive(enabled)
 	end
-	widgets.minimap.switch:SetChecked(db.minimapShow)
 	widgets.size:SetNumber(ns.Size())
 	widgets.size:SetActive(enabled)
 	widgets.classColor:SetActive(enabled and db.background)
@@ -413,9 +412,6 @@ local function Build(parent)
 	y = y - h - 10
 	row, h = ToggleRow(win, y, L.CLASS_COLOR, L.CLASS_COLOR_HELP, "classColor")
 	widgets.classColor = row
-	y = y - h - 10
-	row, h = ToggleRow(win, y, L.MINIMAP, L.MINIMAP_HELP, "minimapShow")
-	widgets.minimap = row
 	y = y - h - 16
 
 	-- limited to 70-85%: smaller looks lost in the ring, bigger lets the model's corners out of the ring
@@ -549,8 +545,4 @@ end
 
 function ns.InitUI()
 	ns.OnChange(Refresh)
-	if ns.UpdateMinimapButton then
-		ns.OnChange(ns.UpdateMinimapButton)
-		ns.UpdateMinimapButton()
-	end
 end
