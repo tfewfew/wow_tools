@@ -125,6 +125,8 @@ local function Command(msg)
 		ns.SetEnabled(not db.enabled)
 	elseif cmd == "lang" and (arg == "auto" or ns.LanguageCode(arg)) then
 		ns.SetLanguage(arg ~= "auto" and ns.LanguageCode(arg) or nil)
+	elseif cmd == "capture" then
+		ns.CaptureTargetPortrait()
 	elseif cmd == "debug" then
 		ns.Debug()
 	elseif cmd == "reset" then

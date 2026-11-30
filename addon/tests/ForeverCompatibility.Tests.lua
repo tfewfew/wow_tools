@@ -1817,6 +1817,13 @@ do
         unitPortraitHook(unitFrame)
         assert(boundModelUnit == "player" and unitFrame.portrait:GetAlpha() == 1,
             "A matching direct model unit must bind without using player-only style overrides")
+        SlashCmdList.FOREVERFACES("capture")
+        local capture = WoWTools.foreverFaces.GetSettings().targetPortraitCapture
+        assert(capture and capture.unit == "targettarget" and capture.modelUnit == "player"
+            and capture.fileID == 0 and capture.portraitAlpha == 1 and #capture.recent <= 24
+            and capture.counts.unitFrameUpdate and capture.counts.bind,
+            "Target-of-target capture command must save only the bounded portrait state")
+        WoWTools.foreverFaces.GetSettings().targetPortraitCapture = nil
         wowDetectorDB.foreverFaces.db.style = savedStyle
         CreateFrame, UnitGUID, GetTime = createFrame, originalGUID, getTime
         UnitExists, UnitIsVisible, IsUnitModelReadyForUI = unitExists, unitVisible, unitReady
