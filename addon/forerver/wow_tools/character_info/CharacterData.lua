@@ -156,16 +156,10 @@ function collect.equipment(record)
         if row then row.slot = slot; items[#items + 1] = row end
     end
     SaveItems(record, "装备", items)
-    local traits = Safe(module.client.TraitTalents)
-    if traits then
-        record.talents, record.traitNodes = traits.groups, traits.nodes
-    else
-        local talents = Safe(module.client.Talents)
-        if talents then record.talents, record.traitNodes = talents, nil end
-    end
-    if module.client.Glyphs then
-        local glyphs = Safe(module.client.Glyphs)
-        if glyphs then record.glyphs = glyphs end
+    local loadouts = Safe(module.client.TalentLoadouts)
+    if loadouts then
+        record.talentLoadouts = loadouts
+        record.talents, record.glyphs, record.traitNodes = nil, nil, nil
     end
     if module.client.Runes then
         local runes = Safe(module.client.Runes)
@@ -571,7 +565,9 @@ local handlers = {
     PLAYER_EQUIPMENT_CHANGED = function() Queue("equipment") end,
     PLAYER_TALENT_UPDATE = function() Queue("equipment") end,
     TRAIT_CONFIG_UPDATED = function() Queue("equipment") end,
-    GLYPH_UPDATED = function() if module.client.Glyphs then Queue("equipment") end end,
+    TRAIT_CONFIG_LIST_UPDATED = function() Queue("equipment") end,
+    GLYPH_UPDATED = function() Queue("equipment") end,
+    ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)

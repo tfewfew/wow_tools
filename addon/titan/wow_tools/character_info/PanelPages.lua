@@ -16,6 +16,13 @@ local function Button(parent, text, x, y, width, action)
     return button
 end
 
+local function Dropdown(parent, text, x, y, width, populate)
+    local menu = style.Dropdown(parent, text, populate)
+    menu:SetSize(width, 24)
+    menu:SetPoint("TOPLEFT", x, y)
+    return menu
+end
+
 local function Roles(includeHidden)
     local db, rows = module.Database(), {}
     for _, key in ipairs(module.CharacterKeys(includeHidden)) do
@@ -246,7 +253,7 @@ local function Currencies(page)
     local total = Label(page)
     total:SetPoint("TOPLEFT", 8, -1)
     local refresh
-    Button(page, "选择监控货币", 8, -19, 110, function(owner)
+    Dropdown(page, "选择监控货币", 8, -17, 132, function(root)
         local names, choices = {}, {}
         for _, entry in ipairs(Roles()) do
             for name in pairs(entry.role.currency or {}) do
@@ -254,19 +261,16 @@ local function Currencies(page)
             end
         end
         table.sort(choices)
-        MenuUtil.CreateContextMenu(owner, function(_, root)
-            root:SetScrollMode(280)
-            for _, name in ipairs(choices) do
-                root:CreateCheckbox(name, function()
-                    return (module.Preferences().currencyWatch or {})[name]
-                end, function()
-                    module.ToggleWatch("currencyWatch", name)
-                    refresh()
-                end)
-            end
-        end)
+        for _, name in ipairs(choices) do
+            root:CreateCheckbox(name, function()
+                return (module.Preferences().currencyWatch or {})[name]
+            end, function()
+                module.ToggleWatch("currencyWatch", name)
+                refresh()
+            end)
+        end
     end)
-    local all = Button(page, "全部货币", 124, -19, 84, function()
+    local all = Button(page, "全部货币", 148, -18, 84, function()
         local preferences = module.Preferences()
         preferences.showAllCurrencies = not preferences.showAllCurrencies
         refresh()
@@ -346,12 +350,12 @@ local function Instances(page)
         prefs.splitInstances = not prefs.splitInstances
         refresh()
     end)
-    local watchOnly = Button(page, "监控副本", 154, -2, 80, function()
+    local watchOnly = Button(page, "监控副本", 190, -2, 80, function()
         local prefs = module.Preferences()
         prefs.watchInstancesOnly = not prefs.watchInstancesOnly
         refresh()
     end)
-    Button(page, "选择监控副本", 54, -2, 96, function(owner)
+    Dropdown(page, "选择监控副本", 54, -2, 128, function(root)
         local names, choices = {}, {}
         for name in pairs(module.Preferences().instanceWatch or {}) do names[name] = true end
         for _, entry in ipairs(Roles()) do
@@ -359,17 +363,14 @@ local function Instances(page)
         end
         for name in pairs(names) do choices[#choices + 1] = name end
         table.sort(choices)
-        MenuUtil.CreateContextMenu(owner, function(_, root)
-            root:SetScrollMode(280)
-            for _, name in ipairs(choices) do
-                root:CreateCheckbox(name, function()
-                    return (module.Preferences().instanceWatch or {})[name]
-                end, function()
-                    module.ToggleWatch("instanceWatch", name)
-                    refresh()
-                end)
-            end
-        end)
+        for _, name in ipairs(choices) do
+            root:CreateCheckbox(name, function()
+                return (module.Preferences().instanceWatch or {})[name]
+            end, function()
+                module.ToggleWatch("instanceWatch", name)
+                refresh()
+            end)
+        end
     end)
     refresh = function()
         local prefs = module.Preferences()
@@ -494,6 +495,8 @@ local function Professions(page)
     heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 161, 2)
     heading = Label(page, "专业CD")
     heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 365, 2)
+    heading = Label(page, "生活专业")
+    heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 690, 2)
     local modes = {"所有角色", "有CD角色", "已学专业角色", "未学专业角色"}
     local buttons, mode, refresh = {}, 1
     local function SkillLine(row, index)
@@ -510,8 +513,12 @@ local function Professions(page)
         line.icon:SetPoint("LEFT", 364, 0)
         line.cooldown = Label(line, "", true)
         line.cooldown:SetPoint("LEFT", line.icon, "RIGHT", 4, 0)
-        line.cooldown:SetPoint("RIGHT", -5, 0)
+        line.cooldown:SetWidth(300)
         line.cooldown:SetWordWrap(false)
+        line.secondary = Label(line, "", true)
+        line.secondary:SetPoint("LEFT", 689, 0)
+        line.secondary:SetPoint("RIGHT", -6, 0)
+        line.secondary:SetWordWrap(false)
         row.skills[index] = line
         return line
     end
@@ -531,21 +538,21 @@ local function Professions(page)
         end
         if entry.role then row.characterText:Show() end
         for index = 1, 2 do
-            local data = entry.lines[index]
+            local primary, secondary = entry.primary[index], entry.secondary[index]
             local line = SkillLine(row, index)
-            line:SetShown(data ~= nil)
-            if data then
-                line.skill:SetText(data.skill)
-                line.cooldown:SetText(table.concat(data.cooldowns, "　"))
-                line.icon:SetTexture(data.icon)
-            end
+            line:SetShown(primary ~= nil or secondary ~= nil)
+            line.skill:SetText(primary and primary.skill or "")
+            line.cooldown:SetText(primary and table.concat(primary.cooldowns, "　") or "")
+            line.icon:SetTexture(primary and primary.icon)
+            local lifeCD = secondary and #secondary.cooldowns > 0 and ("  " .. table.concat(secondary.cooldowns, "　")) or ""
+            line.secondary:SetText(secondary and (secondary.skill .. lifeCD) or "")
         end
     end)
     local function AddSkills(lines, byName, encoded)
-        for _, name, rank, maximum in (encoded or ""):gmatch("(%d+)|([^|;]+)|(%d+)|(%d+)") do
-            if not byName[name] then
-                local entry = {skill=name .. " " .. rank .. "/" .. maximum, cooldowns={}}
-                lines[#lines + 1], byName[name] = entry, entry
+        for _, skill in ipairs(module.ProfessionEntries(encoded)) do
+            if not byName[skill.name] then
+                local entry = {skill=skill.name .. " " .. skill.rank .. "/" .. skill.maximum, cooldowns={}}
+                lines[#lines + 1], byName[skill.name] = entry, entry
             end
         end
     end
@@ -556,10 +563,10 @@ local function Professions(page)
         local now = Now()
         for _, entry in ipairs(Roles()) do
             local role = entry.role
-            local lines, byName = {}, {}
-            AddSkills(lines, byName, role.professions)
-            local learned = #lines > 0
-            AddSkills(lines, byName, role.secondarySkills)
+            local primary, secondary, byName = {}, {}, {}
+            AddSkills(primary, byName, role.professions)
+            local learned = #primary > 0
+            AddSkills(secondary, byName, role.secondarySkills)
             local active, ids = false, {}
             for id in pairs(role.cooldowns or {}) do ids[#ids + 1] = id end
             table.sort(ids, function(a, b) return tostring(a) < tostring(b) end)
@@ -570,7 +577,7 @@ local function Professions(page)
                 local line = byName[name]
                 if not line then
                     line = {skill=name, cooldowns={}}
-                    lines[#lines + 1], byName[name] = line, line
+                    primary[#primary + 1], byName[name] = line, line
                 end
                 active = active or remaining > 0
                 line.cooldowns[#line.cooldowns + 1] =
@@ -578,12 +585,11 @@ local function Professions(page)
                 line.icon = line.icon or LocalizedSpellIcon(id)
             end
             if mode == 1 or mode == 2 and active or mode == 3 and learned or mode == 4 and not learned then
-                if #lines == 0 then
-                    lines[1] = {skill=role.professions and "无" or "未采集", cooldowns={}}
-                end
-                for index = 1, #lines, 2 do
+                if #primary == 0 then primary[1] = {skill=role.professions and "无" or "未采集", cooldowns={}} end
+                if #secondary == 0 then secondary[1] = {skill=role.secondarySkills and "无" or "未采集", cooldowns={}} end
+                for index = 1, math.max(#primary, #secondary), 2 do
                     rows[#rows + 1] = {key=entry.key, role=index == 1 and role or nil,
-                        lines={lines[index], lines[index + 1]}}
+                        primary={primary[index], primary[index + 1]}, secondary={secondary[index], secondary[index + 1]}}
                 end
             end
         end
@@ -676,18 +682,14 @@ local function Auction(page, context)
         refresh()
     end)
     local roleKey
-    local roleChoice = Button(left, "选择角色", 407, -3, 82, function(owner)
-        if not ownedOnly then return end
-        MenuUtil.CreateContextMenu(owner, function(_, root)
-            root:SetScrollMode(280)
-            for _, entry in ipairs(Roles()) do
-                local key = entry.key
-                root:CreateRadio(entry.role.name, function() return key == roleKey end, function()
-                    roleKey, selected = key, nil
-                    refresh()
-                end)
-            end
-        end)
+    local roleChoice = Dropdown(left, "选择角色", 405, -3, 87, function(root)
+        for _, entry in ipairs(Roles()) do
+            local key = entry.key
+            root:CreateRadio(entry.role.name, function() return key == roleKey end, function()
+                roleKey, selected = key, nil
+                refresh()
+            end)
+        end
     end)
     local add = Button(left, "+", 496, -3, 26, function()
         local query = search:GetText() or ""
@@ -775,7 +777,7 @@ local function Auction(page, context)
                     role = roleKey and db.characters[roleKey]
                 end
             end
-            roleChoice:SetText(role and role.name or "选择角色")
+            roleChoice:SetDefaultText(role and role.name or "选择角色")
             for index, item in ipairs(role and role.auctions or {}) do
                 local records = {
                     {label="数量", value=tostring(item.count or 1)},
@@ -972,88 +974,6 @@ local function Equipment(page, context)
     end
 end
 
-local function Talents(page)
-    local field = Pane(page, 4, -30, -4, 64)
-    local socketPane = style.Frame(page)
-    socketPane:SetPoint("TOPLEFT", field, "BOTTOMLEFT", 0, -4)
-    socketPane:SetPoint("BOTTOMRIGHT", -4, 4)
-    local titles, buttons, sockets = {}, {}, {}
-    local status = Label(field, "未采集天赋", true)
-    status:SetPoint("CENTER")
-    local function Talent(owner, pool, index, entry, x, y)
-        local button = pool[index]
-        if not button then
-            button = ItemButton(owner, 28)
-            button.rank = Label(button, "", true, 12)
-            button.rank:SetPoint("BOTTOMRIGHT", 0, -4)
-            pool[index] = button
-        end
-        button:SetSize(entry.size or 28, entry.size or 28)
-        button:ClearAllPoints()
-        button:SetPoint("TOPLEFT", x, y)
-        button.icon:SetTexture(entry.icon or LocalizedSpellIcon(entry.spell) or 134400)
-        button.icon:SetDesaturated(entry.rank == 0)
-        button.rank:SetText(entry.rank and (entry.rank .. "/" .. (entry.maximum or entry.rank)) or "")
-        SetItemTooltip(button, {name=entry.name, link=entry.spell and ("spell:" .. entry.spell) or nil,
-            text=entry.rank and ((RANK or "等级") .. " " .. entry.rank .. "/" .. (entry.maximum or entry.rank)) or nil})
-        button:Show()
-    end
-    return function(role)
-        local trees = role and role.talents or {}
-        local nodes = role and role.traitNodes or {}
-        local width, height = field:GetWidth(), field:GetHeight()
-        local treeWidth = width / math.max(1, #trees)
-        local active = 0
-        status:SetShown(#trees == 0 and #nodes == 0)
-        for index, tree in ipairs(trees) do
-            local heading = titles[index] or Label(field)
-            titles[index] = heading
-            heading:ClearAllPoints()
-            heading:SetPoint("TOPLEFT", (index - 1) * treeWidth + 15, -8)
-            heading:SetText(tree.name .. "  " .. (tree.spent or 0))
-            heading:Show()
-            if #nodes == 0 then
-                for node, entry in ipairs(tree.entries or {}) do
-                    active = active + 1
-                    local column = entry.column or (node - 1) % 4 + 1
-                    local tier = entry.tier or math.floor((node - 1) / 4) + 1
-                    Talent(field, buttons, active, entry, (index - 1) * treeWidth + 15 + (column - 1) * 49,
-                        -37 - (tier - 1) * 33)
-                end
-            end
-        end
-        if #nodes > 0 then
-            local minX, maxX, minY, maxY = math.huge, -math.huge, math.huge, -math.huge
-            for _, node in ipairs(nodes) do
-                minX, maxX = math.min(minX, node.x), math.max(maxX, node.x)
-                minY, maxY = math.min(minY, node.y), math.max(maxY, node.y)
-            end
-            local scale = math.min((width - 48) / math.max(1, maxX - minX),
-                (height - 66) / math.max(1, maxY - minY))
-            local offset = (width - (maxX - minX) * scale) * 0.5
-            for index, node in ipairs(nodes) do
-                Talent(field, buttons, index, node, offset - 10 + (node.x - minX) * scale,
-                    -35 - (node.y - minY) * scale)
-            end
-            active = #nodes
-        end
-        for i = #trees + 1, #titles do titles[i]:Hide() end
-        for i = active + 1, #buttons do buttons[i]:Hide() end
-        active = 0
-        for _, glyph in ipairs(role and role.glyphs or {}) do
-            active = active + 1
-            local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(glyph.spell)
-            Talent(socketPane, sockets, active, {name=name or "雕文", icon=glyph.icon, spell=glyph.spell}, 8 + (active - 1) * 34, -12)
-        end
-        for _, rune in ipairs(role and role.runes or {}) do
-            active = active + 1
-            Talent(socketPane, sockets, active, rune, 8 + (active - 1) * 34, -12)
-        end
-        for i = active + 1, #sockets do sockets[i]:Hide() end
-        socketPane:SetShown(active > 0)
-    end
-end
-
 function module.OpenInventoryPage(host, source, role, context)
     host.inventoryPages = host.inventoryPages or {}
     for key, page in pairs(host.inventoryPages) do page:SetShown(key == source) end
@@ -1062,7 +982,7 @@ function module.OpenInventoryPage(host, source, role, context)
     if not page then
         page = CreateFrame("Frame", nil, host)
         page:SetAllPoints()
-        page.refresh = (source == "装备" and Equipment or Talents)(page, context)
+        page.refresh = (source == "装备" and Equipment or module.BuildTalentPage)(page, context)
         host.inventoryPages[source] = page
     end
     page.refresh(role)

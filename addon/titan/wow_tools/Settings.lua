@@ -40,8 +40,9 @@ for index, group in ipairs(groups) do
 end
 local selected = "wowDetector"
 
+local windowWidth, windowHeight = 1216, 680
 local window = CreateFrame("Frame", "WoWToolsSettingsWindow", UIParent, "BasicFrameTemplateWithInset")
-window:SetSize(980, 680)
+window:SetSize(windowWidth, windowHeight)
 window:SetPoint("CENTER")
 window:SetFrameStrata("DIALOG")
 window:SetClampedToScreen(true)
@@ -257,7 +258,7 @@ function settings.Open(key, subgroup)
         window:Hide()
         Attach(panel)
     else
-        local scale = math.min(1, (UIParent:GetWidth() - 32) / 980, (UIParent:GetHeight() - 48) / 680)
+        local scale = math.min(1, (UIParent:GetWidth() - 32) / windowWidth, (UIParent:GetHeight() - 48) / windowHeight)
         window:SetScale(math.max(0.1, scale))
         window:Show()
         Attach(windowContent)

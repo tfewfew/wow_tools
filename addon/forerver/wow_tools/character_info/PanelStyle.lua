@@ -81,6 +81,104 @@ function style.Populate(scroll, rows)
     scroll:SetDataProvider(provider, ScrollBoxConstants.RetainScrollPosition)
 end
 
+
+local menuList, menuPopup, menuMeasure
+local function OpenDropdown(owner, populate)
+    if not menuPopup then
+        menuPopup = CreateFrame("Frame", "WoWToolsCharacterDataDropdown", UIParent, "BackdropTemplate")
+        style.Backdrop(menuPopup, 1)
+        menuPopup:SetBackdropColor(0.1, 0.1, 0.1, 1)
+        menuPopup:SetFrameStrata("FULLSCREEN_DIALOG")
+        menuPopup:SetClampedToScreen(true)
+        menuPopup:EnableMouse(true)
+        menuPopup:Hide()
+        UISpecialFrames[#UISpecialFrames + 1] = "WoWToolsCharacterDataDropdown"
+        menuMeasure = style.Font(menuPopup)
+        menuMeasure:Hide()
+        menuPopup:SetScript("OnEvent", function(self)
+            if not self:IsMouseOver() and not self:GetParent():IsMouseOver() then self:Hide() end
+        end)
+        menuPopup:SetScript("OnShow", function(self) self:RegisterEvent("GLOBAL_MOUSE_DOWN") end)
+        menuPopup:SetScript("OnHide", function(self) self:UnregisterEvent("GLOBAL_MOUSE_DOWN") end)
+        menuList = style.List(menuPopup, 16, function(row, entry)
+            if not row.menuText then
+                local highlight = row:CreateTexture(nil, "HIGHLIGHT")
+                highlight:SetTexture("Interface/QuestFrame/UI-QuestTitleHighlight")
+                highlight:SetBlendMode("ADD")
+                highlight:SetAllPoints()
+                row.check = row:CreateTexture(nil, "BORDER")
+                row.check:SetTexture("Interface/Common/UI-DropDownRadioChecks")
+                row.check:SetSize(16, 16)
+                row.check:SetPoint("LEFT", 3, 0)
+                row.menuText = style.Font(row, 14, false, true)
+                row.menuText:SetPoint("LEFT", 21, 0)
+                row.menuText:SetPoint("RIGHT", -3, 0)
+                row.menuText:SetJustifyH("LEFT")
+                row.menuText:SetWordWrap(false)
+                row:SetScript("OnClick", function(self)
+                    menuPopup:Hide()
+                    self.menuAction()
+                end)
+            end
+            row.menuText:SetText(entry.text)
+            local selected, top = entry.selected(), entry.checkbox and 0 or 0.5
+            row.check:SetTexCoord(selected and 0 or 0.5, selected and 0.5 or 1, top, top + 0.5)
+            row.menuAction = entry.action
+        end)
+    elseif menuPopup:IsShown() and menuPopup:GetParent() == owner then
+        menuPopup:Hide()
+        return
+    end
+
+    local entries = {}
+    local function Add(text, selected, action, checkbox)
+        entries[#entries + 1] = {text=text, selected=selected, action=action, checkbox=checkbox}
+    end
+    populate({
+        CreateRadio=function(_, text, selected, action) Add(text, selected, action, false) end,
+        CreateCheckbox=function(_, text, selected, action) Add(text, selected, action, true) end,
+    })
+    menuPopup:Hide()
+    if #entries == 0 then return end
+    local width = owner:GetWidth()
+    for _, entry in ipairs(entries) do
+        menuMeasure:SetText(entry.text)
+        width = math.max(width, menuMeasure:GetStringWidth() + 46)
+    end
+    menuPopup:SetParent(owner)
+    menuPopup:SetFrameLevel(owner:GetFrameLevel() + 10)
+    menuPopup:ClearAllPoints()
+    menuPopup:SetPoint("TOPLEFT", owner, "BOTTOMLEFT")
+    menuPopup:SetSize(math.min(width, 430), math.min(#entries, 16) * 16 + 4)
+    menuPopup:Show()
+    style.Populate(menuList, entries)
+    menuList:ScrollToBegin(true)
+end
+
+function style.Dropdown(parent, text, populate)
+    local owner = CreateFrame("Button", nil, parent, "BackdropTemplate")
+    style.Backdrop(owner, 0.5)
+    local label = style.Font(owner, 14, false, true)
+    owner.menuLabel = label
+    label:SetPoint("LEFT", 4, 0)
+    label:SetPoint("RIGHT", -26, 0)
+    label:SetJustifyH("RIGHT")
+    label:SetWordWrap(false)
+    function owner:SetDefaultText(value) label:SetText(value) end
+    owner:SetDefaultText(text)
+    local arrow = owner:CreateTexture(nil, "ARTWORK")
+    arrow:SetAtlas("NPE_ArrowDown")
+    arrow:SetPoint("RIGHT", -2, -1)
+    arrow:SetSize(21, 30)
+    owner:HookScript("OnMouseDown", function() arrow:SetPoint("RIGHT", -0.5, -2.5) end)
+    owner:HookScript("OnMouseUp", function() arrow:SetPoint("RIGHT", -2, -1) end)
+    owner:HookScript("OnHide", function(self)
+        if menuPopup and menuPopup:GetParent() == self then menuPopup:Hide() end
+    end)
+    owner:SetScript("OnClick", function(self) OpenDropdown(self, populate) end)
+    return owner
+end
+
 local fallbackRaces = {
     Scourge="undead", HighmountainTauren="highmountain", LightforgedDraenei="lightforged",
     ZandalariTroll="zandalari", EarthenDwarf="earthen",

@@ -52,42 +52,103 @@ function client.RecipeCooldowns(store)
     end
 end
 
-function client.Talents()
-    local api = C_SpecializationInfo
-    if not api or not api.GetSpecializationInfo or not api.GetTalentInfo then return nil end
-    local tabCount = GetNumTalentTabs or api.GetNumSpecializations
-    local talentCount = GetNumTalents or api.GetNumTalents
-    if not tabCount or not talentCount then return nil end
-    local tabs = {}
-    local group = api.GetActiveSpecGroup and api.GetActiveSpecGroup()
-    for index = 1, tabCount(false, false) or 0 do
-        local _, name, _, icon, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
-        if name then
-            local row = {name=name, icon=icon, spent=spent, entries={}}
-            for talent = 1, talentCount(index, false, false) or 0 do
-                local info = api.GetTalentInfo({specializationIndex=index, talentIndex=talent,
-                    isInspect=false, isPet=false, groupIndex=group})
-                if info and type(info.name) == "string" then
-                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank or 0, maximum=info.maxRank,
-                        tier=info.tier, column=info.column, icon=info.icon or info.iconID, spell=info.spellID}
-                end
-            end
-            tabs[#tabs + 1] = row
-        end
-    end
-    return #tabs > 0 and tabs or nil
+
+local function ReadTalent(fn, ...)
+    if type(fn) ~= "function" then return end
+    local ok, value = pcall(fn, ...)
+    if ok and not (issecretvalue and issecretvalue(value)) then return value end
 end
 
-function client.Glyphs()
-    if not GetGlyphSocketInfo then return nil end
+local function Glyphs(group)
+    if not GetGlyphSocketInfo then return end
     local rows = {}
-    local group = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
-    group = group and group() or GetActiveTalentGroup and GetActiveTalentGroup()
     for slot = 1, NUM_GLYPH_SLOTS or 6 do
-        local enabled, kind, _, spell, icon, id = GetGlyphSocketInfo(slot, group)
-        if enabled and spell then rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon, id=id} end
+        local ok, enabled, kind, _, spell, icon = pcall(GetGlyphSocketInfo, slot, group)
+        if ok and enabled and type(spell) == "number" and spell > 0 then
+            rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon}
+        end
     end
     return rows
+end
+
+local function TalentTab(index, group)
+    local api = C_SpecializationInfo
+    local _, name, _, icon, spent, background
+    if GetTalentTabInfo then
+        _, name, _, icon, spent, background = GetTalentTabInfo(index, false, false, group)
+    elseif api and api.GetSpecializationInfo then
+        _, name, _, icon, _, _, spent, background = api.GetSpecializationInfo(index, false, false, nil, nil, group)
+    end
+    if not name then return end
+
+    local tab = {name=name, icon=icon, spent=spent or 0, background=background, entries={}}
+    local count = ReadTalent(GetNumTalents or api and api.GetNumTalents, index, false, false) or MAX_NUM_TALENTS or 40
+    for number = 1, count do
+        local info
+        if api and api.GetTalentInfo then
+            info = ReadTalent(api.GetTalentInfo, {specializationIndex=index, talentIndex=number,
+                isInspect=false, isPet=false, groupIndex=group})
+        end
+        local talent, texture, tier, column, rank, maxRank
+        if GetTalentInfo then
+            local ok, nameValue, iconValue, tierValue, columnValue, rankValue, maximum =
+                pcall(GetTalentInfo, index, number, false, false, group)
+            if ok then talent, texture, tier, column, rank, maxRank = nameValue, iconValue, tierValue, columnValue, rankValue, maximum end
+        end
+        if not talent and info then
+            talent, texture, tier, column, rank, maxRank =
+                info.name, info.icon, info.tier, info.column, info.rank, info.maxRank
+        end
+        if talent and type(tier) == "number" and tier > 0 and tier <= 15
+            and type(column) == "number" and column >= 1 and column <= 4 then
+            local link = ReadTalent(GetTalentLink, index, number, false, false, group)
+            local prerequisites = {}
+            if GetTalentPrereqs then
+                local result = {pcall(GetTalentPrereqs, index, number, false, false, group)}
+                if result[1] then
+                    for i = 2, #result, 3 do
+                        if type(result[i]) == "number" and result[i] > 0
+                            and type(result[i + 1]) == "number" and result[i + 1] > 0 then
+                            prerequisites[#prerequisites + 1] = {tier=result[i], column=result[i + 1]}
+                        end
+                    end
+                end
+            end
+            tab.entries[#tab.entries + 1] = {name=talent, icon=texture, tier=tier, column=column, rank=rank or 0,
+                maximum=maxRank, link=link, spell=info and info.spellID, prerequisites=prerequisites}
+        end
+    end
+    if #tab.entries > 0 then return tab end
+end
+
+local function ClassicTalentLoadouts()
+    local api = C_SpecializationInfo
+    local tabCount = ReadTalent(GetNumTalentTabs or api and api.GetNumSpecializations, false, false)
+    if type(tabCount) ~= "number" or tabCount <= 0 then return end
+    local groupCount = ReadTalent(GetNumTalentGroups or api and api.GetNumSpecGroups, false, false) or 1
+    local active = ReadTalent(GetActiveTalentGroup or api and api.GetActiveSpecGroup, false, false) or 1
+    local loadouts = {}
+    for group = 1, math.max(1, groupCount) do
+        local trees, spent = {}, 0
+        for index = 1, tabCount do
+            local tab = TalentTab(index, group)
+            if tab then
+                trees[#trees + 1] = tab
+                spent = spent + tab.spent
+            end
+        end
+        if #trees > 0 then
+            local points = ReadTalent(GetUnspentTalentPoints, false, false, group)
+            loadouts[#loadouts + 1] = {name=group == 1 and (TALENT_SPEC_PRIMARY or "主天赋")
+                or (TALENT_SPEC_SECONDARY or "副天赋"), active=group == active,
+                trees=trees, glyphs=Glyphs(group), available=type(points) == "number" and (spent + points) or nil}
+        end
+    end
+    if #loadouts > 0 then return loadouts end
+end
+
+function client.TalentLoadouts()
+    return ClassicTalentLoadouts()
 end
 
 function client.Runes()

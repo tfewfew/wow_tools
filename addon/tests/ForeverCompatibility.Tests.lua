@@ -1278,6 +1278,7 @@ do
         assert(scroll.template == "WowScrollBoxList" and bar.template == "MinimalScrollBar" and view.SetElementInitializer)
         function scroll:SetDataProvider(provider, retain)
             assert(provider.Insert and retain == ScrollBoxConstants.RetainScrollPosition)
+            self.contractEntries = provider
             if provider[1] then
                 local row = self.contractRow or CreateFrame("Button", nil, self)
                 self.contractRow = row
@@ -1289,11 +1290,32 @@ do
     function GetServerTime() return 12345678 end
     function GetMoneyString(value) assert(type(value) == "number"); return tostring(value) end
     function SearchBoxTemplate_OnTextChanged() end
+    local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
+    local sampleGear = {
+        [123]={name="可用护甲", level=50, class=4, slot="INVTYPE_CHEST"},
+        [124]={name="其他职业", level=10, class=2, slot="INVTYPE_WEAPON"},
+        [125]={name="等级不足", level=70, class=4, slot="INVTYPE_CHEST"},
+        [126]={name="材料", level=1, class=7},
+    }
+    C_Item.IsUsableItem = function() return true end
+    C_Item.GetItemInfo = function(query)
+        local id = tonumber(query) or tonumber(query:match("item:(%d+)"))
+        local gear = sampleGear[id]
+        if not gear then return originalItemInfo(query) end
+        return gear.name, "item:" .. id, 1, 60, gear.level, "种类", "型号", 1, gear.slot, 134400, 0, gear.class
+    end
+    Enum.TooltipDataLineType = Enum.TooltipDataLineType or {}
+    Enum.TooltipDataLineType.UsageRequirement = 43
+    C_TooltipInfo = {GetHyperlink=function(link)
+        local lines = {}
+        if link == "item:124" then lines[1] = {type=43, leftColor={r=1,g=0.1,b=0.1}} end
+        return {lines=lines}
+    end}
     local characterDB = characterInfo.Database()
     characterDB.characters["fixture@realm"] = {
-        name="角色", realm="realm", level=60, money=1000, played={3600},
-        professions="165|制皮|300|300", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
-        inventory={["背包"]={at=12345678, items={{id=123, count=1}}},
+        name="角色", realm="realm", level=40, money=1000, played={3600},
+        professions="165|制皮|300|300", secondarySkills="185|烹饪|125|150", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
+        inventory={["背包"]={at=12345678, items={{id=123, count=1},{id=124, count=1},{id=125, count=1},{id=126, count=1}}},
             ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
         sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
         trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
@@ -1321,8 +1343,14 @@ do
             end
         end
     end
-    assert(embedded and embedded:GetWidth() == 970 and embedded:GetHeight() == 540,
-        "Character data layout is missing from the settings canvas")
+    assert(embedded and embedded:GetWidth() == 970 and embedded:GetHeight() == 540
+        and settings.window:GetWidth() == 1216, "Character data layout is missing its native-size settings canvas")
+    local function VisibleText(text)
+        for _, object in ipairs(widgets) do
+            if object.kind == "FontString" and object:IsVisible() and object:GetText() == text then return true end
+        end
+    end
+    assert(VisibleText("制皮") and not VisibleText("烹饪"), "Overview should only show primary professions")
     assert(not names.WoWToolsCharacterDataWindow, "Character data opened a separate window")
     settings.Open("pet_skills")
     SlashCmdList.WOWTOOLSCHARACTERDATA()
@@ -1338,7 +1366,32 @@ do
         "交易", "拍卖", "时光徽章", "游戏\n时间", "管理\n角色"}) do
         local button = SectionButton(label)
         button:GetScript("OnClick")(button)
+        if label == "专业" then
+            assert(VisibleText("制皮 300/300") and VisibleText("烹饪 125/150"), "Profession columns did not bind both skill groups")
+        elseif label == "物品" then
+            local wearMenu
+            for _, object in ipairs(widgets) do
+                if object.menuLabel and object:IsVisible() and object.menuLabel:GetText() == "全部物品" then wearMenu = object; break end
+            end
+            assert(wearMenu and wearMenu.template == "BackdropTemplate", "Missing the item usability dropdown")
+            wearMenu:GetScript("OnClick")(wearMenu)
+            local popup = assert(names.WoWToolsCharacterDataDropdown)
+            local options
+            for _, child in ipairs(frames) do
+                if child:GetParent() == popup and child.contractEntries then options = child.contractEntries end
+            end
+            assert(popup:IsVisible() and options and options[2].text == "我能用的", "Usability menu style or option missing")
+            options[2].action()
+            assert(VisibleText("可用护甲") and not VisibleText("其他职业"), "Item filter did not use the current player's eligibility")
+            local results
+            for _, child in ipairs(frames) do
+                if child:IsVisible() and child.contractEntries and child.contractEntries[1]
+                    and child.contractEntries[1].metadata then results = child.contractEntries end
+            end
+            assert(results and #results == 1 and results[1].id == 123, "Usability filter admitted ineligible items")
+        end
     end
+    C_Item.GetItemInfo, C_Item.IsUsableItem, C_TooltipInfo = originalItemInfo, nil, originalTooltipInfo
     settings.Open(previous)
     assert(not embedded:IsVisible(), "Character data remained visible after selecting another settings tab")
     characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil
@@ -1529,6 +1582,51 @@ if not TEST_THIRD_PARTY_DISABLED then
         function GetRealmName() return "原有服务器" end
         local legacyName, legacyRealm = WoWTools.GetCharacterIdentity()
         assert(legacyName == expectedName and legacyRealm == "原有服务器", "The standard realm key changed")
+    end
+end
+do
+    local collectTalents = characterInfo.client.TalentLoadouts
+    if flavor == "titan" then
+        function GetNumTalentTabs() return 1 end
+        function GetNumTalents() return 1 end
+        function GetNumTalentGroups() return 2 end
+        function GetActiveTalentGroup() return 2 end
+        function GetTalentTabInfo(index, inspect, pet, group)
+            assert(index == 1 and inspect == false and pet == false and group <= 2)
+            return 1, "武器", nil, 123, group, "WarriorArms"
+        end
+        function GetTalentInfo(_, _, inspect, pet, group)
+            assert(inspect == false and pet == false)
+            return "战术", 123, 2, 3, group, 3
+        end
+        function GetGlyphSocketInfo(slot, group)
+            if slot == 2 then return true, 1, nil, 100 + group, 123 end
+        end
+        local specs = collectTalents()
+        assert(#specs == 2 and specs[2].active and specs[1].glyphs[1].spell == 101 and specs[2].glyphs[1].spell == 102,
+            "Classic main/secondary talent and glyph capture failed")
+        assert(specs[2].trees[1].entries[1].tier == 2 and specs[2].trees[1].entries[1].rank == 2,
+            "Classic talent grid binding failed")
+    else
+        function GetNumSpecializations() return 1 end
+        function GetSpecializationInfo() return 123 end
+        C_ClassTalents = {GetActiveConfigID=function() return 1 end,
+            GetConfigIDsBySpecID=function(id) assert(id == 123); return {1,2} end}
+        C_Traits = {
+            GetConfigInfo=function(id) return {name="方案 " .. id, treeIDs={10}} end,
+            GetTreeNodes=function(tree) assert(tree == 10); return {20,21} end,
+            GetNodeInfo=function(id, node)
+                return {posX=10, posY=node, entryIDs={31,32}, activeEntry={entryID=31+id-1},
+                    activeRank=1, isVisible=true, maxRanks=1, visibleEdges=node == 20 and {{targetNode=21,isActive=true}} or {}}
+            end,
+            GetEntryInfo=function(_, id) return {definitionID=id} end,
+            GetDefinitionInfo=function(id) return {overrideName="天赋 " .. id, spellID=id} end,
+        }
+        local specs = collectTalents()
+        assert(#specs == 2 and specs[1].active and specs[2].name == "方案 2",
+            "Forever native trait loadout capture failed")
+        assert(specs[2].nodes[1].name == "天赋 32" and #specs[2].nodes[1].choices == 2
+            and specs[2].nodes[1].edges[1].target == 21, "Trait selection or prerequisite binding failed")
     end
 end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")

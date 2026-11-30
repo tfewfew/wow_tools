@@ -6,6 +6,64 @@ function module.Preferences()
     return db.preferences
 end
 
+function module.ProfessionEntries(encoded)
+    local skills = {}
+    for id, name, rank, maximum in (encoded or ""):gmatch("(%d+)|([^|;]+)|(%d+)|(%d+)") do
+        skills[#skills + 1] = {id=tonumber(id), name=name, rank=tonumber(rank), maximum=tonumber(maximum)}
+    end
+    return skills
+end
+
+local function Readable(value)
+    return not (issecretvalue and issecretvalue(value))
+end
+
+local function UnmetRequirement(line)
+    if not Readable(line) then return true end
+    if TooltipUtil and TooltipUtil.SurfaceArgs then TooltipUtil.SurfaceArgs(line) end
+    local kinds = Enum and Enum.TooltipDataLineType
+    local text, color = line.leftText, line.leftColor
+    if not Readable(text) or not Readable(color) or not Readable(line.type) then return true end
+    if not color then return false end
+    if not Readable(color.r) or not Readable(color.g) or not Readable(color.b) then return true end
+    local red = (color.r or 0) >= 0.75 and (color.g or 1) <= 0.3 and (color.b or 1) <= 0.3
+    if not red then return false end
+    if kinds and line.type ~= nil and (line.type == kinds.UsageRequirement or line.type == kinds.ErrorLine) then return true end
+    if type(text) ~= "string" then return false end
+    for _, localized in ipairs({"ITEM_CLASSES_ALLOWED", "ITEM_RACES_ALLOWED", "ITEM_MIN_LEVEL", "ITEM_REQ_SKILL",
+        "ITEM_REQ_REPUTATION", "ITEM_REQ_SPECIALIZATION"}) do
+        local format = _G[localized]
+        local prefix = type(format) == "string" and format:match("^([^%%]+)")
+        if prefix and text:sub(1, #prefix) == prefix then return true end
+    end
+    return false
+end
+
+function module.CanWearItem(metadata, item, level)
+    if not metadata or not metadata.name or not Readable(level) or type(level) ~= "number" or level < 1 then return false end
+    local classes = Enum and Enum.ItemClass
+    local weapon, armor = classes and classes.Weapon or 2, classes and classes.Armor or 4
+    if metadata.class ~= weapon and metadata.class ~= armor then return false end
+    if not metadata.equipLocation or metadata.equipLocation == "" or not metadata.required or metadata.required > level then
+        return false
+    end
+
+    local usable = C_Item and C_Item.IsUsableItem or IsUsableItem
+    if type(usable) == "function" then
+        local ok, allowed = pcall(usable, item)
+        if not ok or not Readable(allowed) or allowed ~= true then return false end
+    end
+    local tooltip = C_TooltipInfo and C_TooltipInfo.GetHyperlink
+    if not tooltip then return type(usable) == "function" end
+    local link = type(item) == "number" and ("item:" .. item) or item
+    local ok, data = pcall(tooltip, link)
+    if not ok or not Readable(data) or not data or not Readable(data.lines) or not data.lines then return false end
+    for _, line in ipairs(data.lines) do
+        if UnmetRequirement(line) then return false end
+    end
+    return true
+end
+
 function module.CharacterKeys(includeHidden)
     local db = module.Database()
     local keys, rank = {}, {}
