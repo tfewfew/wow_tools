@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "all-character-items",
+  "version": "11.401",
+  "patch": "fix.patch",
+  "patchSha256": "fa73ed07cb1a0bed2bfe720877719443d77bb838c99731b33d9d1d780e18977b",
+  "files": [
+    {
+      "path": "!Pig/Business/StatsInfo/Item.lua",
+      "originalSha256": "64425fee4c4417fa313846ec1b71f0f614fae4b0987078fe83fd0e8c2c1cfbb1",
+      "patchedSha256": "c161307f3607678f110f69818f5ce3dcff9583778de9505b5bf145d530a75b6f"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/UI.lua",
+      "originalSha256": "d4d5a72c025eb9993be40b5455efa7fa641397afbd150fe99cac6b2f47625633",
+      "patchedSha256": "57e2abad89c094d299801082fef6e9d5a324a89d1d392f5587fe63b7a09676ac"
+    }
+  ]
+}

@@ -1,7 +1,64 @@
 diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 --- a/!Pig/Business/StatsInfo/Item.lua
 +++ b/!Pig/Business/StatsInfo/Item.lua
-@@ -138,6 +138,7 @@
+@@ -28,9 +28,10 @@
+ 	local search = CreateFrame("EditBox", nil, view, "SearchBoxTemplate")
+ 	search:SetAutoFocus(false)
+ 	search:SetPoint("TOPLEFT", view, "TOPLEFT", 8, -6)
+-	search:SetSize(193, 24)
+-
+-	local rows, filters, headings = {}, {}, {}
++	search:SetSize(147, 24)
++
++	local rows, filters, headings, filterMenus = {}, {}, {}, {}
++	local clearingFilters
+ 	local sortKey, descending = "name", false
+ 	local items, waiting, queued
+ 
+@@ -69,6 +70,7 @@
+ 	local function AddFilter(key, title, x, width, fixedValues)
+ 		local menu = Create.PIGDownMenu(view, {"TOPLEFT", view, "TOPLEFT", x, -7}, {width, 22})
+ 		menu:PIGDownMenu_SetText(title)
++		filterMenus[#filterMenus + 1] = {menu = menu, title = title}
+ 		local function Select(self, label, value)
+ 			filters[key] = value
+ 			self:PIGDownMenu_SetText(label)
+@@ -94,13 +96,29 @@
+ 			end
+ 		end
+ 	end
+-	AddFilter("source", "全部来源", 211, 109, {"银行", "背包", "邮箱"})
+-	AddFilter("category", "全部种类", 330, 110)
+-	AddFilter("model", "全部型号", 450, 128)
+-	AddFilter("slot", "全部部位", 588, 115)
++	AddFilter("source", "全部来源", 165, 100, {"银行", "背包", "邮箱"})
++	AddFilter("category", "全部种类", 275, 100)
++	AddFilter("model", "全部型号", 385, 105)
++	AddFilter("slot", "全部部位", 500, 107)
++
++	function view:ClearFilters(renderNow)
++		filters = {}
++		for _, filter in ipairs(filterMenus) do
++			filter.menu:PIGDownMenu_SetText(filter.title)
++		end
++		clearingFilters = true
++		search:SetText("")
++		search:ClearFocus()
++		clearingFilters = false
++		PIGCloseDropDownMenus()
++		if renderNow then Render(true) end
++	end
++
++	local clearFilters = Create.PIGButton(view, {"TOPLEFT", view, "TOPLEFT", 617, -7}, {90, 22}, "清除筛选")
++	clearFilters:SetScript("OnClick", function() view:ClearFilters(true) end)
+ 	search:SetScript("OnTextChanged", function(self)
+ 		SearchBoxTemplate_OnTextChanged(self)
+-		Render(true)
++		if not clearingFilters then Render(true) end
+ 	end)
+ 	search:SetScript("OnEnterPressed", search.ClearFocus)
+ 
+@@ -138,6 +156,7 @@
  				cell:SetWidth(width - inset - 5)
  				cell:SetJustifyH((key == "name" or key == "category" or key == "model" or key == "slot") and "LEFT" or "CENTER")
  				cell:SetWordWrap(false)
@@ -9,7 +66,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  				row.cells[key] = cell
  			end
  			row:SetScript("OnEnter", function(self)
-@@ -194,8 +195,8 @@
+@@ -194,8 +213,8 @@
  						local name, link, quality, level, required, category, subtype, _, equipLoc, icon, _, classID = PIGGetItemInfo(query)
  						local slot = equipLoc and equipLoc ~= "" and _G[equipLoc] or nil
  						local model = subtype and subtype ~= "" and subtype ~= category and subtype or nil
@@ -20,3 +77,61 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  							model = slot or model
  						end
  						model = model or slot
+@@ -285,7 +304,7 @@
+ 	fujiF.LF:PIGSetBackdrop(0)
+ 	fujiF.LF:SetPoint("TOPLEFT",fujiF,"TOPLEFT",0,0);
+ 	fujiF.LF:SetPoint("BOTTOMLEFT",fujiF,"BOTTOMLEFT",0,0);
+-	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE)
++	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE, true)
+ 	
+ 	-------
+ 	fujiF.RF=PIGFrame(fujiF)
+@@ -373,8 +392,11 @@
+ 		end)
+ 	end
+ 	local NewwLongInspectUI
+-	local allItems, allItemsCharacter
++	local allItems, selectedCharacter
+ 	function fujiF:Update_List_R()
++		local characterChanged = selectedCharacter ~= self.SelectName
++		selectedCharacter = self.SelectName
++		if characterChanged and allItems then allItems:ClearFilters() end
+ 		if allItems and (self.ItemSelect ~= "ALL" or self.SelectName == ACCOUNT_BANK_PANEL_TITLE) then
+ 			allItems:Hide()
+ 		end
+@@ -403,8 +425,7 @@
+ 			end
+ 			if self.ItemSelect == "ALL" then
+ 				allItems = allItems or CreateAllItemsView(self.RF.BOTTOM)
+-				local resetScroll = not allItems:IsShown() or allItemsCharacter ~= self.SelectName
+-				allItemsCharacter = self.SelectName
++				local resetScroll = not allItems:IsShown() or characterChanged
+ 				allItems:Show()
+ 				allItems:SetItems(lyData[self.SelectName], resetScroll)
+ 				return
+diff --git a/!Pig/Business/StatsInfo/UI.lua b/!Pig/Business/StatsInfo/UI.lua
+--- a/!Pig/Business/StatsInfo/UI.lua
++++ b/!Pig/Business/StatsInfo/UI.lua
+@@ -144,7 +144,7 @@
+ 	end
+ 
+ 	--目录左侧
+-	function BusinessInfo.addhangMode1(LF,lycf,WBank)
++	function BusinessInfo.addhangMode1(LF,lycf,WBank,sortByLevel)
+ 		local Parent=LF:GetParent()
+ 		local hang_NUM  = hang_NUM or 14
+ 		local hang_Height = StatsUI.hang_Height-3
+@@ -229,6 +229,13 @@
+ 			   		table.insert(cdmulu,{pname,pData[1],pData[2],pData[3],pData[4],pData[5],pname==StatsUI.allname})
+ 			   	end
+ 			end
++			if sortByLevel then
++				table.sort(cdmulu, function(left, right)
++					local leftLevel, rightLevel = tonumber(left[6]) or 0, tonumber(right[6]) or 0
++					if leftLevel == rightLevel then return left[1] < right[1] end
++					return leftLevel > rightLevel
++				end)
++			end
+ 		    self.addData(function(dataProvider)
+ 		    	if self.WBank then
+ 	 				 dataProvider:Insert({self.WBank});

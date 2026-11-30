@@ -4,12 +4,17 @@
   "id": "all-character-items",
   "version": "11.401",
   "patch": "fix.patch",
-  "patchSha256": "c8bc29494b0f9bd2eb8fe0db2baab732badb4ca1d736c3568bd45dc17a74cc21",
+  "patchSha256": "1c42a470a4c0fdb7d9b53a4d813f38dd39ed3fc554198f20d6f84983153baa70",
   "files": [
     {
       "path": "!Pig/Business/StatsInfo/Item.lua",
       "originalSha256": "36fc7267953d6f4cc8d2f2b83ab9ebb6c153b4075c6de8d3386361e50b303c36",
-      "patchedSha256": "64425fee4c4417fa313846ec1b71f0f614fae4b0987078fe83fd0e8c2c1cfbb1"
+      "patchedSha256": "c161307f3607678f110f69818f5ce3dcff9583778de9505b5bf145d530a75b6f"
+    },
+    {
+      "path": "!Pig/Business/StatsInfo/UI.lua",
+      "originalSha256": "d4d5a72c025eb9993be40b5455efa7fa641397afbd150fe99cac6b2f47625633",
+      "patchedSha256": "57e2abad89c094d299801082fef6e9d5a324a89d1d392f5587fe63b7a09676ac"
     }
   ]
 }
