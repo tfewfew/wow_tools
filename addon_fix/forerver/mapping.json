@@ -153,10 +153,11 @@
       },
       {
         "id": "remember-reopen-zoom",
-        "description": "关闭地图时保存最后绘制的视图，取消该次打开尚未执行的恢复任务，避免快速重开覆盖已保留的缩放。",
+        "description": "快速重开时保留已绘制的缩放，并在同一地图重新布局时沿用已绘制的视图。",
         "variants": [
           "remember-reopen-zoom/0.8.15-cn/manifest.json",
-          "remember-reopen-zoom/0.8.14-cn/manifest.json"
+          "remember-reopen-zoom/0.8.14-cn/manifest.json",
+          "remember-reopen-zoom/0.8.15-cn-after-reopen-fix/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

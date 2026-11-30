@@ -9,3 +9,5 @@
 `questie-map-refresh` 移植 PR #529 最终版的游戏运行代码。采用提交 `8207e9d9fe4432e3adb5d550ebe687871eaca9e4` 和 `ae28ba14cae983cf1a7c4757a9687083544fa072`，补丁输出与后者的 `Map/Extras.lua` 指纹一致。地图刷新超过 8 毫秒后，OpenMap 补绘的邻区视野外图标会排队，并以约 3 毫秒的单帧预算继续放置。视野内图标仍立即放置，Questie 自己的全量图标扫描沿用原逻辑。[PR #529](https://github.com/openmap-world/openmap/pull/529)
 
 `remember-reopen-zoom` 处理快速关闭和重开地图时丢失缩放。无限服 71139 的原生 `MapCanvasScrollControllerMixin:OnHide` 会清除当前缩放和滚动值。OpenMap 关闭时改为保存已绘制的视图，战斗中读取其独立视图。关闭时取消该次打开的延迟恢复，恢复过程中再次关闭沿用上次保存值。继续按原有重开选项和任务详情规则恢复视图。[无限服原生源码](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_MapCanvas/MapCanvas_ScrollContainerMixin.lua#L225)
+
+同一地图重新载入地图画面时，原生 `MapCanvasMixin:SetMapID` 会在画面资源 ID 变化后重新布局画布并重置缩放。OpenMap 的 `ResetView` 改为沿用该地图最后绘制的中心点和缩放。不同地图继续使用原有的切换逻辑。此项还提供从上一版缩放补丁直接升级的变体。[地图画面的刷新入口](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_MapCanvas/Blizzard_MapCanvas.lua#L59)
