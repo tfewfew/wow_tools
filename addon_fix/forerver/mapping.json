@@ -132,6 +132,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "questie-map-refresh",
+        "description": "移植 OpenMap PR #529，在地图刷新超过 8 毫秒后分帧放置 OpenMap 补绘的视野外邻区图标，每帧最多处理约 3 毫秒，当前视野内图标即时显示。",
+        "variants": [
+          "questie-map-refresh/0.8.15/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "Plater": [

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "OpenMap",
+  "id": "questie-map-refresh",
+  "version": "v0.8.15",
+  "patch": "fix.patch",
+  "patchSha256": "19689fb4c5ef3fd9c2dacae6fa7fab340723897f8772b3da5416a00dbf84716e",
+  "files": [
+    {
+      "path": "OpenMap/Map/Extras.lua",
+      "originalSha256": "99dc186938ca47a62947a3eaa3e361741b58adf02d04a1142b474f7420d23a37",
+      "patchedSha256": "03c6aef898e0ed8e193cd3f115ebc765621597f2b403cba1b40b2bd8f2f8fa6e"
+    }
+  ],
+  "loadOrder": [
+    "Map/Stitch.lua",
+    "Map/WorldMap.lua",
+    "Map/Extras.lua"
+  ]
+}
