@@ -2,39 +2,6 @@
   "schemaVersion": 1,
   "client": "titan",
   "plugins": {
-    "!Pig": [
-      {
-        "id": "all-character-items",
-        "description": "角色数据新增默认总览和背景透明度，包含等级、经验、双倍经验、金币、专业冷却、所处位置和炉石绑定；统一角色等级排序，物品页支持搜索、筛选和一键清除。",
-        "variants": [
-          "all-character-items/11.30/manifest.json",
-          "all-character-items/11.30-model-upgrade/manifest.json",
-          "all-character-items/11.30-armor-model-upgrade/manifest.json",
-          "all-character-items/11.30-filter-and-level-upgrade/manifest.json",
-          "all-character-items/11.30-overview-upgrade/manifest.json"
-        ],
-        "skipFromVersion": null,
-        "fixedEvidence": [],
-        "requires": [
-          {
-            "plugin": "!Pig",
-            "patch": "salt-shaker-cooldown"
-          }
-        ]
-      },
-      {
-        "id": "salt-shaker-cooldown",
-        "description": "采集筛盐器和专业配方冷却，使用服务器到期时间，在专业页和总览显示剩余时间。",
-        "variants": [
-          "salt-shaker-cooldown/11.30/manifest.json",
-          "salt-shaker-cooldown/11.30-row-alignment-upgrade/manifest.json",
-          "salt-shaker-cooldown/11.30-column-spacing-upgrade/manifest.json",
-          "salt-shaker-cooldown/11.30-overview-upgrade/manifest.json"
-        ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
-      }
-    ],
     "Accountant_Classic": [
       {
         "id": "cursor-repair-hook",
