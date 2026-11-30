@@ -1,0 +1,21 @@
+diff --git a/!Pig/Map/MiniBut.lua b/!Pig/Map/MiniBut.lua
+--- a/!Pig/Map/MiniBut.lua
++++ b/!Pig/Map/MiniBut.lua
+@@ -543,13 +543,15 @@
+ 	Mapfun.MiniBoxList_Show={}
+ 	for i=1,#Mapfun.MiniBoxList do
+ 		local buxxx=Mapfun.MiniBoxList[i][6]
+-		if IsNoDIYExclude(Mapfun.MiniBoxList[i][1]) then
++		local buttonName=Mapfun.MiniBoxList[i][1]
++		if IsNoDIYExclude(buttonName) then
+ 			if set and buxxx then
+ 				buxxx:SetParent(Mapfun.MiniBoxList[i][7])
+ 				buxxx:ClearAllPoints();
+ 				buxxx:SetPoint(Mapfun.MiniBoxList[i][2], Mapfun.MiniBoxList[i][7], Mapfun.MiniBoxList[i][3], Mapfun.MiniBoxList[i][4], Mapfun.MiniBoxList[i][5])
+ 			end
+-		else
++		-- The layout below calls Show on every collected button.
++		elseif not (buttonName:match("^LibDBIcon10_") and type(buxxx.db)=="table" and buxxx.db.hide) then
+ 			buxxx:SetParent(MiniMapBut.Box)
+ 			table.insert(Mapfun.MiniBoxList_Show,buxxx)
+ 		end
