@@ -14,11 +14,12 @@
       },
       {
         "id": "all-character-items",
-        "description": "角色数据物品页汇总银行、背包与邮箱，支持名称搜索、来源/种类/型号/部位筛选及列排序。",
+        "description": "角色数据物品页汇总银行、背包与邮箱，支持名称搜索、分类筛选、列排序和一键清除；切换角色重置筛选，物品页角色按等级降序。",
         "variants": [
           "all-character-items/11.401/manifest.json",
           "all-character-items/11.401-model-upgrade/manifest.json",
-          "all-character-items/11.401-armor-model-upgrade/manifest.json"
+          "all-character-items/11.401-armor-model-upgrade/manifest.json",
+          "all-character-items/11.401-filter-and-level-upgrade/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

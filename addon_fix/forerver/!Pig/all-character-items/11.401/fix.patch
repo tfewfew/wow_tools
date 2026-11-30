@@ -1,7 +1,7 @@
 diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 --- a/!Pig/Business/StatsInfo/Item.lua
 +++ b/!Pig/Business/StatsInfo/Item.lua
-@@ -1,5 +1,252 @@
+@@ -1,5 +1,270 @@
  local addonName, addonTable = ...;
  local BusinessInfo=addonTable.BusinessInfo
 +
@@ -32,9 +32,10 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 +	local search = CreateFrame("EditBox", nil, view, "SearchBoxTemplate")
 +	search:SetAutoFocus(false)
 +	search:SetPoint("TOPLEFT", view, "TOPLEFT", 8, -6)
-+	search:SetSize(193, 24)
++	search:SetSize(147, 24)
 +
-+	local rows, filters, headings = {}, {}, {}
++	local rows, filters, headings, filterMenus = {}, {}, {}, {}
++	local clearingFilters
 +	local sortKey, descending = "name", false
 +	local items, waiting, queued
 +
@@ -73,6 +74,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 +	local function AddFilter(key, title, x, width, fixedValues)
 +		local menu = Create.PIGDownMenu(view, {"TOPLEFT", view, "TOPLEFT", x, -7}, {width, 22})
 +		menu:PIGDownMenu_SetText(title)
++		filterMenus[#filterMenus + 1] = {menu = menu, title = title}
 +		local function Select(self, label, value)
 +			filters[key] = value
 +			self:PIGDownMenu_SetText(label)
@@ -98,13 +100,29 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 +			end
 +		end
 +	end
-+	AddFilter("source", "全部来源", 211, 109, {"银行", "背包", "邮箱"})
-+	AddFilter("category", "全部种类", 330, 110)
-+	AddFilter("model", "全部型号", 450, 128)
-+	AddFilter("slot", "全部部位", 588, 115)
++	AddFilter("source", "全部来源", 165, 100, {"银行", "背包", "邮箱"})
++	AddFilter("category", "全部种类", 275, 100)
++	AddFilter("model", "全部型号", 385, 105)
++	AddFilter("slot", "全部部位", 500, 107)
++
++	function view:ClearFilters(renderNow)
++		filters = {}
++		for _, filter in ipairs(filterMenus) do
++			filter.menu:PIGDownMenu_SetText(filter.title)
++		end
++		clearingFilters = true
++		search:SetText("")
++		search:ClearFocus()
++		clearingFilters = false
++		PIGCloseDropDownMenus()
++		if renderNow then Render(true) end
++	end
++
++	local clearFilters = Create.PIGButton(view, {"TOPLEFT", view, "TOPLEFT", 617, -7}, {90, 22}, "清除筛选")
++	clearFilters:SetScript("OnClick", function() view:ClearFilters(true) end)
 +	search:SetScript("OnTextChanged", function(self)
 +		SearchBoxTemplate_OnTextChanged(self)
-+		Render(true)
++		if not clearingFilters then Render(true) end
 +	end)
 +	search:SetScript("OnEnterPressed", search.ClearFocus)
 +
@@ -254,7 +272,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  function BusinessInfo.Item(StatsUI)
  	local L=addonTable.locale
  	local fmod=math.fmod
-@@ -33,7 +280,7 @@
+@@ -33,13 +298,13 @@
  		end
  	end
  	local lixianNum,meihang=(#bagData["bankID"])*MAX_CONTAINER_ITEMS+bagData["bankmun"],22
@@ -263,7 +281,14 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	fujiF.LF=PIGFrame(fujiF)
  	fujiF.LF:SetWidth(190)
  	fujiF.LF:PIGSetBackdrop(0)
-@@ -51,7 +298,8 @@
+ 	fujiF.LF:SetPoint("TOPLEFT",fujiF,"TOPLEFT",0,0);
+ 	fujiF.LF:SetPoint("BOTTOMLEFT",fujiF,"BOTTOMLEFT",0,0);
+-	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE)
++	fujiF.Scroll_L=BusinessInfo.addhangMode1(fujiF.LF,GNcfName, PIG_MaxTocversion(120000,true) and ACCOUNT_BANK_PANEL_TITLE, true)
+ 	
+ 	-------
+ 	fujiF.RF=PIGFrame(fujiF)
+@@ -51,7 +316,8 @@
  	fujiF.RF.TOP:SetHeight(24)
  	fujiF.RF.tabbut={}
  	for i=1,#toptablist do
@@ -273,19 +298,22 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		fujiF.RF.tabbut[i]=TabBut
  		TabBut.tabname=toptablist[i][1]
  		if i==1 then
-@@ -126,7 +374,11 @@
+@@ -126,7 +392,14 @@
  		end)
  	end
  	local NewwLongInspectUI
-+	local allItems, allItemsCharacter
++	local allItems, selectedCharacter
  	function fujiF:Update_List_R()
++		local characterChanged = selectedCharacter ~= self.SelectName
++		selectedCharacter = self.SelectName
++		if characterChanged and allItems then allItems:ClearFilters() end
 +		if allItems and (self.ItemSelect ~= "ALL" or self.SelectName == ACCOUNT_BANK_PANEL_TITLE) then
 +			allItems:Hide()
 +		end
  		for _,but in pairs(self.RF.listbut) do
  			but:Hide()
  		end
-@@ -146,9 +398,17 @@
+@@ -146,9 +419,16 @@
  		if self.SelectName==ACCOUNT_BANK_PANEL_TITLE then
  			lixiandata=lyData["WBank"]
  		else
@@ -296,15 +324,14 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
 +			end
 +			if self.ItemSelect == "ALL" then
 +				allItems = allItems or CreateAllItemsView(self.RF.BOTTOM)
-+				local resetScroll = not allItems:IsShown() or allItemsCharacter ~= self.SelectName
-+				allItemsCharacter = self.SelectName
++				local resetScroll = not allItems:IsShown() or characterChanged
 +				allItems:Show()
 +				allItems:SetItems(lyData[self.SelectName], resetScroll)
 +				return
  			end
  			if self.ItemSelect=="C" then
  				lixian_chakan(self.RF,self.SelectName,PData[self.SelectName],lyData[self.SelectName][self.ItemSelect])
-@@ -188,11 +448,10 @@
+@@ -188,11 +468,10 @@
  		if self:IsShown() then
  			self:Hide()
  		else
@@ -318,7 +345,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		end
  	end
  
-@@ -214,6 +473,11 @@
+@@ -214,6 +493,11 @@
  			table.insert(Dataxx, {XitemLink,stackCount,itemID});
  		end
  	end
@@ -330,7 +357,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	local function SAVE_BAG()
  		if InCombatLockdown() then return end
  		local wupinshujuinfo = {}
-@@ -223,6 +487,7 @@
+@@ -223,6 +507,7 @@
  			end
  		end
  		PIGA["StatsInfo"][GNcfName][StatsUI.allname]["BAG"] = wupinshujuinfo
@@ -338,7 +365,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  	end
  	local function SAVE_BANK()
  		if InCombatLockdown() then return end
-@@ -247,6 +512,7 @@
+@@ -247,6 +532,7 @@
  				end
  			end
  			PIGA["StatsInfo"][GNcfName]["WBank"] = WBankinfo
@@ -346,7 +373,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		end
  	end
  	local function SAVE_GUILDBANK_item_data(bagID, slot,wupinshujuinfo)
-@@ -274,25 +540,28 @@
+@@ -274,25 +560,28 @@
  		end
  	end
  	local function SAVE_MAIL()
@@ -390,7 +417,7 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		SAVE_MAIL()
  	end
  	MailFrame:HookScript("OnHide", function(self,event,arg1,arg2)
-@@ -318,7 +587,7 @@
+@@ -318,7 +607,7 @@
  				end)
  			end
  		elseif event == "MAIL_SHOW" then
@@ -399,3 +426,29 @@ diff --git a/!Pig/Business/StatsInfo/Item.lua b/!Pig/Business/StatsInfo/Item.lua
  		elseif event == "ITEM_PUSH" or event == "MAIL_INBOX_UPDATE" then
  			SAVE_MAIL()
  		elseif event=="PLAYER_EQUIPMENT_CHANGED" or event=="PLAYER_TALENT_UPDATE" then
+diff --git a/!Pig/Business/StatsInfo/UI.lua b/!Pig/Business/StatsInfo/UI.lua
+--- a/!Pig/Business/StatsInfo/UI.lua
++++ b/!Pig/Business/StatsInfo/UI.lua
+@@ -144,7 +144,7 @@
+ 	end
+ 
+ 	--目录左侧
+-	function BusinessInfo.addhangMode1(LF,lycf,WBank)
++	function BusinessInfo.addhangMode1(LF,lycf,WBank,sortByLevel)
+ 		local Parent=LF:GetParent()
+ 		local hang_NUM  = hang_NUM or 14
+ 		local hang_Height = StatsUI.hang_Height-3
+@@ -229,6 +229,13 @@
+ 			   		table.insert(cdmulu,{pname,pData[1],pData[2],pData[3],pData[4],pData[5],pname==StatsUI.allname})
+ 			   	end
+ 			end
++			if sortByLevel then
++				table.sort(cdmulu, function(left, right)
++					local leftLevel, rightLevel = tonumber(left[6]) or 0, tonumber(right[6]) or 0
++					if leftLevel == rightLevel then return left[1] < right[1] end
++					return leftLevel > rightLevel
++				end)
++			end
+ 		    self.addData(function(dataProvider)
+ 		    	if self.WBank then
+ 	 				 dataProvider:Insert({self.WBank});
