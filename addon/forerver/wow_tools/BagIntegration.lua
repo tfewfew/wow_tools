@@ -1,8 +1,9 @@
--- Forever native container interfaces at Gethe/wow-ui-source 3d8abb1da73acd38e412e24fb3f99454a6392346.
+-- Forever native container interfaces at Gethe/wow-ui-source d9c22e32cb240afb82bb2ecefbb78ef935333f59.
 -- Group native item buttons without changing which container owns them.
 local module = { views = {}, settingsHeight = 240, active = false }
 WoWTools.bagIntegration = module
 local reagentBag = Enum.BagIndex.ReagentBag
+local HasCharacterBankTab = WoWTools.compat.HasCharacterBankTab
 local installed, applying = false, false
 local layoutTimer
 local openedWithBackpack = false
@@ -297,7 +298,7 @@ local function IsBankShown()
 end
 
 local function CanSyncBagWindows()
-    return module.active and not InputUtil.IsGamepadUIEnabled() and not IsBankShown()
+    return module.active and not InputUtil.IsGamepadUIEnabled() and not IsBankShown() and HasCharacterBankTab()
 end
 
 local function SyncBackpackReagent()
@@ -399,13 +400,8 @@ local function InstallHooks()
     end, module)
 end
 
-local function ApplyActive(enabled)
-    local combined = GetCVar("combinedBags")
-    if enabled == module.active and (not enabled or combined == "1") then
-        ScheduleLayout()
-        return
-    end
-    local config = Config()
+local function ApplyActive(config, enabled, combined, bankReady)
+    local wasActive = module.active
     module.active = enabled
     if enabled then
         InstallHooks()
@@ -414,18 +410,20 @@ local function ApplyActive(enabled)
         if combined ~= "1" then SetCVar("combinedBags", "1") end
         ScheduleLayout()
     else
-        HideDecorations()
-        RestoreReagentLayout()
-        opening = nil
-        openedWithBackpack = false
-        retryLayout = false
-        events:UnregisterEvent("BAG_UPDATE_DELAYED")
-        local previous = config.previousCombinedBags
-        config.previousCombinedBags = nil
+        if wasActive then
+            HideDecorations()
+            RestoreReagentLayout()
+            opening = nil
+            openedWithBackpack = false
+            retryLayout = false
+            events:UnregisterEvent("BAG_UPDATE_DELAYED")
+        end
+        local restoreCombined = combined == "1" and config.previousCombinedBags == "0"
+        if not restoreCombined or bankReady then config.previousCombinedBags = nil end
         local frame = ContainerFrameCombinedBags
-        if combined == "1" and previous == "0" then
-            SetCVar("combinedBags", previous)
-        elseif combined == "1" and frame:IsShown() then
+        if restoreCombined and bankReady then
+            SetCVar("combinedBags", "0")
+        elseif wasActive and combined == "1" and frame:IsShown() then
             frame:UpdateFrameSize()
             frame:UpdateItemLayout()
         end
@@ -440,17 +438,24 @@ Reconcile = function()
         return
     end
     applying = true
-    local enabled = module.IsEnabled()
+    local config = Config()
+    local enabled = config and config.enabled == true
     local conflict = enabled and Conflict()
     local gamepad = enabled and InputUtil and InputUtil.IsGamepadUIEnabled()
-    if not NativeReady() then
+    if not config or not NativeReady() then
         status = enabled and "等待原生背包界面加载。" or "背包整合已关闭。"
     else
-        ApplyActive(enabled and not conflict and not gamepad)
+        local combined = GetCVar("combinedBags")
+        local bankReady = HasCharacterBankTab() and not IsBankShown()
+        -- The native CVar event is synchronous and writes the bag state read by BankFrame:OnShow.
+        local waitingForBank = enabled and combined ~= "1" and not bankReady
+        ApplyActive(config, enabled and not conflict and not gamepad and not waitingForBank, combined, bankReady)
         if conflict then
             status = "已暂停背包整合，" .. conflict .. " 正在接管背包。停用对应背包模块或插件并重载后可启用。"
         elseif gamepad then
             status = "手柄背包模式下暂停分区，使用客户端布局。"
+        elseif waitingForBank then
+            status = "首次开通角色银行后自动应用背包整合，也可在游戏选项中开启原生合并背包。"
         else
             status = enabled and "背包整合已开启，打开背包后显示分区。" or "背包整合已关闭。"
         end
@@ -479,7 +484,7 @@ function module.BuildSettings(parent)
     local hint = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", 8, -48)
     hint:SetJustifyH("LEFT")
-    hint:SetText("整合窗口按普通背包、材料袋、弹药袋分区，空分区自动隐藏。点击行囊、已装备的背包或材料袋可打开整合窗口。战斗中切换此开关在脱战后生效。")
+    hint:SetText("整合窗口按普通背包、材料袋、弹药袋分区，空分区自动隐藏。首次开通角色银行后，行囊与材料袋可联动开关。战斗中切换此设置在脱战后生效。")
     local compatibility = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     compatibility:SetPoint("TOPLEFT", 8, -110)
     compatibility:SetJustifyH("LEFT")
@@ -504,7 +509,18 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("ADDON_LOADED")
 events:RegisterEvent("CVAR_UPDATE")
+events:RegisterEvent("BANKFRAME_OPENED")
+events:RegisterEvent("BANK_TABS_CHANGED")
+events:RegisterEvent("BANKFRAME_CLOSED")
 events:SetScript("OnEvent", function(_, event, name)
+    if event == "BANKFRAME_OPENED" or event == "BANK_TABS_CHANGED" then
+        HasCharacterBankTab()
+        return
+    end
+    if event == "BANKFRAME_CLOSED" then
+        C_Timer.After(0, Reconcile)
+        return
+    end
     if event == "BAG_UPDATE_DELAYED" then
         if retryLayout then ScheduleLayout() end
         return

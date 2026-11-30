@@ -69,7 +69,7 @@ local function Toast_OnClick(self)
 		DressUpItemLink(self._data.link)
 	elseif self._data.item_id then
 		local slot = SearchBagsForItem(self._data.item_id)
-		if slot >= 0 then
+		if slot >= 0 and WoWTools.compat.HasCharacterBankTab() then
 			OpenBag(slot)
 		end
 	end

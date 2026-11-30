@@ -7,6 +7,18 @@ local function Readable(value)
     return not (issecretvalue and issecretvalue(value))
 end
 
+local hasCharacterBankTab = false
+
+function Compat.HasCharacterBankTab()
+    if not hasCharacterBankTab and C_Bank and C_Bank.FetchNumPurchasedBankTabs
+        and Enum and Enum.BankType then
+        local ok, count = pcall(C_Bank.FetchNumPurchasedBankTabs, Enum.BankType.Character)
+        -- A positive count can be reused even if the API stops returning data away from the banker.
+        hasCharacterBankTab = ok and Readable(count) and type(count) == "number" and count > 0
+    end
+    return hasCharacterBankTab
+end
+
 local function ReadCast(getter, spellIndex)
     if not getter then return nil, nil, false end
     local values = { pcall(getter, "player") }

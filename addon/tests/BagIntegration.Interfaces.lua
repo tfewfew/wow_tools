@@ -1,4 +1,4 @@
--- Forever native container interfaces at 3d8abb1da73acd38e412e24fb3f99454a6392346.
+-- Forever native container interfaces at d9c22e32cb240afb82bb2ecefbb78ef935333f59.
 local root = TEST_ROOT or "."
 local hooks, pending, frames = {}, {}, {}
 local cvar, loaded, anchorUpdates = "0", {}, 0
@@ -30,7 +30,16 @@ EventRegistry = {
         for _, entry in ipairs(closeCallbacks) do entry.callback(entry.owner, frame) end
     end,
 }
-Enum = {BagIndex = {ReagentBag = 5}, ItemClass = {Quiver = 11}}
+Enum = {BagIndex = {ReagentBag = 5}, ItemClass = {Quiver = 11}, BankType = {Character = 0, Account = 2}}
+local characterBankTabs = 0
+local restricted = {}
+issecretvalue = function(value) return value == restricted end
+C_Bank = {
+    FetchNumPurchasedBankTabs = function(bankType)
+        assert(bankType == Enum.BankType.Character, "Only an initialized character bank makes the free-tab call unnecessary")
+        return characterBankTabs
+    end,
+}
 C_AddOns = {IsAddOnLoaded = function(name) assert(type(name) == "string") return loaded[name] end}
 InputUtil = {IsGamepadUIEnabled = function() return false end}
 C_Container = {
@@ -314,6 +323,7 @@ function hooksecurefunc(target, method, callback)
             and type(_G[target]) == "function" and type(method) == "function",
             "Native generation and window placement must use post-hooks")
         local native = _G[target]
+        hooks[target] = method
         _G[target] = function(...) native(...); method(...) end
         return
     end
@@ -325,10 +335,43 @@ function hooksecurefunc(target, method, callback)
     assert(target == container and type(target[method]) == "function" and type(callback) == "function")
     hooks[method] = callback
 end
+dofile(root .. "/addon/forerver/wow_tools/Compatibility.lua")
 dofile(root .. "/addon/forerver/wow_tools/BagIntegration.lua")
 local bags = WoWTools.bagIntegration
-assert(bags.SetEnabled(true) and bags.active and wowDetectorDB.bagIntegration.enabled,
-    "Enabled account setting must bind the native container integration")
+local bagEvents = frames[#frames]
+assert(bags.SetEnabled(true) and not bags.active and wowDetectorDB.bagIntegration.enabled and combinedChanges == 0,
+    "The addon must leave the native CVar alone before the character's free bank tab is purchased")
+cvar = "1" -- Simulate the player enabling the native combined layout.
+bagEvents.scripts.OnEvent(bagEvents, "CVAR_UPDATE", "combinedBags")
+assert(bags.active and combinedChanges == 0, "Presentation can use a native combined layout that is already enabled")
+container.shown = true
+hooks.ToggleBackpack_Combined()
+container.shown = false
+reagent.shown = true
+hooks.ToggleBag_Individual(5)
+assert(reagentOpens == 0 and not container:IsShown(),
+    "Neither bag toggle may trigger a second native opening before the bank is initialized")
+reagent.shown = false
+wowDetectorDB.bagIntegration.previousCombinedBags = "0"
+assert(bags.SetEnabled(false) and cvar == "1" and combinedChanges == 0,
+    "Disabling integration must defer a pending CVar restoration too")
+characterBankTabs = restricted
+assert(not WoWTools.compat.HasCharacterBankTab(), "A restricted bank count cannot authorize bag changes")
+cvar = "0"
+assert(bags.SetEnabled(true) and not bags.active)
+BankFrame:Show()
+bagEvents.scripts.OnEvent(bagEvents, "BANKFRAME_OPENED")
+characterBankTabs = 1
+bagEvents.scripts.OnEvent(bagEvents, "BANK_TABS_CHANGED", Enum.BankType.Character)
+assert(combinedChanges == 0, "The native bank event must only read the purchased-tab count")
+characterBankTabs = nil
+BankFrame:Hide()
+bagEvents.scripts.OnEvent(bagEvents, "BANKFRAME_CLOSED")
+assert(#pending == 1, "The bank close event must queue one reconciliation after native cleanup")
+pending[1]()
+pending = {}
+assert(bags.active and wowDetectorDB.bagIntegration.enabled,
+    "Confirmed bank initialization must apply the saved setting through the native CVar")
 assert(container.OnHide == nativeOnHide and container.scripts.OnHide == nativeOnHide and #closeCallbacks == 1,
     "Position capture must use the native close event while preserving the XML-bound OnHide script")
 assert(container.MatchesBagID == nativeMatchesBagID and container.IsBagOpen == nativeIsBagOpen
@@ -363,11 +406,7 @@ assert(container.scale == 1.1, "Grouped item layout must preserve !Pig's scale b
 assert(anchorUpdates == 0, "Grouped item layout must preserve ownership of the bag window's anchors")
 assert(windowPointWrites == 0, "A new account without a closed position must retain its native opening anchor")
 pending = {}
-local bagEvents
-for _, frame in ipairs(frames) do
-    if frame.events.PLAYER_LOGIN then bagEvents = frame end
-end
-assert(bagEvents and type(bagEvents.scripts.OnEvent) == "function", "Missing native bag event handler")
+assert(bagEvents.events.PLAYER_LOGIN and type(bagEvents.scripts.OnEvent) == "function", "Missing native bag event handler")
 assert(not bagEvents.events.BAG_UPDATE_DELAYED, "A complete native layout must release the content-update subscription")
 local previousPoints, previousReads = itemPointWrites, familyReads
 bagEvents.scripts.OnEvent(bagEvents, "BAG_UPDATE_DELAYED")

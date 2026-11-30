@@ -633,7 +633,9 @@ local handlers = {
         tradeDraft = nil
         CaptureTrade()
         local prefs = module.Preferences()
-        if prefs.openTradeBags and not Safe(InCombatLockdown) then Safe(OpenAllBags) end
+        if prefs.openTradeBags and not Safe(InCombatLockdown) and WoWTools.compat.HasCharacterBankTab() then
+            Safe(OpenAllBags)
+        end
         if prefs.tradePartnerInfo and tradeDraft and DEFAULT_CHAT_FRAME then
             local partner = tradeDraft.partner
             local summary = ("%s  %s  %s"):format(partner, tradeDraft.class or "", tradeDraft.level or "")

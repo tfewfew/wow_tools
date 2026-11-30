@@ -19,7 +19,7 @@ local function EntitlementToast_OnClick(self)
 	elseif self._data.entitlement_id then
 		if self._data.entitlement_type == Enum.WoWEntitlementType.Item then
 			local slot = SearchBagsForItem(self._data.entitlement_id)
-			if slot >= 0 then
+			if slot >= 0 and WoWTools.compat.HasCharacterBankTab() then
 				OpenBag(slot)
 			end
 		elseif C.db.profile.types.store.left_click and not InCombatLockdown() then
