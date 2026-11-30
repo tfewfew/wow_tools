@@ -34,11 +34,15 @@ function module.ManageCharacter(key, action)
         if key == module.CurrentKey() then return end
         db.characters[key] = nil
         db.roleOrder = module.CharacterKeys(true)
-    elseif action == "up" or action == "down" then
+    elseif not role.hidden and (action == "up" or action == "down") then
         local keys = module.CharacterKeys(true)
+        local step = action == "up" and -1 or 1
         for index, candidate in ipairs(keys) do
             if candidate == key then
-                local nextIndex = index + (action == "up" and -1 or 1)
+                local nextIndex = index + step
+                while keys[nextIndex] and db.characters[keys[nextIndex]].hidden do
+                    nextIndex = nextIndex + step
+                end
                 local neighbor = db.characters[keys[nextIndex]]
                 if neighbor and neighbor.level == role.level then
                     keys[index], keys[nextIndex] = keys[nextIndex], keys[index]
