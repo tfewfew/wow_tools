@@ -97,7 +97,6 @@
     <Script file="components\trainers_tab.lua"/>
     <Script file="components\planner_window.lua"/>
     <Script file="components\item_window.lua"/>
-    <Script file="components\minimap_button.lua"/>
     <Script file="components\link_dialog.lua"/>
     <Script file="components\options_panel.lua"/>
     <Script file="core.lua"/>

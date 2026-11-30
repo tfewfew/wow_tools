@@ -121,7 +121,6 @@ Config.defaults = {
         showSkillZones = true,   -- the skill-up zones of a recipe in the game's profession window
         developer = false,       -- /prr dev: spell ids on recipe rows, right click -- the fix menu
         openBinding = "ALT_CLICK",   -- the click on an item that opens the window, ns.Constants.OPEN_BINDINGS
-        minimap = { hide = false, minimapPos = 210 },   -- LibDBIcon keeps the position here
         planner = {
             profession = nil,   -- the skill line chosen in the planner
             tab = "prices",     -- the last planner tab of the item window: "prices" | "planner"

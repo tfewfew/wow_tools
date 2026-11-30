@@ -1,5 +1,5 @@
 WoWTools.prr.RegisterSource(function(...)
--- item_window.lua -- the window from the minimap button: an item slot and
+-- item_window.lua -- the item lookup window: an item slot and
 -- every recipe of the item in it (components/recipe_list.lua).
 --
 -- An item gets into the slot by dragging it onto the slot or the window, by

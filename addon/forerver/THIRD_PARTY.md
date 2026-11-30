@@ -12,7 +12,7 @@
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-30 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-30 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
 
 ## 客户端资源包
 
@@ -30,13 +30,13 @@
 - LS-02 保留空闲和布局开销调整。`ls_toasts/core` 数字动画按需创建及取消 ticker，仅整数变化时写文本，回收时清理引用。队列追加破坏顺序时才排序，布局与可见性仅在变化时写入。依据为上游引入后的 3905341，更新时逐项核对数字任务、排序和锚点处理链。
 - LS-04 修正金币战斗勿扰配置。`ls_toasts/Bootstrap.lua` 在首次读取既有账号配置时将各配置档的 `types.loot_gold.dnd` 设为 false，以 `goldCombatQueueMigrated` 记录已处理，后续设置仍可由用户修改。新配置沿用上游默认关闭勿扰，金币仍按原生 `PLAYER_MONEY` 和 `GetMoney` 的实际余额差记录。用户保存的勿扰开关曾使战斗拾取进入队列并累计至脱战后显示。
 - LS-05 物品悬停复用本服背包提示。`core/components/tooltip.lua` 以完整物品链接在全部已装备背包及材料袋定位当前格位，保留随机后缀、附魔和修正字段，通过 `GameTooltip:SetBagItem` 接入 !Pig 等背包提示挂接。物品不在背包时采用原始链接，锚点与装备比较分别复用本服 ContainerFrameItemButton_CalculateItemTooltipAnchors 和 TooltipUtil.ShouldDoItemComparison。`systems/forever/loot_item.lua` 提供原生 UpdateTooltip 回调，回收弹窗时清除回调。 core/toast.lua 的悬停入口直接调用该回调，并在鼠标移开或弹窗回收时关闭所属提示。容器锚点不可用时沿用弹窗锚点，背包接口未生成内容时使用完整物品链接。按 forever `d9c22e32cb240afb82bb2ecefbb78ef935333f59` 的容器与 GameTooltip 源码核对。
-- FF-01 保留宿主接入。`forever_faces/Bootstrap.lua`、Core 与媒体路径使用 `WoWTools.foreverFaces`、宿主加载事件及 `wowDetectorDB.foreverFaces.db`，复用 LibStub/CallbackHandler 并内嵌 LDB/DBIcon。开关控制初始化，部署直接迁移 ForeverFacesDB 并归档独立目录。依据为 a98c774。
+- FF-01 保留宿主接入。`forever_faces/Bootstrap.lua`、Core 与媒体路径使用 `WoWTools.foreverFaces`、宿主加载事件及 `wowDetectorDB.foreverFaces.db`。开关控制初始化，部署直接迁移 ForeverFacesDB 并归档独立目录。依据为 a98c774。
 - FF-02 保留单位头像重绘挂接。`forever_faces/Portraits.lua` 在 SetPortraitTexture 及原生 UnitFramePortrait_Update 安全后钩子中按 frame.portrait / frame.unit 重新绑定，覆盖职业头像及 EasyFrames 重绘。登录、进世界、目标/焦点和配置变化后合并补查，保留受限值、战斗创建与原头像回退。依据为 f38b061。
-- FF-03 保留统一设置卡片。`forever_faces/UI.lua` 将原控件嵌入共享 canvas，按宽度适配和滚动，语言切换重建，旧命令与小地图入口打开此页。依据为 cf97c5c。
+- FF-03 保留统一设置卡片。`forever_faces/UI.lua` 将原控件嵌入共享 canvas，按宽度适配和滚动，语言切换重建，`/ff` 与三方插件页打开此页。依据为 cf97c5c。
 - FF-04 增加“3D头像 → 像素风调试”，配置保存到 wowDetectorDB.foreverFaces.db.style。模型来源、DisplayID/FileID、动画和 MipMap 支持即时应用，战斗中结构调整延后到脱战。2026-11-16 根据游戏内暴雪专用功能拦截撤下离屏快照调用链，像素化开关与采样参数显示为不可用并说明原因，已保存开启值归为关闭，采样参数保留。页面显示模型状态与 ID，单列安装更新及加载开关的 Reload 要求。公开接口缺少强制 LOD，低模使用客户端已有模型 ID。
   2026-11-16 修复提示直接挂接到各输入控件与按钮，布局后刷新原生滚动子区域。数值草稿在刷新时保留，回车、应用和焦点离开保存，Esc 恢复已保存值，重置清理草稿。
 - FF-05 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定已就绪的 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，模型文件可读取时要求有效 FileID，客户端未提供文件状态时沿用 OnModelLoaded。已显示模型丢失时恢复 2D，按既有节奏重试。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 3d8abb1da73acd38e412e24fb3f99454a6392346 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit 和 SimpleModelAPI.GetModelFileID。
-- FF-06 将 3D 头像小地图图标默认设为隐藏。`forever_faces/Core.lua` 首次加载新版时更新既有账号的显隐值并记录迁移，后续按设置页保存的选择显示。`forever_faces/Minimap.lua` 继续通过 LibDBIcon 应用显隐。
+- FF-06 移除无限服收编版 `forever_faces/Minimap.lua` 及其 TOC 入口，连同常规页的小地图按钮开关和首次显隐迁移一并撤下。收编版不再注册 `LibDBIcon10_ForeverFaces`。
 - BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。
@@ -49,7 +49,7 @@
 - RB-06 怪物掉落窗口按尸体掉落与剥皮并排显示。`LootSources.lua` 为怪物查询添加独立剥皮表，复用既有引用池概率解析与缓存，未分类元数据中的已知剥皮关系归入剥皮列。`Bestiary.lua` 按两列最大行数设置整体高度，各列分别排序与滚动，剥皮行保留物品提示、掉率及来源点击入口。未固定窗口按物理像素、UIParent 和窗口有效缩放计算整窗位置，优先指针右侧，右侧空间不足时置于左侧，必要时临时缩小以容纳整窗，保存缩放值继续保留。物品来源保持单列，经典旧世参考范围沿用 RB-05。
 - RB-07 物品来源窗优先显示配方商人。按无限服 71037 的 Item 分类核对 DungeonsForeverProf 2.0.3、Efficient Games 商人观察及 QuestieDB，按配方物品和 NPC ID 合并去重。来源行显示商人、区域和出处，有坐标可沿用右键地图入口。生成器及数据依据见 REFERENCE-SOURCES.txt。
 - RB-08 物品来源按无限服原生悬停提示的主数据与请求参数识别。依照 bebcb6bf309cf41b41bd74f8ca651e6a105b2676 的 TooltipDataHandler，接受物品 ID、物品链接与背包格入口，并跳过追加的预览数据。迅猛龙肉卷食谱以 250184 查血沼鞭尾龙，成品 250076 沿用独立物品来源。
-- PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3/LDB/DBIcon 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
+- PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
 - PR-02 保留设置与迁移接入。Ace 设置以 WoWToolsPRR 嵌入统一页面，部署按账号直接迁移 PRRDB 并归档原目录，收编源码移除旧配置导入入口。依据为 7c38572、e3a1ac8。1.6.0 的新增选项由原版声明提供，由宿主 AceConfig 渲染。
 - PR-03 保留中文默认与补译。`prr/config/defaults.lua`、`core.lua`、`components/options_panel.lua`、`lang/en.lua`、`lang/zh.lua` 默认使用中文，首次将旧自动语言配置转为中文，保留用户明确指定的其他语言，中文优先列出并补齐标题。依据为收编后的 f09b9c4。
 - PR-05 增加已学配方标记。`prr/components/recipe_row.lua` 在配方主图标和图纸图标上使用与 Better Vendor UI 一致的去色覆盖及 136814 绿色勾，勾图四边内缩 4px，每次填充行时按当前角色的已学状态更新。`utilities/game_data.lua` 按本服 NEW_RECIPE_LEARNED 的 recipeID 记录本角色已学配方，`events/items.lua` 在学习、技能及法术变化和专业窗口读取后沿用可见窗口合并刷新。1.8.0 吸收新学配方的事件记录，收编版复用同一记录入口并保留 ID 校验、原生事件及物品窗刷新。上游配方行仍未显示已学勾标。
@@ -71,6 +71,8 @@
 - PR-15 原生训练师配方提示显示熟练度。`events/tooltip.lua` 在主 `GameTooltip` 处理 `GetTrainerService` 的法术数据时按 `data.id` 查询 `RecipeIndex.Get`，通过 `SkillRange.Text` 和 `tooltip.skill_range` 显示与制作页配方悬停一致的颜色及括号格式。按 Gethe/wow-ui-source forever 的 `3d8abb1da73acd38e412e24fb3f99454a6392346` 核对 `Blizzard_TrainerUI.xml` 的 `SetTrainerService` 入口及 `TooltipDataHandler.lua` 的回调和重建顺序。接口检查覆盖冰霜皮质披风法术 9198、无配方数据、普通法术提示和 PRR 停用。
 
 - PR-16 重新校准 2,523 条配方。用无限服 71037 的 SkillLineAbility 核对黄灰阈值，学习等级采用当前物品教学链、自动获得记录和近三个正式构建的 Efficient Games 实测，修正 95 条学习门槛和 27 条变色数据。原有橙黄同值 315 条中，56 条修正、217 条得到现有证据支持，42 条因证据不足沿用原值，逐项记录在 `RECIPE-SOURCES.json`。皮革鞣制架同时应用暴雪 11 月 6 日的熟练度热修。`RecipeIndex` 提供统一等级，显式用户修正保持优先。训练师提示按本服 `GetTrainerServiceSkillReq` 读取当前服务要求，数值不可用时沿用索引，颜色与括号共用 `SkillRange.Text`。
+
+- PR-17 移除 `prr/components/minimap_button.lua` 的加载与登录注册，撤下设置开关及 `/prr minimap`。收编版不再注册 `LibDBIcon10_PRR`，保留 `/prr`、制作规划和统一设置入口。
 
 ## 已回退适配
 

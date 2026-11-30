@@ -341,12 +341,6 @@ local function InterfacePage()
         key = "interface",
         title = Text("options.pages.interface"),
         rows = {
-            Section("minimap"),
-            Toggle("minimap", "minimap", {
-
-                get = function() return not Saved().minimap.hide end,
-                set = function(value) ns.Components.MinimapButton.SetHidden(not value) end,
-            }),
             Section("loot_window"),
             Toggle("lootGlow", "loot_glow", {
                 set = function(value)
