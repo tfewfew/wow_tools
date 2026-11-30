@@ -20,13 +20,13 @@ local groups = {
     { key="pet_skills", label="宠物技能", category="information" },
     { key="character_info", label="角色数据", category="information" },
     { key="third_party", label="插件列表", category="third_party" },
-    { key="bigfoot_channel", label="大脚聊天", category="third_party", app="WoWToolsBigFootChannel" },
-    { key="ls_toasts", label="lsToast", category="third_party", app="ls_Toasts" },
-    { key="forever_faces", label="3D头像", category="third_party" },
-    { key="better_vendor_ui", label="商人增强", category="third_party" },
-    { key="pet_xp_bar", label="宠物经验", category="third_party" },
-    { key="raynna_bestiary", label="怪物图鉴", category="third_party" },
-    { key="prr", label="配方用途", category="third_party", app="WoWToolsPRR" },
+    { key="bigfoot_channel", category="third_party", app="WoWToolsBigFootChannel" },
+    { key="ls_toasts", category="third_party", app="ls_Toasts" },
+    { key="forever_faces", category="third_party" },
+    { key="better_vendor_ui", category="third_party" },
+    { key="pet_xp_bar", category="third_party" },
+    { key="raynna_bestiary", category="third_party" },
+    { key="prr", category="third_party", app="WoWToolsPRR" },
 }
 settings.groups, settings.categories, settings.categoryTabs = groups, categories, {}
 local categoriesByKey, groupsByKey = {}, {}
@@ -36,6 +36,10 @@ for index, category in ipairs(categories) do
 end
 for index, group in ipairs(groups) do
     group.index = index
+    group.tabWidth = group.category == "third_party" and 192 or 132
+    if not group.label then
+        group.label = WoWTools.thirdPartyCatalog[group.key].name
+    end
     groupsByKey[group.key] = group
     local category = categoriesByKey[group.category]
     category.selected = category.selected or group.key
@@ -147,7 +151,7 @@ local function LayoutTabs()
     for _, group in ipairs(groups) do
         local tab = settings.tabs[group.key]
         if group.category == settings.selectedCategory then
-            tab:SetSize(132, 37)
+            tab:SetSize(group.tabWidth, 37)
             tab:ClearAllPoints()
             tab:SetPoint("TOPLEFT", 8, -57 - row * 45)
             tab:Show()
@@ -190,7 +194,7 @@ end
 for _, group in ipairs(groups) do
     local key = group.key
     local page = CreateFrame("Frame", nil, canvas)
-    page:SetPoint("TOPLEFT", 156, -53)
+    page:SetPoint("TOPLEFT", group.tabWidth + 24, -53)
     page:SetPoint("BOTTOMRIGHT", -8, 8)
     page.key, page.app = key, group.app
     page:Hide()

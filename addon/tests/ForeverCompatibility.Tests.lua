@@ -1283,6 +1283,29 @@ for _, group in ipairs(WoWTools.settings.groups) do
     end
 end
 assert(firstThirdPartyGroup.key == "third_party", "Plugin list must be the top third-party tab")
+do
+    local settings = WoWTools.settings
+    local previous = settings.selected
+    local names = {
+        bigfoot_channel = "大脚聊天",
+        ls_toasts = "ls_Toasts",
+        forever_faces = "Forever 3D Portraits",
+        better_vendor_ui = "Better Vendor UI",
+        pet_xp_bar = "PetXPBarPlus",
+    }
+    if flavor == "forerver" then
+        names.raynna_bestiary = "Raynna's Bestiary"
+        names.prr = "PRR"
+    end
+    settings.Select("third_party")
+    for key, name in pairs(names) do
+        local tab = settings.tabs[key]
+        assert(tab:IsShown() and tab.Text:GetText() == name and tab.Text.wordWrap == false,
+            "Third-party tab must use the complete plugin name: " .. key)
+        assert(tab:GetWidth() >= tab.Text:GetStringWidth(), "Third-party tab does not fit the plugin name: " .. key)
+    end
+    settings.Select(previous)
+end
 assert(WoWTools.settings.pages.third_party and WoWTools.modules.third_party.BuildSettings,
     "Missing third-party settings interface")
 assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 7 or 5), "Wrong client plugin list")
