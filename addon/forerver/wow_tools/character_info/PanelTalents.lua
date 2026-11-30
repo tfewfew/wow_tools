@@ -108,7 +108,7 @@ end
 
 local function DrawEdge(parent, pool, index, from, target, active)
     if not parent.CreateLine then return index end
-    local line = pool[index] or parent:CreateLine(nil, "ARTWORK", -1)
+    local line = pool[index] or parent:CreateLine(nil, "ARTWORK", nil, -1)
     pool[index] = line
     line:SetStartPoint("TOPLEFT", parent, from.x, -from.y)
     line:SetEndPoint("TOPLEFT", parent, target.x, -target.y)

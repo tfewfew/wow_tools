@@ -51,6 +51,23 @@ local function widget(name, parent, kind)
         self.textures[#self.textures + 1] = texture
         return texture
     end
+    function object:CreateLine(name, drawLayer, templateName, subLevel)
+        assert(name == nil or type(name) == "string", "CreateLine argument 1 must be a name")
+        assert(templateName == nil or type(templateName) == "string", "CreateLine argument 3 must be a template name")
+        assert(subLevel == nil or type(subLevel) == "number", "CreateLine argument 4 must be a sublevel")
+        local line = widget(name, self, "Line")
+        line.drawLayer, line.subLevel = drawLayer, subLevel
+        function line:SetStartPoint(anchor, target, x, y)
+            assert(anchor == "TOPLEFT" and target == self:GetParent() and type(x) == "number" and type(y) == "number")
+            self.startY = y
+        end
+        function line:SetEndPoint(anchor, target, x, y)
+            assert(anchor == "TOPLEFT" and target == self:GetParent() and type(x) == "number" and type(y) == "number")
+            self.endY = y
+        end
+        function line:SetThickness(value) self.thickness = value end
+        return line
+    end
     function object:CreateMaskTexture() return widget() end
     function object:AddMaskTexture(mask) self.mask=mask end
     function object:RemoveMaskTexture(mask) if self.mask==mask then self.mask=nil end end
@@ -1455,16 +1472,18 @@ do
         sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
         trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
         talents={{name="制式天赋", spent=1, background="RogueAssassination",
-            entries={{name="天赋", tier=1, column=1, rank=1, maximum=1}}}},
+            entries={{name="天赋", tier=1, column=1, rank=1, maximum=1},
+                {name="进阶天赋", tier=2, column=1, rank=0, maximum=1, prerequisites={{tier=1, column=1}}}}}},
         instances={{name="副本", expires=12345978, progress=1, bosses=2, size=10}},
     }
     if flavor == "forerver" then
         characterDB.characters["fixture@realm"].talentLoadouts = {{
             name="当前", active=true,
             trees={{id=1,name="奇袭",order=0},{id=2,name="战斗",order=1},{id=3,name="敏锐",order=2}},
-            nodes={{name="天赋一", group=1, x=20, y=20, rank=0},
-                   {name="天赋二", group=2, x=30, y=20, rank=1},
-                   {name="天赋三", group=3, x=40, y=20, rank=0}},
+            nodes={{id=11, name="天赋一", group=1, x=20, y=20, rank=0, edges={{target=14, active=false}}},
+                   {id=12, name="天赋二", group=2, x=30, y=20, rank=1},
+                   {id=13, name="天赋三", group=3, x=40, y=20, rank=0},
+                   {id=14, name="进阶天赋", group=1, x=20, y=30, rank=0}},
         }}
     end
     characterDB.auctionPrices[123] = {{at=12345678, price=420}}
@@ -1571,13 +1590,19 @@ do
             assert(level and level:GetText():match("^%d+$") and slot,
                 "Each equipment row must have separate labels for its slot, level and item")
         elseif label == "天赋" then
-            local displayed = {}
+            local displayed, connection = {}, nil
             for _, object in ipairs(widgets) do
-                if object.kind == "Texture" and object:IsVisible() then
-                    displayed[object.atlas or object:GetTexture() or false] = true
+                if object:IsVisible() then
+                    if object.kind == "Texture" then displayed[object.atlas or object:GetTexture() or false] = true end
+                    if object.kind == "Line" then connection = object end
                 end
             end
+            assert(connection and connection.drawLayer == "ARTWORK" and connection.subLevel == -1
+                and connection.thickness == 2 and connection.startY > connection.endY,
+                "Talent line must use the native constructor and connect the two talent rows")
             if flavor == "forerver" then
+                assert(VisibleText("奇袭 (0)") and VisibleText("战斗 (0)") and VisibleText("敏锐 (0)"),
+                    "Talent tree headings must render for snapshots containing connections")
                 for atlas in pairs(rogueAtlases) do assert(displayed[atlas], "Missing native talent background " .. atlas) end
             else
                 assert(displayed["Interface/TalentFrame/RogueAssassination-TopLeft"]
