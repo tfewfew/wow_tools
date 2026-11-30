@@ -241,18 +241,22 @@ def validate_installed(flavor, addons_root, compiler):
         if result['status'] == 'retired':
             continue
         manifest = json.loads(Path(result['manifest']).read_text(encoding='utf-8-sig'))
-        toc = read_toc(addons_root / result['plugin'], INTERFACES[flavor])['source']
-        for line in toc.splitlines():
+        addon = addons_root / result['plugin']
+        toc = read_toc(addon, INTERFACES[flavor])
+        toc_source = toc['source']
+        for line in toc_source.splitlines():
             relative = line.split(' [', 1)[0].strip()
             if relative and not relative.startswith('#'):
-                if not contained(addons_root / result['plugin'], relative.replace('\\', '/')).is_file():
+                if not contained(addon, relative.replace('\\', '/')).is_file():
                     raise ValueError(f'Missing TOC dependency {result["plugin"]}/{relative}')
-        positions = [toc.index(relative.replace('/', '\\')) for relative in manifest.get('loadOrder', [])]
+        positions = [toc_source.index(relative.replace('/', '\\')) for relative in manifest.get('loadOrder', [])]
         if positions != sorted(positions):
             raise ValueError(f'Invalid patch load order for {result["plugin"]}')
         for entry in manifest['files']:
             path = contained(addons_root, entry['path'])
-            compiler(path.read_text(encoding='utf-8-sig'), '@' + str(path))
+            # The selected TOC was already checked for client identity, dependencies and load order.
+            if path != contained(addon, toc['toc']):
+                compiler(path.read_text(encoding='utf-8-sig'), '@' + str(path))
             count += 1
     return count
 
