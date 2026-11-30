@@ -11,15 +11,6 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
-      },
-      {
-        "id": "minimap-hidden-icons",
-        "description": "小地图收纳跳过已隐藏的 LibDBIcon 按钮，保留 PRR、3D头像等插件的图标设置。",
-        "variants": [
-          "minimap-hidden-icons/11.405/manifest.json"
-        ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
       }
     ],
     "DungeonsForever": [
