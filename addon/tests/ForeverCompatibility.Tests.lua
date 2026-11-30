@@ -156,7 +156,7 @@ local function widget(name, parent, kind)
     function object:CloseMenu() self.menuClosed = true end
     local harmless = {
         "SetBackdrop", "SetBackdropColor", "SetBackdropBorderColor", "SetHitRectInsets", "SetFrameLevel", "SetScale", "SetButtonState", "LockHighlight", "UnlockHighlight", "SetClampedToScreen", "SetMovable", "EnableMouse",
-        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture",
+        "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
         "ClearAllPoints", "SetFont", "SetAutoFocus",
         "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
         "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
@@ -452,14 +452,49 @@ if TEST_PRR_AUTO_LANGUAGE then
 end
 if TEST_THIRD_PARTY_DISABLED then
     wowDetectorDB = {thirdPartyAddons = {bigfoot_channel = false, ls_toasts = false, forever_faces = false, better_vendor_ui = false, pet_xp_bar = false,
-        raynna_bestiary = false, prr = false}}
+        raynna_bestiary = false, prr = false, character_info = false}}
 end
 wowDetectorDB = wowDetectorDB or {}
 wowDetectorDB.autoShop = {[159] = 1}
 wowDetectorDB.autoShopExitOnPurchase = true
+local characterInfo = assert(WoWTools.modules.character_info)
+local originalGetWindow = characterInfo.GetWindow
+local originalAddonAPI = C_AddOns
+local sawPigLauncher, gate
+local originalRecords = {testRole={level=60}}
+PIGA = {StatsInfo={Open=true, Players=originalRecords}}
+PIG = {{PIGModbutton=function(label, icon, windowName, frameLevel)
+    assert(label == "角色数据" and type(icon) == "number" and windowName == "WoWToolsCharacterDataWindow"
+        and type(frameLevel) == "number", "Pig launcher signature mismatch")
+    sawPigLauncher = true
+end}}
+C_AddOns = setmetatable({IsAddOnLoaded=function(name)
+    if name == "!Pig" then return true end
+    return originalAddonAPI and originalAddonAPI.IsAddOnLoaded and originalAddonAPI.IsAddOnLoaded(name)
+end}, {__index=originalAddonAPI})
+characterInfo.GetWindow = function() return {} end
 for _, frame in ipairs(frames) do
-    if frame.events.ADDON_LOADED then frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools") end
+    if frame.events.ADDON_LOADED then
+        local wasOpen = PIGA.StatsInfo.Open
+        frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools")
+        if wasOpen and not PIGA.StatsInfo.Open then gate = frame end
+    end
 end
+characterInfo.GetWindow = originalGetWindow
+C_AddOns = originalAddonAPI
+assert(PIGA.StatsInfo.Players == originalRecords and not originalRecords.testRole.location,
+    "Independent character data touched Pig records")
+if TEST_THIRD_PARTY_DISABLED then
+    assert(PIGA.StatsInfo.Open and not sawPigLauncher and not wowToolsCharacterInfoDB,
+        "Disabled character module initialized or changed Pig")
+else
+    assert(not PIGA.StatsInfo.Open and sawPigLauncher and gate and gate.events.PLAYER_LOGOUT
+        and characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
+        "Character module did not take over through an isolated database and reversible launch gate")
+    gate.scripts.OnEvent(gate, "PLAYER_LOGOUT")
+    assert(PIGA.StatsInfo.Open, "Pig preference was not restored before serialization")
+end
+PIGA, PIG = nil, nil
 assert(WoWTools and type(WoWTools.modules) == "table", "Addon namespace failed to initialize")
 for _, name in ipairs({"wowDetector", "fight_detector", "pet_tamer", "button_style", "ui_addons"}) do
     assert(type(WoWTools.modules[name]) == "table", "Missing module export " .. name)
@@ -1233,7 +1268,7 @@ end
 assert(firstThirdPartyGroup.key == "third_party", "Plugin list must be the top third-party tab")
 assert(WoWTools.settings.pages.third_party and WoWTools.modules.third_party.BuildSettings,
     "Missing third-party settings interface")
-assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 7 or 5), "Wrong client plugin list")
+assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 8 or 6), "Wrong client plugin list")
 for _, row in ipairs(WoWTools.thirdParty.panel.rows) do
     local entry = row.entry
     local metadata = assert(WoWTools.thirdPartyCatalog[entry.key], "Missing plugin catalog entry")
@@ -1241,6 +1276,36 @@ for _, row in ipairs(WoWTools.thirdParty.panel.rows) do
         "Plugin row metadata binding failed")
     assert(row.label:GetText() == entry.label .. "  " .. metadata.version .. "  " .. metadata.updatedAt,
         "Plugin name must be followed by its version and update date")
+end
+if not TEST_THIRD_PARTY_DISABLED then
+    function CreateScrollBoxListLinearView()
+        return {
+            SetElementExtent=function(_, height) assert(height > 0) end,
+            SetElementInitializer=function(_, kind, initializer)
+                assert(kind == "Button" and type(initializer) == "function")
+            end,
+        }
+    end
+    function CreateDataProvider() return {Insert=function() end} end
+    ScrollBoxConstants = {RetainScrollPosition={}}
+    ScrollUtil = ScrollUtil or {}
+    function ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
+        assert(scroll.template == "WowScrollBoxList" and bar.template == "MinimalScrollBar" and view.SetElementInitializer)
+        function scroll:SetDataProvider(provider, retain)
+            assert(provider.Insert and retain == ScrollBoxConstants.RetainScrollPosition)
+        end
+        function scroll:ScrollToBegin() end
+    end
+    local characterEntry
+    for _, entry in ipairs(WoWTools.thirdParty.entries) do
+        if entry.key == "character_info" then characterEntry = entry; break end
+    end
+    assert(characterEntry and type(characterEntry.openSettings) == "function", "Missing character data launcher")
+    characterEntry.openSettings()
+    local characterWindow = characterInfo.GetWindow()
+    assert(characterWindow:IsShown() and characterWindow.TitleText:GetText() == "角色数据",
+        "The third-party launcher did not open its independent character data window")
+    characterWindow:Hide()
 end
 if TEST_THIRD_PARTY_DISABLED then
     assert(not WoWTools.lsToasts.C.db, "Disabled toast addon initialized its database")
