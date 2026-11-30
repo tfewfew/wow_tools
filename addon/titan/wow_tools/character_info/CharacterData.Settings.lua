@@ -8,8 +8,9 @@ local sections = {
 }
 local itemColumns = {{"物品名称", 204}, {"种类", 84}, {"型号", 110}, {"物品部位", 90},
     {"需求等级", 77}, {"物品等级", 77}, {"来源", 90}}
-local overviewColumns = {{"角色", 13}, {"等级", 5}, {"当前经验", 11}, {"双倍经验", 12},
-    {"金币", 9}, {"专业", 15}, {"专业CD", 14}, {"所处位置", 11}, {"炉石绑定位置", 10}}
+local overviewColumns = {{"角色", 12}, {"等级", 5}, {"当前经验", 11}, {"双倍经验", 12},
+    {"金币", 8}, {"专业", 18}, {"专业CD", 14}, {"所处位置", 10}, {"炉石绑定位置", 10}}
+local overviewProfessionColumn = 6
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
@@ -256,12 +257,13 @@ local function OverviewRows(rows)
         for _, skill in ipairs(module.ProfessionEntries(role.professions)) do
             skills[#skills + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
         end
-        local professionText = table.concat(skills, "\n")
         rows[#rows + 1] = {
-            values={DisplayName(role), role.level, xp, restedText, Amount(role.money), professionText, cooldownText,
+            values={DisplayName(role), role.level, xp, restedText, Amount(role.money), skills[1], cooldownText,
                 role.location, role.bindLocation},
+            secondProfession=skills[2],
             detail={["等级"]=role.level, ["当前经验"]=xp, ["双倍经验"]=restedText, ["金币"]=Amount(role.money),
-                ["专业"]=professionText, ["专业CD"]=cooldownText, ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
+                ["专业"]=table.concat(skills, "、"), ["专业CD"]=cooldownText,
+                ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
         }
     end
 end
@@ -412,15 +414,17 @@ function module.BuildCharacterView(host)
         Options(root, "itemSource", {{"", "全部来源"}, {"银行", "银行"}, {"背包", "背包"}, {"邮箱", "邮箱"}},
             function() Reload(true) end)
     end)
-    local usabilityMenu = SelectMenu("全部物品", 545, -31, 112, function(root)
-        Options(root, "usable", {{false, "全部物品"}, {true, "我能用的"}}, function() Reload(true) end)
-    end)
     local function Button(label, x, script)
         local button = style.Button(frame, label, script)
         button:SetPoint("TOPLEFT", frame, "TOPLEFT", x, -39)
         button:SetSize(110, 22)
         return button
     end
+    local usabilityButton = Button("我能用的", 545, function()
+        state.usable = not state.usable
+        Reload(true)
+    end)
+    usabilityButton:SetPoint("TOPLEFT", frame, "TOPLEFT", 545, -31)
     local clearFilters = Button("清除筛选", 668, function()
         ResetFilters()
         ClearSearch()
@@ -543,17 +547,22 @@ function module.BuildCharacterView(host)
 
     local function CellPositions(row)
         local width, offset = math.max(1, row:GetWidth()), 0
+        local twoProfessions = columns == overviewColumns and row.item and row.item.secondProfession ~= nil
         for index, cell in ipairs(row.cells) do
             local column = columns[index]
             cell:SetShown(column ~= nil)
             if column then
                 local inset = row.item and row.item.icon and index == 1 and 23 or 4
                 local size = columns == itemColumns and column[2] or width * column[2] / 100
-                cell:SetPoint("LEFT", row, "LEFT", offset + inset, 0)
-                cell:SetWidth(math.max(1, size - inset - 4))
+                local cellWidth = math.max(1, size - inset - 4)
+                local split = twoProfessions and index == overviewProfessionColumn
+                cell:SetPoint("LEFT", row, "LEFT", offset + inset, split and 9 or 0)
+                cell:SetWidth(cellWidth)
+                if split then row.secondProfession:SetWidth(cellWidth) end
                 offset = offset + size
             end
         end
+        row.secondProfession:SetShown(twoProfessions == true)
     end
     view:SetElementInitializer("Button", function(row, item)
         if not row.cells then
@@ -568,6 +577,10 @@ function module.BuildCharacterView(host)
                 cell:SetWordWrap(false)
                 row.cells[index] = cell
             end
+            row.secondProfession = style.Font(row, 14, true, true)
+            row.secondProfession:SetJustifyH("LEFT")
+            row.secondProfession:SetWordWrap(false)
+            row.secondProfession:SetPoint("LEFT", row.cells[overviewProfessionColumn], "LEFT", 0, -18)
             row:SetScript("OnSizeChanged", CellPositions)
             row:SetScript("OnEnter", HoverItem)
             row:SetScript("OnLeave", HideTooltip)
@@ -575,6 +588,7 @@ function module.BuildCharacterView(host)
             row:SetScript("OnClick", OpenRow)
         end
         row.item = item
+        row.secondProfession:SetText(item.secondProfession or "")
         row.icon:SetTexture(item.icon)
         row.icon:SetShown(item.icon ~= nil)
         for i, cell in ipairs(row.cells) do
@@ -757,8 +771,8 @@ function module.BuildCharacterView(host)
         modelMenu:SetShown(allItems)
         slotMenu:SetShown(allItems)
         sourceMenu:SetShown(allItems)
-        usabilityMenu:SetShown(allItems)
-        usabilityMenu:SetDefaultText(state.usable and "我能用的" or "全部物品")
+        usabilityButton:SetShown(allItems)
+        usabilityButton:SetSelected(state.usable)
         clearFilters:SetShown(allItems)
         categoryMenu:SetDefaultText(state.category ~= "" and state.category or "全部种类")
         modelMenu:SetDefaultText(state.model ~= "" and state.model or "全部型号")

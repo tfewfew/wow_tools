@@ -1390,7 +1390,8 @@ do
         name="角色", realm="realm", level=8, classFile="ROGUE", money=1000, played={3600},
         xp=4321, xpMaximum=10000, restedXP=450,
         offlineRest={amount=450, maximum=10000, resting=true, at=12345678-8*3600},
-        professions="165|制皮|300|300", secondarySkills="185|烹饪|125|150", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
+        professions="165|制皮|300|300;182|草药学|275|300", secondarySkills="185|烹饪|125|150",
+        cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
         inventory={["背包"]={at=12345678, items={{id=14365, count=1},{id=2310, count=1},{id=123, count=1},
             {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1},{id=128, count=1}}},
             ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
@@ -1433,10 +1434,13 @@ do
         and settings.window:GetWidth() == 1216, "Character data layout is missing its native-size settings canvas")
     local function VisibleText(text)
         for _, object in ipairs(widgets) do
-            if object.kind == "FontString" and object:IsVisible() and object:GetText() == text then return true end
+            if object.kind == "FontString" and object:IsVisible() and object:GetText() == text then return object end
         end
     end
-    assert(VisibleText("制皮 300/300") and not VisibleText("烹饪"), "Overview did not show only the primary profession rank")
+    local firstProfession, secondProfession = VisibleText("制皮 300/300"), VisibleText("草药学 275/300")
+    assert(firstProfession and secondProfession and secondProfession.point[2] == firstProfession
+        and secondProfession.point[4] == 0 and secondProfession.point[5] < 0 and not VisibleText("烹饪 125/150"),
+        "Overview must show both primary profession ranks on separate aligned lines")
     assert(VisibleText("4321(43.2%)") and VisibleText("950(9.5%)"),
         "Overview XP or rested XP did not show amount and percentage")
     assert(not names.WoWToolsCharacterDataWindow, "Character data opened a separate window")
@@ -1457,28 +1461,23 @@ do
         if label == "专业" then
             assert(VisibleText("制皮 300/300") and VisibleText("烹饪 125/150"), "Profession columns did not bind both skill groups")
         elseif label == "物品" then
-            local wearMenu
-            for _, object in ipairs(widgets) do
-                if object.menuLabel and object:IsVisible() and object.menuLabel:GetText() == "全部物品" then wearMenu = object; break end
-            end
-            assert(wearMenu and wearMenu.template == "BackdropTemplate", "Missing the item usability dropdown")
-            wearMenu:GetScript("OnClick")(wearMenu)
-            local popup = assert(names.WoWToolsCharacterDataDropdown)
-            local options
-            for _, child in ipairs(frames) do
-                if child:GetParent() == popup and child.contractEntries then options = child.contractEntries end
-            end
-            assert(popup:IsVisible() and options and options[2].text == "我能用的", "Usability menu style or option missing")
-            options[2].action()
-            assert(VisibleText("秘术师斗篷") and not VisibleText("其他职业"), "Item filter did not use the current player's eligibility")
-            local results
+            local wearButton = SectionButton("我能用的")
+            assert(wearButton.selected == false and not wearButton.menuLabel, "Expected an unselected usability button")
+            wearButton:GetScript("OnClick")(wearButton)
+            assert(wearButton.selected == true and VisibleText("秘术师斗篷") and not VisibleText("其他职业"),
+                "Item filter did not highlight or use the current player's eligibility")
+            local itemList
             for _, child in ipairs(frames) do
                 if child:IsVisible() and child.contractEntries and child.contractEntries[1]
-                    and child.contractEntries[1].metadata then results = child.contractEntries end
+                    and child.contractEntries[1].metadata then itemList = child; break end
             end
+            local results = itemList and itemList.contractEntries
             assert(results and #results == 4 and results[1].id == 14365 and results[2].id == 2310
                 and results[3].id == 123 and results[4].id == 128,
                 "Item filtering should depend on class rather than level or the action-bar usability flag")
+            wearButton:GetScript("OnClick")(wearButton)
+            assert(wearButton.selected == false and #itemList.contractEntries == 8,
+                "Turning off the usability filter must clear selection and restore items")
         elseif label == "天赋" and flavor == "forerver" then
             local displayed = {}
             for _, object in ipairs(widgets) do
