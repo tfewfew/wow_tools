@@ -44,9 +44,9 @@ end
 local skillGroups={
     [171]="primary",[164]="primary",[333]="primary",[202]="primary",[182]="primary",
     [773]="primary",[755]="primary",[165]="primary",[186]="primary",[393]="primary",[197]="primary",
-    [185]="secondary",[356]="secondary",[794]="secondary",
+    [129]="secondary",[185]="secondary",[356]="secondary",[794]="secondary",
 }
-local skillIds={164,165,171,182,186,197,202,333,393,755,773,185,356,794}
+local skillIds={164,165,171,182,186,197,202,333,393,755,773,129,185,356,794}
 local skillNames={}
 for id,names in pairs({
     [171]={"炼金术","鍊金術","Alchemy"},[164]={"锻造","鍛造","Blacksmithing"},
@@ -54,7 +54,8 @@ for id,names in pairs({
     [182]={"草药学","草藥學","Herbalism"},[773]={"铭文","銘文","Inscription"},
     [755]={"珠宝加工","珠寶設計","Jewelcrafting"},[165]={"制皮","製皮","Leatherworking"},
     [186]={"采矿","採礦","Mining"},[393]={"剥皮","剝皮","Skinning"},[197]={"裁缝","裁縫","Tailoring"},
-    [185]={"烹饪","烹飪","Cooking"},[356]={"钓鱼","釣魚","Fishing"},[794]={"考古学","考古學","Archaeology"},
+    [129]={"急救","急救术","急救術","First Aid"},[185]={"烹饪","烹飪","Cooking"},
+    [356]={"钓鱼","釣魚","Fishing"},[794]={"考古学","考古學","Archaeology"},
 }) do for _,name in ipairs(names) do skillNames[name]=id end end
 local function SkillLineAPI()
     local api=C_SkillInfo
@@ -78,7 +79,6 @@ local function CharacterSkills()
     local unknown,seen={},{}
     local function Add(id,name,rank,maximum,group)
         if not Readable(id) or not Readable(name) then unknown[group]=true;return end
-        if id==129 then return end
         if not Integer(id,1,100000) then id=type(name)=="string" and skillNames[name] end
         if not id or skillGroups[id]~=group or type(name)~="string" or name=="" or #name>128
             or name:find("[|;{}%c]") or not Integer(rank,0,100000) or not Integer(maximum,1,100000) or rank>maximum then
@@ -269,11 +269,13 @@ end
 local function SaveSnapshot()
     local recordedAt=Read(time)
     if not cached or not Integer(recordedAt,1,253402300799) then return false end
+    -- The desktop snapshot's v6 parser excludes First Aid, the lowest secondary skill ID.
+    local secondarySkills=(cached.secondarySkills or "?"):gsub("^129|[^;]+;?","")
     -- SavedVariables are updated in memory here. The client flushes them to disk
     -- on logout/reload; addons cannot force an online disk write.
     wowToolsCharacterRecord={version=6,name=cached.name,realm=cached.realm,classId=cached.classId or 0,
         level=cached.level or 0,freeBagSlots=cached.freeBagSlots or -1,recordedAt=recordedAt,
-        professions=cached.professions or "?",secondarySkills=cached.secondarySkills or "?",
+        professions=cached.professions or "?",secondarySkills=secondarySkills,
         bindLocation=cached.bindLocation or "?"}
     return true
 end

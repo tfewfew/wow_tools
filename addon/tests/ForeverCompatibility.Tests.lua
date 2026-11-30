@@ -1390,7 +1390,8 @@ do
         name="角色", realm="realm", level=8, classFile="ROGUE", money=1000, played={3600},
         xp=4321, xpMaximum=10000, restedXP=450,
         offlineRest={amount=450, maximum=10000, resting=true, at=12345678-8*3600},
-        professions="165|制皮|300|300;182|草药学|275|300", secondarySkills="185|烹饪|125|150",
+        professions="165|制皮|300|300;182|草药学|275|300",
+        secondarySkills="129|急救|150|225;185|烹饪|125|150;356|钓鱼|175|225",
         cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
         inventory={["背包"]={at=12345678, items={{id=14365, count=1},{id=2310, count=1},{id=123, count=1},
             {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1},{id=128, count=1}}},
@@ -1459,7 +1460,15 @@ do
         local button = SectionButton(label)
         button:GetScript("OnClick")(button)
         if label == "专业" then
-            assert(VisibleText("制皮 300/300") and VisibleText("烹饪 125/150"), "Profession columns did not bind both skill groups")
+            assert(VisibleText("制皮 300/300") and VisibleText("急救 150/225") and VisibleText("烹饪 125/150"),
+                "Profession columns did not bind both skill groups")
+            local rows
+            for _, child in ipairs(frames) do
+                local entries = child.contractEntries
+                if child:IsVisible() and entries and entries[1] and entries[1].secondary then rows = entries; break end
+            end
+            assert(rows and rows[2] and rows[2].key == rows[1].key and rows[2].secondary[1].skill == "钓鱼 175/225",
+                "The third secondary skill must appear on the same character's continuation row")
         elseif label == "物品" then
             local wearButton = SectionButton("我能用的")
             assert(wearButton.selected == false and not wearButton.menuLabel, "Expected an unselected usability button")
