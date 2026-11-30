@@ -1,7 +1,56 @@
 diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/SkillCD.lua
 --- a/!Pig/Business/StatsInfo/SkillCD.lua
 +++ b/!Pig/Business/StatsInfo/SkillCD.lua
-@@ -290,7 +290,7 @@
+@@ -264,25 +264,35 @@
+ 		return (itemID and GetItemNameByID(itemID)) or _GetSkillname(spellID)
+ 	end
+ 
++	local function AppendCooldownLabels(labels, data, learned)
++		local skill = oldSkillList[learned[1]]
++		for _, spells in ipairs(skill and skill.CdSpells or {}) do
++			local spellID, remaining = GetGroupCooldown(data, spells)
++			local important = importantCooldowns[spells[1]]
++			if remaining ~= nil then
++				local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
++				labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
++			elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
++				labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
++			end
++		end
++	end
++
++	function BusinessInfo.GetOverviewCooldownText(data)
++		local labels = {}
++		for _, learned in ipairs(data and data.morenList or {}) do
++			AppendCooldownLabels(labels, data, learned)
++		end
++		return #labels > 0 and table.concat(labels, "、") or "—"
++	end
++
+ 	local function UpdateProfessionCD(row)
+ 		local data = row.cooldownData
+ 		local professions = data.morenList or {}
+ 		for index, line in ipairs(row.lineBut) do
+ 			local learned = professions[index]
+ 			local labels = {}
+-			if learned then
+-				local skill = oldSkillList[learned[1]]
+-				for _, spells in ipairs(skill and skill.CdSpells or {}) do
+-					local spellID, remaining = GetGroupCooldown(data, spells)
+-					local important = importantCooldowns[spells[1]]
+-					if remaining ~= nil then
+-						local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
+-						labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
+-					elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
+-						labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
+-					end
+-				end
+-			end
++			if learned then AppendCooldownLabels(labels, data, learned) end
+ 			local text = #labels > 0 and table.concat(labels, "    ") or (learned and "—" or "")
+ 			if line.ProfessionCD:GetText() ~= text then line.ProfessionCD:SetText(text) end
+ 		end
+@@ -290,7 +300,7 @@
  
  	local CZdataver,cdbutWWW=10.82,120
  	local hang_Height  = StatsUI.hang_Height

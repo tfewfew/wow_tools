@@ -4,12 +4,12 @@
   "id": "salt-shaker-cooldown",
   "version": "11.30",
   "patch": "fix.patch",
-  "patchSha256": "478c28d44feee5e77ce4dd3af3f0e18ea690aaf2d6213a6b7f5ab3e77679d9ec",
+  "patchSha256": "db85e69fcb5b5146d1ddaeba34dfc4b2cdf5ce7dcb3c5821af5ac59558c9df81",
   "files": [
     {
       "path": "!Pig/Business/StatsInfo/SkillCD.lua",
       "originalSha256": "e07306e7f2c6f16515c47eb42a36bc43826c2066086b21900d9946fbe8b824a1",
-      "patchedSha256": "55f3c2d0255af8ea7ad4d5931b7a935d53c216fd2dacbcd91a39681d9259cbc7"
+      "patchedSha256": "17d92bf0e88a0df7dcedbb7f9b1f37b985bb25cc3a73b820ba1b255b312651c3"
     }
   ]
 }

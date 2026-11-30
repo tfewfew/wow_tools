@@ -1,9 +1,32 @@
 diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/SkillCD.lua
 --- a/!Pig/Business/StatsInfo/SkillCD.lua
 +++ b/!Pig/Business/StatsInfo/SkillCD.lua
-@@ -265,26 +265,32 @@
+@@ -264,27 +264,43 @@
+ 		return (itemID and GetItemNameByID(itemID)) or _GetSkillname(spellID)
  	end
  
++	local function AppendCooldownLabels(labels, data, learned)
++		local skill = oldSkillList[learned[1]]
++		for _, spells in ipairs(skill and skill.CdSpells or {}) do
++			local spellID, remaining = GetGroupCooldown(data, spells)
++			local important = importantCooldowns[spells[1]]
++			if remaining ~= nil then
++				local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
++				labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
++			elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
++				labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
++			end
++		end
++	end
++
++	function BusinessInfo.GetOverviewCooldownText(data)
++		local labels = {}
++		for _, learned in ipairs(data and data.morenList or {}) do
++			AppendCooldownLabels(labels, data, learned)
++		end
++		return #labels > 0 and table.concat(labels, "、") or "—"
++	end
++
  	local function UpdateProfessionCD(row)
 -		local labels = {}
 -		for _, learned in ipairs(row.cooldownData.morenList or {}) do
@@ -26,19 +49,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
 +		for index, line in ipairs(row.lineBut) do
 +			local learned = professions[index]
 +			local labels = {}
-+			if learned then
-+				local skill = oldSkillList[learned[1]]
-+				for _, spells in ipairs(skill and skill.CdSpells or {}) do
-+					local spellID, remaining = GetGroupCooldown(data, spells)
-+					local important = importantCooldowns[spells[1]]
-+					if remaining ~= nil then
-+						local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
-+						labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
-+					elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
-+						labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
-+					end
-+				end
-+			end
++			if learned then AppendCooldownLabels(labels, data, learned) end
 +			local text = #labels > 0 and table.concat(labels, "    ") or (learned and "—" or "")
 +			if line.ProfessionCD:GetText() ~= text then line.ProfessionCD:SetText(text) end
 +		end
@@ -50,7 +61,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	fujiF.NR=PIGFrame(fujiF)
  	fujiF.NR:SetPoint("TOPLEFT",fujiF,"TOPLEFT",4,-40);
  	fujiF.NR:SetPoint("BOTTOMRIGHT",fujiF,"BOTTOMRIGHT",-4,4);
-@@ -293,7 +299,9 @@
+@@ -293,7 +309,9 @@
  		self.Update_List();
  	end)
  	fujiF.NR.Scroll = Create.PIGScrollFrame(fujiF.NR,hang_Height*2)
@@ -61,7 +72,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	fujiF.NR.ProfessionCDHeader:Hide()
  	local function IsExistCD(dataT)
  		if fujiF.guolvtype==1 then
-@@ -327,24 +335,24 @@
+@@ -327,24 +345,24 @@
  		end
  		local showSummary = fujiF.guolvtype == 1
  		hangL.cooldownData = showSummary and dataT or nil
@@ -93,7 +104,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  				function Skbut:Noxuexi()
  					self.icon:SetTexture(130775);
  					self.name:SetText("|cffa4a4a4"..TRADE_SKILLS_UNLEARNED_TAB.."|r");
-@@ -352,12 +360,14 @@
+@@ -352,12 +370,14 @@
  				end
  			end
  			local Skbut=hangL.lineBut[ixx]
@@ -109,7 +120,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  				local splist = SkillDD.CdSpells or {}
  				for _, spells in ipairs(showSummary and {} or splist) do
  					local spell, remaining = GetGroupCooldown(dataT, spells)
-@@ -407,6 +417,7 @@
+@@ -407,6 +427,7 @@
  				Skbut:Noxuexi()
  			end		
  		end
@@ -117,7 +128,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	end
  	function fujiF.NR.Scroll.Update_Hang(hangL, elementData)
  		if not hangL.bg then
-@@ -429,11 +440,6 @@
+@@ -429,11 +450,6 @@
  			hangL.nameDQ:SetPoint("LEFT", hangL.level, "RIGHT", 1,0);
  			hangL.nameDQ:SetSize(hang_Height,hang_Height);
  			hangL.name = PIGFontString(hangL,{"TOPLEFT", hangL.Faction, "BOTTOMLEFT", 0, -2})
@@ -129,7 +140,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  			hangL.lineBut={}
  			hangL.TimeCDBut={}			
  		end
-@@ -481,6 +487,7 @@
+@@ -481,6 +497,7 @@
  	fujiF.NR:HookScript("OnHide", StopSummaryTicker)
  	function fujiF.NR.Update_List()
  		local showSummary = fujiF.guolvtype == 1

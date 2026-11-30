@@ -25,7 +25,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  			table.insert(oldSkillList[197].CdSpells,{18560})
  		elseif PIG_MaxTocversion(30000) then
  			table.insert(oldSkillList[165].CdSpells,{19566})
-@@ -224,14 +225,72 @@
+@@ -224,14 +225,82 @@
  
  	local function _GetSkillname(SpellID)
  		local Skillname=PIGGetSpellInfo(SpellID)
@@ -68,25 +68,35 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
 +		return (itemID and GetItemNameByID(itemID)) or _GetSkillname(spellID)
 +	end
 +
++	local function AppendCooldownLabels(labels, data, learned)
++		local skill = oldSkillList[learned[1]]
++		for _, spells in ipairs(skill and skill.CdSpells or {}) do
++			local spellID, remaining = GetGroupCooldown(data, spells)
++			local important = importantCooldowns[spells[1]]
++			if remaining ~= nil then
++				local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
++				labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
++			elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
++				labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
++			end
++		end
++	end
++
++	function BusinessInfo.GetOverviewCooldownText(data)
++		local labels = {}
++		for _, learned in ipairs(data and data.morenList or {}) do
++			AppendCooldownLabels(labels, data, learned)
++		end
++		return #labels > 0 and table.concat(labels, "、") or "—"
++	end
++
 +	local function UpdateProfessionCD(row)
 +		local data = row.cooldownData
 +		local professions = data.morenList or {}
 +		for index, line in ipairs(row.lineBut) do
 +			local learned = professions[index]
 +			local labels = {}
-+			if learned then
-+				local skill = oldSkillList[learned[1]]
-+				for _, spells in ipairs(skill and skill.CdSpells or {}) do
-+					local spellID, remaining = GetGroupCooldown(data, spells)
-+					local important = importantCooldowns[spells[1]]
-+					if remaining ~= nil then
-+						local status = remaining > 0 and disp_time(math.ceil(remaining)) or "|cff40e674可用|r"
-+						labels[#labels + 1] = GetCooldownLabel(spellID) .. " " .. status
-+					elseif classicCooldowns and important and (learned[2] or 0) >= important[2] then
-+						labels[#labels + 1] = important[1] .. " |cff999999未记录|r"
-+					end
-+				end
-+			end
++			if learned then AppendCooldownLabels(labels, data, learned) end
 +			local text = #labels > 0 and table.concat(labels, "    ") or (learned and "—" or "")
 +			if line.ProfessionCD:GetText() ~= text then line.ProfessionCD:SetText(text) end
 +		end
@@ -98,7 +108,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	fujiF.NR=PIGFrame(fujiF)
  	fujiF.NR:SetPoint("TOPLEFT",fujiF,"TOPLEFT",4,-40);
  	fujiF.NR:SetPoint("BOTTOMRIGHT",fujiF,"BOTTOMRIGHT",-4,4);
-@@ -240,6 +299,10 @@
+@@ -240,6 +309,10 @@
  		self.Update_List();
  	end)
  	fujiF.NR.Scroll = Create.PIGScrollFrame(fujiF.NR,hang_Height*2)
@@ -109,7 +119,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	local function IsExistCD(dataT)
  		if fujiF.guolvtype==1 then
  			return true
-@@ -270,22 +333,26 @@
+@@ -270,22 +343,26 @@
  		for _,buexx in pairs(hangL.TimeCDBut) do
  			buexx:Hide()
  		end
@@ -142,7 +152,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  				function Skbut:Noxuexi()
  					self.icon:SetTexture(130775);
  					self.name:SetText("|cffa4a4a4"..TRADE_SKILLS_UNLEARNED_TAB.."|r");
-@@ -293,15 +360,18 @@
+@@ -293,15 +370,18 @@
  				end
  			end
  			local Skbut=hangL.lineBut[ixx]
@@ -167,7 +177,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  					indexcd=indexcd+1
  					local CDbut = hangL.TimeCDBut[indexcd]
  					if not hangL.TimeCDBut[indexcd] then
-@@ -328,15 +398,13 @@
+@@ -328,15 +408,13 @@
  					end
  					CDbut.name:SetText(_GetSkillname(SpellID));
  					CDbut:Noxuexi()
@@ -186,7 +196,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  						else	
  							CDbut.cdxx:SetText("|cff00ff00"..string.format(CALENDAR_EVENTNAME_FORMAT_END,"CD").."|r");
  						end
-@@ -349,6 +417,7 @@
+@@ -349,6 +427,7 @@
  				Skbut:Noxuexi()
  			end		
  		end
@@ -194,7 +204,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	end
  	function fujiF.NR.Scroll.Update_Hang(hangL, elementData)
  		if not hangL.bg then
-@@ -396,13 +465,11 @@
+@@ -396,13 +475,11 @@
  			local pname=pmuli[i]
  			if PData[pname] then
  				local pData=PData[pname]
@@ -213,7 +223,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  		end
  		self.addData(function(dataProvider)
  			for i=1,#cdmulu do
-@@ -410,8 +477,29 @@
+@@ -410,8 +487,29 @@
  			end
  		end)
  	end
@@ -244,7 +254,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	end
  
  	--
-@@ -419,7 +507,7 @@
+@@ -419,7 +517,7 @@
  	local oldtoc=PIG_MaxTocversion(40000)
  	local function GetPlayerLearnedSkill()
  		GetAllSkillCDList()
@@ -253,7 +263,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  		if oldtoc then
  			for skillIndex = 1, GetNumSkillLines() do
  				local skillName, isHeader, isExpanded, skillRank, numTempPoints, skillModifier,skillMaxRank, isAbandonable= GetSkillLineInfo(skillIndex)
-@@ -431,11 +519,15 @@
+@@ -431,11 +529,15 @@
  			local prof1, prof2, archaeology, fishing, cooking = GetProfessions()
  			if prof1 then
  				local name, icon, skillLevel, maxSkillLevel, numAbilities, spelloffset, skillLine, skillModifier = GetProfessionInfo(prof1)
@@ -271,7 +281,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  			end
  		end
  		--获取当前专业CD技能
-@@ -447,30 +539,65 @@
+@@ -447,30 +549,65 @@
  				end
  			end
  		end
@@ -357,7 +367,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  				end
  			end
  		end
-@@ -480,8 +607,13 @@
+@@ -480,8 +617,13 @@
  		if ItemID then
  			GetBagItemCD(spellID,ItemID)
  		else
@@ -373,7 +383,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  		end
  	end
  	local function GetAllBagItemCD()
-@@ -492,42 +624,54 @@
+@@ -492,42 +634,54 @@
  			end
  		end
  	end
@@ -446,7 +456,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  	end
  	local NewTradeSkillCooldowns=PIG_MaxTocversion() and OLDTradeSkillCooldowns or TradeSkillCooldowns
  	fujiF:RegisterEvent("PLAYER_ENTERING_WORLD")
-@@ -536,14 +680,22 @@
+@@ -536,14 +690,22 @@
  		if event=="PLAYER_ENTERING_WORLD" then
  			C_Timer.After(2,function()
  				GetPlayerLearnedSkill()
@@ -471,7 +481,7 @@ diff --git a/!Pig/Business/StatsInfo/SkillCD.lua b/!Pig/Business/StatsInfo/Skill
  		elseif event==SkillUpdateE then
  			C_Timer.After(0.15,function()
  				NewTradeSkillCooldowns()
-@@ -551,7 +703,7 @@
+@@ -551,7 +713,7 @@
  		elseif event=="UNIT_SPELLCAST_SUCCEEDED" and arg1=="player" then
  			C_Timer.After(0.1,function()
  				if playerCDList[arg3] then
