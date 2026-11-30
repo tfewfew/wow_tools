@@ -89,7 +89,7 @@ local function TalentTab(index, group)
     end
     if not name then return end
 
-    local tab = {name=name, icon=icon, spent=spent or 0, background=background, entries={}}
+    local tab = {index=index, name=name, icon=icon, spent=spent or 0, background=background, entries={}}
     local count = ReadTalent(GetNumTalents or api and api.GetNumTalents, index, false, false) or MAX_NUM_TALENTS or 40
     for number = 1, count do
         local info

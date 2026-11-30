@@ -955,18 +955,26 @@ local function Equipment(page, context)
     local detailSlots = {}
     for index, slot in ipairs(slots) do
         local button = ItemButton(doll, 36)
-        local column = index <= 8 and 0 or 1
         if index <= 16 then
-            button:SetPoint("TOPLEFT", column == 0 and 18 or 283, -74 - ((index - 1) % 8) * 40)
+            button:SetPoint("TOPLEFT", index <= 8 and 22 or 307, -60 - ((index - 1) % 8) * 40)
         else
-            button:SetPoint("BOTTOMLEFT", 102 + (index - 17) * 43, 84)
+            button:SetPoint("TOPLEFT", doll, "BOTTOMLEFT", 122 + (index - 17) * 43, 95)
         end
-        local label = Label(details, "", true)
-        local y = -51 - (index - 1) * 20
-        label:SetPoint("TOPLEFT", 7, y)
-        label:SetPoint("TOPRIGHT", -7, y)
+        local row = CreateFrame("Frame", nil, details)
+        row:SetPoint("TOPLEFT", 7, -47 - (index - 1) * 20)
+        row:SetPoint("TOPRIGHT", -7, -47 - (index - 1) * 20)
+        row:SetHeight(20)
+        local label, level, name = Label(row, "", true), Label(row, "", true), Label(row, "", true)
+        label:SetPoint("LEFT")
+        label:SetWidth(68)
         label:SetWordWrap(false)
-        detailSlots[index] = {button=button, label=label, slot=slot}
+        level:SetPoint("LEFT", 72, 0)
+        level:SetWidth(28)
+        level:SetJustifyH("RIGHT")
+        name:SetPoint("LEFT", 110, 0)
+        name:SetPoint("RIGHT")
+        name:SetWordWrap(false)
+        detailSlots[index] = {button=button, row=row, label=label, level=level, name=name, slot=slot}
     end
     return function(role)
         local snapshot = role and module.GetItems(role, "装备")
@@ -989,10 +997,12 @@ local function Equipment(page, context)
             entry.button.icon:SetTexture(data and data.icon or emptyIcon or 134400)
             SetItemTooltip(entry.button, item and {link=data.link or item.link, id=item.id, name=data.name,
                 text=item.bound and "库存记录 · 已绑定" or nil} or {name=label})
-            local description = item and (data.link or data.name or ("物品 #" .. item.id)) or "—"
-            entry.label:SetText(label .. "  " .. (data and data.level and (data.level .. "  ") or "") .. description)
-            entry.label:SetShown(id ~= 18 or item ~= nil)
-            entry.button:SetShown(id ~= 18 or item ~= nil)
+            entry.label:SetText(label)
+            entry.level:SetText(data and data.level and tostring(data.level) or "—")
+            entry.name:SetText(item and (data.link or data.name or ("物品 #" .. item.id)) or "")
+            local shown = id ~= 18 or item ~= nil
+            entry.row:SetShown(shown)
+            entry.button:SetShown(shown)
         end
     end
 end

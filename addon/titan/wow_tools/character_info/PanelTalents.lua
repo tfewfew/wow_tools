@@ -8,6 +8,14 @@ local backgrounds = {
     ROGUE={136936,136940,136944}, SHAMAN={136948,136952,136956}, WARLOCK={136965,136973,136969},
     WARRIOR={136981,136985,136989},
 }
+local traitBackgrounds = {
+    DEATHKNIGHT={"blood", "frost", "unholy"}, DRUID={"balance", "feral", "restoration"},
+    HUNTER={"beastmastery", "marksmanship", "survival"}, MAGE={"arcane", "fire", "frost"},
+    PALADIN={"holy", "protection", "retribution"}, PRIEST={"discipline", "holy", "shadow"},
+    ROGUE={"assassination", "outlaw", "subtlety"}, SHAMAN={"elemental", "enhancement", "restoration"},
+    WARLOCK={"affliction", "demonology", "destruction"}, WARRIOR={"arms", "fury", "protection"},
+}
+local tileNames = {"BottomLeft", "BottomRight", "TopLeft", "TopRight"}
 local classicOrigins = {20, 236, 444}
 local glyphRows = {
     {title=MAJOR_GLYPH or "大型雕文", slots={2,4,6}},
@@ -183,32 +191,51 @@ local function BackgroundForTree(classFile, index, treeCount)
     return images[index]
 end
 
-local function DrawTraitBackground(board, pool, index, fileID, left, right, height)
+local function TalentBackgroundAtlas(classFile, index, treeCount)
+    local choices = traitBackgrounds[classFile]
+    if not choices then return end
+    if classFile == "DRUID" and treeCount == 4 then choices = {"balance", "feral", "guardian", "restoration"} end
+    local spec = choices[index]
+    local atlas = spec and ("talents-background-" .. classFile:lower() .. "-" .. spec)
+    if atlas and C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(atlas) then return atlas end
+end
+
+local function DrawTraitBackground(board, pool, index, atlas, fileID, left, right, height)
     local tiles = pool[index]
-    if not fileID or right <= left or height <= 0 then
-        for _, tile in ipairs(tiles or {}) do tile:Hide() end
-        return
-    end
+    if right <= left or height <= 0 then atlas, fileID = nil, nil end
     if not tiles then
+        if not atlas and not fileID then return end
         tiles = {}
-        for piece = 1, 4 do
-            local tile = board:CreateTexture(nil, "BORDER", nil, -2)
-            tile:SetAlpha(0.72)
+        for piece = 1, 5 do
+            local tile = board:CreateTexture(nil, "ARTWORK", nil, -2)
             tiles[piece] = tile
         end
         pool[index] = tiles
     end
+    local background = tiles[5]
+    background:SetShown(atlas ~= nil)
     local width = right - left
-    local mainWidth, mainHeight = width * 0.73, height * 0.86
-    for piece, tile in ipairs(tiles) do
-        local isLeft = piece == 1 or piece == 3
-        local isTop = piece > 2
-        tile:ClearAllPoints()
-        tile:SetPoint("TOPLEFT", board, "TOPLEFT", left + (isLeft and 0 or mainWidth),
-            -43 - (isTop and 0 or mainHeight))
-        tile:SetSize(isLeft and mainWidth or (width - mainWidth), isTop and mainHeight or (height - mainHeight))
-        tile:SetTexture(fileID + piece - 1)
-        tile:Show()
+    if atlas then
+        background:SetAtlas(atlas)
+        background:ClearAllPoints()
+        background:SetPoint("TOPLEFT", board, "TOPLEFT", left, -43)
+        background:SetSize(width, height)
+    end
+    local showTiles = atlas == nil and fileID ~= nil
+    local mainWidth, mainHeight = width * 0.85, height * 0.86
+    for piece = 1, 4 do
+        local tile = tiles[piece]
+        tile:SetShown(showTiles)
+        if showTiles then
+            local isLeft = piece == 1 or piece == 3
+            local isTop = piece > 2
+            tile:ClearAllPoints()
+            tile:SetPoint("TOPLEFT", board, "TOPLEFT", left + (isLeft and 0 or mainWidth),
+                -43 - (isTop and 0 or mainHeight))
+            tile:SetSize(isLeft and mainWidth or (width - mainWidth), isTop and mainHeight or (height - mainHeight))
+            tile:SetTexCoord(0, isLeft and 1 or 0.6875, 0, isTop and 1 or 0.5859375)
+            tile:SetTexture(fileID + piece - 1)
+        end
     end
 end
 
@@ -222,12 +249,15 @@ local function DrawClassic(parent)
     local art, labels, nodes, edges = {}, {}, {}, {}
     for index, origin in ipairs(classicOrigins) do
         art[index] = {}
+        local width = (classicOrigins[index + 1] or 654) - origin - 3
+        local mainWidth = width * 0.85
         for piece = 1, 4 do
-            local texture = board:CreateTexture(nil, "BORDER")
+            local texture = board:CreateTexture(nil, "ARTWORK", nil, -2)
             local left = piece == 1 or piece == 3
             local top = piece > 2
-            texture:SetPoint("TOPLEFT", origin - 16 + (left and 0 or 166), -(top and 24 or 490))
-            texture:SetSize(left and 166 or 64, top and 466 or 76)
+            texture:SetTexCoord(0, left and 1 or 0.6875, 0, top and 1 or 0.5859375)
+            texture:SetPoint("TOPLEFT", origin - 16 + (left and 0 or mainWidth), -(top and 24 or 490))
+            texture:SetSize(left and mainWidth or (width - mainWidth), top and 466 or 76)
             art[index][piece] = texture
         end
         labels[index] = style.Font(board)
@@ -238,9 +268,13 @@ local function DrawClassic(parent)
         local classFile = ClassFile(role)
         for index, origin in ipairs(classicOrigins) do
             local tree = trees[index]
-            local groupArt = BackgroundForTree(classFile, index, #trees)
+            local base = tree and type(tree.background) == "string" and tree.background:match("^[%w_%-]+$")
+            local groupArt = tree and BackgroundForTree(classFile, tree.index or index, #trees)
             for piece, texture in ipairs(art[index]) do
-                texture:SetTexture(tree and groupArt and (groupArt + piece - 1) or nil)
+                local image = base and ("Interface/TalentFrame/" .. base .. "-" .. tileNames[piece])
+                    or groupArt and (groupArt + piece - 1)
+                texture:SetTexture(image)
+                texture:SetShown(image ~= nil)
             end
             labels[index]:SetText(tree and (tree.name .. "(" .. (tree.spent or 0) .. ")") or "")
             if tree then
@@ -326,11 +360,16 @@ local function DrawTraits(parent)
             local previous, following = centers[index - 1], centers[index + 1]
             local startX = previous and (previous.x + center.x) / 2 + 2 or 5
             local endX = following and (center.x + following.x) / 2 - 2 or width - 5
-            DrawTraitBackground(board, art, center.tree, BackgroundForTree(classFile, center.tree, #trees),
-                startX, endX, artHeight)
+            local tree = trees[center.tree]
+            local treeIndex = tree.order and tree.order + 1 or center.tree
+            local atlas = TalentBackgroundAtlas(classFile, treeIndex, #trees)
+            local fileID = BackgroundForTree(classFile, treeIndex, #trees)
+            DrawTraitBackground(board, art, center.tree, atlas, fileID, startX, endX, artHeight)
         end
-        for index = #trees + 1, #art do
-            for _, tile in ipairs(art[index]) do tile:Hide() end
+        for index, tiles in pairs(art) do
+            if index > #trees then
+                for _, tile in ipairs(tiles) do tile:Hide() end
+            end
         end
         for index, rune in ipairs(runes) do
             local icon = glyphs[index] or IconButton(board, 22)
