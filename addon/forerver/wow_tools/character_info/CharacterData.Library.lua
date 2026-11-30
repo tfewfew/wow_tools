@@ -18,20 +18,35 @@ local function Readable(value)
     return not (issecretvalue and issecretvalue(value))
 end
 
-local function UnmetRequirement(line)
-    if not Readable(line) then return true end
-    if TooltipUtil and TooltipUtil.SurfaceArgs then TooltipUtil.SurfaceArgs(line) end
+
+local requirementFormats = {"ITEM_CLASSES_ALLOWED", "ITEM_RACES_ALLOWED", "ITEM_MIN_LEVEL", "ITEM_MIN_SKILL",
+    "ITEM_REQ_SKILL", "ITEM_REQ_REPUTATION", "ITEM_REQ_SPECIALIZATION"}
+
+local function IsRed(color, text)
+    if Readable(color) and color and Readable(color.r) and Readable(color.g) and Readable(color.b) then
+        if (color.r or 0) >= 0.75 and (color.g or 1) <= 0.33 and (color.b or 1) <= 0.33 then return true end
+    end
+    local hex = type(text) == "string" and text:match("^|c%x%x(%x%x%x%x%x%x)")
+    return hex and tonumber(hex:sub(1, 2), 16) >= 191
+        and tonumber(hex:sub(3, 4), 16) <= 84 and tonumber(hex:sub(5), 16) <= 84
+end
+
+local function UnmetRequirement(line, metadata)
+    if not Readable(line) or type(line) ~= "table" then return false end
+    if TooltipUtil and TooltipUtil.SurfaceArgs then pcall(TooltipUtil.SurfaceArgs, line) end
+    local kind, left, right = line.type, line.leftText, line.rightText
+    if not Readable(kind) or not Readable(left) or not Readable(right) then return false end
+    local leftRed, rightRed = IsRed(line.leftColor, left), IsRed(line.rightColor, right)
+    if not leftRed and not rightRed then return false end
     local kinds = Enum and Enum.TooltipDataLineType
-    local text, color = line.leftText, line.leftColor
-    if not Readable(text) or not Readable(color) or not Readable(line.type) then return true end
-    if not color then return false end
-    if not Readable(color.r) or not Readable(color.g) or not Readable(color.b) then return true end
-    local red = (color.r or 0) >= 0.75 and (color.g or 1) <= 0.3 and (color.b or 1) <= 0.3
-    if not red then return false end
-    if kinds and line.type ~= nil and (line.type == kinds.UsageRequirement or line.type == kinds.ErrorLine) then return true end
+    if kind ~= nil and kinds and (kind == kinds.UsageRequirement or kind == kinds.ErrorLine or kind == kinds.EquipSlot) then
+        return true
+    end
+    local text = leftRed and left or right
     if type(text) ~= "string" then return false end
-    for _, localized in ipairs({"ITEM_CLASSES_ALLOWED", "ITEM_RACES_ALLOWED", "ITEM_MIN_LEVEL", "ITEM_REQ_SKILL",
-        "ITEM_REQ_REPUTATION", "ITEM_REQ_SPECIALIZATION"}) do
+    text = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+    if text == metadata.subclassLabel or text == metadata.slot then return true end
+    for _, localized in ipairs(requirementFormats) do
         local format = _G[localized]
         local prefix = type(format) == "string" and format:match("^([^%%]+)")
         if prefix and text:sub(1, #prefix) == prefix then return true end
@@ -39,29 +54,55 @@ local function UnmetRequirement(line)
     return false
 end
 
-function module.CanWearItem(metadata, item, level)
+local function TooltipLines(reader, item)
+    if type(reader) ~= "function" or not item then return nil end
+    local ok, data = pcall(reader, item)
+    if not ok or not Readable(data) or type(data) ~= "table" then return nil end
+    local lines = data.lines
+    if Readable(lines) and type(lines) == "table" and #lines > 0 then return lines end
+end
+
+function module.CanWearItem(metadata, link, itemID, level)
     if not metadata or not metadata.name or not Readable(level) or type(level) ~= "number" or level < 1 then return false end
     local classes = Enum and Enum.ItemClass
     local weapon, armor = classes and classes.Weapon or 2, classes and classes.Armor or 4
     if metadata.class ~= weapon and metadata.class ~= armor then return false end
-    if not metadata.equipLocation or metadata.equipLocation == "" or not metadata.required or metadata.required > level then
-        return false
+    if not metadata.equipLocation or metadata.equipLocation == "" or type(metadata.required) ~= "number"
+        or metadata.required > level then return false end
+
+    local tooltip = C_TooltipInfo
+    local lines = tooltip and (TooltipLines(tooltip.GetHyperlink, link) or TooltipLines(tooltip.GetItemByID, itemID))
+    if lines then
+        for _, line in ipairs(lines) do
+            if UnmetRequirement(line, metadata) then return false end
+        end
+        return true
     end
 
+    -- Ordinary cloaks have no armor or weapon proficiency requirement. The
+    -- action-bar API can return false for equipment in another character's bags.
+    if metadata.class == armor and metadata.equipLocation == "INVTYPE_CLOAK" then return true end
     local usable = C_Item and C_Item.IsUsableItem or IsUsableItem
-    if type(usable) == "function" then
-        local ok, allowed = pcall(usable, item)
-        if not ok or not Readable(allowed) or allowed ~= true then return false end
+    if type(usable) ~= "function" then return false end
+    local ok, allowed = pcall(usable, link or itemID)
+    return ok and Readable(allowed) and allowed == true
+end
+
+function module.RestedExperience(record, online, now)
+    local maximum = record.xpMaximum
+    if type(maximum) ~= "number" or maximum <= 0 then return nil end
+    local snapshot = record.offlineRest
+    if online or type(snapshot) ~= "table" or snapshot.maximum ~= maximum
+        or type(snapshot.at) ~= "number" or type(snapshot.resting) ~= "boolean"
+        or type(snapshot.amount) ~= "number" then
+        return type(record.restedXP) == "number" and record.restedXP or nil
     end
-    local tooltip = C_TooltipInfo and C_TooltipInfo.GetHyperlink
-    if not tooltip then return type(usable) == "function" end
-    local link = type(item) == "number" and ("item:" .. item) or item
-    local ok, data = pcall(tooltip, link)
-    if not ok or not Readable(data) or not data or not Readable(data.lines) or not data.lines then return false end
-    for _, line in ipairs(data.lines) do
-        if UnmetRequirement(line) then return false end
-    end
-    return true
+    -- One 5% segment per eight hours in an inn or city, one quarter as
+    -- quickly elsewhere. Rested XP is capped at 150% of the current level.
+    local elapsed = math.max(0, now - snapshot.at)
+    local rate = snapshot.resting and 20 or 80
+    local gained = math.floor(elapsed * maximum / (8 * 3600 * rate))
+    return math.min(math.floor(maximum * 1.5), snapshot.amount + gained)
 end
 
 function module.CharacterKeys(includeHidden)

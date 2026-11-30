@@ -1328,12 +1328,15 @@ do
     function SearchBoxTemplate_OnTextChanged() end
     local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
     local sampleGear = {
+        [14365]={name="秘术师斗篷", level=10, class=4, slot="INVTYPE_CLOAK"},
+        [2310]={name="雕花皮质披风", level=8, class=4, slot="INVTYPE_CLOAK"},
         [123]={name="可用护甲", level=50, class=4, slot="INVTYPE_CHEST"},
+        [127]={name="未学的武器", level=10, class=2, slot="INVTYPE_WEAPON"},
         [124]={name="其他职业", level=10, class=2, slot="INVTYPE_WEAPON"},
         [125]={name="等级不足", level=70, class=4, slot="INVTYPE_CHEST"},
         [126]={name="材料", level=1, class=7},
     }
-    C_Item.IsUsableItem = function() return true end
+    C_Item.IsUsableItem = function() return false end
     C_Item.GetItemInfo = function(query)
         local id = tonumber(query) or tonumber(query:match("item:(%d+)"))
         local gear = sampleGear[id]
@@ -1342,22 +1345,40 @@ do
     end
     Enum.TooltipDataLineType = Enum.TooltipDataLineType or {}
     Enum.TooltipDataLineType.UsageRequirement = 43
-    C_TooltipInfo = {GetHyperlink=function(link)
-        local lines = {}
-        if link == "item:124" then lines[1] = {type=43, leftColor={r=1,g=0.1,b=0.1}} end
-        return {lines=lines}
-    end}
+    Enum.TooltipDataLineType.EquipSlot = 21
+    C_TooltipInfo = {
+        GetHyperlink=function(link)
+            if link == "item:124" then return {lines={{type=43, leftColor={r=1,g=0.1,b=0.1}}}} end
+            if link == "item:127" then return {lines={{type=21, rightColor={r=1,g=0.1,b=0.1}}}} end
+            if link == "item:123" then return {lines={{type=21, leftText="胸部"}}} end
+        end,
+        GetItemByID=function(id)
+            if id == 14365 then return {lines={{type=21, leftText="背部"}}} end
+        end,
+    }
     local characterDB = characterInfo.Database()
     characterDB.characters["fixture@realm"] = {
-        name="角色", realm="realm", level=40, money=1000, played={3600},
+        name="角色", realm="realm", level=8, classFile="ROGUE", money=1000, played={3600},
+        xp=4321, xpMaximum=10000, restedXP=450,
+        offlineRest={amount=450, maximum=10000, resting=true, at=12345678-8*3600},
         professions="165|制皮|300|300", secondarySkills="185|烹饪|125|150", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
-        inventory={["背包"]={at=12345678, items={{id=123, count=1},{id=124, count=1},{id=125, count=1},{id=126, count=1}}},
+        inventory={["背包"]={at=12345678, items={{id=14365, count=1},{id=2310, count=1},{id=123, count=1},
+            {id=124, count=1},{id=125, count=1},{id=126, count=1},{id=127, count=1}}},
             ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
         sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
         trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
         talents={{name="制式天赋", spent=1, entries={{name="天赋", tier=1, column=1, rank=1, maximum=1}}}},
         instances={{name="副本", expires=12345978, progress=1, bosses=2, size=10}},
     }
+    if flavor == "forerver" then
+        characterDB.characters["fixture@realm"].talentLoadouts = {{
+            name="当前", active=true,
+            trees={{id=1,name="奇袭"},{id=2,name="战斗"},{id=3,name="敏锐"}},
+            nodes={{name="天赋一", group=1, x=20, y=20, rank=0},
+                   {name="天赋二", group=2, x=30, y=20, rank=1},
+                   {name="天赋三", group=3, x=40, y=20, rank=0}},
+        }}
+    end
     characterDB.auctionPrices[123] = {{at=12345678, price=420}}
     local settings = WoWTools.settings
     local previous = settings.selected
@@ -1386,7 +1407,9 @@ do
             if object.kind == "FontString" and object:IsVisible() and object:GetText() == text then return true end
         end
     end
-    assert(VisibleText("制皮") and not VisibleText("烹饪"), "Overview should only show primary professions")
+    assert(VisibleText("制皮 300/300") and not VisibleText("烹饪"), "Overview did not show only the primary profession rank")
+    assert(VisibleText("4321(43.2%)") and VisibleText("950(9.5%)"),
+        "Overview XP or rested XP did not show amount and percentage")
     assert(not names.WoWToolsCharacterDataWindow, "Character data opened a separate window")
     settings.Open("pet_skills")
     SlashCmdList.WOWTOOLSCHARACTERDATA()
@@ -1418,13 +1441,23 @@ do
             end
             assert(popup:IsVisible() and options and options[2].text == "我能用的", "Usability menu style or option missing")
             options[2].action()
-            assert(VisibleText("可用护甲") and not VisibleText("其他职业"), "Item filter did not use the current player's eligibility")
+            assert(VisibleText("秘术师斗篷") and not VisibleText("其他职业"), "Item filter did not use the current player's eligibility")
             local results
             for _, child in ipairs(frames) do
                 if child:IsVisible() and child.contractEntries and child.contractEntries[1]
                     and child.contractEntries[1].metadata then results = child.contractEntries end
             end
-            assert(results and #results == 1 and results[1].id == 123, "Usability filter admitted ineligible items")
+            assert(results and #results == 3 and results[1].id == 14365 and results[2].id == 2310 and results[3].id == 123,
+                "Gear in an alt's bag was filtered out or an unmet equip requirement was ignored")
+            local cloak = {name="秘术师斗篷", class=4, equipLocation="INVTYPE_CLOAK", required=10}
+            assert(not characterInfo.CanWearItem(cloak, "item:14365", 14365, 8), "Minimum level was ignored")
+        elseif label == "天赋" and flavor == "forerver" then
+            local displayed = {}
+            for _, object in ipairs(widgets) do
+                if object.kind == "Texture" and object:IsVisible() then displayed[object:GetTexture() or false] = true end
+            end
+            assert(displayed[136936] and displayed[136940] and displayed[136944],
+                "Assassination, Combat and Subtlety did not get distinct backgrounds")
         end
     end
     C_Item.GetItemInfo, C_Item.IsUsableItem, C_TooltipInfo = originalItemInfo, nil, originalTooltipInfo
@@ -1619,6 +1652,28 @@ if not TEST_THIRD_PARTY_DISABLED then
         local legacyName, legacyRealm = WoWTools.GetCharacterIdentity()
         assert(legacyName == expectedName and legacyRealm == "原有服务器", "The standard realm key changed")
     end
+
+    local maximum, resting, stamp = 10000, false, 12345678
+    function UnitLevel() return 8 end
+    function UnitXPMax(unit) assert(unit == "player"); return maximum end
+    function UnitXP(unit) assert(unit == "player"); return 2500 end
+    function GetXPExhaustion() return 400 end
+    function IsResting() return resting end
+    function GetServerTime() return stamp end
+    recording.scripts.OnEvent(recording, "PLAYER_ENTERING_WORLD", true, false)
+    local role = characters[characterInfo.CurrentKey()]
+    assert(role.xp == 2500 and role.xpMaximum == 10000 and role.restedXP == 400, "Valid Level 8 player XP was not accepted")
+    maximum = 0
+    recording.scripts.OnEvent(recording, "PLAYER_LEAVING_WORLD")
+    recording.scripts.OnEvent(recording, "PLAYER_LOGOUT")
+    assert(role.xp == 2500 and role.xpMaximum == 10000 and role.offlineRest.resting == false
+        and role.offlineRest.at == stamp, "World teardown corrupted uncapped XP or lost the logout snapshot")
+    local afterEightHours = stamp + 8*3600
+    assert(characterInfo.RestedExperience(role, false, afterEightHours) == 525, "Non-rest-area accrual is wrong")
+    role.offlineRest.resting = true
+    assert(characterInfo.RestedExperience(role, false, afterEightHours) == 900, "Rest-area accrual is wrong")
+    assert(characterInfo.RestedExperience(role, true, afterEightHours) == 400, "Online XP should use the client value")
+    assert(characterInfo.RestedExperience(role, false, stamp+30*86400) == 15000, "Rested XP cap was ignored")
 end
 do
     local collectTalents = characterInfo.client.TalentLoadouts

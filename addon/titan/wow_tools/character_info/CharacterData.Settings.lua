@@ -8,8 +8,8 @@ local sections = {
 }
 local itemColumns = {{"物品名称", 204}, {"种类", 84}, {"型号", 110}, {"物品部位", 90},
     {"需求等级", 77}, {"物品等级", 77}, {"来源", 90}}
-local overviewColumns = {{"角色", 13}, {"等级", 5}, {"当前经验", 12}, {"双倍经验", 12},
-    {"金币", 9}, {"专业", 12}, {"专业CD", 14}, {"所处位置", 12}, {"炉石绑定位置", 11}}
+local overviewColumns = {{"角色", 13}, {"等级", 5}, {"当前经验", 11}, {"双倍经验", 12},
+    {"金币", 9}, {"专业", 15}, {"专业CD", 14}, {"所处位置", 11}, {"炉石绑定位置", 10}}
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
@@ -93,7 +93,7 @@ local function ItemMetadata(query)
     end
     if name and C_Item.GetDetailedItemLevelInfo then level = C_Item.GetDetailedItemLevelInfo(query) or level end
     return {name=name, link=link, quality=quality, level=level, required=required, category=category,
-        model=model or slot, slot=slot, equipLocation=loc, class=class, icon=icon}
+        model=model or slot, slot=slot, equipLocation=loc, class=class, subclassLabel=subtype, icon=icon}
 end
 
 ItemName = function(item)
@@ -235,13 +235,17 @@ local function OverviewRows(rows)
     local function NumberText(value)
         return BreakUpLargeNumbers and BreakUpLargeNumbers(value) or tostring(value)
     end
+    local function ExperienceText(value, maximum)
+        if type(value) ~= "number" or type(maximum) ~= "number" or maximum <= 0 then return nil end
+        return ("%s(%.1f%%)"):format(NumberText(value), value * 100 / maximum)
+    end
+    local now = GetServerTime and GetServerTime() or time()
+    local online = module.CurrentKey()
     for _, key in ipairs(module.CharacterKeys()) do
         local role = characters[key]
-        local maximum, current, rested = role.xpMaximum, role.xp, role.restedXP
-        local xp = maximum == 0 and "满级" or maximum and current
-            and (NumberText(current) .. " / " .. NumberText(maximum))
-        local restedText = maximum and maximum > 0 and rested
-            and ("%s (%.1f%%)"):format(NumberText(rested), rested * 100 / maximum)
+        local maximum = role.xpMaximum
+        local xp = ExperienceText(role.xp, maximum)
+        local restedText = ExperienceText(module.RestedExperience(role, key == online, now), maximum)
         local cooldowns = {}
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
@@ -250,9 +254,9 @@ local function OverviewRows(rows)
         local cooldownText = table.concat(cooldowns, "、")
         local skills = {}
         for _, skill in ipairs(module.ProfessionEntries(role.professions)) do
-            skills[#skills + 1] = skill.name
+            skills[#skills + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
         end
-        local professionText = table.concat(skills, "、")
+        local professionText = table.concat(skills, "\n")
         rows[#rows + 1] = {
             values={DisplayName(role), role.level, xp, restedText, Amount(role.money), professionText, cooldownText,
                 role.location, role.bindLocation},
@@ -625,7 +629,7 @@ function module.BuildCharacterView(host)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (state.itemSource == "" or row.source == state.itemSource))) then
                 if itemPage and state.usable and row.usable == nil then
-                    row.usable = module.CanWearItem(row.metadata, row.link or row.id, playerLevel)
+                    row.usable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerLevel)
                 end
                 if not itemPage or not state.usable or row.usable then
                     row.index = index
@@ -729,6 +733,7 @@ function module.BuildCharacterView(host)
         local overview = isRoot and state.section == "总览"
         fixedOrder = overview
         columns = itemPage and itemColumns or overview and overviewColumns or infoColumns
+        view:SetElementExtent(overview and 40 or 24)
         if state.sort > #columns then state.sort, state.descending = 0, false end
         headersTop = not isRoot and -62 or -32
         scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, itemPage and -85 or headersTop - 28)
