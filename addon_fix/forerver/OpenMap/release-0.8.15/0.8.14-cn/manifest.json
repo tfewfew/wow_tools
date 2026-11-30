@@ -4,7 +4,7 @@
   "id": "release-0.8.15",
   "version": "v0.8.14",
   "patch": "fix.patch",
-  "patchSha256": "bf92c8a958c732dd4cc7e64101f1b9d3f3b91a8f457f34a74bc5ef5005289968",
+  "patchSha256": "77090510b41a72fd8b797ea24b07108410e229a5efc5d019bed64bb49c2cba16",
   "files": [
     {
       "path": "OpenMap/Data/Forever/Changelog.lua",
@@ -67,16 +67,6 @@
       "patchedSha256": "7d92d64205b4fa401cb484de9bc1e471bbc792acf31aa98d4240329d2325b572"
     },
     {
-      "path": "OpenMap/Map/Nav.lua",
-      "originalSha256": "83c7a6f758b35215b92a526c2f84e8a8b21f50617139feefd0cfa3f6bf7bcdea",
-      "patchedSha256": "b362291b280744b7e3f476d4e248ec7d639791a59e327a3c4a180bd3fa92239b"
-    },
-    {
-      "path": "OpenMap/Map/WorldMap.lua",
-      "originalSha256": "5d0f6cccf2424656c03eb3ba9d92eb3bc668f07e2e875a57d46f62ce00091c05",
-      "patchedSha256": "41c73476d6a38cea0d0d603767ba1cc0ae627f14bbf8fbf3fae41b5299666eef"
-    },
-    {
       "path": "OpenMap/OpenMap.toc",
       "originalSha256": "123f3647353aae6e2bdf99ef2d0d6b6bb78c99ce4a8488056cd01d3cb021b86f",
       "patchedSha256": "bfb5962195cae094596c8e93f63f28c77ff13e88abf37edac9bc17b0bb71caa5"
@@ -85,8 +75,6 @@
   "loadOrder": [
     "NameCN.lua",
     "Data/Forever/Changelog.lua",
-    "Map/WorldMap.lua",
-    "Map/Nav.lua",
     "Map/Combat.lua"
   ]
 }
