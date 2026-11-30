@@ -459,43 +459,25 @@ wowDetectorDB = wowDetectorDB or {}
 wowDetectorDB.autoShop = {[159] = 1}
 wowDetectorDB.autoShopExitOnPurchase = true
 local characterInfo = assert(WoWTools.modules.character_info)
-local originalGetWindow = characterInfo.GetWindow
 local originalAddonAPI = C_AddOns
-local sawPigLauncher, gate
-local originalRecords = {testRole={level=60}}
-PIGA = {StatsInfo={Open=true, Players=originalRecords}}
-PIG = {{PIGModbutton=function(label, icon, windowName, frameLevel)
-    assert(label == "角色数据" and type(icon) == "number" and windowName == "WoWToolsCharacterDataWindow"
-        and type(frameLevel) == "number", "Pig launcher signature mismatch")
-    sawPigLauncher = true
-end}}
+local function RejectPigAccess()
+    error("Character data accessed !Pig")
+end
+local isolatedPig = {__index=RejectPigAccess, __newindex=RejectPigAccess}
+PIGA, PIG = setmetatable({}, isolatedPig), setmetatable({}, isolatedPig)
 C_AddOns = setmetatable({IsAddOnLoaded=function(name)
-    if name == "!Pig" then return true end
+    assert(name ~= "!Pig", "Character data queried !Pig's loaded state")
     return originalAddonAPI and originalAddonAPI.IsAddOnLoaded and originalAddonAPI.IsAddOnLoaded(name)
 end}, {__index=originalAddonAPI})
-characterInfo.GetWindow = function() return {} end
 for _, frame in ipairs(frames) do
-    if frame.events.ADDON_LOADED then
-        local wasOpen = PIGA.StatsInfo.Open
-        frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools")
-        if wasOpen and not PIGA.StatsInfo.Open then gate = frame end
-    end
+    if frame.events.ADDON_LOADED then frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools") end
 end
-characterInfo.GetWindow = originalGetWindow
-C_AddOns = originalAddonAPI
-assert(PIGA.StatsInfo.Players == originalRecords and not originalRecords.testRole.location,
-    "Independent character data touched Pig records")
 if TEST_THIRD_PARTY_DISABLED then
-    assert(PIGA.StatsInfo.Open and not sawPigLauncher and not wowToolsCharacterInfoDB,
-        "Disabled character module initialized or changed Pig")
+    assert(not wowToolsCharacterInfoDB, "Disabled character module initialized its database")
 else
-    assert(not PIGA.StatsInfo.Open and sawPigLauncher and gate and gate.events.PLAYER_LOGOUT
-        and characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
-        "Character module did not take over through an isolated database and reversible launch gate")
-    gate.scripts.OnEvent(gate, "PLAYER_LOGOUT")
-    assert(PIGA.StatsInfo.Open, "Pig preference was not restored before serialization")
+    assert(characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
+        "Character data did not initialize its own empty database")
 end
-PIGA, PIG = nil, nil
 assert(WoWTools and type(WoWTools.modules) == "table", "Addon namespace failed to initialize")
 for _, name in ipairs({"wowDetector", "fight_detector", "pet_tamer", "button_style", "ui_addons"}) do
     assert(type(WoWTools.modules[name]) == "table", "Missing module export " .. name)
@@ -1346,6 +1328,8 @@ if not TEST_THIRD_PARTY_DISABLED then
     characterWindow:Hide()
     characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil
 end
+PIGA, PIG = nil, nil
+C_AddOns = originalAddonAPI
 if TEST_THIRD_PARTY_DISABLED then
     assert(not WoWTools.lsToasts.C.db, "Disabled toast addon initialized its database")
     assert(not WoWTools.bigfootChannel.addon.db, "Disabled chat addon initialized its database")

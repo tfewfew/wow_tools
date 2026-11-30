@@ -11,7 +11,7 @@
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-11-21 | FF-01、FF-02、FF-03 | 2026-11-21 核对 1.0.11 与本服模型接口，修正目标的目标异步确认和空模型重绑 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-16 官方最新正式版仍为 v1.3.1，tag 指向已采用完整 commit；宿主与本服接口适配继续适用 |
-| character_info | 角色数据 | wow_tools 独立实现，边框素材经用户确认授权采用 !Pig | 1.1.0 | 本仓库采集与界面代码，外观基准为本机 !Pig 11.30 / 11.401 | 2026-11-30 | 独立存档与登录接管，按本服 Pig 面板重写外观和导航 | 2026-11-30 核对 970×540 窗体、页签、角色目录和子面板；沿用游戏字体，边框 SHA-256 为 92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4 |
+| character_info | 角色数据 | wow_tools 独立实现，边框素材经用户确认授权采用 !Pig | 1.1.1 | 本仓库采集与界面代码，外观基准为本机 !Pig 11.30 / 11.401 | 2026-11-30 | 通过本服原生 API 采集并独立存档，由 wow_tools 注册界面入口 | 2026-11-30 核对本服 TOC、采集器和独立入口，移除 !Pig 运行时接管及加载依赖。内置边框 SHA-256 为 92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4 |
 
 ## 客户端资源包
 
