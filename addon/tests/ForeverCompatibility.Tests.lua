@@ -129,6 +129,7 @@ local function widget(name, parent, kind)
     elseif kind == "ScrollFrame" then
         function object:UpdateScrollChildRect() self.scrollRectUpdated = true end
     end
+    function object:GetScript(event) return self.scripts[event] end
     function object:SetEnabled(value) self.enabled = value end
     function object:Enable() self.enabled = true end
     function object:Disable() self.enabled = false end
@@ -159,7 +160,7 @@ local function widget(name, parent, kind)
         "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
         "ClearAllPoints", "SetFont", "SetAutoFocus",
         "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
-        "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
+        "SetAtlas", "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
         "SetPropagateKeyboardInput", "EnableKeyboard",
     }
     for _, method in ipairs(harmless) do object[method] = function() end end
@@ -1281,21 +1282,44 @@ if not TEST_THIRD_PARTY_DISABLED then
     function CreateScrollBoxListLinearView()
         return {
             SetElementExtent=function(_, height) assert(height > 0) end,
-            SetElementInitializer=function(_, kind, initializer)
+            SetElementInitializer=function(view, kind, initializer)
                 assert(kind == "Button" and type(initializer) == "function")
+                view.initialize = initializer
             end,
         }
     end
-    function CreateDataProvider() return {Insert=function() end} end
+    function CreateDataProvider()
+        return {Insert=function(self, entry) self[#self + 1] = entry end}
+    end
     ScrollBoxConstants = {RetainScrollPosition={}}
     ScrollUtil = ScrollUtil or {}
     function ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
         assert(scroll.template == "WowScrollBoxList" and bar.template == "MinimalScrollBar" and view.SetElementInitializer)
         function scroll:SetDataProvider(provider, retain)
             assert(provider.Insert and retain == ScrollBoxConstants.RetainScrollPosition)
+            if provider[1] then
+                local row = self.contractRow or CreateFrame("Button", nil, self)
+                self.contractRow = row
+                view.initialize(row, provider[1])
+            end
         end
         function scroll:ScrollToBegin() end
     end
+    function GetServerTime() return 12345678 end
+    function GetMoneyString(value) assert(type(value) == "number"); return tostring(value) end
+    function SearchBoxTemplate_OnTextChanged() end
+    local characterDB = characterInfo.Database()
+    characterDB.characters["fixture@realm"] = {
+        name="角色", realm="realm", level=60, money=1000, played={3600},
+        professions="165|制皮|300|300", cooldowns={[19566]={name="筛盐", profession="制皮", expires=12345978}},
+        inventory={["背包"]={at=12345678, items={{id=123, count=1}}},
+            ["装备"]={at=12345678, items={{id=123, count=1, slot=1}}}},
+        sentMail={{at=12345678, recipient="邮箱角色", subject="主题", items={{id=123, count=1}}}},
+        trades={{at=12345678, partner="交易角色", incoming={{id=123, count=1}}, outgoing={}}},
+        talents={{name="制式天赋", spent=1, entries={{name="天赋", tier=1, column=1, rank=1, maximum=1}}}},
+        instances={{name="副本", expires=12345978, progress=1, bosses=2, size=10}},
+    }
+    characterDB.auctionPrices[123] = {{at=12345678, price=420}}
     local characterEntry
     for _, entry in ipairs(WoWTools.thirdParty.entries) do
         if entry.key == "character_info" then characterEntry = entry; break end
@@ -1305,7 +1329,22 @@ if not TEST_THIRD_PARTY_DISABLED then
     local characterWindow = characterInfo.GetWindow()
     assert(characterWindow:IsShown() and characterWindow.TitleText:GetText() == "角色数据",
         "The third-party launcher did not open its independent character data window")
+    assert(characterWindow:GetWidth() == 970 and characterWindow:GetHeight() == 540,
+        "Incorrect character data window dimensions")
+    local function SectionButton(label)
+        for _, object in ipairs(widgets) do
+            if object.kind == "Button" and object.label and object.GetText and object:GetText() == label
+                and object:IsVisible() and object:GetScript("OnClick") then return object end
+        end
+        error("Missing character-data interface for " .. label)
+    end
+    for _, label in ipairs({"副本", "专业", "货币", "物品", "银行", "装备", "天赋", "邮件",
+        "交易", "拍卖", "时光徽章", "游戏\n时间", "管理\n角色"}) do
+        local button = SectionButton(label)
+        button:GetScript("OnClick")(button)
+    end
     characterWindow:Hide()
+    characterDB.characters["fixture@realm"], characterDB.auctionPrices[123] = nil, nil
 end
 if TEST_THIRD_PARTY_DISABLED then
     assert(not WoWTools.lsToasts.C.db, "Disabled toast addon initialized its database")

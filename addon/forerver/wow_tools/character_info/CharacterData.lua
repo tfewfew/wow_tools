@@ -57,12 +57,16 @@ local function SetIdentity()
         record = {}
         db.characters[key] = record
     end
-    local _, _, classId = UnitClass("player")
+    local _, classFile, classId = UnitClass("player")
     record.name, record.realm = name, realm
     record.classId = Number(classId) or record.classId
     record.level = Number(UnitLevel("player")) or record.level
     record.faction = Text(UnitFactionGroup("player")) or record.faction
-    record.race = Text(UnitRace("player")) or record.race
+    local race, raceFile, raceId = UnitRace("player")
+    record.race, record.raceFile = Text(race) or record.race, Text(raceFile) or record.raceFile
+    record.raceId = Number(raceId) or record.raceId
+    record.classFile = Text(classFile) or record.classFile
+    record.sex = Number(Safe(UnitSex, "player")) or record.sex
     currentKey, changed = key, true
     return record
 end
@@ -150,8 +154,13 @@ function collect.equipment(record)
         if row then row.slot = slot; items[#items + 1] = row end
     end
     SaveItems(record, "装备", items)
-    local talents = Safe(module.client.Talents)
-    if talents then record.talents = talents end
+    local traits = Safe(module.client.TraitTalents)
+    if traits then
+        record.talents, record.traitNodes = traits.groups, traits.nodes
+    else
+        local talents = Safe(module.client.Talents)
+        if talents then record.talents, record.traitNodes = talents, nil end
+    end
     if module.client.Glyphs then
         local glyphs = Safe(module.client.Glyphs)
         if glyphs then record.glyphs = glyphs end
@@ -373,7 +382,7 @@ function collect.instances(record)
     if not count then return end
     local rows = {}
     for index = 1, count do
-        local name, id, reset, _, locked, extended, _, _, size, difficulty, bosses, progress = GetSavedInstanceInfo(index)
+        local name, id, reset, _, locked, extended, _, isRaid, size, difficulty, bosses, progress = GetSavedInstanceInfo(index)
         if Text(name) and Number(reset) then
             local encounters = {}
             for boss = 1, Number(bosses) or 0 do
@@ -381,7 +390,7 @@ function collect.instances(record)
                 if Text(bossName) then encounters[#encounters + 1] = {name=bossName, defeated=defeated == true} end
             end
             rows[#rows + 1] = {name=name, id=Number(id), expires=Now() + reset, locked=locked == true,
-                extended=extended == true, difficulty=Text(difficulty), size=Number(size),
+                extended=extended == true, difficulty=Text(difficulty), size=Number(size), isRaid=isRaid == true,
                 progress=Number(progress), bosses=Number(bosses), encounters=encounters}
         end
     end
@@ -557,6 +566,7 @@ local handlers = {
     GUILDBANKBAGSLOTS_CHANGED = function() Queue("guildBank") end,
     PLAYER_EQUIPMENT_CHANGED = function() Queue("equipment") end,
     PLAYER_TALENT_UPDATE = function() Queue("equipment") end,
+    TRAIT_CONFIG_UPDATED = function() Queue("equipment") end,
     GLYPH_UPDATED = function() if module.client.Glyphs then Queue("equipment") end end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,

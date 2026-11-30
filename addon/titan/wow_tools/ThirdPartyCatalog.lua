@@ -5,5 +5,5 @@ WoWTools.thirdPartyCatalog = {
     forever_faces = { version = "1.0.11", updatedAt = "2026-11-21" },
     better_vendor_ui = { version = "1.3.4", updatedAt = "2026-11-27" },
     pet_xp_bar = { version = "1.3.1", updatedAt = "2026-11-16" },
-    character_info = { version = "1.0.0", updatedAt = "2026-11-30" },
+    character_info = { version = "1.1.0", updatedAt = "2026-11-30" },
 }

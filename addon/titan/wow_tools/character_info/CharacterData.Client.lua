@@ -61,14 +61,15 @@ function client.Talents()
     local tabs = {}
     local group = api.GetActiveSpecGroup and api.GetActiveSpecGroup()
     for index = 1, tabCount(false, false) or 0 do
-        local _, name, _, _, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
+        local _, name, _, icon, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
         if name then
-            local row = {name=name, spent=spent, entries={}}
+            local row = {name=name, icon=icon, spent=spent, entries={}}
             for talent = 1, talentCount(index, false, false) or 0 do
                 local info = api.GetTalentInfo({specializationIndex=index, talentIndex=talent,
                     isInspect=false, isPet=false, groupIndex=group})
-                if info and type(info.name) == "string" and (info.rank or 0) > 0 then
-                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank, maximum=info.maxRank}
+                if info and type(info.name) == "string" then
+                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank or 0, maximum=info.maxRank,
+                        tier=info.tier, column=info.column, icon=info.icon or info.iconID, spell=info.spellID}
                 end
             end
             tabs[#tabs + 1] = row

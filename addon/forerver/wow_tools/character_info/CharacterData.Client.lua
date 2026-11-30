@@ -69,20 +69,70 @@ function client.Talents()
     local tabs = {}
     local group = api.GetActiveSpecGroup and api.GetActiveSpecGroup()
     for index = 1, tabCount(false, false) or 0 do
-        local _, name, _, _, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
+        local _, name, _, icon, _, _, spent = api.GetSpecializationInfo(index, false, false, nil, nil, group)
         if name then
-            local row = {name=name, spent=spent, entries={}}
+            local row = {name=name, icon=icon, spent=spent, entries={}}
             for talent = 1, talentCount(index, false, false) or 0 do
                 local info = api.GetTalentInfo({specializationIndex=index, talentIndex=talent,
                     isInspect=false, isPet=false, groupIndex=group})
-                if info and type(info.name) == "string" and (info.rank or 0) > 0 then
-                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank, maximum=info.maxRank}
+                if info and type(info.name) == "string" then
+                    row.entries[#row.entries + 1] = {name=info.name, rank=info.rank or 0, maximum=info.maxRank,
+                        tier=info.tier, column=info.column, icon=info.icon or info.iconID, spell=info.spellID}
                 end
             end
             tabs[#tabs + 1] = row
         end
     end
     return #tabs > 0 and tabs or nil
+end
+
+
+function client.TraitTalents()
+    local api = C_Traits
+    local getConfig = C_ClassTalents and C_ClassTalents.GetActiveConfigID
+    if not getConfig or not api or not api.GetConfigInfo or not api.GetTreeNodes or not api.GetNodeInfo
+        or not api.GetEntryInfo or not api.GetDefinitionInfo then return nil end
+    local configID = getConfig()
+    local config = configID and api.GetConfigInfo(configID)
+    if not config or not config.treeIDs then return nil end
+    local groups, nodes, seen = {}, {}, {}
+    for _, treeID in ipairs(config.treeIDs) do
+        local displays = api.GetGroupDisplayInfoByTreeID and api.GetGroupDisplayInfoByTreeID(treeID) or {}
+        local groupIDs = {}
+        for _, display in ipairs(displays) do groupIDs[#groupIDs + 1] = display.groupID end
+        local amounts = {}
+        if #groupIDs > 0 and api.GetGroupCurrencyInfo then
+            for _, group in ipairs(api.GetGroupCurrencyInfo(configID, groupIDs) or {}) do
+                local spent = 0
+                for _, currency in ipairs(group.currencyInfos or {}) do spent = spent + (currency.spent or 0) end
+                if group.traitNodeGroupID then amounts[group.traitNodeGroupID] = spent end
+            end
+        end
+        table.sort(displays, function(a, b) return (a.orderIndex or 0) < (b.orderIndex or 0) end)
+        for _, display in ipairs(displays) do
+            if type(display.displayName) == "string" then
+                groups[#groups + 1] = {name=display.displayName, icon=display.icon, spent=amounts[display.groupID], entries={}}
+            end
+        end
+        for _, id in ipairs(api.GetTreeNodes(treeID) or {}) do
+            local node = not seen[id] and api.GetNodeInfo(configID, id)
+            seen[id] = true
+            if node and node.isVisible ~= false and type(node.posX) == "number" and type(node.posY) == "number" then
+                local entryID = node.activeEntry and node.activeEntry.entryID or node.entryIDs and node.entryIDs[1]
+                local entry = entryID and api.GetEntryInfo(configID, entryID)
+                local definition = entry and entry.definitionID and api.GetDefinitionInfo(entry.definitionID)
+                if definition then
+                    local spell = definition.spellID
+                    local name = definition.overrideName or (spell and C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(spell))
+                    if name then
+                        nodes[#nodes + 1] = {name=name, icon=definition.overrideIcon, spell=spell, rank=node.activeRank or 0,
+                            maximum=node.maxRanks, x=node.posX, y=node.posY, size=24}
+                    end
+                end
+            end
+        end
+    end
+    if #nodes > 0 then return {groups=groups, nodes=nodes} end
 end
 
 function client.Glyphs()

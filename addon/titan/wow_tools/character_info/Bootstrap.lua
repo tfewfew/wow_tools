@@ -1,4 +1,4 @@
-local module = {sourceVersion = "1.0.0"}
+local module = {sourceVersion = "1.1.0"}
 WoWTools.modules.character_info = module
 local manager = WoWTools.thirdParty
 local pigOptions, originalOpen

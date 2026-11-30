@@ -13,7 +13,7 @@
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
 | prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9779397) | 1.6.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-28 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16 | 正式包 9779397 提供采集和分解、材料搜索和专业面板熟练度区间。2026-11-28 移除本地添加的追踪配方旁熟练度文字 |
-| character_info | 角色数据 | wow_tools 独立实现 | 1.0.0 | 本仓库原生实现，接续 b106a4d 中的独立角色数据模块 | 2026-11-30 | 独立采集与账号存档，按加载开关接管 !Pig 角色数据入口 | 2026-11-30 核对 !Pig 登录时读取的角色数据开关及本服原生采集接口 |
+| character_info | 角色数据 | wow_tools 独立实现，边框素材经用户确认授权采用 !Pig | 1.1.0 | 本仓库采集与界面代码，外观基准为本机 !Pig 11.30 / 11.401 | 2026-11-30 | 独立存档与登录接管，按本服 Pig 面板重写外观和导航 | 2026-11-30 核对 970×540 窗体、页签、角色目录和子面板；沿用游戏字体，边框 SHA-256 为 92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4 |
 
 ## 客户端资源包
 
