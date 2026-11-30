@@ -4,22 +4,66 @@ local function OpenSettings()
     WoWTools.settings.Open()
 end
 local minimapButton = CreateFrame("Button", "wowToolsMinimapButton", Minimap)
-minimapButton:SetSize(48, 48)
 minimapButton:SetFrameStrata("MEDIUM")
 minimapButton:SetFrameLevel(Minimap:GetFrameLevel() + 8)
 minimapButton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 minimapButton:RegisterForDrag("LeftButton")
 minimapButton:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
 local minimapIcon = minimapButton:CreateTexture(nil, "BACKGROUND")
-minimapIcon:SetSize(30, 30 * 219 / 228)
 minimapIcon:SetPoint("CENTER")
 minimapIcon:SetTexture("Interface\\AddOns\\wow_tools\\Media\\MinimapCat.tga")
 -- Sample the supplied 228x219 image from the 256x256 texture.
 minimapIcon:SetTexCoord(0, 228 / 256, 0, 219 / 256)
 local minimapBorder = minimapButton:CreateTexture(nil, "OVERLAY")
-minimapBorder:SetSize(81, 81)
 minimapBorder:SetPoint("TOPLEFT")
 minimapBorder:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+
+local minimumMinimapSize, maximumMinimapSize, defaultMinimapSize = 50, 200, 150
+local minimapSizeSlider
+local function SetMinimapSize(percent)
+    percent = tonumber(percent)
+    if not percent or percent ~= percent then percent = defaultMinimapSize end
+    percent = math.floor(math.max(minimumMinimapSize, math.min(maximumMinimapSize, percent)) + 0.5)
+    wowDetectorDB.minimapSizePercent = percent
+
+    local scale = percent / 100
+    minimapButton:SetSize(32 * scale, 32 * scale)
+    minimapIcon:SetSize(20 * scale, 20 * scale * 219 / 228)
+    minimapBorder:SetSize(54 * scale, 54 * scale)
+    return percent
+end
+
+function WoWTools.BuildMinimapSizeSetting(parent)
+    local row = CreateFrame("Frame", nil, parent)
+    row:SetSize(280, 26)
+    row:SetPoint("TOPLEFT", 8, 0)
+
+    local label = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    label:SetPoint("LEFT")
+    label:SetText("橘猫图标大小")
+
+    local slider = CreateFrame("Slider", nil, row, "MinimalSliderTemplate")
+    slider:SetSize(140, 18)
+    slider:SetPoint("LEFT", label, "RIGHT", 12, 0)
+    slider:SetMinMaxValues(minimumMinimapSize, maximumMinimapSize)
+    slider:SetValueStep(1)
+    slider:SetObeyStepOnDrag(true)
+
+    local valueText = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    valueText:SetPoint("LEFT", slider, "RIGHT", 12, 0)
+    local percent = initialized and wowDetectorDB.minimapSizePercent or defaultMinimapSize
+    slider:SetValue(percent)
+    valueText:SetText(percent .. "%")
+    slider:SetScript("OnValueChanged", function(_, value)
+        if initialized then
+            value = SetMinimapSize(value)
+            soundControl.UpdateMinimapAnchor(minimapButton)
+        end
+        valueText:SetText(value .. "%")
+    end)
+    minimapSizeSlider = slider
+    return row
+end
 
 local function PositionMinimapButton()
     local angle = math.rad(wowDetectorDB.minimapAngle or 225)
@@ -73,6 +117,8 @@ events:SetScript("OnEvent", function(_, _, name)
     if name ~= "wow_tools" then return end
     if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
     if type(wowDetectorDB.minimapAngle) ~= "number" then wowDetectorDB.minimapAngle = 225 end
+    local percent = SetMinimapSize(wowDetectorDB.minimapSizePercent)
+    if minimapSizeSlider then minimapSizeSlider:SetValue(percent) end
     initialized = true
     PositionMinimapButton()
 end)

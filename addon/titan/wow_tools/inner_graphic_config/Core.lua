@@ -230,7 +230,7 @@ local uiCategories = {
         FrameBufferCacheForceNoHeaps = true,
         worldPreloadHighResTextures = true,
     } },
-    { name = "界面", cvars = { frameratePosition = true, chatItemHover = true,
+    { name = "界面", minimapSize = true, cvars = { frameratePosition = true, chatItemHover = true,
         xpPercent = true, restedXP = true, xpJourney = true } },
     { name = "字体", cvars = {}, fonts = true },
     { name = "Lua", cvars = {}, luaGC = true },
@@ -434,9 +434,10 @@ local function BuildControls(parent, categories, titleText)
     pages[categoryIndex] = scroll
     if category.fonts and WoWTools.displayFonts then WoWTools.displayFonts.BuildSettings(list) end
     if category.luaGC and WoWTools.luaGC then WoWTools.luaGC.BuildSettings(list) end
+    local sizeSetting = category.minimapSize and WoWTools.BuildMinimapSizeSetting(list)
     local entries = {}
     local function Layout()
-        local offset = 0
+        local offset = sizeSetting and (sizeSetting:GetHeight() + 24) or 0
         local width = math.max(320, parent:GetWidth() - 50)
         list:SetWidth(width)
         for _, entry in ipairs(entries) do
