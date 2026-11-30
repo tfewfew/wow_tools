@@ -534,6 +534,8 @@ if flavor == "forerver" then
             and type(prr.Dataflows.Disenchant.Results) == "function",
             "PRR tooltip component load order failed")
         local options = chatMock.options.WoWToolsPRR().args
+        assert(not prr.Components.MinimapButton and not options.interface.args.minimap,
+            "Embedded PRR exposes its retired minimap button interface")
         assert(options.gathering.args.recordGathering.type == "toggle"
             and options.gathering.args.showGatheringLevels.type == "toggle"
             and options.gathering.args.showGatheringSkillUp.type == "toggle"
@@ -1569,6 +1571,8 @@ do
         if WoWTools.foreverFaces.InitLevelCircle then WoWTools.foreverFaces.InitLevelCircle() end
         WoWTools.foreverFaces.InitPortraits()
         WoWTools.foreverFaces.InitUI()
+        assert((type(WoWTools.foreverFaces.UpdateMinimapButton) == "function") == (flavor == "titan"),
+            "Embedded portrait module minimap interface does not match the client")
         local portraitPanel = WoWTools.foreverFaces.settingsPanel
         local isVisible = portraitPanel.IsVisible
         portraitPanel.IsVisible = function() return true end
