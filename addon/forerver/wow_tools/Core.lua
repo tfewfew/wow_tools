@@ -39,7 +39,7 @@ end
 minimapButton:SetScript("OnClick", function(_, button)
     if not initialized then return end
     if button == "RightButton" then
-        WoWTools.settings.Open("sound_control")
+        WoWTools.modules.character_info.Show()
     else
         soundControl.Toggle()
     end
@@ -59,9 +59,9 @@ minimapButton:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", 
 minimapButton:SetScript("OnHide", function(self) self:SetScript("OnUpdate", nil) end)
 minimapButton:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("wow_tools · 声音控制")
+    GameTooltip:AddLine("wow_tools")
     GameTooltip:AddLine("左键打开或关闭独立声音面板", 1, 1, 1)
-    GameTooltip:AddLine("右键打开统一设置的声音页", 1, 1, 1)
+    GameTooltip:AddLine("右键打开角色数据", 1, 1, 1)
     GameTooltip:AddLine("拖动可以调整图标位置", 1, 1, 1)
     GameTooltip:Show()
 end)
