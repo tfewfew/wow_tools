@@ -48,7 +48,7 @@ local function RoleKey(name, realm)
 end
 
 local function SetIdentity()
-    local name, realm = Safe(UnitName, "player"), Safe(GetRealmName)
+    local name, realm = WoWTools.GetCharacterIdentity()
     if not Text(name) or not Text(realm) then return nil end
     local db = Database()
     local key = RoleKey(name, realm)
@@ -57,17 +57,23 @@ local function SetIdentity()
         record = {}
         db.characters[key] = record
     end
-    local _, classFile, classId = UnitClass("player")
     record.name, record.realm = name, realm
-    record.classId = Number(classId) or record.classId
-    record.level = Number(UnitLevel("player")) or record.level
-    record.faction = Text(UnitFactionGroup("player")) or record.faction
-    local race, raceFile, raceId = UnitRace("player")
-    record.race, record.raceFile = Text(race) or record.race, Text(raceFile) or record.raceFile
-    record.raceId = Number(raceId) or record.raceId
-    record.classFile = Text(classFile) or record.classFile
-    record.sex = Number(Safe(UnitSex, "player")) or record.sex
     currentKey, changed = key, true
+
+    local classOK, _, classFile, classId = pcall(UnitClass, "player")
+    if classOK then
+        record.classFile = Text(classFile) or record.classFile
+        record.classId = Number(classId) or record.classId
+    end
+    local raceOK, race, raceFile, raceId = pcall(UnitRace, "player")
+    if raceOK then
+        record.race, record.raceFile = Text(race) or record.race, Text(raceFile) or record.raceFile
+        record.raceId = Number(raceId) or record.raceId
+    end
+    local level = Number(Safe(UnitLevel, "player"))
+    if level and level > 0 then record.level = level end
+    record.faction = Text(Safe(UnitFactionGroup, "player")) or record.faction
+    record.sex = Number(Safe(UnitSex, "player")) or record.sex
     return record
 end
 
@@ -114,10 +120,6 @@ local function CollectContainers(bags)
         end
     end
     return rows
-end
-
-function collect.identity()
-    SetIdentity()
 end
 
 function collect.bags(record)
@@ -494,9 +496,9 @@ local function Flush()
     local work = pending
     pending, queued = {}, nil
     if not inWorld or module.Preferences().recordingPaused then return end
-    local record = Current() or SetIdentity()
+    local record = Current()
+    if work.identity or not record then record = SetIdentity() or record end
     if not record then return end
-    if work.identity then collect.identity(); record = Current() or record end
     for key in pairs(work) do
         if key ~= "identity" then collect[key](record) end
     end
@@ -544,7 +546,9 @@ local handlers = {
     PLAYER_ENTERING_WORLD = function(_, initial, reload)
         inWorld = true
         if module.Preferences().recordingPaused then return end
-        if initial or reload or not currentKey then RequestSnapshots()
+        if initial or reload or not currentKey then
+            SetIdentity()
+            RequestSnapshots()
         else Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns") end
     end,
     PLAYER_LEAVING_WORLD = function() inWorld = false end,
@@ -664,7 +668,6 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
         if preferences.recordingPaused == nil and type(oldSwitches) == "table" and oldSwitches.character_info == false then
             preferences.recordingPaused = true
         end
-        module.InstallInventoryTooltip()
         for name in pairs(handlers) do pcall(self.RegisterEvent, self, name) end
         for _, name in ipairs(module.client.recipeEvents) do
             if pcall(self.RegisterEvent, self, name) then handlers[name] = function() Queue("cooldowns") end end
@@ -684,6 +687,7 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
         if type(AutoLootMailItem) == "function" then
             hooksecurefunc("AutoLootMailItem", function(index) TrackReceivedMail(index, nil, true) end)
         end
+        module.InstallInventoryTooltip()
     elseif handlers[event] and (sessionEvents[event] or not module.Preferences().recordingPaused) then
         handlers[event](self, addon, ...)
     end
