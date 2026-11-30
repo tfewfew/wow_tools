@@ -137,7 +137,7 @@ ns.Localization.Add("en", [==[
             "gathering": "Gathering & Skinning",
             "profession": "Profession Window",
             "window": "Item Window",
-            "planner": "Craft Planner",
+            "planner": "Auction & Planner",
             "interface": "Interface",
             "language": "Language"
         },
@@ -212,6 +212,14 @@ ns.Localization.Add("en", [==[
             "all": "Living and dead creatures",
             "dead": "Corpses only"
         },
+        "show_gathering_levels": {
+            "name": "Skill Levels",
+            "description": "Shows the skill levels after the profession name in the tooltip of herbs, mining nodes and skinnable beasts: [90][115][140][190] – the skill required, then where the yellow, green and gray ranges begin."
+        },
+        "show_gathering_skill_up": {
+            "name": "Skill-Up Chance",
+            "description": "Shows your chance to gain a skill point in the tooltip of herbs, mining nodes and skinnable beasts. If your skill is too low, shows the skill required instead."
+        },
         "show_possible_loot": {
             "name": "Possible loot",
             "description": "What the creature or node can give: each item with its drop chance from the WoW Forever loot data."
@@ -235,6 +243,17 @@ ns.Localization.Add("en", [==[
         "gathering_history": {
             "name": "Loots kept",
             "description": "How many of the last loots of each creature and node your chances count. Older loots are dropped."
+        },
+        "use_auctionator_prices": {
+            "name": "Use Auctionator Prices",
+            "description": "Each time the planner opens, imports the prices Auctionator has saved from its scans. A newer price from a PRR scan is kept. Requires Auctionator."
+        },
+        "delete_auction_prices": {
+            "name": "Auction Prices",
+            "button": "Delete",
+            "description": "Deletes all saved auction prices. The planner will have no prices until your next scan.",
+            "confirm": "Delete all saved auction prices (%d items)?",
+            "done": "Saved auction prices deleted."
         },
         "gathering_reset": {
             "name": "Tracked loot",
@@ -264,6 +283,10 @@ ns.Localization.Add("en", [==[
         "copy_link": {
             "name": "Ctrl+C copies a Wowhead link",
             "description": "Over an icon or a recipe in the item window: a box with the Wowhead link, ready to copy."
+        },
+        "show_auction_panel": {
+            "name": "Auction House panel",
+            "description": "A small PRR panel by the Auction House: Scan, Scan missing, the progress of the scan and the date of the last one."
         },
         "auction_cut": {
             "name": "Auction House cut",
@@ -336,6 +359,7 @@ ns.Localization.Add("en", [==[
         "stopped": "Stopped: %d of %d items checked, prices found: %d",
         "tab_prices": "Prices",
         "tab_planner": "Planner",
+        "tab_trainers": "Trainers",
         "skill": "Skill",
         "include_yellow": "Include yellow recipes",
         "include_yellow_hint": "A yellow recipe does not always give a skill point: the plan counts how many crafts it takes on average",
@@ -408,12 +432,30 @@ ns.Localization.Add("en", [==[
         "open_recipe_combat": "In combat: the profession window opens after it",
         "open_recipe_failed": "The game could not open the recipe: open the profession and find it there",
         "craft": "Craft",
+        "no_prices_title": "No Auction Prices",
+        "no_prices_text": "The planner chooses recipes and calculates costs from auction prices. Visit the auction house and click Scan on the PRR panel (or on the Prices tab). A scan takes about a minute.\n\nPrices change daily: scan before each leveling session.",
+        "no_prices_close": "Okay",
+        "no_prices_auctionator": "Import from Auctionator (%d prices)",
+        "no_prices_auctionator_title": "Auctionator Prices",
+        "no_prices_auctionator_hint": "Imports the prices Auctionator has saved from its scans for the planner's items (%d), dated when Auctionator saw them. Your next PRR scan updates them.",
+        "auctionator_age_today": "Most recent: today",
+        "auctionator_age_days": "Most recent: %d days ago",
+        "auctionator_imported": "Imported %d prices from Auctionator.",
+        "auctionator_auto_on": "Auctionator prices will now be imported each time the planner opens. To turn this off: Settings > Auction & Planner.",
+        "learn": "Learn",
+        "learn_hint": "Click to learn the recipe from %s",
+        "learn_combat": "You can't do that while in combat.",
+        "current_step": "Current Step",
+        "current_step_crafts": "%d crafts",
         "craft_started": "Crafting %d x %s",
         "craft_no_reagents": "Not enough reagents in the bags for this recipe",
         "craft_failed": "The game could not start the craft: open the profession and craft there",
         "craft_combat": "In combat: craft after it",
         "craft_opening": "The profession window is opening: press Craft again",
-        "craft_hint": "Crafts what the step needs, as much as the bags have reagents for (not more). With the profession window closed the first click opens it, the next one crafts.",
+        "craft_hint": "Crafts %d x %s",
+        "craft_limit": "No more than your bags have reagents for",
+        "craft_click_ready": "Click to craft",
+        "craft_click_closed": "Profession window is closed:\nclick once to open it, then again to craft",
         "open_profession_hint": "Click: open the profession",
         "auto_replace_enchant": "Auto-replace enchant",
         "auto_replace_enchant_hint": "Enchanting with the Craft button of the plan: the same click answers \"Replace the enchant?\" yes; when the game still asks (the next casts), the next click of Craft answers it. Careful with the gear you wear.",
@@ -421,11 +463,41 @@ ns.Localization.Add("en", [==[
         "enchant_no_items": "None of your items can take this enchant: get a cheap one of the right slot.",
         "enchant_started": "Enchanting %d x %s on %s",
         "enchant_target": "On: %s",
-        "enchant_target_hint": "A click enchants it at once. Right click: choose another item.",
-        "enchant_pick_first": "The first click opens the list of your items: the one you pick is remembered.",
+        "enchant_target_hint": "Click to enchant it\nRight-click to choose another item",
+        "enchant_pick_first": "Click to choose the item to enchant\nIt will be remembered",
+        "enchant_loop_title": "Tip: enchant an item that has no enchantment",
+        "enchant_loop_hint": "Then all casts go in a row, without \"Replace enchant?\" after each one",
         "enchant_target_cleared": "The item of the enchant is forgotten: the next click asks again",
         "enchant_replace_click": "Replace the enchant: click Craft in the plan once more (the game takes the answer only from a click)",
         "enchant_replaced_continue": "The enchant is replaced. The casts in a row stopped at the question: click Craft once more, the rest goes on without questions."
+    },
+    "auction_panel": {
+        "title": "Auction prices",
+        "collapse": "Collapse to an icon",
+        "expand": "Click to open the panel",
+        "never": "Not scanned yet",
+        "position": "Position of the panel",
+        "positions": {
+            "above_left": "Above, left",
+            "above_right": "Above, right",
+            "below_left": "Below, left",
+            "below_right": "Below, right",
+            "left_top": "Left, top",
+            "left_bottom": "Left, bottom",
+            "right_top": "Right, top",
+            "right_bottom": "Right, bottom"
+        },
+        "unlock": "Unlock: drag the panel",
+        "lock": "Lock here",
+        "hide": "Hide completely",
+        "hidden": "The auction panel is off. Turn it on again in the PRR settings, page \"%s\".",
+        "help": {
+            "title": "What is the scan for?",
+            "what": "Scan reads the auction house prices of the reagents and the crafted items of every profession – in one quick pass over the whole auction house.",
+            "used": "PRR uses these prices in item tooltips (auction price, disenchant materials, herbs, ore and skins), under a recipe in the profession window (what the materials cost and what the result sells for), on the planner's Prices tab (craft cost, sale and profit) and in the leveling plan (the cheapest way to level and the shopping list).",
+            "missing": "Scan missing looks up only the items the auction house has not answered for yet.",
+            "saved": "The prices are kept between sessions with the date of the scan. Scan again now and then: the auction house changes."
+        }
     },
     "language": {
         "native_name": "English"
@@ -440,6 +512,7 @@ ns.Localization.Add("en", [==[
         "locked": "Learned at %d",
         "gear_title": "Skill-up zones of the recipe",
         "gear_hint": "They can be turned off in the settings, on the %s page. Click to open it.",
+        "planner_title": "Craft Planner",
         "planner_hint": "Plans the cheapest way to level the profession: which recipes to craft at each skill and how many, the reagents to buy and the cost by the auction prices. Click to open the plan.",
         "materials": "Materials:",
         "sale": "Sale:",
@@ -454,6 +527,42 @@ ns.Localization.Add("en", [==[
         "possible": "Possible loot:",
         "own": "Your loot:",
         "own_last": "Your loot (last %d):"
+    },
+    "trainers": {
+        "trainer": "Trainer",
+        "teaches": "Teaches",
+        "zone": "Zone",
+        "distance": "Distance",
+        "rank_75": "Apprentice",
+        "rank_150": "Journeyman",
+        "rank_225": "Expert",
+        "rank_300": "Artisan",
+        "kind_book": "(book vendor)",
+        "kind_quest": "(quest)",
+        "yards": "%d yd",
+        "far": "Other continent",
+        "go_title": "Nearest Trainer",
+        "go_teaches": "Teaches: %s",
+        "go_none": "No trainer found for your skill and faction",
+        "go_click": "Click to place a map pin (and a TomTom arrow)",
+        "go_shift": "Shift-click to also open the map",
+        "go_learn_hint": "Talk to the trainer, and this button will learn the recipe",
+        "go_guess": "Estimate: this trainer may not teach the recipe",
+        "learn_title": "Learn",
+        "learn_trainer": "Trainer: %s",
+        "learn_cost": "Cost: %s",
+        "learn_click": "Click to learn",
+        "learn_requires": "Requires %s (%d)",
+        "learn_money": "Not enough money",
+        "learn_unavailable": "You can't learn it yet",
+        "faction_A": "Alliance",
+        "faction_H": "Horde",
+        "faction_both": "All",
+        "click_hint": "Click a trainer to place a map pin. Shift-click to also open the map.",
+        "pin_put": "Map pin placed: %s (%s).",
+        "arrow_put": "Map pin and TomTom arrow placed: %s (%s).",
+        "pin_failed": "Unable to place a map pin: %s (%s), %.1f, %.1f.",
+        "none": "No known trainers for this profession."
     },
     "addon": {
         "title": "PRR: Professions, Recipes, Reagents"

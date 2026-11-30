@@ -127,7 +127,7 @@ ns.Localization.Add("fr", [==[
             "gathering": "Récolte et dépeçage",
             "profession": "Fenêtre de métier",
             "window": "Fenêtre d'objet",
-            "planner": "Planificateur d'artisanat",
+            "planner": "Hôtel des ventes et planificateur",
             "interface": "Interface",
             "language": "Langue"
         },
@@ -202,6 +202,14 @@ ns.Localization.Add("fr", [==[
             "all": "Créatures vivantes et mortes",
             "dead": "Cadavres seulement"
         },
+        "show_gathering_levels": {
+            "name": "Niveaux de compétence",
+            "description": "Après le métier dans l'infobulle des herbes, des filons et des bêtes à dépecer : la compétence requise et le début des plages orange, jaune, verte et grise, comme [90][115][140][190]."
+        },
+        "show_gathering_skill_up": {
+            "name": "Chance de progression",
+            "description": "La ligne « Chance de progression : 83% » (« Requiert la compétence N » tant qu'elle est trop basse) dans l'infobulle des herbes, des filons et des bêtes à dépecer."
+        },
         "show_possible_loot": {
             "name": "Butin possible",
             "description": "Ce que la créature ou le gisement peut donner : chaque objet avec sa chance selon les données de butin de WoW Forever."
@@ -225,6 +233,17 @@ ns.Localization.Add("fr", [==[
         "gathering_history": {
             "name": "Butins conservés",
             "description": "Combien des derniers butins de chaque créature et gisement comptent pour vos chances. Les plus anciens sont supprimés."
+        },
+        "use_auctionator_prices": {
+            "name": "Prix d'Auctionator",
+            "description": "À chaque ouverture du planificateur, charge les prix qu'Auctionator a enregistrés lors de ses analyses (un prix plus récent d'une analyse PRR est gardé). Nécessite Auctionator ; s'active aussi avec son bouton dans le planificateur."
+        },
+        "delete_auction_prices": {
+            "name": "Prix de l'hôtel des ventes",
+            "button": "Supprimer",
+            "description": "Supprime tous les prix enregistrés par vos analyses : le planificateur n'affiche plus de prix jusqu'à la prochaine analyse.",
+            "confirm": "Supprimer les prix enregistrés (%d objets) ?",
+            "done": "Les prix enregistrés de l'hôtel des ventes sont supprimés"
         },
         "gathering_reset": {
             "name": "Butin suivi",
@@ -254,6 +273,10 @@ ns.Localization.Add("fr", [==[
         "copy_link": {
             "name": "Ctrl+C copie un lien Wowhead",
             "description": "Au-dessus d'une icône ou d'une recette de la fenêtre d'objet : une boîte avec le lien Wowhead, prête à copier."
+        },
+        "show_auction_panel": {
+            "name": "Panneau de l'hôtel des ventes",
+            "description": "Un petit panneau PRR près de l'hôtel des ventes : Analyser, Analyser les manquants, la progression de l'analyse et la date de la dernière."
         },
         "auction_cut": {
             "name": "Commission de l'hôtel des ventes",
@@ -326,6 +349,7 @@ ns.Localization.Add("fr", [==[
         "stopped": "Arrêté : %d sur %d objets vérifiés, prix trouvés : %d",
         "tab_prices": "Prix",
         "tab_planner": "Planificateur",
+        "tab_trainers": "Maîtres",
         "skill": "Compétence",
         "include_yellow": "Inclure les recettes jaunes",
         "include_yellow_hint": "Une recette jaune ne donne pas toujours un point de compétence : le plan compte combien de fabrications il faut en moyenne",
@@ -398,12 +422,30 @@ ns.Localization.Add("fr", [==[
         "open_recipe_combat": "En combat : la fenêtre de métier s'ouvre après",
         "open_recipe_failed": "Le jeu n'a pas pu ouvrir la recette : ouvrez le métier et cherchez-la dans sa fenêtre",
         "craft": "Créer",
+        "no_prices_title": "Aucun prix de l'hôtel des ventes",
+        "no_prices_text": "Le planificateur choisit les recettes les moins chères et calcule le coût avec les prix de l'hôtel des ventes : le plan ne vaut que ce que valent les prix. Ouvrez l'hôtel des ventes et cliquez sur Analyser dans le panneau PRR à côté (ou dans l'onglet Prix) : cela prend environ une minute.\n\nLes prix changent chaque jour : analysez avant chaque séance de montée d'un métier.",
+        "no_prices_close": "OK",
+        "no_prices_auctionator": "Charger depuis Auctionator (%d prix)",
+        "no_prices_auctionator_title": "Prix d'Auctionator",
+        "no_prices_auctionator_hint": "Reprend les prix qu'Auctionator a enregistrés lors de ses analyses pour les objets du planificateur (%d), avec la date où il les a vus. Une analyse PRR les met à jour ensuite.",
+        "auctionator_age_today": "Les plus récents : aujourd'hui",
+        "auctionator_age_days": "Les plus récents : il y a %d jours",
+        "auctionator_imported": "%d prix importés depuis Auctionator.",
+        "auctionator_auto_on": "Désormais le planificateur charge les prix d'Auctionator à chaque ouverture (pour le désactiver : Options > Hôtel des ventes et planificateur)",
+        "learn": "Apprendre",
+        "learn_hint": "Cliquez pour apprendre la recette de %s",
+        "learn_combat": "Impossible de faire cela en combat.",
+        "current_step": "Étape actuelle",
+        "current_step_crafts": "%d fabrications",
         "craft_started": "Fabrication de %d x %s",
         "craft_no_reagents": "Pas assez de composants dans les sacs pour cette recette",
         "craft_failed": "Le jeu n'a pas pu lancer la fabrication : ouvrez le métier et fabriquez depuis sa fenêtre",
         "craft_combat": "En combat : fabriquez après",
         "craft_opening": "La fenêtre de métier s'ouvre : appuyez à nouveau sur Créer",
-        "craft_hint": "Fabrique ce dont l'étape a besoin, autant que les sacs ont de composants (pas plus). Avec la fenêtre de métier fermée le premier clic l'ouvre, le suivant fabrique.",
+        "craft_hint": "Fabrique %d x %s",
+        "craft_limit": "Pas plus que vos composants dans les sacs le permettent",
+        "craft_click_ready": "Cliquez pour fabriquer",
+        "craft_click_closed": "La fenêtre de métier est fermée :\nle premier clic l'ouvre, le second fabrique",
         "open_profession_hint": "Clic : ouvrir le métier",
         "auto_replace_enchant": "Remplacer l'enchantement automatiquement",
         "auto_replace_enchant_hint": "Enchanter avec le bouton Créer du plan : le même clic répond oui à \"Remplacer l'enchantement ?\" ; quand le jeu demande quand même (les sorts suivants), le clic suivant sur Créer y répond. Attention à l'équipement que vous portez.",
@@ -411,11 +453,41 @@ ns.Localization.Add("fr", [==[
         "enchant_no_items": "Aucun de vos objets ne peut recevoir cet enchantement : procurez-vous un objet bon marché pour cet emplacement.",
         "enchant_started": "Enchantement %d x %s sur %s",
         "enchant_target": "Sur : %s",
-        "enchant_target_hint": "Un clic l'enchante aussitôt. Clic droit : choisir un autre objet.",
-        "enchant_pick_first": "Le premier clic ouvre la liste de vos objets : celui que vous choisissez est retenu.",
+        "enchant_target_hint": "Cliquez pour l'enchanter\nClic droit pour choisir un autre objet",
+        "enchant_pick_first": "Cliquez pour choisir l'objet\nLe choix est mémorisé",
+        "enchant_loop_title": "Astuce : enchantez un objet sans enchantement",
+        "enchant_loop_hint": "Ainsi tous les sorts s'enchaînent, sans « Remplacer l'enchantement ? » après chacun",
         "enchant_target_cleared": "L'objet de l'enchantement est oublié : le prochain clic demande à nouveau",
         "enchant_replace_click": "Remplacer l'enchantement : cliquez encore une fois sur Créer dans le plan (le jeu ne prend la réponse que d'un clic)",
         "enchant_replaced_continue": "L'enchantement est remplacé. Les sorts en série se sont arrêtés à la question : cliquez encore une fois sur Créer, le reste continue sans questions."
+    },
+    "auction_panel": {
+        "title": "Prix de l'hôtel des ventes",
+        "collapse": "Réduire en icône",
+        "expand": "Cliquez pour ouvrir le panneau",
+        "never": "Pas encore analysé",
+        "position": "Position du panneau",
+        "positions": {
+            "above_left": "En haut à gauche",
+            "above_right": "En haut à droite",
+            "below_left": "En bas à gauche",
+            "below_right": "En bas à droite",
+            "left_top": "À gauche, en haut",
+            "left_bottom": "À gauche, en bas",
+            "right_top": "À droite, en haut",
+            "right_bottom": "À droite, en bas"
+        },
+        "unlock": "Déverrouiller : faites glisser le panneau",
+        "lock": "Verrouiller ici",
+        "hide": "Masquer complètement",
+        "hidden": "Le panneau de l'hôtel des ventes est désactivé. Le réactiver : réglages de PRR, page « %s ».",
+        "help": {
+            "title": "À quoi sert l'analyse ?",
+            "what": "L'analyse lit les prix de l'hôtel des ventes des composants et des objets fabriqués de tous les métiers – en un passage rapide sur tout l'hôtel des ventes.",
+            "used": "PRR utilise ces prix dans les infobulles des objets (prix aux enchères, matériaux de désenchantement, herbes, minerai et cuirs), sous une recette dans la fenêtre de métier (coût des matériaux et prix de vente du résultat), dans l'onglet Prix du planificateur (coût, vente et bénéfice) et dans le plan de progression (le chemin le moins cher et la liste d'achats).",
+            "missing": "« Analyser les manquants » ne cherche que les objets pour lesquels l'hôtel des ventes n'a pas encore répondu.",
+            "saved": "Les prix sont conservés entre les sessions avec la date de l'analyse. Relancez-la de temps en temps : l'hôtel des ventes change."
+        }
     },
     "language": {
         "native_name": "Français"
@@ -430,6 +502,7 @@ ns.Localization.Add("fr", [==[
         "locked": "Apprise à %d",
         "gear_title": "Zones de compétence de la recette",
         "gear_hint": "Elles se désactivent dans les paramètres, à la page « %s ». Clique pour l'ouvrir.",
+        "planner_title": "Planificateur d'artisanat",
         "planner_hint": "Planifie la façon la moins chère de monter le métier : quelles recettes fabriquer à chaque niveau et combien, les composants à acheter et le coût selon les prix aux enchères. Clique pour ouvrir le plan.",
         "materials": "Composants :",
         "sale": "Vente :",
@@ -444,6 +517,42 @@ ns.Localization.Add("fr", [==[
         "possible": "Butin possible :",
         "own": "Votre butin :",
         "own_last": "Votre butin (%d derniers) :"
+    },
+    "trainers": {
+        "trainer": "Maître",
+        "teaches": "Enseigne",
+        "zone": "Zone",
+        "distance": "Distance",
+        "rank_75": "Apprenti",
+        "rank_150": "Compagnon",
+        "rank_225": "Expert",
+        "rank_300": "Artisan",
+        "kind_book": "(vend le livre)",
+        "kind_quest": "(quête)",
+        "yards": "%d m",
+        "far": "autre continent",
+        "go_title": "Maître le plus proche",
+        "go_teaches": "Enseigne : %s",
+        "go_none": "Aucun maître pour votre compétence et votre faction",
+        "go_click": "Cliquez pour placer un repère sur la carte (et une flèche TomTom)",
+        "go_shift": "Maj-clic pour ouvrir aussi la carte",
+        "go_learn_hint": "Parlez au maître, et ce bouton apprendra la recette",
+        "go_guess": "Estimation : ce maître n'enseigne peut-être pas la recette",
+        "learn_title": "Apprendre",
+        "learn_trainer": "Maître : %s",
+        "learn_cost": "Coût : %s",
+        "learn_click": "Cliquez pour apprendre",
+        "learn_requires": "Nécessite %s (%d)",
+        "learn_money": "Pas assez d'argent",
+        "learn_unavailable": "Vous ne pouvez pas encore l'apprendre",
+        "faction_A": "Alliance",
+        "faction_H": "Horde",
+        "faction_both": "Tous",
+        "click_hint": "Cliquez sur un maître pour placer un repère sur la carte. Maj-clic ouvre aussi la carte.",
+        "pin_put": "Repère placé : %s (%s).",
+        "arrow_put": "Repère et flèche TomTom placés : %s (%s).",
+        "pin_failed": "Impossible de placer un repère : %s (%s), %.1f, %.1f.",
+        "none": "Aucun maître connu pour ce métier"
     }
 }
 ]==])

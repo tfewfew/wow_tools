@@ -20,6 +20,7 @@ local FALLBACK_FILL_COLOR = { 1, 0.7, 0 }
 local FALLBACK_BAR_TEXTURE = "Interface\\TargetingFrame\\UI-StatusBar"
 local QUESTION_MARK_ICON = 134400
 local OUTLINE_FONT_OBJECT = "GameFontHighlightSmallOutline"   -- white, a black outline around the letters
+local TEXT_SHADOW_OFFSET = 1     -- the black copy of the text under it
 
 local ATLAS = {
     fill = "ui-castingbar-filling-standard",
@@ -110,24 +111,33 @@ function ns.UI.ProgressBar(parent, options)
     local textLayer = CreateFrame("Frame", nil, bar)
     textLayer:SetAllPoints()
     textLayer:SetFrameLevel(bar:GetFrameLevel() + 2)
-    bar.text = textLayer:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    -- the whole bar, the text in its middle both ways: an outlined font is
-    -- taller than its letters, centering the font string alone puts them high
-    bar.text:SetPoint("TOPLEFT", 4, 0)
-    bar.text:SetPoint("BOTTOMRIGHT", -4, 0)
-    bar.text:SetJustifyH("CENTER")
-    bar.text:SetJustifyV("MIDDLE")
-    bar.text:SetWordWrap(false)
-    -- a black outline and shadow: readable over the bright fill. The game's
-    -- outlined font object, not SetFont with a file: a font object is a family
-    -- with the Cyrillic and Chinese fonts in it, a bare file (FRIZQT__.TTF of an
-    -- English client) draws Russian as squares
-    local outlineFont = rawget(_G, OUTLINE_FONT_OBJECT)
-    if outlineFont then
-        bar.text:SetFontObject(outlineFont)
+    -- the text, and under it its black copy a pixel down and right: with the
+    -- outline and the shadow of the font it reads over the bright fill (the
+    -- shadow alone was too light)
+    local function TextString(subLevel, offset)
+        local text = textLayer:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+        text:SetDrawLayer("OVERLAY", subLevel)
+        -- the whole bar, the text in its middle both ways: an outlined font is
+        -- taller than its letters, centering the font string alone puts them high
+        text:SetPoint("TOPLEFT", 4 + offset, -offset)
+        text:SetPoint("BOTTOMRIGHT", -4 + offset, -offset)
+        text:SetJustifyH("CENTER")
+        text:SetJustifyV("MIDDLE")
+        text:SetWordWrap(false)
+        -- the game's outlined font object, not SetFont with a file: a font object
+        -- is a family with the Cyrillic and Chinese fonts in it, a bare file
+        -- (FRIZQT__.TTF of an English client) draws Russian as squares
+        local outlineFont = rawget(_G, OUTLINE_FONT_OBJECT)
+        if outlineFont then
+            text:SetFontObject(outlineFont)
+        end
+        text:SetShadowColor(0, 0, 0, 1)
+        text:SetShadowOffset(1, -1)
+        return text
     end
-    bar.text:SetShadowColor(0, 0, 0, 1)
-    bar.text:SetShadowOffset(1, -1)
+    bar.textShadow = TextString(1, TEXT_SHADOW_OFFSET)
+    bar.textShadow:SetTextColor(0, 0, 0, 1)
+    bar.text = TextString(2, 0)
 
     local onHidden = nil
     local finish = bar:CreateAnimationGroup()
@@ -161,6 +171,7 @@ function ns.UI.ProgressBar(parent, options)
 
     function bar:SetText(text)
         self.text:SetText(text)
+        self.textShadow:SetText(text)
     end
 
     function bar:SetItem(itemID)

@@ -7,7 +7,10 @@ WoWTools.prr.RegisterSource(function(...)
 --     (green -- halfway between), count = items created,
 --     reagents = "itemID:count,itemID:count" (nil -- not known yet), name = English name,
 --     recipeItem = the pattern / plans / formula item that teaches it,
---     recipeItemBound = true -- it binds when picked up: never on the auction house }
+--     recipeItemBound = true -- it binds when picked up: never on the auction house,
+--     isUnavailable = true -- it can't be learned on Forever now (no source, no player has it),
+--     source = "quest" | "vendor" | "drop" | "world" | "object" | "crafted" | "seen" -- a recipe
+--     without a recipe item that no trainer teaches (seen -- players have it, the place is not known) }
 
 local ADDON, ns = ...
 ns.Database = ns.Database or {}
@@ -15,7 +18,7 @@ ns.Database = ns.Database or {}
 local Recipes = {}
 ns.Database.Recipes = Recipes
 
-Recipes[818] = { profession = 185, yellow = 25, gray = 75, reagents = "4470:1", name = "Basic Campfire" }
+Recipes[818] = { profession = 185, yellow = 25, gray = 75, reagents = "4470:1", name = "Basic Campfire", isUnavailable = true }
 Recipes[2149] = { item = 2302, profession = 165, skill = 1, yellow = 40, gray = 70, reagents = "2318:2,2320:1" }
 Recipes[2152] = { item = 2304, profession = 165, skill = 1, yellow = 30, gray = 60, reagents = "2318:1" }
 Recipes[2153] = { item = 2303, profession = 165, skill = 15, yellow = 45, gray = 75, reagents = "2318:4,2320:1" }
@@ -32,14 +35,14 @@ Recipes[2167] = { item = 2315, profession = 165, skill = 75, yellow = 100, gray 
 Recipes[2168] = { item = 2316, profession = 165, skill = 85, yellow = 110, gray = 135, reagents = "2319:8,2321:1,4340:1" }
 Recipes[2169] = { item = 2317, profession = 165, skill = 75, yellow = 100, gray = 125, reagents = "2319:6,2321:1,4340:1", recipeItem = 2409 }
 Recipes[2329] = { item = 2454, profession = 171, skill = 15, yellow = 55, gray = 95, reagents = "2449:1,765:1,3371:1" }
-Recipes[2330] = { item = 118, profession = 171, yellow = 55, gray = 95, reagents = "2447:1,765:1,3371:1" }
+Recipes[2330] = { item = 118, profession = 171, yellow = 55, gray = 95, reagents = "2447:1,765:1,3371:1", isUnavailable = true }
 Recipes[2331] = { item = 2455, profession = 171, skill = 25, yellow = 65, gray = 105, reagents = "785:1,2447:1,3371:1" }
 Recipes[2332] = { item = 2456, profession = 171, skill = 40, yellow = 70, gray = 110, reagents = "785:2,2447:1,3371:1" }
 Recipes[2333] = { item = 3390, profession = 171, skill = 140, yellow = 165, gray = 205, reagents = "3355:1,2452:1,3372:1", recipeItem = 3396 }
 Recipes[2334] = { item = 2458, profession = 171, skill = 50, yellow = 80, gray = 120, reagents = "2449:2,2447:1,3371:1", recipeItem = 2554 }
 Recipes[2335] = { item = 2459, profession = 171, skill = 60, yellow = 90, gray = 130, reagents = "2452:1,2450:1,3371:1", recipeItem = 2555 }
-Recipes[2337] = { item = 858, profession = 171, skill = 80, yellow = 85, gray = 125, reagents = "118:1,2450:1" }
-Recipes[2365] = { item = 2460, profession = 171, yellow = 100, gray = 140, reagents = "2449:2,785:2,3371:1" }
+Recipes[2337] = { item = 858, profession = 171, skill = 80, yellow = 85, gray = 125, reagents = "118:1,2450:1", isUnavailable = true }
+Recipes[2365] = { item = 2460, profession = 171, yellow = 100, gray = 140, reagents = "2449:2,785:2,3371:1", isUnavailable = true }
 Recipes[2385] = { item = 2568, profession = 197, skill = 10, yellow = 45, gray = 70, reagents = "2996:1,2320:1" }
 Recipes[2386] = { item = 2569, profession = 197, skill = 40, yellow = 65, gray = 100, reagents = "2996:3,2320:1,2318:1" }
 Recipes[2387] = { item = 2570, profession = 197, skill = 1, yellow = 35, gray = 60, reagents = "2996:1,2320:1" }
@@ -80,7 +83,7 @@ Recipes[2666] = { item = 2857, profession = 164, skill = 45, yellow = 85, gray =
 Recipes[2667] = { item = 2864, profession = 164, skill = 55, yellow = 95, gray = 135, reagents = "2840:12,1210:1,3470:2", recipeItem = 2881 }
 Recipes[2668] = { item = 2865, profession = 164, skill = 80, yellow = 120, gray = 150, reagents = "2841:6" }
 Recipes[2670] = { item = 2866, profession = 164, skill = 80, yellow = 120, gray = 150, reagents = "2841:7" }
-Recipes[2671] = { item = 2867, profession = 164, skill = 100, yellow = 115, gray = 145, reagents = "2841:4" }
+Recipes[2671] = { item = 2867, profession = 164, skill = 100, yellow = 115, gray = 145, reagents = "2841:4", isUnavailable = true }
 Recipes[2672] = { item = 2868, profession = 164, skill = 95, yellow = 125, gray = 155, reagents = "2841:5,3478:2" }
 Recipes[2673] = { item = 2869, profession = 164, skill = 105, yellow = 135, gray = 165, reagents = "2841:10,2842:2,3478:2,1705:1", recipeItem = 5578 }
 Recipes[2674] = { item = 2871, profession = 164, skill = 100, yellow = 100, gray = 115, reagents = "2838:1" }
@@ -149,7 +152,7 @@ Recipes[3399] = { item = 3728, profession = 185, skill = 150, yellow = 190, gray
 Recipes[3400] = { item = 3729, profession = 185, skill = 175, yellow = 215, gray = 255, reagents = "3712:1,3713:1", recipeItem = 3737 }
 Recipes[3420] = { item = 3775, profession = 40, yellow = 125, gray = 175, reagents = "2930:1,3371:1" }
 Recipes[3421] = { item = 3776, profession = 40, yellow = 275, gray = 325, reagents = "8923:3,8925:1" }
-Recipes[3447] = { item = 929, profession = 171, skill = 110, yellow = 135, gray = 175, reagents = "2453:1,2450:1,3372:1" }
+Recipes[3447] = { item = 929, profession = 171, skill = 110, yellow = 135, gray = 175, reagents = "2453:1,2450:1,3372:1", isUnavailable = true }
 Recipes[3448] = { item = 3823, profession = 171, skill = 165, yellow = 185, gray = 225, reagents = "3818:1,3355:1,3372:1" }
 Recipes[3449] = { item = 3824, profession = 171, skill = 165, yellow = 190, gray = 230, count = 2, reagents = "3818:4,3369:4,3372:1", recipeItem = 6068, recipeItemBound = true }
 Recipes[3450] = { item = 3825, profession = 171, skill = 175, yellow = 195, gray = 235, reagents = "3355:1,3821:1,3372:1", recipeItem = 3830 }
@@ -319,7 +322,7 @@ Recipes[6518] = { item = 5541, profession = 164, skill = 115, yellow = 145, gray
 Recipes[6521] = { item = 5542, profession = 197, skill = 70, yellow = 95, gray = 130, reagents = "2997:3,2321:2,5498:1" }
 Recipes[6617] = { item = 5631, profession = 171, skill = 60, yellow = 90, gray = 130, reagents = "5635:1,2450:1,3371:1", recipeItem = 5640 }
 Recipes[6618] = { item = 5633, profession = 171, skill = 175, yellow = 195, gray = 235, reagents = "5637:1,3356:1,3372:1", recipeItem = 5643 }
-Recipes[6619] = { item = 5632, profession = 171, skill = 125, yellow = 150, gray = 190, reagents = "5636:1,3356:1,3372:1" }
+Recipes[6619] = { item = 5632, profession = 171, skill = 125, yellow = 150, gray = 190, reagents = "5636:1,3356:1,3372:1", isUnavailable = true }
 Recipes[6624] = { item = 5634, profession = 171, skill = 150, yellow = 175, gray = 215, reagents = "6370:2,3820:1,3372:1", recipeItem = 5642 }
 Recipes[6661] = { item = 5739, profession = 165, skill = 165, yellow = 185, gray = 205, reagents = "4234:14,2321:2,7071:1" }
 Recipes[6686] = { item = 5762, profession = 197, skill = 50, yellow = 75, gray = 110, reagents = "2996:4,2321:1,2604:1", recipeItem = 5771 }
@@ -341,7 +344,7 @@ Recipes[7151] = { item = 5964, profession = 165, skill = 150, yellow = 170, gray
 Recipes[7153] = { item = 5965, profession = 165, skill = 125, yellow = 180, gray = 200, reagents = "4234:14,4305:2,4291:2", recipeItem = 4295 }
 Recipes[7156] = { item = 5966, profession = 165, skill = 165, yellow = 185, gray = 205, reagents = "4234:4,4236:1,4291:1" }
 Recipes[7179] = { item = 5996, profession = 171, skill = 90, yellow = 120, gray = 160, reagents = "3820:1,6370:2,3371:1" }
-Recipes[7181] = { item = 1710, profession = 171, skill = 155, yellow = 175, gray = 215, reagents = "3357:1,3356:1,3372:1" }
+Recipes[7181] = { item = 1710, profession = 171, skill = 155, yellow = 175, gray = 215, reagents = "3357:1,3356:1,3372:1", isUnavailable = true }
 Recipes[7183] = { item = 5997, profession = 171, yellow = 55, gray = 95, reagents = "765:1,2447:1,3371:1" }
 Recipes[7213] = { item = 6038, profession = 185, skill = 175, yellow = 215, gray = 255, reagents = "4655:1,2692:1", recipeItem = 6039 }
 Recipes[7221] = { item = 6042, profession = 164, skill = 125, yellow = 155, gray = 185, reagents = "3575:6,3478:4", recipeItem = 6044 }
@@ -359,7 +362,7 @@ Recipes[7418] = { profession = 333, yellow = 20, gray = 25, reagents = "247786:1
 Recipes[7420] = { profession = 333, skill = 15, yellow = 70, gray = 110, count = 2, reagents = "10940:1" }
 Recipes[7421] = { item = 6218, profession = 333, skill = 1, yellow = 5, gray = 10, reagents = "6217:1,247786:1" }
 Recipes[7426] = { profession = 333, skill = 40, yellow = 90, gray = 130, reagents = "10938:1" }
-Recipes[7428] = { profession = 333, skill = 80, yellow = 80, gray = 120, reagents = "10938:1" }
+Recipes[7428] = { profession = 333, skill = 80, yellow = 80, gray = 120, reagents = "10938:1", source = "seen" }
 Recipes[7430] = { item = 6219, profession = 202, skill = 50, yellow = 70, gray = 90, reagents = "2840:6" }
 Recipes[7443] = { profession = 333, skill = 20, yellow = 80, gray = 120, reagents = "10938:1", recipeItem = 6342 }
 Recipes[7454] = { profession = 333, skill = 45, yellow = 95, gray = 135, reagents = "10940:1,10938:1" }
@@ -369,7 +372,7 @@ Recipes[7624] = { item = 6241, profession = 197, skill = 25, yellow = 50, gray =
 Recipes[7629] = { item = 6239, profession = 197, skill = 35, yellow = 60, gray = 95, reagents = "2996:3,2320:1,2604:1", recipeItem = 6271 }
 Recipes[7630] = { item = 6240, profession = 197, skill = 35, yellow = 60, gray = 95, reagents = "2996:3,2320:1,6260:1", recipeItem = 6270 }
 Recipes[7633] = { item = 6242, profession = 197, skill = 45, yellow = 70, gray = 105, reagents = "2996:4,2320:2,6260:2", recipeItem = 6272 }
-Recipes[7636] = { item = 6243, profession = 197, skill = 90, yellow = 90, gray = 125, reagents = "2997:3,2321:2,2605:1" }
+Recipes[7636] = { item = 6243, profession = 197, skill = 90, yellow = 90, gray = 125, reagents = "2997:3,2321:2,2605:1", isUnavailable = true }
 Recipes[7639] = { item = 6263, profession = 197, skill = 75, yellow = 100, gray = 135, reagents = "2997:4,2321:2,6260:2", recipeItem = 6274 }
 Recipes[7643] = { item = 6264, profession = 197, skill = 90, yellow = 115, gray = 150, reagents = "2997:5,2321:3,2604:3", recipeItem = 6275 }
 Recipes[7745] = { profession = 333, skill = 100, yellow = 130, gray = 170, reagents = "10940:1,10978:1" }
@@ -416,9 +419,9 @@ Recipes[8243] = { item = 4852, profession = 202, skill = 185, yellow = 185, gray
 Recipes[8322] = { item = 6709, profession = 165, skill = 65, yellow = 90, gray = 120, reagents = "2318:6,4231:1,2320:4,5498:1", recipeItem = 6710 }
 Recipes[8334] = { item = 6712, profession = 202, skill = 100, yellow = 115, gray = 130, reagents = "2841:1,4359:2,2880:1" }
 Recipes[8339] = { item = 6714, profession = 202, skill = 100, yellow = 115, gray = 130, reagents = "4364:3,2589:1,260794:1", recipeItem = 6716 }
-Recipes[8366] = { item = 6730, profession = 164, skill = 70, yellow = 80, gray = 120, reagents = "2840:12,774:2,3470:2" }
+Recipes[8366] = { item = 6730, profession = 164, skill = 70, yellow = 80, gray = 120, reagents = "2840:12,774:2,3470:2", isUnavailable = true }
 Recipes[8367] = { item = 6731, profession = 164, skill = 100, yellow = 115, gray = 155, reagents = "2840:16,818:2,3470:3", recipeItem = 6735 }
-Recipes[8368] = { item = 6733, profession = 164, skill = 140, yellow = 140, gray = 170, reagents = "2841:8,1210:3,3478:4" }
+Recipes[8368] = { item = 6733, profession = 164, skill = 140, yellow = 140, gray = 170, reagents = "2841:8,1210:3,3478:4", isUnavailable = true }
 Recipes[8465] = { item = 6786, profession = 197, skill = 25, yellow = 50, gray = 85, reagents = "2996:2,2320:1,6260:1,2324:1" }
 Recipes[8467] = { item = 6787, profession = 197, skill = 85, yellow = 110, gray = 145, reagents = "2997:3,2324:4,2321:1" }
 Recipes[8483] = { item = 6795, profession = 197, skill = 125, yellow = 135, gray = 145, reagents = "4305:3,2324:2,4291:1" }
@@ -439,7 +442,7 @@ Recipes[8770] = { item = 7054, profession = 197, skill = 155, yellow = 175, gray
 Recipes[8772] = { item = 7055, profession = 197, yellow = 160, gray = 190, reagents = "4305:4,7071:1,2604:2,4291:1" }
 Recipes[8774] = { item = 7057, profession = 197, skill = 145, yellow = 165, gray = 195, reagents = "4305:5,4291:2" }
 Recipes[8776] = { item = 7026, profession = 197, skill = 15, yellow = 50, gray = 85, reagents = "2996:1,2320:1" }
-Recipes[8778] = { item = 7027, profession = 197, yellow = 135, gray = 165, reagents = "4305:3,2319:2,6048:1,2321:2" }
+Recipes[8778] = { item = 7027, profession = 197, yellow = 135, gray = 165, reagents = "4305:3,2319:2,6048:1,2321:2", isUnavailable = true }
 Recipes[8780] = { item = 7047, profession = 197, skill = 120, yellow = 140, gray = 170, reagents = "4305:3,4234:2,6048:2,2321:2", recipeItem = 7092 }
 Recipes[8782] = { item = 7049, profession = 197, skill = 125, yellow = 145, gray = 175, reagents = "4305:3,4234:2,929:4,2321:1", recipeItem = 7091 }
 Recipes[8784] = { item = 7065, profession = 197, skill = 130, yellow = 150, gray = 180, reagents = "4305:5,2605:2,4291:1", recipeItem = 7090 }
@@ -500,22 +503,22 @@ Recipes[9933] = { item = 7921, profession = 164, skill = 185, yellow = 205, gray
 Recipes[9935] = { item = 7922, profession = 164, skill = 190, yellow = 210, gray = 230, reagents = "3859:14,7966:1" }
 Recipes[9937] = { item = 7924, profession = 164, skill = 190, yellow = 210, gray = 230, reagents = "3860:8,3864:2", recipeItem = 7995, recipeItemBound = true }
 Recipes[9939] = { item = 7967, profession = 164, skill = 190, yellow = 210, gray = 230, reagents = "3860:4,6037:2,7966:4", recipeItem = 7976 }
-Recipes[9942] = { item = 7925, profession = 164, yellow = 215, gray = 235, reagents = "3860:8,4234:6,4338:4" }
+Recipes[9942] = { item = 7925, profession = 164, yellow = 215, gray = 235, reagents = "3860:8,4234:6,4338:4", isUnavailable = true }
 Recipes[9945] = { item = 7926, profession = 164, skill = 195, yellow = 215, gray = 235, reagents = "3860:12,6037:1,7966:1,7909:1", recipeItem = 7983, recipeItemBound = true }
 Recipes[9950] = { item = 7927, profession = 164, skill = 195, yellow = 215, gray = 235, reagents = "3860:10,4338:6,6037:1,7966:1", recipeItem = 7984, recipeItemBound = true }
 Recipes[9952] = { item = 7928, profession = 164, skill = 200, yellow = 220, gray = 240, reagents = "3860:12,6037:1,4304:6", recipeItem = 7985, recipeItemBound = true }
 Recipes[9954] = { item = 7938, profession = 164, skill = 200, yellow = 220, gray = 240, reagents = "3860:10,6037:8,7909:3,3864:3,5966:1,7966:2" }
-Recipes[9957] = { item = 7929, profession = 164, yellow = 225, gray = 245, reagents = "3860:12,7067:1" }
+Recipes[9957] = { item = 7929, profession = 164, yellow = 225, gray = 245, reagents = "3860:12,7067:1", source = "seen" }
 Recipes[9959] = { item = 7930, profession = 164, skill = 205, yellow = 225, gray = 245, reagents = "3860:16" }
 Recipes[9961] = { item = 7931, profession = 164, skill = 205, yellow = 225, gray = 245, reagents = "3860:10,4338:6" }
 Recipes[9964] = { item = 7969, profession = 164, skill = 210, yellow = 230, gray = 250, reagents = "3860:4,7966:3", recipeItem = 7989 }
 Recipes[9966] = { item = 7932, profession = 164, skill = 210, yellow = 230, gray = 250, reagents = "3860:14,4304:4,3864:4", recipeItem = 7991 }
 Recipes[9968] = { item = 7933, profession = 164, skill = 210, yellow = 230, gray = 250, reagents = "3860:14,4304:4" }
 Recipes[9970] = { item = 7934, profession = 164, skill = 220, yellow = 230, gray = 250, reagents = "3860:14,7909:1", recipeItem = 7990 }
-Recipes[9972] = { item = 7935, profession = 164, yellow = 235, gray = 255, reagents = "3860:16,6037:6,7077:1,7966:1" }
+Recipes[9972] = { item = 7935, profession = 164, yellow = 235, gray = 255, reagents = "3860:16,6037:6,7077:1,7966:1", source = "quest" }
 Recipes[9974] = { item = 7939, profession = 164, skill = 220, yellow = 240, gray = 260, reagents = "3860:12,6037:24,7910:4,7971:4,7966:2" }
-Recipes[9979] = { item = 7936, profession = 164, yellow = 240, gray = 260, reagents = "3860:14,6037:2,4304:4,7966:1,7909:1" }
-Recipes[9980] = { item = 7937, profession = 164, yellow = 240, gray = 260, reagents = "3860:16,6037:2,7971:1,7966:1" }
+Recipes[9979] = { item = 7936, profession = 164, yellow = 240, gray = 260, reagents = "3860:14,6037:2,4304:4,7966:1,7909:1", source = "quest" }
+Recipes[9980] = { item = 7937, profession = 164, yellow = 240, gray = 260, reagents = "3860:16,6037:2,7971:1,7966:1", source = "quest" }
 Recipes[9983] = { item = 7955, profession = 164, skill = 25, yellow = 65, gray = 105, reagents = "2840:10,2880:2,3470:1,2318:1" }
 Recipes[9985] = { item = 7956, profession = 164, skill = 100, yellow = 155, gray = 185, reagents = "2841:8,3466:1,2319:1" }
 Recipes[9986] = { item = 7957, profession = 164, skill = 105, yellow = 135, gray = 165, reagents = "2841:12,3466:2,2319:2" }
@@ -578,16 +581,16 @@ Recipes[11343] = { item = 8928, profession = 40, yellow = 325, gray = 375, reage
 Recipes[11357] = { item = 8984, profession = 40, yellow = 255, gray = 305, reagents = "5173:3,8925:1" }
 Recipes[11358] = { item = 8985, profession = 40, yellow = 295, gray = 345, reagents = "5173:5,8925:1" }
 Recipes[11400] = { item = 9186, profession = 40, yellow = 285, gray = 335, reagents = "8924:2,8923:2,8925:1" }
-Recipes[11447] = { item = 8827, profession = 171, yellow = 190, gray = 230, reagents = "6370:1,3357:1,3372:1" }
+Recipes[11447] = { item = 8827, profession = 171, yellow = 190, gray = 230, reagents = "6370:1,3357:1,3372:1", source = "seen" }
 Recipes[11448] = { item = 6149, profession = 171, skill = 205, yellow = 220, gray = 260, reagents = "3358:1,3821:1,3372:1" }
 Recipes[11449] = { item = 8949, profession = 171, skill = 185, yellow = 205, gray = 245, reagents = "3820:1,3821:1,3372:1" }
 Recipes[11450] = { item = 8951, profession = 171, skill = 195, yellow = 215, gray = 255, reagents = "3355:1,3821:1,3372:1" }
 Recipes[11451] = { item = 8956, profession = 171, skill = 205, yellow = 220, gray = 260, reagents = "4625:1,3821:1,8925:1" }
-Recipes[11452] = { item = 9030, profession = 171, skill = 215, yellow = 225, gray = 265, reagents = "7067:1,3821:1,8925:1" }
+Recipes[11452] = { item = 9030, profession = 171, skill = 215, yellow = 225, gray = 265, reagents = "7067:1,3821:1,8925:1", isUnavailable = true }
 Recipes[11453] = { item = 9036, profession = 171, skill = 210, yellow = 225, gray = 265, reagents = "3358:1,8831:1,8925:1", recipeItem = 9293 }
 Recipes[11454] = { item = 9060, profession = 164, skill = 200, yellow = 200, gray = 225, reagents = "3860:5,3577:1,6037:1", recipeItem = 10713 }
 Recipes[11456] = { item = 9061, profession = 171, skill = 210, yellow = 225, gray = 265, count = 2, reagents = "4625:1,9260:1,3372:1", recipeItem = 10644 }
-Recipes[11457] = { item = 3928, profession = 171, skill = 215, yellow = 230, gray = 270, reagents = "8838:1,3358:1,8925:1" }
+Recipes[11457] = { item = 3928, profession = 171, skill = 215, yellow = 230, gray = 270, reagents = "8838:1,3358:1,8925:1", isUnavailable = true }
 Recipes[11458] = { item = 9144, profession = 171, skill = 225, yellow = 225, gray = 250, reagents = "8153:1,8831:1,8925:1", recipeItem = 9294 }
 Recipes[11459] = { item = 9149, profession = 171, skill = 225, yellow = 240, gray = 280, reagents = "3575:4,9262:1,8831:4,4625:4", recipeItem = 9303 }
 Recipes[11460] = { item = 9154, profession = 171, skill = 230, yellow = 245, gray = 285, reagents = "8836:1,8925:1" }
@@ -625,7 +628,7 @@ Recipes[12064] = { item = 10052, profession = 197, skill = 185, yellow = 190, gr
 Recipes[12065] = { item = 10050, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:4,4291:2" }
 Recipes[12066] = { item = 10018, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:3,2604:2,8343:2", recipeItem = 10312 }
 Recipes[12067] = { item = 10019, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:4,8153:4,10286:2,8343:2" }
-Recipes[12068] = { item = 10020, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:5,7079:3,8343:2", recipeItem = 254683 }
+Recipes[12068] = { item = 10020, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:5,7079:3,8343:2", recipeItem = 254683, isUnavailable = true }
 Recipes[12069] = { item = 10042, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:5,7077:2,8343:2" }
 Recipes[12070] = { item = 10021, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:6,8153:6,10286:2,8343:2" }
 Recipes[12071] = { item = 10023, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:5,10285:5,8343:2" }
@@ -682,9 +685,9 @@ Recipes[12715] = { item = 10644, profession = 202, skill = 205, yellow = 205, gr
 Recipes[12716] = { item = 10577, profession = 202, skill = 205, yellow = 225, gray = 245, reagents = "10559:2,3860:4,10505:5,10558:1,7068:1" }
 Recipes[12717] = { item = 10542, profession = 202, skill = 205, yellow = 225, gray = 245, reagents = "3860:8,3864:1,7067:4", recipeItem = 221336, recipeItemBound = true }
 Recipes[12718] = { item = 10543, profession = 202, skill = 205, yellow = 225, gray = 245, reagents = "3860:8,3864:1,7068:4" }
-Recipes[12719] = { item = 10579, profession = 202, yellow = 210, gray = 250, count = 100, reagents = "3030:100,10505:2,3860:2" }
-Recipes[12720] = { item = 10580, profession = 202, yellow = 235, gray = 255, reagents = "10561:1,10505:2,10558:1,3860:2" }
-Recipes[12722] = { item = 10585, profession = 202, yellow = 240, gray = 260, reagents = "10561:1,3860:2,4389:1,10560:1" }
+Recipes[12719] = { item = 10579, profession = 202, yellow = 210, gray = 250, count = 100, reagents = "3030:100,10505:2,3860:2", isUnavailable = true }
+Recipes[12720] = { item = 10580, profession = 202, yellow = 235, gray = 255, reagents = "10561:1,10505:2,10558:1,3860:2", isUnavailable = true }
+Recipes[12722] = { item = 10585, profession = 202, yellow = 240, gray = 260, reagents = "10561:1,3860:2,4389:1,10560:1", isUnavailable = true }
 Recipes[12754] = { item = 10586, profession = 202, skill = 235, yellow = 235, gray = 275, count = 2, reagents = "10561:1,9061:1,10507:6,10560:1" }
 Recipes[12755] = { item = 10587, profession = 202, skill = 230, yellow = 230, gray = 270, reagents = "10561:2,10505:4,6037:6,10560:1,4407:2" }
 Recipes[12758] = { item = 10588, profession = 202, skill = 245, yellow = 265, gray = 285, reagents = "10543:1,9061:4,3860:4,10560:1" }
@@ -693,20 +696,20 @@ Recipes[12760] = { item = 10646, profession = 202, skill = 205, yellow = 205, gr
 Recipes[12895] = { item = 10713, profession = 202, skill = 205, yellow = 205, gray = 205, reagents = "10648:1,10647:1" }
 Recipes[12897] = { item = 10545, profession = 202, skill = 210, yellow = 230, gray = 250, reagents = "10500:1,10559:1,10558:2,8151:2,4234:2" }
 Recipes[12899] = { item = 10716, profession = 202, skill = 205, yellow = 225, gray = 245, reagents = "10559:1,10560:1,3860:4,8151:4,1529:2" }
-Recipes[12900] = { item = 10719, profession = 202, skill = 205, yellow = 205, gray = 245, reagents = "10559:1,10560:1,3860:4" }
+Recipes[12900] = { item = 10719, profession = 202, skill = 205, yellow = 205, gray = 245, reagents = "10559:1,10560:1,3860:4", isUnavailable = true }
 Recipes[12902] = { item = 10720, profession = 202, skill = 210, yellow = 230, gray = 250, reagents = "10559:1,10285:2,4337:4,10505:2,3860:4" }
 Recipes[12903] = { item = 10721, profession = 202, skill = 215, yellow = 235, gray = 255, reagents = "7387:1,3860:4,6037:2,10560:1,7909:2" }
-Recipes[12904] = { item = 10723, profession = 202, yellow = 240, gray = 260, reagents = "10561:1,3860:2,4389:1,10560:1" }
+Recipes[12904] = { item = 10723, profession = 202, yellow = 240, gray = 260, reagents = "10561:1,3860:2,4389:1,10560:1", isUnavailable = true }
 Recipes[12905] = { item = 10724, profession = 202, skill = 225, yellow = 245, gray = 265, reagents = "10026:1,10559:2,4234:4,10505:8,4389:4" }
 Recipes[12906] = { item = 10725, profession = 202, skill = 230, yellow = 250, gray = 270, reagents = "10561:1,6037:6,3860:6,9060:2,10558:1,1529:2" }
 Recipes[12907] = { item = 10726, profession = 202, skill = 235, yellow = 255, gray = 275, reagents = "3860:10,6037:4,10558:1,7910:2,4338:4" }
 Recipes[12908] = { item = 10727, profession = 202, skill = 240, yellow = 260, gray = 280, reagents = "10559:2,9061:4,3860:6,6037:6,10560:1" }
-Recipes[13028] = { item = 10841, profession = 185, skill = 175, yellow = 215, gray = 255, count = 4, reagents = "3821:1,159:1" }
+Recipes[13028] = { item = 10841, profession = 185, skill = 175, yellow = 215, gray = 255, count = 4, reagents = "3821:1,159:1", source = "seen" }
 Recipes[13220] = { item = 10918, profession = 40, yellow = 185, gray = 235, reagents = "2930:1,5173:1,3372:1" }
 Recipes[13228] = { item = 10920, profession = 40, yellow = 225, gray = 275, reagents = "2930:1,5173:2,3372:1" }
 Recipes[13229] = { item = 10921, profession = 40, yellow = 265, gray = 315, reagents = "8923:1,5173:2,8925:1" }
 Recipes[13230] = { item = 10922, profession = 40, yellow = 305, gray = 355, reagents = "8923:2,5173:2,8925:1" }
-Recipes[13240] = { item = 10577, profession = 202, skill = 205, reagents = "10577:1,3860:1,10505:3" }
+Recipes[13240] = { item = 10577, profession = 202, skill = 205, reagents = "10577:1,3860:1,10505:3", source = "seen" }
 Recipes[13378] = { profession = 333, skill = 105, yellow = 130, gray = 170, reagents = "10998:1,10940:1" }
 Recipes[13380] = { profession = 333, skill = 110, yellow = 135, gray = 175, reagents = "10998:1,10940:3", recipeItem = 11038 }
 Recipes[13419] = { profession = 333, skill = 110, yellow = 135, gray = 175, reagents = "10998:1", recipeItem = 11039, recipeItemBound = true }
@@ -790,8 +793,8 @@ Recipes[15294] = { item = 11607, profession = 164, skill = 250, yellow = 270, gr
 Recipes[15295] = { item = 11605, profession = 164, skill = 255, yellow = 275, gray = 295, reagents = "11371:6,7077:1", recipeItem = 11615, recipeItemBound = true }
 Recipes[15296] = { item = 11604, profession = 164, skill = 260, yellow = 280, gray = 300, reagents = "11371:20,7077:8", recipeItem = 11612 }
 Recipes[15596] = { item = 11811, profession = 333, skill = 265, yellow = 285, gray = 325, reagents = "11382:1,7078:1,14343:3", recipeItem = 11813 }
-Recipes[15628] = { item = 11825, profession = 202, skill = 205, yellow = 205, gray = 210, reagents = "4394:1,7077:1,7191:1,3860:6", recipeItem = 11828, recipeItemBound = true }
-Recipes[15633] = { item = 11826, profession = 202, skill = 205, yellow = 205, gray = 205, reagents = "7075:1,4389:2,7191:1,3860:2,6037:1", recipeItem = 11827, recipeItemBound = true }
+Recipes[15628] = { item = 11825, profession = 202, skill = 205, yellow = 205, gray = 210, reagents = "4394:1,7077:1,7191:1,3860:6", recipeItem = 11828, recipeItemBound = true, isUnavailable = true }
+Recipes[15633] = { item = 11826, profession = 202, skill = 205, yellow = 205, gray = 205, reagents = "7075:1,4389:2,7191:1,3860:2,6037:1", recipeItem = 11827, recipeItemBound = true, isUnavailable = true }
 Recipes[15833] = { item = 12190, profession = 171, skill = 230, yellow = 245, gray = 285, reagents = "8831:3,8925:1" }
 Recipes[15853] = { item = 12209, profession = 185, skill = 125, yellow = 165, gray = 205, reagents = "1015:1,2678:1", recipeItem = 12227, recipeItemBound = true }
 Recipes[15855] = { item = 12210, profession = 185, skill = 175, yellow = 215, gray = 255, reagents = "12184:1,2692:1", recipeItem = 12228, recipeItemBound = true }
@@ -848,20 +851,20 @@ Recipes[16742] = { item = 12620, profession = 164, skill = 300, yellow = 320, gr
 Recipes[16744] = { item = 12619, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:10,12655:20,7080:6,12361:2,12364:1", recipeItem = 12726, recipeItemBound = true }
 Recipes[16745] = { item = 12618, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:8,12655:24,7076:4,7080:4,12364:2,12800:2", recipeItem = 12727, recipeItemBound = true }
 Recipes[16746] = { item = 12641, profession = 165, skill = 295, yellow = 295, gray = 310, reagents = "249427:20,12810:30,12364:6,12800:6,249429:10,14341:2", recipeItem = 12728 }
-Recipes[16960] = { item = 12764, profession = 164, skill = 260, yellow = 260, gray = 285, reagents = "12359:16,12644:2,8170:4" }
-Recipes[16965] = { item = 12769, profession = 164, skill = 270, yellow = 270, gray = 295, reagents = "12359:30,12803:6,8153:6,12799:6,12644:2,8170:8" }
-Recipes[16967] = { item = 12772, profession = 164, skill = 270, yellow = 270, gray = 295, reagents = "12359:30,3577:4,6037:2,12361:2,8170:4" }
+Recipes[16960] = { item = 12764, profession = 164, skill = 260, yellow = 260, gray = 285, reagents = "12359:16,12644:2,8170:4", isUnavailable = true }
+Recipes[16965] = { item = 12769, profession = 164, skill = 270, yellow = 270, gray = 295, reagents = "12359:30,12803:6,8153:6,12799:6,12644:2,8170:8", isUnavailable = true }
+Recipes[16967] = { item = 12772, profession = 164, skill = 270, yellow = 270, gray = 295, reagents = "12359:30,3577:4,6037:2,12361:2,8170:4", isUnavailable = true }
 Recipes[16969] = { item = 12773, profession = 164, skill = 250, yellow = 275, gray = 300, reagents = "12359:20,12799:2,12644:2,8170:4", recipeItem = 12819, recipeItemBound = true }
 Recipes[16970] = { item = 12774, profession = 164, skill = 250, yellow = 275, gray = 300, reagents = "12359:30,12655:4,7910:4,12361:4,12644:2,8170:4", recipeItem = 12821 }
 Recipes[16971] = { item = 12775, profession = 164, skill = 255, yellow = 280, gray = 305, reagents = "12359:40,12644:6,8170:6", recipeItem = 12823, recipeItemBound = true }
 Recipes[16973] = { item = 12776, profession = 164, skill = 255, yellow = 280, gray = 305, reagents = "12359:20,12655:6,12364:2,12804:4,8170:4", recipeItem = 12824 }
 Recipes[16978] = { item = 12777, profession = 164, skill = 255, yellow = 280, gray = 305, reagents = "12655:10,7078:4,7077:4,12800:2,12644:2", recipeItem = 12825 }
-Recipes[16980] = { item = 12779, profession = 164, skill = 285, yellow = 285, gray = 310, reagents = "12359:30,12799:2,12644:2,8170:4" }
+Recipes[16980] = { item = 12779, profession = 164, skill = 285, yellow = 285, gray = 310, reagents = "12359:30,12799:2,12644:2,8170:4", isUnavailable = true }
 Recipes[16983] = { item = 12781, profession = 164, skill = 260, yellow = 285, gray = 310, reagents = "12655:6,12360:2,12804:4,12799:2,12361:2,12364:1", recipeItem = 12827 }
 Recipes[16984] = { item = 12792, profession = 164, skill = 265, yellow = 290, gray = 315, reagents = "12359:30,7077:4,7910:4,8170:4", recipeItem = 12828 }
 Recipes[16985] = { item = 12782, profession = 164, skill = 265, yellow = 290, gray = 315, reagents = "12359:40,12360:2,12662:16,12808:8,12361:2,12644:2,8170:4", recipeItem = 12830 }
-Recipes[16986] = { item = 12795, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "12655:10,12360:10,12662:8,7910:10,12644:2" }
-Recipes[16987] = { item = 12802, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "12655:20,12804:20,12364:2,12800:2,12644:2" }
+Recipes[16986] = { item = 12795, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "12655:10,12360:10,12662:8,7910:10,12644:2", isUnavailable = true }
+Recipes[16987] = { item = 12802, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "12655:20,12804:20,12364:2,12800:2,12644:2", isUnavailable = true }
 Recipes[16988] = { item = 12796, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12359:50,12360:15,12809:4,12810:6,7076:10", recipeItem = 12833 }
 Recipes[16990] = { item = 12790, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:15,12800:8,12811:1,12799:4,12810:8,12644:2", recipeItem = 12834 }
 Recipes[16991] = { item = 12798, profession = 164, skill = 300, yellow = 295, gray = 315, reagents = "12359:40,12360:12,12808:10,12364:8,12644:2,12810:4", recipeItem = 12835 }
@@ -877,7 +880,7 @@ Recipes[17552] = { item = 13442, profession = 171, skill = 255, yellow = 270, gr
 Recipes[17553] = { item = 13443, profession = 171, skill = 260, yellow = 275, gray = 315, reagents = "8838:2,8839:2,8925:1", recipeItem = 13477 }
 Recipes[17554] = { item = 13445, profession = 171, skill = 265, yellow = 280, gray = 320, reagents = "13423:2,8838:1,8925:1", recipeItem = 13478 }
 Recipes[17555] = { item = 13447, profession = 171, skill = 270, yellow = 285, gray = 325, reagents = "13463:1,13466:2,8925:1", recipeItem = 13479 }
-Recipes[17556] = { item = 13446, profession = 171, skill = 275, yellow = 290, gray = 330, reagents = "13464:2,13465:1,8925:1" }
+Recipes[17556] = { item = 13446, profession = 171, skill = 275, yellow = 290, gray = 330, reagents = "13464:2,13465:1,8925:1", isUnavailable = true }
 Recipes[17557] = { item = 13453, profession = 171, skill = 275, yellow = 290, gray = 330, reagents = "8846:2,13466:2,8925:1", recipeItem = 13481 }
 Recipes[17559] = { item = 7078, profession = 171, skill = 275, yellow = 275, gray = 290, reagents = "7082:1", recipeItem = 13482, recipeItemBound = true }
 Recipes[17560] = { item = 7076, profession = 171, skill = 275, yellow = 275, gray = 290, reagents = "7078:1", recipeItem = 13483, recipeItemBound = true }
@@ -896,7 +899,7 @@ Recipes[17575] = { item = 13456, profession = 171, skill = 290, yellow = 305, gr
 Recipes[17576] = { item = 13458, profession = 171, skill = 290, yellow = 305, gray = 345, reagents = "7067:1,13463:1,8925:1", recipeItem = 13496 }
 Recipes[17577] = { item = 13461, profession = 171, skill = 290, yellow = 305, gray = 345, reagents = "11176:1,13463:1,8925:1", recipeItem = 13497 }
 Recipes[17578] = { item = 13459, profession = 171, skill = 290, yellow = 305, gray = 345, reagents = "3824:1,13463:1,8925:1", recipeItem = 13499 }
-Recipes[17579] = { item = 13460, profession = 171, skill = 290, yellow = 305, gray = 345, reagents = "7069:1,13463:1,8925:1", recipeItem = 13500 }
+Recipes[17579] = { item = 13460, profession = 171, skill = 290, yellow = 305, gray = 345, reagents = "7069:1,13463:1,8925:1", recipeItem = 13500, isUnavailable = true }
 Recipes[17580] = { item = 13444, profession = 171, skill = 295, yellow = 310, gray = 350, reagents = "13463:3,13467:2,8925:1", recipeItem = 13501, recipeItemBound = true }
 Recipes[17632] = { item = 13503, profession = 171, skill = 275, yellow = 315, gray = 330, reagents = "7078:8,7076:8,7082:8,7080:8,12803:8,9262:2,13468:4", recipeItem = 13517, recipeItemBound = true }
 Recipes[17634] = { item = 13506, profession = 171, skill = 300, yellow = 315, gray = 330, reagents = "13423:30,13465:10,13468:1,8925:1", recipeItem = 13518 }
@@ -1007,7 +1010,7 @@ Recipes[19089] = { item = 15049, profession = 165, skill = 270, yellow = 290, gr
 Recipes[19090] = { item = 15058, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:12,7080:3,7082:3,12810:2,14341:1", recipeItem = 15764 }
 Recipes[19091] = { item = 15095, profession = 165, skill = 275, yellow = 295, gray = 315, reagents = "8170:18,14047:12,12810:2,14341:1", recipeItem = 15765 }
 Recipes[19092] = { item = 15088, profession = 165, skill = 275, yellow = 295, gray = 315, reagents = "8170:14,2325:2,14341:2", recipeItem = 15768 }
-Recipes[19093] = { item = 15138, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "15410:1,14044:1,14341:1" }
+Recipes[19093] = { item = 15138, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "15410:1,14044:1,14341:1", isUnavailable = true }
 Recipes[19094] = { item = 15051, profession = 165, skill = 270, yellow = 310, gray = 330, reagents = "8170:44,15416:45,12810:2,15407:1,14341:1", recipeItem = 15770 }
 Recipes[19095] = { item = 15059, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:16,12803:8,14342:2,15407:1,14341:2", recipeItem = 15771 }
 Recipes[19097] = { item = 15062, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:30,15417:14,15407:1,14341:1", recipeItem = 15772 }
@@ -1017,9 +1020,9 @@ Recipes[19101] = { item = 15055, profession = 165, skill = 280, yellow = 300, gr
 Recipes[19102] = { item = 15090, profession = 165, skill = 285, yellow = 305, gray = 325, reagents = "8170:22,12810:4,14047:16,15407:1,14341:2", recipeItem = 15776 }
 Recipes[19103] = { item = 15096, profession = 165, skill = 285, yellow = 305, gray = 325, reagents = "8170:16,12810:4,14047:18,15407:1,14341:2", recipeItem = 15777 }
 Recipes[19104] = { item = 15068, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:12,15422:12,15407:1,14341:2", recipeItem = 15779 }
-Recipes[19106] = { item = 15141, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:40,15410:12,15416:60,14341:2" }
+Recipes[19106] = { item = 15141, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:40,15410:12,15416:60,14341:2", isUnavailable = true }
 Recipes[19107] = { item = 15052, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:40,15416:60,12810:4,15407:1,14341:2", recipeItem = 15781 }
-Recipes[19435] = { item = 15802, profession = 197, yellow = 285, gray = 315, reagents = "14048:6,14342:4,7971:2,14341:1" }
+Recipes[19435] = { item = 15802, profession = 197, yellow = 285, gray = 315, reagents = "14048:6,14342:4,7971:2,14341:1", source = "quest" }
 Recipes[19567] = { item = 15846, profession = 202, skill = 250, yellow = 270, gray = 290, reagents = "10561:1,12359:6,10558:1,10560:4" }
 Recipes[19666] = { item = 15869, profession = 164, skill = 75, yellow = 75, gray = 95, count = 2, reagents = "2842:1,3470:1" }
 Recipes[19667] = { item = 15870, profession = 164, skill = 125, yellow = 125, gray = 145, count = 2, reagents = "3577:1,3486:1" }
@@ -1095,8 +1098,8 @@ Recipes[21940] = { item = 17716, profession = 202, skill = 190, yellow = 190, gr
 Recipes[21943] = { item = 17721, profession = 165, skill = 165, yellow = 185, gray = 205, reagents = "4234:8,7067:4,4291:1", recipeItem = 17722 }
 Recipes[21945] = { item = 17723, profession = 197, skill = 155, yellow = 165, gray = 175, reagents = "4305:5,2605:4,4291:1", recipeItem = 17724 }
 Recipes[22331] = { item = 8170, profession = 165, skill = 225, yellow = 225, gray = 225, reagents = "4304:6" }
-Recipes[22430] = { item = 17967, profession = 171, yellow = 315, gray = 330, reagents = "15410:1" }
-Recipes[22434] = { item = 17968, profession = 333, yellow = 320, gray = 310, reagents = "17967:1,16204:2,16203:2" }
+Recipes[22430] = { item = 17967, profession = 171, yellow = 315, gray = 330, reagents = "15410:1", isUnavailable = true }
+Recipes[22434] = { item = 17968, profession = 333, yellow = 320, gray = 310, reagents = "17967:1,16204:2,16203:2", isUnavailable = true }
 Recipes[22480] = { item = 18045, profession = 185, skill = 225, yellow = 265, gray = 305, reagents = "12208:1,3713:1", recipeItem = 18046 }
 Recipes[22704] = { item = 18232, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "12359:12,8170:4,7191:1,7067:2,7068:1", recipeItem = 18235 }
 Recipes[22711] = { item = 18238, profession = 165, skill = 175, yellow = 185, gray = 205, reagents = "4304:6,7428:8,7971:2,4236:2,1210:4,8343:1", recipeItem = 18239 }
@@ -1111,8 +1114,8 @@ Recipes[22793] = { item = 18283, profession = 202, skill = 300, yellow = 320, gr
 Recipes[22795] = { item = 18282, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "17010:4,17011:2,12360:6,16006:2,16000:2", recipeItem = 18292, recipeItemBound = true }
 Recipes[22797] = { item = 18168, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "12360:6,16006:2,7082:8,12803:12,7076:8", recipeItem = 18291, recipeItemBound = true }
 Recipes[22808] = { item = 18294, profession = 171, skill = 215, yellow = 230, gray = 270, reagents = "7972:1,8831:2,8925:1" }
-Recipes[22813] = { item = 18258, profession = 197, skill = 285, yellow = 285, gray = 295, reagents = "14048:2,8170:4,18240:1,14341:1" }
-Recipes[22815] = { item = 18258, profession = 165, skill = 285, yellow = 285, gray = 295, reagents = "8170:4,14048:2,18240:1,14341:1" }
+Recipes[22813] = { item = 18258, profession = 197, skill = 285, yellow = 285, gray = 295, reagents = "14048:2,8170:4,18240:1,14341:1", isUnavailable = true }
+Recipes[22815] = { item = 18258, profession = 165, skill = 285, yellow = 285, gray = 295, reagents = "8170:4,14048:2,18240:1,14341:1", source = "seen" }
 Recipes[22866] = { item = 18405, profession = 197, skill = 295, yellow = 310, gray = 340, reagents = "14048:16,9210:8,14342:8,7080:10,7078:10,14344:4,14341:6,249431:10", recipeItem = 18414 }
 Recipes[22867] = { item = 18407, profession = 197, skill = 280, yellow = 295, gray = 325, reagents = "14048:12,14256:20,12662:6,12808:8,14341:2", recipeItem = 18415, recipeItemBound = true }
 Recipes[22868] = { item = 18408, profession = 197, skill = 280, yellow = 295, gray = 325, reagents = "14048:12,7078:10,7910:2,14341:2", recipeItem = 18416, recipeItemBound = true }
@@ -1142,8 +1145,8 @@ Recipes[23096] = { item = 18645, profession = 202, skill = 265, yellow = 275, gr
 Recipes[23129] = { item = 18660, profession = 202, skill = 260, yellow = 260, gray = 270, reagents = "10561:1,15994:2,10558:1,10560:1,3864:1", recipeItem = 18661 }
 Recipes[23190] = { item = 18662, profession = 165, skill = 125, yellow = 125, gray = 135, reagents = "4234:2,2321:1", recipeItem = 18731 }
 Recipes[23399] = { item = 18948, profession = 165, skill = 130, yellow = 155, gray = 175, reagents = "4234:8,4236:2,5498:4,4461:1,5637:4", recipeItem = 18949 }
-Recipes[23486] = { item = 18984, profession = 202, skill = 260, yellow = 285, gray = 305, reagents = "3860:10,18631:1,7077:4,7910:2,10586:1" }
-Recipes[23489] = { item = 18986, profession = 202, skill = 260, yellow = 285, gray = 305, reagents = "3860:12,18631:2,7075:4,7079:2,7909:4,9060:1" }
+Recipes[23486] = { item = 18984, profession = 202, skill = 260, yellow = 285, gray = 305, reagents = "3860:10,18631:1,7077:4,7910:2,10586:1", source = "seen" }
+Recipes[23489] = { item = 18986, profession = 202, skill = 260, yellow = 285, gray = 305, reagents = "3860:12,18631:2,7075:4,7079:2,7909:4,9060:1", source = "seen" }
 Recipes[23507] = { item = 19026, profession = 202, skill = 250, yellow = 250, gray = 270, count = 4, reagents = "15992:2,14047:2,8150:1", recipeItem = 19027, recipeItemBound = true }
 Recipes[23628] = { item = 19043, profession = 165, skill = 265, yellow = 285, gray = 305, reagents = "8170:12,7076:3,12803:3,14341:1", recipeItem = 19202, recipeItemBound = true }
 Recipes[23629] = { item = 19048, profession = 165, skill = 295, yellow = 300, gray = 320, reagents = "8170:20,7076:6,12803:6,14341:1", recipeItem = 19204, recipeItemBound = true }
@@ -1191,7 +1194,7 @@ Recipes[24138] = { item = 19692, profession = 164, skill = 300, yellow = 320, gr
 Recipes[24139] = { item = 19693, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12359:20,19774:14,12799:2", recipeItem = 19779, recipeItemBound = true }
 Recipes[24140] = { item = 19694, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12359:18,19774:12,12799:2", recipeItem = 19780, recipeItemBound = true }
 Recipes[24141] = { item = 19695, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12359:16,19774:10,12799:1", recipeItem = 19781, recipeItemBound = true }
-Recipes[24266] = { item = 19931, profession = 171, skill = 300, yellow = 315, gray = 330, count = 3, reagents = "12938:1,19943:1,12804:6,13468:1" }
+Recipes[24266] = { item = 19931, profession = 171, skill = 300, yellow = 315, gray = 330, count = 3, reagents = "12938:1,19943:1,12804:6,13468:1", isUnavailable = true }
 Recipes[24356] = { item = 19999, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "19726:4,19774:5,16006:2,12804:8,12810:4", recipeItem = 20000, recipeItemBound = true }
 Recipes[24357] = { item = 19998, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "19726:5,19774:5,16006:1,12804:8,12810:4", recipeItem = 20001, recipeItemBound = true }
 Recipes[24365] = { item = 20007, profession = 171, skill = 275, yellow = 290, gray = 330, reagents = "13463:1,13466:2,8925:1", recipeItem = 20011, recipeItemBound = true }
@@ -1202,14 +1205,14 @@ Recipes[24399] = { item = 20039, profession = 164, skill = 300, yellow = 320, gr
 Recipes[24418] = { item = 20074, profession = 185, skill = 150, yellow = 160, gray = 200, reagents = "3667:2,3713:1", recipeItem = 20075 }
 Recipes[24654] = { item = 20295, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:28,15415:36,15407:2,14341:2" }
 Recipes[24655] = { item = 20296, profession = 165, skill = 255, yellow = 275, gray = 295, reagents = "8170:20,15412:30,15407:1,14341:2" }
-Recipes[24703] = { item = 20380, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6" }
-Recipes[24801] = { item = 20452, profession = 185, skill = 285, yellow = 325, gray = 365, reagents = "20424:1,3713:1" }
-Recipes[24846] = { item = 20481, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20500:1,20498:20,7078:2" }
-Recipes[24847] = { item = 20480, profession = 165, skill = 300, yellow = 305, gray = 325, reagents = "20500:2,20498:30,7078:2,15407:1" }
-Recipes[24848] = { item = 20479, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20500:3,20498:40,7078:2,15407:2" }
-Recipes[24849] = { item = 20476, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:1,20498:20,18512:2" }
-Recipes[24850] = { item = 20477, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:2,20498:30,18512:2,15407:1" }
-Recipes[24851] = { item = 20478, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:3,20498:40,18512:2,15407:2" }
+Recipes[24703] = { item = 20380, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6", isUnavailable = true }
+Recipes[24801] = { item = 20452, profession = 185, skill = 285, yellow = 325, gray = 365, reagents = "20424:1,3713:1", source = "quest" }
+Recipes[24846] = { item = 20481, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20500:1,20498:20,7078:2", isUnavailable = true }
+Recipes[24847] = { item = 20480, profession = 165, skill = 300, yellow = 305, gray = 325, reagents = "20500:2,20498:30,7078:2,15407:1", isUnavailable = true }
+Recipes[24848] = { item = 20479, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20500:3,20498:40,7078:2,15407:2", isUnavailable = true }
+Recipes[24849] = { item = 20476, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:1,20498:20,18512:2", isUnavailable = true }
+Recipes[24850] = { item = 20477, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:2,20498:30,18512:2,15407:1", isUnavailable = true }
+Recipes[24851] = { item = 20478, profession = 165, skill = 300, yellow = 310, gray = 330, reagents = "20501:3,20498:40,18512:2,15407:2", isUnavailable = true }
 Recipes[24901] = { item = 20538, profession = 197, skill = 285, yellow = 300, gray = 330, reagents = "14048:6,20520:8,14256:6,14227:2", recipeItem = 20546 }
 Recipes[24902] = { item = 20539, profession = 197, skill = 285, yellow = 300, gray = 330, reagents = "14048:2,20520:6,14256:2,12810:2,14227:2", recipeItem = 20548 }
 Recipes[24903] = { item = 20537, profession = 197, skill = 285, yellow = 300, gray = 330, reagents = "14048:4,20520:6,14256:4,12810:2,14227:2", recipeItem = 20547 }
@@ -1240,32 +1243,32 @@ Recipes[25347] = { item = 20844, profession = 40, yellow = 300, gray = 350, reag
 Recipes[25659] = { item = 21023, profession = 185, skill = 300, yellow = 325, gray = 365, count = 5, reagents = "2692:1,9061:1,8150:1,21024:1", recipeItem = 21025 }
 Recipes[25704] = { item = 21072, profession = 185, skill = 80, yellow = 120, gray = 160, reagents = "21071:1,2678:1", recipeItem = 21099 }
 Recipes[25954] = { item = 21217, profession = 185, skill = 175, yellow = 215, gray = 255, reagents = "21153:1,2692:1", recipeItem = 21219 }
-Recipes[26011] = { item = 21277, profession = 202, yellow = 320, gray = 340, reagents = "15407:1,15994:4,7079:2,18631:2,10558:1" }
+Recipes[26011] = { item = 21277, profession = 202, yellow = 320, gray = 340, reagents = "15407:1,15994:4,7079:2,18631:2,10558:1", source = "quest" }
 Recipes[26085] = { item = 21340, profession = 197, skill = 215, yellow = 230, gray = 260, reagents = "14048:6,8170:4,7972:2,14341:1", recipeItem = 21358 }
-Recipes[26086] = { item = 21341, profession = 197, yellow = 260, gray = 290, reagents = "14256:12,12810:6,20520:2,14227:4" }
+Recipes[26086] = { item = 21341, profession = 197, yellow = 260, gray = 290, reagents = "14256:12,12810:6,20520:2,14227:4", source = "seen" }
 Recipes[26087] = { item = 21342, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14256:20,17012:16,19726:8,7078:4,14227:4", recipeItem = 21371 }
 Recipes[26277] = { item = 21546, profession = 171, skill = 250, yellow = 265, gray = 305, reagents = "6371:3,4625:3,8925:1", recipeItem = 21547 }
 Recipes[26279] = { item = 21278, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "12810:6,7080:4,7082:4,15407:2,14227:2", recipeItem = 21548 }
 Recipes[26403] = { item = 21154, profession = 197, skill = 205, yellow = 220, gray = 250, reagents = "14048:4,4625:2,2604:2,14341:1", recipeItem = 21722, recipeItemBound = true }
 Recipes[26407] = { item = 21542, profession = 197, skill = 205, yellow = 220, gray = 250, reagents = "14048:4,4625:2,2604:2,14341:1", recipeItem = 21723, recipeItemBound = true }
-Recipes[26416] = { item = 21558, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21724, recipeItemBound = true }
-Recipes[26417] = { item = 21559, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21725, recipeItemBound = true }
-Recipes[26418] = { item = 21557, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21726, recipeItemBound = true }
-Recipes[26420] = { item = 21589, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21727, recipeItemBound = true }
-Recipes[26421] = { item = 21590, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21728, recipeItemBound = true }
-Recipes[26422] = { item = 21592, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21729, recipeItemBound = true }
-Recipes[26423] = { item = 21571, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21730, recipeItemBound = true }
-Recipes[26424] = { item = 21574, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21731, recipeItemBound = true }
-Recipes[26425] = { item = 21576, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21732, recipeItemBound = true }
-Recipes[26426] = { item = 21714, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21733, recipeItemBound = true }
-Recipes[26427] = { item = 21716, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21734, recipeItemBound = true }
-Recipes[26428] = { item = 21718, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21735, recipeItemBound = true }
+Recipes[26416] = { item = 21558, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21724, recipeItemBound = true, isUnavailable = true }
+Recipes[26417] = { item = 21559, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21725, recipeItemBound = true, isUnavailable = true }
+Recipes[26418] = { item = 21557, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", recipeItem = 21726, recipeItemBound = true, isUnavailable = true }
+Recipes[26420] = { item = 21589, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21727, recipeItemBound = true, isUnavailable = true }
+Recipes[26421] = { item = 21590, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21728, recipeItemBound = true, isUnavailable = true }
+Recipes[26422] = { item = 21592, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", recipeItem = 21729, recipeItemBound = true, isUnavailable = true }
+Recipes[26423] = { item = 21571, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21730, recipeItemBound = true, isUnavailable = true }
+Recipes[26424] = { item = 21574, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21731, recipeItemBound = true, isUnavailable = true }
+Recipes[26425] = { item = 21576, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", recipeItem = 21732, recipeItemBound = true, isUnavailable = true }
+Recipes[26426] = { item = 21714, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21733, recipeItemBound = true, isUnavailable = true }
+Recipes[26427] = { item = 21716, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21734, recipeItemBound = true, isUnavailable = true }
+Recipes[26428] = { item = 21718, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", recipeItem = 21735, recipeItemBound = true, isUnavailable = true }
 Recipes[26442] = { item = 21569, profession = 202, skill = 225, yellow = 245, gray = 265, reagents = "9060:2,9061:2,10560:2,10561:1", recipeItem = 21738, recipeItemBound = true }
 Recipes[26443] = { item = 21570, profession = 202, skill = 275, yellow = 295, gray = 315, reagents = "9060:3,9061:3,18631:1,10561:1", recipeItem = 21737, recipeItemBound = true }
-Recipes[27585] = { item = 22197, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22202:14,12655:4,7076:2" }
+Recipes[27585] = { item = 22197, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22202:14,12655:4,7076:2", isUnavailable = true }
 Recipes[27586] = { item = 22198, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12655:8,7076:4", recipeItem = 22219, recipeItemBound = true }
 Recipes[27587] = { item = 22196, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22203:18,22202:40,12655:12,7076:10,12364:4", recipeItem = 22222 }
-Recipes[27588] = { item = 22195, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22202:14,12810:4" }
+Recipes[27588] = { item = 22195, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22202:14,12810:4", isUnavailable = true }
 Recipes[27589] = { item = 22194, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12810:8,13512:1", recipeItem = 22220 }
 Recipes[27590] = { item = 22191, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22203:15,22202:36,12810:12,12809:10,12800:4", recipeItem = 22221, recipeItemBound = true }
 Recipes[27658] = { item = 22246, profession = 197, skill = 190, yellow = 205, gray = 235, reagents = "4339:4,11137:4,8343:2", recipeItem = 22307 }
@@ -1277,44 +1280,44 @@ Recipes[27829] = { item = 22385, profession = 164, skill = 300, yellow = 320, gr
 Recipes[27830] = { item = 22384, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:15,11371:10,12808:20,20520:20,15417:10,12753:2", recipeItem = 22390 }
 Recipes[27832] = { item = 22383, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:12,20725:2,13512:2,12810:4", recipeItem = 22389 }
 Recipes[27837] = { profession = 333, skill = 290, yellow = 310, gray = 350, reagents = "14344:10,16203:6,16204:14,7082:4", recipeItem = 22392, recipeItemBound = true }
-Recipes[28205] = { item = 22654, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:5,14048:4,7080:4,14227:4" }
-Recipes[28207] = { item = 22652, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:7,14048:8,7080:6,14227:8" }
-Recipes[28208] = { item = 22658, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:5,14048:4,7080:2,14227:4" }
-Recipes[28209] = { item = 22655, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:4,14048:2,7080:2,14227:4" }
+Recipes[28205] = { item = 22654, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:5,14048:4,7080:4,14227:4", isUnavailable = true }
+Recipes[28207] = { item = 22652, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:7,14048:8,7080:6,14227:8", isUnavailable = true }
+Recipes[28208] = { item = 22658, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:5,14048:4,7080:2,14227:4", isUnavailable = true }
+Recipes[28209] = { item = 22655, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "22682:4,14048:2,7080:2,14227:4", isUnavailable = true }
 Recipes[28210] = { item = 22660, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "19726:1,14342:2,12803:4,14227:4", recipeItem = 22683, recipeItemBound = true }
-Recipes[28219] = { item = 22661, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,12810:16,7080:2,15407:4,14227:4" }
-Recipes[28220] = { item = 22662, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,12810:12,7080:2,15407:3,14227:4" }
-Recipes[28221] = { item = 22663, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,12810:12,7080:2,15407:2,14227:4" }
-Recipes[28222] = { item = 22664, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,15408:24,7080:2,15407:4,14227:4" }
-Recipes[28223] = { item = 22666, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,15408:16,7080:2,15407:3,14227:4" }
-Recipes[28224] = { item = 22665, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,15408:16,7080:2,15407:2,14227:4" }
-Recipes[28242] = { item = 22669, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,12359:16,12360:2,7080:4", recipeItem = 22703, recipeItemBound = true }
-Recipes[28243] = { item = 22670, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,12359:12,12360:2,7080:2", recipeItem = 22704, recipeItemBound = true }
-Recipes[28244] = { item = 22671, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,12359:12,12360:2,7080:2", recipeItem = 22705, recipeItemBound = true }
+Recipes[28219] = { item = 22661, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,12810:16,7080:2,15407:4,14227:4", isUnavailable = true }
+Recipes[28220] = { item = 22662, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,12810:12,7080:2,15407:3,14227:4", isUnavailable = true }
+Recipes[28221] = { item = 22663, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,12810:12,7080:2,15407:2,14227:4", isUnavailable = true }
+Recipes[28222] = { item = 22664, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,15408:24,7080:2,15407:4,14227:4", isUnavailable = true }
+Recipes[28223] = { item = 22666, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,15408:16,7080:2,15407:3,14227:4", isUnavailable = true }
+Recipes[28224] = { item = 22665, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,15408:16,7080:2,15407:2,14227:4", isUnavailable = true }
+Recipes[28242] = { item = 22669, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:7,12359:16,12360:2,7080:4", recipeItem = 22703, recipeItemBound = true, isUnavailable = true }
+Recipes[28243] = { item = 22670, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:5,12359:12,12360:2,7080:2", recipeItem = 22704, recipeItemBound = true, isUnavailable = true }
+Recipes[28244] = { item = 22671, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "22682:4,12359:12,12360:2,7080:2", recipeItem = 22705, recipeItemBound = true, isUnavailable = true }
 Recipes[28327] = { item = 22728, profession = 202, skill = 275, yellow = 295, gray = 315, reagents = "15994:2,10561:1,10558:1", recipeItem = 22729, recipeItemBound = true }
-Recipes[28461] = { item = 22762, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:12,19726:2,12360:2,12803:2" }
-Recipes[28462] = { item = 22763, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:8,19726:1,12803:2" }
-Recipes[28463] = { item = 22764, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:6,12803:2" }
-Recipes[28472] = { item = 22759, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:12,19726:2,12803:2,15407:2" }
-Recipes[28473] = { item = 22760, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:6,18512:2,12803:2,15407:2" }
-Recipes[28474] = { item = 22761, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:4,12803:2,15407:1" }
+Recipes[28461] = { item = 22762, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:12,19726:2,12360:2,12803:2", isUnavailable = true }
+Recipes[28462] = { item = 22763, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:8,19726:1,12803:2", isUnavailable = true }
+Recipes[28463] = { item = 22764, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12655:6,12803:2", isUnavailable = true }
+Recipes[28472] = { item = 22759, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:12,19726:2,12803:2,15407:2", isUnavailable = true }
+Recipes[28473] = { item = 22760, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:6,18512:2,12803:2,15407:2", isUnavailable = true }
+Recipes[28474] = { item = 22761, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "12810:4,12803:2,15407:1", isUnavailable = true }
 Recipes[28480] = { item = 22756, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:4,19726:2,12803:2,14227:2", recipeItem = 22774, recipeItemBound = true }
 Recipes[28481] = { item = 22757, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:4,14342:2,12803:2,14227:2", recipeItem = 22773, recipeItemBound = true }
 Recipes[28482] = { item = 22758, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:2,12803:4,14227:2", recipeItem = 22772, recipeItemBound = true }
-Recipes[30021] = { item = 23684, profession = 129, skill = 300, yellow = 300, gray = 360, count = 4, reagents = "23567:1,14047:10" }
-Recipes[44950] = { item = 34087, profession = 197, skill = 250, yellow = 250, gray = 255, reagents = "14048:4,2997:1,2605:2,14341:1", name = "Green Winter Clothes", recipeItem = 34261, recipeItemBound = true }
-Recipes[44953] = { item = 34086, profession = 165, skill = 285, reagents = "2840:1,2997:1,8170:4,14341:1", name = "Winter Boots", recipeItem = 34262, recipeItemBound = true }
-Recipes[44958] = { item = 34085, profession = 197, skill = 250, yellow = 250, gray = 255, reagents = "14048:4,2997:1,2604:2,14341:1", name = "Red Winter Clothes", recipeItem = 34319, recipeItemBound = true }
-Recipes[424641] = { item = 210147, profession = 202, skill = 135, yellow = 135, gray = 145, reagents = "4382:1,4375:2,4234:1", name = "Shredder Autosalvage Unit", recipeItem = 210178 }
+Recipes[30021] = { item = 23684, profession = 129, skill = 300, yellow = 300, gray = 360, count = 4, reagents = "23567:1,14047:10", isUnavailable = true }
+Recipes[44950] = { item = 34087, profession = 197, skill = 250, yellow = 250, gray = 255, reagents = "14048:4,2997:1,2605:2,14341:1", name = "Green Winter Clothes", recipeItem = 34261, recipeItemBound = true, isUnavailable = true }
+Recipes[44953] = { item = 34086, profession = 165, skill = 285, reagents = "2840:1,2997:1,8170:4,14341:1", name = "Winter Boots", recipeItem = 34262, recipeItemBound = true, isUnavailable = true }
+Recipes[44958] = { item = 34085, profession = 197, skill = 250, yellow = 250, gray = 255, reagents = "14048:4,2997:1,2604:2,14341:1", name = "Red Winter Clothes", recipeItem = 34319, recipeItemBound = true, isUnavailable = true }
+Recipes[424641] = { item = 210147, profession = 202, skill = 135, yellow = 135, gray = 145, reagents = "4382:1,4375:2,4234:1", name = "Shredder Autosalvage Unit", recipeItem = 210178, isUnavailable = true }
 Recipes[426607] = { item = 210708, profession = 171, skill = 90, yellow = 90, gray = 110, reagents = "3820:5,3372:1,3369:5,11083:1", recipeItem = 210709 }
 Recipes[427061] = { item = 210773, profession = 164, skill = 150, yellow = 140, gray = 160, reagents = "2841:20,1206:2,1705:2,5500:2,2842:4", recipeItem = 210779, recipeItemBound = true }
 Recipes[428424] = { item = 210781, profession = 197, skill = 125, yellow = 125, gray = 150, reagents = "2997:6,814:2,2321:2", recipeItem = 211247, recipeItemBound = true }
-Recipes[429348] = { item = 210794, profession = 164, yellow = 175, gray = 205, reagents = "2870:1,211422:1" }
-Recipes[429351] = { item = 210795, profession = 197, yellow = 150, gray = 185, reagents = "211422:1,4320:1" }
-Recipes[429354] = { item = 211423, profession = 165, yellow = 160, gray = 185, reagents = "211422:1,4253:1" }
-Recipes[429869] = { item = 211502, profession = 165, yellow = 160, gray = 185, reagents = "211422:1,4253:1" }
-Recipes[430397] = { item = 211845, profession = 164, yellow = 100, gray = 120, reagents = "2863:1,10938:1" }
-Recipes[430409] = { item = 211848, profession = 333, yellow = 100, gray = 120, reagents = "3372:1,10939:1,10940:5" }
+Recipes[429348] = { item = 210794, profession = 164, yellow = 175, gray = 205, reagents = "2870:1,211422:1", isUnavailable = true }
+Recipes[429351] = { item = 210795, profession = 197, yellow = 150, gray = 185, reagents = "211422:1,4320:1", isUnavailable = true }
+Recipes[429354] = { item = 211423, profession = 165, yellow = 160, gray = 185, reagents = "211422:1,4253:1", isUnavailable = true }
+Recipes[429869] = { item = 211502, profession = 165, yellow = 160, gray = 185, reagents = "211422:1,4253:1", isUnavailable = true }
+Recipes[430397] = { item = 211845, profession = 164, yellow = 100, gray = 120, reagents = "2863:1,10938:1", isUnavailable = true }
+Recipes[430409] = { item = 211848, profession = 333, yellow = 100, gray = 120, reagents = "3372:1,10939:1,10940:5", isUnavailable = true }
 Recipes[431362] = { item = 211427, profession = 202, skill = 205, yellow = 205, gray = 215, reagents = "1210:4,9262:1,16583:1", name = "Soul Vessel", recipeItem = 212230, recipeItemBound = true }
 Recipes[435481] = { profession = 333, skill = 225, yellow = 200, gray = 235, reagents = "11174:4,5637:2,11177:2", recipeItem = 215129, recipeItemBound = true }
 Recipes[435610] = { item = 215111, profession = 197, skill = 225, yellow = 225, gray = 235, reagents = "213379:5,213369:1,213372:1,11137:10,4339:10", recipeItem = 215149, recipeItemBound = true }
@@ -1332,68 +1335,68 @@ Recipes[435951] = { item = 215381, profession = 165, skill = 225, yellow = 225, 
 Recipes[435953] = { item = 215382, profession = 165, skill = 225, yellow = 225, gray = 235, reagents = "213376:1,8172:5,213369:5,213372:1", recipeItem = 215424, recipeItemBound = true }
 Recipes[435956] = { item = 213383, profession = 202, skill = 200, yellow = 200, gray = 220, reagents = "6037:1,213381:5", name = "Polished Truesilver Gears", recipeItem = 215429, recipeItemBound = true }
 Recipes[435958] = { item = 213390, profession = 202, skill = 225, yellow = 225, gray = 240, reagents = "213376:3,213383:5,213369:2,10561:2,4389:2,3860:15", name = "Whirling Truesilver Gearwall", recipeItem = 215153, recipeItemBound = true }
-Recipes[435960] = { item = 215115, profession = 202, skill = 225, yellow = 225, gray = 235, reagents = "213383:3,213379:3,213369:1,3577:10", recipeItem = 215156, recipeItemBound = true }
+Recipes[435960] = { item = 215115, profession = 202, skill = 225, yellow = 225, gray = 235, reagents = "213383:3,213379:3,213369:1,3577:10", recipeItem = 215156, recipeItemBound = true, isUnavailable = true }
 Recipes[435964] = { item = 215127, profession = 202, skill = 225, yellow = 225, gray = 235, count = 2, reagents = "10505:1,215430:1,3860:2", name = "High-Yield Radiation Bomb", recipeItem = 215431, recipeItemBound = true }
 Recipes[435966] = { item = 215168, profession = 202, skill = 225, yellow = 225, gray = 235, count = 2, reagents = "10505:2,215430:1,3860:2", name = "Ez-Thro Radiation Bomb", recipeItem = 215432, recipeItemBound = true }
 Recipes[435969] = { item = 213372, profession = 171, skill = 200, yellow = 200, gray = 220, reagents = "3372:1,213371:5", recipeItem = 215433, recipeItemBound = true }
 Recipes[435971] = { item = 215162, profession = 171, skill = 225, yellow = 225, gray = 235, count = 5, reagents = "213371:1,2456:1,215430:3,8925:5", recipeItem = 215163, recipeItemBound = true }
-Recipes[439085] = { item = 217245, profession = 197, skill = 205, yellow = 220, gray = 250, reagents = "4305:8,7068:4,3827:2,2604:4,4291:1", recipeItem = 217244 }
-Recipes[439086] = { item = 217246, profession = 197, yellow = 220, gray = 250, reagents = "4339:2,4291:3" }
-Recipes[439088] = { item = 217247, profession = 197, yellow = 220, gray = 250, reagents = "4339:2,4291:3" }
-Recipes[439091] = { item = 217248, profession = 197, skill = 195, yellow = 215, gray = 245, reagents = "4305:5,7067:4,4234:4,7071:1,4291:2", recipeItem = 217249 }
-Recipes[439093] = { item = 217250, profession = 197, skill = 190, yellow = 210, gray = 240, reagents = "4305:5,6371:2,2604:2,4291:2", recipeItem = 217251 }
-Recipes[439094] = { item = 217252, profession = 197, yellow = 205, gray = 235, reagents = "4305:4,3827:1,4291:1" }
-Recipes[439097] = { item = 217253, profession = 197, skill = 175, yellow = 195, gray = 225, reagents = "4305:4,4291:1,4337:2", recipeItem = 217254 }
-Recipes[439098] = { item = 217255, profession = 197, yellow = 195, gray = 225, reagents = "4305:4,7071:1,2604:2,4291:1" }
-Recipes[439100] = { item = 217256, profession = 197, yellow = 190, gray = 220, reagents = "4305:3,7067:1,2321:2" }
-Recipes[439102] = { item = 217257, profession = 197, skill = 165, yellow = 185, gray = 215, reagents = "4305:3,2321:2,4337:2", recipeItem = 217258 }
-Recipes[439105] = { item = 217259, profession = 165, skill = 220, yellow = 240, gray = 260, reagents = "4304:8,8151:6,8343:1", recipeItem = 217260 }
-Recipes[439108] = { item = 217261, profession = 165, skill = 215, yellow = 235, gray = 255, reagents = "4304:10,8151:4,8343:1", recipeItem = 217262 }
-Recipes[439110] = { item = 217263, profession = 165, skill = 195, yellow = 215, gray = 235, reagents = "4234:6,4236:2,4291:1", recipeItem = 217264 }
-Recipes[439112] = { item = 217265, profession = 165, skill = 170, yellow = 190, gray = 210, reagents = "4236:2,4234:4,2321:1,7071:1", recipeItem = 217266 }
-Recipes[439114] = { item = 217267, profession = 165, yellow = 180, gray = 200, reagents = "4234:12,4305:2,2321:2" }
-Recipes[439116] = { item = 217268, profession = 165, yellow = 230, gray = 250, reagents = "4304:6,8167:12,8343:1" }
-Recipes[439118] = { item = 217270, profession = 165, skill = 205, yellow = 225, gray = 245, reagents = "4304:6,8167:8,8343:1", recipeItem = 217271 }
-Recipes[439120] = { item = 217273, profession = 164, skill = 205, yellow = 225, gray = 245, reagents = "3859:10,3577:4,3486:4,3864:1", recipeItem = 217274 }
-Recipes[439122] = { item = 217275, profession = 164, skill = 200, yellow = 225, gray = 250, reagents = "3859:10,3577:4,3486:4,3864:1", recipeItem = 217276 }
-Recipes[439124] = { item = 217277, profession = 164, skill = 195, yellow = 220, gray = 245, reagents = "3859:12,3577:2,3486:4,1529:2", recipeItem = 217278 }
-Recipes[439126] = { item = 217279, profession = 164, skill = 190, yellow = 215, gray = 240, reagents = "3859:8,3577:2,3486:2", recipeItem = 217280 }
-Recipes[439128] = { item = 217281, profession = 164, skill = 180, yellow = 205, gray = 230, reagents = "3859:8,3466:2,3486:2,1705:3,4234:3", recipeItem = 217282 }
-Recipes[439130] = { item = 217283, profession = 164, skill = 175, yellow = 200, gray = 225, reagents = "3859:6,3577:2,3486:1", recipeItem = 217284 }
-Recipes[439132] = { item = 217285, profession = 164, skill = 170, yellow = 195, gray = 220, reagents = "3575:10,3577:2,3486:1", recipeItem = 217286 }
-Recipes[439134] = { item = 217287, profession = 333, yellow = 195, gray = 235, reagents = "11291:1,11135:1,11137:1" }
-Recipes[439156] = { item = 217308, profession = 333, skill = 225, yellow = 225, gray = 230, reagents = "11137:5", recipeItem = 215141, recipeItemBound = true }
+Recipes[439085] = { item = 217245, profession = 197, skill = 205, yellow = 220, gray = 250, reagents = "4305:8,7068:4,3827:2,2604:4,4291:1", recipeItem = 217244, isUnavailable = true }
+Recipes[439086] = { item = 217246, profession = 197, yellow = 220, gray = 250, reagents = "4339:2,4291:3", isUnavailable = true }
+Recipes[439088] = { item = 217247, profession = 197, yellow = 220, gray = 250, reagents = "4339:2,4291:3", isUnavailable = true }
+Recipes[439091] = { item = 217248, profession = 197, skill = 195, yellow = 215, gray = 245, reagents = "4305:5,7067:4,4234:4,7071:1,4291:2", recipeItem = 217249, isUnavailable = true }
+Recipes[439093] = { item = 217250, profession = 197, skill = 190, yellow = 210, gray = 240, reagents = "4305:5,6371:2,2604:2,4291:2", recipeItem = 217251, isUnavailable = true }
+Recipes[439094] = { item = 217252, profession = 197, yellow = 205, gray = 235, reagents = "4305:4,3827:1,4291:1", isUnavailable = true }
+Recipes[439097] = { item = 217253, profession = 197, skill = 175, yellow = 195, gray = 225, reagents = "4305:4,4291:1,4337:2", recipeItem = 217254, isUnavailable = true }
+Recipes[439098] = { item = 217255, profession = 197, yellow = 195, gray = 225, reagents = "4305:4,7071:1,2604:2,4291:1", isUnavailable = true }
+Recipes[439100] = { item = 217256, profession = 197, yellow = 190, gray = 220, reagents = "4305:3,7067:1,2321:2", isUnavailable = true }
+Recipes[439102] = { item = 217257, profession = 197, skill = 165, yellow = 185, gray = 215, reagents = "4305:3,2321:2,4337:2", recipeItem = 217258, isUnavailable = true }
+Recipes[439105] = { item = 217259, profession = 165, skill = 220, yellow = 240, gray = 260, reagents = "4304:8,8151:6,8343:1", recipeItem = 217260, isUnavailable = true }
+Recipes[439108] = { item = 217261, profession = 165, skill = 215, yellow = 235, gray = 255, reagents = "4304:10,8151:4,8343:1", recipeItem = 217262, isUnavailable = true }
+Recipes[439110] = { item = 217263, profession = 165, skill = 195, yellow = 215, gray = 235, reagents = "4234:6,4236:2,4291:1", recipeItem = 217264, isUnavailable = true }
+Recipes[439112] = { item = 217265, profession = 165, skill = 170, yellow = 190, gray = 210, reagents = "4236:2,4234:4,2321:1,7071:1", recipeItem = 217266, isUnavailable = true }
+Recipes[439114] = { item = 217267, profession = 165, yellow = 180, gray = 200, reagents = "4234:12,4305:2,2321:2", isUnavailable = true }
+Recipes[439116] = { item = 217268, profession = 165, yellow = 230, gray = 250, reagents = "4304:6,8167:12,8343:1", isUnavailable = true }
+Recipes[439118] = { item = 217270, profession = 165, skill = 205, yellow = 225, gray = 245, reagents = "4304:6,8167:8,8343:1", recipeItem = 217271, isUnavailable = true }
+Recipes[439120] = { item = 217273, profession = 164, skill = 205, yellow = 225, gray = 245, reagents = "3859:10,3577:4,3486:4,3864:1", recipeItem = 217274, isUnavailable = true }
+Recipes[439122] = { item = 217275, profession = 164, skill = 200, yellow = 225, gray = 250, reagents = "3859:10,3577:4,3486:4,3864:1", recipeItem = 217276, isUnavailable = true }
+Recipes[439124] = { item = 217277, profession = 164, skill = 195, yellow = 220, gray = 245, reagents = "3859:12,3577:2,3486:4,1529:2", recipeItem = 217278, isUnavailable = true }
+Recipes[439126] = { item = 217279, profession = 164, skill = 190, yellow = 215, gray = 240, reagents = "3859:8,3577:2,3486:2", recipeItem = 217280, isUnavailable = true }
+Recipes[439128] = { item = 217281, profession = 164, skill = 180, yellow = 205, gray = 230, reagents = "3859:8,3466:2,3486:2,1705:3,4234:3", recipeItem = 217282, isUnavailable = true }
+Recipes[439130] = { item = 217283, profession = 164, skill = 175, yellow = 200, gray = 225, reagents = "3859:6,3577:2,3486:1", recipeItem = 217284, isUnavailable = true }
+Recipes[439132] = { item = 217285, profession = 164, skill = 170, yellow = 195, gray = 220, reagents = "3575:10,3577:2,3486:1", recipeItem = 217286, isUnavailable = true }
+Recipes[439134] = { item = 217287, profession = 333, yellow = 195, gray = 235, reagents = "11291:1,11135:1,11137:1", isUnavailable = true }
+Recipes[439156] = { item = 217308, profession = 333, skill = 225, yellow = 225, gray = 230, reagents = "11137:5", recipeItem = 215141, recipeItemBound = true, isUnavailable = true }
 Recipes[439500] = { item = 217345, profession = 40, yellow = 300, gray = 350, reagents = "8923:4,8925:1" }
 Recipes[439503] = { item = 217347, profession = 40, yellow = 300, gray = 350, reagents = "8924:7,8925:1" }
 Recipes[439505] = { item = 217346, profession = 40, yellow = 300, gray = 350, reagents = "8924:3,8925:1,8923:1" }
-Recipes[439960] = { item = 217398, profession = 171, skill = 190, yellow = 210, gray = 215, reagents = "3356:1,3821:1,8925:1", name = "Lesser Arcane Elixir", recipeItem = 217399, recipeItemBound = true }
-Recipes[446179] = { item = 220738, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1" }
-Recipes[446183] = { item = 220747, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15423:8,8170:4" }
-Recipes[446185] = { item = 220742, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15416:8,8170:8" }
-Recipes[446186] = { item = 220743, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15416:4,8170:10" }
-Recipes[446188] = { item = 220740, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1" }
-Recipes[446189] = { item = 220748, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,7080:1,8170:12" }
-Recipes[446190] = { item = 220744, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15412:8,8170:8" }
-Recipes[446191] = { item = 220739, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1" }
-Recipes[446192] = { item = 220745, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15407:2,8170:6" }
-Recipes[446193] = { item = 220750, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,14256:8,14048:8" }
-Recipes[446194] = { item = 220749, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,12803:4,14048:10" }
-Recipes[446195] = { item = 220751, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,14256:6,7080:1,14048:3" }
-Recipes[446226] = { item = 221024, profession = 171, yellow = 250, gray = 260, reagents = "221021:10,220688:1,8925:1" }
-Recipes[446236] = { item = 221025, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,10558:2,15994:2", name = "Void-Powered Invoker's Vambraces" }
-Recipes[446237] = { item = 221026, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,15992:3,7910:2", name = "Void-Powered Slayer's Vambraces" }
-Recipes[446238] = { item = 221027, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,10558:2,16000:2", name = "Void-Powered Protector's Vambraces" }
-Recipes[446243] = { item = 221028, profession = 333, yellow = 250, gray = 260, reagents = "11176:5" }
-Recipes[446851] = { item = 221313, profession = 171, yellow = 250, gray = 260, reagents = "221021:5,8925:1,221312:5" }
-Recipes[448085] = { item = 222952, profession = 171, yellow = 250, gray = 260, reagents = "221021:10,220688:1,8925:1" }
-Recipes[448624] = { item = 220792, profession = 333, skill = 120, yellow = 120, gray = 160, reagents = "4470:1,10940:4", recipeItem = 223163 }
-Recipes[451706] = { item = 220741, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15412:5,8170:10" }
+Recipes[439960] = { item = 217398, profession = 171, skill = 190, yellow = 210, gray = 215, reagents = "3356:1,3821:1,8925:1", name = "Lesser Arcane Elixir", recipeItem = 217399, recipeItemBound = true, isUnavailable = true }
+Recipes[446179] = { item = 220738, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1", isUnavailable = true }
+Recipes[446183] = { item = 220747, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15423:8,8170:4", isUnavailable = true }
+Recipes[446185] = { item = 220742, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15416:8,8170:8", isUnavailable = true }
+Recipes[446186] = { item = 220743, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15416:4,8170:10", isUnavailable = true }
+Recipes[446188] = { item = 220740, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1", isUnavailable = true }
+Recipes[446189] = { item = 220748, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,7080:1,8170:12", isUnavailable = true }
+Recipes[446190] = { item = 220744, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15412:8,8170:8", isUnavailable = true }
+Recipes[446191] = { item = 220739, profession = 164, yellow = 250, gray = 260, reagents = "221021:10,220688:1", isUnavailable = true }
+Recipes[446192] = { item = 220745, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15407:2,8170:6", isUnavailable = true }
+Recipes[446193] = { item = 220750, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,14256:8,14048:8", isUnavailable = true }
+Recipes[446194] = { item = 220749, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,12803:4,14048:10", isUnavailable = true }
+Recipes[446195] = { item = 220751, profession = 197, yellow = 250, gray = 260, reagents = "221021:10,220688:1,14256:6,7080:1,14048:3", isUnavailable = true }
+Recipes[446226] = { item = 221024, profession = 171, yellow = 250, gray = 260, reagents = "221021:10,220688:1,8925:1", isUnavailable = true }
+Recipes[446236] = { item = 221025, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,10558:2,15994:2", name = "Void-Powered Invoker's Vambraces", isUnavailable = true }
+Recipes[446237] = { item = 221026, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,15992:3,7910:2", name = "Void-Powered Slayer's Vambraces", isUnavailable = true }
+Recipes[446238] = { item = 221027, profession = 202, yellow = 250, gray = 260, reagents = "221021:10,220688:1,220689:1,10558:2,16000:2", name = "Void-Powered Protector's Vambraces", isUnavailable = true }
+Recipes[446243] = { item = 221028, profession = 333, yellow = 250, gray = 260, reagents = "11176:5", isUnavailable = true }
+Recipes[446851] = { item = 221313, profession = 171, yellow = 250, gray = 260, reagents = "221021:5,8925:1,221312:5", isUnavailable = true }
+Recipes[448085] = { item = 222952, profession = 171, yellow = 250, gray = 260, reagents = "221021:10,220688:1,8925:1", isUnavailable = true }
+Recipes[448624] = { item = 220792, profession = 333, skill = 120, yellow = 120, gray = 160, reagents = "4470:1,10940:4", recipeItem = 223163, isUnavailable = true }
+Recipes[451706] = { item = 220741, profession = 165, yellow = 250, gray = 260, reagents = "221021:10,220688:1,15412:5,8170:10", isUnavailable = true }
 Recipes[458822] = { item = 226374, profession = 40, yellow = 295, gray = 345, reagents = "5173:5,8925:1,8923:5" }
-Recipes[460460] = { item = 227684, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "17203:8,11371:20,12360:50,7078:25,11382:10,17011:10,17010:10", recipeItem = 227727 }
+Recipes[460460] = { item = 227684, profession = 164, skill = 300, yellow = 325, gray = 350, reagents = "17203:8,11371:20,12360:50,7078:25,11382:10,17011:10,17010:10", recipeItem = 227727, isUnavailable = true }
 Recipes[461645] = { item = 227873, profession = 165, skill = 295, yellow = 315, gray = 335, reagents = "8170:28,15415:30,12810:2,15407:1,14341:1", recipeItem = 227899 }
 Recipes[461647] = { item = 227886, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12794:1,18262:10,12360:15", recipeItem = 227905 }
-Recipes[461649] = { item = 227877, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:20,15412:25,14341:1", recipeItem = 227900 }
-Recipes[461651] = { item = 227865, profession = 164, skill = 290, yellow = 310, gray = 330, reagents = "12359:20,12655:6,7078:2,7910:4", recipeItem = 227909, recipeItemBound = true }
+Recipes[461649] = { item = 227877, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:20,15412:25,14341:1", recipeItem = 227900, isUnavailable = true }
+Recipes[461651] = { item = 227865, profession = 164, skill = 290, yellow = 310, gray = 330, reagents = "12359:20,12655:6,7078:2,7910:4", recipeItem = 227909, recipeItemBound = true, isUnavailable = true }
 Recipes[461653] = { item = 227869, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:30,12607:12,15416:30,15414:30,15407:5,14341:8", recipeItem = 227910 }
 Recipes[461655] = { item = 227851, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:40,15416:60,15407:1,14341:2", recipeItem = 227902 }
 Recipes[461657] = { item = 227852, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:40,15416:60,12810:4,15407:1,14341:2", recipeItem = 227903 }
@@ -1406,22 +1409,22 @@ Recipes[461669] = { item = 228125, profession = 164, skill = 300, yellow = 320, 
 Recipes[461671] = { item = 227885, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:15,12655:20,7076:10,12361:4,12799:4", recipeItem = 228250 }
 Recipes[461673] = { item = 227875, profession = 165, skill = 285, yellow = 305, gray = 325, reagents = "8170:28,15415:30,15407:1,14341:1", recipeItem = 227898 }
 Recipes[461675] = { item = 227845, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12784:1,18262:10", recipeItem = 228114 }
-Recipes[461677] = { item = 227878, profession = 165, skill = 270, yellow = 300, gray = 320, reagents = "8170:20,15412:25,14341:1", recipeItem = 228251 }
+Recipes[461677] = { item = 227878, profession = 165, skill = 270, yellow = 300, gray = 320, reagents = "8170:20,15412:25,14341:1", recipeItem = 228251, isUnavailable = true }
 Recipes[461690] = { item = 227854, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:30,7082:12,12753:4,12809:8,15407:4,14341:8", recipeItem = 228276 }
-Recipes[461692] = { item = 227855, profession = 197, yellow = 285, gray = 295, reagents = "8170:4,14048:2,18240:1,14341:1" }
+Recipes[461692] = { item = 227855, profession = 197, yellow = 285, gray = 295, reagents = "8170:4,14048:2,18240:1,14341:1", isUnavailable = true }
 Recipes[461706] = { item = 227883, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:12,18512:8,15420:60,15407:4,14341:4", recipeItem = 228301, recipeItemBound = true }
 Recipes[461708] = { item = 227861, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:6,14342:4,13926:2,14341:2", recipeItem = 228303 }
-Recipes[461710] = { item = 227849, profession = 202, yellow = 320, gray = 340, reagents = "17010:4,17011:2,12360:6,16006:2,16000:2", name = "Fiery Core Sharpshooter Rifle" }
-Recipes[461712] = { item = 228230, profession = 164, yellow = 320, gray = 340, reagents = "12796:1,18262:10" }
-Recipes[461714] = { item = 227857, profession = 164, yellow = 315, gray = 340, reagents = "12359:40,12360:2,12662:16,12808:8,12361:2,12644:2,8170:4" }
-Recipes[461716] = { item = 227884, profession = 164, yellow = 320, gray = 340, reagents = "12360:10,12655:10,12810:2,7910:6,12800:6,12799:6,12644:4" }
-Recipes[461718] = { item = 227881, profession = 164, yellow = 310, gray = 335, reagents = "12655:6,12360:2,12804:4,12799:2,12361:2,12364:1" }
+Recipes[461710] = { item = 227849, profession = 202, yellow = 320, gray = 340, reagents = "17010:4,17011:2,12360:6,16006:2,16000:2", name = "Fiery Core Sharpshooter Rifle", isUnavailable = true }
+Recipes[461712] = { item = 228230, profession = 164, yellow = 320, gray = 340, reagents = "12796:1,18262:10", isUnavailable = true }
+Recipes[461714] = { item = 227857, profession = 164, yellow = 315, gray = 340, reagents = "12359:40,12360:2,12662:16,12808:8,12361:2,12644:2,8170:4", isUnavailable = true }
+Recipes[461716] = { item = 227884, profession = 164, yellow = 320, gray = 340, reagents = "12360:10,12655:10,12810:2,7910:6,12800:6,12799:6,12644:4", isUnavailable = true }
+Recipes[461718] = { item = 227881, profession = 164, yellow = 310, gray = 335, reagents = "12655:6,12360:2,12804:4,12799:2,12361:2,12364:1", isUnavailable = true }
 Recipes[461720] = { item = 227879, profession = 165, skill = 260, yellow = 280, gray = 300, reagents = "8170:20,15412:25,14341:2", recipeItem = 228309 }
 Recipes[461722] = { item = 227848, profession = 165, skill = 290, yellow = 310, gray = 330, reagents = "8170:30,15417:8,14341:1,7078:8", recipeItem = 228119 }
 Recipes[461724] = { item = 227847, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:30,15417:20,15407:1,14341:1,7078:10", recipeItem = 228120 }
 Recipes[461727] = { item = 227844, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:5,8170:2,14341:1,15407:1", recipeItem = 228121 }
 Recipes[461730] = { item = 227887, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12797:1,18262:10", recipeItem = 228310 }
-Recipes[461733] = { item = 227880, profession = 164, skill = 280, yellow = 305, gray = 330, reagents = "12359:20,12655:6,12364:2,12804:4,8170:4", recipeItem = 228311 }
+Recipes[461733] = { item = 227880, profession = 164, skill = 280, yellow = 305, gray = 330, reagents = "12359:20,12655:6,12364:2,12804:4,8170:4", recipeItem = 228311, isUnavailable = true }
 Recipes[461735] = { item = 227876, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12360:30,12655:30,12364:6,12800:6", recipeItem = 228312 }
 Recipes[461737] = { item = 227870, profession = 164, skill = 295, yellow = 315, gray = 335, reagents = "12359:20,12655:4,7080:4,12361:4", recipeItem = 228313 }
 Recipes[461739] = { item = 227872, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "12359:40,12655:4,8168:60,12799:6,12364:2", recipeItem = 228314 }
@@ -1430,136 +1433,136 @@ Recipes[461747] = { item = 227860, profession = 197, skill = 300, yellow = 315, 
 Recipes[461750] = { item = 227863, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:4,14342:6,12800:1,12810:2,14341:2", recipeItem = 228317 }
 Recipes[461752] = { item = 227864, profession = 197, skill = 290, yellow = 305, gray = 335, reagents = "14048:6,14342:4,14341:1", recipeItem = 228318 }
 Recipes[461754] = { item = 227882, profession = 165, skill = 300, yellow = 320, gray = 340, reagents = "8170:12,12804:12,15407:2,14341:4", recipeItem = 228319, recipeItemBound = true }
-Recipes[462227] = { item = 227874, profession = 165, yellow = 320, gray = 340, reagents = "8170:28,15415:36,15407:2,14341:2" }
+Recipes[462227] = { item = 227874, profession = 165, yellow = 320, gray = 340, reagents = "8170:28,15415:36,15407:2,14341:2", isUnavailable = true }
 Recipes[462282] = { item = 228476, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:16,9210:10,14342:10,7080:12,7078:12,14344:6,14341:6", recipeItem = 228477 }
-Recipes[463866] = { item = 228978, profession = 333, skill = 290, yellow = 305, gray = 320, reagents = "16204:1", recipeItem = 228979, recipeItemBound = true }
+Recipes[463866] = { item = 228978, profession = 333, skill = 290, yellow = 305, gray = 320, reagents = "16204:1", recipeItem = 228979, recipeItemBound = true, isUnavailable = true }
 Recipes[463869] = { item = 228980, profession = 333, skill = 275, yellow = 285, gray = 305, reagents = "16204:2,4625:1,8925:1", recipeItem = 228981, recipeItemBound = true }
 Recipes[463871] = { profession = 333, skill = 300, yellow = 320, gray = 360, reagents = "14344:4,16203:12,7078:4,7080:4,7076:1,12811:1", recipeItem = 228982, recipeItemBound = true }
-Recipes[463972] = { item = 228994, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:8,14342:12,14344:2,17012:2,14341:2", recipeItem = 228993 }
+Recipes[463972] = { item = 228994, profession = 197, skill = 300, yellow = 315, gray = 345, reagents = "14048:8,14342:12,14344:2,17012:2,14341:2", recipeItem = 228993, isUnavailable = true }
 Recipes[470349] = { item = 232433, profession = 129, skill = 300, yellow = 315, gray = 340, reagents = "14530:2", name = "Dense Runecloth Bandage", recipeItem = 232434 }
 Recipes[470359] = { item = 232436, profession = 185, skill = 300, yellow = 325, gray = 365, reagents = "13888:1,227813:1", name = "Darkclaw Bisque", recipeItem = 232437 }
 Recipes[470370] = { item = 232438, profession = 185, skill = 300, yellow = 325, gray = 365, reagents = "13758:1", name = "Smoked Redgill", recipeItem = 232443 }
 Recipes[471400] = { item = 232611, profession = 333, skill = 300, yellow = 310, gray = 330, reagents = "8151:3,8152:3,14344:2,18256:1", name = "Magnificent Trollshine", recipeItem = 232610, recipeItemBound = true }
-Recipes[1213481] = { item = 233795, profession = 164, yellow = 320, gray = 340, reagents = "12360:15,234003:3,12810:4,8146:10,234006:4" }
-Recipes[1213484] = { item = 233793, profession = 164, yellow = 320, gray = 340, reagents = "12360:15,234003:3,12810:4,8146:10,234006:4" }
-Recipes[1213490] = { item = 233492, profession = 164, yellow = 320, gray = 340, reagents = "12360:20,234003:4,12810:4,8146:10,234006:8" }
-Recipes[1213492] = { item = 233491, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,12810:8,234004:6,20873:4,20882:2" }
-Recipes[1213498] = { item = 233490, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,12810:8,234004:6,20872:4,20879:2" }
-Recipes[1213500] = { item = 233796, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,234004:8,20873:4,20872:4,20875:2" }
-Recipes[1213502] = { item = 233797, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,12810:5,234004:6,20871:3,20878:2" }
-Recipes[1213504] = { item = 233798, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,20725:3,234004:3,20871:3,20877:2" }
-Recipes[1213506] = { item = 233801, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,234004:6,20872:3,20871:3,20874:2" }
-Recipes[1213513] = { item = 233802, profession = 165, yellow = 320, gray = 340, reagents = "234007:5,14342:3,18251:1" }
-Recipes[1213519] = { item = 233803, profession = 165, yellow = 320, gray = 340, reagents = "234007:5,15407:3,18251:1" }
-Recipes[1213521] = { item = 233808, profession = 165, yellow = 320, gray = 340, reagents = "234007:15,12810:8,234009:8,15407:8" }
-Recipes[1213523] = { item = 233804, profession = 165, yellow = 320, gray = 340, reagents = "234007:15,12810:8,234009:8,15407:8" }
-Recipes[1213525] = { item = 233813, profession = 165, yellow = 320, gray = 340, reagents = "234007:22,12810:12,234009:12,15407:12" }
-Recipes[1213527] = { item = 233826, profession = 197, yellow = 315, gray = 345, reagents = "234009:15,14342:8,12810:8,14341:1" }
-Recipes[1213530] = { item = 233833, profession = 197, yellow = 315, gray = 345, reagents = "234009:15,14342:8,12810:8,14341:1" }
-Recipes[1213532] = { item = 233837, profession = 197, yellow = 315, gray = 345, reagents = "234009:25,14342:12,12810:12,14341:1" }
-Recipes[1213534] = { item = 233956, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1" }
-Recipes[1213536] = { item = 233958, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1" }
-Recipes[1213538] = { item = 233959, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1" }
-Recipes[1213540] = { item = 233960, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1" }
-Recipes[1213544] = { item = 233966, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234012:1,13511:1,8925:1" }
-Recipes[1213546] = { item = 233964, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234011:1,13512:1,8925:1" }
-Recipes[1213548] = { item = 233965, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234006:1,13510:1,8925:1" }
-Recipes[1213552] = { item = 233962, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234010:1,13513:1,8925:1" }
-Recipes[1213559] = { item = 233967, profession = 171, yellow = 315, gray = 330, reagents = "13465:2,234012:2,234011:1,8925:1" }
-Recipes[1213563] = { item = 233968, profession = 171, yellow = 315, gray = 330, reagents = "13466:2,234012:2,234011:1,8925:1" }
-Recipes[1213565] = { item = 233969, profession = 171, yellow = 315, gray = 330, reagents = "13467:2,234012:2,234011:1,8925:1" }
-Recipes[1213571] = { item = 233977, profession = 171, yellow = 315, gray = 330, reagents = "13463:2,234012:2,234011:1,8925:1" }
-Recipes[1213573] = { item = 233984, profession = 202, yellow = 315, gray = 330, count = 5, reagents = "16006:1,20725:1,14047:1", name = "Arcane Megabomb" }
-Recipes[1213576] = { item = 233985, profession = 202, yellow = 315, gray = 330, reagents = "234011:1,234005:2,14047:1", name = "The Fumigator" }
-Recipes[1213578] = { item = 233986, profession = 202, yellow = 315, gray = 330, count = 3, reagents = "234005:3,234007:1,234008:1,12365:1", name = "Obsidian Bomb" }
-Recipes[1213586] = { item = 233987, profession = 202, yellow = 315, gray = 330, reagents = "234005:20,234012:30,234009:8,234011:8,234010:8,234007:8", name = "G00 DV-1B3 Generator" }
-Recipes[1213588] = { item = 233988, profession = 202, yellow = 315, gray = 330, reagents = "18168:1,234007:4,234003:8,234005:5", name = "Tuned Force Reactive Disk" }
-Recipes[1213593] = { item = 233990, profession = 333, yellow = 320, gray = 360, reagents = "234006:10,234010:10,20725:6,234004:6,2452:20" }
-Recipes[1213595] = { item = 233991, profession = 333, yellow = 320, gray = 360, reagents = "234006:10,234010:10,20725:4,234003:10,234012:10" }
-Recipes[1213598] = { item = 233992, profession = 333, yellow = 320, gray = 360, reagents = "234007:10,234010:5,20725:4,234003:10,234011:10" }
-Recipes[1213600] = { item = 233993, profession = 333, yellow = 320, gray = 360, reagents = "234003:3,234005:6,14344:4,2459:3" }
-Recipes[1213603] = { item = 233994, profession = 333, yellow = 320, gray = 360, reagents = "234007:10,234010:5,20725:6,234003:10,234012:10,234011:10" }
-Recipes[1213607] = { item = 233995, profession = 333, yellow = 320, gray = 360, reagents = "16203:1,14047:1" }
-Recipes[1213610] = { item = 233996, profession = 333, yellow = 320, gray = 360, reagents = "234011:3,234012:3,16204:2" }
-Recipes[1213616] = { profession = 333, yellow = 320, gray = 360, reagents = "20725:2,16204:8,16203:5,13458:10,234011:2,234010:2" }
+Recipes[1213481] = { item = 233795, profession = 164, yellow = 320, gray = 340, reagents = "12360:15,234003:3,12810:4,8146:10,234006:4", isUnavailable = true }
+Recipes[1213484] = { item = 233793, profession = 164, yellow = 320, gray = 340, reagents = "12360:15,234003:3,12810:4,8146:10,234006:4", isUnavailable = true }
+Recipes[1213490] = { item = 233492, profession = 164, yellow = 320, gray = 340, reagents = "12360:20,234003:4,12810:4,8146:10,234006:8", isUnavailable = true }
+Recipes[1213492] = { item = 233491, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,12810:8,234004:6,20873:4,20882:2", isUnavailable = true }
+Recipes[1213498] = { item = 233490, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,12810:8,234004:6,20872:4,20879:2", isUnavailable = true }
+Recipes[1213500] = { item = 233796, profession = 164, yellow = 320, gray = 340, reagents = "12360:40,234003:10,234004:8,20873:4,20872:4,20875:2", isUnavailable = true }
+Recipes[1213502] = { item = 233797, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,12810:5,234004:6,20871:3,20878:2", isUnavailable = true }
+Recipes[1213504] = { item = 233798, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,20725:3,234004:3,20871:3,20877:2", isUnavailable = true }
+Recipes[1213506] = { item = 233801, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,234004:6,20872:3,20871:3,20874:2", isUnavailable = true }
+Recipes[1213513] = { item = 233802, profession = 165, yellow = 320, gray = 340, reagents = "234007:5,14342:3,18251:1", isUnavailable = true }
+Recipes[1213519] = { item = 233803, profession = 165, yellow = 320, gray = 340, reagents = "234007:5,15407:3,18251:1", isUnavailable = true }
+Recipes[1213521] = { item = 233808, profession = 165, yellow = 320, gray = 340, reagents = "234007:15,12810:8,234009:8,15407:8", isUnavailable = true }
+Recipes[1213523] = { item = 233804, profession = 165, yellow = 320, gray = 340, reagents = "234007:15,12810:8,234009:8,15407:8", isUnavailable = true }
+Recipes[1213525] = { item = 233813, profession = 165, yellow = 320, gray = 340, reagents = "234007:22,12810:12,234009:12,15407:12", isUnavailable = true }
+Recipes[1213527] = { item = 233826, profession = 197, yellow = 315, gray = 345, reagents = "234009:15,14342:8,12810:8,14341:1", isUnavailable = true }
+Recipes[1213530] = { item = 233833, profession = 197, yellow = 315, gray = 345, reagents = "234009:15,14342:8,12810:8,14341:1", isUnavailable = true }
+Recipes[1213532] = { item = 233837, profession = 197, yellow = 315, gray = 345, reagents = "234009:25,14342:12,12810:12,14341:1", isUnavailable = true }
+Recipes[1213534] = { item = 233956, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1", isUnavailable = true }
+Recipes[1213536] = { item = 233958, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1", isUnavailable = true }
+Recipes[1213538] = { item = 233959, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1", isUnavailable = true }
+Recipes[1213540] = { item = 233960, profession = 197, yellow = 320, gray = 340, reagents = "234009:9,234007:8,15407:4,12810:8,14341:1", isUnavailable = true }
+Recipes[1213544] = { item = 233966, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234012:1,13511:1,8925:1", isUnavailable = true }
+Recipes[1213546] = { item = 233964, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234011:1,13512:1,8925:1", isUnavailable = true }
+Recipes[1213548] = { item = 233965, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234006:1,13510:1,8925:1", isUnavailable = true }
+Recipes[1213552] = { item = 233962, profession = 171, yellow = 315, gray = 330, reagents = "16203:1,234010:1,13513:1,8925:1", isUnavailable = true }
+Recipes[1213559] = { item = 233967, profession = 171, yellow = 315, gray = 330, reagents = "13465:2,234012:2,234011:1,8925:1", isUnavailable = true }
+Recipes[1213563] = { item = 233968, profession = 171, yellow = 315, gray = 330, reagents = "13466:2,234012:2,234011:1,8925:1", isUnavailable = true }
+Recipes[1213565] = { item = 233969, profession = 171, yellow = 315, gray = 330, reagents = "13467:2,234012:2,234011:1,8925:1", isUnavailable = true }
+Recipes[1213571] = { item = 233977, profession = 171, yellow = 315, gray = 330, reagents = "13463:2,234012:2,234011:1,8925:1", isUnavailable = true }
+Recipes[1213573] = { item = 233984, profession = 202, yellow = 315, gray = 330, count = 5, reagents = "16006:1,20725:1,14047:1", name = "Arcane Megabomb", isUnavailable = true }
+Recipes[1213576] = { item = 233985, profession = 202, yellow = 315, gray = 330, reagents = "234011:1,234005:2,14047:1", name = "The Fumigator", isUnavailable = true }
+Recipes[1213578] = { item = 233986, profession = 202, yellow = 315, gray = 330, count = 3, reagents = "234005:3,234007:1,234008:1,12365:1", name = "Obsidian Bomb", isUnavailable = true }
+Recipes[1213586] = { item = 233987, profession = 202, yellow = 315, gray = 330, reagents = "234005:20,234012:30,234009:8,234011:8,234010:8,234007:8", name = "G00 DV-1B3 Generator", isUnavailable = true }
+Recipes[1213588] = { item = 233988, profession = 202, yellow = 315, gray = 330, reagents = "18168:1,234007:4,234003:8,234005:5", name = "Tuned Force Reactive Disk", isUnavailable = true }
+Recipes[1213593] = { item = 233990, profession = 333, yellow = 320, gray = 360, reagents = "234006:10,234010:10,20725:6,234004:6,2452:20", isUnavailable = true }
+Recipes[1213595] = { item = 233991, profession = 333, yellow = 320, gray = 360, reagents = "234006:10,234010:10,20725:4,234003:10,234012:10", isUnavailable = true }
+Recipes[1213598] = { item = 233992, profession = 333, yellow = 320, gray = 360, reagents = "234007:10,234010:5,20725:4,234003:10,234011:10", isUnavailable = true }
+Recipes[1213600] = { item = 233993, profession = 333, yellow = 320, gray = 360, reagents = "234003:3,234005:6,14344:4,2459:3", isUnavailable = true }
+Recipes[1213603] = { item = 233994, profession = 333, yellow = 320, gray = 360, reagents = "234007:10,234010:5,20725:6,234003:10,234012:10,234011:10", isUnavailable = true }
+Recipes[1213607] = { item = 233995, profession = 333, yellow = 320, gray = 360, reagents = "16203:1,14047:1", source = "vendor" }
+Recipes[1213610] = { item = 233996, profession = 333, yellow = 320, gray = 360, reagents = "234011:3,234012:3,16204:2", source = "vendor" }
+Recipes[1213616] = { profession = 333, yellow = 320, gray = 360, reagents = "20725:2,16204:8,16203:5,13458:10,234011:2,234010:2", isUnavailable = true }
 Recipes[1213622] = { profession = 333, skill = 300, yellow = 320, gray = 360, reagents = "20725:2,14344:5,13180:5,12735:2", recipeItem = 249536, recipeItemBound = true }
 Recipes[1213626] = { profession = 333, skill = 300, yellow = 320, gray = 360, reagents = "20725:2,14344:5,12753:2", recipeItem = 249534, recipeItemBound = true }
-Recipes[1213628] = { item = 234000, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4" }
-Recipes[1213633] = { item = 234001, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3" }
-Recipes[1213635] = { item = 234002, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4" }
+Recipes[1213628] = { item = 234000, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4", isUnavailable = true }
+Recipes[1213633] = { item = 234001, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3", isUnavailable = true }
+Recipes[1213635] = { item = 234002, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4", isUnavailable = true }
 Recipes[1213638] = { item = 234003, profession = 186, yellow = 315, gray = 330, reagents = "12655:2,22203:2" }
-Recipes[1213643] = { item = 234004, profession = 164, yellow = 315, gray = 330, reagents = "22202:5" }
-Recipes[1213646] = { item = 234005, profession = 202, yellow = 315, gray = 330, reagents = "22202:2", name = "Obsidian Blasting Powder" }
-Recipes[1213709] = { item = 234288, profession = 164, yellow = 320, gray = 340, reagents = "12655:8,12803:4,19726:4" }
-Recipes[1213711] = { item = 234290, profession = 164, yellow = 320, gray = 340, reagents = "12655:12,19726:4,12803:2" }
-Recipes[1213715] = { item = 234292, profession = 164, yellow = 320, gray = 340, reagents = "12655:14,19726:8,12360:8,12803:4" }
-Recipes[1213717] = { item = 234294, profession = 165, yellow = 320, gray = 340, reagents = "20501:2,20498:20,18512:4,19726:4" }
-Recipes[1213720] = { item = 234296, profession = 165, yellow = 320, gray = 340, reagents = "20501:4,20498:30,18512:4,15407:2,19726:6" }
-Recipes[1213723] = { item = 234298, profession = 165, yellow = 320, gray = 340, reagents = "20501:5,20498:40,18512:4,15407:4,19726:8" }
-Recipes[1213726] = { item = 234300, profession = 165, yellow = 320, gray = 340, reagents = "20500:2,20498:20,7078:2,19726:4" }
-Recipes[1213728] = { item = 234302, profession = 165, yellow = 320, gray = 340, reagents = "20500:3,20498:30,7078:2,15407:2,19726:6" }
-Recipes[1213731] = { item = 234304, profession = 165, yellow = 320, gray = 340, reagents = "20500:4,20498:40,7078:2,15407:4,19726:8" }
-Recipes[1213734] = { item = 234306, profession = 165, yellow = 320, gray = 340, reagents = "12810:6,12803:4,15407:2,19726:4" }
-Recipes[1213736] = { item = 234308, profession = 165, yellow = 320, gray = 340, reagents = "12810:6,18512:3,12803:4,15407:4,19726:6" }
-Recipes[1213738] = { item = 234310, profession = 165, yellow = 320, gray = 340, reagents = "12810:14,19726:7,12803:4,15407:4" }
-Recipes[1213740] = { item = 234312, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,12803:4,14227:4,19726:3" }
-Recipes[1213742] = { item = 234315, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,14342:4,12803:3,14227:3,19726:4" }
-Recipes[1213744] = { item = 234317, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,19726:3,12803:2,14227:3,14342:4" }
-Recipes[1213746] = { item = 234319, profession = 164, yellow = 320, gray = 340, reagents = "22202:14,12655:4,7076:2,19726:4" }
-Recipes[1213748] = { item = 234321, profession = 164, yellow = 320, gray = 340, reagents = "22202:14,12810:6,19726:4" }
-Recipes[1213751] = { item = 234324, profession = 165, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6" }
-Recipes[1214137] = { item = 234428, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,234004:6,20871:3,20867:3,20876:2" }
-Recipes[1214145] = { item = 234434, profession = 202, yellow = 320, gray = 340, reagents = "12360:30,234003:8,20725:3,20868:3,20870:3,20881:2", name = "Obsidian Shotgun" }
+Recipes[1213643] = { item = 234004, profession = 164, yellow = 315, gray = 330, reagents = "22202:5", isUnavailable = true }
+Recipes[1213646] = { item = 234005, profession = 202, yellow = 315, gray = 330, reagents = "22202:2", name = "Obsidian Blasting Powder", isUnavailable = true }
+Recipes[1213709] = { item = 234288, profession = 164, yellow = 320, gray = 340, reagents = "12655:8,12803:4,19726:4", isUnavailable = true }
+Recipes[1213711] = { item = 234290, profession = 164, yellow = 320, gray = 340, reagents = "12655:12,19726:4,12803:2", isUnavailable = true }
+Recipes[1213715] = { item = 234292, profession = 164, yellow = 320, gray = 340, reagents = "12655:14,19726:8,12360:8,12803:4", isUnavailable = true }
+Recipes[1213717] = { item = 234294, profession = 165, yellow = 320, gray = 340, reagents = "20501:2,20498:20,18512:4,19726:4", isUnavailable = true }
+Recipes[1213720] = { item = 234296, profession = 165, yellow = 320, gray = 340, reagents = "20501:4,20498:30,18512:4,15407:2,19726:6", isUnavailable = true }
+Recipes[1213723] = { item = 234298, profession = 165, yellow = 320, gray = 340, reagents = "20501:5,20498:40,18512:4,15407:4,19726:8", isUnavailable = true }
+Recipes[1213726] = { item = 234300, profession = 165, yellow = 320, gray = 340, reagents = "20500:2,20498:20,7078:2,19726:4", isUnavailable = true }
+Recipes[1213728] = { item = 234302, profession = 165, yellow = 320, gray = 340, reagents = "20500:3,20498:30,7078:2,15407:2,19726:6", isUnavailable = true }
+Recipes[1213731] = { item = 234304, profession = 165, yellow = 320, gray = 340, reagents = "20500:4,20498:40,7078:2,15407:4,19726:8", isUnavailable = true }
+Recipes[1213734] = { item = 234306, profession = 165, yellow = 320, gray = 340, reagents = "12810:6,12803:4,15407:2,19726:4", isUnavailable = true }
+Recipes[1213736] = { item = 234308, profession = 165, yellow = 320, gray = 340, reagents = "12810:6,18512:3,12803:4,15407:4,19726:6", isUnavailable = true }
+Recipes[1213738] = { item = 234310, profession = 165, yellow = 320, gray = 340, reagents = "12810:14,19726:7,12803:4,15407:4", isUnavailable = true }
+Recipes[1213740] = { item = 234312, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,12803:4,14227:4,19726:3", isUnavailable = true }
+Recipes[1213742] = { item = 234315, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,14342:4,12803:3,14227:3,19726:4", isUnavailable = true }
+Recipes[1213744] = { item = 234317, profession = 197, yellow = 315, gray = 345, reagents = "14048:4,19726:3,12803:2,14227:3,14342:4", isUnavailable = true }
+Recipes[1213746] = { item = 234319, profession = 164, yellow = 320, gray = 340, reagents = "22202:14,12655:4,7076:2,19726:4", isUnavailable = true }
+Recipes[1213748] = { item = 234321, profession = 164, yellow = 320, gray = 340, reagents = "22202:14,12810:6,19726:4", isUnavailable = true }
+Recipes[1213751] = { item = 234324, profession = 165, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6", isUnavailable = true }
+Recipes[1214137] = { item = 234428, profession = 164, yellow = 320, gray = 340, reagents = "12360:30,234003:8,234004:6,20871:3,20867:3,20876:2", isUnavailable = true }
+Recipes[1214145] = { item = 234434, profession = 202, yellow = 320, gray = 340, reagents = "12360:30,234003:8,20725:3,20868:3,20870:3,20881:2", name = "Obsidian Shotgun", isUnavailable = true }
 Recipes[1214168] = { item = 234444, profession = 40, yellow = 300, gray = 350, reagents = "5173:7,8925:1" }
-Recipes[1214173] = { item = 234009, profession = 197, yellow = 315, gray = 330, reagents = "234008:5" }
-Recipes[1214257] = { item = 234086, profession = 164, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12810:8,13512:1" }
-Recipes[1214270] = { item = 234459, profession = 164, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12655:8,7076:4" }
-Recipes[1214274] = { item = 234460, profession = 164, yellow = 320, gray = 340, reagents = "22203:15,22202:36,12810:12,12809:10,12800:4" }
-Recipes[1214303] = { item = 234482, profession = 165, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6" }
-Recipes[1214306] = { item = 234484, profession = 197, yellow = 320, gray = 340, reagents = "14048:30,20381:4,12803:4,14342:4,14227:6" }
-Recipes[1214307] = { item = 234485, profession = 197, yellow = 320, gray = 340, reagents = "14048:30,20381:5,12803:4,14342:4,14227:6" }
-Recipes[1214309] = { item = 234487, profession = 164, yellow = 320, gray = 340, reagents = "12360:20,12810:4,8146:8,20381:8,12803:4" }
-Recipes[1215507] = { item = 235040, profession = 164, yellow = 320, gray = 340, reagents = "22203:18,22202:40,12655:12,7076:10,12364:4" }
-Recipes[1216005] = { item = 234477, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4" }
-Recipes[1216007] = { item = 234475, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4" }
-Recipes[1216010] = { item = 234476, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4" }
-Recipes[1216014] = { item = 234480, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3" }
-Recipes[1216016] = { item = 234478, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3" }
-Recipes[1216018] = { item = 234479, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3" }
-Recipes[1216020] = { item = 234474, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4" }
-Recipes[1216022] = { item = 234469, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4" }
-Recipes[1216024] = { item = 234468, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4" }
-Recipes[1217189] = { profession = 333, yellow = 320, gray = 360, reagents = "14344:2,16204:20,16203:4,7080:2,7078:2,7082:2" }
-Recipes[1217203] = { profession = 333, yellow = 320, gray = 360, reagents = "20725:2,16204:10,16203:2,7082:2", name = "Enchant Bracer - Agility" }
-Recipes[1217207] = { item = 235529, profession = 202, yellow = 320, gray = 340, reagents = "16000:1,12363:1,234003:1" }
-Recipes[1219577] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 9, reagents = "20725:2,16204:18,7082:2", recipeItem = 274391, recipeItemBound = true }
-Recipes[1219578] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 12, reagents = "20725:2,16204:18,7080:2", recipeItem = 274392, recipeItemBound = true }
+Recipes[1214173] = { item = 234009, profession = 197, yellow = 315, gray = 330, reagents = "234008:5", isUnavailable = true }
+Recipes[1214257] = { item = 234086, profession = 164, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12810:8,13512:1", isUnavailable = true }
+Recipes[1214270] = { item = 234459, profession = 164, yellow = 320, gray = 340, reagents = "22203:8,22202:24,12655:8,7076:4", isUnavailable = true }
+Recipes[1214274] = { item = 234460, profession = 164, yellow = 320, gray = 340, reagents = "22203:15,22202:36,12810:12,12809:10,12800:4", isUnavailable = true }
+Recipes[1214303] = { item = 234482, profession = 165, yellow = 320, gray = 340, reagents = "12810:12,20381:6,12803:4,15407:4,14227:6", isUnavailable = true }
+Recipes[1214306] = { item = 234484, profession = 197, yellow = 320, gray = 340, reagents = "14048:30,20381:4,12803:4,14342:4,14227:6", isUnavailable = true }
+Recipes[1214307] = { item = 234485, profession = 197, yellow = 320, gray = 340, reagents = "14048:30,20381:5,12803:4,14342:4,14227:6", isUnavailable = true }
+Recipes[1214309] = { item = 234487, profession = 164, yellow = 320, gray = 340, reagents = "12360:20,12810:4,8146:8,20381:8,12803:4", isUnavailable = true }
+Recipes[1215507] = { item = 235040, profession = 164, yellow = 320, gray = 340, reagents = "22203:18,22202:40,12655:12,7076:10,12364:4", isUnavailable = true }
+Recipes[1216005] = { item = 234477, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4", isUnavailable = true }
+Recipes[1216007] = { item = 234475, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4", isUnavailable = true }
+Recipes[1216010] = { item = 234476, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234008:10,234003:2,12810:4", isUnavailable = true }
+Recipes[1216014] = { item = 234480, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3", isUnavailable = true }
+Recipes[1216016] = { item = 234478, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3", isUnavailable = true }
+Recipes[1216018] = { item = 234479, profession = 333, yellow = 320, gray = 360, reagents = "20725:3,234012:10,234003:2,12810:3", isUnavailable = true }
+Recipes[1216020] = { item = 234474, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4", isUnavailable = true }
+Recipes[1216022] = { item = 234469, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4", isUnavailable = true }
+Recipes[1216024] = { item = 234468, profession = 333, yellow = 320, gray = 360, reagents = "20725:2,234012:20,12810:3,234011:4,234010:4", isUnavailable = true }
+Recipes[1217189] = { profession = 333, yellow = 320, gray = 360, reagents = "14344:2,16204:20,16203:4,7080:2,7078:2,7082:2", isUnavailable = true }
+Recipes[1217203] = { profession = 333, yellow = 320, gray = 360, reagents = "20725:2,16204:10,16203:2,7082:2", name = "Enchant Bracer - Agility", isUnavailable = true }
+Recipes[1217207] = { item = 235529, profession = 202, yellow = 320, gray = 340, reagents = "16000:1,12363:1,234003:1", isUnavailable = true }
+Recipes[1219577] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 9, reagents = "20725:2,16204:18,7082:2", recipeItem = 274391, recipeItemBound = true, isUnavailable = true }
+Recipes[1219578] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 12, reagents = "20725:2,16204:18,7080:2", recipeItem = 274392, recipeItemBound = true, isUnavailable = true }
 Recipes[1219579] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 6, reagents = "14344:6,16204:18,7082:1,7080:1", recipeItem = 274393, recipeItemBound = true }
 Recipes[1219580] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 65, reagents = "20725:3,16204:24,12938:1,8831:6", recipeItem = 274394, recipeItemBound = true }
-Recipes[1219581] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 12, reagents = "14344:6,16204:18,7076:2", recipeItem = 274395, recipeItemBound = true }
+Recipes[1219581] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 12, reagents = "14344:6,16204:18,7076:2", recipeItem = 274395, recipeItemBound = true, isUnavailable = true }
 Recipes[1219587] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 5, reagents = "16203:3,16204:9,7078:1", recipeItem = 274399, recipeItemBound = true }
-Recipes[1220623] = { profession = 333, skill = 300, yellow = 320, gray = 360, reagents = "14344:5,16204:15,12938:1", recipeItem = 274400, recipeItemBound = true }
+Recipes[1220623] = { profession = 333, skill = 300, yellow = 320, gray = 360, reagents = "14344:5,16204:15,12938:1", recipeItem = 274400, recipeItemBound = true, isUnavailable = true }
 Recipes[1220624] = { profession = 333, skill = 300, yellow = 320, gray = 360, count = 16, reagents = "16203:3,16204:9,12808:12,8831:2", recipeItem = 274401, recipeItemBound = true }
-Recipes[1221012] = { item = 236871, profession = 202, skill = 250, yellow = 275, gray = 280, reagents = "8170:8,12800:2", recipeItem = 236872, recipeItemBound = true }
-Recipes[1223760] = { item = 236694, profession = 197, yellow = 315, gray = 345, reagents = "236656:7,14048:8,7080:6,14227:8" }
-Recipes[1223762] = { item = 236690, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:2,14227:4" }
-Recipes[1223764] = { item = 236692, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:4,14227:4" }
-Recipes[1223766] = { item = 236693, profession = 197, yellow = 315, gray = 345, reagents = "236656:4,14048:2,7080:2,14227:4" }
-Recipes[1223768] = { item = 236706, profession = 197, yellow = 315, gray = 345, reagents = "236656:7,14048:8,7080:6,14227:8" }
-Recipes[1223770] = { item = 236705, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:4,14227:4" }
-Recipes[1223772] = { item = 236704, profession = 197, yellow = 315, gray = 345, reagents = "236656:4,14048:2,7080:2,14227:4" }
-Recipes[1223774] = { item = 236699, profession = 165, yellow = 320, gray = 340, reagents = "236656:7,15408:24,7080:2,15407:4,14227:4" }
-Recipes[1223776] = { item = 236700, profession = 165, yellow = 320, gray = 340, reagents = "236656:5,15408:16,7080:2,15407:3,14227:4" }
-Recipes[1223778] = { item = 236698, profession = 165, yellow = 320, gray = 340, reagents = "236656:4,15408:16,7080:2,15407:2,14227:4" }
-Recipes[1223780] = { item = 236702, profession = 165, yellow = 320, gray = 340, reagents = "236656:7,12810:16,7080:2,15407:4,14227:4" }
-Recipes[1223782] = { item = 236703, profession = 165, yellow = 320, gray = 340, reagents = "236656:5,12810:12,7080:2,15407:3,14227:4" }
-Recipes[1223784] = { item = 236701, profession = 165, yellow = 320, gray = 340, reagents = "236656:4,12810:12,7080:2,15407:2,14227:4" }
-Recipes[1223787] = { item = 236695, profession = 164, yellow = 320, gray = 340, reagents = "236656:7,12359:16,12360:2,7080:4" }
-Recipes[1223789] = { item = 236697, profession = 164, yellow = 320, gray = 340, reagents = "236656:5,12359:12,12360:2,7080:2" }
-Recipes[1223791] = { item = 236696, profession = 164, yellow = 320, gray = 340, reagents = "236656:4,12359:12,12360:2,7080:2" }
+Recipes[1221012] = { item = 236871, profession = 202, skill = 250, yellow = 275, gray = 280, reagents = "8170:8,12800:2", recipeItem = 236872, recipeItemBound = true, isUnavailable = true }
+Recipes[1223760] = { item = 236694, profession = 197, yellow = 315, gray = 345, reagents = "236656:7,14048:8,7080:6,14227:8", isUnavailable = true }
+Recipes[1223762] = { item = 236690, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:2,14227:4", isUnavailable = true }
+Recipes[1223764] = { item = 236692, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:4,14227:4", isUnavailable = true }
+Recipes[1223766] = { item = 236693, profession = 197, yellow = 315, gray = 345, reagents = "236656:4,14048:2,7080:2,14227:4", isUnavailable = true }
+Recipes[1223768] = { item = 236706, profession = 197, yellow = 315, gray = 345, reagents = "236656:7,14048:8,7080:6,14227:8", isUnavailable = true }
+Recipes[1223770] = { item = 236705, profession = 197, yellow = 315, gray = 345, reagents = "236656:5,14048:4,7080:4,14227:4", isUnavailable = true }
+Recipes[1223772] = { item = 236704, profession = 197, yellow = 315, gray = 345, reagents = "236656:4,14048:2,7080:2,14227:4", isUnavailable = true }
+Recipes[1223774] = { item = 236699, profession = 165, yellow = 320, gray = 340, reagents = "236656:7,15408:24,7080:2,15407:4,14227:4", isUnavailable = true }
+Recipes[1223776] = { item = 236700, profession = 165, yellow = 320, gray = 340, reagents = "236656:5,15408:16,7080:2,15407:3,14227:4", isUnavailable = true }
+Recipes[1223778] = { item = 236698, profession = 165, yellow = 320, gray = 340, reagents = "236656:4,15408:16,7080:2,15407:2,14227:4", isUnavailable = true }
+Recipes[1223780] = { item = 236702, profession = 165, yellow = 320, gray = 340, reagents = "236656:7,12810:16,7080:2,15407:4,14227:4", isUnavailable = true }
+Recipes[1223782] = { item = 236703, profession = 165, yellow = 320, gray = 340, reagents = "236656:5,12810:12,7080:2,15407:3,14227:4", isUnavailable = true }
+Recipes[1223784] = { item = 236701, profession = 165, yellow = 320, gray = 340, reagents = "236656:4,12810:12,7080:2,15407:2,14227:4", isUnavailable = true }
+Recipes[1223787] = { item = 236695, profession = 164, yellow = 320, gray = 340, reagents = "236656:7,12359:16,12360:2,7080:4", isUnavailable = true }
+Recipes[1223789] = { item = 236697, profession = 164, yellow = 320, gray = 340, reagents = "236656:5,12359:12,12360:2,7080:2", isUnavailable = true }
+Recipes[1223791] = { item = 236696, profession = 164, yellow = 320, gray = 340, reagents = "236656:4,12359:12,12360:2,7080:2", isUnavailable = true }
 Recipes[1224607] = { item = 238264, profession = 197, skill = 280, yellow = 285, gray = 305, reagents = "12938:1,12811:2,14048:12", recipeItem = 238298 }
 Recipes[1224608] = { item = 238265, profession = 197, skill = 280, yellow = 285, gray = 305, reagents = "12811:1,14048:10", recipeItem = 238299 }
-Recipes[1224609] = { item = 238266, profession = 197, skill = 280, yellow = 285, gray = 305, reagents = "12938:1,12811:1,14048:12", recipeItem = 238300 }
+Recipes[1224609] = { item = 238266, profession = 197, skill = 280, yellow = 285, gray = 305, reagents = "12938:1,12811:1,14048:12", recipeItem = 238300, isUnavailable = true }
 Recipes[1224610] = { item = 238267, profession = 197, skill = 250, yellow = 260, gray = 305, reagents = "14048:8", recipeItem = 238301 }
 Recipes[1224611] = { item = 238268, profession = 197, skill = 260, yellow = 270, gray = 305, reagents = "12811:1,14048:10", recipeItem = 238302 }
 Recipes[1224612] = { item = 238269, profession = 197, skill = 250, yellow = 260, gray = 305, reagents = "12811:1,14048:10", recipeItem = 238303 }
@@ -1585,28 +1588,28 @@ Recipes[1224631] = { item = 238288, profession = 164, skill = 280, yellow = 285,
 Recipes[1224632] = { item = 238289, profession = 164, skill = 280, yellow = 285, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238323 }
 Recipes[1224633] = { item = 238290, profession = 164, skill = 280, yellow = 285, gray = 305, reagents = "12938:1,12811:1,12359:24", recipeItem = 238324 }
 Recipes[1224635] = { item = 238291, profession = 164, skill = 250, yellow = 260, gray = 305, reagents = "12359:16", recipeItem = 238325 }
-Recipes[1224636] = { item = 238292, profession = 164, skill = 260, yellow = 270, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238326 }
-Recipes[1224637] = { item = 238293, profession = 164, skill = 250, yellow = 260, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238327 }
-Recipes[1224638] = { item = 238294, profession = 164, skill = 270, yellow = 280, gray = 305, reagents = "12938:1,12811:1,12359:20", recipeItem = 238328 }
-Recipes[1224639] = { item = 238295, profession = 164, skill = 260, yellow = 270, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238329 }
-Recipes[1225758] = { item = 238637, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12202:2,239016:1", recipeItem = 238645, recipeItemBound = true }
-Recipes[1225759] = { item = 238638, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12203:2,239016:1", recipeItem = 238646, recipeItemBound = true }
-Recipes[1225760] = { item = 238639, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12207:2,239016:1", recipeItem = 238647, recipeItemBound = true }
-Recipes[1225762] = { item = 238641, profession = 185, skill = 280, yellow = 290, gray = 310, reagents = "4603:12,12184:4,6362:3,239017:1", recipeItem = 238649, recipeItemBound = true }
-Recipes[1225763] = { item = 238642, profession = 185, skill = 280, yellow = 290, gray = 310, reagents = "13888:12,3712:4,3404:3,239017:1", recipeItem = 238650, recipeItemBound = true }
-Recipes[1226206] = { item = 238737, profession = 202, yellow = 260, gray = 280, reagents = "10561:1,10558:2", name = "Tinkerbox" }
-Recipes[1226207] = { item = 238734, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,15994:1", name = "Tinkerbox: Teleport" }
-Recipes[1226208] = { item = 238735, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,16000:1", name = "Tinkerbox: Nitro Boosts" }
-Recipes[1226209] = { item = 238736, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,4387:2", name = "Tinkerbox: Magnetic Displacement" }
-Recipes[1226210] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,15994:1" }
-Recipes[1226211] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,16000:1" }
-Recipes[1226212] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,4387:2" }
-Recipes[1226213] = { item = 238781, profession = 202, skill = 300, yellow = 305, gray = 305, reagents = "16006:1,18631:2,10560:1,10561:2,10588:2,12811:1", name = "Semisafe Transporter: New Avalon", recipeItem = 238789, recipeItemBound = true }
-Recipes[1226689] = { item = 238925, profession = 165, skill = 275, yellow = 280, gray = 290, reagents = "12811:1,8170:24,15407:2", recipeItem = 238927, recipeItemBound = true }
-Recipes[1226690] = { item = 238926, profession = 165, skill = 275, yellow = 280, gray = 290, reagents = "12811:1,15408:24,15407:2", recipeItem = 238928, recipeItemBound = true }
-Recipes[1227723] = { item = 239147, profession = 197, skill = 250, yellow = 260, gray = 265, reagents = "12811:1,14048:14,2604:8,14227:3", recipeItem = 239149, recipeItemBound = true }
-Recipes[1227724] = { item = 239148, profession = 197, skill = 290, yellow = 300, gray = 305, reagents = "12938:1,14048:24,2604:4,12808:2,12811:2", recipeItem = 239150, recipeItemBound = true }
-Recipes[1228088] = { item = 237023, profession = 202, skill = 250, yellow = 255, gray = 260, reagents = "15994:1,10560:1,4382:1", name = "Pop-Up Shrub", recipeItem = 239222, recipeItemBound = true }
+Recipes[1224636] = { item = 238292, profession = 164, skill = 260, yellow = 270, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238326, isUnavailable = true }
+Recipes[1224637] = { item = 238293, profession = 164, skill = 250, yellow = 260, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238327, isUnavailable = true }
+Recipes[1224638] = { item = 238294, profession = 164, skill = 270, yellow = 280, gray = 305, reagents = "12938:1,12811:1,12359:20", recipeItem = 238328, isUnavailable = true }
+Recipes[1224639] = { item = 238295, profession = 164, skill = 260, yellow = 270, gray = 305, reagents = "12811:1,12359:20", recipeItem = 238329, isUnavailable = true }
+Recipes[1225758] = { item = 238637, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12202:2,239016:1", recipeItem = 238645, recipeItemBound = true, isUnavailable = true }
+Recipes[1225759] = { item = 238638, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12203:2,239016:1", recipeItem = 238646, recipeItemBound = true, isUnavailable = true }
+Recipes[1225760] = { item = 238639, profession = 185, skill = 250, yellow = 260, gray = 280, count = 2, reagents = "12207:2,239016:1", recipeItem = 238647, recipeItemBound = true, isUnavailable = true }
+Recipes[1225762] = { item = 238641, profession = 185, skill = 280, yellow = 290, gray = 310, reagents = "4603:12,12184:4,6362:3,239017:1", recipeItem = 238649, recipeItemBound = true, isUnavailable = true }
+Recipes[1225763] = { item = 238642, profession = 185, skill = 280, yellow = 290, gray = 310, reagents = "13888:12,3712:4,3404:3,239017:1", recipeItem = 238650, recipeItemBound = true, isUnavailable = true }
+Recipes[1226206] = { item = 238737, profession = 202, yellow = 260, gray = 280, reagents = "10561:1,10558:2", name = "Tinkerbox", isUnavailable = true }
+Recipes[1226207] = { item = 238734, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,15994:1", name = "Tinkerbox: Teleport", isUnavailable = true }
+Recipes[1226208] = { item = 238735, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,16000:1", name = "Tinkerbox: Nitro Boosts", isUnavailable = true }
+Recipes[1226209] = { item = 238736, profession = 202, yellow = 270, gray = 290, reagents = "238737:1,10560:1,4387:2", name = "Tinkerbox: Magnetic Displacement", isUnavailable = true }
+Recipes[1226210] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,15994:1", isUnavailable = true }
+Recipes[1226211] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,16000:1", isUnavailable = true }
+Recipes[1226212] = { profession = 202, yellow = 280, gray = 285, reagents = "238737:1,16006:1,4387:2", isUnavailable = true }
+Recipes[1226213] = { item = 238781, profession = 202, skill = 300, yellow = 305, gray = 305, reagents = "16006:1,18631:2,10560:1,10561:2,10588:2,12811:1", name = "Semisafe Transporter: New Avalon", recipeItem = 238789, recipeItemBound = true, isUnavailable = true }
+Recipes[1226689] = { item = 238925, profession = 165, skill = 275, yellow = 280, gray = 290, reagents = "12811:1,8170:24,15407:2", recipeItem = 238927, recipeItemBound = true, isUnavailable = true }
+Recipes[1226690] = { item = 238926, profession = 165, skill = 275, yellow = 280, gray = 290, reagents = "12811:1,15408:24,15407:2", recipeItem = 238928, recipeItemBound = true, isUnavailable = true }
+Recipes[1227723] = { item = 239147, profession = 197, skill = 250, yellow = 260, gray = 265, reagents = "12811:1,14048:14,2604:8,14227:3", recipeItem = 239149, recipeItemBound = true, isUnavailable = true }
+Recipes[1227724] = { item = 239148, profession = 197, skill = 290, yellow = 300, gray = 305, reagents = "12938:1,14048:24,2604:4,12808:2,12811:2", recipeItem = 239150, recipeItemBound = true, isUnavailable = true }
+Recipes[1228088] = { item = 237023, profession = 202, skill = 250, yellow = 255, gray = 260, reagents = "15994:1,10560:1,4382:1", name = "Pop-Up Shrub", recipeItem = 239222, recipeItemBound = true, isUnavailable = true }
 Recipes[1229432] = { item = 279978, profession = 165, skill = 20, yellow = 20, gray = 20, reagents = "2318:5", name = "Camp Tent" }
 Recipes[1229504] = { item = 279972, profession = 197, skill = 20, yellow = 20, gray = 20, reagents = "2996:1,2320:1", name = "Faction Banner" }
 Recipes[1229517] = { item = 279979, profession = 393, skill = 20, yellow = 20, gray = 20, reagents = "2318:3,4470:2" }
@@ -1619,11 +1622,11 @@ Recipes[1230171] = { item = 279944, profession = 164, skill = 20, yellow = 20, g
 Recipes[1230564] = { item = 279956, profession = 171, skill = 20, yellow = 20, gray = 20, reagents = "2447:1,3371:1", name = "Mana Well" }
 Recipes[1230643] = { item = 279976, profession = 333, skill = 20, yellow = 20, gray = 20, reagents = "4470:1,10940:1", name = "Enchanted Lute" }
 Recipes[1230656] = { item = 279950, profession = 202, skill = 20, yellow = 20, gray = 20, reagents = "4359:1,4361:1", name = "Reagent Bot" }
-Recipes[1231128] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:5,12811:2,20725:2,12938:1", recipeItem = 241191, recipeItemBound = true }
-Recipes[1231139] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:10,12811:4,20725:4,12938:1", recipeItem = 241195, recipeItemBound = true }
-Recipes[1231164] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:6,12811:3,20725:2,12938:1", recipeItem = 241201, recipeItemBound = true }
+Recipes[1231128] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:5,12811:2,20725:2,12938:1", recipeItem = 241191, recipeItemBound = true, isUnavailable = true }
+Recipes[1231139] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:10,12811:4,20725:4,12938:1", recipeItem = 241195, recipeItemBound = true, isUnavailable = true }
+Recipes[1231164] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:6,12811:3,20725:2,12938:1", recipeItem = 241201, recipeItemBound = true, isUnavailable = true }
 Recipes[1231583] = { item = 241650, profession = 171, skill = 250, yellow = 290, gray = 330, reagents = "8925:1,13466:1,730:1", recipeItem = 241651, recipeItemBound = true }
-Recipes[1232172] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:10,12811:6,20725:4,12938:1", recipeItem = 242361, recipeItemBound = true }
+Recipes[1232172] = { profession = 333, skill = 280, yellow = 305, gray = 310, reagents = "14344:10,12811:6,20725:4,12938:1", recipeItem = 242361, recipeItemBound = true, isUnavailable = true }
 Recipes[1244421] = { item = 246948, profession = 171, skill = 250, yellow = 260, gray = 270, reagents = "3819:4,8846:2,3372:1", name = "Distilled Firewater", recipeItem = 236754, recipeItemBound = true }
 Recipes[1244431] = { item = 118, profession = 129, skill = 1, yellow = 55, gray = 95, reagents = "3371:1,2678:1,2447:1", name = "Minor Healing Potion" }
 Recipes[1244432] = { item = 858, profession = 129, skill = 55, yellow = 85, gray = 125, reagents = "3371:1,2678:2,2450:1", name = "Lesser Healing Potion" }
@@ -1640,7 +1643,7 @@ Recipes[1245250] = { item = 247755, profession = 171, yellow = 10, gray = 15, re
 Recipes[1245287] = { item = 6217, profession = 164, yellow = 10, gray = 15, reagents = "2840:1", name = "Copper Rod" }
 Recipes[1245320] = { item = 247786, profession = 333, yellow = 10, gray = 15, count = 3, reagents = "10940:1", name = "Dust to Motes" }
 Recipes[1245321] = { item = 247789, profession = 333, yellow = 10, gray = 15, reagents = "4470:1,247786:1", name = "Novice's Practice Wand" }
-Recipes[1247741] = { item = 8957, profession = 185, yellow = 210, gray = 220, reagents = "8959:1", name = "Spinefin Halibut" }
+Recipes[1247741] = { item = 8957, profession = 185, yellow = 210, gray = 220, reagents = "8959:1", name = "Spinefin Halibut", isUnavailable = true }
 Recipes[1248458] = { profession = 333, skill = 70, yellow = 110, gray = 150, reagents = "10938:1", name = "Enchant Bracer - Minor Intellect", recipeItem = 249474, recipeItemBound = true }
 Recipes[1248459] = { profession = 333, skill = 90, yellow = 120, gray = 160, reagents = "10938:2", name = "Enchant Bracer - Minor Healing Power", recipeItem = 249475, recipeItemBound = true }
 Recipes[1248460] = { profession = 333, skill = 140, yellow = 165, gray = 205, reagents = "11134:1", name = "Enchant Bracer - Lesser Agility", recipeItem = 249486, recipeItemBound = true }
@@ -1711,7 +1714,7 @@ Recipes[1249966] = { item = 249874, profession = 185, skill = 180, yellow = 185,
 Recipes[1249967] = { item = 249875, profession = 185, skill = 200, yellow = 215, gray = 225, reagents = "1645:1,3713:3,4402:1", name = "Spicy Smoothie", recipeItem = 249889, recipeItemBound = true }
 Recipes[1249968] = { item = 249876, profession = 185, skill = 250, yellow = 255, gray = 270, reagents = "8766:1,3713:4,8146:1", name = "Wicked Smoothie", recipeItem = 249890, recipeItemBound = true }
 Recipes[1250142] = { item = 250065, profession = 185, skill = 225, yellow = 230, gray = 245, reagents = "5471:2,2692:3", name = "Savory Stag Sliders", recipeItem = 250173, recipeItemBound = true }
-Recipes[1250143] = { item = 250066, profession = 185, skill = 275, yellow = 280, gray = 310, reagents = "3404:3,3713:3", name = "Soaring Pamplona", recipeItem = 250174, recipeItemBound = true }
+Recipes[1250143] = { item = 250066, profession = 185, skill = 275, yellow = 280, gray = 310, reagents = "3404:3,3713:3", name = "Soaring Pamplona", recipeItem = 250174, recipeItemBound = true, isUnavailable = true }
 Recipes[1250144] = { item = 250067, profession = 185, skill = 275, yellow = 280, gray = 310, reagents = "12223:3,3713:2", name = "Bat Hachee", recipeItem = 250175, recipeItemBound = true }
 Recipes[1250145] = { item = 250068, profession = 185, skill = 275, yellow = 280, gray = 310, reagents = "3712:3,3713:3", name = "Savory Turtle Stew", recipeItem = 250176, recipeItemBound = true }
 Recipes[1250146] = { item = 250069, profession = 185, skill = 275, yellow = 285, gray = 315, reagents = "12203:3,3713:3", name = "Flank au Poivre", recipeItem = 250177, recipeItemBound = true }
@@ -1727,7 +1730,7 @@ Recipes[1250155] = { item = 250078, profession = 185, skill = 175, yellow = 195,
 Recipes[1250156] = { item = 250079, profession = 185, skill = 25, yellow = 35, gray = 75, reagents = "3685:1,2678:4", name = "Tasty Raptor Bites", recipeItem = 250187, recipeItemBound = true }
 Recipes[1250157] = { item = 250080, profession = 185, skill = 75, yellow = 80, gray = 95, reagents = "6889:1,2678:4", name = "Breakfast Omelette", recipeItem = 250188, recipeItemBound = true }
 Recipes[1250158] = { item = 250081, profession = 185, skill = 275, yellow = 280, gray = 310, reagents = "7974:3,3713:4", name = "Clam Linguine", recipeItem = 250189, recipeItemBound = true }
-Recipes[1250775] = { item = 250326, profession = 171, yellow = 205, gray = 210, reagents = "3818:3,3358:1,3372:1", name = "Revealing Draught" }
+Recipes[1250775] = { item = 250326, profession = 171, yellow = 205, gray = 210, reagents = "3818:3,3358:1,3372:1", name = "Revealing Draught", isUnavailable = true }
 Recipes[1250776] = { item = 250327, profession = 171, skill = 195, yellow = 200, gray = 205, reagents = "3818:2,3821:2,3372:1", name = "Draught of Predatory Senses", recipeItem = 250363 }
 Recipes[1250777] = { item = 250328, profession = 171, skill = 275, yellow = 280, gray = 285, reagents = "13463:3,8846:2,8925:1", name = "Elixir of Cunning", recipeItem = 250364, recipeItemBound = true }
 Recipes[1250778] = { item = 250329, profession = 171, skill = 250, yellow = 255, gray = 260, reagents = "13464:2,8838:4,8925:1", name = "Elixir of the Phalanx", recipeItem = 250365, recipeItemBound = true }
@@ -1891,12 +1894,12 @@ Recipes[1252338] = { item = 250589, profession = 164, skill = 255, yellow = 275,
 Recipes[1252339] = { item = 250590, profession = 164, skill = 255, yellow = 275, gray = 295, reagents = "12359:16,12361:1", name = "Blessed Plate Bracers", recipeItem = 251442, recipeItemBound = true }
 Recipes[1252340] = { item = 250591, profession = 164, skill = 270, yellow = 290, gray = 310, reagents = "12359:40,12361:2", name = "Blessed Plate Leggings", recipeItem = 251443, recipeItemBound = true }
 Recipes[1252341] = { item = 250592, profession = 164, skill = 270, yellow = 290, gray = 310, reagents = "12359:18,12361:1,7071:1,8170:6", name = "Blessed Plate Belt", recipeItem = 251444, recipeItemBound = true }
-Recipes[1252342] = { item = 250593, profession = 164, skill = 275, yellow = 295, gray = 315, reagents = "12359:30,12361:2", name = "Blessed Plate Helm", recipeItem = 251445, recipeItemBound = true }
+Recipes[1252342] = { item = 250593, profession = 164, skill = 275, yellow = 295, gray = 315, reagents = "12359:30,12361:2", name = "Blessed Plate Helm", recipeItem = 251445, recipeItemBound = true, isUnavailable = true }
 Recipes[1252343] = { item = 250594, profession = 164, skill = 280, yellow = 300, gray = 320, reagents = "12359:36,12361:2", name = "Blessed Plate Chest", recipeItem = 251446, recipeItemBound = true }
 Recipes[1252344] = { item = 250595, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:8,251291:24,7082:4,7078:4,249726:4", name = "Enriched Thorium Breastplate", recipeItem = 251447, recipeItemBound = true }
 Recipes[1252345] = { item = 250596, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:10,251291:20,7082:6,249726:3", name = "Enriched Thorium Leggings", recipeItem = 251448, recipeItemBound = true }
 Recipes[1252346] = { item = 250597, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:6,251291:16,7078:6,249726:3", name = "Enriched Thorium Helm", recipeItem = 251449, recipeItemBound = true }
-Recipes[1252347] = { item = 250598, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:12,251291:20,7082:10,13512:2", name = "Champion's Legplates", recipeItem = 251450, recipeItemBound = true }
+Recipes[1252347] = { item = 250598, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:12,251291:20,7082:10,13512:2", name = "Champion's Legplates", recipeItem = 251450, recipeItemBound = true, isUnavailable = true }
 Recipes[1252348] = { item = 250599, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:12,12359:80,7910:10,12800:4,7971:20", name = "Stalwart Helm", recipeItem = 251451, recipeItemBound = true }
 Recipes[1252349] = { item = 250600, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:12,251291:20,7078:10,13511:2", name = "Martyr's Legplates", recipeItem = 251452, recipeItemBound = true }
 Recipes[1252350] = { item = 250601, profession = 164, skill = 300, yellow = 320, gray = 340, reagents = "251290:12,12359:80,12361:10,12800:4,12662:20", name = "Breastplate of Salvation", recipeItem = 251453, recipeItemBound = true }
@@ -1944,7 +1947,7 @@ Recipes[1254986] = { item = 252587, profession = 165, skill = 250, yellow = 255,
 Recipes[1254987] = { item = 252586, profession = 165, skill = 250, yellow = 255, gray = 255, reagents = "4304:16,8172:2,3864:4", name = "Skirmisher's Mail Gauntlets", recipeItem = 252920 }
 Recipes[1254988] = { item = 252585, profession = 165, skill = 250, yellow = 255, gray = 255, reagents = "4304:16,8172:2,7070:4", name = "Skycaller's Mail Gauntlets", recipeItem = 252919 }
 Recipes[1254989] = { item = 252584, profession = 165, skill = 250, yellow = 255, gray = 255, reagents = "4304:16,8172:2,7069:4", name = "Stalker's Mail Gauntlets", recipeItem = 252918 }
-Recipes[1254990] = { item = 252583, profession = 165, skill = 250, yellow = 270, gray = 290, reagents = "8170:4,15408:8,14341:1,7069:2", name = "Charged Scorpid Shoulder", recipeItem = 252917 }
+Recipes[1254990] = { item = 252583, profession = 165, skill = 250, yellow = 270, gray = 290, reagents = "8170:4,15408:8,14341:1,7069:2", name = "Charged Scorpid Shoulder", recipeItem = 252917, isUnavailable = true }
 Recipes[1254991] = { item = 252582, profession = 165, skill = 250, yellow = 270, gray = 290, reagents = "8170:7,15408:2,14341:1", name = "Supple Scorpid Bracers", recipeItem = 252916 }
 Recipes[1254992] = { item = 252581, profession = 165, skill = 240, yellow = 260, gray = 280, reagents = "8170:4,15408:6,14341:1,7069:2", name = "Charged Scorpid Helm", recipeItem = 252915 }
 Recipes[1254993] = { item = 252580, profession = 165, skill = 240, yellow = 260, gray = 280, reagents = "8170:9,15408:4,14341:1", name = "Supple Scorpid Leggings", recipeItem = 252914 }
@@ -1977,7 +1980,7 @@ Recipes[1255019] = { item = 252559, profession = 165, skill = 275, yellow = 295,
 Recipes[1255020] = { item = 252558, profession = 165, skill = 275, yellow = 295, gray = 315, reagents = "8170:12,14341:1,6261:1,15407:1", name = "Tooled Leather Epaulets", recipeItem = 252887 }
 Recipes[1255021] = { item = 252481, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:14,14341:1,6260:2", name = "Blue Suede Belt", recipeItem = 252886 }
 Recipes[1255022] = { item = 252557, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:10,14341:1,6261:1", name = "Tooled Leather Bracers", recipeItem = 252885 }
-Recipes[1255023] = { item = 252556, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:12,14341:1,2325:1,15407:1", name = "Wicked Leather Shoulder", recipeItem = 252884 }
+Recipes[1255023] = { item = 252556, profession = 165, skill = 270, yellow = 290, gray = 310, reagents = "8170:12,14341:1,2325:1,15407:1", name = "Wicked Leather Shoulder", recipeItem = 252884, isUnavailable = true }
 Recipes[1255024] = { item = 252480, profession = 165, skill = 265, yellow = 285, gray = 305, reagents = "8170:14,15407:2,14341:2,6260:4,15415:6", name = "Blue Suede Armor", recipeItem = 252883, recipeItemBound = true }
 Recipes[1255025] = { item = 252555, profession = 165, skill = 265, yellow = 285, gray = 305, reagents = "8170:14,14341:1,6261:1", name = "Tooled Leather Crown", recipeItem = 252882 }
 Recipes[1255026] = { item = 252554, profession = 165, skill = 260, yellow = 280, gray = 300, reagents = "8170:10,14341:1,6260:2", name = "Blue Suede Shoulder", recipeItem = 252881 }
@@ -2098,7 +2101,7 @@ Recipes[1255143] = { item = 252427, profession = 165, skill = 35, yellow = 40, g
 Recipes[1255144] = { item = 252426, profession = 165, skill = 35, yellow = 40, gray = 40, reagents = "2318:12,4231:2,5784:4", name = "Murloc Scale Shoes", recipeItem = 252763 }
 Recipes[1255145] = { item = 252425, profession = 165, skill = 35, yellow = 40, gray = 40, reagents = "2318:24,4231:2,4340:1", recipeItem = 252762 }
 Recipes[1255146] = { item = 252424, profession = 165, skill = 35, yellow = 40, gray = 40, reagents = "2318:12,4231:2,7286:2", name = "Black Whelp Slippers", recipeItem = 252761 }
-Recipes[1255241] = { item = 252683, profession = 185, reagents = "252948:1,5471:1,12207:1", name = "Cleansing Stew" }
+Recipes[1255241] = { item = 252683, profession = 185, reagents = "252948:1,5471:1,12207:1", name = "Cleansing Stew", isUnavailable = true }
 Recipes[1257013] = { item = 253664, profession = 197, skill = 5, yellow = 30, gray = 65, reagents = "2996:6,2320:6", name = "Linen Reagent Bag", recipeItem = 253665 }
 Recipes[1257017] = { item = 253667, profession = 197, skill = 70, yellow = 75, gray = 110, reagents = "2997:3,2321:1,249409:1", name = "Woolen Reagent Bag", recipeItem = 253668 }
 Recipes[1257368] = { item = 253885, profession = 197, skill = 50, yellow = 55, gray = 55, reagents = "2996:8,2321:2,2455:2", name = "Novice Arcanist's Sash", recipeItem = 253886 }
@@ -2297,12 +2300,12 @@ Recipes[1266935] = { item = 260822, profession = 202, skill = 300, yellow = 320,
 Recipes[1266936] = { item = 260823, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "3860:10,18631:1,7075:4,7082:4,251290:2", name = "Dimensional Transporter - Mt. Hyjal", recipeItem = 264233, recipeItemBound = true }
 Recipes[1266937] = { item = 260824, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "16204:10,14344:2,249726:2,251290:2", name = "Gnomish Poultryizer", recipeItem = 264234, recipeItemBound = true }
 Recipes[1266938] = { item = 260825, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "249431:2,249726:2,249429:8,12359:8", name = "Ultralight Goblin Glider", recipeItem = 264235, recipeItemBound = true }
-Recipes[1266939] = { item = 260826, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "7076:2,7078:2,7082:2,7080:2,248822:2", name = "Gnomish Weather Machine", recipeItem = 264236, recipeItemBound = true }
+Recipes[1266939] = { item = 260826, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "7076:2,7078:2,7082:2,7080:2,248822:2", name = "Gnomish Weather Machine", recipeItem = 264236, recipeItemBound = true, isUnavailable = true }
 Recipes[1266940] = { item = 260827, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "7082:6,16204:6,248820:2,251290:2,248823:4", name = "Stealthman 52", recipeItem = 264237, recipeItemBound = true }
-Recipes[1266941] = { item = 260828, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238787:1,260813:2", name = "SAF-T Nitro Boosts", recipeItem = 264238 }
-Recipes[1266942] = { item = 260829, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238788:1,260815:1", name = "EZ-Thro Magnetic Displacer", recipeItem = 264239 }
-Recipes[1266943] = { item = 260830, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238786:1,260813:2", name = "SAF-T Teleport", recipeItem = 264240 }
-Recipes[1270632] = { item = 263507, profession = 185, yellow = 80, gray = 85, reagents = "10284:5", name = "Critter Cookie" }
+Recipes[1266941] = { item = 260828, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238787:1,260813:2", name = "SAF-T Nitro Boosts", recipeItem = 264238, isUnavailable = true }
+Recipes[1266942] = { item = 260829, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238788:1,260815:1", name = "EZ-Thro Magnetic Displacer", recipeItem = 264239, isUnavailable = true }
+Recipes[1266943] = { item = 260830, profession = 202, skill = 300, yellow = 320, gray = 340, reagents = "238786:1,260813:2", name = "SAF-T Teleport", recipeItem = 264240, isUnavailable = true }
+Recipes[1270632] = { item = 263507, profession = 185, yellow = 80, gray = 85, reagents = "10284:5", name = "Critter Cookie", isUnavailable = true }
 Recipes[1270633] = { item = 263509, profession = 185, skill = 25, yellow = 30, gray = 45, reagents = "6889:2,10284:1", name = "Skywall Souffle", recipeItem = 263511 }
 Recipes[1270635] = { item = 263512, profession = 185, skill = 35, yellow = 40, gray = 55, reagents = "2675:1,10284:1", name = "Pincer Bites", recipeItem = 263513 }
 Recipes[1283400] = { item = 279961, profession = 185, skill = 90, yellow = 95, gray = 95, reagents = "11291:1", name = "Journeyman Campfire", recipeItem = 273087 }
@@ -2377,13 +2380,13 @@ Recipes[1292985] = { item = 273948, profession = 164, skill = 300, yellow = 320,
 Recipes[1292986] = { item = 273949, profession = 164, skill = 300, yellow = 320, gray = 330, reagents = "274030:3,12360:2,251291:12,18567:1", name = "Handguards of Glory", recipeItem = 274017, recipeItemBound = true }
 Recipes[1292987] = { item = 273950, profession = 164, skill = 300, yellow = 320, gray = 330, reagents = "274030:3,12360:2,251291:12,18567:1", name = "Pauldrons of Glory", recipeItem = 274018, recipeItemBound = true }
 Recipes[1292988] = { item = 273951, profession = 164, skill = 300, yellow = 320, gray = 330, reagents = "274030:3,12360:2,251291:12,18567:1", name = "Sabatons of Glory", recipeItem = 274019, recipeItemBound = true }
-Recipes[1293088] = { item = 274048, profession = 202, yellow = 125, gray = 145, reagents = "249409:1,249391:1,3575:1", name = "9-60 Battery Pack" }
-Recipes[1293559] = { item = 274273, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248821:12,13464:9,18256:1", name = "Flask of Natural Accuracy", recipeItem = 274277, recipeItemBound = true }
-Recipes[1293560] = { item = 274274, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248821:18,13465:6,18256:1", name = "Flask of Natural Aggression", recipeItem = 274278, recipeItemBound = true }
-Recipes[1293561] = { item = 274275, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248823:12,13463:9,18256:1", name = "Flask of Natural Precision", recipeItem = 274279, recipeItemBound = true }
-Recipes[1293562] = { item = 274276, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248823:18,13467:6,18256:1", name = "Flask of Natural Swiftness", recipeItem = 274280, recipeItemBound = true }
-Recipes[1293849] = { item = 274387, profession = 202, skill = 300, yellow = 310, gray = 320, count = 200, reagents = "251291:8,17056:5,7069:1", name = "Swiftfeather Arrow", recipeItem = 274389, recipeItemBound = true }
-Recipes[1293850] = { item = 274388, profession = 202, skill = 300, yellow = 310, gray = 320, count = 200, reagents = "251291:8,12365:8,7067:1", name = "Swiftstrike Shot", recipeItem = 274390, recipeItemBound = true }
+Recipes[1293088] = { item = 274048, profession = 202, yellow = 125, gray = 145, reagents = "249409:1,249391:1,3575:1", name = "9-60 Battery Pack", source = "drop" }
+Recipes[1293559] = { item = 274273, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248821:12,13464:9,18256:1", name = "Flask of Natural Accuracy", recipeItem = 274277, recipeItemBound = true, isUnavailable = true }
+Recipes[1293560] = { item = 274274, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248821:18,13465:6,18256:1", name = "Flask of Natural Aggression", recipeItem = 274278, recipeItemBound = true, isUnavailable = true }
+Recipes[1293561] = { item = 274275, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248823:12,13463:9,18256:1", name = "Flask of Natural Precision", recipeItem = 274279, recipeItemBound = true, isUnavailable = true }
+Recipes[1293562] = { item = 274276, profession = 171, skill = 300, yellow = 320, gray = 330, reagents = "248822:1,248823:18,13467:6,18256:1", name = "Flask of Natural Swiftness", recipeItem = 274280, recipeItemBound = true, isUnavailable = true }
+Recipes[1293849] = { item = 274387, profession = 202, skill = 300, yellow = 310, gray = 320, count = 200, reagents = "251291:8,17056:5,7069:1", name = "Swiftfeather Arrow", recipeItem = 274389, recipeItemBound = true, isUnavailable = true }
+Recipes[1293850] = { item = 274388, profession = 202, skill = 300, yellow = 310, gray = 320, count = 200, reagents = "251291:8,12365:8,7067:1", name = "Swiftstrike Shot", recipeItem = 274390, recipeItemBound = true, isUnavailable = true }
 Recipes[1294014] = { item = 267341, profession = 185, skill = 275, yellow = 280, gray = 285, reagents = "249796:3,3713:1", name = "Sweetpaw Jam", recipeItem = 274415, recipeItemBound = true }
 Recipes[1294054] = { profession = 333, skill = 295, yellow = 295, gray = 300, reagents = "248822:1,14343:2,16204:12,16202:4", name = "Enchant Gloves - Lotus Claw", recipeItem = 274424, recipeItemBound = true }
 Recipes[1295805] = { item = 274971, profession = 185, skill = 200, yellow = 220, gray = 240, reagents = "730:2,12206:1,2692:1", name = "Briny Seafood Stew", recipeItem = 274972, recipeItemBound = true }
@@ -2485,38 +2488,38 @@ Recipes[1302508] = { item = 277651, profession = 3012, reagents = "17056:1" }
 Recipes[1302598] = { item = 277672, profession = 164, skill = 50, yellow = 60, gray = 70, reagents = "2840:9", name = "Rough Copper Chain Boots", recipeItem = 277673, recipeItemBound = true }
 Recipes[1302604] = { item = 277715, profession = 165, skill = 30, yellow = 40, gray = 50, reagents = "2318:8,4231:1,2320:3", name = "Light Leather Reagent Bag", recipeItem = 277716, recipeItemBound = true }
 Recipes[1306126] = { item = 251291, profession = 186, yellow = 300, gray = 315, reagents = "248815:1" }
-Recipes[1306520] = { item = 279246, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,20725:1,14344:6,16202:5", name = "Torch of Light", recipeItem = 279295, recipeItemBound = true }
-Recipes[1306521] = { item = 279247, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Steadfast Libram", recipeItem = 279296, recipeItemBound = true }
-Recipes[1306522] = { item = 279248, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Libram of Infusion", recipeItem = 279297, recipeItemBound = true }
-Recipes[1306523] = { item = 279249, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Totem of Urgency", recipeItem = 279298, recipeItemBound = true }
-Recipes[1306524] = { item = 279250, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Idol of Swiftness", recipeItem = 279299, recipeItemBound = true }
-Recipes[1306525] = { item = 279251, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Idol of the Ursine Twins", recipeItem = 279300, recipeItemBound = true }
-Recipes[1306526] = { item = 279252, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Elderwild Waistcord", recipeItem = 279301, recipeItemBound = true }
-Recipes[1306527] = { item = 279253, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,248824:2,248825:22", name = "Outlaw's Collar", recipeItem = 279302, recipeItemBound = true }
-Recipes[1306528] = { item = 279254, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,248824:2,248825:18", name = "Elderwild Pants", recipeItem = 279303, recipeItemBound = true }
-Recipes[1306529] = { item = 279255, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Eternity Pauldrons", recipeItem = 279304, recipeItemBound = true }
-Recipes[1306530] = { item = 279256, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,248824:1,248825:10", name = "Tranquil Wristguards", recipeItem = 279305, recipeItemBound = true }
-Recipes[1306531] = { item = 279257, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Mourning Handguards", recipeItem = 279306, recipeItemBound = true }
-Recipes[1306532] = { item = 279258, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "248825:22,14341:3", name = "Wild Leather Armor Kit", recipeItem = 279307, recipeItemBound = true }
-Recipes[1306533] = { item = 279259, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:14", name = "Ironwood Blade", recipeItem = 279308, recipeItemBound = true }
-Recipes[1306534] = { item = 279260, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:4,251290:1,251291:20", name = "Forest Defender's Axe", recipeItem = 279309, recipeItemBound = true }
-Recipes[1306535] = { item = 279261, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:16", name = "Greenhammer", recipeItem = 279310, recipeItemBound = true }
-Recipes[1306536] = { item = 279262, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:10", name = "Evergreen Shield", recipeItem = 279311, recipeItemBound = true }
-Recipes[1306537] = { item = 279263, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:12", name = "Depleted Thorium Sabatons", recipeItem = 279312, recipeItemBound = true }
-Recipes[1306538] = { item = 279264, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:14", name = "Heavy Thorium Gauntlets", recipeItem = 279313, recipeItemBound = true }
-Recipes[1306539] = { item = 279265, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,251290:1,251291:18", name = "Azerothium Legplates", recipeItem = 279314, recipeItemBound = true }
-Recipes[1306540] = { item = 279266, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,14342:3,14048:9", name = "Robes of Fiery Devastation", recipeItem = 279315, recipeItemBound = true }
-Recipes[1306541] = { item = 279267, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,14342:2,14048:7", name = "Mana-infused Cord", recipeItem = 279316, recipeItemBound = true }
-Recipes[1306542] = { item = 279268, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,14342:2,14048:7", name = "Rime-encrusted Boots", recipeItem = 279317, recipeItemBound = true }
-Recipes[1306543] = { item = 279269, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,14342:1,14048:5", name = "Fel Cape", recipeItem = 279318, recipeItemBound = true }
-Recipes[1306544] = { item = 279270, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,14342:1,14048:5", name = "Cloak of Earth and Sky", recipeItem = 279319, recipeItemBound = true }
-Recipes[1306545] = { item = 279271, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "14256:8,14048:6", name = "Felblood Soul Bag", recipeItem = 279320, recipeItemBound = true }
-Recipes[1306546] = { item = 279272, profession = 202, skill = 300, yellow = 310, gray = 325, reagents = "251290:1,251291:12", name = "SAF-T Ultra Precision Scope", recipeItem = 279321, recipeItemBound = true }
-Recipes[1306547] = { item = 279273, profession = 202, skill = 300, yellow = 310, gray = 325, reagents = "274030:4,251290:2,251291:10,12800:1", name = "Hyper Deluxe Sniper Rifle Mk XVII", recipeItem = 279322, recipeItemBound = true }
+Recipes[1306520] = { item = 279246, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,20725:1,14344:6,16202:5", name = "Torch of Light", recipeItem = 279295, recipeItemBound = true, isUnavailable = true }
+Recipes[1306521] = { item = 279247, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Steadfast Libram", recipeItem = 279296, recipeItemBound = true, isUnavailable = true }
+Recipes[1306522] = { item = 279248, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Libram of Infusion", recipeItem = 279297, recipeItemBound = true, isUnavailable = true }
+Recipes[1306523] = { item = 279249, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Totem of Urgency", recipeItem = 279298, recipeItemBound = true, isUnavailable = true }
+Recipes[1306524] = { item = 279250, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Idol of Swiftness", recipeItem = 279299, recipeItemBound = true, isUnavailable = true }
+Recipes[1306525] = { item = 279251, profession = 333, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,20725:1,16203:2,16204:12", name = "Idol of the Ursine Twins", recipeItem = 279300, recipeItemBound = true, isUnavailable = true }
+Recipes[1306526] = { item = 279252, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Elderwild Waistcord", recipeItem = 279301, recipeItemBound = true, isUnavailable = true }
+Recipes[1306527] = { item = 279253, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,248824:2,248825:22", name = "Outlaw's Collar", recipeItem = 279302, recipeItemBound = true, isUnavailable = true }
+Recipes[1306528] = { item = 279254, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,248824:2,248825:18", name = "Elderwild Pants", recipeItem = 279303, recipeItemBound = true, isUnavailable = true }
+Recipes[1306529] = { item = 279255, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Eternity Pauldrons", recipeItem = 279304, recipeItemBound = true, isUnavailable = true }
+Recipes[1306530] = { item = 279256, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,248824:1,248825:10", name = "Tranquil Wristguards", recipeItem = 279305, recipeItemBound = true, isUnavailable = true }
+Recipes[1306531] = { item = 279257, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,248824:1,248825:12", name = "Mourning Handguards", recipeItem = 279306, recipeItemBound = true, isUnavailable = true }
+Recipes[1306532] = { item = 279258, profession = 165, skill = 300, yellow = 310, gray = 325, reagents = "248825:22,14341:3", name = "Wild Leather Armor Kit", recipeItem = 279307, recipeItemBound = true, isUnavailable = true }
+Recipes[1306533] = { item = 279259, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:14", name = "Ironwood Blade", recipeItem = 279308, recipeItemBound = true, isUnavailable = true }
+Recipes[1306534] = { item = 279260, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:4,251290:1,251291:20", name = "Forest Defender's Axe", recipeItem = 279309, recipeItemBound = true, isUnavailable = true }
+Recipes[1306535] = { item = 279261, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:16", name = "Greenhammer", recipeItem = 279310, recipeItemBound = true, isUnavailable = true }
+Recipes[1306536] = { item = 279262, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:10", name = "Evergreen Shield", recipeItem = 279311, recipeItemBound = true, isUnavailable = true }
+Recipes[1306537] = { item = 279263, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:12", name = "Depleted Thorium Sabatons", recipeItem = 279312, recipeItemBound = true, isUnavailable = true }
+Recipes[1306538] = { item = 279264, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,251290:1,251291:14", name = "Heavy Thorium Gauntlets", recipeItem = 279313, recipeItemBound = true, isUnavailable = true }
+Recipes[1306539] = { item = 279265, profession = 164, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,251290:1,251291:18", name = "Azerothium Legplates", recipeItem = 279314, recipeItemBound = true, isUnavailable = true }
+Recipes[1306540] = { item = 279266, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:3,14342:3,14048:9", name = "Robes of Fiery Devastation", recipeItem = 279315, recipeItemBound = true, isUnavailable = true }
+Recipes[1306541] = { item = 279267, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,14342:2,14048:7", name = "Mana-infused Cord", recipeItem = 279316, recipeItemBound = true, isUnavailable = true }
+Recipes[1306542] = { item = 279268, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:2,14342:2,14048:7", name = "Rime-encrusted Boots", recipeItem = 279317, recipeItemBound = true, isUnavailable = true }
+Recipes[1306543] = { item = 279269, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,14342:1,14048:5", name = "Fel Cape", recipeItem = 279318, recipeItemBound = true, isUnavailable = true }
+Recipes[1306544] = { item = 279270, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "274030:1,14342:1,14048:5", name = "Cloak of Earth and Sky", recipeItem = 279319, recipeItemBound = true, isUnavailable = true }
+Recipes[1306545] = { item = 279271, profession = 197, skill = 300, yellow = 310, gray = 325, reagents = "14256:8,14048:6", name = "Felblood Soul Bag", recipeItem = 279320, recipeItemBound = true, isUnavailable = true }
+Recipes[1306546] = { item = 279272, profession = 202, skill = 300, yellow = 310, gray = 325, reagents = "251290:1,251291:12", name = "SAF-T Ultra Precision Scope", recipeItem = 279321, recipeItemBound = true, isUnavailable = true }
+Recipes[1306547] = { item = 279273, profession = 202, skill = 300, yellow = 310, gray = 325, reagents = "274030:4,251290:2,251291:10,12800:1", name = "Hyper Deluxe Sniper Rifle Mk XVII", recipeItem = 279322, recipeItemBound = true, isUnavailable = true }
 Recipes[1308178] = { item = 280306, profession = 202, skill = 175, yellow = 180, gray = 185, reagents = "4382:2,4375:1,4305:2", name = "Whimsical Waistwrap", recipeItem = 280321, recipeItemBound = true }
 Recipes[1308179] = { item = 280307, profession = 202, skill = 175, yellow = 180, gray = 185, reagents = "4375:2,4382:1,2319:4", name = "Gizmo Girdle", recipeItem = 280322, recipeItemBound = true }
 Recipes[1308180] = { item = 280308, profession = 202, skill = 175, yellow = 180, gray = 185, reagents = "4371:2,4363:1,2319:4", name = "Clanking Cord", recipeItem = 280323, recipeItemBound = true }
-Recipes[1308182] = { item = 280309, profession = 202, skill = 175, yellow = 180, gray = 185, reagents = "4363:2,4371:1,3575:1", name = "Serrated Strap", recipeItem = 280324, recipeItemBound = true }
+Recipes[1308182] = { item = 280309, profession = 202, skill = 175, yellow = 180, gray = 185, reagents = "4363:2,4371:1,3575:1", name = "Serrated Strap", recipeItem = 280324, recipeItemBound = true, isUnavailable = true }
 Recipes[1308183] = { item = 280310, profession = 202, skill = 200, yellow = 205, gray = 210, reagents = "5507:1,4389:1,4339:4", name = "Floppy Goggles", recipeItem = 280325, recipeItemBound = true }
 Recipes[1308184] = { item = 280311, profession = 202, skill = 200, yellow = 205, gray = 210, reagents = "5507:1,4389:1,4234:8", name = "Bent Goggles", recipeItem = 280326, recipeItemBound = true }
 Recipes[1308185] = { item = 280312, profession = 202, skill = 200, yellow = 205, gray = 210, reagents = "5507:1,4389:1,4234:8", name = "Stuckbutton Goggles", recipeItem = 280327, recipeItemBound = true }
@@ -2530,18 +2533,18 @@ Recipes[1317961] = { item = 285278, profession = 202, skill = 285, yellow = 290,
 Recipes[1317962] = { item = 285279, profession = 164, skill = 110, yellow = 115, gray = 120, reagents = "2841:18,2842:2,818:1", name = "Cracked Blacksmith Hammer", recipeItem = 285289, recipeItemBound = true }
 Recipes[1317963] = { item = 285280, profession = 164, skill = 195, yellow = 200, gray = 205, reagents = "3860:10,3577:2,7910:1", name = "Mithril Blacksmith Hammer", recipeItem = 285290, recipeItemBound = true }
 Recipes[1317964] = { item = 285281, profession = 164, skill = 270, yellow = 275, gray = 280, reagents = "11371:4,12360:1,12361:1", name = "Arcanite Blacksmith Hammer", recipeItem = 285291, recipeItemBound = true }
-Recipes[1319154] = { item = 21560, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small Purple Rocket", recipeItem = 286076, recipeItemBound = true }
-Recipes[1319155] = { item = 21561, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small White Rocket", recipeItem = 286077, recipeItemBound = true }
-Recipes[1319156] = { item = 21562, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small Yellow Rocket", recipeItem = 286078, recipeItemBound = true }
-Recipes[1319157] = { item = 21591, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large Purple Rocket", recipeItem = 286079, recipeItemBound = true }
-Recipes[1319158] = { item = 21593, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large White Rocket", recipeItem = 286080, recipeItemBound = true }
-Recipes[1319159] = { item = 21595, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large Yellow Rocket", recipeItem = 286081, recipeItemBound = true }
-Recipes[1319160] = { item = 21575, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "Purple Rocket Cluster", recipeItem = 286082, recipeItemBound = true }
-Recipes[1319161] = { item = 21577, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "White Rocket Cluster", recipeItem = 286083, recipeItemBound = true }
-Recipes[1319162] = { item = 21578, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "Yellow Rocket Cluster", recipeItem = 286084, recipeItemBound = true }
-Recipes[1319163] = { item = 21717, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large Purple Rocket Cluster", recipeItem = 286085, recipeItemBound = true }
-Recipes[1319164] = { item = 21719, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large White Rocket Cluster", recipeItem = 286086, recipeItemBound = true }
-Recipes[1319165] = { item = 21720, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large Yellow Rocket Cluster", recipeItem = 286087, recipeItemBound = true }
+Recipes[1319154] = { item = 21560, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small Purple Rocket", recipeItem = 286076, recipeItemBound = true, isUnavailable = true }
+Recipes[1319155] = { item = 21561, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small White Rocket", recipeItem = 286077, recipeItemBound = true, isUnavailable = true }
+Recipes[1319156] = { item = 21562, profession = 202, skill = 125, yellow = 125, gray = 150, count = 5, reagents = "4364:1,2319:1", name = "Small Yellow Rocket", recipeItem = 286078, recipeItemBound = true, isUnavailable = true }
+Recipes[1319157] = { item = 21591, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large Purple Rocket", recipeItem = 286079, recipeItemBound = true, isUnavailable = true }
+Recipes[1319158] = { item = 21593, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large White Rocket", recipeItem = 286080, recipeItemBound = true, isUnavailable = true }
+Recipes[1319159] = { item = 21595, profession = 202, skill = 175, yellow = 175, gray = 200, count = 5, reagents = "4377:1,4234:1", name = "Large Yellow Rocket", recipeItem = 286081, recipeItemBound = true, isUnavailable = true }
+Recipes[1319160] = { item = 21575, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "Purple Rocket Cluster", recipeItem = 286082, recipeItemBound = true, isUnavailable = true }
+Recipes[1319161] = { item = 21577, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "White Rocket Cluster", recipeItem = 286083, recipeItemBound = true, isUnavailable = true }
+Recipes[1319162] = { item = 21578, profession = 202, skill = 225, yellow = 225, gray = 250, count = 5, reagents = "10505:1,4304:1", name = "Yellow Rocket Cluster", recipeItem = 286084, recipeItemBound = true, isUnavailable = true }
+Recipes[1319163] = { item = 21717, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large Purple Rocket Cluster", recipeItem = 286085, recipeItemBound = true, isUnavailable = true }
+Recipes[1319164] = { item = 21719, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large White Rocket Cluster", recipeItem = 286086, recipeItemBound = true, isUnavailable = true }
+Recipes[1319165] = { item = 21720, profession = 202, skill = 275, yellow = 275, gray = 285, count = 5, reagents = "15992:1,8170:1", name = "Large Yellow Rocket Cluster", recipeItem = 286087, recipeItemBound = true, isUnavailable = true }
 Recipes[1319313] = { item = 286152, profession = 185, skill = 225, yellow = 245, gray = 255, reagents = "13890:1,3713:1", name = "Plated Armorfish", recipeItem = 286153, recipeItemBound = true }
 Recipes[1328948] = { profession = 333, skill = 280, yellow = 280, gray = 300, reagents = "11178:2,11176:8,11175:2,12361:1", name = "Enchant Boots - Speed", recipeItem = 289560 }
 end)

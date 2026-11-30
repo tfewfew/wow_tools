@@ -17,6 +17,9 @@ WoWTools.prr.RegisterSource(function(...)
 -- the name of their result) has the text, "[Name]" -- exactly that name: a
 -- Shift+click on an item while the field has the focus puts it so. Hover a reagent: its price and when it was read.
 -- "Scan missing" looks up only the items the auction house has not answered for yet.
+-- The scan is one for the tab and the panel over the auction house
+-- (components/auction_panel.lua): StartScan, StatusText and the bar helpers are
+-- shared, the progress goes to both.
 
 local ADDON, ns = ...
 ns.Components = ns.Components or {}
@@ -175,7 +178,7 @@ local function RefreshList()
     end)
 end
 
-local function StatusText()
+function PricesTab.StatusText()
     if not AuctionScan.IsAvailable() then
         return Text("planner.unavailable")
     end
@@ -201,8 +204,20 @@ local function StatusText()
     return text
 end
 
+local StatusText = PricesTab.StatusText
+
+-- A bar shows how complete the prices of all the professions are.
+function PricesTab.ShowCoverage(bar)
+    local coverage = CraftPlanner.Coverage(nil)
+    local percent = math.floor(coverage.checked / math.max(coverage.total, 1) * 100)
+    bar:Start()
+    bar:SetIcon(COVERAGE_ICON)
+    bar:SetProgress(coverage.checked, coverage.total)
+    bar:SetText(Text("planner.coverage", percent, coverage.checked, coverage.total, coverage.priced))
+end
+
 local function RefreshControls()
-    local profession = ns.Components.PlannerWindow.CurrentProfession()
+    if not tab then return end
     local isRunning = AuctionScan.IsRunning()
     if isRunning then
         tab.scanButton:SetText(Text("planner.stop"))
@@ -219,20 +234,14 @@ local function RefreshControls()
     local bar = tab.progressBar
     local isScanShown = isRunning or bar:IsFinishing()
     if isScanShown then return end
-    local coverage = CraftPlanner.Coverage(nil)
-    local percent = math.floor(coverage.checked / math.max(coverage.total, 1) * 100)
-    bar:Start()
-    bar:SetIcon(COVERAGE_ICON)
-    bar:SetProgress(coverage.checked, coverage.total)
-    bar:SetText(Text("planner.coverage", percent, coverage.checked, coverage.total, coverage.priced))
+    PricesTab.ShowCoverage(bar)
 end
 
 -- The bar follows the scan: the item looked up, how far -- of all the items
 -- of all the professions, the skipped ones done already (Scan missing starts where
 -- the prices are); at the end it flashes and fades out, then shows how
--- complete the prices are again.
-local function UpdateProgressBar(done, total, isFinished)
-    local bar = tab.progressBar
+-- complete the prices are again (onHidden).
+function PricesTab.ShowScanProgress(bar, done, total, isFinished, onHidden)
     if not bar:IsShown() or bar:IsFinishing() then
         bar:Start()
     end
@@ -243,7 +252,7 @@ local function UpdateProgressBar(done, total, isFinished)
     bar:SetItem(itemID)
     if isFinished then
         bar:SetText(StatusText())
-        bar:PlayFinish(RefreshControls)
+        bar:PlayFinish(onHidden)
         return
     end
     -- a browse reads the whole auction house: the bar follows it (the size of
@@ -263,9 +272,11 @@ local function UpdateProgressBar(done, total, isFinished)
 end
 
 local function OnScanProgress(done, total, found, isFinished)
-    if not tab then return end
     scanProgress = { done = done, total = total, found = found, isFinished = isFinished }
-    UpdateProgressBar(done, total, isFinished)
+    ns.Components.AuctionPanel.OnScanProgress(done, total, isFinished)
+    ns.Components.NoPricesBanner.Refresh()   -- the first prices: the banner of the plan goes
+    if not tab then return end
+    PricesTab.ShowScanProgress(tab.progressBar, done, total, isFinished, RefreshControls)
     RefreshControls()
     -- the table follows the prices as they come, the whole of it at the end
     if isFinished or done % Config.PLANNER_REFRESH_EVERY_ITEMS == 0 then
@@ -274,13 +285,15 @@ local function OnScanProgress(done, total, found, isFinished)
 end
 
 -- The items of every profession; onlyMissing -- just the ones with no answer yet.
-local function StartScan(onlyMissing)
+function PricesTab.StartScan(onlyMissing)
     if AuctionScan.IsRunning() then return end
     local items = CraftPlanner.ItemsToScan(nil, onlyMissing)
     scanSkipped = #CraftPlanner.ItemsToScan(nil) - #items
     AuctionScan.Start(items, OnScanProgress)
     RefreshControls()
+    ns.Components.AuctionPanel.Refresh()
 end
+local StartScan = PricesTab.StartScan
 
 -- The tab inside parent (the content area of the planner window).
 function PricesTab.Create(parent)

@@ -3,8 +3,10 @@ WoWTools.prr.RegisterSource(function(...)
 -- created item -> recipes, reagent -> recipes.
 --
 -- A recipe here: { spellID, item, profession, skill, count, reagents = { { itemID, count }, ... },
--- yellow, gray -- the skill-up range, name, recipeItem -- the item that teaches it, skillUnknown -- "???", ignored --
--- hidden from players; the last two are set by hand fixes };
+-- yellow, gray -- the skill-up range, name, recipeItem -- the item that teaches it, isUnavailable -- it can't
+-- be learned on Forever now, source -- where a recipe without a recipe item is learned when no trainer teaches
+-- it ("quest", "vendor", "drop"...; nil -- a trainer), skillUnknown -- "???", ignored -- hidden from players;
+-- the last two are set by hand fixes };
 -- reagents == nil -- not known yet.
 -- The indexes are built on the first tooltip and dropped by Invalidate after a scan.
 
@@ -74,6 +76,8 @@ local function Build()
             name = row.name,
             recipeItem = row.recipeItem,
             recipeItemBound = row.recipeItemBound,   -- binds when picked up: not on the auction house
+            isUnavailable = row.isUnavailable,       -- not learnable on Forever now: listed nowhere
+            source = row.source,                     -- not a trainer recipe (no recipe item either)
         }
         if row.reagents then
             recipe.reagents = ParseReagentText(row.reagents)
@@ -144,13 +148,14 @@ local function Build()
 end
 
 -- An ignored recipe is not listed anywhere for players; in developer mode it
--- is, marked, so it can be brought back. Recipes of a hidden skill line
+-- is, marked, so it can be brought back. So is a recipe of another game version
+-- that can't be learned on Forever now (isUnavailable, docs/restricted_recipes.md). Recipes of a hidden skill line
 -- (Constants.HIDDEN_PROFESSIONS) are listed nowhere.
 function RecipeIndex.IsListed(recipe)
     if ns.Constants.HIDDEN_PROFESSIONS[recipe.profession] then
         return false
     end
-    if not recipe.ignored then
+    if not recipe.ignored and not recipe.isUnavailable then
         return true
     end
     return ns.db ~= nil and ns.db.settings.developer

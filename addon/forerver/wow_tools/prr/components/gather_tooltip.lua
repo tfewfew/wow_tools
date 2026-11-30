@@ -117,14 +117,16 @@ local function AddBlock(tooltip, profession, requirement, wowheadSource, ownSour
     local settings = ns.db.settings
     local levels = ns.SkillRange.Levels(requirement)
     tooltip:AddLine(" ")
-    tooltip:AddDoubleLine(Config.COLOR_HEADER .. ns.GameData.ProfessionName(profession) .. "|r " .. LevelsText(levels),
+    -- the levels after the name of the profession: off -- the name alone
+    local levelsText = settings.showGatheringLevels and (" " .. LevelsText(levels)) or ""
+    tooltip:AddDoubleLine(Config.COLOR_HEADER .. ns.GameData.ProfessionName(profession) .. "|r" .. levelsText,
         Config.COLOR_ADDON_MARK .. ns.Constants.ADDON_SHORT_TITLE .. "|r")
     if settings.showGatheringOwn then
         tooltip:AddLine(Config.COLOR_TEXT .. Text(COUNT_KEYS[profession] or COUNT_KEYS[Gathering.SKINNING],
             ownSource and ownSource.n or 0) .. "|r")
     end
     local skill = ns.GameData.ProfessionSkill(profession)
-    if skill then
+    if skill and settings.showGatheringSkillUp then
         tooltip:AddLine(SkillUpText(requirement, skill))
     end
     if settings.showPossibleLoot and wowheadSource then

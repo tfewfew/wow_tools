@@ -57,6 +57,10 @@ Config.PLANNER_WIDTH = 880
 -- the width of the window for each layout of the plan tab: the side-by-side ones need more
 Config.PLANNER_LAYOUT_WIDTHS = { 880, 1220, 1060 }
 Config.PLANNER_HEIGHT = 540
+-- layout 1 taller: its plan table +80% (98 -> 176 px), the reagents +20% (170 -> 204 px)
+Config.PLANNER_LAYOUT_HEIGHTS = { 652, 540, 540 }
+Config.DEBUG_TRAINER_WINDOW = false  -- a test in the game: what the trainer's window tells, in the chat
+Config.PLANNER_REDRAW_SECONDS = 5   -- the plan tab drawn again (a recipe learned without an event)
 -- skill lines the craft planner leaves out (no select, no scan): the gathering ones
 -- (Herbalism, Mining, Skinning, Fishing -- their Forever camping recipes), Survival,
 -- Comprehension, Poisons
@@ -103,6 +107,8 @@ Config.defaults = {
         showMiningNodes = true,  -- mineral veins in the world: the same
         showSkinning = true,     -- beasts: the skinning lines (only for a character with Skinning)
         skinningUnits = "all",   -- ...on "all" beasts or only "dead" ones
+        showGatheringLevels = true,  -- ...the skill levels of the node / beast: [90][115][140][190] after the profession
+        showGatheringSkillUp = true, -- ..."Skill-up chance: 83%" (or "Requires skill N") of the node / beast
         showPossibleLoot = true, -- ...the chances of Wowhead Forever (database/gathering_wowhead.lua)
         showGatheringOwn = true,     -- ...the chances of the character's own loot (gatherStats)
         showGatheringStacks = true,  -- ...how many of an item one loot gives: "1 x 50% / 2 x 50%"
@@ -134,6 +140,11 @@ Config.defaults = {
             pricesSort = { key = "profit", ascending = false },   -- the prices table
             auctionCut = 5,     -- percent the auction house keeps of a sale (neutral: 15)
         },
+        showAuctionPanel = true,     -- the PRR panel by the auction house (components/auction_panel.lua)
+        useAuctionatorPrices = false,  -- every opening of the planner loads the prices of Auctionator (on: the settings or its button in the no-prices banner)
+        -- the panel by the auction house (components/auction_panel.lua): collapsed into an icon;
+        -- where -- a place by the auction house (POSITIONS) or "free" (dragged, at point), unlocked to drag
+        auctionPanel = { collapsed = false, position = "right_bottom", isUnlocked = false, point = nil },
         window = {
             position = { "CENTER", "CENTER", 0, 0 },
             size = nil,     -- { width, height } after the player resized the window

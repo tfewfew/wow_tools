@@ -17,6 +17,10 @@ WoWTools.prr.RegisterSource(function(...)
 --     click; the game does not let an addon's own call through. The question breaks off the
 --     casts in a row: one more click goes on, with no questions (the same
 --     enchant again).
+--   a recipe not learned yet, the item that teaches it (a pattern, plans) in
+--     the bags -- Learn instead: the icon of that item, a click uses it. Using
+--     an item is the game's protected action: the secure cover does it
+--     (type "item"), out of combat only.
 
 local ADDON, ns = ...
 ns.Components = ns.Components or {}
@@ -27,6 +31,8 @@ local CraftButton = {}
 ns.Components.CraftButton = CraftButton
 
 local SIZE = 24
+local TIP_COLOR = { 1, 0.5, 0.1 }   -- the enchant tip in the tooltip: orange, it stands out
+local CLICK_READY_COLOR = { 0.1, 1, 0.1 }   -- the profession window open: one click crafts
 
 local function Settings()
     return ns.db.settings.planner
@@ -67,8 +73,23 @@ local function CanTake(recipe, guid)
     return false
 end
 
+-- The item that teaches the recipe when it is not learned and is in the bags
+-- (the button learns it then); nil -- crafts.
+local function LearnItem(recipe)
+    if not (recipe and recipe.recipeItem) then return nil end
+    if ns.GameData.IsRecipeKnown(recipe.spellID) then return nil end
+    if ns.Utilities.ItemCount(recipe.recipeItem) == 0 then return nil end
+    return recipe.recipeItem
+end
+CraftButton.LearnItem = LearnItem
+
 local function UpdateIcon(button)
     local recipe = button.step.recipe
+    local learnItem = LearnItem(recipe)
+    if learnItem then
+        button.icon:SetTexture(C_Item.GetItemIconByID(learnItem) or ns.GameData.ProfessionIcon(recipe.profession))
+        return
+    end
     local target = ns.Services.CraftService.IsEnchant(recipe) and TargetOf(recipe)
     local icon = target and C_Item.GetItemIconByID(target.itemID)
     button.icon:SetTexture(icon or ns.GameData.ProfessionIcon(recipe.profession))
@@ -170,6 +191,14 @@ local function Act(button, mouseButton, secure)
     local step = button.step
     if not step then return end
     local recipe = step.recipe
+    if LearnItem(recipe) then
+        -- the secure cover uses the item (its attributes are set in ArmLearn); a
+        -- plain click -- in combat, no cover: the game does not let it through
+        if not secure and mouseButton ~= "RightButton" then
+            ns.Utilities.Print(Text("planner.learn_combat"))
+        end
+        return
+    end
     local isEnchant = ns.Services.CraftService.IsEnchant(recipe)
     if mouseButton == "RightButton" then
         if isEnchant and TargetOf(recipe) then
@@ -198,6 +227,14 @@ local function ShowTooltip(owner, button)
     local recipe = button.step and button.step.recipe
     if not recipe then return end
     GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    local learnItem = LearnItem(recipe)
+    if learnItem then
+        GameTooltip:SetText(Text("planner.learn"))
+        local name = ns.Dataflows.ItemNames.ItemName(learnItem) or "..."
+        GameTooltip:AddLine(Text("planner.learn_hint", name), 1, 1, 1, true)
+        GameTooltip:Show()
+        return
+    end
     GameTooltip:SetText(Text("planner.craft"))
     if ns.Services.CraftService.IsEnchant(recipe) then
         local target = TargetOf(recipe)
@@ -208,8 +245,24 @@ local function ShowTooltip(owner, button)
         else
             GameTooltip:AddLine(Text("planner.enchant_pick_first"), 1, 1, 1, true)
         end
+        -- the tip that saves the most clicks: an item with no enchant takes the casts in a row
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine(Text("planner.enchant_loop_title"), TIP_COLOR[1], TIP_COLOR[2], TIP_COLOR[3], true)
+        GameTooltip:AddLine(Text("planner.enchant_loop_hint"), 1, 1, 1, true)
+        GameTooltip:AddLine(" ")
     end
-    GameTooltip:AddLine(Text("planner.craft_hint"), 1, 1, 1, true)
+    -- what a click makes: the step's crafts, cut to the reagents in the bags
+    local recipeName = ns.Dataflows.ItemNames.RecipeName(recipe) or ""
+    GameTooltip:AddLine(Text("planner.craft_hint", ns.Dataflows.SkillPlanner.StepCrafts(button.step), recipeName), 1, 1, 1, true)
+    GameTooltip:AddLine(Text("planner.craft_limit"), 0.6, 0.6, 0.6, true)
+    -- how many clicks: one with the profession window open, two with it closed
+    -- (the first opens it; the game lets crafting start only from a click)
+    GameTooltip:AddLine(" ")
+    if ns.Services.CraftService.IsReady(recipe) then
+        GameTooltip:AddLine(Text("planner.craft_click_ready"), CLICK_READY_COLOR[1], CLICK_READY_COLOR[2], CLICK_READY_COLOR[3], true)
+    else
+        GameTooltip:AddLine(Text("planner.craft_click_closed"), TIP_COLOR[1], TIP_COLOR[2], TIP_COLOR[3], true)
+    end
     GameTooltip:Show()
 end
 
@@ -249,6 +302,16 @@ local function CreateCover()
     end)
 end
 
+-- The secure action of the cover for its button: using the item that teaches
+-- the recipe (Learn), else none (a click of Craft arms its own).
+local function ArmLearn(button)
+    if not cover or (InCombatLockdown and InCombatLockdown()) then return end
+    local learnItem = button.step and LearnItem(button.step.recipe)
+    cover:SetAttribute("type1", learnItem and "item" or nil)
+    cover:SetAttribute("item1", learnItem and ("item:" .. learnItem) or nil)
+    cover:SetAttribute("macrotext1", nil)
+end
+
 -- The cover over a Craft button the mouse came to: on the screen, where the
 -- button is (by coordinates -- not hung on it).
 local function Cover(button)
@@ -262,18 +325,18 @@ local function Cover(button)
     cover:ClearAllPoints()
     cover:SetPoint("CENTER", UIParent, "BOTTOMLEFT", x * scale, y * scale)
     cover:SetSize(button:GetWidth() * scale, button:GetHeight() * scale)
-    cover:SetAttribute("type1", nil)
-    cover:SetAttribute("macrotext1", nil)
     cover.target = button
+    ArmLearn(button)
     cover:Show()
     ShowTooltip(cover, button)
     return true
 end
 
 -- The button of a row; button:SetStep(step) fills it.
-function CraftButton.Create(parent)
+-- size -- of the button, SIZE when not given.
+function CraftButton.Create(parent, size)
     local button = ns.UI.IconToolButton(parent, {
-        size = SIZE,
+        size = size or SIZE,
         icon = ns.GameData.ProfessionIcon(nil),
         tooltip = Text("planner.craft"),
         -- a plain click: the cover is not there (in combat)
@@ -291,6 +354,10 @@ function CraftButton.Create(parent)
     function button:SetStep(step)
         self.step = step
         UpdateIcon(self)
+        -- learned under the mouse: the cover crafts from now on
+        if cover and cover.target == self then
+            ArmLearn(self)
+        end
     end
     return button
 end

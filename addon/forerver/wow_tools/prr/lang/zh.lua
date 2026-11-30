@@ -137,7 +137,7 @@ ns.Localization.Add("zh", [==[
             "gathering": "采集与剥皮",
             "profession": "专业窗口",
             "window": "物品窗口",
-            "planner": "制作规划器",
+            "planner": "拍卖与规划",
             "interface": "界面",
             "language": "语言"
         },
@@ -212,6 +212,14 @@ ns.Localization.Add("zh", [==[
             "all": "活着和死亡的生物",
             "dead": "仅尸体"
         },
+        "show_gathering_levels": {
+            "name": "技能等级",
+            "description": "在草药、矿脉或可剥皮野兽的提示中，专业名称之后显示所需技能以及橙、黄、绿、灰区间的起点，例如 [90][115][140][190]。"
+        },
+        "show_gathering_skill_up": {
+            "name": "升级几率",
+            "description": "草药、矿脉或可剥皮野兽提示中的“升级几率：83%”一行（技能不足时为“需要技能 N”）。"
+        },
         "show_possible_loot": {
             "name": "可能的拾取",
             "description": "生物或资源点可能给出的物品：每件物品按 WoW Forever 拾取数据的几率。"
@@ -235,6 +243,17 @@ ns.Localization.Add("zh", [==[
         "gathering_history": {
             "name": "保留的拾取次数",
             "description": "每个生物和资源点保留最近多少次拾取用于计算你的几率。更早的会被删除。"
+        },
+        "use_auctionator_prices": {
+            "name": "使用 Auctionator 的价格",
+            "description": "每次打开规划器时载入 Auctionator 自己扫描保存的价格（PRR 扫描得到的更新价格会保留）。需要 Auctionator；也可以通过规划器中的按钮开启。"
+        },
+        "delete_auction_prices": {
+            "name": "拍卖价格",
+            "button": "删除",
+            "description": "删除扫描保存的所有拍卖价格：在下次扫描前，规划器不显示价格。",
+            "confirm": "删除已保存的拍卖价格（%d 件物品）？",
+            "done": "已删除保存的拍卖价格"
         },
         "gathering_reset": {
             "name": "已记录的拾取",
@@ -264,6 +283,10 @@ ns.Localization.Add("zh", [==[
         "copy_link": {
             "name": "Ctrl+C 复制 Wowhead 链接",
             "description": "在物品窗口的图标或配方上：弹出可复制的 Wowhead 链接。"
+        },
+        "show_auction_panel": {
+            "name": "拍卖行面板",
+            "description": "拍卖行旁的 PRR 小面板：扫描、扫描缺失、扫描进度和上次扫描的日期。"
         },
         "auction_cut": {
             "name": "拍卖行手续费",
@@ -336,6 +359,7 @@ ns.Localization.Add("zh", [==[
         "stopped": "已停止：已检查 %d / %d 件物品，找到价格：%d",
         "tab_prices": "价格",
         "tab_planner": "规划",
+        "tab_trainers": "训练师",
         "skill": "技能",
         "include_yellow": "包含黄色配方",
         "include_yellow_hint": "黄色配方不一定每次都提升技能：规划会计算平均需要制作多少次",
@@ -408,12 +432,30 @@ ns.Localization.Add("zh", [==[
         "open_recipe_combat": "战斗中：战斗结束后打开专业窗口",
         "open_recipe_failed": "游戏无法打开此配方：请打开专业并在那里找到它",
         "craft": "制造",
+        "no_prices_title": "还没有拍卖价格",
+        "no_prices_text": "规划器按拍卖价格挑选最便宜的配方并计算成本：价格不准，计划也不准。打开拍卖行，点击旁边 PRR 面板上的“扫描”（或在“价格”标签页中），大约需要一分钟。\n\n价格每天都在变：每次练专业之前都请先扫描一次。",
+        "no_prices_close": "确定",
+        "no_prices_auctionator": "从 Auctionator 载入（%d 个价格）",
+        "no_prices_auctionator_title": "Auctionator 的价格",
+        "no_prices_auctionator_hint": "读取 Auctionator 自己扫描时为规划器物品保存的价格（%d 个），并带上它看到价格的日期。之后用 PRR 扫描会更新它们。",
+        "auctionator_age_today": "最新的：今天",
+        "auctionator_age_days": "最新的：%d 天前",
+        "auctionator_imported": "已从 Auctionator 导入 %d 个价格。",
+        "auctionator_auto_on": "从现在起，每次打开规划器都会载入 Auctionator 的价格（关闭：设置 > 拍卖与规划）",
+        "learn": "学习",
+        "learn_hint": "点击从%s学习配方",
+        "learn_combat": "你不能在战斗中这么做。",
+        "current_step": "当前步骤",
+        "current_step_crafts": "制造 %d 次",
         "craft_started": "正在制作 %d x %s",
         "craft_no_reagents": "背包中的材料不足以制作此配方",
         "craft_failed": "游戏无法开始制作：请打开专业并在那里制作",
         "craft_combat": "战斗中：战斗结束后再制作",
         "craft_opening": "专业窗口正在打开：请再次点击“制造”",
-        "craft_hint": "制作该步骤需要的数量，以背包中材料为限（不会更多）。专业窗口关闭时，第一次点击打开它，下一次点击开始制作。",
+        "craft_hint": "制作 %d x %s",
+        "craft_limit": "不超过背包中材料允许的数量",
+        "craft_click_ready": "点击进行制作",
+        "craft_click_closed": "专业窗口已关闭：\n第一次点击打开窗口，第二次点击开始制作",
         "open_profession_hint": "点击：打开专业",
         "auto_replace_enchant": "自动替换附魔",
         "auto_replace_enchant_hint": "用规划中的“制造”按钮附魔：同一次点击会对“替换附魔？”回答“是”；如果游戏仍然询问（后续施法），下一次点击“制造”会回答它。注意你身上穿着的装备。",
@@ -421,11 +463,41 @@ ns.Localization.Add("zh", [==[
         "enchant_no_items": "你没有物品可以接受此附魔：准备一件对应部位的便宜物品。",
         "enchant_started": "正在附魔 %d x %s 到 %s",
         "enchant_target": "目标：%s",
-        "enchant_target_hint": "点击立即附魔。右键点击：选择其他物品。",
-        "enchant_pick_first": "第一次点击会打开你的物品列表：选中的物品会被记住。",
+        "enchant_target_hint": "点击进行附魔\n右键点击选择其他物品",
+        "enchant_pick_first": "点击选择要附魔的物品\n选择会被记住",
+        "enchant_loop_title": "提示：给未附魔的物品附魔",
+        "enchant_loop_hint": "这样所有施法会连续进行，不会每次都询问“替换附魔？”",
         "enchant_target_cleared": "已忘记附魔的物品：下一次点击会重新询问",
         "enchant_replace_click": "替换附魔：在规划中再点击一次“制造”（游戏只接受来自点击的回答）",
         "enchant_replaced_continue": "附魔已替换。连续施法在询问处停止：再点击一次“制造”，剩下的会继续而不再询问。"
+    },
+    "auction_panel": {
+        "title": "拍卖价格",
+        "collapse": "收起为图标",
+        "expand": "点击打开面板",
+        "never": "尚未扫描",
+        "position": "面板位置",
+        "positions": {
+            "above_left": "上方左侧",
+            "above_right": "上方右侧",
+            "below_left": "下方左侧",
+            "below_right": "下方右侧",
+            "left_top": "左侧上方",
+            "left_bottom": "左侧下方",
+            "right_top": "右侧上方",
+            "right_bottom": "右侧下方"
+        },
+        "unlock": "解锁：拖动面板",
+        "lock": "锁定在此",
+        "hide": "完全隐藏",
+        "hidden": "拍卖面板已关闭。可在 PRR 设置的“%s”页面重新开启。",
+        "help": {
+            "title": "扫描有什么用？",
+            "what": "扫描会一次快速读取整个拍卖行中所有专业的材料和制造物品的价格。",
+            "used": "PRR 会在物品提示中（拍卖价格、分解材料、草药、矿石和皮革）、专业窗口的配方下方（材料成本和成品售价）、规划器的“价格”页（制造成本、售价和利润）以及升级计划中（最便宜的升级路线和购物清单）使用这些价格。",
+            "missing": "“扫描缺失”只查询拍卖行尚未回应过的物品。",
+            "saved": "价格会连同扫描日期一起保存在各次登录之间。请不时重新扫描：拍卖行会变化。"
+        }
     },
     "language": {
         "native_name": "简体中文"
@@ -440,6 +512,7 @@ ns.Localization.Add("zh", [==[
         "locked": "%d 可学",
         "gear_title": "配方的技能区间",
         "gear_hint": "可在设置的“%s”页面中关闭。点击打开该页面。",
+        "planner_title": "制作规划器",
         "planner_hint": "计算专业升级最便宜的路线：每个技能等级制作哪些配方、做多少次，需要购买的材料以及按拍卖价格的总花费。点击打开计划。",
         "materials": "材料：",
         "sale": "售价：",
@@ -454,6 +527,42 @@ ns.Localization.Add("zh", [==[
         "possible": "可能的拾取：",
         "own": "你的拾取：",
         "own_last": "你的拾取（最近 %d 次）："
+    },
+    "trainers": {
+        "trainer": "训练师",
+        "teaches": "传授",
+        "zone": "区域",
+        "distance": "距离",
+        "rank_75": "学徒",
+        "rank_150": "熟练",
+        "rank_225": "专家",
+        "rank_300": "工匠",
+        "kind_book": "（出售书籍）",
+        "kind_quest": "（任务）",
+        "yards": "%d 码",
+        "far": "其他大陆",
+        "go_title": "最近的训练师",
+        "go_teaches": "传授：%s",
+        "go_none": "未找到适合你技能和阵营的训练师",
+        "go_click": "点击放置地图标记（以及TomTom箭头）",
+        "go_shift": "Shift-点击同时打开地图",
+        "go_learn_hint": "与训练师交谈后，此按钮即可学习该配方",
+        "go_guess": "推测：该训练师可能不教这个配方",
+        "learn_title": "学习",
+        "learn_trainer": "训练师：%s",
+        "learn_cost": "花费：%s",
+        "learn_click": "点击学习",
+        "learn_requires": "需要%s（%d）",
+        "learn_money": "金钱不足",
+        "learn_unavailable": "暂时无法学习",
+        "faction_A": "联盟",
+        "faction_H": "部落",
+        "faction_both": "全部",
+        "click_hint": "点击训练师放置地图标记。Shift-点击同时打开地图。",
+        "pin_put": "已放置地图标记：%s（%s）。",
+        "arrow_put": "已放置地图标记和 TomTom 箭头：%s（%s）。",
+        "pin_failed": "无法放置地图标记：%s（%s），%.1f，%.1f。",
+        "none": "此专业没有已知的训练师"
     },
     "addon": {
         "title": "PRR 配方用途"

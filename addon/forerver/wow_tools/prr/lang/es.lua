@@ -127,7 +127,7 @@ ns.Localization.Add("es", [==[
             "gathering": "Recolección y desuello",
             "profession": "Ventana de profesión",
             "window": "Ventana de objeto",
-            "planner": "Planificador de fabricación",
+            "planner": "Subasta y planificador",
             "interface": "Interfaz",
             "language": "Idioma"
         },
@@ -202,6 +202,14 @@ ns.Localization.Add("es", [==[
             "all": "Criaturas vivas y muertas",
             "dead": "Solo cadáveres"
         },
+        "show_gathering_levels": {
+            "name": "Niveles de habilidad",
+            "description": "Tras la profesión en la descripción de hierbas, vetas de mineral y bestias para desollar: la habilidad necesaria y dónde empiezan los rangos naranja, amarillo, verde y gris, como [90][115][140][190]."
+        },
+        "show_gathering_skill_up": {
+            "name": "Probabilidad de subir",
+            "description": "La línea «Probabilidad de subir: 83%» («Requiere habilidad N» mientras sea baja) en la descripción de hierbas, vetas de mineral y bestias para desollar."
+        },
         "show_possible_loot": {
             "name": "Botín posible",
             "description": "Lo que puede dar la criatura o el nodo: cada objeto con su probabilidad según los datos de botín de WoW Forever."
@@ -225,6 +233,17 @@ ns.Localization.Add("es", [==[
         "gathering_history": {
             "name": "Botines guardados",
             "description": "Cuántos de los últimos botines de cada criatura y nodo cuentan para tus probabilidades. Los más antiguos se descartan."
+        },
+        "use_auctionator_prices": {
+            "name": "Precios de Auctionator",
+            "description": "Cada vez que se abre el planificador carga los precios que Auctionator guardó en sus escaneos (un precio más reciente de un escaneo de PRR se mantiene). Necesita Auctionator; también se activa con su botón en el planificador."
+        },
+        "delete_auction_prices": {
+            "name": "Precios de subasta",
+            "button": "Borrar",
+            "description": "Borra todos los precios de subasta guardados por tus escaneos: el planificador no mostrará precios hasta el próximo escaneo.",
+            "confirm": "¿Borrar los precios de subasta guardados (%d objetos)?",
+            "done": "Se borraron los precios de subasta guardados"
         },
         "gathering_reset": {
             "name": "Botín registrado",
@@ -254,6 +273,10 @@ ns.Localization.Add("es", [==[
         "copy_link": {
             "name": "Ctrl+C copia un enlace de Wowhead",
             "description": "Sobre un icono o una receta de la ventana de objeto: un cuadro con el enlace de Wowhead listo para copiar."
+        },
+        "show_auction_panel": {
+            "name": "Panel de la casa de subastas",
+            "description": "Un pequeño panel de PRR junto a la casa de subastas: Escanear, Escanear faltantes, el progreso del escaneo y la fecha del último."
         },
         "auction_cut": {
             "name": "Comisión de la casa de subastas",
@@ -326,6 +349,7 @@ ns.Localization.Add("es", [==[
         "stopped": "Detenido: %d de %d objetos comprobados, precios encontrados: %d",
         "tab_prices": "Precios",
         "tab_planner": "Planificador",
+        "tab_trainers": "Instructores",
         "skill": "Habilidad",
         "include_yellow": "Incluir recetas amarillas",
         "include_yellow_hint": "Una receta amarilla no siempre da un punto de habilidad: el plan calcula cuántas fabricaciones hacen falta de media",
@@ -398,12 +422,30 @@ ns.Localization.Add("es", [==[
         "open_recipe_combat": "En combate: la ventana de profesión se abre después",
         "open_recipe_failed": "El juego no pudo abrir la receta: abre la profesión y búscala allí",
         "craft": "Crear",
+        "no_prices_title": "Aún no hay precios de subasta",
+        "no_prices_text": "El planificador elige las recetas más baratas y calcula el coste con los precios de la subasta: el plan solo es tan bueno como los precios. Abre la casa de subastas y pulsa Escanear en el panel de PRR junto a ella (o en la pestaña Precios): tarda alrededor de un minuto.\n\nLos precios cambian cada día: escanea antes de cada sesión de subir una profesión.",
+        "no_prices_close": "Aceptar",
+        "no_prices_auctionator": "Cargar de Auctionator (%d precios)",
+        "no_prices_auctionator_title": "Precios de Auctionator",
+        "no_prices_auctionator_hint": "Toma los precios que Auctionator guardó en sus escaneos para los objetos del planificador (%d), con la fecha en que los vio. Un escaneo de PRR los actualiza después.",
+        "auctionator_age_today": "Los más recientes: hoy",
+        "auctionator_age_days": "Los más recientes: hace %d días",
+        "auctionator_imported": "Se importaron %d precios de Auctionator.",
+        "auctionator_auto_on": "Desde ahora el planificador carga los precios de Auctionator cada vez que se abre (para desactivarlo: Opciones > Subasta y planificador)",
+        "learn": "Aprender",
+        "learn_hint": "Haz clic para aprender la receta de %s",
+        "learn_combat": "No puedes hacer eso en combate.",
+        "current_step": "Paso actual",
+        "current_step_crafts": "%d creaciones",
         "craft_started": "Fabricando %d x %s",
         "craft_no_reagents": "No hay suficientes componentes en las bolsas para esta receta",
         "craft_failed": "El juego no pudo iniciar la fabricación: abre la profesión y fabrica allí",
         "craft_combat": "En combate: fabrica después",
         "craft_opening": "La ventana de profesión se está abriendo: pulsa Crear otra vez",
-        "craft_hint": "Fabrica lo que necesita el paso, tanto como componentes haya en las bolsas (no más). Con la ventana de profesión cerrada el primer clic la abre, el siguiente fabrica.",
+        "craft_hint": "Fabrica %d x %s",
+        "craft_limit": "No más de lo que permitan los componentes de tus bolsas",
+        "craft_click_ready": "Haz clic para fabricar",
+        "craft_click_closed": "La ventana de profesión está cerrada:\nel primer clic la abre, el segundo fabrica",
         "open_profession_hint": "Clic: abrir la profesión",
         "auto_replace_enchant": "Reemplazar encantamiento automáticamente",
         "auto_replace_enchant_hint": "Encantar con el botón Crear del plan: el mismo clic responde sí a \"¿Reemplazar el encantamiento?\"; cuando el juego aún pregunta (los siguientes lanzamientos), el siguiente clic en Crear responde. Cuidado con el equipo que llevas puesto.",
@@ -411,11 +453,41 @@ ns.Localization.Add("es", [==[
         "enchant_no_items": "Ninguno de tus objetos admite este encantamiento: consigue uno barato para esa ranura.",
         "enchant_started": "Encantando %d x %s en %s",
         "enchant_target": "En: %s",
-        "enchant_target_hint": "Un clic lo encanta al momento. Clic derecho: elegir otro objeto.",
-        "enchant_pick_first": "El primer clic abre la lista de tus objetos: el que elijas se recuerda.",
+        "enchant_target_hint": "Haz clic para encantarlo\nClic derecho para elegir otro objeto",
+        "enchant_pick_first": "Haz clic para elegir el objeto\nSe recordará",
+        "enchant_loop_title": "Consejo: encanta un objeto sin encantamiento",
+        "enchant_loop_hint": "Así todos los lanzamientos van seguidos, sin \"¿Reemplazar encantamiento?\" tras cada uno",
         "enchant_target_cleared": "El objeto del encantamiento se ha olvidado: el siguiente clic vuelve a preguntar",
         "enchant_replace_click": "Reemplazar el encantamiento: haz clic en Crear en el plan una vez más (el juego solo acepta la respuesta de un clic)",
         "enchant_replaced_continue": "El encantamiento se ha reemplazado. Los lanzamientos seguidos se detuvieron en la pregunta: haz clic en Crear una vez más, el resto sigue sin preguntas."
+    },
+    "auction_panel": {
+        "title": "Precios de subasta",
+        "collapse": "Contraer en un icono",
+        "expand": "Haz clic para abrir el panel",
+        "never": "Aún sin escanear",
+        "position": "Posición del panel",
+        "positions": {
+            "above_left": "Arriba a la izquierda",
+            "above_right": "Arriba a la derecha",
+            "below_left": "Abajo a la izquierda",
+            "below_right": "Abajo a la derecha",
+            "left_top": "A la izquierda, arriba",
+            "left_bottom": "A la izquierda, abajo",
+            "right_top": "A la derecha, arriba",
+            "right_bottom": "A la derecha, abajo"
+        },
+        "unlock": "Desbloquear: arrastra el panel",
+        "lock": "Bloquear aquí",
+        "hide": "Ocultar por completo",
+        "hidden": "El panel de subastas está desactivado. Actívalo de nuevo en los ajustes de PRR, página \"%s\".",
+        "help": {
+            "title": "¿Para qué sirve el escaneo?",
+            "what": "El escaneo lee los precios de la casa de subastas de los componentes y los objetos fabricados de todas las profesiones, en una pasada rápida por toda la casa de subastas.",
+            "used": "PRR usa estos precios en las descripciones de objetos (precio de subasta, materiales de desencantamiento, hierbas, mineral y pieles), bajo una receta en la ventana de profesión (lo que cuestan los materiales y por cuánto se vende el resultado), en la pestaña Precios del planificador (coste, venta y beneficio) y en el plan de subida (el camino más barato y la lista de compra).",
+            "missing": "«Escanear faltantes» busca solo los objetos de los que la casa de subastas aún no ha respondido.",
+            "saved": "Los precios se guardan entre sesiones con la fecha del escaneo. Vuelve a escanear de vez en cuando: la casa de subastas cambia."
+        }
     },
     "language": {
         "native_name": "Español"
@@ -430,6 +502,7 @@ ns.Localization.Add("es", [==[
         "locked": "Se aprende con %d",
         "gear_title": "Zonas de habilidad de la receta",
         "gear_hint": "Se pueden desactivar en la configuración, en la página «%s». Haz clic para abrirla.",
+        "planner_title": "Planificador de fabricación",
         "planner_hint": "Planea la forma más barata de subir la profesión: qué recetas fabricar en cada nivel y cuántas, qué componentes comprar y el coste según los precios de subasta. Haz clic para abrir el plan.",
         "materials": "Materiales:",
         "sale": "Venta:",
@@ -444,6 +517,42 @@ ns.Localization.Add("es", [==[
         "possible": "Botín posible:",
         "own": "Tu botín:",
         "own_last": "Tu botín (últimos %d):"
+    },
+    "trainers": {
+        "trainer": "Instructor",
+        "teaches": "Enseña",
+        "zone": "Zona",
+        "distance": "Distancia",
+        "rank_75": "Aprendiz",
+        "rank_150": "Oficial",
+        "rank_225": "Experto",
+        "rank_300": "Artesano",
+        "kind_book": "(vende el libro)",
+        "kind_quest": "(misión)",
+        "yards": "%d m",
+        "far": "otro continente",
+        "go_title": "Instructor más cercano",
+        "go_teaches": "Enseña: %s",
+        "go_none": "No hay instructor para tu habilidad y facción",
+        "go_click": "Haz clic para poner una marca en el mapa (y una flecha de TomTom)",
+        "go_shift": "Mayús-clic para abrir también el mapa",
+        "go_learn_hint": "Habla con el instructor y este botón aprenderá la receta",
+        "go_guess": "Estimación: puede que este instructor no enseñe la receta",
+        "learn_title": "Aprender",
+        "learn_trainer": "Instructor: %s",
+        "learn_cost": "Coste: %s",
+        "learn_click": "Haz clic para aprender",
+        "learn_requires": "Requiere %s (%d)",
+        "learn_money": "No tienes suficiente dinero",
+        "learn_unavailable": "Aún no puedes aprenderla",
+        "faction_A": "Alianza",
+        "faction_H": "Horda",
+        "faction_both": "Todos",
+        "click_hint": "Haz clic en un instructor para colocar un marcador en el mapa. Mayús-clic abre también el mapa.",
+        "pin_put": "Marcador colocado: %s (%s).",
+        "arrow_put": "Marcador y flecha de TomTom colocados: %s (%s).",
+        "pin_failed": "No se pudo colocar el marcador: %s (%s), %.1f, %.1f.",
+        "none": "No se conocen instructores de esta profesión"
     }
 }
 ]==])
