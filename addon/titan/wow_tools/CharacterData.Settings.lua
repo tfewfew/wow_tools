@@ -1,10 +1,11 @@
 local module = WoWTools.modules.character_info
-local sections = {"物品", "角色概要", "专业", "装备", "天赋", "货币", "副本", "邮件", "交易", "拍卖", "时光徽章", "游戏时间", "管理角色"}
+local sections = {"物品", "角色概要", "装备", "天赋", "副本", "专业", "货币", "邮件", "交易",
+    "拍卖", "时光徽章", "游戏时间", "管理角色", "数据设置"}
 local itemColumns = {{"物品名称", 29}, {"种类", 11}, {"型号", 13}, {"物品部位", 13},
     {"需求等级", 11}, {"物品等级", 11}, {"来源", 12}}
 local professionColumns = {{"角色", 25}, {"所学专业", 39}, {"专业CD", 36}}
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
-local sourceOptions = {"全部来源", "背包", "银行", "邮箱", "公会银行", "战团银行"}
+local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "公会银行"}
 local dateFormat = "%Y-%m-%d %H:%M"
 
 local function When(stamp)
@@ -49,16 +50,25 @@ local detailFields = {
     sender="发件人", recipient="收件人", subject="主题", items="物品", money="金币",
     paid="给出金币", received="收到金币", partner="交易对象", outgoing="给出", incoming="收到",
     encounters="首领", defeated="已击败", difficulty="难度", progress="进度", bosses="首领总数",
+    cod="付款金额", class="职业", level="等级", location="地点", slot="格位",
+    source="来源", bag="容器编号", bound="已绑定",
+    locked="已锁定", extended="已延长", link="链接", price="价格", bid="出价", seconds="剩余秒数",
 }
+local ItemName
 local function AddDetails(rows, data)
     for _, key in ipairs(SortedKeys(data)) do
         local value = data[key]
         local title = detailFields[key] or tostring(key)
-        if type(value) == "table" then
+        if type(value) == "table" and value.id and value.count then
+            local name, link = ItemName(value)
+            Add(rows, name, "×" .. value.count, "", nil, link)
+        elseif type(value) == "table" then
             local size = #SortedKeys(value)
             Add(rows, title, ("%d 项  ›"):format(size), "", value)
         elseif type(value) ~= "nil" then
             if type(value) == "number" and (key == "at" or key == "expires") then value = When(value)
+            elseif type(value) == "number" and (key == "money" or key == "cod" or key == "paid" or key == "received"
+                or key == "price" or key == "bid") then value = Amount(value)
             elseif type(value) == "boolean" then value = value and "是" or "否" end
             local link = type(value) == "string" and value:find("|Hitem:", 1, true) and value or nil
             Add(rows, title, tostring(value), "", nil, link)
@@ -80,14 +90,14 @@ local function ItemMetadata(query)
         model=model or slot, slot=slot, icon=icon}
 end
 
-local function ItemName(item)
+ItemName = function(item)
     local data = ItemMetadata(item.link or item.id)
     return data.name or "物品 #" .. item.id, data.link or item.link
 end
 
 local function ItemRows(rows, role, selectedSource)
     local snapshots, missing = {}, {}
-    local sources = selectedSource == "全部来源" and module.inventorySources or {selectedSource}
+    local sources = selectedSource == "所有物品" and module.inventorySources or {selectedSource}
     local metadata = {}
     for _, source in ipairs(sources) do
         local snapshot = module.GetItems(role, source)
@@ -101,6 +111,9 @@ local function ItemRows(rows, role, selectedSource)
                 rows[#rows + 1] = {values={item.count > 1 and (name .. " ×" .. item.count) or name,
                     data.category, data.model, data.slot, data.required, data.level, item.cod and "邮箱（付款）" or source},
                     id=item.id, link=data.link or item.link, icon=data.icon, quality=data.quality}
+                local entry = rows[#rows]
+                entry.detail = {slot=item.slot, count=item.count, link=entry.link, bound=item.bound,
+                    bag=item.bag, source=source}
             end
         else
             missing[#missing + 1] = source
@@ -117,7 +130,7 @@ local function AddSkills(rows, encoded)
 end
 
 local function AllProfessionRows(rows, characters)
-    for _, key in ipairs(SortedKeys(characters)) do
+    for _, key in ipairs(module.CharacterKeys()) do
         local role = characters[key]
         if not role.hidden then
             local skills, cooldowns = {}, {}
@@ -143,18 +156,262 @@ local function AllProfessionRows(rows, characters)
     end
 end
 
-local function MailRows(rows, records, direction)
-    for _, record in ipairs(records or {}) do
-        local party = record.recipient or record.sender or "—"
-        local title = record.subject or "无主题"
-        local summary = ("%s · %s · %s 附件"):format(direction, party, #(record.items or {}))
-        if (record.cod or 0) > 0 then summary = summary .. " · 付款 " .. Amount(record.cod) end
-        Add(rows, title, summary, When(record.at), record)
+local function MailRows(rows, records, direction, day)
+    for index = #(records or {}), 1, -1 do
+        local record = records[index]
+        if not day or module.JournalDay(record.at) == day then
+            local party = record.recipient or record.sender or "—"
+            local title = record.subject or "无主题"
+            local summary = ("%s · %s · %s 附件"):format(direction, party, #(record.items or {}))
+            if (record.cod or 0) > 0 then summary = summary .. " · 付款 " .. Amount(record.cod) end
+            Add(rows, title, summary, When(record.at or record.expires), record)
+        end
     end
 end
 
-local function BuildInfo(rows, role, section)
+local allRoleSections = {["专业"]=true, ["货币"]=true, ["副本"]=true, ["游戏时间"]=true}
+local displayModes = {
+    ["货币"]={{"all","全部货币"},{"watch","监控货币"}},
+    ["副本"]={{"all","按角色"},{"instance","按副本"},{"watch","监控副本"}},
+    ["邮件"]={{"all","收寄件明细"},{"inbox","收件箱"},{"sent","已发送"},{"received","已领取"}},
+    ["拍卖"]={{"all","行情记录"},{"watch","关注物品"},{"owned","我的拍卖"}},
+}
+local historyFields = {["邮件"]={"sentMail","receivedMail"}, ["交易"]={"trades"}}
+
+local function Action(rows, label, description, callback)
+    Add(rows, label, description, "点击操作")
+    rows[#rows].action = callback
+end
+
+local function Confirm(text, callback)
+    if not StaticPopupDialogs or not StaticPopup_Show then return end
+    local key = "WOWTOOLS_CHARACTER_INFO_CONFIRM"
+    StaticPopupDialogs[key] = StaticPopupDialogs[key] or {
+        text="%s", button1=ACCEPT or "确定", button2=CANCEL or "取消", timeout=0,
+        whileDead=true, hideOnEscape=true,
+        OnAccept=function(_, action) action() end,
+    }
+    StaticPopup_Show(key, text, nil, callback)
+end
+
+local function DisplayName(role)
+    return role.name .. " · " .. role.realm
+end
+
+local function HistoryDays(role, section)
+    local choices, seen = {}, {}
+    for _, field in ipairs(historyFields[section] or {}) do
+        for _, record in ipairs(role and role[field] or {}) do
+            local day = module.JournalDay(record.at)
+            if day and not seen[day] then choices[#choices + 1], seen[day] = day, true end
+        end
+    end
+    table.sort(choices, function(a,b) return a > b end)
+    return choices
+end
+
+local function ScopedRoles(role)
+    if role then return {role} end
+    local records, characters = {}, module.Database().characters
+    for _, key in ipairs(module.CharacterKeys()) do records[#records + 1] = characters[key] end
+    return records
+end
+
+local function CurrencyRows(rows, selected, state, refresh)
+    local watched = module.Preferences().currencyWatch or {}
+    for _, role in ipairs(ScopedRoles(selected)) do
+        local character = selected and "" or DisplayName(role)
+        if state.view ~= "watch" then Add(rows, "金币", Amount(role.money), character) end
+        for _, name in ipairs(SortedKeys(role.currency)) do
+            local item = role.currency[name]
+            local key = name
+            if state.view ~= "watch" or watched[key] then
+                local label = item.maximum and item.maximum > 0 and (" / " .. item.maximum) or ""
+                local status = character .. (watched[key] and "  ·  已监控" or "")
+                Add(rows, name, tostring(item.count or 0) .. label, status, function(details)
+                    local monitored = (module.Preferences().currencyWatch or {})[key]
+                    Action(details, monitored and "取消监控" or "监控货币", name, function()
+                        module.ToggleWatch("currencyWatch", key)
+                        refresh()
+                    end)
+                    AddDetails(details, item)
+                end)
+                rows[#rows].icon = item.icon
+            end
+        end
+    end
+end
+
+local function InstanceRows(rows, selected, state, refresh)
+    local watched = module.Preferences().instanceWatch or {}
+    local groups = {}
+    for _, role in ipairs(ScopedRoles(selected)) do
+        local active = {}
+        for _, instance in ipairs(role.instances or {}) do
+            local key = instance.name
+            active[key] = true
+            if state.view ~= "watch" or watched[key] then
+                local progress = ("%s %s/%s"):format(instance.difficulty or "", instance.progress or "?", instance.bosses or "?")
+                local due = Remaining(instance.expires)
+                if due == "可用" then due = "已重置" end
+                if instance.extended then due = due .. " · 已延长" end
+                local roleName = DisplayName(role)
+                local detail = function(details)
+                    local monitored = (module.Preferences().instanceWatch or {})[key]
+                    Action(details, monitored and "取消监控" or "监控副本", key, function()
+                        module.ToggleWatch("instanceWatch", key)
+                        refresh()
+                    end)
+                    AddDetails(details, instance)
+                end
+                if not selected and state.view == "instance" then
+                    groups[key] = groups[key] or {}
+                    Add(groups[key], roleName, progress, due, detail)
+                else
+                    Add(rows, key, selected and progress or roleName .. " · " .. progress, due, detail)
+                end
+            end
+        end
+        if state.view == "watch" then
+            for _, key in ipairs(SortedKeys(watched)) do
+                if not active[key] then
+                    Add(rows, key, DisplayName(role), role.instances and "无已记录锁定" or "未采集")
+                end
+            end
+        end
+    end
+    for _, key in ipairs(SortedKeys(groups)) do
+        local entries = groups[key]
+        Add(rows, key, #entries .. " 个角色", "", function(details)
+            for _, entry in ipairs(entries) do details[#details + 1] = entry end
+        end)
+    end
+end
+
+local function AuctionRows(rows, role, mode, refresh)
     local db = module.Database()
+    local watched = module.Preferences().auctionWatch or {}
+    if mode == "owned" then
+        for _, auction in ipairs(role and role.auctions or {}) do
+            local name, link = ItemName(auction)
+            Add(rows, name, Amount(auction.price), tostring(auction.count or 1) .. " 件",
+                auction, link)
+        end
+        return
+    end
+    local ids = {}
+    for id in pairs(db.auctionPrices) do ids[id] = true end
+    for id in pairs(watched) do ids[id] = true end
+    for _, id in ipairs(SortedKeys(ids)) do
+        if mode ~= "watch" or watched[id] then
+            local history = db.auctionPrices[id] or {}
+            local latest = history[#history]
+            local name, link = ItemName({id=id, link=latest and latest.link})
+            local label = watched[id] and "★ " .. name or name
+            Add(rows, label, latest and Amount(latest.price), latest and When(latest.at), function(details)
+                local isWatched = (module.Preferences().auctionWatch or {})[id]
+                Action(details, isWatched and "取消关注" or "关注物品", name, function()
+                    module.ToggleWatch("auctionWatch", id)
+                    refresh()
+                end)
+                for index = #history, 1, -1 do
+                    local entry = history[index]
+                    Add(details, When(entry.at), Amount(entry.price), "", nil, entry.link or link)
+                end
+            end, link)
+            rows[#rows].id = id
+        end
+    end
+end
+
+local function PlayedRows(rows, selected)
+    local total, active = 0, 0
+    for _, role in ipairs(ScopedRoles(selected)) do
+        local played = role.played or {}
+        if selected then
+            Add(rows, "总游戏时间", Duration(played[1]))
+            Add(rows, "当前等级游戏时间", Duration(played[2]))
+        else
+            Add(rows, DisplayName(role), Duration(played[1]), Duration(played[2]))
+            total = total + (played[1] or 0)
+            active = active + (played[2] or 0)
+        end
+    end
+    if not selected and #rows > 0 then
+        table.insert(rows, 1, {values={"已采集角色合计", Duration(total), Duration(active)}})
+    end
+end
+
+local function ManageRows(rows, refresh, reset)
+    local db = module.Database()
+    Action(rows, "重置角色排序", "按名称恢复默认排序", function()
+        db.roleOrder = nil
+        refresh()
+    end)
+    for _, key in ipairs(module.CharacterKeys(true)) do
+        local role = db.characters[key]
+        Add(rows, DisplayName(role), role.hidden and "已隐藏" or "可见", "管理角色", function(details)
+            Action(details, (role.hidden and "显示 " or "隐藏 ") .. role.name, "", function()
+                module.ManageCharacter(key, "toggle")
+                refresh()
+            end)
+            for index, command in ipairs({"up","down"}) do
+                Action(details, index == 1 and "上移" or "下移", "调整角色列表顺序", function()
+                    module.ManageCharacter(key, command)
+                    reset()
+                end)
+            end
+            if key ~= module.CurrentKey() then
+                Action(details, "删除角色记录", "", function()
+                    Confirm("删除 " .. DisplayName(role) .. " 的角色记录？", function()
+                        module.ManageCharacter(key, "delete")
+                        reset()
+                    end)
+                end)
+            end
+        end)
+    end
+end
+
+local optionLabels = {
+    {"inventoryTooltip","物品提示显示跨角色库存"},
+    {"openTradeBags","交易时打开背包"},
+    {"tradePartnerInfo","交易时显示对方职业和等级"},
+    {"tradeNotice","发送交易结果提示"},
+    {"tradeSkipFriends","好友交易免提示"},
+    {"tradeSuccessOnly","仅提示成功交易"},
+}
+
+local tradeChannels = {
+    {"LOCAL","仅自己可见"}, {"WHISPER","密语对方"}, {"SAY","说话"}, {"PARTY","队伍"}, {"RAID","团队"},
+}
+
+local function OptionRows(rows, refresh)
+    local preferences = module.Preferences()
+    Action(rows, "采集角色信息", preferences.recordingPaused and "已暂停" or "已开启", function()
+        module.PauseRecording(not preferences.recordingPaused)
+        refresh()
+    end)
+    for _, setting in ipairs(optionLabels) do
+        local key, label = setting[1], setting[2]
+        Action(rows, label, preferences[key] and "已开启" or "已关闭", function()
+            preferences[key] = not preferences[key]
+            refresh()
+        end)
+    end
+    for index, option in ipairs(tradeChannels) do
+        if option[1] == (preferences.tradeChannel or "LOCAL") then
+            Action(rows, "交易提示频道", option[2], function()
+                preferences.tradeChannel = tradeChannels[index % #tradeChannels + 1][1]
+                refresh()
+            end)
+            break
+        end
+    end
+end
+
+local function BuildInfo(rows, role, state, refresh)
+    local section = state.section
     if section == "角色概要" and role then
         local class = role.classId and GetClassInfo and GetClassInfo(role.classId)
         Add(rows, "角色", role.name, role.realm)
@@ -177,45 +434,46 @@ local function BuildInfo(rows, role, section)
                 Add(rows, talent.name, talent.rank .. "/" .. (talent.maximum or talent.rank), tree.name)
             end
         end
-    elseif section == "货币" and role then
-        Add(rows, "金币", Amount(role.money))
-        for _, name in ipairs(SortedKeys(role.currency)) do
-            local item = role.currency[name]
-            Add(rows, name, item.count, item.maximum and item.maximum > 0 and ("上限 " .. item.maximum) or "")
+        for _, glyph in ipairs(role.glyphs or {}) do
+            local name = C_Spell and C_Spell.GetSpellName and C_Spell.GetSpellName(glyph.spell) or "法术 #" .. glyph.spell
+            Add(rows, name, "雕文", "插槽 " .. glyph.slot, glyph, "spell:" .. glyph.spell)
+            rows[#rows].icon = glyph.icon
         end
-    elseif section == "副本" and role then
-        for _, instance in ipairs(role.instances or {}) do
-            local progress = ("%s %s/%s"):format(instance.difficulty or "", instance.progress or "?", instance.bosses or "?")
-            Add(rows, instance.name, progress, Remaining(instance.expires), instance)
+        for _, rune in ipairs(role.runes or {}) do
+            Add(rows, rune.name, "符文", "装备栏位 " .. rune.slot)
+            rows[#rows].icon = rune.icon
         end
+    elseif section == "货币" then
+        CurrencyRows(rows, role, state, refresh)
+    elseif section == "副本" then
+        InstanceRows(rows, role, state, refresh)
     elseif section == "邮件" and role then
         local inbox = role.inventory and role.inventory["邮箱"]
-        MailRows(rows, inbox and inbox.details, "收件箱")
-        MailRows(rows, role.sentMail, "已发送")
-        MailRows(rows, role.receivedMail, "已领取")
+        if not state.day and (state.view == "all" or state.view == "inbox") then
+            MailRows(rows, inbox and inbox.details, "收件箱")
+        end
+        if state.view == "all" or state.view == "sent" then MailRows(rows, role.sentMail, "已发送", state.day) end
+        if state.view == "all" or state.view == "received" then MailRows(rows, role.receivedMail, "已领取", state.day) end
     elseif section == "交易" and role then
-        for _, trade in ipairs(role.trades or {}) do
-            Add(rows, trade.partner, ("给出 %d 件 · 收到 %d 件"):format(#trade.outgoing, #trade.incoming), When(trade.at), trade)
-        end
-    elseif section == "拍卖" then
-        for _, auction in ipairs(role and role.auctions or {}) do
-            local name, link = ItemName(auction)
-            Add(rows, name, Amount(auction.price), "我的拍卖", auction, link)
-        end
-        for _, id in ipairs(SortedKeys(db.auctionPrices)) do
-            local history = db.auctionPrices[id]
-            local latest = history[#history]
-            if latest then
-                local name, link = ItemName({id=id, link=latest.link})
-                Add(rows, name, Amount(latest.price), When(latest.at), history, link)
+        for index = #(role.trades or {}), 1, -1 do
+            local trade = role.trades[index]
+            if not state.day or module.JournalDay(trade.at) == state.day then
+                Add(rows, trade.partner, ("给出 %d 件 · 收到 %d 件"):format(#trade.outgoing, #trade.incoming),
+                    When(trade.at), trade)
             end
         end
+    elseif section == "拍卖" then
+        AuctionRows(rows, role, state.view, refresh)
     elseif section == "时光徽章" then
-        for _, entry in ipairs(db.tokenPrices) do Add(rows, "时光徽章", Amount(entry.price), When(entry.at)) end
-    elseif section == "游戏时间" and role then
-        local played = role.played or {}
-        Add(rows, "总游戏时间", Duration(played[1]))
-        Add(rows, "当前等级游戏时间", Duration(played[2]))
+        local prices = module.Database().tokenPrices
+        for index = #prices, 1, -1 do
+            local entry = prices[index]
+            Add(rows, index == #prices and "最新价格" or "时光徽章", Amount(entry.price), When(entry.at))
+        end
+    elseif section == "游戏时间" then
+        PlayedRows(rows, role)
+    elseif section == "数据设置" then
+        OptionRows(rows, refresh)
     end
 end
 
@@ -230,10 +488,19 @@ function module.BuildSettings(parent)
     return panel
 end
 
-function module.BuildCharacterView(frame)
-    local state = {section="物品", source="全部来源", category="", model="", slot="",
-        sort=1, descending=false}
+function module.BuildCharacterView(host)
+    local state = {section="物品", source="所有物品", category="", model="", slot="", view="all", sort=0}
+    local frame = CreateFrame("Frame", nil, host)
+    frame:SetPoint("TOPLEFT", host, "TOPLEFT", 111, 0)
+    frame:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
+    local divider = host:CreateTexture(nil, "ARTWORK")
+    divider:SetColorTexture(0.38, 0.38, 0.38, 0.8)
+    divider:SetWidth(1)
+    divider:SetPoint("TOPLEFT", host, "TOPLEFT", 106, -8)
+    divider:SetPoint("BOTTOMLEFT", host, "BOTTOMLEFT", 106, 10)
     local rows, columns, headers, Render, Reload = {}, itemColumns, {}
+    local navigation, sourceTabs = {}, {}
+    local search, grid, gridBar, useGrid
     local trail = {}
     local pendingItemInfo
 
@@ -258,7 +525,7 @@ function module.BuildCharacterView(frame)
         end
     end
     local function ResetView()
-        state.sort, state.descending = 1, false
+        state.sort, state.descending = 0, false
         state.category, state.model, state.slot = "", "", ""
         trail = {}
         Reload(true)
@@ -267,28 +534,65 @@ function module.BuildCharacterView(frame)
     local roleMenu = SelectMenu("选择角色", 9, -7, 214, function(root)
         local characters = module.Database().characters
         local choices = {}
-        if state.section == "专业" then choices[#choices + 1] = {false, "所有角色"} end
-        for _, key in ipairs(SortedKeys(characters)) do
-            local role = characters[key]
-            if not role.hidden then choices[#choices + 1] = {key, role.name .. " · " .. role.realm} end
+        if allRoleSections[state.section] then choices[#choices + 1] = {false, "所有角色"} end
+        for _, key in ipairs(module.CharacterKeys()) do
+            choices[#choices + 1] = {key, DisplayName(characters[key])}
         end
-        Options(root, "role", choices, ResetView)
-    end)
-    local sectionMenu = SelectMenu("物品", 230, -7, 135, function(root)
-        local choices = {}
-        for _, section in ipairs(sections) do choices[#choices + 1] = {section, section} end
-        Options(root, "section", choices, function()
-            if state.section == "专业" then state.role = false end
+        Options(root, "role", choices, function()
+            if state.role then state.singleRole = state.role end
+            state.day = nil
             ResetView()
         end)
     end)
-    local sourceMenu = SelectMenu("全部来源", 9, -39, 121, function(root)
-        local choices = {}
-        for _, source in ipairs(sourceOptions) do choices[#choices + 1] = {source, source} end
-        Options(root, "source", choices, function() Reload(true) end)
+    local function SelectSection(section)
+        if state.section == section then return end
+        if state.role then state.singleRole = state.role end
+        state.section, state.view, state.day = section, "all", nil
+        state.role = (not allRoleSections[section]) and state.singleRole or false
+        if search and search:GetText() and search:GetText() ~= "" then search:SetText("") end
+        ResetView()
+    end
+
+    for index, section in ipairs(sections) do
+        local button = CreateFrame("Button", nil, host)
+        button:SetPoint("TOPLEFT", host, "TOPLEFT", 8, -8 - (index - 1) * 31)
+        button:SetSize(92, 27)
+        button:SetHighlightTexture("Interface/Buttons/UI-Listbox-Highlight2")
+        local label = button:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+        label:SetPoint("LEFT", 6, 0)
+        label:SetText(section)
+        button.label = label
+        button:SetScript("OnClick", function() SelectSection(section) end)
+        navigation[section] = button
+    end
+
+    for index, source in ipairs(sourceOptions) do
+        local button = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
+        button:SetPoint("TOPLEFT", frame, "TOPLEFT", 9 + (index - 1) * 77, -40)
+        button:SetSize(74, 24)
+        button:SetText(source)
+        button:SetScript("OnClick", function()
+            state.source = source
+            ResetView()
+        end)
+        sourceTabs[source] = button
+    end
+
+    local modeMenu = SelectMenu("显示范围", 9, -40, 140, function(root)
+        Options(root, "view", displayModes[state.section] or {}, function()
+            state.day = nil
+            ResetView()
+        end)
+    end)
+    local dayMenu = SelectMenu("全部日期", 155, -40, 145, function(root)
+        local role = state.role and module.Database().characters[state.role]
+        local choices = {{false, "全部日期"}}
+        if state.day == nil then state.day = false end
+        for _, day in ipairs(HistoryDays(role, state.section)) do choices[#choices + 1] = {day,day} end
+        Options(root, "day", choices, ResetView)
     end)
     local function FilterMenu(title, x, key, column)
-        return SelectMenu(title, x, -39, 118, function(root)
+        return SelectMenu(title, x, -70, 118, function(root)
             local choices, seen = {{"",title}}, {}
             for _, row in ipairs(rows) do
                 local name = row.values[column]
@@ -298,9 +602,9 @@ function module.BuildCharacterView(frame)
             Options(root, key, choices, function() Render(true) end)
         end)
     end
-    local categoryMenu = FilterMenu("全部种类", 136, "category", 2)
-    local modelMenu = FilterMenu("全部型号", 260, "model", 3)
-    local slotMenu = FilterMenu("全部部位", 384, "slot", 4)
+    local categoryMenu = FilterMenu("全部种类", 9, "category", 2)
+    local modelMenu = FilterMenu("全部型号", 133, "model", 3)
+    local slotMenu = FilterMenu("全部部位", 257, "slot", 4)
     local function Button(label, x, script)
         local button = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
         button:SetPoint("TOPLEFT", frame, "TOPLEFT", x, -39)
@@ -309,16 +613,46 @@ function module.BuildCharacterView(frame)
         button:SetScript("OnClick", script)
         return button
     end
-    local refresh = Button("读取当前角色", 9, function() module.Request(state.section) end)
-    local back = Button("返回上一级", 184, function() table.remove(trail); Reload(true) end)
-    local search = CreateFrame("EditBox", nil, frame, "SearchBoxTemplate")
+    local gridSwitch = Button("列表视图", 385, function()
+        state.listOnly = not state.listOnly
+        ResetView()
+    end)
+    gridSwitch:SetPoint("TOPLEFT", frame, "TOPLEFT", 385, -70)
+    local refresh = Button("读取当前角色", 155, function() module.Request(state.section) end)
+    local back = Button("返回上一级", 9, function() table.remove(trail); Reload(true) end)
+    local deleteDay = Button("清除当天记录", 306, function()
+        local key, section, day = state.role, state.section, state.day
+        if not key or not day then return end
+        local fields = historyFields[section]
+        if section == "邮件" and state.view == "sent" then fields = {"sentMail"} end
+        if section == "邮件" and state.view == "received" then fields = {"receivedMail"} end
+        Confirm("清除 " .. day .. " 的已保存" .. section .. "记录？", function()
+            module.DeleteJournalDay(key, fields, day)
+            if key == state.role and section == state.section and day == state.day then state.day = nil end
+            Reload(true)
+        end)
+    end)
+    local addWatch = Button("关注物品 ID", 155, function()
+        local query = search:GetText() or ""
+        local id = tonumber(query) or tonumber(query:match("item:(%d+)"))
+        if not id or id < 1 or id % 1 ~= 0 or id > 2147483647 then return end
+        local prefs = module.Preferences()
+        prefs.auctionWatch = prefs.auctionWatch or {}
+        prefs.auctionWatch[id] = true
+        state.view = "watch"
+        search:SetText("")
+        Reload(true)
+    end)
+    search = CreateFrame("EditBox", nil, frame, "SearchBoxTemplate")
     search:SetAutoFocus(false)
-    search:SetPoint("TOPLEFT", frame, "TOPLEFT", 382, -7)
+    search:SetPoint("TOPLEFT", frame, "TOPLEFT", 234, -7)
     search:SetPoint("TOPRIGHT", frame, "TOPRIGHT", -12, -7)
     search:SetHeight(24)
     search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
     search:SetScript("OnTextChanged", function(self)
         SearchBoxTemplate_OnTextChanged(self)
+        local query = self:GetText() or ""
+        addWatch:SetEnabled((tonumber(query) or tonumber(query:match("item:(%d+)")) or 0) > 0)
         if Render then Render(true) end
     end)
 
@@ -328,7 +662,7 @@ function module.BuildCharacterView(frame)
     status:SetJustifyH("LEFT")
     status:SetWordWrap(false)
     local empty = frame:CreateFontString(nil, "ARTWORK", "GameFontDisable")
-    empty:SetPoint("CENTER")
+    empty:SetPoint("CENTER", frame, "CENTER", 0, -10)
     empty:SetText("没有可显示的记录")
 
     local scroll = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
@@ -340,6 +674,65 @@ function module.BuildCharacterView(frame)
     local view = CreateScrollBoxListLinearView()
     view:SetElementExtent(24)
     ScrollUtil.InitScrollBoxListWithScrollBar(scroll, bar, view)
+
+    local function HoverItem(owner)
+        local item = owner.item
+        local link = item and (item.link or item.id and ("item:" .. item.id))
+        if not link then return end
+        GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+        GameTooltip:SetHyperlink(link)
+        if type(item.detail) == "table" and item.detail.bound then
+            GameTooltip:AddLine("库存记录 · 已绑定", 0.95, 0.85, 0.45)
+        end
+        GameTooltip:Show()
+    end
+
+    local function HideTooltip(owner)
+        if GameTooltip:IsOwned(owner) then GameTooltip:Hide() end
+    end
+
+    local function OpenRow(owner)
+        local item = owner.item
+        if not item then return end
+        if item.link and IsShiftKeyDown() then
+            local insert = ChatFrameUtil and ChatFrameUtil.InsertLink or ChatEdit_InsertLink
+            if insert then insert(item.link) end
+        elseif item.action then item.action()
+        elseif item.detail then
+            trail[#trail + 1] = item.detail
+            if search:GetText() and search:GetText() ~= "" then search:SetText("") end
+            Reload(true)
+        end
+    end
+
+    if CreateScrollBoxListGridView then
+        grid = CreateFrame("Frame", nil, frame, "WowScrollBoxList")
+        grid:SetPoint("TOPLEFT", 10, -104)
+        grid:SetPoint("BOTTOMRIGHT", -25, 28)
+        gridBar = CreateFrame("EventFrame", nil, frame, "MinimalScrollBar")
+        gridBar:SetPoint("TOPLEFT", grid, "TOPRIGHT", 4, 0)
+        gridBar:SetPoint("BOTTOMLEFT", grid, "BOTTOMRIGHT", 4, 0)
+        local gridView = CreateScrollBoxListGridView(11, 3, 3, 3, 3, 7, 7)
+        gridView:SetElementSize(41, 41)
+        gridView:SetElementInitializer("Button", function(button, item)
+            if not button.icon then
+                button.icon = button:CreateTexture(nil, "ARTWORK")
+                button.icon:SetAllPoints()
+                button.count = button:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+                button.count:SetPoint("BOTTOMRIGHT", -2, 2)
+                button:SetHighlightTexture("Interface/Buttons/ButtonHilight-Square")
+                button:SetScript("OnEnter", HoverItem)
+                button:SetScript("OnLeave", HideTooltip)
+                button:SetScript("OnHide", HideTooltip)
+                button:SetScript("OnClick", OpenRow)
+            end
+            button.item = item
+            button.icon:SetTexture(item.icon or 134400)
+            local count = item.detail and item.detail.count or 1
+            button.count:SetText(count > 1 and count or "")
+        end)
+        ScrollUtil.InitScrollBoxListWithScrollBar(grid, gridBar, gridView)
+    end
 
     local function CellPositions(row)
         local width, offset = math.max(1, row:GetWidth()), 0
@@ -369,26 +762,10 @@ function module.BuildCharacterView(frame)
                 row.cells[index] = cell
             end
             row:SetScript("OnSizeChanged", CellPositions)
-            row:SetScript("OnEnter", function(self)
-                local link = self.item and self.item.link
-                if not link then return end
-                GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-                GameTooltip:SetHyperlink(link)
-                GameTooltip:Show()
-            end)
-            local function HideTooltip(self) if GameTooltip:IsOwned(self) then GameTooltip:Hide() end end
+            row:SetScript("OnEnter", HoverItem)
             row:SetScript("OnLeave", HideTooltip)
             row:SetScript("OnHide", HideTooltip)
-            row:SetScript("OnClick", function(self)
-                if self.item.link and IsShiftKeyDown() then
-                    local insert = ChatFrameUtil and ChatFrameUtil.InsertLink or ChatEdit_InsertLink
-                    if insert then insert(self.item.link) end
-                elseif self.item.action then self.item.action()
-                elseif self.item.detail then
-                    trail[#trail + 1] = self.item.detail
-                    Reload(true)
-                end
-            end)
+            row:SetScript("OnClick", OpenRow)
         end
         row.item = item
         row.icon:SetTexture(item.icon)
@@ -406,10 +783,11 @@ function module.BuildCharacterView(frame)
         local width, offset = math.max(1, frame:GetWidth() - 35), 0
         for index, header in ipairs(headers) do
             local column = columns[index]
-            header:SetShown(column ~= nil)
-            if column then
+            header:SetShown(column ~= nil and not useGrid)
+            if column and not useGrid then
                 local size = width * column[2] / 100
-                header:SetPoint("TOPLEFT", frame, "TOPLEFT", 10 + offset, -70)
+                local top = columns == itemColumns and -101 or -70
+                header:SetPoint("TOPLEFT", frame, "TOPLEFT", 10 + offset, top)
                 header:SetSize(math.max(1, size - 2), 24)
                 header:SetText(column[1] .. (state.sort == index and (state.descending and " ↓" or " ↑") or ""))
                 offset = offset + size
@@ -445,7 +823,7 @@ function module.BuildCharacterView(frame)
                 filtered[#filtered + 1] = row
             end
         end
-        table.sort(filtered, function(a, b)
+        if state.sort > 0 then table.sort(filtered, function(a, b)
             local x, y = a.values[state.sort], b.values[state.sort]
             if x == y then return a.index < b.index end
             if x == nil then return false end
@@ -456,11 +834,12 @@ function module.BuildCharacterView(frame)
             end
             if state.descending then return x > y end
             return x < y
-        end)
+        end) end
         local provider = CreateDataProvider()
         for _, row in ipairs(filtered) do provider:Insert(row) end
-        scroll:SetDataProvider(provider, ScrollBoxConstants.RetainScrollPosition)
-        if resetScroll then scroll:ScrollToBegin(true) end
+        local list = useGrid and grid or scroll
+        list:SetDataProvider(provider, ScrollBoxConstants.RetainScrollPosition)
+        if resetScroll then list:ScrollToBegin(true) end
         empty:SetShown(#filtered == 0)
         status:SetText(("%d / %d 条%s"):format(#filtered, #rows, state.note and ("  ·  " .. state.note) or ""))
         LayoutHeaders()
@@ -469,44 +848,73 @@ function module.BuildCharacterView(frame)
     Reload = function(resetScroll)
         local db = module.Database()
         local role = state.role and db.characters[state.role]
-        local allProfessions = state.section == "专业" and state.role == false
-        if not allProfessions and (not role or role.hidden) then
+        local allRoles = allRoleSections[state.section] and state.role == false
+        if not allRoles and (not role or role.hidden) then
             state.role = module.CurrentKey()
             role = state.role and db.characters[state.role]
             if not role or role.hidden then
-                state.role, role = nil, nil
-                for _, key in ipairs(SortedKeys(db.characters)) do
-                    if not db.characters[key].hidden then state.role, role = key, db.characters[key]; break end
-                end
+                state.role = module.CharacterKeys()[1]
+                role = state.role and db.characters[state.role]
             end
         end
-        roleMenu:SetDefaultText(allProfessions and "所有角色" or role and (role.name .. " · " .. role.realm) or "选择角色")
-        sectionMenu:SetDefaultText(state.section)
+        roleMenu:SetDefaultText(allRoles and "所有角色" or role and DisplayName(role) or "选择角色")
+        roleMenu:SetShown(state.section ~= "管理角色" and state.section ~= "数据设置" and state.section ~= "时光徽章")
+        for section, button in pairs(navigation) do
+            if section == state.section then button.label:SetTextColor(1, 0.8, 0.2)
+            else button.label:SetTextColor(1, 1, 1) end
+        end
         rows, state.note = {}, nil
-        local itemPage = #trail == 0 and (state.section == "物品" or state.section == "装备")
-        columns = itemPage and itemColumns or allProfessions and professionColumns or infoColumns
-        if state.sort > #columns then state.sort, state.descending = 1, false end
-        sourceMenu:SetShown(itemPage and state.section == "物品")
+        local isRoot = #trail == 0
+        local itemPage = isRoot and (state.section == "物品" or state.section == "装备")
+        local gridAvailable = grid and itemPage and (state.section == "装备" or state.source ~= "所有物品")
+        useGrid = gridAvailable and not state.listOnly
+        if grid then
+            grid:SetShown(useGrid and true or false)
+            gridBar:SetShown(useGrid and true or false)
+        end
+        scroll:SetShown(not useGrid)
+        bar:SetShown(not useGrid)
+        gridSwitch:SetShown(gridAvailable and true or false)
+        gridSwitch:SetText(useGrid and "列表视图" or "图标视图")
+        local allProfessions = allRoles and state.section == "专业"
+        columns = itemPage and itemColumns or isRoot and allProfessions and professionColumns or infoColumns
+        if state.sort > #columns then state.sort, state.descending = 0, false end
+        scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 10, itemPage and -129 or -98)
+        for source, button in pairs(sourceTabs) do
+            button:SetShown(itemPage and state.section == "物品")
+            button:SetEnabled(source ~= state.source)
+        end
         categoryMenu:SetShown(itemPage)
         modelMenu:SetShown(itemPage)
         slotMenu:SetShown(itemPage)
-        back:SetShown(#trail > 0)
-        refresh:SetShown(#trail == 0 and (state.section == "游戏时间" or state.section == "副本" or state.section == "时光徽章"))
-        refresh:SetEnabled(state.section == "时光徽章" or state.role == module.CurrentKey())
-        if #trail > 0 then
-            AddDetails(rows, trail[#trail])
-        elseif itemPage and role then
-            state.note = ItemRows(rows, role, state.section == "装备" and "装备" or state.source)
+        local modes = displayModes[state.section]
+        modeMenu:SetShown(isRoot and modes ~= nil)
+        for _, mode in ipairs(modes or {}) do
+            if mode[1] == state.view then modeMenu:SetDefaultText(mode[2]); break end
+        end
+        local withJournal = isRoot and role and historyFields[state.section] and state.view ~= "inbox"
+        dayMenu:SetShown(withJournal ~= nil and withJournal ~= false)
+        dayMenu:SetDefaultText(state.day or "全部日期")
+        deleteDay:SetShown(withJournal and state.day and true or false)
+        addWatch:SetShown(isRoot and state.section == "拍卖" and state.view ~= "owned")
+        local query = search:GetText() or ""
+        local itemID = tonumber(query) or tonumber(query:match("item:(%d+)"))
+        addWatch:SetEnabled(itemID ~= nil and itemID >= 1 and itemID <= 2147483647 and itemID % 1 == 0)
+        back:SetShown(not isRoot)
+        local needsRefresh = state.section == "游戏时间" or state.section == "副本" or state.section == "时光徽章"
+        refresh:SetShown(isRoot and needsRefresh)
+        refresh:SetEnabled(state.section == "时光徽章" or allRoles or state.role == module.CurrentKey())
+        if not isRoot then
+            local detail = trail[#trail]
+            if type(detail) == "function" then detail(rows) else AddDetails(rows, detail) end
+        elseif itemPage then
+            if role then state.note = ItemRows(rows, role, state.section == "装备" and "装备" or state.source) end
         elseif allProfessions then
             AllProfessionRows(rows, db.characters)
         elseif state.section == "管理角色" then
-            for _, key in ipairs(SortedKeys(db.characters)) do
-                local record = db.characters[key]
-                Add(rows, record.name, record.realm, record.hidden and "已隐藏 · 点击显示" or "可见 · 点击隐藏")
-                rows[#rows].action = function() record.hidden = not record.hidden; Reload(false) end
-            end
+            ManageRows(rows, function() Reload(false) end, ResetView)
         else
-            BuildInfo(rows, role, state.section)
+            BuildInfo(rows, role, state, function() Reload(false) end)
         end
         Render(resetScroll)
     end
@@ -514,9 +922,14 @@ function module.BuildCharacterView(frame)
     frame:SetScript("OnEvent", function(self, _, _, success)
         if self:IsVisible() and success then pendingItemInfo = true end
     end)
-    frame:SetScript("OnShow", function() Reload(false) end)
-    frame:SetScript("OnHide", function() search:ClearFocus() end)
-    frame.RefreshCharacterView = function()
+    host:SetScript("OnShow", function() Reload(false) end)
+    host:SetScript("OnHide", function() search:ClearFocus() end)
+    host.ShowOfflineBank = function()
+        SelectSection("物品")
+        state.source = "银行"
+        ResetView()
+    end
+    host.RefreshCharacterView = function()
         local now = math.floor(GetTime() / 30)
         if pendingItemInfo or module.ConsumeChanges()
             or (state.section == "专业" or state.section == "副本") and now ~= state.minute then
@@ -525,6 +938,12 @@ function module.BuildCharacterView(frame)
         end
     end
     Reload(true)
+end
+
+SLASH_WOWTOOLSCHARACTERBANK1 = "/wtbank"
+SlashCmdList.WOWTOOLSCHARACTERBANK = function()
+    WoWTools.settings.Open("character_info")
+    if panel and panel.ShowOfflineBank then panel.ShowOfflineBank() end
 end
 
 function module.RefreshSettings()

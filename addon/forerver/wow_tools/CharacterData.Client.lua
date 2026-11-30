@@ -84,3 +84,26 @@ function client.Talents()
     end
     return #tabs > 0 and tabs or nil
 end
+
+function client.Glyphs()
+    if not GetGlyphSocketInfo then return nil end
+    local rows = {}
+    local group = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
+    group = group and group() or GetActiveTalentGroup and GetActiveTalentGroup()
+    for slot = 1, NUM_GLYPH_SLOTS or 6 do
+        local enabled, kind, _, spell, icon, id = GetGlyphSocketInfo(slot, group)
+        if enabled and spell then rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon, id=id} end
+    end
+    return rows
+end
+
+function client.Runes()
+    local api = C_Engraving
+    if not api or not api.IsEngravingEnabled or not api.IsEngravingEnabled() then return nil end
+    local rows = {}
+    for slot = 1, 19 do
+        local rune = api.GetRuneForEquipmentSlot(slot)
+        if rune then rows[#rows + 1] = {slot=slot, name=rune.name, icon=rune.iconTexture} end
+    end
+    return rows
+end

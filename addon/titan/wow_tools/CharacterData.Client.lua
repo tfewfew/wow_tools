@@ -23,8 +23,13 @@ function client.Currencies()
     if not GetCurrencyListSize or not GetCurrencyListInfo then return nil end
     local rows = {}
     for index = 1, GetCurrencyListSize() do
-        local name, header, _, _, _, count, icon, maximum, _, _, _, itemId = GetCurrencyListInfo(index)
-        if name and not header then rows[name] = {name=name, count=count, icon=icon, maximum=maximum, id=itemId} end
+        local name, header, _, _, _, count, icon, maximum = GetCurrencyListInfo(index)
+        if name and not header then
+            local getLink = C_CurrencyInfo and C_CurrencyInfo.GetCurrencyListLink or GetCurrencyListLink
+            local link = getLink and getLink(index)
+            local id = type(link) == "string" and tonumber(link:match("currency:(%d+)")) or nil
+            rows[name] = {name=name, count=count, icon=icon, maximum=maximum, id=id}
+        end
     end
     return rows
 end
@@ -70,4 +75,55 @@ function client.Talents()
         end
     end
     return #tabs > 0 and tabs or nil
+end
+
+function client.Glyphs()
+    if not GetGlyphSocketInfo then return nil end
+    local rows = {}
+    local group = C_SpecializationInfo and C_SpecializationInfo.GetActiveSpecGroup
+    group = group and group() or GetActiveTalentGroup and GetActiveTalentGroup()
+    for slot = 1, NUM_GLYPH_SLOTS or 6 do
+        local enabled, kind, _, spell, icon, id = GetGlyphSocketInfo(slot, group)
+        if enabled and spell then rows[#rows + 1] = {slot=slot, kind=kind, spell=spell, icon=icon, id=id} end
+    end
+    return rows
+end
+
+function client.Runes()
+    local api = C_Engraving
+    if not api or not api.IsEngravingEnabled or not api.IsEngravingEnabled() then return nil end
+    local rows = {}
+    for slot = 1, 19 do
+        local rune = api.GetRuneForEquipmentSlot(slot)
+        if rune then rows[#rows + 1] = {slot=slot, name=rune.name, icon=rune.iconTexture} end
+    end
+    return rows
+end
+
+function client.AuctionPrices()
+    if not GetNumAuctionItems or not GetAuctionItemInfo then return nil end
+    local prices = {}
+    for index = 1, GetNumAuctionItems("list") or 0 do
+        local _, _, count, _, _, _, _, _, _, buyout, _, _, _, _, _, _, id, ready = GetAuctionItemInfo("list", index)
+        if ready and id and type(buyout) == "number" and buyout > 0 then
+            local price = buyout / math.max(1, count or 1)
+            if not prices[id] or price < prices[id].price then
+                prices[id] = {price=price, link=GetAuctionItemLink("list", index)}
+            end
+        end
+    end
+    return prices
+end
+
+function client.OwnedAuctions()
+    if not GetNumAuctionItems or not GetAuctionItemInfo then return nil end
+    local rows = {}
+    for index = 1, GetNumAuctionItems("owner") or 0 do
+        local _, _, count, _, _, _, _, _, _, price, bid, _, _, _, _, status, id = GetAuctionItemInfo("owner", index)
+        if id then
+            rows[#rows + 1] = {id=id, count=count, link=GetAuctionItemLink("owner", index),
+                price=price, bid=bid, status=status}
+        end
+    end
+    return rows
 end
