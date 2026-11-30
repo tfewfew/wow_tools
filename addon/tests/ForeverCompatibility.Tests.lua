@@ -1644,7 +1644,13 @@ do
     assert(WoWTools.foreverFaces.DB() == wowDetectorDB.foreverFaces.db, "Portrait persistence binding failed")
     if not TEST_THIRD_PARTY_DISABLED then
         if WoWTools.foreverFaces.InitLevelCircle then WoWTools.foreverFaces.InitLevelCircle() end
+        local recheckPortraits, newTicker = nil, C_Timer.NewTicker
+        C_Timer.NewTicker = function(delay, callback)
+            recheckPortraits = callback
+            return newTicker(delay, callback)
+        end
         WoWTools.foreverFaces.InitPortraits()
+        C_Timer.NewTicker = newTicker
         WoWTools.foreverFaces.InitUI()
         assert((type(WoWTools.foreverFaces.UpdateMinimapButton) == "function") == (flavor == "titan"),
             "Embedded portrait module minimap interface does not match the client")
@@ -1733,13 +1739,20 @@ do
         local createFrame = CreateFrame
         local unitExists, unitVisible, unitReady, getTime = UnitExists, UnitIsVisible, IsUnitModelReadyForUI, GetTime
         local model, cameraConfigured, modelAlpha, boundModelUnit
-        local modelFile, portraitGUID, playerGUID = 0, "test-target-of-target", secret
+        local modelFile, displayID = 0, 0
+        local portraitGUID, playerGUID = "test-target-of-target", secret
+        local checkCachedModel, after = nil, C_Timer.After
+        C_Timer.After = function(delay, callback)
+            assert(type(delay) == "number" and type(callback) == "function", "Invalid portrait load timer")
+            checkCachedModel = callback
+        end
         CreateFrame = function(kind, ...)
             local frame = createFrame(kind, ...)
             if kind == "PlayerModel" then
                 model = frame
-                frame.ClearModel = function() modelFile = 0 end
+                frame.ClearModel = function() modelFile, displayID = 0, 0 end
                 frame.GetModelFileID = function() return modelFile end
+                frame.GetDisplayInfo = function() return displayID end
                 frame.SetModelAlpha = function(_, alpha) modelAlpha = alpha end
                 frame.SetCamDistanceScale = function(_, value) assert(type(value) == "number") end
                 frame.SetPosition = function(_, x, y, z) assert(x == 0 and y == 0 and z == 0) end
@@ -1760,7 +1773,7 @@ do
         IsUnitModelReadyForUI = function(unit, ...)
             assert((unit == "targettarget" or unit == "player") and select("#", ...) == 0,
                 "Unexpected model readiness unit argument")
-            return unit == "player" or playerGUID == secret
+            return false
         end
         UnitGUID = function(unit)
             assert(unit == "targettarget" or unit == "player", "Unexpected model identity query")
@@ -1775,13 +1788,12 @@ do
         unitPortraitHook(unitFrame)
         assert(model and cameraConfigured and boundModelUnit == "targettarget",
             "Target-of-target must bind the chain token when aliases lack a public match")
-        model:GetScript("OnModelLoaded")(model)
         assert(modelAlpha == nil and unitFrame.portrait:GetAlpha() == 1,
-            "A model-loaded callback with file ID zero must keep the native portrait visible")
-        modelFile = 123
+            "SetUnit success alone must keep the native portrait during loading")
         model:GetScript("OnModelLoaded")(model)
+        recheckPortraits()
         assert(modelAlpha == 1 and unitFrame.portrait:GetAlpha() == 0,
-            "A loaded model must configure and replace the native portrait")
+            "OnModelLoaded must show an assembled unit even when its file ID remains zero")
 
         local portraitWatcher
         for _, frame in ipairs(frames) do
@@ -1789,8 +1801,16 @@ do
         end
         assert(portraitWatcher, "Missing native model-change binding")
         portraitWatcher:GetScript("OnEvent")(portraitWatcher, "UNIT_MODEL_CHANGED", "targettarget")
-        assert(modelFile == 0 and unitFrame.portrait:GetAlpha() == 1,
-            "A same-unit model change must clear the old file and restore the native portrait")
+        assert(modelFile == 0 and displayID == 0 and unitFrame.portrait:GetAlpha() == 1,
+            "A same-unit model change must clear the old model and restore the native portrait")
+        displayID = 123
+        checkCachedModel()
+        assert(unitFrame.portrait:GetAlpha() == 0,
+            "A fresh cached DisplayID must confirm the bound unit without a FileID or callback")
+        displayID = 0
+        recheckPortraits()
+        assert(unitFrame.portrait:GetAlpha() == 1,
+            "Losing a previously observed model ID must restore the native portrait")
 
         portraitGUID, playerGUID = "test-player", "test-player"
         wowDetectorDB.foreverFaces.db.style = {source="display", displayID=123}
@@ -1800,6 +1820,7 @@ do
         wowDetectorDB.foreverFaces.db.style = savedStyle
         CreateFrame, UnitGUID, GetTime = createFrame, originalGUID, getTime
         UnitExists, UnitIsVisible, IsUnitModelReadyForUI = unitExists, unitVisible, unitReady
+        C_Timer.After = after
     end
 end
 assert(#registeredCategories == 1 and #addonCategories == 1, "Settings category interface failed")

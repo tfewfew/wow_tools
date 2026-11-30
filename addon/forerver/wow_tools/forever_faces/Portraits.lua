@@ -167,16 +167,30 @@ local function IsTargetOfTarget(unit)
 	return unit == "targettarget" or unit == "focustarget"
 end
 
--- nil means the client did not expose a model file status.
-local function ModelFileReady(model)
-	if not model.GetModelFileID then return end
-	local id = model:GetModelFileID()
+-- nil means the client did not expose a readable status for this ID.
+local function HasModelID(model, getter)
+	if not getter then return end
+	local id = getter(model)
 	if Secret(id) or type(id) ~= "number" then return end
 	return id > 0
 end
 
-local function UnitModelReady(unit)
-	return not IsUnitModelReadyForUI or Is(IsUnitModelReadyForUI, unit)
+local function ModelLoadSignal(e)
+	local file = HasModelID(e.model, e.model.GetModelFileID)
+	if file then return "GetModelFileID" end
+	local display
+	if e.checkDisplayID then
+		display = HasModelID(e.model, e.model.GetDisplayInfo)
+		if display then return "GetDisplayInfo" end
+	end
+	return nil, file == false or display == false
+end
+
+local function LostTargetModel(e)
+	if not e.model:IsShown() then return true end
+	local signal, empty = ModelLoadSignal(e)
+	if signal then e.hadModelID = true end
+	return e.hadModelID and empty
 end
 
 -- When the target-chain unit is the player, bind the stable player token.
@@ -184,11 +198,11 @@ end
 local function PortraitModelUnit(e)
 	if e.guid then
 		local playerGUID = UnitGUID("player")
-		if not Secret(playerGUID) and playerGUID == e.guid and not Hidden("player") and UnitModelReady("player") then
+		if not Secret(playerGUID) and playerGUID == e.guid and not Hidden("player") then
 			return "player"
 		end
 	end
-	if UnitModelReady(e.unit) then return e.unit end
+	return e.unit
 end
 
 local function SetPortraitCamera(e)
@@ -199,15 +213,14 @@ end
 
 local function ModelLoaded(e, signal)
 	if IsTargetOfTarget(e.unit) then
-		-- A notification can arrive while this model still has no drawable file.
-		if ModelFileReady(e.model) == false then return false end
+		-- An assembled unit can report that it loaded without exposing a file ID.
+		e.hadModelID = e.hadModelID or ModelLoadSignal(e) ~= nil
 		e.loadSignal = signal
 		if e.model.SetModelAlpha then e.model:SetModelAlpha(1) end
 		SetPortraitCamera(e)
 	end
 	e.loaded = true
 	ns.style.Animate(e)
-	return true
 end
 
 -- Showing --------------------------------------------------------------------------
@@ -332,7 +345,8 @@ local function Build(texture, e)
 	model:SetScript("OnModelLoaded", function()
 		local entry = entries[texture]
 		if not entry or not entry.unit or entry.dirty then return end
-		if ModelLoaded(entry, "OnModelLoaded") and Wanted(texture, entry) then Show3D(texture) end
+		ModelLoaded(entry, "OnModelLoaded")
+		if Wanted(texture, entry) then Show3D(texture) end
 	end)
 	-- Hidden with its frame (a party frame put away, the interface hidden) the
 	-- model stays loaded, so nothing comes back empty. Once it is on screen
@@ -490,15 +504,7 @@ local function Refresh(texture, force)
 	end
 
 	local loadingUnit = e.dirty and targetChain and ns.style.Source(e.unit) == "unit"
-	local modelUnit
-	if loadingUnit then
-		if e.retryUnitAt and GetTime() < e.retryUnitAt then return end
-		modelUnit = PortraitModelUnit(e)
-		if not modelUnit then
-			e.modelError = "等待客户端准备单位模型"
-			return
-		end
-	end
+	if loadingUnit and e.retryUnitAt and GetTime() < e.retryUnitAt then return end
 
 	if force or resized or styleChanged then
 		e.w, e.h = w, h
@@ -512,9 +518,12 @@ local function Refresh(texture, force)
 	if not model:IsShown() then model:Show() end
 	if e.dirty then
 		e.dirty, e.loaded = false, false
-		e.checking, e.loadSignal = nil, nil
-		e.modelUnit = modelUnit
-		local ok, set = ns.style.Load(model, e.unit, modelUnit)
+		e.checking, e.loadSignal, e.hadModelID = nil, nil, nil
+		-- A cached unit may have a DisplayID but no FileID or callback.
+		-- Only count a DisplayID if ClearModel proved it wasn't left over.
+		e.checkDisplayID = loadingUnit and HasModelID(model, model.GetDisplayInfo) == false
+		e.modelUnit = loadingUnit and PortraitModelUnit(e) or nil
+		local ok, set = ns.style.Load(model, e.unit, e.modelUnit)
 		if not ok or (not Secret(set) and set == false) then
 			e.modelError = not ok and tostring(set) or "客户端拒绝加载该单位模型"
 			e.dirty = true
@@ -537,8 +546,8 @@ local function Refresh(texture, force)
 		-- a load under way is given its time before Recheck tries again
 		e.tried = e.loadedAt
 		SetPortraitCamera(e)
-		-- SetUnit accepts a binding before the model is drawn. Wait for
-		-- OnModelLoaded or a populated model file even when it returns true.
+		-- SetUnit accepts a binding before the model is drawn. Wait for the
+		-- native callback or a populated model ID even when it returns true.
 	end
 
 	if e.loaded or e.shown then Show3D(texture) end
@@ -549,9 +558,9 @@ local function Refresh(texture, force)
 			local entry = entries[texture]
 			if not entry or entry.checking ~= Check then return end
 			tries = tries + 1
-			if entry.unit and not entry.loaded and not entry.dirty
-				and ModelFileReady(entry.model) == true then
-				ModelLoaded(entry, "GetModelFileID")
+			if entry.unit and not entry.loaded and not entry.dirty then
+				local signal = ModelLoadSignal(entry)
+				if signal then ModelLoaded(entry, signal) end
 			end
 			if not entry.loaded and not entry.dirty and tries < RETRIES then
 				C_Timer.After(LOAD_CHECK * tries * 2, Check)
@@ -585,8 +594,7 @@ local function Recheck()
 	local now = GetTime()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
-		if e.shown and IsTargetOfTarget(e.unit) and texture:IsVisible()
-			and (not e.model:IsShown() or ModelFileReady(e.model) == false) then
+		if e.shown and IsTargetOfTarget(e.unit) and texture:IsVisible() and LostTargetModel(e) then
 			Flat(texture)
 			e.dirty, e.loaded, e.loadSignal = true, false, nil
 		end
@@ -799,7 +807,7 @@ function ns.Debug()
 					if Secret(alpha) then alpha = "secret" end
 					if Secret(display) then display = "secret" end
 					ns.Print(("  model token=%s, unit model ready=%s, status=%s, confirmed by=%s"):format(
-						e.modelUnit or "-", tostring(UnitModelReady(e.modelUnit or e.unit)),
+						e.modelUnit or "-", tostring(Is(IsUnitModelReadyForUI, e.modelUnit or e.unit)),
 						e.modelError or "-", e.loadSignal or "-"))
 					ns.Print(("  model visible=%s, model alpha=%s, display ID=%s"):format(
 						tostring(e.model:IsVisible()), tostring(alpha), tostring(display)))
