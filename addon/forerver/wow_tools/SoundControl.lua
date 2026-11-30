@@ -6,7 +6,7 @@ local channels = {
     { label = "环境音", volume = "Sound_AmbienceVolume", enabled = "Sound_EnableAmbience" },
     { label = "对话", volume = "Sound_DialogVolume", enabled = "Sound_EnableDialog" },
 }
-local panel, embeddedPanel, button, initialized, refreshing, changingDevice
+local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice
 local views = {}
 local Refresh, RefreshDevices
 
@@ -124,15 +124,15 @@ RefreshDevices = function()
 end
 
 local function PositionPanel()
-    local x, y = button:GetCenter()
+    local x, y = minimapAnchor:GetCenter()
     local centerX, centerY = UIParent:GetCenter()
-    local buttonScale, parentScale = button:GetEffectiveScale(), UIParent:GetEffectiveScale()
+    local buttonScale, parentScale = minimapAnchor:GetEffectiveScale(), UIParent:GetEffectiveScale()
     local right = x * buttonScale >= centerX * parentScale
     local above = y * buttonScale >= centerY * parentScale
     local point = (above and "TOP" or "BOTTOM") .. (right and "RIGHT" or "LEFT")
     local relativePoint = (above and "BOTTOM" or "TOP") .. (right and "LEFT" or "RIGHT")
     panel:ClearAllPoints()
-    panel:SetPoint(point, button, relativePoint, right and -4 or 4, above and -4 or 4)
+    panel:SetPoint(point, minimapAnchor, relativePoint, right and -4 or 4, above and -4 or 4)
 end
 
 local function CreatePanel(parent)
@@ -293,85 +293,17 @@ local function CreatePanel(parent)
 end
 
 local function Toggle()
-    if not initialized then return end
+    if not minimapAnchor then return end
     if not panel then panel = CreatePanel() end
     panel:SetShown(not panel:IsShown())
 end
 
-button = CreateFrame("Button", "wowToolsSoundMinimapButton", Minimap)
-button:SetSize(32, 32)
-button:SetFrameStrata("MEDIUM")
-button:SetFrameLevel(Minimap:GetFrameLevel() + 8)
-button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-button:RegisterForDrag("LeftButton")
-button:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
-local icon = button:CreateTexture(nil, "BACKGROUND")
-icon:SetSize(20, 20)
-icon:SetPoint("CENTER")
-icon:SetTexture("Interface\\Common\\VoiceChat-Speaker")
-local border = button:CreateTexture(nil, "OVERLAY")
-border:SetSize(54, 54)
-border:SetPoint("TOPLEFT")
-border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
-
-local function PositionButton()
-    local angle = math.rad(wowDetectorDB.soundControl.minimapAngle)
-    local x, y = math.cos(angle), math.sin(angle)
-    if GetMinimapShape and GetMinimapShape() == "SQUARE" then
-        local edge = math.max(math.abs(x), math.abs(y))
-        x, y = x / edge, y / edge
-    end
-    button:ClearAllPoints()
-    button:SetPoint("CENTER", Minimap, "CENTER",
-        x * (Minimap:GetWidth() / 2 + 6), y * (Minimap:GetHeight() / 2 + 6))
-    if panel and panel:IsShown() then PositionPanel() end
-end
-
-button:SetScript("OnClick", function(_, mouseButton)
-    if mouseButton == "RightButton" and WoWTools.settings then
-        WoWTools.settings.Open("sound_control")
-    else
-        Toggle()
-    end
-end)
-button:SetScript("OnDragStart", function(self)
-    if not initialized then return end
-    GameTooltip:Hide()
-    self:SetScript("OnUpdate", function()
-        local x, y = GetCursorPosition()
-        local cx, cy = Minimap:GetCenter()
-        local scale = Minimap:GetEffectiveScale()
-        wowDetectorDB.soundControl.minimapAngle = math.deg(math.atan2(y / scale - cy, x / scale - cx)) % 360
-        PositionButton()
-    end)
-end)
-button:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
-button:SetScript("OnHide", function(self) self:SetScript("OnUpdate", nil) end)
-button:SetScript("OnEnter", function(self)
-    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-    GameTooltip:AddLine("声音控制")
-    GameTooltip:AddLine("左键：打开 / 关闭独立声音面板", 1, 1, 1)
-    GameTooltip:AddLine("右键：打开统一设置的声音页", 1, 1, 1)
-    GameTooltip:AddLine("拖动：调整小地图入口位置", 1, 1, 1)
-    GameTooltip:Show()
-end)
-button:SetScript("OnLeave", function() GameTooltip:Hide() end)
-
-local events = CreateFrame("Frame")
-events:RegisterEvent("ADDON_LOADED")
-events:SetScript("OnEvent", function(self, _, name)
-    if name ~= "wow_tools" then return end
-    if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
-    if type(wowDetectorDB.soundControl) ~= "table" then wowDetectorDB.soundControl = {} end
-    local angle = Number(wowDetectorDB.soundControl.minimapAngle)
-    wowDetectorDB.soundControl.minimapAngle = angle and angle % 360 or 315
-    initialized = true
-    PositionButton()
-    self:UnregisterEvent("ADDON_LOADED")
-end)
-
 WoWTools.modules.sound_control = {
     Toggle = Toggle,
+    UpdateMinimapAnchor = function(anchor)
+        minimapAnchor = anchor
+        if panel and panel:IsShown() then PositionPanel() end
+    end,
     IsShown = function()
         return panel and panel:IsShown() or false
     end,
