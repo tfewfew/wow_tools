@@ -104,18 +104,7 @@ local function slot_OnEnter(self)
 	self:GetParent().AnimOut:Stop()
 	self:GetParent():SetAlpha(1)
 
-	local quadrant = E:GetScreenQuadrant(self)
-	local p, rP, x, y = "TOPLEFT", "BOTTOMRIGHT", -2, 2
-
-	if quadrant == "BOTTOMLEFT" or quadrant == "BOTTOM" then
-		p, rP, x, y = "BOTTOMLEFT", "TOPRIGHT", -2, -2
-	elseif quadrant == "TOPRIGHT" or quadrant == "RIGHT" then
-		p, rP, x, y = "TOPRIGHT", "BOTTOMLEFT", 2, 2
-	elseif quadrant == "BOTTOMRIGHT" then
-		p, rP, x, y = "BOTTOMRIGHT", "TOPLEFT", 2, -2
-	end
-
-	addon.Tooltip:SetAnchor(self, p, rP, x, y)
+	addon.Tooltip:SetToastAnchor(self)
 end
 
 local function slot_OnLeave(self)
@@ -149,28 +138,21 @@ local function toast_OnClick(self, button)
 end
 
 local function toast_OnEnter(self)
-	local quadrant = E:GetScreenQuadrant(self)
-	local p, rP, x, y = "TOPLEFT", "BOTTOMRIGHT", -2, 2
-
-	if quadrant == "BOTTOMLEFT" or quadrant == "BOTTOM" then
-		p, rP, x, y = "BOTTOMLEFT", "TOPRIGHT", -2, -2
-	elseif quadrant == "TOPRIGHT" or quadrant == "RIGHT" then
-		p, rP, x, y = "TOPRIGHT", "BOTTOMLEFT", 2, 2
-	elseif quadrant == "BOTTOMRIGHT" then
-		p, rP, x, y = "BOTTOMRIGHT", "TOPLEFT", 2, -2
-	end
-
-	addon.Tooltip:SetAnchor(self, p, rP, x, y)
-
 	self.AnimOut:Stop()
 	self:SetAlpha(1)
+
+	if self.UpdateTooltip then
+		self:UpdateTooltip()
+	else
+		addon.Tooltip:SetToastAnchor(self)
+	end
 end
 
 local function toast_OnLeave(self)
-	BattlePetTooltip:Hide()
-	GameTooltip:Hide()
-	GarrisonFollowerTooltip:Hide()
-	GarrisonShipyardFollowerTooltip:Hide()
+	if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+	if BattlePetTooltip then BattlePetTooltip:Hide() end
+	if GarrisonFollowerTooltip then GarrisonFollowerTooltip:Hide() end
+	if GarrisonShipyardFollowerTooltip then GarrisonShipyardFollowerTooltip:Hide() end
 
 	self.AnimOut:Play()
 end
@@ -214,6 +196,7 @@ local function toast_Release(self)
 	textsToAnimate[self.Text] = nil
 	stopTextAnimationTicker()
 
+	if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
 	self:SetParent(UIParent)
 	self:ClearAllPoints()
 	self:SetAlpha(1)
@@ -308,6 +291,7 @@ local function constructToast()
 
 	local toast = CreateFrame("Button", "LSToast" .. num, UIParent)
 	toast:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	toast:EnableMouse(true)
 	toast:SetFlattensRenderLayers(true)
 	toast:SetFrameStrata(C.db.profile.strata)
 	toast:SetSize(224, 48)

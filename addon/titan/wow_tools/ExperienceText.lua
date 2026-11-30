@@ -2,6 +2,22 @@
 local module = {}
 WoWTools.experienceText = module
 
+-- Total column in GameTables/xp.txt (file 1391661), client 3.80.2.70522.
+-- https://wago.tools/api/casc/1391661?download&version=3.80.2.70522
+-- Each entry is the XP required to advance from that level to the next.
+local levelXP = {
+    400, 900, 1400, 2100, 2800, 3800, 5000, 6400, 8100, 9240, 10780, 13225, 16800, 20375, 24440,
+    28080, 31500, 34800, 38550, 42315, 46560, 49440, 52000, 55040, 58400, 61120, 64160, 66880,
+    71680, 76160, 81440, 85600, 90240, 94560, 99200, 104160, 108480, 113280, 117920, 133980,
+    139300, 144620, 149800, 155120, 160580, 165900, 171360, 176820, 182280, 188020, 193620,
+    199360, 205100, 210700, 216580, 222460, 228480, 234220, 240380,
+}
+local goalLevel = 60
+local cumulativeXP = {0}
+for level, required in ipairs(levelXP) do
+    cumulativeXP[level + 1] = cumulativeXP[level] + required
+end
+
 local bars = {}
 local events = CreateFrame("Frame")
 local refreshEvents = {
@@ -19,8 +35,13 @@ function module.IsPercentEnabled()
     return type(config) == "table" and config.showXPPercent == true
 end
 
+function module.IsJourneyEnabled()
+    local config = wowDetectorDB and wowDetectorDB.displayFonts
+    return type(config) == "table" and config.showXPJourney == true
+end
+
 local function IsActive()
-    return module.IsEnabled() or module.IsPercentEnabled()
+    return module.IsEnabled() or module.IsPercentEnabled() or module.IsJourneyEnabled()
 end
 
 local function RequiredXP()
@@ -47,13 +68,29 @@ local function RemainingXP(maximum)
     return text
 end
 
-local function CurrentXPPercent(maximum)
+local function CurrentXP(maximum)
     if not maximum or type(UnitXP) ~= "function" then return nil end
     local currentOK, current = pcall(UnitXP, "player")
     if not currentOK or (issecretvalue and issecretvalue(current)) then return nil end
     if type(current) ~= "number" or current ~= current or current < 0 or current >= math.huge
         or current > maximum then return nil end
-    return string.format("%.1f%%", current / maximum * 100)
+    return current
+end
+
+local function JourneyProgress(current)
+    if type(UnitLevel) ~= "function" then return nil end
+    local ok, level = pcall(UnitLevel, "player")
+    if not ok or (issecretvalue and issecretvalue(level)) then return nil end
+    if type(level) ~= "number" or level < 1 or level >= math.huge
+        or level ~= math.floor(level) then return nil end
+
+    local total = cumulativeXP[goalLevel]
+    local earned = total
+    if level < goalLevel then
+        if not current then return nil end
+        earned = cumulativeXP[level] + current
+    end
+    return string.format("%.0f/%.0f(%.2f%%)", earned, total, earned / total * 100)
 end
 
 local function AppendExperienceInfo(bar, nativeText)
@@ -63,11 +100,16 @@ local function AppendExperienceInfo(bar, nativeText)
     if type(nativeText) ~= "string" or nativeText == "" then return end
     local maximum = RequiredXP()
     local suffix = module.IsEnabled() and RemainingXP(maximum) or nil
-    local percent = module.IsPercentEnabled() and CurrentXPPercent(maximum) or nil
-    if suffix or percent then
+    local showPercent = module.IsPercentEnabled()
+    local showJourney = module.IsJourneyEnabled()
+    local current = (showPercent or showJourney) and CurrentXP(maximum) or nil
+    local percent = showPercent and current and string.format("%.1f%%", current / maximum * 100) or nil
+    local journey = showJourney and JourneyProgress(current) or nil
+    if suffix or percent or journey then
         local decoratedText = nativeText
         if percent then decoratedText = decoratedText .. "-" .. percent end
         if suffix then decoratedText = decoratedText .. "（" .. suffix .. "）" end
+        if journey then decoratedText = decoratedText .. "    " .. journey end
         record.decoratedText = decoratedText
         bar.OverlayFrame.Text:SetText(record.decoratedText)
     end
@@ -128,6 +170,10 @@ end
 
 function module.SetPercentEnabled(enabled)
     return SetOption("showXPPercent", enabled)
+end
+
+function module.SetJourneyEnabled(enabled)
+    return SetOption("showXPJourney", enabled)
 end
 
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
