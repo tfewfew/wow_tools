@@ -1,0 +1,24 @@
+diff --git a/DungeonsForeverProf/Core/ProfFollow.lua b/DungeonsForeverProf/Core/ProfFollow.lua
+--- a/DungeonsForeverProf/Core/ProfFollow.lua
++++ b/DungeonsForeverProf/Core/ProfFollow.lua
+@@ -224,7 +224,7 @@
+     end
+     if hudShown then
+         if not PF.syncTicker and _G.C_Timer and _G.C_Timer.NewTicker then
+-            PF.syncTicker = _G.C_Timer.NewTicker(1, function()
++            PF.syncTicker = _G.C_Timer.NewTicker(5, function()
+                 if PF.f and PF.f:IsShown() and PF.Sync() then PF.Paint() end
+             end)
+         end
+diff --git a/DungeonsForeverProf/Core/ProfessionUI.lua b/DungeonsForeverProf/Core/ProfessionUI.lua
+--- a/DungeonsForeverProf/Core/ProfessionUI.lua
++++ b/DungeonsForeverProf/Core/ProfessionUI.lua
+@@ -7786,7 +7786,7 @@
+     local hlAcc = 0
+     child:SetScript("OnUpdate", function(_, el)
+         hlAcc = hlAcc + el
+-        if hlAcc < 0.1 then return end
++        if hlAcc < 0.25 then return end
+         hlAcc = 0
+         PD.SyncHover()
+     end)
