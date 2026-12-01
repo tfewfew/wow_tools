@@ -83,7 +83,12 @@ end
 minimapButton:SetScript("OnClick", function(_, button)
     if not initialized then return end
     if button == "RightButton" then
-        WoWTools.modules.character_info.Show()
+        local window = WoWTools.settings.window
+        if window:IsShown() then
+            window:Hide()
+        else
+            WoWTools.modules.character_info.Show()
+        end
     else
         soundControl.Toggle()
     end
