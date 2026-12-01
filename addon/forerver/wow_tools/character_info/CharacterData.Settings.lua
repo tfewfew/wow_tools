@@ -2,15 +2,18 @@ local module = WoWTools.modules.character_info
 local style = module.panelStyle
 local sections = {
     {"总览", "总览"}, {"副本", INSTANCE or "副本"},
-    {"货币", CURRENCY or "货币"}, {"物品", ITEMS or "物品"}, {"邮件", BUTTON_LAG_MAIL or "邮件"},
+    {"货币", CURRENCY or "货币"}, {"物品", ITEMS or "物品"}, {"全局物品", "全局\n物品"},
+    {"邮件", BUTTON_LAG_MAIL or "邮件"},
     {"交易", TRADE or "交易"}, {"拍卖", AUCTIONS or "拍卖"}, {"时光徽章", ITEM_QUALITY8_DESC or "时光徽章"},
     {"游戏时间", (GAME or "游戏") .. "\n时间"}, {"管理角色", (CHAT_MODERATE or "管理") .. "\n" .. (CHARACTER or "角色")},
 }
 local itemColumns = {{"物品名称", 29}, {"种类", 11}, {"型号", 14}, {"物品部位", 12},
     {"需求等级", 10}, {"物品等级", 10}, {"来源", 14}}
+local globalItemColumns = {{"物品名称", 24}, {"种类", 10}, {"型号", 12}, {"物品部位", 10},
+    {"需求等级", 8}, {"物品等级", 8}, {"数量", 7}, {"来源", 21}}
 local overviewColumns = {{"角色", 16}, {"当前经验", 8}, {"双倍经验", 8}, {"强化休息", 8},
     {"金币", 8}, {"专业", 15}, {"专业CD", 15}, {"所处位置", 11}, {"炉石绑定位置", 11}}
-local columnCount = math.max(#overviewColumns, #itemColumns)
+local columnCount = math.max(#overviewColumns, #globalItemColumns)
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
@@ -130,6 +133,48 @@ local function ItemRows(rows, role, selectedSource)
     end
     if #missing > 0 then snapshots[#snapshots + 1] = "未采集：" .. table.concat(missing, "、") end
     return table.concat(snapshots, "  ·  ")
+end
+
+local function GlobalItemRows(rows, db, selectedSource)
+    local keys, nameCounts = module.CharacterKeys(true), {}
+    for _, key in ipairs(keys) do
+        local name = db.characters[key].name or key
+        nameCounts[name] = (nameCounts[name] or 0) + 1
+    end
+
+    local sources = selectedSource == "" and module.inventorySources or {selectedSource}
+    local items = {}
+    for _, key in ipairs(keys) do
+        local role = db.characters[key]
+        local name = role.name or key
+        if nameCounts[name] > 1 then name = name .. "（" .. (role.realm or key) .. "）" end
+        for _, source in ipairs(sources) do
+            local snapshot = module.GetItems(role, source)
+            for _, item in ipairs(snapshot and snapshot.items or {}) do
+                local count = item.count or 1
+                if count > 0 then
+                    local total = items[item.id]
+                    if not total then
+                        total = {count=0, sources={}}
+                        items[item.id] = total
+                    end
+                    local label = name .. "-" .. (item.cod and "邮箱（付款）" or source)
+                    total.count = total.count + count
+                    total.sources[label] = (total.sources[label] or 0) + count
+                    total.link = total.link or item.link
+                end
+            end
+        end
+    end
+
+    for _, id in ipairs(SortedKeys(items)) do
+        local item = items[id]
+        local data = ItemMetadata(id)
+        rows[#rows + 1] = {values={data.name or "物品 #" .. id, data.category, data.model, data.slot,
+            data.required, data.level, item.count, table.concat(SortedKeys(item.sources), "、")},
+            id=id, link=data.link or item.link, icon=data.icon, quality=data.quality,
+            metadata=data, detail=item.sources}
+    end
 end
 
 local function JournalRows(rows, records, direction, day)
@@ -499,6 +544,9 @@ function module.BuildCharacterView(host)
         if type(item.detail) == "table" and item.detail.bound then
             GameTooltip:AddLine("库存记录 · 已绑定", 0.95, 0.85, 0.45)
         end
+        if columns == globalItemColumns then
+            GameTooltip:AddLine("点击查看各来源数量", 0.75, 0.85, 1)
+        end
         GameTooltip:Show()
     end
 
@@ -663,7 +711,8 @@ function module.BuildCharacterView(host)
     Render = function(resetScroll)
         local query = (search:GetText() or ""):match("^%s*(.-)%s*$"):lower()
         local filtered = {}
-        local itemPage = columns == itemColumns
+        local globalItems = columns == globalItemColumns
+        local itemPage = columns == itemColumns or globalItems
         local playerClass, playerClassFile
         if itemPage and state.usable and UnitClass then playerClass, playerClassFile = UnitClass("player") end
         for index, row in ipairs(rows) do
@@ -675,7 +724,7 @@ function module.BuildCharacterView(host)
             end
             if matches and (not itemPage or ((state.category == "" or row.values[2] == state.category)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
-                and (state.itemSource == "" or row.source == state.itemSource))) then
+                and (globalItems or state.itemSource == "" or row.source == state.itemSource))) then
                 if itemPage and state.usable and row.usable == nil then
                     row.usable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerClass, playerClassFile)
                 end
@@ -728,6 +777,7 @@ function module.BuildCharacterView(host)
         end
         frame:Show()
         local inventory = state.section == "物品"
+        local globalItems = isRoot and state.section == "全局物品"
         local journal = historyFields[state.section] ~= nil
         local showRoles = inventory or journal
         local showDays = journal and state.view ~= "inbox"
@@ -775,16 +825,16 @@ function module.BuildCharacterView(host)
                 showTalents=function() state.source = "天赋"; ResetView() end,
                 hideTalents=function() state.source = "装备"; ResetView() end,
             })
-        local itemPage = isRoot and inventory and not inventoryPage
-        local allItems = itemPage and not shared and state.source == "所有物品"
+        local itemPage = globalItems or (isRoot and inventory and not inventoryPage)
+        local allItems = globalItems or (itemPage and not shared and state.source == "所有物品")
         useGrid = itemPage and not allItems
         local overview = isRoot and state.section == "总览"
         fixedOrder = overview
-        columns = itemPage and itemColumns or overview and overviewColumns or infoColumns
+        columns = globalItems and globalItemColumns or itemPage and itemColumns or overview and overviewColumns or infoColumns
         view:SetElementExtent(overview and 44 or 24)
         if state.sort > #columns then state.sort, state.descending = 0, false end
         headersTop = not isRoot and -62 or -32
-        scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, itemPage and -85 or headersTop - 28)
+        scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, columns == itemColumns and -85 or headersTop - 28)
         local journalPage = isRoot and journal
         gridPane:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, shared and -4 or -28)
         gridPane:SetShown(useGrid)
@@ -813,8 +863,15 @@ function module.BuildCharacterView(host)
         sourceMenu:SetDefaultText(state.itemSource ~= "" and state.itemSource or "全部来源")
         search:ClearAllPoints()
         search:SetShown(allItems)
-        search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, -30)
+        search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, globalItems and -4 or -30)
         search:SetWidth(130)
+        local filterTop = globalItems and -5 or -31
+        sourceMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 145, filterTop)
+        categoryMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 241, filterTop)
+        modelMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 342, filterTop)
+        slotMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 443, filterTop)
+        usabilityButton:SetPoint("TOPLEFT", frame, "TOPLEFT", 545, filterTop)
+        clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", 668, filterTop)
         local modes = displayModes[state.section]
         modeMenu:SetShown(isRoot and modes ~= nil)
         modeMenu:ClearAllPoints()
@@ -852,6 +909,8 @@ function module.BuildCharacterView(host)
         if not isRoot then
             local detail = trail[#trail]
             if type(detail) == "function" then detail(rows) else AddDetails(rows, detail) end
+        elseif globalItems then
+            GlobalItemRows(rows, db, state.itemSource)
         elseif itemPage then
             if role or shared then state.note = ItemRows(rows, role, shared and "战团银行" or state.source) end
         else
