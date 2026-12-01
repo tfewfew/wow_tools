@@ -144,7 +144,7 @@ class Processor:
             input_args += self.input_args(reference)
             filters = [
                 "-filter_complex",
-                f"[0:a:0]asplit=2[meter][current];[meter]ebur128@source={meter}[summary];"
+                f"[0:a:0]asetpts=N/SR/TB,asplit=2[meter][current];[meter]ebur128@source={meter}[summary];"
                 "[current]asetpts=N/SR/TB,aresample=16000[a];"
                 f"[1:a:0]{processing},aresample=16000[b];[a][b]asisdr[comparison]",
                 "-map", "[summary]", "-map", "[comparison]",
@@ -152,20 +152,20 @@ class Processor:
         else:
             filters = [
                 "-filter_complex",
-                f"[0:a:0]asplit=2[raw][eq];[raw]ebur128@source={meter}[original];"
+                f"[0:a:0]asetpts=N/SR/TB,asplit=2[raw][eq];[raw]ebur128@source={meter}[original];"
                 f"[eq]{VOICE_EQ},ebur128@shaped={meter}[shaped]",
                 "-map", "[original]", "-map", "[shaped]",
             ]
-        _, log = self.run_ffmpeg(*input_args, *filters, "-f", "null", "-")
+        progress, log = self.run_ffmpeg(*input_args, *filters, "-progress", "pipe:1", "-f", "null", "-")
         streams = AUDIO_STREAM.findall(log.split("Stream mapping:", 1)[0])
         if not streams or streams[0][0] != "vorbis":
             raise ValueError("Expected an Ogg Vorbis audio stream")
         _, rate, layout = streams[0]
-        duration = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", log)
-        if not duration:
-            raise ValueError("FFmpeg did not return the audio duration")
-        hours, minutes, seconds = map(float, duration.groups())
-        duration_us = round((hours * 3600 + minutes * 60 + seconds) * 1_000_000)
+        # Some original Ogg headers understate the length of the actual decoded samples.
+        durations = re.findall(rb"^out_time_us=(\d+)\s*$", progress, re.M)
+        if not durations:
+            raise ValueError("FFmpeg did not return the decoded audio duration")
+        duration_us = max(map(int, durations))
 
         def read_meter(name):
             block = re.search(rf"\[ebur128@{name} @ [^\]]+\] Summary:([^\[]+)", log)
@@ -272,11 +272,15 @@ class Processor:
         limiter_ceiling = MAX_PEAK - PEAK_MARGIN
         gain_limit = limiter_ceiling - shaped.peak + MAX_LIMITER_REDUCTION
         gain = min(wanted, gain_limit)
+        output_gain = 0.0
 
         with temp_file(self.cache.objects, ".partial") as candidate:
             for attempt in range(4):
                 limiter = f"alimiter=limit={10 ** (limiter_ceiling / 20):.6f}:attack=4:release=60:level=0:latency=1"
-                processing = f"asetpts=N/SR/TB,{VOICE_EQ},volume={gain:.4f}dB,{limiter}"
+                processing = (
+                    f"asetpts=N/SR/TB,{VOICE_EQ},volume={gain:.4f}dB,{limiter},"
+                    f"volume={output_gain:.4f}dB,asetpts=N/SR/TB"
+                )
                 self.run_ffmpeg(
                     *self.input_args(source), "-map", "0:a:0",
                     "-af", processing,
@@ -287,11 +291,11 @@ class Processor:
                 if after.peak is None:
                     raise ValueError("Encoded audio unexpectedly has no signal")
                 if after.peak > MAX_PEAK:
-                    limiter_ceiling -= after.peak - MAX_PEAK + PEAK_MARGIN
-                    gain_limit = limiter_ceiling - shaped.peak + MAX_LIMITER_REDUCTION
-                    gain = min(gain, gain_limit)
+                    # Vorbis can recreate peaks above the limiter ceiling. Attenuate after
+                    # limiting so a retry does not increase the amount of compression.
+                    output_gain -= after.peak - MAX_PEAK + PEAK_MARGIN
                     continue
-                if after.lufs is None or shaped.lufs is None:
+                if output_gain < 0 or after.lufs is None or shaped.lufs is None:
                     break
                 delta = self.target_lufs - after.lufs
                 next_gain = min(gain + delta, gain_limit)
@@ -307,7 +311,7 @@ class Processor:
             if shaped.lufs is not None and after.lufs is None:
                 raise ValueError("Encoded audio has no measurable loudness")
             result.update(
-                output=asdict(after), gain_db=round(gain, 4),
+                output=asdict(after), gain_db=round(gain + output_gain, 4),
                 loudness_delta_lu=round(after.lufs - self.target_lufs, 2) if after.lufs is not None else None,
                 si_sdr_db=round(similarity, 3) if math.isfinite(similarity) else None,
                 waveform_passed=similarity >= WAVEFORM_THRESHOLD,
