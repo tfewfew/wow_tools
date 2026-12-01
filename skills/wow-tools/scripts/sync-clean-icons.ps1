@@ -3,7 +3,8 @@ param(
     [ValidateSet('all','titan','forerver')][string]$Flavor = 'all',
     [switch]$Matte,
     [string]$Python = 'python',
-    [switch]$VerifyOnly
+    [switch]$VerifyOnly,
+    [switch]$Pixel
 )
 
 $ErrorActionPreference = 'Stop'
@@ -36,8 +37,23 @@ function Test-IconDirectory([string]$Path, $Entries, [switch]$VerifyContent) {
 
 $release = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'clean-icons-release.json') -Raw | ConvertFrom-Json
 $archiveFile = Get-Item -LiteralPath $ArchivePath
-if ($archiveFile.PSIsContainer -or
-    (-not $Matte -and (Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash -ne $release.sha256)) {
+if ($Matte -and $Pixel) { throw 'Choose one icon style.' }
+if ($archiveFile.PSIsContainer) { throw "Expected an icon ZIP: $ArchivePath" }
+
+$variant = "Clean Icons $($release.version)"
+if ($Pixel) {
+    if ($Flavor -eq 'all') { throw 'Select the client matching the pixel archive with -Flavor.' }
+    $manifest = Get-Content -LiteralPath ($archiveFile.FullName + '.json') -Raw | ConvertFrom-Json
+    if ($manifest.flavor -cne $Flavor -or $manifest.sourceVersion -cne $release.version -or
+        $manifest.sourceSha256 -ne $release.sha256 -or $manifest.textureCount -ne $release.textureCount -or
+        $manifest.format -cne 'rgba-tga' -or $manifest.pixelSize -lt 1) {
+        throw "Pixel archive metadata does not match Clean Icons $($release.version) for $Flavor."
+    }
+    if ((Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash -ne $manifest.outputSha256) {
+        throw "Pixel archive SHA-256 mismatch: $ArchivePath"
+    }
+    $variant += " Pixel $($manifest.pixelSize)px"
+} elseif (-not $Matte -and (Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash -ne $release.sha256) {
     throw "Archive SHA-256 does not match Clean Icons $($release.version). Expected: $($release.downloadUrl)"
 }
 
@@ -61,7 +77,6 @@ foreach ($profile in $profiles) {
     }
 }
 
-$variant = "Clean Icons $($release.version)"
 $iconMaker = Join-Path $repo 'tools\IconMaker'
 if ($Matte) {
     $variant += ' Matte'
