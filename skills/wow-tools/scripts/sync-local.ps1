@@ -39,6 +39,11 @@ foreach ($profile in $profiles) {
     if (-not (Select-String -LiteralPath $toc -Pattern "^## Interface:\s*$($profile.Interface)\s*$" -Quiet)) {
         throw "Source TOC does not match $($profile.Flavor) interface $($profile.Interface)."
     }
+    if ($profile.Flavor -eq 'forerver' -and (Test-Path -LiteralPath (Join-Path $profile.AddOns 'Lueur') -PathType Container)) {
+        $running = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($clientExe)) -ErrorAction SilentlyContinue |
+            Where-Object { $_.Path -eq $clientExe }
+        if ($running) { throw 'Exit the Forever client before migrating Lueur settings.' }
+    }
 }
 $desktop = [Environment]::GetFolderPath('Desktop')
 $backup = Join-Path $repo ('.local-backups\' + [DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff'))
@@ -114,6 +119,10 @@ foreach ($profile in $profiles) {
                 if (Merge-WowPRRSettings -SavedPath $savedPath -BackupPath $prrBackup) {
                     Write-Output "Migrated PRR settings for $($account.Name)."
                 }
+                $lueurBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\LueurMigration"
+                if (Merge-WowLueurSettings -SavedPath $savedPath -BackupPath $lueurBackup) {
+                    Write-Output "Migrated Lueur settings for $($account.Name)."
+                }
                 foreach ($realm in Get-ChildItem -LiteralPath $account.FullName -Directory) {
                     if ($realm.Name -eq 'SavedVariables') { continue }
                     foreach ($character in Get-ChildItem -LiteralPath $realm.FullName -Directory) {
@@ -121,6 +130,10 @@ foreach ($profile in $profiles) {
                         $bestiaryBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\RaynnaBestiaryMigration"
                         if (Merge-WowRaynnaBestiarySettings -SavedPath $characterSaved -BackupPath $bestiaryBackup) {
                             Write-Output "Migrated Raynna's Bestiary settings for $($realm.Name)/$($character.Name)."
+                        }
+                        $lueurCharacterBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\LueurMigration"
+                        if (Merge-WowLueurSettings -SavedPath $characterSaved -BackupPath $lueurCharacterBackup -Character) {
+                            Write-Output "Migrated Lueur settings for $($realm.Name)/$($character.Name)."
                         }
                     }
                 }

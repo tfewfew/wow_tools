@@ -27,6 +27,7 @@ local groups = {
     { key="pet_xp_bar", category="third_party" },
     { key="raynna_bestiary", category="third_party" },
     { key="prr", category="third_party", app="WoWToolsPRR" },
+    { key="lueur", category="third_party" },
 }
 settings.groups, settings.categories, settings.categoryTabs = groups, categories, {}
 local categoriesByKey, groupsByKey = {}, {}

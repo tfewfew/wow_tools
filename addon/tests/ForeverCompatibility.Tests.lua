@@ -496,9 +496,14 @@ if TEST_PRR_AUTO_LANGUAGE then
 end
 if TEST_THIRD_PARTY_DISABLED then
     wowDetectorDB = {thirdPartyAddons = {bigfoot_channel = false, ls_toasts = false, forever_faces = false, better_vendor_ui = false, pet_xp_bar = false,
-        raynna_bestiary = false, prr = false, character_info = false}}
+        raynna_bestiary = false, prr = false, character_info = false, lueur = false}}
 end
 wowDetectorDB = wowDetectorDB or {}
+if flavor == "forerver" then
+    wowDetectorDB.lueur = {db = {schema = 11, savedCVars = {SoftTargetInteract = "1", SoftTargetInteractRange = "20"}}}
+    wowToolsCharacterSettings = wowToolsCharacterSettings or {}
+    wowToolsCharacterSettings.lueur = {db = {bodyScale = 80}}
+end
 wowDetectorDB.autoShop = {[159] = 1}
 wowDetectorDB.autoShopExitOnPurchase = true
 local characterInfo = assert(WoWTools.modules.character_info)
@@ -528,6 +533,32 @@ assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
 if flavor == "forerver" then
     local bestiary, prr = WoWTools.raynnaBestiary, WoWTools.prr
+    local lueur = assert(WoWTools.lueur, "Missing Lueur namespace")
+    assert(lueur == WoWTools.modules.lueur and WoWTools.settings.pages.lueur, "Missing Lueur settings binding")
+    if TEST_THIRD_PARTY_DISABLED then
+        assert(not lueur.db and not SlashCmdList.LUEUR, "Disabled Lueur initialized its runtime")
+    else
+        local account, character = lueur.GetSettings()
+        assert(account == lueur.db and account == wowDetectorDB.lueur.db
+            and character == wowToolsCharacterSettings.lueur.db and character.bodyScale == 80,
+            "Lueur account and character persistence binding failed")
+        assert(type(SlashCmdList.LUEUR) == "function" and type(lueur.OpenMenu) == "function",
+            "Missing Lueur settings or slash command")
+        assert(account.savedCVars.SoftTargetInteract == nil and account.savedCVars.SoftTargetInteractRange == "20",
+            "Migration must discard the native checkbox snapshot and keep the glow range")
+        local getCVar, setCVar, evaluate = C_CVar.GetCVar, C_CVar.SetCVar, lueur.Evaluate
+        local writes = {}
+        C_CVar.GetCVar = function() return "3" end
+        C_CVar.SetCVar = function(name, value) writes[name] = value end
+        lueur.Evaluate = function() end
+        account.savedCVars.SoftTargetInteract = "1"
+        lueur.ApplyCVars()
+        lueur.ReturnCVars()
+        lueur.RestoreCVars()
+        C_CVar.GetCVar, C_CVar.SetCVar, lueur.Evaluate = getCVar, setCVar, evaluate
+        assert(not writes.SoftTargetInteract and writes.SoftTargetInteractRange == "20",
+            "Lueur may restore glow variables only")
+    end
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
     assert(bestiary.sourceVersion == "2.4.8" and prr.sourceVersion == "1.8.0", "Adopted source versions differ")
@@ -1136,7 +1167,7 @@ local expectedCategories = {
     wowDetector="game_assist", fight_detector="game_assist", pet_tamer="game_assist", auto_shop="game_assist",
     button_style="game_settings", inner_graphic_config="game_settings", ui_addons="game_settings", sound_control="game_settings",
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
-    raynna_bestiary="third_party", prr="third_party",
+    raynna_bestiary="third_party", prr="third_party", lueur="third_party",
     pet_skills="information", character_info="information",
 }
 assert(#WoWTools.settings.categories == 4, "Wrong primary settings category count")
@@ -1359,6 +1390,7 @@ do
     if flavor == "forerver" then
         names.raynna_bestiary = "Raynna's Bestiary"
         names.prr = "PRR"
+        names.lueur = "Lueur"
     end
     settings.Select("third_party")
     for key, name in pairs(names) do
@@ -1371,7 +1403,7 @@ do
 end
 assert(WoWTools.settings.pages.third_party and WoWTools.modules.third_party.BuildSettings,
     "Missing third-party settings interface")
-assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 7 or 5), "Wrong client plugin list")
+assert(#WoWTools.thirdParty.entries == (flavor == "forerver" and 8 or 5), "Wrong client plugin list")
 assert(not WoWTools.thirdPartyCatalog.character_info, "Character data is still in the third-party catalog")
 for _, row in ipairs(WoWTools.thirdParty.panel.rows) do
     local entry = row.entry

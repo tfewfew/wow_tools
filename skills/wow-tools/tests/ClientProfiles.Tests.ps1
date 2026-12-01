@@ -24,10 +24,10 @@ $foreverRetired = @(Get-WowToolsRetiredAddonNames -Flavor forerver)
 foreach ($name in @('BigFootChat','ChannelFilter','ls_Toasts','BetterVendorUI','PetXPBarPlus','ForeverFaces')) {
     Assert-Profile ($titanRetired -contains $name -and $foreverRetired -contains $name) "Duplicate $name is not retired for both clients."
 }
-foreach ($name in @('BigFoot','!!!Libs','RaynnaBestiary','PRR')) {
-    Assert-Profile ($titanRetired -notcontains $name -and $foreverRetired -contains $name) "Titan's shared dependency $name would be archived."
+foreach ($name in @('BigFoot','!!!Libs','RaynnaBestiary','PRR','Lueur')) {
+    Assert-Profile ($titanRetired -notcontains $name -and $foreverRetired -contains $name) "$name retirement does not match the Forever-only scope."
 }
-foreach ($module in @('raynna_bestiary','prr')) {
+foreach ($module in @('raynna_bestiary','prr','lueur')) {
     foreach ($file in @('Bootstrap.lua','files.xml','Integration.lua')) {
         $relative="$module\$file"
         Assert-Profile (Test-Path -LiteralPath (Join-Path $forever.Source $relative) -PathType Leaf) "Missing Forever module file $relative."

@@ -1,0 +1,25 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+    <Script file="Locales\Locales.lua"/>
+    <Script file="Locales\enUS.lua"/>
+    <Script file="Locales\frFR.lua"/>
+    <Script file="Locales\deDE.lua"/>
+    <Script file="Locales\esES.lua"/>
+    <Script file="Locales\ruRU.lua"/>
+    <Script file="Locales\ptBR.lua"/>
+    <Script file="Locales\itIT.lua"/>
+    <Script file="Locales\koKR.lua"/>
+    <Script file="Locales\zhCN.lua"/>
+    <Script file="Locales\zhTW.lua"/>
+    <Script file="Effects.lua"/>
+    <Script file="Core.lua"/>
+    <Script file="CVars.lua"/>
+    <Script file="Classify.lua"/>
+    <Script file="Glow.lua"/>
+    <Script file="Lueur.lua"/>
+    <Script file="Settings.lua"/>
+    <Script file="Commands.lua"/>
+    <Script file="Tracking.lua"/>
+    <Script file="Skin.lua"/>
+    <Script file="Menu.lua"/>
+    <Script file="Preview.lua"/>
+</Ui>
