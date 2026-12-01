@@ -6,6 +6,8 @@
 
 修改此仓库前，阅读 `skills/wow-tools/SKILL.md`。
 
+处理 QuestEcho 语音归一化或部署其工具时，使用 `skills/questecho-audio/SKILL.md`。
+
 修复已安装第三方插件或维护插件补丁时，使用 `skills/addon-fix/SKILL.md` 作为统一入口。每次修复遍历所选服务器的全部补丁映射和已安装插件，补丁在根目录 `addon_fix` 按 `titan` / `forerver` 和插件目录名称归档。确认问题已由其他方式修复后，在对应映射记录含当前版本在内的停止版本及源码核对依据。
 
 以仓库为唯一源码来源。修改前按 `skills/wow-tools/SKILL.md` 使用 `scripts/workspace-lock.ps1 -Action Hold` 尝试获取正式工作区锁，持有锁的进程贯穿工作区修改、验证、提交推送、合并和部署。取得锁后优先直接在正式目录创建临时分支维护，保护已有用户改动。获取结果为 busy 时才在独立临时目录 clone 同一远端并创建分支，核对 origin 后维护。权限、路径等错误先修复再重试获取锁。分支可通过指向 main 的 MR（GitHub PR）自动合并，也可本地合并已推送的分支并推送 main。临时 clone 发布后，在更新正式目录和部署前重新取得正式工作区锁。MR 合并后通过 git pull --ff-only 更新正式目录。本地合并后核对 main 已成功推送。确认正式目录与远端 main 一致后，再同步游戏插件目录和桌面。用户已授权这套加锁维护、必要时 clone、分支、提交、推送、MR/本地主干合并、pull 与同步流程，不需要逐次重复询问。

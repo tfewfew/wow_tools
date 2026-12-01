@@ -34,6 +34,10 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\wowAuto.CSharp\p
 
 看到状态快照后，可运行 `help` 查看命令。只验证桌面程序和 CLI 连通时可以先不开游戏。使用游戏检测任务或角色轮转前，按[插件安装和功能前置条件](tools/wowAuto.CSharp/README.md#首次连接游戏)准备客户端。Windows OCR、Python 和进程音频的要求按功能适用。
 
+## QuestEcho 语音处理
+
+批量归一化、增量恢复和新机器部署见 [QuestEcho 音频处理](skills/questecho-audio/SKILL.md)。
+
 ## 本地检查
 
 本地检查包含语法、语义和接口兼容性，统一入口在仓库根目录运行。
