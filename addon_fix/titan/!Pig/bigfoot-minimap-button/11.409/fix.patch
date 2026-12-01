@@ -1,0 +1,12 @@
+--- a/!Pig/Map/MiniBut.lua
++++ b/!Pig/Map/MiniBut.lua
+@@ -476,6 +476,9 @@
+ Mapfun.MiniBoxList={};
+ Mapfun.MiniBoxList_Show={};
+ local function IsNoExclude(uiname)
++	if uiname == "LibDBIcon10_MBB" and C_AddOns.IsAddOnLoaded("BigFoot") then
++		return false
++	end
+ 	for x=1,#ExcludeButlist do
+ 		if PIGmatch(uiname,ExcludeButlist[x]) then
+ 			return false;

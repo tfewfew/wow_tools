@@ -18,8 +18,41 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
+          "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.8.0/manifest.json",
           "profession-panel-close/12.0.3/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
+    "!Pig": [
+      {
+        "id": "titan-loot-roll-api",
+        "description": "限定新版拾取骰子枚举的读取范围，恢复时光服背包和地图的登录初始化。",
+        "variants": [
+          "titan-loot-roll-api/11.409/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "bigfoot-minimap-button",
+        "description": "保留大脚本体按钮在小地图上，由 PIG 收纳其他插件的按钮。",
+        "variants": [
+          "bigfoot-minimap-button/11.409/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
+    "BigFoot": [
+      {
+        "id": "minimap-button-only",
+        "description": "禁用大脚小地图按键包，保留大脚设置按钮和右键菜单。",
+        "variants": [
+          "minimap-button-only/3.80.2.276/manifest.json",
+          "minimap-button-only/3.80.2.276-installed/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

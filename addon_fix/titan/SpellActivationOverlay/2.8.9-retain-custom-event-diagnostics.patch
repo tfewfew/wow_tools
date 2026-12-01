@@ -1,0 +1,21 @@
+--- a/SpellActivationOverlay/variables/custom.lua
++++ b/SpellActivationOverlay/variables/custom.lua
+@@ -98,6 +98,9 @@
+ }
+ local eventFunctions={}
+ for eventName,eventFunc in pairs(custom.events)do
++if type(eventFunc)~='function' then
++SAO:Error(Module, "Invalid event function for event "..tostring(eventName).." in custom variable of "..bucket.description)
++end
+ if type(eventName)=='string' then
+ frame:RegisterEvent(eventName)
+ eventFunctions[eventName]=eventFunc
+@@ -117,6 +120,8 @@
+ end
+ end
+ end
++else
++SAO:Error(Module, "Invalid event name "..tostring(eventName).." in custom variable of "..bucket.description)
+ end
+ end
+ frame:SetScript("OnEvent",function(self,event,...)

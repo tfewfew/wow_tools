@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "plugin": "BigFoot",
+  "id": "minimap-button-only",
+  "version": "3.80.2.276",
+  "patch": "fix.patch",
+  "patchSha256": "3347579a650ad67d3d86c753ec4ae3bd1e764feb419dbe6ad93cd5e1ef74fbfe",
+  "files": [
+    {
+      "path": "BigFoot/Mods/MBB/MBB.lua",
+      "originalSha256": "030a802c07330786d7c04051a19a06a20cf46750447b00a9837087247d0a5ff0",
+      "patchedSha256": "c74acb3eac120989556ca5cea4aae50606d4a5370df45de98789fb090eae9366"
+    }
+  ],
+  "loadOrder": [
+    "BigFoot.xml",
+    "Mods/embed.xml"
+  ]
+}

@@ -1,0 +1,80 @@
+--- a/BigFoot/Mods/MBB/MBB.lua
++++ b/BigFoot/Mods/MBB/MBB.lua
+@@ -335,15 +335,14 @@
+ 				BToggleDropDownMenu(1, nil, BigFootMiniButtonDropDown, frame:GetName(), 10, 3);
+ 				PlaySound(SOUNDKIT.U_CHAT_SCROLL_BUTTON);
+ 			elseif button=="LeftButton" then
+-				toggleButtons()
++				ShowUIPanel(ModManagementFrame)
+ 			end
+ 		end,
+ 		OnEnter = function()
+-			BigFoot_ShowNewbieTooltip(L["BigFoot Mini map"],L["Left click to open mini panel"],L["Right click to show dropdown menu"])
++			BigFoot_ShowNewbieTooltip(L["BigFoot Mini map"], KEY_BUTTON1 .. " " .. BF_HEADER, L["Right click to show dropdown menu"])
+ 		end,
+ 		OnLeave = function()
+ 			BigFoot_HideNewbieTooltip()
+-			doHideButtons()
+ 		end
+ 	})
+ end
+@@ -481,9 +480,6 @@
+ 	self.icon:Show("MBB")
+ 	self.panel = _G["MBBFrame"]
+ 	M.realIcon = _G[M.icon.objects["MBB"]:GetName()]
+-	scanMiniChildren()
+-	self:ScheduleRepeatingTimer(scanMiniChildren,2)
+-	preparePanel(M.panel)
+ end
+ 
+ function M:OnDisable()
+@@ -517,7 +513,6 @@
+ function M:removeignored(frame)
+ 	if ignored[frame] then
+ 		ignored[frame] = nil;
+-		scanMiniChildren();
+ 	end
+ end
+ 
+@@ -527,41 +522,3 @@
+ 	removeButton(obj);
+ end
+ 
+-do
+-	BigFoot_DelayCall(function()
+-		if GarrisonLandingPageMinimapButton then
+-			GarrisonLandingPageMinimapButton:RegisterForClicks("LeftButtonDown","RightButtonDown");		--注册左右键点击事件
+-			if BigFoot_SysTemSetTab.showGarrisonMinimapButton then		--按默认的打开
+-				M:addignored("GarrisonLandingPageMinimapButton");
+-			else
+-				M:removeignored("GarrisonLandingPageMinimapButton");
+-			end
+-			if GarrisonLandingPageMinimapButton:HasScript("OnClick") then
+-				local script = GarrisonLandingPageMinimapButton:GetScript("OnClick");
+-				GarrisonLandingPageMinimapButton:SetScript("OnClick", function(self,...)
+-					local button = ...
+-					if button == "RightButton" then		--按右键则变动图标位置
+-						BigFoot_SysTemSetTab.showGarrisonMinimapButton = not BigFoot_SysTemSetTab.showGarrisonMinimapButton;
+-						if BigFoot_SysTemSetTab.showGarrisonMinimapButton then
+-							M:addignored("GarrisonLandingPageMinimapButton");
+-						else
+-							M:removeignored("GarrisonLandingPageMinimapButton");
+-						end
+-					else
+-						if script then
+-							script(self, ...)
+-						end
+-					end
+-				end)
+-			end
+-			GarrisonLandingPageMinimapButton:HookScript("OnEnter", function()
+-				if BigFoot_SysTemSetTab.showGarrisonMinimapButton then
+-					GameTooltip:AddLine("右键隐藏到图标集合", 0, 1, 0);
+-				else
+-					GameTooltip:AddLine("右键显示到小地图", 0, 1, 0);
+-				end
+-				GameTooltip:Show();
+-			end)
+-		end
+-	end,5)
+-end

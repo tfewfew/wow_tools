@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-11-16 官方 manifest、整包 MD5 及组件指纹核对完成，按最新包复核并保留宿主与聊天适配 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-12-01 官方最新正式包仍为 3.80.2.276，采用的聊天原文件指纹一致 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-11-30 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -64,3 +64,9 @@
 ## 2026-11-30 正式版更新核对
 
 - ls_Toasts 120105.08 使用上游提交 `c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d`，发布包 SHA-256 为 `a82c792cd7b5cd393ce088230e4328747fd96745995c14bc5e056c5d8a249ea9`。两服原生 LootDocumentation 均声明 LOOT_ITEM_ROLL_WON 的物品链接、数量、掷骰类型和点数，按各服现有拾取入口接入。保留宿主设置、金币勿扰迁移、背包悬停及拾取性能适配。发布包的 LibSharedMedia 差异为注释，沿用宿主库。
+
+## 2026-12-01 时光服大脚整合包和 PIG 核对
+
+- 时光服本机保留的大脚组件由 `3.80.2.275` / `3.80.2.275-fix` 对照升级到 `3.80.2.276`。已核对官方 manifest、两份增量和完整发布包指纹。更新 BigFoot 版本记录、`!!!Libs` 的 LibActionButton-1.0（154）和 LibButtonGlow-1.0（8）、HunterAssist、BGLite 2.4.4 的图标映射，以及 SpellActivationOverlay 2.8.9。保留后者原有的自定义事件诊断，新增其 TOC 声明的 `components/auracontainer.lua`，此文件在两份旧发布包中均不存在。AtlasLootMY 使用独立较新版本，MeetingHorn 已是 4.2.7 的独立版，沿用各自来源。其余保留组件与发布包业务源码一致，更新清单仅写入核对过的文件。[发布包](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.276) · [文件清单及指纹](../../skills/wow-tools/scripts/bigfoot-titan-release.json) · [部署脚本](../../skills/wow-tools/scripts/sync-bigfoot-titan.ps1)
+- 大脚 `MBB.lua` 停止扫描、收纳及重新挂接其他小地图按钮，原图标左键打开大脚设置，右键保留原菜单。PIG 11.409 在时光服调用旧拾取接口，只有新版拾取事件分支才读取 `EncounterLootDropRollState`。修正后正常登录入口可继续初始化已启用的背包整合与地图收纳，PIG 将 `LibDBIcon10_MBB` 留在小地图上。[时光服补丁映射](../../addon_fix/titan/mapping.json)
+- Clean Icons 官方最新仍为 `12.1.5.70688-V5-1`，发布资产 SHA-256 与锁定版本一致，两服沿用已核对的客户端资源。[资源版本](../../skills/wow-tools/scripts/clean-icons-release.json)

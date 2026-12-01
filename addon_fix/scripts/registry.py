@@ -121,10 +121,13 @@ def inspect(flavor, addons_root):
             if installed is None:
                 result.update(status='absent')
                 continue
-            if not installed['version']:
-                result.update(status='review', reason='Missing compatible TOC or addon version.')
+            if not installed['toc']:
+                result.update(status='review', reason='Missing compatible TOC.')
                 continue
             threshold = patch['skipFromVersion']
+            if threshold and not installed['version']:
+                result.update(status='review', reason='Cannot evaluate a stop version without an installed version.')
+                continue
             if threshold and installed['version'] != threshold and (version_parts(installed['version']) is None or version_parts(threshold) is None):
                 result.update(status='review', reason='Version range uses a non-numeric version. Review applicability explicitly.')
                 continue
@@ -154,6 +157,8 @@ def inspect(flavor, addons_root):
                 manifest_path, manifest, pending, _ = compatible
                 result.update(status='applicable' if pending else 'applied', manifest=str(manifest_path),
                               baselineVersion=manifest['version'], pendingFiles=pending)
+                if not installed['version']:
+                    result['version'] = manifest['version']
             else:
                 result.update(status='review', reason='Source differs from maintained baselines. Check whether the problem is already fixed before rebasing.',
                               variants=[{'manifest': str(path), 'unknownFiles': unknown} for path, _, _, unknown in variants])

@@ -1,0 +1,15 @@
+--- a/!Pig/FramePlus/RollFrame.lua
++++ b/!Pig/FramePlus/RollFrame.lua
+@@ -684,9 +684,11 @@
+ 		return nil
+ 	end
+ 	pigcdebugon=false
+-	local NoRollID=Enum.EncounterLootDropRollState.NoRoll
+ 	local function UpdateRollBut(historyIndex,playerIndex,Initial,wuxianfu)
+ 		if wuxianfu then
++			local rollState = Enum.EncounterLootDropRollState
++			if not rollState then return end
++			local NoRollID = rollState.NoRoll
+ 			local encounterID, lootListKey = historyIndex,playerIndex
+ 			for _, frame in pairs(RollFFF.rollFrames) do
+ 				if frame.lootListKey == lootListKey then
