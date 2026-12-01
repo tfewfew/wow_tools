@@ -23,7 +23,7 @@ def main():
 
     python_files = list((repo / 'tools/wowAuto/character-create').glob('*.py'))
     python_files += list((repo / 'tools/IconMaker/src').rglob('*.py'))
-    python_files += list((repo / 'skills/questecho-audio/scripts').glob('*.py'))
+    python_files += list((repo / 'tools/QuestEchoVoice/src').glob('*.py'))
     python_files += list(Path(__file__).parent.glob('*.py'))
     python_files += list((repo / 'addon_fix/scripts').glob('*.py'))
     for path in python_files:

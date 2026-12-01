@@ -6,7 +6,7 @@
 
 修改此仓库前，阅读 `skills/wow-tools/SKILL.md`。
 
-处理 QuestEcho 语音归一化或部署其工具时，使用 `skills/questecho-audio/SKILL.md`。
+处理 QuestEcho 语音归一化或部署其工具时，使用 `tools/QuestEchoVoice/SKILL.md`。
 
 开发、生成或归档图标材质效果时，使用 `tools/IconMaker/SKILL.md`。
 

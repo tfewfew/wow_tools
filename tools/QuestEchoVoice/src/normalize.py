@@ -22,19 +22,26 @@ from time import monotonic
 import unicodedata
 
 
-REPO = Path(__file__).resolve().parents[3]
+SRC = Path(__file__).resolve().parent
+REPO = SRC.parents[2]
+ARTIFECT = SRC.parent / "artifect"
 RUNTIME = REPO / ".local-backups" / "questecho-audio-runtime"
 MODEL = RUNTIME / "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17"
-DEFAULT_CLIENT = "1.60.1.71139"
-CLIENT_LOUDNESS = {"1.60.1.71139": -19.4}
-PROFILE = "dialogue-q7-v1"
-MAX_PEAK = -5.0
-PEAK_MARGIN = 0.35
-LOUDNESS_TOLERANCE = 0.7
-MAX_LIMITER_REDUCTION = 8.0
-VOICE_EQ = "highpass=f=70:p=1,equalizer=f=280:t=o:w=1.3:g=-1.8,equalizer=f=2700:t=o:w=1.5:g=1.5"
-WAVEFORM_THRESHOLD = 20.0
-TEXT_THRESHOLD = 0.90
+PARAMETERS = json.loads((SRC / "parameters.json").read_text(encoding="utf-8"))
+DEFAULT_CLIENT = PARAMETERS["default_client"]
+CLIENT_LOUDNESS = PARAMETERS["client_loudness_lufs"]
+PROFILE = PARAMETERS["cache_profile"]
+MAX_PEAK = PARAMETERS["max_true_peak_dbtp"]
+PEAK_MARGIN = PARAMETERS["peak_margin_db"]
+LOUDNESS_TOLERANCE = PARAMETERS["loudness_tolerance_lu"]
+MAX_LIMITER_REDUCTION = PARAMETERS["max_limiter_reduction_db"]
+LIMITER_ATTACK = PARAMETERS["limiter_attack_ms"]
+LIMITER_RELEASE = PARAMETERS["limiter_release_ms"]
+VOICE_EQ = PARAMETERS["voice_eq"]
+VORBIS_QUALITY = PARAMETERS["vorbis_quality"]
+DURATION_TOLERANCE_MS = PARAMETERS["duration_tolerance_ms"]
+WAVEFORM_THRESHOLD = PARAMETERS["waveform_threshold_si_sdr_db"]
+TEXT_THRESHOLD = PARAMETERS["text_similarity_threshold"]
 BUFFER_SIZE = 1024 * 1024
 REPORT_NAME = "questecho-audio-report.json"
 NUMBER = r"[-+]?(?:\d+(?:\.\d+)?|inf|nan)"
@@ -68,6 +75,61 @@ def temp_file(directory, suffix):
         yield path
     finally:
         path.unlink(missing_ok=True)
+
+
+@contextmanager
+def batch_lock(directory):
+    with (directory / "batch.lock").open("a+b") as lock:
+        try:
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError as error:
+            raise ValueError(f"Another audio batch is running in {directory}") from error
+        yield
+
+
+def archive_legacy_cache(cache_dir):
+    legacy = RUNTIME / cache_dir.name
+    database = legacy / "md5.sqlite3"
+    if not database.is_file():
+        return
+    with batch_lock(legacy):
+        if not database.is_file():
+            return
+        target = cache_dir / database.name
+        if target.exists():
+            raise ValueError(f"Both legacy and archived MD5 databases exist: {database}, {target}")
+        objects = legacy / "objects"
+        archived_objects = cache_dir / "objects"
+        if objects.exists():
+            # Move the existing cache as a unit and keep the legacy lock outside the moved directory.
+            if (objects.resolve().parent != legacy.resolve()
+                    or archived_objects.resolve().parent != cache_dir.resolve()):
+                raise ValueError("Object directory must stay inside its cache")
+            if archived_objects.exists():
+                raise ValueError(f"Both legacy and archived object directories exist: {objects}, {archived_objects}")
+        with closing(sqlite3.connect(database)) as connection:
+            busy, _, _ = connection.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+            if busy:
+                raise ValueError(f"Legacy MD5 database is in use: {database}")
+        if objects.is_dir():
+            os.replace(objects, archived_objects)
+        os.replace(database, target)
+        print(f"Archived MD5 cache: {target}", flush=True)
+
+
+def report_file(cache_dir, root):
+    root_key = hashlib.sha256(os.path.normcase(str(root)).encode("utf-8")).hexdigest()[:16]
+    directory = cache_dir / "reports" / f"{root.name}-{root_key}"
+    directory.mkdir(parents=True, exist_ok=True)
+    return directory / REPORT_NAME
+
+
+def archive_legacy_report(root, report):
+    legacy = root / REPORT_NAME
+    if legacy.is_file() and not report.exists():
+        with temp_file(report.parent, ".json.partial") as temporary:
+            shutil.copyfile(legacy, temporary)
+            os.replace(temporary, report)
 
 
 def md5(path):
@@ -276,7 +338,10 @@ class Processor:
 
         with temp_file(self.cache.objects, ".partial") as candidate:
             for attempt in range(4):
-                limiter = f"alimiter=limit={10 ** (limiter_ceiling / 20):.6f}:attack=4:release=60:level=0:latency=1"
+                limiter = (
+                    f"alimiter=limit={10 ** (limiter_ceiling / 20):.6f}:attack={LIMITER_ATTACK}:"
+                    f"release={LIMITER_RELEASE}:level=0:latency=1"
+                )
                 processing = (
                     f"asetpts=N/SR/TB,{VOICE_EQ},volume={gain:.4f}dB,{limiter},"
                     f"volume={output_gain:.4f}dB,asetpts=N/SR/TB"
@@ -284,7 +349,7 @@ class Processor:
                 self.run_ffmpeg(
                     *self.input_args(source), "-map", "0:a:0",
                     "-af", processing,
-                    "-map_metadata", "0", "-c:a", "libvorbis", "-q:a", "7", "-threads", "1",
+                    "-map_metadata", "0", "-c:a", "libvorbis", "-q:a", VORBIS_QUALITY, "-threads", "1",
                     "-f", "ogg", "-y", candidate,
                 )
                 after, similarity = self.inspect(candidate, reference=source, processing=processing)
@@ -306,8 +371,8 @@ class Processor:
                 raise ValueError(f"Encoded true peak remains above {MAX_PEAK} dBTP")
             if (before.sample_rate, before.layout) != (after.sample_rate, after.layout):
                 raise ValueError("Sample rate or channel layout changed")
-            if abs(before.duration_us - after.duration_us) > 20_000:
-                raise ValueError("Duration changed by more than 20 ms")
+            if abs(before.duration_us - after.duration_us) > DURATION_TOLERANCE_MS * 1000:
+                raise ValueError(f"Duration changed by more than {DURATION_TOLERANCE_MS} ms")
             if shaped.lufs is not None and after.lufs is None:
                 raise ValueError("Encoded audio has no measurable loudness")
             result.update(
@@ -399,19 +464,39 @@ def main():
     parser.add_argument("audio_directory", type=Path)
     parser.add_argument("--client-version", choices=CLIENT_LOUDNESS, default=DEFAULT_CLIENT)
     parser.add_argument("--workers", type=int, default=min(24, os.cpu_count() or 8))
+    parser.add_argument("--archive-only", action="store_true", help="Move the legacy cache and retain its report")
     args = parser.parse_args()
     if not 1 <= args.workers <= 64:
         parser.error("--workers must be between 1 and 64")
     root = args.audio_directory.resolve()
     if not root.is_dir():
         parser.error(f"Audio directory does not exist: {root}")
-    if RUNTIME.is_relative_to(root) or root.is_relative_to(RUNTIME):
-        parser.error("Audio directory must be separate from the tool runtime and backups")
+    for local in (RUNTIME.resolve(), ARTIFECT.resolve()):
+        if local.is_relative_to(root) or root.is_relative_to(local):
+            parser.error("Audio directory must be separate from the tool runtime and artifacts")
 
+    target_lufs = CLIENT_LOUDNESS[args.client_version]
+    cache_dir = ARTIFECT / f"{args.client_version}-{PROFILE}"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        with batch_lock(cache_dir):
+            archive_legacy_cache(cache_dir)
+            report = report_file(cache_dir, root)
+            archive_legacy_report(root, report)
+            if args.archive_only:
+                print(f"Artifacts: {cache_dir}\nReport: {report}", flush=True)
+                return 0
+            counts = normalize(parser, args, root, cache_dir, report, target_lufs)
+    except (OSError, ValueError, sqlite3.Error) as error:
+        parser.error(str(error))
+    return 1 if counts.get("failed") or counts.get("text_mismatch") else 0
+
+
+def normalize(parser, args, root, cache_dir, report, target_lufs):
     ffmpeg = RUNTIME / "ffmpeg.exe"
     python_deps = RUNTIME / "python"
     if not all(path.is_file() for path in (ffmpeg, MODEL / "model.int8.onnx", MODEL / "tokens.txt")):
-        parser.error("Runtime files are missing. See skills/questecho-audio/references/deployment.md.")
+        parser.error("Runtime files are missing. See tools/QuestEchoVoice/src/deployment.md.")
     sys.path.insert(0, str(python_deps))
     try:
         import numpy  # noqa: F401
@@ -421,24 +506,15 @@ def main():
     files = discover(root)
     if not files:
         parser.error("No .ogg files found")
-    target_lufs = CLIENT_LOUDNESS[args.client_version]
-    cache_dir = RUNTIME / f"{args.client_version}-{PROFILE}"
-    cache_dir.mkdir(exist_ok=True)
-    with (cache_dir / "batch.lock").open("a+b") as lock:
-        try:
-            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
-        except OSError:
-            parser.error("Another audio batch is running")
-        with closing(sqlite3.connect(cache_dir / "md5.sqlite3", check_same_thread=False)) as connection:
-            connection.execute("PRAGMA journal_mode=WAL")
-            processor = Processor(ffmpeg, Cache(connection, cache_dir), args.workers, target_lufs)
-            scanned = in_parallel(processor.scan, files, args.workers, "Scan")
-            processed = in_parallel(processor.process, scanned, args.workers, "Normalize")
-        counts = write_report(root, files, processed, args.client_version, target_lufs)
-    return 1 if counts.get("failed") or counts.get("text_mismatch") else 0
+    with closing(sqlite3.connect(cache_dir / "md5.sqlite3", check_same_thread=False)) as connection:
+        connection.execute("PRAGMA journal_mode=WAL")
+        processor = Processor(ffmpeg, Cache(connection, cache_dir), args.workers, target_lufs)
+        scanned = in_parallel(processor.scan, files, args.workers, "Scan")
+        processed = in_parallel(processor.process, scanned, args.workers, "Normalize")
+    return write_report(report, root, files, processed, args.client_version, target_lufs)
 
 
-def write_report(root, files, processed, client_version, target_lufs):
+def write_report(path, root, files, processed, client_version, target_lufs):
     counts = {}
     for path, row in zip(files, processed):
         row["file"] = path.relative_to(root).as_posix()
@@ -450,11 +526,11 @@ def write_report(root, files, processed, client_version, target_lufs):
         "waveform_threshold_si_sdr_db": WAVEFORM_THRESHOLD, "text_similarity_threshold": TEXT_THRESHOLD,
         "counts": counts, "files": processed,
     }
-    with temp_file(root, ".json.partial") as temporary:
+    with temp_file(path.parent, ".json.partial") as temporary:
         with temporary.open("w", encoding="utf-8", buffering=BUFFER_SIZE) as output:
             json.dump(report, output, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
-        os.replace(temporary, root / REPORT_NAME)
-    print(f"{json.dumps(counts)}\nReport: {root / REPORT_NAME}", flush=True)
+        os.replace(temporary, path)
+    print(f"{json.dumps(counts)}\nReport: {path}", flush=True)
     return counts
 
 

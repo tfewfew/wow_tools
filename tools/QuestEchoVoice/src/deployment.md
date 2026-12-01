@@ -30,9 +30,7 @@ $env:QUESTECHO_AUDIO_PYTHON = $qePython
 
 也可以使用自带 `ebur128`、`asisdr`、`highpass`、`equalizer`、`alimiter` 和 `libvorbis` 的 FFmpeg Windows 版本。将可执行文件放在 `$qeRuntime\ffmpeg.exe` 后，用 `-h filter=ebur128`、`-h filter=asisdr` 和 `-h encoder=libvorbis` 检查接口。SenseVoice 在本机 CPU 上运行，转写无需账户或网络调用。[FFmpeg 滤镜](https://ffmpeg.org/ffmpeg-filters.html) · [SenseVoice 官方模型](https://k2-fsa.github.io/sherpa/onnx/sense-voice/pretrained.html)
 
-## 本地成品与增量
-
-`$qeRuntime\1.60.1.71139-dialogue-q7-v1\md5.sqlite3` 保存原始 MD5→成品 MD5，`objects\<成品MD5>.ogg` 保存已转换备份。迁机需要复用转换时，等工具退出后把对应目录整体迁移。
+## 并发与复测
 
 默认每阶段使用最多 24 个工作线程，每个工作线程有缓冲的文件读写。文字复核最多并发 4 条。超过限制范围的峰值会优先保护，部分高动态片段可能低于响度目标。失败项保留原始文件并列入报告。
 
