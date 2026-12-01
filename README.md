@@ -132,6 +132,14 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 该命令校验 ZIP 的 SHA-256 和游戏版本，默认安装到两服各自的 `Interface\ICONS`，已有内容一致时直接跳过，替换前将旧目录归档到 `.local-backups`。单服使用 `-Flavor titan` 或 `-Flavor forerver`，只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。
 
+哑光版加 `-Matte`，并通过 `-Python` 指定已安装 Pillow 和 NumPy 的 Python 3.11+。算法在 CPU 上批量压缩高光、降低饱和度并加入方向变化的细笔触，保留图标文件名、尺寸和透明度。生成的 ZIP 缓存在 `work\clean-icons-matte`，更新上游包后可用相同命令重新生成。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -ArchivePath .\work\CleanIcons.zip -Flavor all -Matte -Python python
+```
+
+对哑光版执行 `-VerifyOnly` 时一并传入 `-Matte`。重新安装原版时沿用前面的原版命令。
+
 ## 自动战斗
 
 两服均增加独立 `fight_detector` 模块（时光服2.1.8，永恒服 / 无限服2.2.7）。右键小地图图标选择它即可显示并启动，面板“关闭”停止检测并隐藏；`/fightdetector on|off|status` 可控制。插件用主色驱动开怪 / 正常战斗，用额外独立色块驱动非战斗恢复 / 战斗紧急恢复；生命值进入 / 退出阈值在插件按职业配置。检测 / 开怪距离按职业保存，默认30码；开始战斗距离按客户端账号全局保存，默认5码。发现怪物后开怪一次，等待接近期间不下发按键，进入攻击距离才攻击；怪物退远后重新等待。怪物死亡后按可拾取 → 拾取完成 → 可剥皮的检测状态驱动交互，四向移动暂仅响应面板单次请求，自动移动规则待定。独立自动拾取模块在打开战利品时拾取未锁定槽位，并自动确认拾取绑定提示。

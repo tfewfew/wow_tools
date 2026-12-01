@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory=$true)][string]$ArchivePath,
     [ValidateSet('all','titan','forerver')][string]$Flavor = 'all',
+    [switch]$Matte,
+    [string]$Python = 'python',
     [switch]$VerifyOnly
 )
 
@@ -34,7 +36,8 @@ function Test-IconDirectory([string]$Path, $Entries, [switch]$VerifyContent) {
 
 $release = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'clean-icons-release.json') -Raw | ConvertFrom-Json
 $archiveFile = Get-Item -LiteralPath $ArchivePath
-if ($archiveFile.PSIsContainer -or (Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash -ne $release.sha256) {
+if ($archiveFile.PSIsContainer -or
+    (-not $Matte -and (Get-FileHash -LiteralPath $archiveFile.FullName -Algorithm SHA256).Hash -ne $release.sha256)) {
     throw "Archive SHA-256 does not match Clean Icons $($release.version). Expected: $($release.downloadUrl)"
 }
 
@@ -58,7 +61,16 @@ foreach ($profile in $profiles) {
     }
 }
 
-$archive = [IO.Compression.ZipFile]::OpenRead($archiveFile.FullName)
+$variant = "Clean Icons $($release.version)"
+$installArchive = $archiveFile.FullName
+if ($Matte) {
+    $variant += ' Matte'
+    $installArchive = Join-Path $repo "work\clean-icons-matte\CleanIcons-$($release.version)-Matte.zip"
+    & $Python (Join-Path $PSScriptRoot 'matte-clean-icons.py') $archiveFile.FullName $installArchive
+    if ($LASTEXITCODE -ne 0) { throw "Failed to prepare $variant." }
+}
+
+$archive = [IO.Compression.ZipFile]::OpenRead($installArchive)
 try {
     $entries = @{}
     foreach ($entry in $archive.Entries) {
@@ -75,10 +87,10 @@ try {
     foreach ($profile in $profiles) {
         $target = $profile.IconsPath
         if (Test-IconDirectory $target $entries -VerifyContent) {
-            Write-Output "Clean Icons $($release.version) already verified ($($profile.Flavor)): $target"
+            Write-Output "$variant already verified ($($profile.Flavor)): $target"
             continue
         }
-        if ($VerifyOnly) { throw "Installed icons differ from Clean Icons $($release.version): $target" }
+        if ($VerifyOnly) { throw "Installed icons differ from $($variant): $target" }
 
         $parent = Split-Path $target -Parent
         $stage = [IO.Path]::GetFullPath((Join-Path $parent ('ICONS.stage-' + [guid]::NewGuid().ToString('N'))))
@@ -104,7 +116,7 @@ try {
                 }
                 throw
             }
-            Write-Output "Installed Clean Icons $($release.version) ($($profile.Flavor)): $target"
+            Write-Output "Installed $variant ($($profile.Flavor)): $target"
         } finally {
             if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse }
         }

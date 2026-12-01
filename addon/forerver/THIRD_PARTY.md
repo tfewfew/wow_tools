@@ -18,6 +18,7 @@
 ## 客户端资源包
 
 - **Clean Icons – Mechagnome Edition**。当前版本 `12.1.5.70688-V5-1`，2026-11-29 安装到 `_forever_\Interface\ICONS`。上游发布说明明确加入 Forever `1.60.1` 图标，已核对本机客户端 `1.60.1.71139` 和安装的 33,412 张 TGA 图标，游戏内显示待重启核对。[上游发布包](https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases/tag/12.1.5.70688-V5-1) · [锁定版本与 SHA-256](../../skills/wow-tools/scripts/clean-icons-release.json) · [安装与更新](../../README.md#第三方图标资源)
+- 2026-12-01 增加哑光版转换。沿用该上游包的文件名、尺寸与透明度，对 33,412 张 TGA 压缩高光、降低饱和度并加入细笔触。部署入口沿用无限服客户端身份校验、备份和文件校验。[哑光版安装](../../README.md#第三方图标资源)
 
 ## 当前本地适配
 
