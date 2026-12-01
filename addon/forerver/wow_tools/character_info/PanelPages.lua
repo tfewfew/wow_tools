@@ -514,10 +514,11 @@ local function SetItemTooltip(owner, data)
         if not item then return end
         local link = item.link or item.id and ("item:" .. item.id)
         if not link and not item.name then return end
-        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        if link then GameTooltip:SetHyperlink(link) else GameTooltip:SetText(item.name) end
-        if item.text then GameTooltip:AddLine(item.text, 1, 1, 1, true) end
-        GameTooltip:Show()
+        local tooltip = style.BeginItemTooltip(self)
+        if not tooltip then return end
+        if link then tooltip:SetHyperlink(link) else tooltip:SetText(item.name) end
+        if item.text then tooltip:AddLine(item.text, 1, 1, 1, true) end
+        style.ShowItemTooltip()
     end)
     local function HideTooltip(self)
         if GameTooltip:IsOwned(self) then GameTooltip:Hide() end

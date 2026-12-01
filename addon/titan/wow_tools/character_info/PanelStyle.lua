@@ -2,6 +2,116 @@ local module = WoWTools.modules.character_info
 local style = {}
 module.panelStyle = style
 
+local itemHover, itemTooltipHooksInstalled
+
+local function MeasureTooltip(frame)
+    local scale = frame:GetEffectiveScale()
+    local header = frame.CompareHeader
+    local topPadding = header and header:IsShown() and header:GetHeight() * header:GetEffectiveScale() or 0
+    return {frame=frame, scale=scale, width=frame:GetWidth() * scale, height=frame:GetHeight() * scale,
+        topPadding=topPadding}
+end
+
+local function PositionTooltip(box, left, top)
+    box.frame:ClearAllPoints()
+    box.frame:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", left / box.scale, top / box.scale)
+end
+
+local function LayoutItemTooltips(hover)
+    if not hover or GameTooltip:IsForbidden() or not GameTooltip:IsShown()
+        or not GameTooltip:IsOwned(hover.owner) then return end
+
+    local uiScale = UIParent:GetEffectiveScale()
+    local width, height = UIParent:GetWidth() * uiScale, UIParent:GetHeight() * uiScale
+    local margin, gap = 8 * uiScale, 14 * uiScale
+    local boxes = {MeasureTooltip(GameTooltip)}
+    for _, comparison in ipairs(GameTooltip.shoppingTooltips) do
+        if comparison:IsShown() and comparison:IsOwned(GameTooltip) then
+            boxes[#boxes + 1] = MeasureTooltip(comparison)
+        end
+    end
+
+    local groupWidth, groupHeight, tallest, headerHeight = gap * (#boxes - 1), gap * (#boxes - 1), 0, 0
+    for _, box in ipairs(boxes) do
+        groupWidth = groupWidth + box.width
+        groupHeight = groupHeight + box.height + box.topPadding
+        tallest = math.max(tallest, box.height)
+        headerHeight = math.max(headerHeight, box.topPadding)
+    end
+
+    if groupWidth <= width - 2 * margin then
+        local roomRight = width - margin - hover.x - gap
+        local roomLeft = hover.x - gap - margin
+        local toRight = groupWidth <= roomRight or (groupWidth > roomLeft and roomRight >= roomLeft)
+        local left = toRight and hover.x + gap or hover.x - gap - groupWidth
+        left = math.max(margin, math.min(width - margin - groupWidth, left))
+        local top = math.min(height - margin - headerHeight, math.max(margin + tallest, hover.y - gap))
+        local edge = toRight and left or left + groupWidth
+        for _, box in ipairs(boxes) do
+            PositionTooltip(box, toRight and edge or edge - box.width, top)
+            edge = edge + (toRight and 1 or -1) * (box.width + gap)
+        end
+    else
+        local top = math.min(height - margin, math.max(margin + groupHeight, hover.y - gap))
+        for index, box in ipairs(boxes) do
+            local boxTop = top - box.topPadding
+            if index == 1 or boxTop - box.height >= margin then
+                local left = math.max(margin, math.min(width - margin - box.width, hover.x + gap))
+                PositionTooltip(box, left, boxTop)
+                top = boxTop - box.height - gap
+            else
+                box.frame:Hide()
+            end
+        end
+    end
+end
+
+local function QueueItemTooltipLayout()
+    local hover = itemHover
+    if not hover or hover.layoutPending or GameTooltip:IsForbidden() or not GameTooltip:IsOwned(hover.owner) then return end
+    hover.layoutPending = true
+    C_Timer.After(0, function()
+        if itemHover ~= hover then return end
+        hover.layoutPending = false
+        LayoutItemTooltips(hover)
+    end)
+end
+
+local function InstallItemTooltipHooks()
+    if itemTooltipHooksInstalled then return end
+    itemTooltipHooksInstalled = true
+    GameTooltip:HookScript("OnHide", function() itemHover = nil end)
+    GameTooltip:HookScript("OnSizeChanged", QueueItemTooltipLayout)
+    for _, comparison in ipairs(GameTooltip.shoppingTooltips) do
+        comparison:HookScript("OnShow", QueueItemTooltipLayout)
+        comparison:HookScript("OnHide", QueueItemTooltipLayout)
+        comparison:HookScript("OnSizeChanged", QueueItemTooltipLayout)
+    end
+    -- Native comparisons can anchor again when their data loads or the player cycles equipment.
+    hooksecurefunc("GameTooltip_ShowCompareItem", function(tooltip)
+        if itemHover and (not tooltip or tooltip == GameTooltip) then
+            LayoutItemTooltips(itemHover)
+            QueueItemTooltipLayout()
+        end
+    end)
+end
+
+function style.BeginItemTooltip(owner)
+    if GameTooltip:IsForbidden() then return nil end
+    InstallItemTooltipHooks()
+    GameTooltip:SetOwner(owner, "ANCHOR_NONE")
+    local x, y = GetCursorPosition()
+    itemHover = {owner=owner, x=x, y=y}
+    PositionTooltip(MeasureTooltip(GameTooltip), x, y)
+    return GameTooltip
+end
+
+function style.ShowItemTooltip()
+    GameTooltip:Show()
+    LayoutItemTooltips(itemHover)
+    QueueItemTooltipLayout()
+end
+
 local backdrop = {
     bgFile = "Interface/ChatFrame/ChatFrameBackground.blp",
     edgeFile = "Interface/AddOns/wow_tools/character_info/Media/Border256.blp",

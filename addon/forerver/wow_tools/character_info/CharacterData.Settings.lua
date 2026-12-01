@@ -539,15 +539,16 @@ function module.BuildCharacterView(host)
         local item = owner.item
         local link = item and (item.link or item.id and ("item:" .. item.id))
         if not link then return end
-        GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-        GameTooltip:SetHyperlink(link)
+        local tooltip = style.BeginItemTooltip(owner)
+        if not tooltip then return end
+        tooltip:SetHyperlink(link)
         if type(item.detail) == "table" and item.detail.bound then
-            GameTooltip:AddLine("库存记录 · 已绑定", 0.95, 0.85, 0.45)
+            tooltip:AddLine("库存记录 · 已绑定", 0.95, 0.85, 0.45)
         end
         if columns == globalItemColumns then
-            GameTooltip:AddLine("点击查看各来源数量", 0.75, 0.85, 1)
+            tooltip:AddLine("点击查看各来源数量", 0.75, 0.85, 1)
         end
-        GameTooltip:Show()
+        style.ShowItemTooltip()
     end
 
     local function HideTooltip(owner)
