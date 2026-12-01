@@ -35,9 +35,9 @@ python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py --flavor all
 | 像素版 `tool_pixel` | `-Pixel -ArchivePath <对应客户端的像素 ZIP>`，ZIP 与同名 `.zip.json` 放在一起 |
 | 哑光版 `tool_soft` | `-Matte -Python <含 Pillow 和 NumPy 的 Python 3.11+>`，由 `origin.zip` 生成对应客户端归档 |
 
-每次明确选择 `-Flavor forerver`（无限服）或 `-Flavor titan`（时光服）。原版和哑光版可按需用 `-Flavor all`。脚本核对源包、客户端和 TGA，已安装内容一致时跳过替换。安装前完整校验暂存文件，归档旧目录到 `.local-backups/<时间>-clean-icons/<客户端>/ICONS`，再换入新目录。换入失败时尝试恢复备份。
+每次明确选择 `-Flavor forerver`（无限服）或 `-Flavor titan`（时光服）。原版和哑光版可按需用 `-Flavor all`。脚本核对 ZIP 的 SHA-256、客户端、ZIP 条目和解包数量。安装记录与包指纹和目录数量一致时跳过替换。安装时将当前目录归档到 `.local-backups/<时间>-clean-icons/<客户端>/ICONS`，再换入带安装记录的新目录。换入失败时尝试恢复备份。
 
-在仓库根目录执行下列命令可将无限服恢复到原版。加 `-VerifyOnly` 可逐张核对已安装文件，像素版和哑光版核验时沿用对应风格参数。完成后完整重启游戏客户端，再查看图标效果。
+在仓库根目录执行下列命令可将无限服恢复到原版。加 `-VerifyOnly` 可核对安装记录和目录数量，像素版和哑光版沿用对应风格参数。此前安装的目录会在下一次安装时获得记录。完成后完整重启游戏客户端，再查看图标效果。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -Flavor forerver

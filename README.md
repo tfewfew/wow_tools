@@ -130,7 +130,7 @@ Clean Icons – Mechagnome Edition 提供物品、技能和界面图标的高清
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -Flavor all
 ```
 
-单服使用 `-Flavor titan` 或 `-Flavor forerver`。安装前校验 ZIP、客户端和暂存文件，替换前将旧目录归档到 `.local-backups`。已安装内容一致时跳过替换。只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。[完整安装与恢复流程](tools/IconMaker/SKILL.md#安装校验和恢复)
+单服使用 `-Flavor titan` 或 `-Flavor forerver`。安装前校验 ZIP、客户端和解包数量，替换前将旧目录归档到 `.local-backups`。安装记录和图标数量一致时跳过替换。只核对安装记录和数量时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。[完整安装与恢复流程](tools/IconMaker/SKILL.md#安装校验和恢复)
 
 折中哑光版 `tool_soft` 使用 CPU 批量压缩高光、降低饱和度并加入细笔触，保留图标文件名、尺寸和透明度。使用安装了 Pillow 和 NumPy 的 Python 3.11+ 从 `tools/IconMaker/origin.zip` 生成时，ZIP 分别保存到 `tools/IconMaker/artifect/tool_soft/titan` 和 `tools/IconMaker/artifect/tool_soft/forerver`。原始素材下载和归档约定见 [IconMaker 技能](tools/IconMaker/SKILL.md)。
 
@@ -146,7 +146,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 对哑光版执行 `-VerifyOnly` 时一并传入 `-Matte`。重新安装原版时沿用前面的原版命令。
 
-安装像素版时加 `-Pixel`，用 `-ArchivePath` 指定归档的像素版 ZIP，并用 `-Flavor` 选择与同名 `.zip.json` 校验记录一致的客户端。只核对安装文件时再加 `-VerifyOnly`。
+安装像素版时加 `-Pixel`，用 `-ArchivePath` 指定归档的像素版 ZIP，并用 `-Flavor` 选择与同名 `.zip.json` 校验记录一致的客户端。只核对安装记录和数量时再加 `-VerifyOnly`。
 
 ## 自动战斗
 
