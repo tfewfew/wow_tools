@@ -6,7 +6,7 @@
 
 修改此仓库前，阅读 `skills/wow-tools/SKILL.md`。
 
-处理 QuestEcho 语音归一化或部署其工具时，使用 `skills/questecho-audio/SKILL.md`。
+处理 QuestEcho 语音归一化或部署其工具时，使用 `tools/QuestEchoVoice/SKILL.md`。
 
 修复已安装第三方插件或维护插件补丁时，使用 `skills/addon-fix/SKILL.md` 作为统一入口。每次修复遍历所选服务器的全部补丁映射和已安装插件，补丁在根目录 `addon_fix` 按 `titan` / `forerver` 和插件目录名称归档。确认问题已由其他方式修复后，在对应映射记录含当前版本在内的停止版本及源码核对依据。
 

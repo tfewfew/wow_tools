@@ -36,7 +36,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\wowAuto.CSharp\p
 
 ## QuestEcho 语音处理
 
-批量归一化、增量恢复和新机器部署见 [QuestEcho 音频处理](skills/questecho-audio/SKILL.md)。
+批量归一化、增量替换和本地产物归档见 [QuestEcho 语音处理技能](tools/QuestEchoVoice/SKILL.md)。
 
 ## 本地检查
 

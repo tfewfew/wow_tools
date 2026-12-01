@@ -1,6 +1,8 @@
 param(
     [Parameter(Mandatory, Position = 0)]
-    [string]$AudioDirectory
+    [string]$AudioDirectory,
+
+    [switch]$ArchiveOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,5 +17,7 @@ if (-not $python) {
     }
 }
 
-& $python (Join-Path $PSScriptRoot 'normalize.py') $AudioDirectory
+$arguments = @($AudioDirectory)
+if ($ArchiveOnly) { $arguments += '--archive-only' }
+& $python (Join-Path $PSScriptRoot 'normalize.py') @arguments
 exit $LASTEXITCODE
