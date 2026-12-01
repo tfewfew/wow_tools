@@ -185,10 +185,13 @@ def archive_digest(output, manifest, provenance):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="pinned upstream Clean Icons ZIP")
+    parser.add_argument("source", type=Path, nargs="?", default=ICON_MAKER / "origin.zip",
+                        help="pinned upstream Clean Icons ZIP (default: IconMaker/origin.zip)")
     parser.add_argument("--flavor", choices=("all", *CLIENTS), default="all", help="client archive to build")
     args = parser.parse_args()
     source = args.source.resolve()
+    if not source.is_file():
+        parser.error(f"Clean Icons ZIP missing: {source}. See tools/IconMaker/SKILL.md for setup.")
     release = json.loads(RELEASE_FILE.read_text(encoding="utf-8"))
     if digest(source).casefold() != release["sha256"].casefold():
         parser.error(f"Source SHA-256 does not match Clean Icons {release['version']}.")

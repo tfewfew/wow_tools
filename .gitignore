@@ -1,5 +1,6 @@
 .local-backups/
 work/
+/tools/IconMaker/origin.zip
 *.log
 *.[eE][xX][eE]
 tools/wowAuto/log/*
