@@ -2,11 +2,13 @@
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
+from contextlib import contextmanager
 import hashlib
 from io import BytesIO
 import json
 import os
 from pathlib import Path, PurePosixPath
+from shutil import copyfile
 from tempfile import NamedTemporaryFile
 from zipfile import ZIP_STORED, ZipFile, ZipInfo
 from zlib import crc32
@@ -19,6 +21,9 @@ LUMA = np.array([0.2126, 0.7152, 0.0722], dtype=np.float32)
 TONE_IN = np.array([0, .08, .25, .48, .70, .88, 1], dtype=np.float32)
 TONE_OUT = np.array([.074, .119, .263, .437, .595, .712, .798], dtype=np.float32)
 MATTE_STRENGTH = .55
+ICON_MAKER = Path(__file__).resolve().parents[2]
+RELEASE_FILE = ICON_MAKER.parents[1] / "skills" / "wow-tools" / "scripts" / "clean-icons-release.json"
+CLIENTS = ("titan", "forerver")
 SOURCE_ZIP = None
 
 
@@ -138,60 +143,82 @@ def convert_entry(name):
         return out.getvalue()
 
 
-def build_archive(source, output, release):
-    with ZipFile(source) as archive:
-        names = icon_names(archive, release["textureCount"])
-    with NamedTemporaryFile(dir=output.parent, suffix=".zip.part", delete=False) as staged:
+@contextmanager
+def atomic_output(output):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=output.parent, suffix=".part", delete=False) as staged:
         stage = Path(staged.name)
     try:
-        with ZipFile(stage, "w") as target, ProcessPoolExecutor(
-            max_workers=min(6, os.cpu_count() or 1), initializer=open_source, initargs=(source,)
-        ) as pool:
-            # Submit bounded batches so even a slow writer cannot accumulate a full archive in memory.
-            for start in range(0, len(names), 480):
-                batch = names[start:start + 480]
-                for name, data in zip(batch, pool.map(convert_entry, batch, chunksize=12)):
-                    target.writestr(ZipInfo(name), data, compress_type=ZIP_STORED)
-                if (start // 480) % 10 == 9 or start + len(batch) == len(names):
-                    print(f"Matte icons: {start + len(batch):,}/{len(names):,}", flush=True)
+        yield stage
         stage.replace(output)
     finally:
         stage.unlink(missing_ok=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="pinned upstream Clean Icons ZIP")
-    parser.add_argument("output", type=Path, help="output ZIP to build or reuse")
-    args = parser.parse_args()
-    source, output = args.source.resolve(), args.output.resolve()
-    manifest = output.with_suffix(output.suffix + ".json")
-    if source in (output, manifest) or (output.exists() and output.samefile(source)):
-        parser.error("Source and output must be different files.")
-    release = json.loads(Path(__file__).with_name("clean-icons-release.json").read_text(encoding="utf-8"))
-    if digest(source).casefold() != release["sha256"].casefold():
-        parser.error(f"Source SHA-256 does not match Clean Icons {release['version']}.")
-    provenance = {"sourceSha256": release["sha256"], "converterSha256": digest(Path(__file__))}
+def build_archive(source, output, release):
+    with ZipFile(source) as archive:
+        names = icon_names(archive, release["textureCount"])
+    with ZipFile(output, "w") as target, ProcessPoolExecutor(
+        max_workers=min(6, os.cpu_count() or 1), initializer=open_source, initargs=(source,)
+    ) as pool:
+        # Submit bounded batches so even a slow writer cannot accumulate a full archive in memory.
+        for start in range(0, len(names), 480):
+            batch = names[start:start + 480]
+            for name, data in zip(batch, pool.map(convert_entry, batch, chunksize=12)):
+                target.writestr(ZipInfo(name), data, compress_type=ZIP_STORED)
+            if (start // 480) % 10 == 9 or start + len(batch) == len(names):
+                print(f"Matte icons: {start + len(batch):,}/{len(names):,}", flush=True)
+
+
+def archive_digest(output, manifest, provenance):
     try:
         previous = json.loads(manifest.read_text(encoding="utf-8"))
     except (FileNotFoundError, ValueError):
-        previous = None
+        return None
     if (output.is_file() and isinstance(previous, dict)
-            and all(previous.get(key) == value for key, value in provenance.items())
-            and previous.get("outputSha256") == digest(output)):
-        print(f"Matte archive verified: {output}")
-        return
-    output.parent.mkdir(parents=True, exist_ok=True)
-    build_archive(source, output, release)
-    provenance["outputSha256"] = digest(output)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False) as staged:
-        stage = Path(staged.name)
-        json.dump(provenance, staged, indent=2)
-    try:
-        stage.replace(manifest)
-    finally:
-        stage.unlink(missing_ok=True)
-    print(f"Matte archive ready: {output}")
+            and all(previous.get(key) == value for key, value in provenance.items())):
+        output_digest = digest(output)
+        if previous.get("outputSha256") == output_digest:
+            return output_digest
+    return None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path, help="pinned upstream Clean Icons ZIP")
+    parser.add_argument("--flavor", choices=("all", *CLIENTS), default="all", help="client archive to build")
+    args = parser.parse_args()
+    source = args.source.resolve()
+    release = json.loads(RELEASE_FILE.read_text(encoding="utf-8"))
+    if digest(source).casefold() != release["sha256"].casefold():
+        parser.error(f"Source SHA-256 does not match Clean Icons {release['version']}.")
+    converter = Path(__file__).read_text(encoding="utf-8")
+    provenance = {
+        "sourceSha256": release["sha256"],
+        "converterSha256": hashlib.sha256(converter.encode("utf-8")).hexdigest(),
+    }
+    previous_output = None
+    previous_digest = None
+    for flavor in CLIENTS if args.flavor == "all" else (args.flavor,):
+        output = ICON_MAKER / "artifect" / "tool_soft" / flavor / f"CleanIcons-{release['version']}-Matte.zip"
+        manifest = output.with_suffix(".zip.json")
+        output_digest = archive_digest(output, manifest, provenance)
+        if output_digest:
+            print(f"Matte archive verified: {output}")
+        else:
+            with atomic_output(output) as stage:
+                if previous_output:
+                    copyfile(previous_output, stage)
+                    output_digest = digest(stage)
+                    if output_digest != previous_digest:
+                        raise ValueError(f"Archive copy failed verification: {output}")
+                else:
+                    build_archive(source, stage, release)
+                    output_digest = digest(stage)
+            with atomic_output(manifest) as stage:
+                stage.write_text(json.dumps({**provenance, "outputSha256": output_digest}, indent=2), encoding="utf-8")
+            print(f"Matte archive ready: {output}")
+        previous_output, previous_digest = output, output_digest
 
 
 if __name__ == "__main__":

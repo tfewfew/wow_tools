@@ -132,7 +132,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 该命令校验 ZIP 的 SHA-256 和游戏版本，默认安装到两服各自的 `Interface\ICONS`，已有内容一致时直接跳过，替换前将旧目录归档到 `.local-backups`。单服使用 `-Flavor titan` 或 `-Flavor forerver`，只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。
 
-哑光版加 `-Matte`，并通过 `-Python` 指定已安装 Pillow 和 NumPy 的 Python 3.11+。算法在 CPU 上批量压缩高光、降低饱和度并加入方向变化的细笔触，保留图标文件名、尺寸和透明度。生成的 ZIP 缓存在 `work\clean-icons-matte`，更新上游包后可用相同命令重新生成。
+折中哑光版 `tool_soft` 使用 CPU 批量压缩高光、降低饱和度并加入细笔触，保留图标文件名、尺寸和透明度。使用安装了 Pillow 和 NumPy 的 Python 3.11+ 单独生成时，ZIP 分别保存到 `tools/IconMaker/artifect/tool_soft/titan` 和 `tools/IconMaker/artifect/tool_soft/forerver`。归档约定见 [IconMaker 技能](tools/IconMaker/SKILL.md)。
+
+```powershell
+python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py .\work\CleanIcons.zip --flavor all
+```
+
+需要安装哑光版时加 `-Matte`，并用 `-Python` 指定上述 Python 环境。
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -ArchivePath .\work\CleanIcons.zip -Flavor all -Matte -Python python

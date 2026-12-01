@@ -62,29 +62,32 @@ foreach ($profile in $profiles) {
 }
 
 $variant = "Clean Icons $($release.version)"
-$installArchive = $archiveFile.FullName
+$iconMaker = Join-Path $repo 'tools\IconMaker'
 if ($Matte) {
     $variant += ' Matte'
-    $installArchive = Join-Path $repo "work\clean-icons-matte\CleanIcons-$($release.version)-Matte.zip"
-    & $Python (Join-Path $PSScriptRoot 'matte-clean-icons.py') $archiveFile.FullName $installArchive
+    & $Python (Join-Path $iconMaker 'src\tool_soft\matte-clean-icons.py') $archiveFile.FullName --flavor $Flavor
     if ($LASTEXITCODE -ne 0) { throw "Failed to prepare $variant." }
 }
 
-$archive = [IO.Compression.ZipFile]::OpenRead($installArchive)
-try {
-    $entries = @{}
-    foreach ($entry in $archive.Entries) {
-        if ($entry.FullName -ceq 'ICONS/') { continue }
-        if ($entry.FullName -notmatch '^ICONS/([^/\\]+\.tga)$' -or $entry.Length -le 0 -or
-            $entry.Name.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $entries.ContainsKey($entry.Name)) {
-            throw "Unexpected or duplicate icon entry: $($entry.FullName)"
-        }
-        $entries.Add($entry.Name, $entry)
+$backupRoot = Join-Path $repo ('.local-backups\' + [DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff') + '-clean-icons')
+foreach ($profile in $profiles) {
+    $installArchive = $archiveFile.FullName
+    if ($Matte) {
+        $installArchive = Join-Path $iconMaker "artifect\tool_soft\$($profile.Flavor)\CleanIcons-$($release.version)-Matte.zip"
     }
-    if ($entries.Count -ne $release.textureCount -or $entries.Count -eq 0) { throw 'Unexpected texture count.' }
+    $archive = [IO.Compression.ZipFile]::OpenRead($installArchive)
+    try {
+        $entries = @{}
+        foreach ($entry in $archive.Entries) {
+            if ($entry.FullName -ceq 'ICONS/') { continue }
+            if ($entry.FullName -notmatch '^ICONS/([^/\\]+\.tga)$' -or $entry.Length -le 0 -or
+                $entry.Name.IndexOfAny([IO.Path]::GetInvalidFileNameChars()) -ge 0 -or $entries.ContainsKey($entry.Name)) {
+                throw "Unexpected or duplicate icon entry: $($entry.FullName)"
+            }
+            $entries.Add($entry.Name, $entry)
+        }
+        if ($entries.Count -ne $release.textureCount -or $entries.Count -eq 0) { throw 'Unexpected texture count.' }
 
-    $backupRoot = Join-Path $repo ('.local-backups\' + [DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff') + '-clean-icons')
-    foreach ($profile in $profiles) {
         $target = $profile.IconsPath
         if (Test-IconDirectory $target $entries -VerifyContent) {
             Write-Output "$variant already verified ($($profile.Flavor)): $target"
@@ -120,5 +123,5 @@ try {
         } finally {
             if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse }
         }
-    }
-} finally { $archive.Dispose() }
+    } finally { $archive.Dispose() }
+}

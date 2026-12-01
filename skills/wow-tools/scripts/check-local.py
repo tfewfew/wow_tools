@@ -22,6 +22,7 @@ def main():
         raise SystemExit('Lua 5.1 is required. Select an existing lupa.lua51 installation with --lua-module-root.') from error
 
     python_files = list((repo / 'tools/wowAuto/character-create').glob('*.py'))
+    python_files += list((repo / 'tools/IconMaker/src').rglob('*.py'))
     python_files += list((repo / 'skills/questecho-audio/scripts').glob('*.py'))
     python_files += list(Path(__file__).parent.glob('*.py'))
     python_files += list((repo / 'addon_fix/scripts').glob('*.py'))
