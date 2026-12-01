@@ -14,6 +14,21 @@ description: 维护titan时光服、forerver无限服的独立wow_tools插件合
 - 持锁会话覆盖正式目录的检查、修改、验证、提交推送、主干合并及部署，期间可以用其他工具调用完成这些操作。读取其他任务的数据通常无需锁。退出前用 `write_stdin` 向持锁 session_id 发送 `release\n`，确认 released。进程退出后操作系统自动释放句柄，锁文件留存供后续复用，判断依据为句柄竞争结果。
 - 完成后恢复正式目录 main，核对远端 main 一致并保护用户已有改动。失败时保留任务分支、提交及必要的 clone，修复后继续发布。
 
+## Git 调用与发布
+
+- 通过 PowerShell 逐条调用 Git 并读取退出码。正式工作区使用 `git -C C:\code\wow_tools <操作>`，独立 clone 使用 `git -C '<clone 路径>' <操作>`。传递引用范围、格式串和路径时明确引用边界。PowerShell 中用 `${变量}` 拼接紧随冒号的变量值，用参数数组传递脚本生成的 Git 参数。
+- 独立 clone 后先运行下方的 `PrepareClone` 命令，将示例路径替换为实际路径。脚本核对 origin 的读写地址和 Git 的作者、提交者身份，必要时从正式目录读取身份，仅写入 clone 本地缺失的配置。可用 `-IdentitySource` 指定同一仓库的另一份已配置副本。
+- 下方命令从正式目录加载脚本，默认操作该目录。为独立 clone 执行远端操作时传入 `-Workspace '<clone 路径>'`。脚本对 SSH 或 HTTPS 的主机解析错误最多尝试三次，认证错误和非快进拒绝直接返回 Git 的退出码。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\code\wow_tools\skills\wow-tools\scripts\git-maintenance.ps1 -Action PrepareClone -Workspace 'C:\path\to\temporary-clone'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\code\wow_tools\skills\wow-tools\scripts\git-maintenance.ps1 -Action Fetch
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\code\wow_tools\skills\wow-tools\scripts\git-maintenance.ps1 -Action Push -Branch codex/example
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\code\wow_tools\skills\wow-tools\scripts\git-maintenance.ps1 -Action ReadMain
+```
+
+- 需要走 PR 时先确认当前终端可解析 `gh`，使用 `gh pr <操作> --repo tfewfew/wow_tools`。终端缺少 `gh` 且仓库允许直接更新 main 时，沿用本地合并路径。先推送临时分支，获取最新远端 main，合入并验证后运行 `-Action Push -Branch main`，用 `-Action ReadMain` 核对远端提交。遇到非快进拒绝，先获取并合入最新远端 main，再验证和推送。
+
 ## 本地测试范围
 
 本地测试仅包含语法、语义和接口兼容性检查。语义检查覆盖编译、类型与名称绑定、调用签名、依赖文件和加载顺序。两服分别检查各自的 TOC、原生 API 和运行库接口。功能流程、状态机时序、界面交互、OCR 识别效果、音频命中效果及配置迁移流程由用户验证。
