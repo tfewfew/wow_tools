@@ -13,12 +13,16 @@
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
 | prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-30 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
+| lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/9661950) | 2.0.0 | Forever 发布包 9661950，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-01 | LU-01、LU-02 | 官方发布包与本机安装逐文件一致。原版下线恢复 SoftTargetInteract，Plater 会保存写回的旧值。核对 Forever 1.60.1.71139 原生 Controls.lua 及本机勾选前后记录 |
 
 ## 客户端资源包
 
 - **Clean Icons – Mechagnome Edition**。当前版本 `12.1.5.70688-V5-1`，2026-11-29 安装到 `_forever_\Interface\ICONS`。上游发布说明明确加入 Forever `1.60.1` 图标，已核对本机客户端 `1.60.1.71139` 和安装的 33,412 张 TGA 图标，游戏内显示待重启核对。[上游发布包](https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases/tag/12.1.5.70688-V5-1) · [锁定版本与 SHA-256](../../skills/wow-tools/scripts/clean-icons-release.json) · [安装与更新](../../README.md#第三方图标资源)
 
 ## 当前本地适配
+
+- LU-01 从 Lueur 2.0.0 收编光效、预览、命令及设置。宿主加载开关控制运行时初始化，内嵌媒体和宿主 LDB/DBIcon 可用时复用。账号 LueurDB 和角色 LueurCharDB 分别迁移到 wowDetectorDB.lueur.db 与 wowToolsCharacterSettings.lueur.db。验证部署和迁移后归档独立插件。
+- LU-02 游戏原生设置管理交互键开关。Lueur 只读取 SoftTargetInteract 供状态输出，迁移后清除旧备份中的此字段。登录和进世界应用、关闭和下线恢复均只写光效使用的其他受管变量。原生规则依据为 Gethe/wow-ui-source forever 的 d9c22e32cb240afb82bb2ecefbb78ef935333f59。
 
 - 角色数据现为 wow_tools「信息展示」内置页。内置边框素材经用户确认授权采用 !Pig 11.30 / 11.401，SHA-256 为 `92bfa33d4a513c418aabce644ffa846f085d804a00834430aecce9f1efaf93c4`。
 
