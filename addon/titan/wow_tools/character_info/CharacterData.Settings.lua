@@ -135,7 +135,7 @@ local function ItemRows(rows, role, selectedSource)
     return table.concat(snapshots, "  ·  ")
 end
 
-local function GlobalItemRows(rows, db, selectedSource)
+local function GlobalItemRows(rows, db, selectedSource, excludeBound)
     local keys, nameCounts = module.CharacterKeys(true), {}
     for _, key in ipairs(keys) do
         local name = db.characters[key].name or key
@@ -152,7 +152,7 @@ local function GlobalItemRows(rows, db, selectedSource)
             local snapshot = module.GetItems(role, source)
             for _, item in ipairs(snapshot and snapshot.items or {}) do
                 local count = item.count or 1
-                if count > 0 then
+                if count > 0 and (not excludeBound or item.bound ~= true) then
                     local total = items[item.id]
                     if not total then
                         total = {count=0, sources={}}
@@ -709,8 +709,9 @@ function module.BuildCharacterView(host)
         local filtered = {}
         local globalItems = columns == globalItemColumns
         local itemPage = columns == itemColumns or globalItems
+        local usableOnly = itemPage and state.usable
         local playerClass, playerClassFile
-        if itemPage and state.usable and UnitClass then playerClass, playerClassFile = UnitClass("player") end
+        if usableOnly and UnitClass then playerClass, playerClassFile = UnitClass("player") end
         for index, row in ipairs(rows) do
             local matches = query == "" or row.id and tostring(row.id) == query
             if not matches then
@@ -721,10 +722,11 @@ function module.BuildCharacterView(host)
             if matches and (not itemPage or ((state.category == "" or row.values[2] == state.category)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (globalItems or state.itemSource == "" or row.source == state.itemSource))) then
-                if itemPage and state.usable and row.usable == nil then
-                    row.usable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerClass, playerClassFile)
+                if usableOnly and row.usable == nil then
+                    row.usable = row.detail.bound ~= true
+                        and module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerClass, playerClassFile)
                 end
-                if not itemPage or not state.usable or row.usable then
+                if not usableOnly or row.usable then
                     row.index = index
                     filtered[#filtered + 1] = row
                 end
@@ -906,7 +908,7 @@ function module.BuildCharacterView(host)
             local detail = trail[#trail]
             if type(detail) == "function" then detail(rows) else AddDetails(rows, detail) end
         elseif globalItems then
-            GlobalItemRows(rows, db, state.itemSource)
+            GlobalItemRows(rows, db, state.itemSource, state.usable)
         elseif itemPage then
             if role or shared then state.note = ItemRows(rows, role, shared and "战团银行" or state.source) end
         else
