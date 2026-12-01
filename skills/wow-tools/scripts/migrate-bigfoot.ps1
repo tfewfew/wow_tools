@@ -161,3 +161,11 @@ function Merge-WowRaynnaBestiarySettings([string]$SavedPath, [string]$BackupPath
         @{File='RaynnaBestiary.lua'; Global='RaynnaBestiaryDB'; Key='db'}
     ) 'wowToolsCharacterSettings'
 }
+
+function Merge-WowLueurSettings([string]$SavedPath, [string]$BackupPath, [switch]$Character) {
+    $legacyGlobal = if ($Character) { 'LueurCharDB' } else { 'LueurDB' }
+    $hostGlobal = if ($Character) { 'wowToolsCharacterSettings' } else { 'wowDetectorDB' }
+    return Merge-WowAddonSettingsGroup $SavedPath $BackupPath 'lueur' @(
+        @{File='Lueur.lua'; Global=$legacyGlobal; Key='db'}
+    ) $hostGlobal
+}
