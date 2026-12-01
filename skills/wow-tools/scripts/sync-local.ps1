@@ -39,11 +39,6 @@ foreach ($profile in $profiles) {
     if (-not (Select-String -LiteralPath $toc -Pattern "^## Interface:\s*$($profile.Interface)\s*$" -Quiet)) {
         throw "Source TOC does not match $($profile.Flavor) interface $($profile.Interface)."
     }
-    if ($profile.Flavor -eq 'forerver' -and (Test-Path -LiteralPath (Join-Path $profile.AddOns 'Lueur') -PathType Container)) {
-        $running = Get-Process -Name ([IO.Path]::GetFileNameWithoutExtension($clientExe)) -ErrorAction SilentlyContinue |
-            Where-Object { $_.Path -eq $clientExe }
-        if ($running) { throw 'Exit the Forever client before migrating Lueur settings.' }
-    }
 }
 $desktop = [Environment]::GetFolderPath('Desktop')
 $backup = Join-Path $repo ('.local-backups\' + [DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff'))
