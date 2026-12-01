@@ -1745,7 +1745,7 @@ do
             "Portrait settings lack the general/style submenus")
         assert(portraitPanel.scroll.scrollRectUpdated, "Portrait scroll-child geometry was not refreshed")
         local style = WoWTools.foreverFaces.style
-        assert(style.Config() == wowDetectorDB.foreverFaces.db.style and not style.Config().pixelEnabled,
+        assert(style.Config() == wowDetectorDB.foreverFaces.db.style,
             "Portrait style defaults or persistence binding failed")
         local stylePanel = WoWTools.foreverFaces.BuildStyleSettings(portraitPanel.content)
         stylePanel:Refresh()
@@ -1753,16 +1753,12 @@ do
             local control = assert(stylePanel.controls[option.key], "Missing portrait style control " .. option.key)
             assert(option.help and control:GetScript("OnEnter") and control:GetScript("OnLeave"),
                 "Missing portrait tooltip binding on control " .. option.key)
-            assert(control:IsEnabled() == not option.unavailable,
-                "Portrait option availability binding failed " .. option.key)
             if option.minimum then
                 assert(control:GetScript("OnTextChanged") and control:GetScript("OnEditFocusGained")
                     and control:GetScript("OnEditFocusLost") and control:GetScript("OnEscapePressed"),
                     "Portrait numeric control lacks editing/save bindings " .. option.key)
                 assert(control.apply:GetScript("OnClick") and control.apply:GetScript("OnEnter"),
                     "Portrait apply button lacks save/tooltip bindings " .. option.key)
-                assert(control.apply:IsEnabled() == not option.unavailable,
-                    "Unavailable snapshot parameters must disable their apply button " .. option.key)
             end
         end
         local modelContract = {
@@ -1782,16 +1778,17 @@ do
             SetAnimation = function(_, animation) assert(animation == 0, "Portrait idle animation binding failed") end,
         }
         local savedStyle = wowDetectorDB.foreverFaces.db.style
-        local enabled, unavailable = WoWTools.foreverFaces.SetStyle("pixelEnabled", true)
-        assert(enabled == false and unavailable == style.Status() and not style.Config().pixelEnabled,
-            "Portrait snapshot setter must reject the retired implementation")
-        wowDetectorDB.foreverFaces.db.style = {pixelEnabled=true, resolution=48}
-        assert(not style.Config().pixelEnabled and style.Config().resolution == 48,
-            "Previously enabled snapshots must normalize to the unavailable state")
-        WoWTools.foreverFaces.SetStyle("resolution", 48)
-        WoWTools.foreverFaces.SetStyle("fps", 12)
+        wowDetectorDB.foreverFaces.db.style = {pixelEnabled=true, resolution=48, fps=12, filter="LINEAR", displayID=123}
+        local migratedStyle = style.Config()
+        for _, key in ipairs({"pixelEnabled", "resolution", "fps", "filter"}) do
+            assert(migratedStyle[key] == nil and stylePanel.controls[key] == nil,
+                "Retired snapshot settings must not be exposed or saved " .. key)
+        end
+        assert(migratedStyle.displayID == 123, "Snapshot cleanup must preserve model settings")
+        WoWTools.foreverFaces.SetStyle("displayID", 456)
+        WoWTools.foreverFaces.SetStyle("fileID", 789)
         assert(style.Config() == wowDetectorDB.foreverFaces.db.style
-            and style.Config().resolution == 48 and style.Config().fps == 12,
+            and style.Config().displayID == 456 and style.Config().fileID == 789,
             "Portrait style setters failed to retain saved values across notifications")
         for _, source in ipairs({"unit", "display", "file"}) do
             wowDetectorDB.foreverFaces.db.style = {source=source, displayID=123, fileID=456, animation="idle"}

@@ -75,9 +75,6 @@ ns.Localization.Add("en", [==[
         "show": {
             "help": "show or hide the item window (also just /prr)"
         },
-        "minimap": {
-            "help": "show or hide the minimap button"
-        },
         "options": {
             "help": "the addon settings"
         },
@@ -105,12 +102,6 @@ ns.Localization.Add("en", [==[
         "favorites": "Favorites",
         "tab_recipes": "Recipes",
         "slot_clear": "Right click: clear the slot"
-    },
-    "minimap": {
-        "click": "Click: the item window",
-        "drag": "Drag: move the button",
-        "no_library": "LibDBIcon is not loaded, no minimap button",
-        "right_click": "Right click: settings"
     },
     "link": {
         "title": "Wowhead link",
@@ -155,7 +146,6 @@ ns.Localization.Add("en", [==[
             "recipe": "Selected Recipe",
             "opening": "Opening Items",
             "links": "Wowhead Links",
-            "minimap": "Minimap",
             "loot_window": "Loot Window",
             "language": "Addon Language"
         },
@@ -291,10 +281,6 @@ ns.Localization.Add("en", [==[
         "auction_cut": {
             "name": "Auction House cut",
             "description": "What the Auction House keeps of a sale: 5% on your faction's, 15% on a neutral one (Booty Bay, Gadgetzan, Everlook). Profit in the planner is counted without it."
-        },
-        "minimap": {
-            "name": "Minimap button",
-            "description": "Left-click: the item window. Right-click: these settings."
         },
         "loot_glow": {
             "name": "Highlight favorite items",

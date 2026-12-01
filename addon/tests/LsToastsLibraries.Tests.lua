@@ -45,7 +45,7 @@ assert(gui.WidgetRegistry.LSM30_Sound,"Toast sound widget missing")
 assert(namespace.LibEditMode.AddFrame and namespace.LibEditMode.SettingType.ColorPicker,
     "Real edit-mode dependency did not initialize")
 print("PASS: " .. flavor .. " embedded SharedMedia, font/sound/item widgets and LibEditMode interfaces.")
-do
+if flavor == "titan" then
     local directory = root .. "/addon/" .. flavor .. "/wow_tools/forever_faces/Libs/"
     Minimap = CreateFrame("Frame")
     dofile(directory .. "LibDataBroker-1.1/LibDataBroker-1.1.lua")

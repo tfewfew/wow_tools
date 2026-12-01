@@ -505,7 +505,7 @@ function ns.BuildSettings(parent)
 	ns.settingsPanel = panel
 	panel.selectedTab = "general"
 	panel.submenus = {}
-	for index, tab in ipairs({ {"general", "常规"}, {"style", "像素风调试"} }) do
+	for index, tab in ipairs({ {"general", "常规"}, {"style", "模型调试"} }) do
 		local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
 		button:SetPoint("TOPLEFT", 8 + (index - 1) * 142, -8)
 		button:SetSize(134, 26)

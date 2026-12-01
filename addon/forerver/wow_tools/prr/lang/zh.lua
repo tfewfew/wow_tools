@@ -75,9 +75,6 @@ ns.Localization.Add("zh", [==[
         "show": {
             "help": "显示或隐藏物品窗口（也可以只输入 /prr）"
         },
-        "minimap": {
-            "help": "显示或隐藏微缩地图按钮"
-        },
         "options": {
             "help": "插件设置"
         },
@@ -105,12 +102,6 @@ ns.Localization.Add("zh", [==[
         "favorites": "收藏",
         "tab_recipes": "配方",
         "slot_clear": "右键点击：清空栏位"
-    },
-    "minimap": {
-        "click": "点击：物品窗口",
-        "drag": "拖动：移动按钮",
-        "no_library": "LibDBIcon 未加载，没有微缩地图按钮",
-        "right_click": "右键点击：设置"
     },
     "link": {
         "title": "Wowhead 链接",
@@ -155,7 +146,6 @@ ns.Localization.Add("zh", [==[
             "recipe": "所选配方",
             "opening": "打开物品",
             "links": "Wowhead 链接",
-            "minimap": "小地图",
             "loot_window": "拾取窗口",
             "language": "插件语言"
         },
@@ -291,10 +281,6 @@ ns.Localization.Add("zh", [==[
         "auction_cut": {
             "name": "拍卖行手续费",
             "description": "拍卖行从售出中扣除的比例：本阵营 5%，中立拍卖行 15%（藏宝海湾、加基森、永望镇）。规划器的利润已扣除它。"
-        },
-        "minimap": {
-            "name": "小地图按钮",
-            "description": "左键：物品窗口。右键：这些设置。"
         },
         "loot_glow": {
             "name": "高亮收藏物品",

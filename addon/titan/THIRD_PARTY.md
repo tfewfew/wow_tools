@@ -7,8 +7,8 @@
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-12-01 官方最新正式包仍为 3.80.2.276，采用的聊天原文件指纹一致 |
-| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-11-30 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
-| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定 |
+| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
+| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定，清除停用的像素化快照设置 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-16 官方最新正式版仍为 v1.3.1，tag 指向已采用完整 commit；宿主与本服接口适配继续适用 |
 
@@ -23,7 +23,7 @@
 - LS-06 减少拾取通知的同步开销。两服 TOC 加载的 `systems/forever/loot_item.lua` 先查合并目标，再检查物品过滤和可用数据，通过后才取弹窗。`core/toast.lua` 登录后分次预建最多四个可复用弹窗。`core/components/tooltip.lua` 核对完整链接后复用背包格位，格位失效时重新定位，未命中缓存在 `BAG_UPDATE_DELAYED` 清除。继续使用本服的背包范围、原生锚点与装备比较。 120105.08 接入掷骰事件后继续在分配弹窗前完成过滤，普通拾取沿用完整链接合并。
 
 - FF-01 接入时光服独立的命名空间、TOC、统一设置、加载开关、账号配置、LDB/DBIcon 和原生单位头像挂接。使用本服 SetUnit(unit, blend)，等级圆环沿用本服原生处理。部署直接迁移 ForeverFacesDB 并归档独立插件目录。
-- FF-02 增加“3D头像 → 像素风调试”，配置保存到 wowDetectorDB.foreverFaces.db.style。模型来源、DisplayID/FileID、动画和 MipMap 支持即时应用，战斗中结构调整延后到脱战。2026-11-16 根据游戏内暴雪专用功能拦截撤下离屏快照调用链，像素化开关与采样参数显示为不可用并说明原因，已保存开启值归为关闭，采样参数保留。页面显示模型状态与 ID，单列安装更新及加载开关的 Reload 要求。公开接口缺少强制 LOD，低模使用客户端已有模型 ID。
+- FF-02 在“3D头像 → 模型调试”配置模型来源、DisplayID/FileID、动画和 MipMap，保存到 wowDetectorDB.foreverFaces.db.style。手动修改即时应用，战斗中的结构调整在脱战后应用。页面显示模型状态与 ID，低模可填写客户端已有模型 ID。
   2026-11-16 修复提示直接挂接到各输入控件与按钮，布局后刷新原生滚动子区域。数值草稿在刷新时保留，回车、应用和焦点离开保存，Esc 恢复已保存值，重置清理草稿。
 - FF-03 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 7014c309a25338905c41dc3799a93f9719ebb533 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   按本服原生 UnitFrame_Update 与 UnitFramePortrait_Update 核对受保护目标链框体和头像纹理。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
@@ -70,3 +70,11 @@
 - 时光服本机保留的大脚组件由 `3.80.2.275` / `3.80.2.275-fix` 对照升级到 `3.80.2.276`。已核对官方 manifest、两份增量和完整发布包指纹。更新 BigFoot 版本记录、`!!!Libs` 的 LibActionButton-1.0（154）和 LibButtonGlow-1.0（8）、HunterAssist、BGLite 2.4.4 的图标映射，以及 SpellActivationOverlay 2.8.9。保留后者原有的自定义事件诊断，新增其 TOC 声明的 `components/auracontainer.lua`，此文件在两份旧发布包中均不存在。AtlasLootMY 使用独立较新版本，MeetingHorn 已是 4.2.7 的独立版，沿用各自来源。其余保留组件与发布包业务源码一致，更新清单仅写入核对过的文件。[发布包](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.276) · [文件清单及指纹](../../skills/wow-tools/scripts/bigfoot-titan-release.json) · [部署脚本](../../skills/wow-tools/scripts/sync-bigfoot-titan.ps1)
 - 大脚 `MBB.lua` 停止扫描、收纳及重新挂接其他小地图按钮，原图标左键打开大脚设置，右键保留原菜单。PIG 11.409 在时光服调用旧拾取接口，只有新版拾取事件分支才读取 `EncounterLootDropRollState`。修正后正常登录入口可继续初始化已启用的背包整合与地图收纳，PIG 将 `LibDBIcon10_MBB` 留在小地图上。[时光服补丁映射](../../addon_fix/titan/mapping.json)
 - Clean Icons 官方最新仍为 `12.1.5.70688-V5-1`，发布资产 SHA-256 与锁定版本一致，两服沿用已核对的客户端资源。[资源版本](../../skills/wow-tools/scripts/clean-icons-release.json)
+
+## 2026-12-01 当前版本补丁清理
+
+- 两服以前的 PIG 全角色物品和制皮冷却补丁已在 `2bbb34b` 退出映射，角色数据已迁到 wow_tools「信息展示」。本次从各服删除 9 个遗留补丁变体，采用 11.409 的各服其他 PIG 修复继续适用。
+- ls_Toasts 120105.08 的英文和简繁中文逐文件与官方 ZIP 核对，除 BOM 外一致。`Bootstrap.lua` 的来源 commit 与正式 tag 对齐。背包悬停及拾取性能改动仍由本仓库维护。
+- Forever 3D Portraits v1.0.11 继续使用上游模型加载和显示处理。两个客户端已停用的离屏快照入口由 `Style.lua` 清除旧字段，其余模型调试参数继续使用。官方发布包不包含本地模型调试页。
+- Accountant Classic v2.12.32 的原始 `Core/Core.lua` 仍挂接 CursorHasItem。Questie 12.16.0 的原版 `EventHandler.lua` 仍在技能事件刷新。PIG 11.409 和大脚 3.80.2.276 的拾取接口及小地图收纳按现有补丁继续维护。
+- 大脚聊天仍需宿主配置、频道和聊天 API 接入。Better Vendor UI 1.3.4 的上游发布包仍无已学配方标记和简体中文设置。PetXPBarPlus 1.3.1 的官方包仍使用独立插件设置和通用客户端判断，保留本服接口适配。Clean Icons 官方版本与 SHA-256 均和锁定值一致。

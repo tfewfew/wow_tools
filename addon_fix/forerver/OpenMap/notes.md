@@ -4,7 +4,7 @@
 
 `Map/Stitch.lua` 与 v0.8.14 原始基线哈希一致，继续应用 `texture-fade-steps`，以逐帧更新缩小地图时的瓦片淡入。
 
-`release-0.8.15` 记录本机 v0.8.14 打包副本的升级差异。以 v0.8.14 上游提交 `216ca6e0babc5f8f2f7c52e23f9457d7ef4b8c0a` 进行三方合并，保留 `Map/Nav.lua` 的副本和战场中文搜索名，以及 TOC 的 `NameCN.lua` 加载声明。`Map/WorldMap.lua` 与 `Map/Nav.lua` 的发布版变化随 `remember-reopen-zoom` 的 v0.8.14 变体合入。可用 `addon_fix/repair.ps1 -Flavor forerver -Plugin OpenMap` 对匹配指纹的副本一次应用。
+2026-12-01 在已安装 v0.8.15 上复核 TOC、`Map/Combat.lua` 和标题栏搜索框层级。官方 v0.8.15 已提供战斗中的地图图标点击处理及搜索框层级修正，自 v0.8.15 起停用 v0.8.14 打包副本的一次性升级补丁及配套缩放变体。已安装副本的 `NameCN.lua` 加载和 `Map/Nav.lua` 的副本及战场中文搜索名沿用现有实现。历史升级差异见 [7fad0f5](https://github.com/tfewfew/wow_tools/commit/7fad0f5)。
 
 `questie-map-refresh` 移植 PR #529 最终版的游戏运行代码。采用提交 `8207e9d9fe4432e3adb5d550ebe687871eaca9e4` 和 `ae28ba14cae983cf1a7c4757a9687083544fa072`，补丁输出与后者的 `Map/Extras.lua` 指纹一致。地图刷新超过 8 毫秒后，OpenMap 补绘的邻区视野外图标会排队，并以约 3 毫秒的单帧预算继续放置。视野内图标仍立即放置，Questie 自己的全量图标扫描沿用原逻辑。[PR #529](https://github.com/openmap-world/openmap/pull/529)
 

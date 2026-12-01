@@ -65,9 +65,6 @@ ns.Localization.Add("de", [==[
         "show": {
             "help": "das Gegenstandsfenster zeigen oder verbergen (auch einfach /prr)"
         },
-        "minimap": {
-            "help": "den Minimap-Button zeigen oder verbergen"
-        },
         "options": {
             "help": "die Einstellungen des Addons"
         },
@@ -95,12 +92,6 @@ ns.Localization.Add("de", [==[
         "favorites": "Favoriten",
         "tab_recipes": "Rezepte",
         "slot_clear": "Rechtsklick: Feld leeren"
-    },
-    "minimap": {
-        "click": "Klick: das Gegenstandsfenster",
-        "drag": "Ziehen: den Button verschieben",
-        "no_library": "LibDBIcon ist nicht geladen, kein Minimap-Button",
-        "right_click": "Rechtsklick: Einstellungen"
     },
     "link": {
         "title": "Wowhead-Link",
@@ -145,7 +136,6 @@ ns.Localization.Add("de", [==[
             "recipe": "Gewähltes Rezept",
             "opening": "Gegenstände öffnen",
             "links": "Wowhead-Links",
-            "minimap": "Minikarte",
             "loot_window": "Beutefenster",
             "language": "Sprache des Addons"
         },
@@ -281,10 +271,6 @@ ns.Localization.Add("de", [==[
         "auction_cut": {
             "name": "Gebühr des Auktionshauses",
             "description": "Was das Auktionshaus von einem Verkauf behält: 5 % im Haus deiner Fraktion, 15 % im neutralen (Beutebucht, Gadgetzan, Ewige Warte). Der Gewinn im Planer wird ohne sie gerechnet."
-        },
-        "minimap": {
-            "name": "Minikartenknopf",
-            "description": "Linksklick: das Gegenstandsfenster. Rechtsklick: diese Einstellungen."
         },
         "loot_glow": {
             "name": "Favoriten hervorheben",

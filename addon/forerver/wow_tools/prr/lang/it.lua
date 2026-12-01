@@ -65,9 +65,6 @@ ns.Localization.Add("it", [==[
         "show": {
             "help": "mostrare o nascondere la finestra dell'oggetto (anche solo /prr)"
         },
-        "minimap": {
-            "help": "mostrare o nascondere il pulsante della minimappa"
-        },
         "options": {
             "help": "le impostazioni dell'addon"
         },
@@ -95,12 +92,6 @@ ns.Localization.Add("it", [==[
         "favorites": "Preferiti",
         "tab_recipes": "Ricette",
         "slot_clear": "Clic destro: svuota lo spazio"
-    },
-    "minimap": {
-        "click": "Clic: la finestra dell'oggetto",
-        "drag": "Trascina: sposta il pulsante",
-        "no_library": "LibDBIcon non è caricata, nessun pulsante sulla minimappa",
-        "right_click": "Clic destro: impostazioni"
     },
     "link": {
         "title": "Link di Wowhead",
@@ -145,7 +136,6 @@ ns.Localization.Add("it", [==[
             "recipe": "Ricetta scelta",
             "opening": "Aprire oggetti",
             "links": "Link Wowhead",
-            "minimap": "Minimappa",
             "loot_window": "Finestra bottino",
             "language": "Lingua dell'addon"
         },
@@ -281,10 +271,6 @@ ns.Localization.Add("it", [==[
         "auction_cut": {
             "name": "Commissione della casa d'aste",
             "description": "Quanto la casa d'aste trattiene da una vendita: 5% in quella della tua fazione, 15% in una neutrale (Baia del Bottino, Gadgetzan, Lungavista). Il profitto del pianificatore è calcolato senza."
-        },
-        "minimap": {
-            "name": "Pulsante della minimappa",
-            "description": "Clic sinistro: la finestra oggetto. Clic destro: queste impostazioni."
         },
         "loot_glow": {
             "name": "Evidenzia i preferiti",

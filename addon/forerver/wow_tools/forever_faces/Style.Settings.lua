@@ -23,13 +23,12 @@ function ns.BuildStyleSettings(parent)
         if color then label:SetTextColor(1, 0.78, 0.3) end
         return label
     end
-    Label("像素风调试", -16)
+    Label("模型调试", -16)
     Label("本页参数保存后即时应用，战斗中的模型结构调整在脱战后应用。", -46)
     Label("需要 Reload 的项目", -82, true)
     Label("安装本次更新后需 /reload。插件列表的加载开关需 Reload。", -108)
-    Label("模型与采样说明", -148, true)
-    Label("低模可填写客户端已有的 DisplayID 或 FileID。\n当前离屏快照实现触发客户端受保护操作，像素化已停用。", -174)
-    local y = -234
+    Label("低模可填写客户端已有的 DisplayID 或 FileID。", -148)
+    local y = -186
     for _, option in ipairs(ns.style.options) do
         local row = CreateFrame("Frame", nil, panel)
         row:SetPoint("TOPLEFT", 16, y)
@@ -40,7 +39,7 @@ function ns.BuildStyleSettings(parent)
         label:SetJustifyH("LEFT")
         label:SetText(option.label)
         row:EnableMouse(true)
-        local help = option.unavailable and (ns.style.Status() .. "\n" .. option.help) or option.help
+        local help = option.help
         Tooltip(row, option.label, help)
         local control
         if option.choices then
@@ -92,7 +91,6 @@ function ns.BuildStyleSettings(parent)
             end)
             save:SetScript("OnClick", Apply)
             Tooltip(save, "应用" .. option.label, help)
-            save:SetEnabled(not option.unavailable)
             control.apply = save
         else
             control = CreateFrame("CheckButton", nil, row, "UICheckButtonTemplate")
@@ -100,7 +98,6 @@ function ns.BuildStyleSettings(parent)
             control:SetSize(28, 28)
             control:SetScript("OnClick", function(self) ns.SetStyle(option.key, self:GetChecked() and true or false) end)
         end
-        control:SetEnabled(not option.unavailable)
         Tooltip(control, option.label, help)
         panel.controls[option.key] = control
         y = y - 40
@@ -124,7 +121,7 @@ function ns.BuildStyleSettings(parent)
         end
         ns.Set("style", {})
     end)
-    Tooltip(reset, "恢复调试默认值", "清除本页编辑草稿并恢复像素风调试的默认参数。")
+    Tooltip(reset, "恢复调试默认值", "清除本页编辑草稿并恢复模型调试的默认参数。")
     panel.status = Label("", y - 58)
     panel:SetHeight(-y + 190)
     local function UpdateStatus()

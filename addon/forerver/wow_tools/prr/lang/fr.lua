@@ -65,9 +65,6 @@ ns.Localization.Add("fr", [==[
         "show": {
             "help": "afficher ou masquer la fenêtre d'objet (aussi simplement /prr)"
         },
-        "minimap": {
-            "help": "afficher ou masquer le bouton de la minicarte"
-        },
         "options": {
             "help": "les paramètres de l'addon"
         },
@@ -95,12 +92,6 @@ ns.Localization.Add("fr", [==[
         "favorites": "Favoris",
         "tab_recipes": "Recettes",
         "slot_clear": "Clic droit : vider l'emplacement"
-    },
-    "minimap": {
-        "click": "Clic : la fenêtre d'objet",
-        "drag": "Glisser : déplacer le bouton",
-        "no_library": "LibDBIcon n'est pas chargée, pas de bouton de minicarte",
-        "right_click": "Clic droit : paramètres"
     },
     "link": {
         "title": "Lien Wowhead",
@@ -145,7 +136,6 @@ ns.Localization.Add("fr", [==[
             "recipe": "Recette choisie",
             "opening": "Ouvrir des objets",
             "links": "Liens Wowhead",
-            "minimap": "Minicarte",
             "loot_window": "Fenêtre de butin",
             "language": "Langue de l'addon"
         },
@@ -281,10 +271,6 @@ ns.Localization.Add("fr", [==[
         "auction_cut": {
             "name": "Commission de l'hôtel des ventes",
             "description": "Ce que l'hôtel des ventes garde d'une vente : 5 % pour votre faction, 15 % pour un neutre (Baie-du-Butin, Gadgetzan, Long-guet). Le profit du planificateur est compté sans elle."
-        },
-        "minimap": {
-            "name": "Bouton de la minicarte",
-            "description": "Clic gauche : la fenêtre d'objet. Clic droit : ces réglages."
         },
         "loot_glow": {
             "name": "Mettre en valeur les favoris",

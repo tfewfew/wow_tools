@@ -8,11 +8,11 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.2（整合包） | 6b8e7466470cd2daf4c8c647eb8f97f141caafb6，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-12-01 官方最新正式包仍为 1.60.1.2，manifest commit、整包 MD5 和 SHA-256 及聊天原文件指纹一致 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 拾取及收藏弹窗点击在首个角色银行栏位开通后才调用原生打开背包 |
-| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定 |
+| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定，清除停用的像素化快照设置 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts/PetXPBarPlus](https://github.com/DustinChecketts/PetXPBarPlus) | 1.3.1 | 0c5da2aef6b2b56e307a77e37151fe4675be6c82 | 2026-11-16 | PX-01、PX-02 | 2026-11-17 官方最新正式版仍为 v1.3.1，tag 解析出的完整 commit 与当前基线一致，宿主与本服接口适配继续适用 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-11-27 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08 | 2026-11-27 正式包 9784268 的掉落索引和旧世掉落改为分批加载，保留中文、剥皮分栏、配方商人及原生提示框入口 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-11-30 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-01 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
 | lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/9661950) | 2.0.0 | Forever 发布包 9661950，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-01 | LU-01、LU-02 | 官方发布包与本机安装逐文件一致。原版下线恢复 SoftTargetInteract，Plater 会保存写回的旧值。核对 Forever 1.60.1.71139 原生 Controls.lua 及本机勾选前后记录 |
 
 ## 客户端资源包
@@ -38,11 +38,11 @@
 - FF-01 保留宿主接入。`forever_faces/Bootstrap.lua`、Core 与媒体路径使用 `WoWTools.foreverFaces`、宿主加载事件及 `wowDetectorDB.foreverFaces.db`。开关控制初始化，部署直接迁移 ForeverFacesDB 并归档独立目录。依据为 a98c774。
 - FF-02 保留单位头像重绘挂接。`forever_faces/Portraits.lua` 在 SetPortraitTexture 及原生 UnitFramePortrait_Update 安全后钩子中按 frame.portrait / frame.unit 重新绑定，覆盖职业头像及 EasyFrames 重绘。登录、进世界、目标/焦点和配置变化后合并补查，保留受限值、战斗创建与原头像回退。依据为 f38b061。
 - FF-03 保留统一设置卡片。`forever_faces/UI.lua` 将原控件嵌入共享 canvas，按宽度适配和滚动，语言切换重建，`/ff` 与三方插件页打开此页。依据为 cf97c5c。
-- FF-04 增加“3D头像 → 像素风调试”，配置保存到 wowDetectorDB.foreverFaces.db.style。模型来源、DisplayID/FileID、动画和 MipMap 支持即时应用，战斗中结构调整延后到脱战。2026-11-16 根据游戏内暴雪专用功能拦截撤下离屏快照调用链，像素化开关与采样参数显示为不可用并说明原因，已保存开启值归为关闭，采样参数保留。页面显示模型状态与 ID，单列安装更新及加载开关的 Reload 要求。公开接口缺少强制 LOD，低模使用客户端已有模型 ID。
+- FF-04 在“3D头像 → 模型调试”配置模型来源、DisplayID/FileID、动画和 MipMap，保存到 wowDetectorDB.foreverFaces.db.style。手动修改即时应用，战斗中的结构调整在脱战后应用。页面显示模型状态与 ID，低模可填写客户端已有模型 ID。
   2026-11-16 修复提示直接挂接到各输入控件与按钮，布局后刷新原生滚动子区域。数值草稿在刷新时保留，回车、应用和焦点离开保存，Esc 恢复已保存值，重置清理草稿。
 - FF-05 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 3d8abb1da73acd38e412e24fb3f99454a6392346 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   无限服本机快照记录 248 次同单位的纹理替换和重绑，抓取时尚未创建模型。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
-- FF-06 移除无限服收编版 `forever_faces/Minimap.lua` 及其 TOC 入口，连同常规页的小地图按钮开关和首次显隐迁移一并撤下。收编版不再注册 `LibDBIcon10_ForeverFaces`。
+- FF-06 收编版从统一设置及 `/ff` 打开。停用的小地图图标脚本及该模块原有的 LibDataBroker / LibDBIcon 副本已清理。部署在校验备份后归档旧文件。
 - BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。
@@ -78,7 +78,7 @@
 
 - PR-16 重新校准 2,523 条配方。用无限服 71037 的 SkillLineAbility 核对黄灰阈值，学习等级采用当前物品教学链、自动获得记录和近三个正式构建的 Efficient Games 实测，修正 95 条学习门槛和 27 条变色数据。原有橙黄同值 315 条中，56 条修正、217 条得到现有证据支持，42 条因证据不足沿用原值，逐项记录在 `RECIPE-SOURCES.json`。皮革鞣制架同时应用暴雪 11 月 6 日的熟练度热修。`RecipeIndex` 提供统一等级，显式用户修正保持优先。训练师提示按本服 `GetTrainerServiceSkillReq` 读取当前服务要求，数值不可用时沿用索引，颜色与括号共用 `SkillRange.Text`。
 
-- PR-17 移除 `prr/components/minimap_button.lua` 的加载与登录注册，撤下设置开关及 `/prr minimap`。收编版不再注册 `LibDBIcon10_PRR`，保留 `/prr`、制作规划和统一设置入口。
+- PR-17 收编版通过 `/prr`、制作规划和统一设置打开。已停用的小地图按钮脚本、设置、命令及其八套翻译均已清理。部署在校验备份后归档旧脚本。
 
 ## 已回退适配
 
@@ -114,3 +114,14 @@
 - ls_Toasts 120105.08 使用上游提交 `c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d`，发布包 SHA-256 为 `a82c792cd7b5cd393ce088230e4328747fd96745995c14bc5e056c5d8a249ea9`。两服原生 LootDocumentation 均声明 LOOT_ITEM_ROLL_WON 的物品链接、数量、掷骰类型和点数，按各服现有拾取入口接入。保留宿主设置、金币勿扰迁移、背包悬停及拾取性能适配。发布包的 LibSharedMedia 差异为注释，沿用宿主库。
 - PRR 1.8.0 发布包 9874805 的 SHA-256 和逐文件指纹见 SOURCE.json。核对原版 TOC、设置和语言声明，拍卖行扫描面板、采集提示开关、Auctionator 价格导入和价格清理接入宿主设置与账号数据。逐配方来源继续使用已核实的 387 个配方和 142 位训练师。上游独立的训练师名录记录专业可教阶级，用于地图和最近候选；两表使用各自的数据结构。
 - 1.8.0 的 events/items.lua 与 utilities/game_data.lua 吸收 PR-05 的新学配方即时记录，沿用一处实现并保留无限服的事件签名及已学标记。重新运行配方生成器，学习门槛与颜色数据的吸收清单仍为 95 条学习补值、89 条学习校准和 25 条阈值校准；保留其余学习路线、阵营地点、训练师提示、语言及修正优先级。新版 346 条不可学习标记未覆盖已有核实训练师的配方。
+
+## 2026-12-01 当前版本补丁清理
+
+- 两服以前的 PIG 全角色物品和制皮冷却补丁已在 `2bbb34b` 退出映射，角色数据已迁到 wow_tools「信息展示」。本次从各服删除 9 个遗留补丁变体，采用 11.409 的各服其他 PIG 修复继续适用。
+- ls_Toasts 120105.08 的英文和简繁中文逐文件与官方 ZIP 核对，除 BOM 外一致。`Bootstrap.lua` 的来源 commit 与正式 tag 对齐。背包悬停及拾取性能改动仍由本仓库维护。
+- Forever 3D Portraits v1.0.11 继续使用上游模型加载和显示处理。两个客户端已停用的离屏快照入口由 `Style.lua` 清除旧字段，其余模型调试参数继续使用。官方发布包不包含本地模型调试页。
+- OpenMap v0.8.15 的一次性升级已完成，退役旧版升级补丁和同批的 v0.8.14 缩放变体。逐帧瓦片淡入、缩放记忆及未合入 v0.8.15 的 PR #529 保留。另有 Questie 12.16.0 的职业面板、任务日志和侧栏、QuestieTrace 1.15.0 的只读扫描，其官方原版仍有分别对应的旧调用链。[OpenMap 核对记录](../../addon_fix/forerver/OpenMap/notes.md)
+- DungeonsForever 2.2.8、Explore 2.0.3、Prof 2.0.4、Spell 2.3.12 的原始文件仍保留需要限频的周期或事件扫描。Accountant Classic v2.30.08、PIG 11.409 和 Plater-v664-Forever 的原始基线仍需光标修理、银行标签或姓名板绑定适配。
+- PRR 1.8.0 发布包 9874805 的 `dataflows/recipe_index.lua` 已提供 `RecipeIndex.Get`。删除被上游同名定义覆盖的本地旧实现，保留原版查询入口。`events/items.lua` 和 `utilities/game_data.lua` 共用学习记录入口，生成表已剔除上游吸收的 95 条学习补值、89 条等级校准及 25 条变色阈值。逐配方教学资料、已学图标和原生训练师熟练度提示仍有独立用途。
+- Raynna 2.4.8 的 `LootSources.lua` 仍缺少本地独立剥皮和商人资料。Lueur 2.0.0 原版 `CVars.lua` 仍写入 SoftTargetInteract，保留由游戏原生设置管理此项的改动。
+- 大脚聊天、Better Vendor UI 1.3.4 和 PetXPBarPlus 1.3.1 的原版仍使用各自独立入口、账号配置和客户端处理，继续保留上述适配。Clean Icons 官方版本与 SHA-256 均和锁定值一致。

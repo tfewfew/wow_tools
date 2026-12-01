@@ -871,7 +871,7 @@ function ns.ReloadPortraitModels()
 end
 
 function ns.PortraitStyleStatus()
-	local lines = { ns.style.Status() }
+	local lines = {}
 	for texture, e in pairs(entries) do
 		if e.unit and texture:IsVisible() and ns.style.Applies(e.unit) then
 			local state = e.modelError
@@ -883,7 +883,7 @@ function ns.PortraitStyleStatus()
 			lines[#lines + 1] = string.format("%s  FileID %s / DisplayID %s\n%s", e.unit, tostring(id or "待加载"), tostring(display or "待加载"), state or (e.shown and "模型显示中" or "使用原生头像"))
 		end
 	end
-	return table.concat(lines, "\n")
+	return #lines > 0 and table.concat(lines, "\n") or "当前没有可见的调试头像。"
 end
 
 local function Same(a, b)

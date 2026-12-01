@@ -136,15 +136,6 @@
         "fixedEvidence": []
       },
       {
-        "id": "release-0.8.15",
-        "description": "将已安装的无限服 OpenMap v0.8.14 升级到 v0.8.15，保留打包副本的中文地名加载和搜索。",
-        "variants": [
-          "release-0.8.15/0.8.14-cn/manifest.json"
-        ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
-      },
-      {
         "id": "questie-map-refresh",
         "description": "移植 OpenMap PR #529，在地图刷新超过 8 毫秒后分帧放置 OpenMap 补绘的视野外邻区图标，每帧最多处理约 3 毫秒，当前视野内图标即时显示。",
         "variants": [
@@ -158,7 +149,6 @@
         "description": "快速重开时保留已绘制的缩放，并在同一地图重新布局时沿用已绘制的视图。",
         "variants": [
           "remember-reopen-zoom/0.8.15-cn/manifest.json",
-          "remember-reopen-zoom/0.8.14-cn/manifest.json",
           "remember-reopen-zoom/0.8.15-cn-after-reopen-fix/manifest.json"
         ],
         "skipFromVersion": null,

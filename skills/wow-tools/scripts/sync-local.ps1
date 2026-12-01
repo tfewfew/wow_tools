@@ -67,22 +67,26 @@ foreach ($profile in $profiles) {
         -Target (Join-Path $profile.Target 'ls_toasts') `
         -BackupPath (Join-Path $backup "$($profile.Flavor)\retired-ls_toasts")
     if ($retiredToasts) { Write-Output "Archived $retiredToasts obsolete ls_Toasts files for $($profile.Flavor)." }
-    # Retire the exact former login-marker module after the new TOC is verified.
-    $retiredRotation=Join-Path $profile.Target 'Rotation.lua'
-    if (-not (Test-Path -LiteralPath (Join-Path $profile.Source 'Rotation.lua')) -and (Test-Path -LiteralPath $retiredRotation -PathType Leaf)) {
-        $retiredBackup=Join-Path $backup "$($profile.Flavor)\retired-Rotation.lua"
-        Copy-Item -LiteralPath $retiredRotation -Destination $retiredBackup
-        if ((Get-FileHash -LiteralPath $retiredRotation).Hash -ne (Get-FileHash -LiteralPath $retiredBackup).Hash) {throw 'Retired rotation marker backup failed.'}
-        Remove-Item -LiteralPath $retiredRotation
+    $retiredFiles = @('Rotation.lua')
+    if ($profile.Flavor -eq 'forerver') {
+        $retiredFiles += @(
+            'raynna_bestiary\RecipeView.lua'
+            'prr\ItemRecipes.lua'
+            'prr\components\minimap_button.lua'
+            'forever_faces\Minimap.lua'
+            'forever_faces\Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua'
+            'forever_faces\Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua'
+        )
     }
-    foreach ($relative in @('raynna_bestiary\RecipeView.lua', 'prr\ItemRecipes.lua')) {
+    foreach ($relative in $retiredFiles) {
         $retiredFile = Join-Path $profile.Target $relative
         if (-not (Test-Path -LiteralPath (Join-Path $profile.Source $relative)) -and (Test-Path -LiteralPath $retiredFile -PathType Leaf)) {
-            $retiredBackup = Join-Path $backup "$($profile.Flavor)\retired-recipe-view\$relative"
+            $retiredBackup = Join-Path $backup "$($profile.Flavor)\retired-wow_tools\$relative"
             New-Item -ItemType Directory -Path (Split-Path $retiredBackup -Parent) -Force | Out-Null
             Copy-Item -LiteralPath $retiredFile -Destination $retiredBackup
-            if ((Get-FileHash -LiteralPath $retiredFile).Hash -ne (Get-FileHash -LiteralPath $retiredBackup).Hash) { throw "Retired recipe file backup failed: $relative" }
+            if ((Get-FileHash -LiteralPath $retiredFile).Hash -ne (Get-FileHash -LiteralPath $retiredBackup).Hash) { throw "Retired addon file backup failed: $relative" }
             Remove-Item -LiteralPath $retiredFile
+            Write-Output "Archived obsolete $($profile.Flavor) file: $relative"
         }
     }
 }

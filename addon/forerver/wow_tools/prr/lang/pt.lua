@@ -65,9 +65,6 @@ ns.Localization.Add("pt", [==[
         "show": {
             "help": "mostrar ou ocultar a janela de item (também só /prr)"
         },
-        "minimap": {
-            "help": "mostrar ou ocultar o botão do minimapa"
-        },
         "options": {
             "help": "as configurações do addon"
         },
@@ -95,12 +92,6 @@ ns.Localization.Add("pt", [==[
         "favorites": "Favoritos",
         "tab_recipes": "Receitas",
         "slot_clear": "Clique direito: esvaziar o espaço"
-    },
-    "minimap": {
-        "click": "Clique: a janela de item",
-        "drag": "Arrastar: mover o botão",
-        "no_library": "LibDBIcon não está carregada, sem botão no minimapa",
-        "right_click": "Clique direito: configurações"
     },
     "link": {
         "title": "Link do Wowhead",
@@ -145,7 +136,6 @@ ns.Localization.Add("pt", [==[
             "recipe": "Receita escolhida",
             "opening": "Abrir itens",
             "links": "Links do Wowhead",
-            "minimap": "Minimapa",
             "loot_window": "Janela de saque",
             "language": "Idioma do addon"
         },
@@ -281,10 +271,6 @@ ns.Localization.Add("pt", [==[
         "auction_cut": {
             "name": "Taxa da Casa de Leilões",
             "description": "O que a Casa de Leilões fica de uma venda: 5% na da sua facção, 15% numa neutra (Angra do Butim, Geringontzan, Visteterna). O lucro do planejador é contado sem ela."
-        },
-        "minimap": {
-            "name": "Botão do minimapa",
-            "description": "Clique esquerdo: a janela de item. Clique direito: estas configurações."
         },
         "loot_glow": {
             "name": "Destacar favoritos",

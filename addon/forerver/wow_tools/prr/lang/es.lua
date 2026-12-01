@@ -65,9 +65,6 @@ ns.Localization.Add("es", [==[
         "show": {
             "help": "mostrar u ocultar la ventana de objeto (también solo /prr)"
         },
-        "minimap": {
-            "help": "mostrar u ocultar el botón del minimapa"
-        },
         "options": {
             "help": "la configuración del addon"
         },
@@ -95,12 +92,6 @@ ns.Localization.Add("es", [==[
         "favorites": "Favoritos",
         "tab_recipes": "Recetas",
         "slot_clear": "Clic derecho: vaciar la casilla"
-    },
-    "minimap": {
-        "click": "Clic: la ventana de objeto",
-        "drag": "Arrastrar: mover el botón",
-        "no_library": "LibDBIcon no está cargada, no hay botón en el minimapa",
-        "right_click": "Clic derecho: configuración"
     },
     "link": {
         "title": "Enlace de Wowhead",
@@ -145,7 +136,6 @@ ns.Localization.Add("es", [==[
             "recipe": "Receta elegida",
             "opening": "Abrir objetos",
             "links": "Enlaces de Wowhead",
-            "minimap": "Minimapa",
             "loot_window": "Ventana de botín",
             "language": "Idioma del addon"
         },
@@ -281,10 +271,6 @@ ns.Localization.Add("es", [==[
         "auction_cut": {
             "name": "Comisión de la casa de subastas",
             "description": "Lo que la casa de subastas se queda de una venta: 5% en la de tu facción, 15% en una neutral (Bahía del Botín, Gadgetzan, Vista Eterna). El beneficio del planificador se cuenta sin ella."
-        },
-        "minimap": {
-            "name": "Botón del minimapa",
-            "description": "Clic izquierdo: la ventana de objeto. Clic derecho: estos ajustes."
         },
         "loot_glow": {
             "name": "Resaltar favoritos",
