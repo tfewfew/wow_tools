@@ -506,129 +506,6 @@ local function Tokens(page)
 end
 
 
-local function LocalizedSpellIcon(id)
-    if id == nil then return nil end
-    if C_Spell and C_Spell.GetSpellTexture then return C_Spell.GetSpellTexture(tonumber(id) or id) end
-    if GetSpellTexture then return GetSpellTexture(tonumber(id) or id) end
-end
-
-local function Professions(page)
-    local pane = Pane(page, 4, -54, -4, 4)
-    local heading = Label(page, "所学专业")
-    heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 161, 2)
-    heading = Label(page, "专业CD")
-    heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 365, 2)
-    heading = Label(page, "生活专业")
-    heading:SetPoint("BOTTOMLEFT", pane, "TOPLEFT", 690, 2)
-    local modes = {"所有角色", "有CD角色", "已学专业角色", "未学专业角色"}
-    local buttons, mode, refresh = {}, 1
-    local function SkillLine(row, index)
-        local line = row.skills[index]
-        if line then return line end
-        line = CreateFrame("Frame", nil, row)
-        line:SetPoint("TOPLEFT", 0, -20 * (index - 1))
-        line:SetPoint("TOPRIGHT", 0, -20 * (index - 1))
-        line:SetHeight(20)
-        line.skill = Label(line, "", true)
-        line.skill:SetPoint("LEFT", 160, 0)
-        line.icon = line:CreateTexture(nil, "ARTWORK")
-        line.icon:SetSize(16, 16)
-        line.icon:SetPoint("LEFT", 364, 0)
-        line.cooldown = Label(line, "", true)
-        line.cooldown:SetPoint("LEFT", line.icon, "RIGHT", 4, 0)
-        line.cooldown:SetWidth(300)
-        line.cooldown:SetWordWrap(false)
-        line.secondary = Label(line, "", true)
-        line.secondary:SetPoint("LEFT", 689, 0)
-        line.secondary:SetPoint("RIGHT", -6, 0)
-        line.secondary:SetWordWrap(false)
-        row.skills[index] = line
-        return line
-    end
-
-    local list = style.List(pane, 40, function(row, entry)
-        row.skills = row.skills or {}
-        if entry.role then
-            DrawRole(row, entry)
-            row.characterText:SetWidth(151)
-        elseif row.characterText then
-            row.characterText:Hide()
-            row.faction:Hide()
-            row.race:Hide()
-            row.class:Hide()
-            row.level:Hide()
-            row.current:Hide()
-        end
-        if entry.role then row.characterText:Show() end
-        for index = 1, 2 do
-            local primary, secondary = entry.primary[index], entry.secondary[index]
-            local line = SkillLine(row, index)
-            line:SetShown(primary ~= nil or secondary ~= nil)
-            line.skill:SetText(primary and primary.skill or "")
-            line.cooldown:SetText(primary and table.concat(primary.cooldowns, "　") or "")
-            line.icon:SetTexture(primary and primary.icon)
-            local lifeCD = secondary and #secondary.cooldowns > 0 and ("  " .. table.concat(secondary.cooldowns, "　")) or ""
-            line.secondary:SetText(secondary and (secondary.skill .. lifeCD) or "")
-        end
-    end)
-    local function AddSkills(lines, byName, encoded)
-        for _, skill in ipairs(module.ProfessionEntries(encoded)) do
-            if not byName[skill.name] then
-                local entry = {skill=skill.name .. " " .. skill.rank .. "/" .. skill.maximum, cooldowns={}}
-                lines[#lines + 1], byName[skill.name] = entry, entry
-            end
-        end
-    end
-
-    refresh = function()
-        for index, button in ipairs(buttons) do button:SetSelected(mode == index) end
-        local rows = {}
-        local now = Now()
-        for _, entry in ipairs(Roles()) do
-            local role = entry.role
-            local primary, secondary, byName = {}, {}, {}
-            AddSkills(primary, byName, role.professions)
-            local learned = #primary > 0
-            AddSkills(secondary, byName, role.secondarySkills)
-            local active, ids = false, {}
-            for id in pairs(role.cooldowns or {}) do ids[#ids + 1] = id end
-            table.sort(ids, function(a, b) return tostring(a) < tostring(b) end)
-            for _, id in ipairs(ids) do
-                local cd = role.cooldowns[id]
-                local remaining = (cd.expires or now) - now
-                local name = cd.profession or "—"
-                local line = byName[name]
-                if not line then
-                    line = {skill=name, cooldowns={}}
-                    primary[#primary + 1], byName[name] = line, line
-                end
-                active = active or remaining > 0
-                line.cooldowns[#line.cooldowns + 1] =
-                    (cd.name or ("法术 #" .. id)) .. " " .. (remaining > 0 and TimeText(remaining) or "可用")
-                line.icon = line.icon or LocalizedSpellIcon(id)
-            end
-            if mode == 1 or mode == 2 and active or mode == 3 and learned or mode == 4 and not learned then
-                if #primary == 0 then primary[1] = {skill=role.professions and "无" or "未采集", cooldowns={}} end
-                if #secondary == 0 then secondary[1] = {skill=role.secondarySkills and "无" or "未采集", cooldowns={}} end
-                for index = 1, math.max(#primary, #secondary), 2 do
-                    rows[#rows + 1] = {key=entry.key, role=index == 1 and role or nil,
-                        primary={primary[index], primary[index + 1]}, secondary={secondary[index], secondary[index + 1]}}
-                end
-            end
-        end
-        style.Populate(list, rows)
-    end
-    for index, name in ipairs(modes) do
-        local selected = index
-        buttons[index] = Button(page, name, 120 * index, -6, 100, function()
-            mode = selected
-            refresh()
-            list:ScrollToBegin(true)
-        end)
-    end
-    return refresh
-end
-
 local function SetItemTooltip(owner, data)
     owner.item = data
     if owner:GetScript("OnEnter") then return end
@@ -1022,7 +899,6 @@ function module.OpenInventoryPage(host, source, role, context)
     return true
 end
 
-renderers["专业"] = Professions
 renderers["拍卖"] = Auction
 renderers["游戏时间"] = TimePlayed
 renderers["管理角色"] = RoleManager

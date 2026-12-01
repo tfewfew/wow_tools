@@ -1414,6 +1414,8 @@ do
     function SearchBoxTemplate_OnTextChanged() end
     local originalItemInfo, originalTooltipInfo = C_Item.GetItemInfo, C_TooltipInfo
     local originalClass, originalLevel, originalClassesAllowed = UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED
+    local originalClassIcons = CLASS_ICON_TCOORDS
+    CLASS_ICON_TCOORDS = setmetatable({ROGUE={0, 0.25, 0, 0.25}}, {__index=originalClassIcons or {}})
     local originalTextureAPI = C_Texture
     local rogueAtlas = "talent-background-rogue"
     local rogueAtlases = {
@@ -1462,7 +1464,7 @@ do
     local characterDB = characterInfo.Database()
     characterDB.characters["fixture@realm"] = {
         name="角色", realm="realm", level=8, classFile="ROGUE", money=1000, played={3600},
-        xp=4321, xpMaximum=10000, restedXP=450,
+        xp=4321, xpMaximum=10000, restedXP=450, boostedRestSeconds=725,
         offlineRest={amount=450, maximum=10000, resting=true, at=12345678-8*3600},
         professions="165|制皮|300|300;182|草药学|275|300",
         secondarySkills="129|急救|150|225;185|烹饪|125|150;356|钓鱼|175|225",
@@ -1509,19 +1511,35 @@ do
             end
         end
     end
-    assert(embedded and embedded:GetWidth() == 970 and embedded:GetHeight() == 540
-        and settings.window:GetWidth() == 1216, "Character data layout is missing its native-size settings canvas")
+    assert(embedded and embedded:GetWidth() == 1200 and embedded:GetHeight() == 540
+        and settings.window:GetWidth() == 1446, "Character data layout is missing its expanded settings canvas")
     local function VisibleText(text)
         for _, object in ipairs(widgets) do
             if object.kind == "FontString" and object:IsVisible() and object:GetText() == text then return object end
         end
     end
-    local firstProfession, secondProfession = VisibleText("制皮 300/300"), VisibleText("草药学 275/300")
-    assert(firstProfession and secondProfession and secondProfession.point[2] == firstProfession
-        and secondProfession.point[4] == 0 and secondProfession.point[5] < 0 and not VisibleText("烹饪 125/150"),
-        "Overview must show both primary profession ranks on separate aligned lines")
-    assert(VisibleText("4321(43.2%)") and VisibleText("950(9.5%)"),
-        "Overview XP or rested XP did not show amount and percentage")
+    local function AssertTwoLines(firstText, secondText)
+        local first, second = VisibleText(firstText), VisibleText(secondText)
+        assert(first and second and second.point[2] == first and second.point[4] == 0 and second.point[5] < 0,
+            "Missing aligned lines for " .. firstText .. " and " .. secondText)
+    end
+    AssertTwoLines("制皮 300/300", "草药学 275/300")
+    AssertTwoLines("4321", "43.2%")
+    AssertTwoLines("950", "9.5%")
+    if flavor == "forerver" then
+        AssertTwoLines("12分 5秒", "下线时")
+        assert(VisibleText("强化休息"), "The Forever overview is missing the Boosted Rest column")
+    else
+        assert(not VisibleText("强化休息"), "Boosted Rest is specific to Forever")
+    end
+    local badge = assert(VisibleText("角色 realm")):GetParent()
+    assert(badge.faction:IsShown() and badge.race:IsShown() and badge.class:IsShown()
+        and tostring(badge.level:GetText()) == "8" and not VisibleText("等级"),
+        "Overview must use the character list style and omit its separate level column")
+    for _, object in ipairs(widgets) do
+        assert(not (object.kind == "Button" and object:IsVisible() and object.point and object.point[1] == "TOPRIGHT"
+            and object:GetText() == (TRADE_SKILLS or "专业")), "The profession navigation tab must be removed")
+    end
     assert(not names.WoWToolsCharacterDataWindow, "Character data opened a separate window")
     settings.Open("pet_skills")
     SlashCmdList.WOWTOOLSCHARACTERDATA()
@@ -1533,21 +1551,11 @@ do
         end
         error("Missing character-data interface for " .. label)
     end
-    for _, label in ipairs({"副本", "专业", "货币", "物品", "银行", "装备", "天赋", "邮件",
+    for _, label in ipairs({"副本", "货币", "物品", "银行", "装备", "天赋", "邮件",
         "交易", "拍卖", "时光徽章", "游戏\n时间", "管理\n角色"}) do
         local button = SectionButton(label)
         button:GetScript("OnClick")(button)
-        if label == "专业" then
-            assert(VisibleText("制皮 300/300") and VisibleText("急救 150/225") and VisibleText("烹饪 125/150"),
-                "Profession columns did not bind both skill groups")
-            local rows
-            for _, child in ipairs(frames) do
-                local entries = child.contractEntries
-                if child:IsVisible() and entries and entries[1] and entries[1].secondary then rows = entries; break end
-            end
-            assert(rows and rows[2] and rows[2].key == rows[1].key and rows[2].secondary[1].skill == "钓鱼 175/225",
-                "The third secondary skill must appear on the same character's continuation row")
-        elseif label == "物品" then
+        if label == "物品" then
             local wearButton = SectionButton("我能用的")
             assert(wearButton.selected == false and not wearButton.menuLabel, "Expected an unselected usability button")
             wearButton:GetScript("OnClick")(wearButton)
@@ -1620,6 +1628,7 @@ do
     end
     C_Item.GetItemInfo, C_Item.IsUsableItem, C_TooltipInfo = originalItemInfo, nil, originalTooltipInfo
     UnitClass, UnitLevel, ITEM_CLASSES_ALLOWED = originalClass, originalLevel, originalClassesAllowed
+    CLASS_ICON_TCOORDS = originalClassIcons
     C_Texture = originalTextureAPI
     settings.Open(previous)
     assert(not embedded:IsVisible(), "Character data remained visible after selecting another settings tab")
@@ -1909,8 +1918,24 @@ if not TEST_THIRD_PARTY_DISABLED then
     function GetXPExhaustion() return 400 end
     function IsResting() return resting end
     function GetServerTime() return stamp end
+    local originalAuras, originalGetTime = C_UnitAuras, GetTime
+    local auraClock, boostedAura = 200, {expirationTime=925}
+    if flavor == "forerver" then
+        assert(recording.events.UNIT_AURA, "Boosted Rest must subscribe to the native aura event")
+        GetTime = function() return auraClock end
+        C_UnitAuras = {GetUnitAuraBySpellID=function(unit, spellID)
+            assert(unit == "player" and spellID == 1229451)
+            return boostedAura
+        end}
+    end
     recording.scripts.OnEvent(recording, "PLAYER_ENTERING_WORLD", true, false)
     local role = characters[characterInfo.CurrentKey()]
+    if flavor == "forerver" then
+        assert(characterInfo.BoostedRestRemaining(role, true) == 725, "Native aura expiration was not recorded")
+        auraClock, boostedAura = 245, {expirationTime=secret}
+        recording.scripts.OnEvent(recording, "UNIT_AURA", "player")
+        assert(characterInfo.BoostedRestRemaining(role, true) == 680, "The live timer lost a valid sample")
+    end
     assert(role.xp == 2500 and role.xpMaximum == 10000 and role.restedXP == 400, "Valid Level 8 player XP was not accepted")
     maximum = 0
     recording.scripts.OnEvent(recording, "PLAYER_LEAVING_WORLD")
@@ -1923,6 +1948,13 @@ if not TEST_THIRD_PARTY_DISABLED then
     assert(characterInfo.RestedExperience(role, false, afterEightHours) == 900, "Rest-area accrual is wrong")
     assert(characterInfo.RestedExperience(role, true, afterEightHours) == 400, "Online XP should use the client value")
     assert(characterInfo.RestedExperience(role, false, stamp+30*86400) == 15000, "Rested XP cap was ignored")
+    if flavor == "forerver" then
+        auraClock, boostedAura = 1200, nil
+        assert(characterInfo.BoostedRestRemaining(role, false) == 680, "The last logout timer must be preserved offline")
+        recording.scripts.OnEvent(recording, "PLAYER_ENTERING_WORLD", true, false)
+        assert(characterInfo.BoostedRestRemaining(role, true) == 0, "A removed aura survived a fresh scan")
+    end
+    C_UnitAuras, GetTime = originalAuras, originalGetTime
 end
 do
     local collectTalents = characterInfo.client.TalentLoadouts

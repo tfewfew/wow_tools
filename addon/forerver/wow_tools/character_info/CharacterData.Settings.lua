@@ -1,16 +1,16 @@
 local module = WoWTools.modules.character_info
 local style = module.panelStyle
 local sections = {
-    {"总览", "总览"}, {"副本", INSTANCE or "副本"}, {"专业", TRADE_SKILLS or "专业"},
+    {"总览", "总览"}, {"副本", INSTANCE or "副本"},
     {"货币", CURRENCY or "货币"}, {"物品", ITEMS or "物品"}, {"邮件", BUTTON_LAG_MAIL or "邮件"},
     {"交易", TRADE or "交易"}, {"拍卖", AUCTIONS or "拍卖"}, {"时光徽章", ITEM_QUALITY8_DESC or "时光徽章"},
     {"游戏时间", (GAME or "游戏") .. "\n时间"}, {"管理角色", (CHAT_MODERATE or "管理") .. "\n" .. (CHARACTER or "角色")},
 }
-local itemColumns = {{"物品名称", 204}, {"种类", 84}, {"型号", 110}, {"物品部位", 90},
-    {"需求等级", 77}, {"物品等级", 77}, {"来源", 90}}
-local overviewColumns = {{"角色", 12}, {"等级", 5}, {"当前经验", 11}, {"双倍经验", 12},
-    {"金币", 8}, {"专业", 18}, {"专业CD", 14}, {"所处位置", 10}, {"炉石绑定位置", 10}}
-local overviewProfessionColumn = 6
+local itemColumns = {{"物品名称", 29}, {"种类", 11}, {"型号", 14}, {"物品部位", 12},
+    {"需求等级", 10}, {"物品等级", 10}, {"来源", 14}}
+local overviewColumns = {{"角色", 16}, {"当前经验", 8}, {"双倍经验", 8}, {"强化休息", 8},
+    {"金币", 8}, {"专业", 15}, {"专业CD", 15}, {"所处位置", 11}, {"炉石绑定位置", 11}}
+local columnCount = math.max(#overviewColumns, #itemColumns)
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
@@ -176,7 +176,7 @@ local function Confirm(text, callback)
 end
 
 local function DisplayName(role)
-    return role.name .. " · " .. role.realm
+    return role.name .. " " .. role.realm
 end
 
 local function HistoryDays(role, section, view)
@@ -238,15 +238,19 @@ local function OverviewRows(rows)
     end
     local function ExperienceText(value, maximum)
         if type(value) ~= "number" or type(maximum) ~= "number" or maximum <= 0 then return nil end
-        return ("%s(%.1f%%)"):format(NumberText(value), value * 100 / maximum)
+        return NumberText(value), ("%.1f%%"):format(value * 100 / maximum)
     end
     local now = GetServerTime and GetServerTime() or time()
     local online = module.CurrentKey()
     for _, key in ipairs(module.CharacterKeys()) do
         local role = characters[key]
         local maximum = role.xpMaximum
-        local xp = ExperienceText(role.xp, maximum)
-        local restedText = ExperienceText(module.RestedExperience(role, key == online, now), maximum)
+        local isOnline = key == online
+        local xp, xpPercent = ExperienceText(role.xp, maximum)
+        local rested, restedPercent = ExperienceText(module.RestedExperience(role, isOnline, now), maximum)
+        local boost = module.BoostedRestRemaining(role, isOnline)
+        local boostedRest = boost and (boost > 0 and Duration(boost) or "无") or "未采集"
+        local boostSample = boost and boost > 0 and not isOnline and "下线时" or nil
         local cooldowns = {}
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
@@ -258,10 +262,13 @@ local function OverviewRows(rows)
             skills[#skills + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
         end
         rows[#rows + 1] = {
-            values={DisplayName(role), role.level, xp, restedText, Amount(role.money), skills[1], cooldownText,
+            role=role, online=isOnline,
+            values={DisplayName(role), xp, rested, boostedRest, Amount(role.money), skills[1], cooldownText,
                 role.location, role.bindLocation},
-            secondProfession=skills[2],
-            detail={["等级"]=role.level, ["当前经验"]=xp, ["双倍经验"]=restedText, ["金币"]=Amount(role.money),
+            secondValues={[2]=xpPercent, [3]=restedPercent, [4]=boostSample, [6]=skills[2]},
+            detail={["等级"]=role.level, ["当前经验"]=xp and (xp .. " " .. xpPercent),
+                ["双倍经验"]=rested and (rested .. " " .. restedPercent), ["金币"]=Amount(role.money),
+                ["强化休息"]=boostSample and (boostedRest .. " " .. boostSample) or boostedRest,
                 ["专业"]=table.concat(skills, "、"), ["专业CD"]=cooldownText,
                 ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
         }
@@ -547,40 +554,44 @@ function module.BuildCharacterView(host)
 
     local function CellPositions(row)
         local width, offset = math.max(1, row:GetWidth()), 0
-        local twoProfessions = columns == overviewColumns and row.item and row.item.secondProfession ~= nil
+        local item = row.item
         for index, cell in ipairs(row.cells) do
             local column = columns[index]
-            cell:SetShown(column ~= nil)
+            local character = index == 1 and columns == overviewColumns and item and item.role
+            cell:SetShown(column ~= nil and not character)
             if column then
-                local inset = row.item and row.item.icon and index == 1 and 23 or 4
-                local size = columns == itemColumns and column[2] or width * column[2] / 100
+                local inset = item and item.icon and index == 1 and 23 or 4
+                local size = width * column[2] / 100
                 local cellWidth = math.max(1, size - inset - 4)
-                local split = twoProfessions and index == overviewProfessionColumn
+                local split = columns == overviewColumns and item and item.secondValues and item.secondValues[index] ~= nil
+                local second = row.secondCells[index]
                 cell:SetPoint("LEFT", row, "LEFT", offset + inset, split and 9 or 0)
                 cell:SetWidth(cellWidth)
-                if split then row.secondProfession:SetWidth(cellWidth) end
+                if second then
+                    second:SetWidth(cellWidth)
+                    second:SetShown(split == true)
+                end
+                if character and row.overviewCharacter then
+                    row.overviewCharacter:SetWidth(size)
+                    row.overviewCharacter.characterText:SetWidth(cellWidth)
+                end
                 offset = offset + size
             end
         end
-        row.secondProfession:SetShown(twoProfessions == true)
     end
     view:SetElementInitializer("Button", function(row, item)
         if not row.cells then
-            row.cells = {}
+            row.cells, row.secondCells = {}, {}
             row:SetHighlightTexture("Interface/Buttons/UI-Listbox-Highlight2")
             row.icon = row:CreateTexture(nil, "ARTWORK")
             row.icon:SetPoint("LEFT", 2, 0)
             row.icon:SetSize(18, 18)
-            for index = 1, #overviewColumns do
+            for index = 1, columnCount do
                 local cell = style.Font(row, 14, true, true)
                 cell:SetJustifyH("LEFT")
                 cell:SetWordWrap(false)
                 row.cells[index] = cell
             end
-            row.secondProfession = style.Font(row, 14, true, true)
-            row.secondProfession:SetJustifyH("LEFT")
-            row.secondProfession:SetWordWrap(false)
-            row.secondProfession:SetPoint("LEFT", row.cells[overviewProfessionColumn], "LEFT", 0, -18)
             row:SetScript("OnSizeChanged", CellPositions)
             row:SetScript("OnEnter", HoverItem)
             row:SetScript("OnLeave", HideTooltip)
@@ -588,12 +599,34 @@ function module.BuildCharacterView(host)
             row:SetScript("OnClick", OpenRow)
         end
         row.item = item
-        row.secondProfession:SetText(item.secondProfession or "")
+        if item.role then
+            if not row.overviewCharacter then
+                local character = CreateFrame("Button", nil, row)
+                character:SetPoint("TOPLEFT")
+                character:SetPoint("BOTTOMLEFT")
+                character:EnableMouse(false)
+                row.overviewCharacter = character
+            end
+            style.Character(row.overviewCharacter, item.role, item.values[1], false, item.online)
+        end
+        if row.overviewCharacter then row.overviewCharacter:SetShown(item.role ~= nil) end
         row.icon:SetTexture(item.icon)
         row.icon:SetShown(item.icon ~= nil)
         for i, cell in ipairs(row.cells) do
             local value = item.values[i]
             cell:SetText(value ~= nil and value ~= "" and tostring(value) or "—")
+            local lower = item.secondValues and item.secondValues[i]
+            if lower then
+                local second = row.secondCells[i]
+                if not second then
+                    second = style.Font(row, 14, true, true)
+                    second:SetJustifyH("LEFT")
+                    second:SetWordWrap(false)
+                    second:SetPoint("LEFT", cell, "LEFT", 0, -18)
+                    row.secondCells[i] = second
+                end
+                second:SetText(lower)
+            end
             local color = i == 1 and item.quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[item.quality]
             if color then cell:SetTextColor(color.r, color.g, color.b) else cell:SetTextColor(1, 1, 1) end
         end
@@ -606,7 +639,7 @@ function module.BuildCharacterView(host)
             local column = columns[index]
             header:SetShown(column ~= nil and showTable)
             if column and showTable then
-                local size = columns == itemColumns and column[2] or width * column[2] / 100
+                local size = width * column[2] / 100
                 local top = columns == itemColumns and -58 or headersTop or -70
                 header:SetPoint("TOPLEFT", frame, "TOPLEFT", 10 + offset, top)
                 header:SetSize(math.max(1, size - 2), 24)
@@ -615,7 +648,7 @@ function module.BuildCharacterView(host)
             end
         end
     end
-    for index = 1, #overviewColumns do
+    for index = 1, columnCount do
         local header = style.Button(frame, "")
         headers[index] = header
         header:SetScript("OnClick", function()
@@ -748,7 +781,7 @@ function module.BuildCharacterView(host)
         local overview = isRoot and state.section == "总览"
         fixedOrder = overview
         columns = itemPage and itemColumns or overview and overviewColumns or infoColumns
-        view:SetElementExtent(overview and 40 or 24)
+        view:SetElementExtent(overview and 44 or 24)
         if state.sort > #columns then state.sort, state.descending = 0, false end
         headersTop = not isRoot and -62 or -32
         scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, itemPage and -85 or headersTop - 28)
@@ -841,7 +874,7 @@ function module.BuildCharacterView(host)
     host.RefreshCharacterView = function()
         local now = math.floor(GetTime() / (state.section == "总览" and 1 or 30))
         if pendingItemInfo or module.ConsumeChanges()
-            or ((state.section == "总览" and #trail == 0) or state.section == "专业" or state.section == "副本")
+            or ((state.section == "总览" and #trail == 0) or state.section == "副本")
                 and now ~= state.minute then
             pendingItemInfo, state.minute = false, now
             Reload(false)
@@ -851,7 +884,7 @@ function module.BuildCharacterView(host)
 end
 
 local panel
-local panelWidth, panelHeight, tabGutter = 970, 540, 47
+local panelWidth, panelHeight, tabGutter = 1200, 540, 47
 
 local function BuildPanel(parent)
     local frame = style.Frame(parent, 0.5)

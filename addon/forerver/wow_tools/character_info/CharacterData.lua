@@ -4,6 +4,8 @@ local collect = {}
 local currentKey, changed, bankOpen, mailboxOpen, auctionOpen, inWorld
 local pending = {}
 local lastRestSample
+local boostedRestRecord, boostedRestExpires
+local boostedRestSpellID = 1229451
 local queued
 local trackedCooldowns = {
     [19566] = {name="筛盐", profession="制皮"},
@@ -290,6 +292,27 @@ function collect.profile(record)
     end
 end
 
+function module.BoostedRestRemaining(record, online)
+    if not online then return Number(record.boostedRestSeconds) end
+    if boostedRestRecord ~= record then return end
+    local now = Number(Safe(GetTime))
+    if now then return math.max(0, math.ceil(boostedRestExpires - now)) end
+end
+
+function collect.boostedRest(record)
+    local lookup = C_UnitAuras and C_UnitAuras.GetUnitAuraBySpellID
+    if type(lookup) ~= "function" then return end
+    local ok, aura = pcall(lookup, "player", boostedRestSpellID)
+    if not ok or not Plain(aura) or (aura ~= nil and type(aura) ~= "table") then return end
+    local expires = aura and Number(aura.expirationTime)
+    if aura and (not expires or expires == 0) then return end
+    expires = expires or 0
+    if boostedRestRecord == record and boostedRestExpires == expires then return end
+    boostedRestRecord, boostedRestExpires = record, expires
+    record.boostedRestSeconds = module.BoostedRestRemaining(record, true) or record.boostedRestSeconds
+    changed = true
+end
+
 function collect.overview(record)
     local level = Number(Safe(UnitLevel, "player"))
     if level and level > 0 then record.level = level end
@@ -518,7 +541,7 @@ local function Queue(...)
 end
 
 local function RequestSnapshots()
-    Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns")
+    Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns", "boostedRest")
     Safe(RequestRaidInfo)
     Safe(RequestTimePlayed)
 end
@@ -554,13 +577,15 @@ local handlers = {
         if module.Preferences().recordingPaused then return end
         if initial or reload or not currentKey then
             lastRestSample = nil
+            boostedRestRecord, boostedRestExpires = nil, nil
             local role = SetIdentity()
             if role then
                 role.offlineRest = nil
                 collect.overview(role)
+                collect.boostedRest(role)
             end
             RequestSnapshots()
-        else Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns") end
+        else Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns", "boostedRest") end
     end,
     PLAYER_LEAVING_WORLD = function()
         local role = Current()
@@ -571,6 +596,9 @@ local handlers = {
         local role = Current()
         if role then
             if inWorld then collect.overview(role) end
+            if not module.Preferences().recordingPaused then
+                role.boostedRestSeconds = module.BoostedRestRemaining(role, true) or role.boostedRestSeconds
+            end
             local sample = lastRestSample
             if sample and sample.record == role and sample.maximum == role.xpMaximum then
                 role.offlineRest = {at=Now(), maximum=sample.maximum, amount=sample.amount, resting=sample.resting}
@@ -611,6 +639,11 @@ local handlers = {
     PLAYER_XP_UPDATE = function(_, unit) if not unit or unit == "player" then Queue("overview") end end,
     UPDATE_EXHAUSTION = function() Queue("overview") end,
     PLAYER_UPDATE_RESTING = function() Queue("overview") end,
+    UNIT_AURA = function(_, unit)
+        if unit ~= "player" or not inWorld then return end
+        local role = Current()
+        if role then collect.boostedRest(role) end
+    end,
     MAIL_SHOW = function() mailboxOpen = true end,
     MAIL_CLOSED = function() mailboxOpen, mailDraft, pendingReceived = false, nil, nil end,
     MAIL_INBOX_UPDATE = function() if mailboxOpen then Queue("mail") end end,

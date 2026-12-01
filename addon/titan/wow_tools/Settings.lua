@@ -44,7 +44,7 @@ for index, group in ipairs(groups) do
 end
 local selected = "wowDetector"
 
-local windowWidth, windowHeight = 1216, 680
+local windowWidth, windowHeight = 1446, 680
 local window = CreateFrame("Frame", "WoWToolsSettingsWindow", UIParent, "BasicFrameTemplateWithInset")
 window:SetSize(windowWidth, windowHeight)
 window:SetPoint("CENTER")
