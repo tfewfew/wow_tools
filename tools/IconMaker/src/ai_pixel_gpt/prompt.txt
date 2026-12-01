@@ -1,0 +1,10 @@
+Use case: style-transfer.
+Asset type: small square fantasy game inventory and ability icons.
+
+Input image 1 is the only edit target. Redraw each icon in it. Input image 2, when supplied, is a style reference for pixel clustering, palette size, edges, and contrast. Take each subject and its composition from image 1.
+
+Keep each source subject's recognizable silhouette, orientation, crop, relative scale, defining accessory, and distinguishing hues. Preserve the number, order, coordinates, and size of all tiles and the canvas outside them. When the input is one square, return one square. Give each icon one readable focal shape and use dark, simple background color groups.
+
+Render as if drawn on a single roughly 32-by-32 logical grid per icon and enlarged with nearest-neighbor. All visible edges step on a consistent square pixel grid. Organize color as deliberately placed, contiguous clusters and broad flat planes. Aim for 8–14 identifiable swatches per icon and 2–3 lightness steps per material. Keep strongest highlights as small, hard blocks that describe metal, glass, or a luminous core. Use the source's hue to separate the silhouette from the backdrop. Maintain legibility when viewed at 32 pixels.
+
+Avoid a mosaic filter over the original, soft edges, antialiasing, smooth gradients, bloom, random dots, dithering, pixel noise, and photorealistic lighting. Add no objects, text, borders, logos, or shadows outside each tile.

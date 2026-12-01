@@ -25,6 +25,12 @@ description: 创建、维护和归档 wow_tools 的游戏图标材质效果，�
 python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py --flavor all
 ```
 
+## ai_pixel_gpt
+
+使用内置 ImageGen，将原图作为第一张输入，像素风参考作为第二张输入，再粘贴 [像素风提示词](src/ai_pixel_gpt/prompt.txt)。从 `origin.zip` 取原图。多图先排成方形图标的图板，提示词末尾补充外框尺寸、方格坐标和图标顺序。分别按图标原尺寸和 32 像素检查轮廓、色块与辨识度。
+
+首版无限服样图包含蓝光剑、红药瓶和火球。生成图、输入图板、风格参考、完整提示词和对照图归档在 `artifect/ai_pixel_gpt/forerver`。
+
 ## 安装、校验和恢复
 
 直接运行已发布的 [sync-clean-icons.ps1](../../skills/wow-tools/scripts/sync-clean-icons.ps1)。安装和校验使用客户端锁，两个客户端可独立操作。修改发布脚本或同步正式工作区时沿用仓库加锁流程。
