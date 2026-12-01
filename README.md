@@ -124,13 +124,13 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 Clean Icons – Mechagnome Edition 提供物品、技能和界面图标的高清替换。发布包的版本、下载地址、SHA-256 和图标数量见 [Clean Icons 版本记录](skills/wow-tools/scripts/clean-icons-release.json)。第三方插件维护时一并核对图标资源的上游版本，更新记录分别放在[时光服对照表](addon/titan/THIRD_PARTY.md#客户端资源包)和[无限服对照表](addon/forerver/THIRD_PARTY.md#客户端资源包)。
 
-下载锁定版本的 ZIP 后，从仓库根目录运行以下命令，将 `-ArchivePath` 指向下载文件。
+按 [IconMaker 技能](tools/IconMaker/SKILL.md#原版素材) 准备 `tools/IconMaker/origin.zip`。从仓库根目录执行以下命令安装原版。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -ArchivePath .\work\CleanIcons.zip -Flavor all
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -Flavor all
 ```
 
-该命令校验 ZIP 的 SHA-256 和游戏版本，默认安装到两服各自的 `Interface\ICONS`，已有内容一致时直接跳过，替换前将旧目录归档到 `.local-backups`。单服使用 `-Flavor titan` 或 `-Flavor forerver`，只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。
+单服使用 `-Flavor titan` 或 `-Flavor forerver`。安装前校验 ZIP、客户端和暂存文件，替换前将旧目录归档到 `.local-backups`。已安装内容一致时跳过替换。只核对现有安装时加 `-VerifyOnly`。客户端在完整重启后读取图标资源。[完整安装与恢复流程](tools/IconMaker/SKILL.md#安装校验和恢复)
 
 折中哑光版 `tool_soft` 使用 CPU 批量压缩高光、降低饱和度并加入细笔触，保留图标文件名、尺寸和透明度。使用安装了 Pillow 和 NumPy 的 Python 3.11+ 从 `tools/IconMaker/origin.zip` 生成时，ZIP 分别保存到 `tools/IconMaker/artifect/tool_soft/titan` 和 `tools/IconMaker/artifect/tool_soft/forerver`。原始素材下载和归档约定见 [IconMaker 技能](tools/IconMaker/SKILL.md)。
 

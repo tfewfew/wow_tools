@@ -36,9 +36,7 @@ description: 维护titan时光服、forerver无限服的独立wow_tools插件合
 
 每次更新第三方插件时一并核对两服维护表中的客户端资源包。Clean Icons 按 [上游发布页](https://github.com/AcidWeb/Clean-Icons-Mechagnome-Edition/releases) 核对版本、发布包 SHA-256 和客户端适用范围。有新版时，先检查压缩包内的 `ICONS/*.tga` 文件和代表性物品图标，再更新 `scripts/clean-icons-release.json` 的版本、下载地址、SHA-256 和图标数量，并记录两份维护表各自的核对依据和更新日期。发布包一致时沿用现有版本和更新日期。
 
-合入 main 并同步正式工作区后，在持锁状态下运行 `scripts/sync-clean-icons.ps1 -ArchivePath <已核对的ZIP> -Flavor all`，按实际适用范围选择两服或指定单服。安装入口校验发布包与客户端身份，将现有图标目录归档到 `.local-backups` 后部署各自的 `Interface\ICONS`，内容一致时跳过写入。提交版本元数据、安装脚本和维护记录。压缩包、解出的图标及备份留在本地，客户端完整重启后读取新资源。
-
-图标效果源码、预览和两服产物按 [IconMaker 技能](../../tools/IconMaker/SKILL.md) 归档。明确应用折中哑光版时传入 `-Matte -Python <含 Pillow 和 NumPy 的 Python 3.11+>`，由安装脚本读取相应客户端的 `tool_soft` 包，沿用现有校验和备份流程。同一版本重复部署时沿用已选风格，并传入对应开关核验。
+图标素材、效果源码和两服归档按 [IconMaker 技能](../../tools/IconMaker/SKILL.md) 维护，原版和效果版共用该技能的安装、核验和恢复流程。已发布脚本的本地图标安装和核验使用客户端锁，与正式工作区的代码维护独立。更新版本元数据、安装脚本和维护记录时沿用上述加锁、合入 main 和正式工作区同步流程。
 
 以下为实现与发布历史，其中的测试名称和通过数量保留为历史记录，当前本地测试采用上述范围。
 

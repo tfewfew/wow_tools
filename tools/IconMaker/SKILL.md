@@ -7,7 +7,7 @@ description: 创建、维护和归档 wow_tools 的游戏图标材质效果，�
 
 - 源码按效果放在 `src/<效果名>/`。AI 生成的效果使用 `ai_` 前缀，算法或批处理工具生成的效果使用 `tool_` 前缀。现有折中哑光算法命名为 `tool_soft`。
 - ZIP、来源及校验记录、预览图等产物按同名效果放在 `artifect/<效果名>/<客户端>/`。时光服用 `titan`，无限服用 `forerver`。两服即使使用同一来源，也分别保留各自的产物目录。产物留在本地，源码和维护规则进入 Git。
-- 生成或预览只写本地归档。用户明确要求应用时，才使用仓库的客户端资源安装入口，并按所选客户端校验和备份原版。
+- 生成或预览只写本地归档。用户明确要求应用时，按下方流程安装到所选客户端并备份当前材质。
 
 ## 原版素材
 
@@ -25,4 +25,20 @@ description: 创建、维护和归档 wow_tools 的游戏图标材质效果，�
 python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py --flavor all
 ```
 
-客户端资源校验和安装方式见[仓库 README](../../README.md#第三方图标资源)。
+## 安装、校验和恢复
+
+直接运行已发布的 [sync-clean-icons.ps1](../../skills/wow-tools/scripts/sync-clean-icons.ps1)。安装和校验使用客户端锁，两个客户端可独立操作。修改发布脚本或同步正式工作区时沿用仓库加锁流程。
+
+| 风格 | 安装参数 |
+| --- | --- |
+| 原版 `origin` | 默认从 `tools/IconMaker/origin.zip` 安装 |
+| 像素版 `tool_pixel` | `-Pixel -ArchivePath <对应客户端的像素 ZIP>`，ZIP 与同名 `.zip.json` 放在一起 |
+| 哑光版 `tool_soft` | `-Matte -Python <含 Pillow 和 NumPy 的 Python 3.11+>`，由 `origin.zip` 生成对应客户端归档 |
+
+每次明确选择 `-Flavor forerver`（无限服）或 `-Flavor titan`（时光服）。原版和哑光版可按需用 `-Flavor all`。脚本核对源包、客户端和 TGA，已安装内容一致时跳过替换。安装前完整校验暂存文件，归档旧目录到 `.local-backups/<时间>-clean-icons/<客户端>/ICONS`，再换入新目录。换入失败时尝试恢复备份。
+
+在仓库根目录执行下列命令可将无限服恢复到原版。加 `-VerifyOnly` 可逐张核对已安装文件，像素版和哑光版核验时沿用对应风格参数。完成后完整重启游戏客户端，再查看图标效果。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -Flavor forerver
+```

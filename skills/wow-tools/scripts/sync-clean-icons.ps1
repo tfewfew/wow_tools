@@ -1,5 +1,5 @@
 param(
-    [Parameter(Mandatory=$true)][string]$ArchivePath,
+    [string]$ArchivePath,
     [ValidateSet('all','titan','forerver')][string]$Flavor = 'all',
     [switch]$Matte,
     [string]$Python = 'python',
@@ -9,6 +9,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
+$iconMaker = Join-Path $repo 'tools\IconMaker'
 . (Join-Path $PSScriptRoot 'client-profiles.ps1')
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
@@ -36,8 +37,12 @@ function Test-IconDirectory([string]$Path, $Entries, [switch]$VerifyContent) {
 }
 
 $release = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'clean-icons-release.json') -Raw | ConvertFrom-Json
-$archiveFile = Get-Item -LiteralPath $ArchivePath
 if ($Matte -and $Pixel) { throw 'Choose one icon style.' }
+if (-not $ArchivePath) {
+    if ($Pixel) { throw 'Specify the pixel ZIP with -ArchivePath.' }
+    $ArchivePath = Join-Path $iconMaker 'origin.zip'
+}
+$archiveFile = Get-Item -LiteralPath $ArchivePath
 if ($archiveFile.PSIsContainer) { throw "Expected an icon ZIP: $ArchivePath" }
 
 $variant = "Clean Icons $($release.version)"
@@ -69,15 +74,8 @@ foreach ($profile in $profiles) {
         throw "Unexpected Interface directory: $interface"
     }
     $profile | Add-Member NoteProperty IconsPath (Join-Path $interface.FullName 'ICONS')
-    if (Test-Path -LiteralPath $profile.IconsPath) {
-        $existing = Get-Item -LiteralPath $profile.IconsPath -Force
-        if (-not $existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
-            throw "Unexpected ICONS directory: $($profile.IconsPath)"
-        }
-    }
 }
 
-$iconMaker = Join-Path $repo 'tools\IconMaker'
 if ($Matte) {
     $variant += ' Matte'
     & $Python (Join-Path $iconMaker 'src\tool_soft\matte-clean-icons.py') $archiveFile.FullName --flavor $Flavor
@@ -90,8 +88,22 @@ foreach ($profile in $profiles) {
     if ($Matte) {
         $installArchive = Join-Path $iconMaker "artifect\tool_soft\$($profile.Flavor)\CleanIcons-$($release.version)-Matte.zip"
     }
-    $archive = [IO.Compression.ZipFile]::OpenRead($installArchive)
+    $target = $profile.IconsPath
+    $mutex = [Threading.Mutex]::new($false, "Global\wow-tools-clean-icons-$($profile.Flavor)")
+    $locked = $false
+    $archive = $null
     try {
+        try { $locked = $mutex.WaitOne(0) }
+        catch [Threading.AbandonedMutexException] { $locked = $true }
+        if (-not $locked) { throw "Another icon install or verification is running for $($profile.Flavor)." }
+
+        if (Test-Path -LiteralPath $target) {
+            $existing = Get-Item -LiteralPath $target -Force
+            if (-not $existing.PSIsContainer -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+                throw "Unexpected ICONS directory: $target"
+            }
+        }
+        $archive = [IO.Compression.ZipFile]::OpenRead($installArchive)
         $entries = @{}
         foreach ($entry in $archive.Entries) {
             if ($entry.FullName -ceq 'ICONS/') { continue }
@@ -103,7 +115,6 @@ foreach ($profile in $profiles) {
         }
         if ($entries.Count -ne $release.textureCount -or $entries.Count -eq 0) { throw 'Unexpected texture count.' }
 
-        $target = $profile.IconsPath
         if (Test-IconDirectory $target $entries -VerifyContent) {
             Write-Output "$variant already verified ($($profile.Flavor)): $target"
             continue
@@ -120,7 +131,7 @@ foreach ($profile in $profiles) {
             foreach ($item in $entries.GetEnumerator()) {
                 [IO.Compression.ZipFileExtensions]::ExtractToFile($item.Value, (Join-Path $stage $item.Key), $false)
             }
-            if (-not (Test-IconDirectory $stage $entries)) { throw "Staged texture verification failed: $stage" }
+            if (-not (Test-IconDirectory $stage $entries -VerifyContent)) { throw "Staged texture verification failed: $stage" }
 
             if (Test-Path -LiteralPath $target) {
                 [IO.Directory]::CreateDirectory((Split-Path $backup -Parent)) | Out-Null
@@ -138,5 +149,9 @@ foreach ($profile in $profiles) {
         } finally {
             if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse }
         }
-    } finally { $archive.Dispose() }
+    } finally {
+        if ($archive) { $archive.Dispose() }
+        if ($locked) { $mutex.ReleaseMutex() }
+        $mutex.Dispose()
+    }
 }

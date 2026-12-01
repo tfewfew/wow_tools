@@ -8,7 +8,7 @@
 
 处理 QuestEcho 语音归一化或部署其工具时，使用 `tools/QuestEchoVoice/SKILL.md`。
 
-开发、生成或归档图标材质效果时，使用 `tools/IconMaker/SKILL.md`。
+开发、生成、归档或安装图标材质效果时，使用 `tools/IconMaker/SKILL.md`。运行已发布的图标安装入口执行本地安装和核验，由安装脚本按客户端加锁。修改源码和同步正式工作区沿用下方工作区锁流程。
 
 修复已安装第三方插件或维护插件补丁时，使用 `skills/addon-fix/SKILL.md` 作为统一入口。每次修复遍历所选服务器的全部补丁映射和已安装插件，补丁在根目录 `addon_fix` 按 `titan` / `forerver` 和插件目录名称归档。确认问题已由其他方式修复后，在对应映射记录含当前版本在内的停止版本及源码核对依据。
 
