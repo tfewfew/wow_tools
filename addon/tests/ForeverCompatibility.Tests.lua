@@ -10,9 +10,12 @@ local playerFaction = "Horde"
 local targetGUID, targetName, interactable, interactCVar = nil, "模拟鱼漂", false, "3"
 local guidFailure, interactFailure = false, false
 local messages = {}
-local gcValues, gcCalls = { setpause = 350, setstepmul = 250 }, 0
+local gcValues, gcCalls, gcHeap = { setpause = 350, setstepmul = 250 }, 0, 1024
 function collectgarbage(option, value)
-    if option == "count" then return 1024 end
+    if option == "count" then
+        assert(value == nil, "Heap sampling must use the read-only count API")
+        return gcHeap
+    end
     assert(gcValues[option] and type(value) == "number", "Unexpected GC operation")
     gcCalls = gcCalls + 1
     local previous = gcValues[option]
@@ -1129,6 +1132,42 @@ for _, object in ipairs(widgets) do
     if object.kind == "FontString" and object:GetText() == "校准周期（秒）" then secondsLabel = object end
 end
 assert(secondsLabel, "Lua GC period unit must be seconds")
+do
+    local monitor
+    for _, frame in ipairs(frames) do
+        local onEvent = frame.scripts.OnEvent
+        if frame.events.PLAYER_ENTERING_WORLD and onEvent and debug.getinfo(onEvent, "S").source:match("LuaGC%.lua$") then
+            monitor = frame
+            break
+        end
+    end
+    assert(monitor and monitor.events.PLAYER_LOGOUT, "Lua heap monitor must bind to the client lifecycle")
+    local nativeTicker, nativeNewProxy = C_Timer.NewTicker, newproxy
+    local sample, marker
+    function C_Timer.NewTicker(seconds, callback)
+        sample = callback
+        return nativeTicker(seconds, callback)
+    end
+    function newproxy(prototype)
+        local proxy = nativeNewProxy(prototype)
+        if prototype ~= true then marker = proxy end
+        return proxy
+    end
+    monitor.scripts.OnEvent(monitor, "PLAYER_ENTERING_WORLD")
+    assert(type(sample) == "function" and type(getmetatable(marker).__gc) == "function",
+        "Lua heap monitor must bind to the native ticker and proxy finalizer")
+    WoWTools.settings.Open("ui_addons")
+    uiTabs.Lua.scripts.OnClick(uiTabs.Lua)
+    local view = WoWTools.luaGC.views[1]
+    assert(view.heap:IsVisible() and view.heap:GetText() == "Lua 堆大小  1.00 MiB", "Live heap must bind to the Lua panel")
+    gcHeap = 768
+    getmetatable(marker).__gc(marker)
+    sample()
+    assert(view.collection:IsVisible() and view.collection:GetText():find("12:00:00", 1, true)
+        and view.collection:GetText():find("256.00 KiB", 1, true), "GC estimate must bind to the Lua panel")
+    monitor.scripts.OnEvent(monitor, "PLAYER_LOGOUT")
+    C_Timer.NewTicker, newproxy, gcHeap = nativeTicker, nativeNewProxy, 1024
+end
 
 local petXP = WoWTools.petXPBar
 assert(petXP == WoWTools.modules.pet_xp_bar, "Pet XP module export failed")
