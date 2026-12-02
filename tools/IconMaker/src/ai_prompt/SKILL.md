@@ -1,13 +1,21 @@
+---
+name: icon-maker-ai-prompt
+description: 用 OpenAI 图片编辑 API 生成 IconMaker 图标包，按请求时间戳归档 ZIP 和实际提示词。
+---
+
 # ai_prompt
 
-从 IconMaker 的锁定版 `origin.zip` 生成 80 年代复古地下城风格图标。使用 [已确认的提示词](prompt.txt)、`gpt-image-2` 的 Low 档和单张原版图板输入。每张图板是 1024×1024，排 36 个 128×128 图标，图标间留 32 px，四周留 48 px。提示词以 4 px 方块作为每个图标的视觉颗粒尺度。按原位裁切，保留原版文件名和透明通道，内容相同的原图共用生成结果。
+从 IconMaker 的锁定版 `origin.zip` 生成图标包。使用 `gpt-image-2` 的 Low 档和单张原版图板输入。每张图板是 1024×1024，排 36 个 128×128 图标，图标间留 32 px，四周留 48 px。按原位裁切，保留原版文件名和透明通道，内容相同的原图共用生成结果。
+
+发起新请求时用 `--prompt-file` 指定一个 UTF-8 文件，内容包含本次风格要求和 6×6 图板布局。沿用某次交付时可直接指定该目录的 `prompt.txt`。脚本在拼装前保存本次提示词，续跑使用同一份快照。要更换提示词，请发起新请求。
 
 使用带 Pillow 的 Python 3.11+。从仓库根目录运行，要求本地已有 `tools/IconMaker/origin.zip`。调用 API 的步骤读取当前进程的 `OPENAI_API_KEY`。如果它已配在 Windows 用户环境变量里，在当前 PowerShell 中可以这样读取。
 
 ```powershell
 $env:OPENAI_API_KEY = [Environment]::GetEnvironmentVariable('OPENAI_API_KEY', 'User')
 $iconMakerAi = '.\tools\IconMaker\src\ai_prompt\ai_prompt.py'
-python $iconMakerAi run --flavor forerver --budget-usd 17
+$iconMakerPrompt = '<本次完整提示词文件>'
+python $iconMakerAi run --flavor forerver --prompt-file $iconMakerPrompt --budget-usd 17
 ```
 
 `run` 自动执行全部步骤。每次启动 `prepare` 或新 `run` 时生成一个香港时间的请求时间戳。记下输出的 `Request` 值，续跑时在命令后加 `--request <时间戳>`。`--flavor titan` 使用时光服的独立输出目录。默认同时请求 4 张图板，可用 `--workers` 指定 1 至 8。预算根据返回的 token 用量和待提交图板的预估成本计算。API 请求结果不明确时，会为该次请求保留预估费用。
@@ -15,7 +23,7 @@ python $iconMakerAi run --flavor forerver --budget-usd 17
 也可以分阶段执行。单独运行 `prepare` 只读取原图、拼装图板和快照提示词。
 
 ```powershell
-python $iconMakerAi prepare --flavor forerver
+python $iconMakerAi prepare --flavor forerver --prompt-file $iconMakerPrompt
 $iconMakerRequest = '<prepare 输出的时间戳>'
 python $iconMakerAi generate --flavor forerver --request $iconMakerRequest
 python $iconMakerAi collect --flavor forerver --request $iconMakerRequest

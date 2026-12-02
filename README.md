@@ -148,7 +148,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 安装像素版时加 `-Pixel`，用 `-ArchivePath` 指定归档的像素版 ZIP，并用 `-Flavor` 选择与同名 `.zip.json` 校验记录一致的客户端。只核对安装记录和数量时再加 `-VerifyOnly`。
 
-复古地下城版 `ai_prompt` 使用固定的 6×6 图板和 OpenAI 图片编辑 API 批量重绘。发布时按请求时间戳归档 ZIP 和实际使用的提示词。[ai_prompt 操作说明](tools/IconMaker/src/ai_prompt/README.md)
+`ai_prompt` 使用固定的 6×6 图板和 OpenAI 图片编辑 API 批量重绘。每次请求指定提示词文件，发布时按请求时间戳归档 ZIP 和实际使用的提示词。[ai_prompt 技能](tools/IconMaker/src/ai_prompt/SKILL.md)
 
 ## 自动战斗
 

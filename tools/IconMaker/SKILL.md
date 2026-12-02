@@ -5,8 +5,9 @@ description: 创建、维护和归档 wow_tools 的游戏图标材质效果，�
 
 # IconMaker
 
-- 源码按效果放在 `src/<效果名>/`。AI 生成的效果使用 `ai_` 前缀，算法或批处理工具生成的效果使用 `tool_` 前缀。现有折中哑光算法命名为 `tool_soft`。
+- 技能和脚本按效果放在 `src/<效果名>/`。AI 生成的效果使用 `ai_` 前缀，算法或批处理工具生成的效果使用 `tool_` 前缀。现有折中哑光算法命名为 `tool_soft`。
 - ZIP、来源及校验记录、预览图等产物按同名效果放在 `artifect/<效果名>/<客户端>/`。时光服用 `titan`，无限服用 `forerver`。两服即使使用同一来源，也分别保留各自的产物目录。产物留在本地，源码和维护规则进入 Git。
+- AI 每次请求实际发送的提示词与对应产物一同归档到 `artifect/<效果名>/<客户端>/<请求时间戳>/`。
 - 生成或预览只写本地归档。用户明确要求应用时，按下方流程安装到所选客户端并备份当前材质。
 
 ## 原版素材
@@ -27,9 +28,11 @@ python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py --flavor all
 
 ## ai_pixel_gpt
 
-使用内置 ImageGen，将原图作为第一张输入，像素风参考作为第二张输入，再粘贴 [像素风提示词](src/ai_pixel_gpt/prompt.txt)。从 `origin.zip` 取原图。多图先排成方形图标的图板，提示词末尾补充外框尺寸、方格坐标和图标顺序。分别按图标原尺寸和 32 像素检查轮廓、色块与辨识度。
+使用内置 ImageGen 和像素风参考生成样图。首版样图和实际使用的提示词已同批归档。[ai_pixel_gpt 技能](src/ai_pixel_gpt/SKILL.md)
 
-首版无限服样图包含蓝光剑、红药瓶和火球。生成图、输入图板、风格参考、完整提示词和对照图归档在 `artifect/ai_pixel_gpt/forerver`。
+## ai_prompt
+
+使用 OpenAI 图片编辑 API 批量处理 6×6 图板。新请求指定提示词文件，续跑读取该请求的快照。交付目录按请求时间戳保存 ZIP 和实际使用的提示词。[ai_prompt 技能](src/ai_prompt/SKILL.md)
 
 ## 安装、校验和恢复
 

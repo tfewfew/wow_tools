@@ -28,7 +28,6 @@ ICONMAKER = Path(__file__).resolve().parents[2]
 REPO = ICONMAKER.parents[1]
 ORIGIN = ICONMAKER / "origin.zip"
 RELEASE = REPO / "skills" / "wow-tools" / "scripts" / "clean-icons-release.json"
-PROMPT = Path(__file__).with_name("prompt.txt")
 WORK_ROOT = REPO / ".local-backups" / "IconMaker" / "ai_prompt"
 DELIVERY_ROOT = ICONMAKER / "artifect" / "ai_prompt"
 CLIENTS = {"forerver": "Forever", "titan": "Titan"}
@@ -157,12 +156,27 @@ def load_plan(work, flavor):
     return plan
 
 
-def prepare(work, flavor):
-    # Freeze the actual API prompt before writing the boards.
-    prompt = work / "prompt.txt"
-    if not prompt.exists():
-        text = PROMPT.read_text(encoding="utf-8")
-        write_bytes(prompt, text.encode("utf-8"))
+def snapshot_prompt(work, source):
+    snapshot = work / "prompt.txt"
+    if source is None:
+        if not snapshot.is_file():
+            raise ValueError("Pass --prompt-file to provide this request's prompt.")
+        return snapshot
+
+    prompt = source.read_text(encoding="utf-8-sig")
+    if not prompt.strip():
+        raise ValueError("The prompt file is empty.")
+    data = prompt.encode("utf-8")
+    if snapshot.is_file():
+        if snapshot.read_bytes() != data:
+            raise ValueError("This request already has a different prompt. Start a new request for the new prompt.")
+    else:
+        write_bytes(snapshot, data)
+    return snapshot
+
+
+def prepare(work, flavor, prompt_source=None):
+    prompt = snapshot_prompt(work, prompt_source)
 
     plan_path = work / "plan.json"
     if plan_path.exists():
@@ -473,12 +487,18 @@ def main():
     parser.add_argument("action", choices=("prepare", "generate", "collect", "crop", "publish", "run"))
     parser.add_argument("--flavor", choices=CLIENTS, required=True)
     parser.add_argument("--request", help="resume a request by its printed timestamp")
+    parser.add_argument("--prompt-file", type=Path, help="UTF-8 prompt for a new request")
     parser.add_argument("--workers", type=int, choices=range(1, 9), default=4)
     parser.add_argument("--budget-usd", type=usd_budget, default=17_000_000,
                         help="estimated total generation budget for the request (default: 17 USD)")
     options = parser.parse_args()
-    if options.request is None and options.action not in ("prepare", "run"):
+    prepares = options.action in ("prepare", "run")
+    if options.request is None and not prepares:
         parser.error(f"{options.action} requires --request from prepare")
+    if options.prompt_file is not None and not prepares:
+        parser.error("--prompt-file applies to prepare and run")
+    if options.request is None and options.prompt_file is None:
+        parser.error("a new request requires --prompt-file")
     if options.request is not None and not REQUEST_ID.fullmatch(options.request):
         parser.error("--request must be a timestamp printed by prepare or run")
 
@@ -490,8 +510,8 @@ def main():
             raise ValueError(f"Unknown request: {work}")
         print(f"Request: {work.name}", flush=True)
         with work_lock(work):
-            if options.action in ("prepare", "run"):
-                plan = prepare(work, options.flavor)
+            if prepares:
+                plan = prepare(work, options.flavor, options.prompt_file)
             else:
                 plan = load_plan(work, options.flavor)
             if options.action in ("generate", "run"):
