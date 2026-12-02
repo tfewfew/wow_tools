@@ -10,7 +10,7 @@ Windows 下直接浏览 ZIP 中的 TGA 纹理。应用只读取 ZIP，预览时�
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tgaWatcher\build.ps1
 ~~~
 
-双击生成的 tgaWatcher.exe，选择「打开 ZIP」，也可以将 ZIP 拖进窗口或作为命令行参数传入。
+双击生成的 tgaWatcher.exe，选择「打开 ZIP」，也可以将 ZIP 拖进窗口或作为命令行参数传入。继续拖入另一个 ZIP 会关闭当前包，从新包的第 1 页开始浏览。在单图预览窗口里也可以拖入 ZIP，切换时会自动关闭单图预览。
 
 ## 浏览
 

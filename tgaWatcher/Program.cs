@@ -21,6 +21,8 @@ namespace TgaWatcher
 
     internal sealed class WatcherWindow : Form
     {
+        private const string EmptyGalleryText = "点击「打开 ZIP」或将 ZIP 拖到窗口";
+
         private readonly FlowLayoutPanel grid = new FlowLayoutPanel();
         private readonly Label empty = new Label();
         private readonly Label archiveName = new Label();
@@ -48,7 +50,6 @@ namespace TgaWatcher
             ForeColor = Ui.Text;
             ClientSize = new Size(1030, 836);
             MinimumSize = new Size(620, 480);
-            AllowDrop = true;
 
             var layout = new TableLayoutPanel
             {
@@ -65,13 +66,7 @@ namespace TgaWatcher
             layout.Controls.Add(CreateFooter(), 0, 3);
             Controls.Add(layout);
 
-            DragEnter += (sender, args) => args.Effect = DroppedZip(args) == null
-                ? DragDropEffects.None : DragDropEffects.Copy;
-            DragDrop += async (sender, args) =>
-            {
-                string path = DroppedZip(args);
-                if (path != null) await OpenArchive(path);
-            };
+            ZipDrop.Register(this, async path => await OpenArchive(path, replaceCurrent: true));
             Shown += async (sender, args) =>
             {
                 if (!string.IsNullOrWhiteSpace(initialPath)) await OpenArchive(initialPath);
@@ -131,7 +126,7 @@ namespace TgaWatcher
             grid.Padding = new Padding(7);
             grid.Visible = false;
             empty.Dock = DockStyle.Fill;
-            empty.Text = "点击「打开 ZIP」或将 ZIP 拖到这里";
+            empty.Text = EmptyGalleryText;
             empty.ForeColor = Ui.Muted;
             empty.TextAlign = ContentAlignment.MiddleCenter;
             gallery.Controls.Add(grid);
@@ -194,18 +189,20 @@ namespace TgaWatcher
             }
         }
 
-        private static string DroppedZip(DragEventArgs args)
-        {
-            var paths = args.Data.GetData(DataFormats.FileDrop) as string[];
-            return paths != null && paths.Length == 1 && paths[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase)
-                ? paths[0] : null;
-        }
-
-        private async Task OpenArchive(string path)
+        private async Task OpenArchive(string path, bool replaceCurrent = false)
         {
             CancellationTokenSource work = BeginWork("正在读取 ZIP…");
             try
             {
+                if (replaceCurrent && archive != null)
+                {
+                    archive = null;
+                    archiveName.Text = "尚未打开 ZIP";
+                    tips.SetToolTip(archiveName, null);
+                    ShowPage(0, new List<TgaArchive.Preview>());
+                    RefreshFooter();
+                }
+
                 path = Path.GetFullPath(path);
                 TgaArchive catalog = await Task.Run(() => TgaArchive.Open(path, work.Token), work.Token);
                 List<TgaArchive.Preview> loaded = await Task.Run(() => catalog.LoadPage(1, work.Token), work.Token);
@@ -281,14 +278,23 @@ namespace TgaWatcher
                 FinishWork(work);
             }
 
+            string replacement = null;
             using (image)
             {
                 if (show)
                 {
                     using (var window = new ImageWindow(entry, image))
+                    {
+                        ZipDrop.Register(window, path =>
+                        {
+                            replacement = path;
+                            window.Close();
+                        });
                         window.ShowDialog(this);
+                    }
                 }
             }
+            if (replacement != null) await OpenArchive(replacement, replaceCurrent: true);
         }
 
         private CancellationTokenSource BeginWork(string message)
@@ -349,7 +355,7 @@ namespace TgaWatcher
                     grid.Controls.Add(tile);
                 }
 
-                empty.Text = "此 ZIP 中没有 TGA 文件";
+                empty.Text = archive == null ? EmptyGalleryText : "此 ZIP 中没有 TGA 文件";
                 empty.Visible = loaded.Count == 0;
                 grid.Visible = loaded.Count > 0;
             }
@@ -414,6 +420,44 @@ namespace TgaWatcher
             tips.Dispose();
             DisposePreviews(previews);
             base.OnFormClosed(args);
+        }
+    }
+
+    internal static class ZipDrop
+    {
+        internal static void Register(Control window, Action<string> open)
+        {
+            DragEventHandler enter = (sender, args) =>
+                args.Effect = GetPath(args) == null ? DragDropEffects.None : DragDropEffects.Copy;
+            DragEventHandler drop = (sender, args) =>
+            {
+                string path = GetPath(args);
+                args.Effect = path == null ? DragDropEffects.None : DragDropEffects.Copy;
+                if (path != null)
+                {
+                    // Finish the drop before replacing the thumbnails or closing the image window.
+                    window.BeginInvoke(open, path);
+                }
+            };
+            RegisterTree(window, enter, drop);
+        }
+
+        private static void RegisterTree(Control target, DragEventHandler enter, DragEventHandler drop)
+        {
+            target.AllowDrop = true;
+            target.DragEnter += enter;
+            target.DragDrop += drop;
+            target.ControlAdded += (sender, args) => RegisterTree(args.Control, enter, drop);
+            foreach (Control child in target.Controls) RegisterTree(child, enter, drop);
+        }
+
+        internal static string GetPath(DragEventArgs args)
+        {
+            if (args.Data == null || (args.AllowedEffect & DragDropEffects.Copy) == 0) return null;
+
+            var paths = args.Data.GetData(DataFormats.FileDrop, false) as string[];
+            if (paths == null || paths.Length != 1 || string.IsNullOrEmpty(paths[0])) return null;
+            return paths[0].EndsWith(".zip", StringComparison.OrdinalIgnoreCase) ? paths[0] : null;
         }
     }
 }
