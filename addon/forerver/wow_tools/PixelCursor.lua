@@ -1,10 +1,15 @@
 local HARDWARE_CURSOR = "HardwareCursor"
 local CURSOR_SIZE = "cursorSizePreferred"
 local SIZES = { [0] = 32, 48, 64, 96, 128 }
-local BLANK_CURSOR = "Interface\\AddOns\\wow_tools\\Media\\PixelCursorBlank.tga"
+-- Glint hides the software cursor with a transparent texture from the client data.
+local BLANK_CURSORS = {
+    "Interface\\WorldMap\\Talador\\Gulrok4",
+    "Interface\\AdventureMap\\Shadowlands\\Torghast\\TG93_Floor_MM\\C30",
+}
 
-local driver, picture, texture, worldLayer
+local driver, picture, texture
 local active, nativeHidden, changingCursor
+local blankIndex = 1
 local hardwareBefore, drawnSize, spriteSize
 local externalCursor, externalFocus, worldTooltip
 local hooksInstalled, fishingPole
@@ -15,14 +20,12 @@ end
 
 local function GetFocus()
     local focus = GetMouseFoci()[1]
-    if IsSecret(focus) then return nil, false end
-    local overWorldLayer = focus ~= nil and focus == worldLayer
-    return (not focus or overWorldLayer) and WorldFrame or focus, overWorldLayer
+    if IsSecret(focus) then return nil end
+    return focus or WorldFrame
 end
 
 local function GiveBackCursor()
     picture:Hide()
-    if worldLayer then worldLayer:Hide() end
     if not nativeHidden then return end
 
     nativeHidden = false
@@ -31,46 +34,38 @@ local function GiveBackCursor()
     changingCursor = false
 end
 
-local function RememberExternalCursor(requested)
+local function RememberExternalCursor(requested, setter, ...)
     if not active or changingCursor then return end
     externalCursor = requested
     externalFocus = requested and GetFocus() or nil
-    -- The original call already set the cursor. Leave its result in place.
+    local wasHidden = nativeHidden
     nativeHidden = false
-    GiveBackCursor()
+    picture:Hide()
+    if not wasHidden then return end
+
+    -- CURSOR_CHANGED can run before this post-hook. Restore the caller's cursor
+    -- in case that event reapplied the blank texture during the original call.
+    changingCursor = true
+    local ok, result = pcall(setter, ...)
+    if not ok or result == false then ResetCursor() end
+    changingCursor = false
 end
 
 local function InstallHooks()
     if hooksInstalled then return end
     hooksecurefunc("SetCursor", function(name)
-        RememberExternalCursor(IsSecret(name) or name ~= nil)
+        RememberExternalCursor(IsSecret(name) or name ~= nil, SetCursor, name)
     end)
     hooksecurefunc("SetCursorByMode", function(mode)
-        RememberExternalCursor(IsSecret(mode) or mode ~= Enum.Cursormode.PointCursor)
+        RememberExternalCursor(IsSecret(mode) or mode ~= Enum.Cursormode.PointCursor, SetCursorByMode, mode)
     end)
     hooksecurefunc("ResetCursor", function()
-        RememberExternalCursor(false)
+        RememberExternalCursor(false, ResetCursor)
     end)
     UIParent:HookScript("OnHide", function()
         if active then GiveBackCursor() end
     end)
     hooksInstalled = true
-end
-
-local function SetupWorldLayer()
-    if worldLayer then return end
-    local layer = CreateFrame("Frame", nil, WorldFrame)
-    layer:Hide()
-    if not (layer.SetMouseClickEnabled and layer.SetMouseMotionEnabled
-            and layer.SetPropagateMouseMotion) then return end
-
-    layer:SetAllPoints(WorldFrame)
-    layer:SetFrameLevel(WorldFrame:GetFrameLevel() + 1)
-    layer:SetMouseClickEnabled(false)
-    layer:SetPropagateMouseMotion(true)
-    layer:SetMouseMotionEnabled(true)
-    layer:EnableMouseWheel(false)
-    worldLayer = layer
 end
 
 local function SetSprite()
@@ -121,7 +116,7 @@ local function UseNativeCursor(focus)
     local held = GetCursorInfo()
     if IsSecret(held) or held ~= nil then return true end
     if focus ~= WorldFrame then return false end
-    if not worldLayer or worldTooltip or fishingPole then return true end
+    if worldTooltip or fishingPole then return true end
 
     local mouseover = UnitExists("mouseover")
     if IsSecret(mouseover) or mouseover then return true end
@@ -134,20 +129,35 @@ local function UseNativeCursor(focus)
     return false
 end
 
+local function HideNativeCursor()
+    changingCursor = true
+    local ok, result = pcall(SetCursor, BLANK_CURSORS[blankIndex])
+    if not ok or result ~= true then
+        local other = 3 - blankIndex
+        ok, result = pcall(SetCursor, BLANK_CURSORS[other])
+        if ok and result == true then blankIndex = other end
+    end
+    changingCursor = false
+    if not ok or result ~= true then return false end
+    nativeHidden = true
+    return true
+end
+
+local function RefreshNativeCursor(event)
+    if changingCursor or not nativeHidden then return end
+    if UseNativeCursor(GetFocus()) then
+        if event == "CURSOR_CHANGED" then nativeHidden = false end
+        GiveBackCursor()
+    elseif not HideNativeCursor() then
+        GiveBackCursor()
+    end
+end
+
 local function Update()
-    local focus, overWorldLayer = GetFocus()
-    if UseNativeCursor(focus) then
+    if UseNativeCursor(GetFocus()) then
         GiveBackCursor()
         return
     end
-    if focus == WorldFrame and not overWorldLayer then
-        -- Mouse focus can take a frame to update after the motion layer is shown.
-        if nativeHidden then GiveBackCursor() end
-        worldLayer:Show()
-        return
-    end
-    if worldLayer and focus ~= WorldFrame then worldLayer:Hide() end
-
     local x, y = GetCursorPosition()
     local scale = UIParent:GetEffectiveScale()
     if IsSecret(x) or IsSecret(y) or scale <= 0 then
@@ -155,16 +165,6 @@ local function Update()
         return
     end
 
-    changingCursor = true
-    -- An explicit transparent texture replaces the software cursor's image.
-    -- Selecting NoCursor by mode can leave the original pointer visible.
-    local ok, result = pcall(SetCursor, BLANK_CURSOR)
-    changingCursor = false
-    nativeHidden = true
-    if not ok or result ~= true then
-        GiveBackCursor()
-        return
-    end
     local size = PixelUtil.ConvertPixelsToUIForRegion(spriteSize, picture)
     if drawnSize ~= size then
         picture:SetSize(size, size)
@@ -172,6 +172,10 @@ local function Update()
     end
     picture:ClearAllPoints()
     picture:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x / scale, y / scale)
+    if not HideNativeCursor() then
+        GiveBackCursor()
+        return
+    end
     picture:Show()
 end
 
@@ -192,12 +196,15 @@ local function OnEvent(_, event, value)
         Disable()
     elseif event == "PLAYER_EQUIPMENT_CHANGED" then
         if value == 16 then ReadFishingEquipment() end
+    elseif event == "CURSOR_CHANGED" or event == "UPDATE_MOUSEOVER_UNIT" then
+        RefreshNativeCursor(event)
     elseif event == "WORLD_CURSOR_TOOLTIP_UPDATE" then
         if IsSecret(value) then
             worldTooltip = true
         elseif value ~= Enum.WorldCursorAnchorType.Nameplate then
             worldTooltip = value ~= nil and value ~= Enum.WorldCursorAnchorType.None
         end
+        RefreshNativeCursor(event)
     elseif event == "CVAR_UPDATE" and not IsSecret(value) and type(value) == "string" then
         local cvar = value:lower()
         if cvar == HARDWARE_CURSOR:lower() and C_CVar.GetCVar(HARDWARE_CURSOR) ~= "0" then
@@ -242,8 +249,6 @@ local function Enable()
         return false
     end
 
-    -- Some Forever builds restrict configuring mouse propagation in combat.
-    pcall(SetupWorldLayer)
     InstallHooks()
     ReadFishingEquipment()
     local before = C_CVar.GetCVar(HARDWARE_CURSOR)
@@ -261,6 +266,8 @@ local function Enable()
     active = true
     driver:RegisterEvent("PLAYER_LOGOUT")
     driver:RegisterEvent("CVAR_UPDATE")
+    driver:RegisterEvent("CURSOR_CHANGED")
+    driver:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
     driver:RegisterEvent("WORLD_CURSOR_TOOLTIP_UPDATE")
     driver:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
     driver:SetScript("OnUpdate", Update)
