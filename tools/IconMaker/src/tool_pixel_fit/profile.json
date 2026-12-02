@@ -1,0 +1,8 @@
+{
+  "grid": 32,
+  "colors": 20,
+  "sampling": "nearest",
+  "gamma": 1.12,
+  "contrast": 1.0,
+  "saturation": 1.12
+}
