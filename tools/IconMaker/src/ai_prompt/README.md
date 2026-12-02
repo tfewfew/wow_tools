@@ -1,6 +1,6 @@
 # ai_prompt
 
-从 IconMaker 的锁定版 `origin.zip` 生成 80 年代复古地下城风格图标。使用 [已确认的提示词](prompt.txt)、`gpt-image-2` 的 Low 档和单张原版图板输入。每张图板是 1024×1024，排 36 个 128×128 图标，图标间留 32 px，四周留 48 px。按原位裁切，保留原版文件名和透明通道，内容相同的原图共用生成结果。
+从 IconMaker 的锁定版 `origin.zip` 生成 80 年代复古地下城风格图标。使用 [已确认的提示词](prompt.txt)、`gpt-image-2` 的 Low 档和单张原版图板输入。每张图板是 1024×1024，排 36 个 128×128 图标，图标间留 32 px，四周留 48 px。提示词以 4 px 方块作为每个图标的视觉颗粒尺度。按原位裁切，保留原版文件名和透明通道，内容相同的原图共用生成结果。
 
 使用带 Pillow 的 Python 3.11+。从仓库根目录运行，要求本地已有 `tools/IconMaker/origin.zip`。调用 API 的步骤读取当前进程的 `OPENAI_API_KEY`。如果它已配在 Windows 用户环境变量里，在当前 PowerShell 中可以这样读取。
 
