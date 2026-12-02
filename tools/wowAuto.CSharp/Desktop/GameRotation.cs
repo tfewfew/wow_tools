@@ -248,10 +248,10 @@ internal sealed partial class GameSession
 
     private static NameMatch? ResolveName(string text, CharacterRecord[] catalog)
     {
-        var matches = catalog.Where(role => text == role.Name || text == $"{role.Name}-{role.DisplayRealm}").ToArray();
+        var matches = catalog.Where(role => text == role.MenuName || text == role.MenuFullName).ToArray();
         bool exact = matches.Length > 0;
         if (!exact)
-            matches = catalog.Where(role => Near(text, role.Name) || Near(text, $"{role.Name}-{role.DisplayRealm}")).ToArray();
+            matches = catalog.Where(role => Near(text, role.MenuName) || Near(text, role.MenuFullName)).ToArray();
         string[] names = matches.Select(role => role.Name).Distinct().ToArray();
         return names.Length == 1 ? new(names[0], exact, matches.Select(role => role.Account).Distinct().ToArray()) : null;
     }

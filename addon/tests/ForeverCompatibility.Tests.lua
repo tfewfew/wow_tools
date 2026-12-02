@@ -1958,7 +1958,7 @@ if not TEST_THIRD_PARTY_DISABLED then
         Enum.GameRule = {HardcoreRuleset=10, PvPRuleset=213, RPRuleset=214}
         C_GameRules = {IsGameRuleActive=function(rule) return rule == Enum.GameRule.PvPRuleset end}
     end
-    local name, realm = WoWTools.GetCharacterIdentity()
+    local name, realm = characterInfo.PlayerIdentity()
     local expectedName, expectedRealm = "采集测试", "时光测试"
     if flavor == "forerver" then expectedName, expectedRealm = "采集测试 霜", "PvP" end
     assert(name == expectedName and realm == expectedRealm, "Native player identity fallback failed")
@@ -1975,7 +1975,7 @@ if not TEST_THIRD_PARTY_DISABLED then
             "Regional names with different surnames share an account character record")
     else
         function GetRealmName() return "原有服务器" end
-        local legacyName, legacyRealm = WoWTools.GetCharacterIdentity()
+        local legacyName, legacyRealm = characterInfo.PlayerIdentity()
         assert(legacyName == expectedName and legacyRealm == "原有服务器", "The standard realm key changed")
     end
 

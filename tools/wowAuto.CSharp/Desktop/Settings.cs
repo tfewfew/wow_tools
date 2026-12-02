@@ -233,7 +233,7 @@ internal static class SettingsRules
             var enabled = new HashSet<string>(StringComparer.Ordinal);
             foreach (RoleSettings role in roles)
             {
-                if (!Regex.IsMatch(role.Name, @"^[\p{L}\p{M}]{1,24}$") || string.IsNullOrWhiteSpace(role.Realm) ||
+                if (!ValidRoleName(role.Name) || string.IsNullOrWhiteSpace(role.Realm) ||
                     Regex.IsMatch(role.Realm, @"[\\/\p{C}]") || role.Mode is not ("fish" or "fight" or "rest" or "shop") ||
                     (role.UseItem && role.Mode != "fish") || (role.Mode == "rest" && !id.StartsWith("forerver:", StringComparison.Ordinal)) ||
                     !identities.Add((role.Realm, role.Name)) || (role.Enabled && !enabled.Add(role.Name)))
@@ -244,6 +244,8 @@ internal static class SettingsRules
             if (directory.Length != 0 && !Path.IsPathFullyQualified(directory))
                 throw new ArgumentException("游戏安装目录必须使用绝对路径，或留空停用目录扫描。");
     }
+
+    public static bool ValidRoleName(string name) => Regex.IsMatch(name, @"\A[\p{L}\p{M}]{1,24}(?: [\p{L}\p{M}]{1,24})?\z");
 
     private static void ValidateProperties(object value, string path)
     {

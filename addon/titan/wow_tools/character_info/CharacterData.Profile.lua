@@ -1,5 +1,5 @@
--- Forever uses its own per-character SavedVariables and namespaced container APIs.
--- Sample/publish at world entry and sample/publish again at logout. No polling.
+-- Basic role information also serves the desktop catalog when detailed collection is paused.
+local module = WoWTools.modules.character_info
 local events=CreateFrame("Frame")
 local initialized=false
 local function Readable(value)
@@ -14,8 +14,7 @@ local function Integer(value,minimum,maximum)
     return Readable(value) and type(value)=="number" and value>=minimum and value<=maximum and value==math.floor(value)
 end
 local function MaximumLevel()
-    local maximum=Read(GetMaxPlayerLevel)
-    if not Integer(maximum,1,1000) then maximum=Read(GetMaxLevelForLatestExpansion) end
+    local maximum=Read(GetMaxLevelForLatestExpansion)
     if Integer(maximum,1,1000) then return maximum end
 end
 local function FreeSlots()
@@ -35,12 +34,13 @@ local function FreeSlots()
             -- The API's optional bagFamily may be nil for a general-purpose bag.
             if family==nil then family=0 end
             if not Integer(family,0,2147483647) then return -1 end
+            -- General-purpose carried bags only; bank, reagent and specialty bags are excluded.
             if family==0 then total=total+available end
         end
     end
     return total
 end
--- Flat, versioned skill strings keep SavedVariables safe for the external read-only parser.
+-- The same encoded skill fields feed the role panel and the desktop roster.
 local skillGroups={
     [171]="primary",[164]="primary",[333]="primary",[202]="primary",[182]="primary",
     [773]="primary",[755]="primary",[165]="primary",[186]="primary",[393]="primary",[197]="primary",
@@ -186,19 +186,6 @@ local function NameFrom(api)
     local ok, name, qualifier = pcall(api, "player")
     if ok then return IdentityText(name), IdentityText(qualifier) end
 end
-local function RegionalRealm()
-    local rules = Enum and Enum.GameRule
-    local isRuleActive = C_GameRules and C_GameRules.IsGameRuleActive
-    if not rules or type(isRuleActive) ~= "function" then return end
-    local hardcore = rules.HardcoreRuleset and Read(isRuleActive, rules.HardcoreRuleset)
-    local pvp = rules.PvPRuleset and Read(isRuleActive, rules.PvPRuleset)
-    local rp = rules.RPRuleset and Read(isRuleActive, rules.RPRuleset)
-    if hardcore then return "Hardcore" end
-    if pvp and rp then return "RP-PvP" end
-    if rp then return "RP" end
-    if pvp then return "PvP" end
-    if hardcore == false and pvp == false and rp == false then return "PvE" end
-end
 local function PlayerIdentity()
     local name, qualifier = NameFrom(UnitFullName)
     if not name then name, qualifier = NameFrom(UnitNameUnmodified) end
@@ -206,20 +193,11 @@ local function PlayerIdentity()
 
     local realm = IdentityText(Read(GetRealmName))
     if realm then return name, realm end
-    -- Regional names can return a surname in the second unit-name field.
-    -- Keep that surname as part of the name and use the native ruleset as its scope.
-    if Read(RegionalUniqueNamesEnabled) == true then
-        if not name then return end
-        return qualifier and (name .. " " .. qualifier) or name, RegionalRealm()
-    end
     return name, qualifier or IdentityText(Read(GetNormalizedRealmName))
 end
 -- Cache only this login's valid live values. Disk records are not used as fresh data.
-local cached, sampling, leavingWorld, enteredSnapshotSaved
-if WoWTools then
-    WoWTools.GetCharacterIdentity = PlayerIdentity
-    function WoWTools.GetCharacterSnapshot() return cached end
-end
+local cached, sampling, leavingWorld
+module.PlayerIdentity = PlayerIdentity
 local function LogoutIdentity()
     local name,realm=PlayerIdentity()
     local hasName=type(name)=="string" and name~=""
@@ -236,7 +214,7 @@ local function BindLocation()
     if type(location)=="string" and location:match("%S") and #location<=256
         and not location:find("[{}%c]") and location~="?" then return location end
 end
-local classIDs={WARRIOR=1,PALADIN=2,HUNTER=3,ROGUE=4,PRIEST=5,SHAMAN=7,MAGE=8,WARLOCK=9,DRUID=11}
+local classIDs={WARRIOR=1,PALADIN=2,HUNTER=3,ROGUE=4,PRIEST=5,DEATHKNIGHT=6,SHAMAN=7,MAGE=8,WARLOCK=9,DRUID=11}
 local function CharacterClass()
     if type(UnitClass)~="function" then return end
     local ok,_,token,id=pcall(UnitClass,"player")
@@ -244,25 +222,24 @@ local function CharacterClass()
     local mapped=type(token)=="string" and classIDs[token]
     if mapped and (id==nil or id==mapped) then return mapped end
 end
-local function Sample(bags,skills,bind,forLogout)
+local function Sample(bags,skills,bind,forLogout,newLevel)
     if not initialized or sampling then return end
     local name,realm
     if forLogout then name,realm=LogoutIdentity()
     else name,realm=PlayerIdentity() end
     if type(name)~="string" or name=="" or type(realm)~="string" or realm=="" then return end
     if not cached or cached.name~=name or cached.realm~=realm then
-        cached={name=name,realm=realm};enteredSnapshotSaved=false
+        cached={name=name,realm=realm}
     end
     sampling=true
-    local level=Read(UnitLevel,"player")
+    local level=newLevel or Read(UnitLevel,"player")
     if Integer(level,1,1000) then cached.level=level end
     if bags and skills and bind then
         local classID=CharacterClass()
         if classID then cached.classId=classID end
         local maximum,recordedAt=MaximumLevel(),Read(time)
         if maximum and Integer(recordedAt,1,253402300799) then
-            -- Account SavedVariables, keyed by realm, shared by every character.
-            wowToolsRealmLevels[realm]={maxLevel=maximum,recordedAt=recordedAt}
+            cached.realmLevel={maxLevel=maximum,recordedAt=recordedAt}
         end
     end
     if bind then
@@ -282,30 +259,17 @@ local function Sample(bags,skills,bind,forLogout)
         if ok and type(secondary)=="string" and secondary~="?"
             and (not forLogout or not leavingWorld or secondary~="") then cached.secondarySkills=secondary end
     end
+    local recordedAt=(bags and skills and bind) and Read(time)
+    if not Integer(recordedAt,1,253402300799) then recordedAt=nil end
+    module.RecordProfile(cached,recordedAt)
     sampling=false
-    return true
-end
-local function SaveSnapshot()
-    local recordedAt=Read(time)
-    if not cached or not Integer(recordedAt,1,253402300799) then return false end
-    -- The desktop snapshot's v6 parser excludes First Aid, the lowest secondary skill ID.
-    local secondarySkills=(cached.secondarySkills or "?"):gsub("^129|[^;]+;?","")
-    -- SavedVariables are updated in memory here. The client flushes them to disk
-    -- on logout/reload; addons cannot force an online disk write.
-    wowToolsCharacterRecord={version=6,name=cached.name,realm=cached.realm,classId=cached.classId or 0,
-        level=cached.level or 0,freeBagSlots=cached.freeBagSlots or -1,recordedAt=recordedAt,
-        professions=cached.professions or "?",secondarySkills=secondarySkills,
-        bindLocation=cached.bindLocation or "?"}
-    return true
 end
 local liveEvents={"PLAYER_ENTERING_WORLD","PLAYER_LEAVING_WORLD","BAG_UPDATE_DELAYED","SKILL_LINES_CHANGED","PLAYER_LEVEL_UP","HEARTHSTONE_BOUND"}
 local function StartRecording()
     if initialized then return end
     initialized=true
-    if not Readable(wowToolsRealmLevels) or type(wowToolsRealmLevels)~="table" then wowToolsRealmLevels={} end
     events:RegisterEvent("PLAYER_LOGOUT")
     for _,event in ipairs(liveEvents) do events:RegisterEvent(event) end
-    Sample(true,true,true)
 end
 events:RegisterEvent("ADDON_LOADED")
 events:SetScript("OnEvent",function(_,event,addon)
@@ -320,8 +284,7 @@ events:SetScript("OnEvent",function(_,event,addon)
         if event=="PLAYER_LEAVING_WORLD" then leavingWorld=true;return end
         if event=="PLAYER_ENTERING_WORLD" then
             leavingWorld=false
-            local sampled=Sample(true,true,true)
-            if sampled and not enteredSnapshotSaved then enteredSnapshotSaved=SaveSnapshot() end
+            Sample(true,true,true)
             return
         end
         if leavingWorld then return end
@@ -329,12 +292,11 @@ events:SetScript("OnEvent",function(_,event,addon)
         elseif event=="SKILL_LINES_CHANGED" then Sample(false,true)
         elseif event=="HEARTHSTONE_BOUND" then Sample(false,false,true)
         elseif event=="PLAYER_LEVEL_UP" then
-            Sample(false,false)
-            if cached and Integer(addon,1,1000) then cached.level=addon end
+            Sample(false,false,false,false,addon)
         end
         return
     end
     -- Probe every field again, even after LEAVING_WORLD. Unreadable values retain
     -- only this login's valid samples; readable values refresh the final record.
-    if Sample(true,true,true,true) then SaveSnapshot() end
+    Sample(true,true,true,true)
 end)

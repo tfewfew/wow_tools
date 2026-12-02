@@ -75,9 +75,34 @@ function Read-WowLuaValue($Cursor, [int]$Depth) {
     return [pscustomobject]@{Kind=$token.Kind; Start=$token.Start; End=$token.End; Fields=$null}
 }
 
+function Write-WowLuaDataFile([string]$SavedPath, [string]$BackupPath, [bool]$HadTarget, [string]$Original, [string]$Merged) {
+    $target = Join-Path $SavedPath 'wow_tools.lua'
+    $null = Read-WowLuaData $Merged
+    New-Item -ItemType Directory -Path $SavedPath -Force | Out-Null
+    $temporary = Join-Path $SavedPath ('wow_tools-migrate-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try {
+        [IO.File]::WriteAllText($temporary, $Merged, [Text.UTF8Encoding]::new($false))
+        if ($HadTarget -ne [IO.File]::Exists($target)) { throw 'Settings changed during addon migration. Retry sync.' }
+        if ($HadTarget) {
+            if ([IO.File]::ReadAllText($target) -cne $Original) { throw 'Settings changed during addon migration. Retry sync.' }
+            New-Item -ItemType Directory -Path $BackupPath -Force | Out-Null
+            $copy = Join-Path $BackupPath 'wow_tools.lua'
+            Copy-Item -LiteralPath $target -Destination $copy
+            if ((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath $copy).Hash) {
+                throw 'Existing wow_tools settings backup verification failed.'
+            }
+            [IO.File]::Replace($temporary, $target, [Management.Automation.Language.NullString]::Value)
+        } else { [IO.File]::Move($temporary, $target) }
+        if ([IO.File]::ReadAllText($target) -cne $Merged) { throw 'Addon settings migration verification failed.' }
+    } finally {
+        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
+    }
+}
+
 function Merge-WowAddonSettingsGroup([string]$SavedPath, [string]$BackupPath, [string]$GroupKey, $LegacyMappings, [string]$RootGlobal = 'wowDetectorDB') {
     $target = Join-Path $SavedPath 'wow_tools.lua'
-    $text = if (Test-Path -LiteralPath $target) { [IO.File]::ReadAllText($target) } else { '' }
+    $hadTarget = Test-Path -LiteralPath $target
+    $text = if ($hadTarget) { [IO.File]::ReadAllText($target) } else { '' }
     $tables = Read-WowLuaData $text
     $detector = $tables[$RootGlobal]
     if ($detector -and $detector.Kind -ne 'table') { throw "$RootGlobal must be a literal table." }
@@ -105,23 +130,7 @@ function Merge-WowAddonSettingsGroup([string]$SavedPath, [string]$BackupPath, [s
         $separator = if ($detector.NeedsSeparator) { ',' } else { '' }
         $merged = $text.Insert($detector.End-1, $separator + "`n" + $data + ",`n")
     } else { $merged = $text + "`n$RootGlobal = {`n" + $data + "`n}`n" }
-    $null = Read-WowLuaData $merged
-    New-Item -ItemType Directory -Path $SavedPath -Force | Out-Null
-    $temporary = Join-Path $SavedPath ('wow_tools-migrate-' + [guid]::NewGuid().ToString('N') + '.tmp')
-    try {
-        [IO.File]::WriteAllText($temporary, $merged, [Text.UTF8Encoding]::new($false))
-        if (Test-Path -LiteralPath $target) {
-            if ([IO.File]::ReadAllText($target) -cne $text) { throw 'Settings changed during addon migration. Retry sync.' }
-            Copy-Item -LiteralPath $target -Destination (Join-Path $BackupPath 'wow_tools.lua')
-            if ((Get-FileHash -LiteralPath $target).Hash -ne (Get-FileHash -LiteralPath (Join-Path $BackupPath 'wow_tools.lua')).Hash) {
-                throw 'Existing wow_tools settings backup verification failed.'
-            }
-            [IO.File]::Replace($temporary, $target, [Management.Automation.Language.NullString]::Value)
-        } else { [IO.File]::Move($temporary, $target) }
-        if ([IO.File]::ReadAllText($target) -cne $merged) { throw 'Addon settings migration verification failed.' }
-    } finally {
-        if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary }
-    }
+    Write-WowLuaDataFile $SavedPath $BackupPath $hadTarget $text $merged
     return $true
 }
 

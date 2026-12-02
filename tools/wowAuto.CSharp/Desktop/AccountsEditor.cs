@@ -147,10 +147,12 @@ internal sealed class AccountsEditor
 
     private sealed record ClientCatalog(Dictionary<string, CharacterRecord[]> Accounts, IReadOnlyDictionary<string, int> RealmLevels);
 
-    private static ClientCatalog ReadCatalog(string directory) => new(
-        AccountCatalog.ReadDirectory(directory).GroupBy(item => item.Account, StringComparer.Ordinal)
-            .ToDictionary(group => group.Key, group => group.ToArray(), StringComparer.Ordinal),
-        AccountCatalog.ReadRealmLevels(directory));
+    private static ClientCatalog ReadCatalog(string directory)
+    {
+        var (records, levels) = AccountCatalog.ReadCatalog(directory);
+        return new(records.GroupBy(item => item.Account, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.ToArray(), StringComparer.Ordinal), levels);
+    }
 
     private sealed class ClientPage
     {

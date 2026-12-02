@@ -2,6 +2,7 @@
 . (Join-Path $PSScriptRoot '..\wowAuto.Accounts.ps1')
 . (Join-Path $PSScriptRoot '..\wowAuto.AccountTasks.ps1')
 . (Join-Path $PSScriptRoot '..\wowAuto.AccountTasks.Ui.ps1')
+. (Join-Path $PSScriptRoot '..\..\..\skills\wow-tools\scripts\migrate-character-data.ps1')
 
 function Assert-AccountRecord($Condition, [string]$Message) {
     if (-not $Condition) { throw $Message }
@@ -56,12 +57,34 @@ try {
         [IO.Directory]::CreateDirectory($saved) | Out-Null
         [IO.File]::WriteAllText((Join-Path $saved 'wow_tools.lua'), $settings + "`n" + $record)
     }
+    $realmSaved = Join-Path $account 'SavedVariables'
+    [IO.Directory]::CreateDirectory($realmSaved) | Out-Null
+    $accountPath = Join-Path $realmSaved 'wow_tools.lua'
+    $panel = @'
+wowToolsRealmLevels = { ["CN5 Realm 7 PvP"] = { maxLevel = 60, recordedAt = 1794842263, }, }
+wowToolsCharacterInfoDB = { characters = { ["嫩牛五方@CN5Realm7PvP"] = {
+    name = "嫩牛五方", realm = "CN5 Realm 7 PvP", level = 44,
+    professions = "171|Alchemy|225|300", secondarySkills = "129|急救|150|225",
+    inventory = { ["背包"] = { items = { { id = 159 } } } }
+}, ["寒冰 雪@PvP"] = { name = "寒冰 雪", realm = "PvP", freeBagSlots = 0 } } }
+'@
+    [IO.File]::WriteAllText($accountPath, $panel)
+    $legacyPath = Join-Path $account '旧服务器\嫩牛五方\SavedVariables\wow_tools.lua'
+    [IO.File]::WriteAllText($legacyPath, $record.Replace('CN5 Realm 7 PvP', '旧服务器'))
+    $before = @(Get-WowAccountCatalog $temporaryRoot)
+    Assert-AccountRecord ($before[0].Characters.Count -eq 2 -and -not $before[0].RealmLevels.Count) 'Catalog still reads retired snapshots or the old realm table.'
+    $migration = New-WowCharacterDataMigration $account
+    Assert-AccountRecord ($migration.AddedRoles -eq 1 -and $migration.Merged.Contains('items = { { id = 159 } }')) 'Migration lost a legacy role or existing panel data.'
+    Write-WowLuaDataFile $migration.SavedPath (Join-Path $temporaryRoot 'backup') $migration.HadTarget $migration.Original $migration.Merged
+    Assert-AccountRecord ($null -eq (New-WowCharacterDataMigration $account)) 'The migration marker did not prevent a repeat import.'
     $catalog = @(Get-WowAccountCatalog $temporaryRoot)
-    Assert-AccountRecord ($catalog.Count -eq 1 -and @($catalog[0].Characters).Count -eq 1 -and
+    Assert-AccountRecord ($catalog.Count -eq 1 -and @($catalog[0].Characters).Count -eq 3 -and
         $catalog[0].Characters[0].Name -ceq '嫩牛五方') 'Connected-realm layout did not preserve snapshot name validation.'
     Assert-AccountRecord ($catalog[0].Characters[0].FullName -ceq '嫩牛五方-真棒' -and
         $catalog[0].Characters[0].DisplayRealm -ceq '真棒' -and
-        (Get-WowCharacterDisplayName $catalog[0].Characters[0]) -ceq '嫩牛五方-真棒') 'Character display names lost their realm suffix.'
+        (Get-WowCharacterDisplayName $catalog[0].Characters[0]) -ceq '嫩牛五方-真棒' -and
+        $catalog[0].Characters[0].Level -eq 44 -and $catalog[0].Characters[0].FreeBagSlots -eq 9 -and
+        (Format-WowCharacterSkills $catalog[0].Characters[0].SecondarySkills) -ceq '急救 150/225') 'Shared profile did not keep its display realm, panel skills or migrated bag count.'
     $previousRotation=$script:rotation
     $previousAccountTasks=$script:accountTasks
     try {
@@ -73,9 +96,11 @@ try {
         $row=[pscustomobject]@{Client=[pscustomobject]@{Flavor='forerver';ExecutablePath=(Join-Path $temporaryRoot 'Wow.exe')}}
         $candidates=@(Get-AccountDiscoveryCandidates $row)
         $decoded=@($candidates | ConvertTo-Json -Depth 12 | ConvertFrom-Json)
-        Assert-AccountRecord ($decoded.Count -eq 1 -and $decoded[0].Names[0] -ceq '嫩牛五方' -and
+        Assert-AccountRecord ($decoded.Count -eq 1 -and '嫩牛五方' -cin $decoded[0].Names -and
             $decoded[0].OcrNames[0].Name -ceq '嫩牛五方' -and $decoded[0].OcrNames[0].Text -ceq '嫩牛五方真棒' -and
             $decoded[0].Roles.Count -eq 0) 'Detector JSON lost the full OCR label or changed the saved role identity.'
+        $regional = @($decoded[0].OcrNames | Where-Object Text -ceq '寒冰雪')
+        Assert-AccountRecord ($regional.Count -eq 1 -and $regional[0].Name -ceq '寒冰 雪') 'Regional name lost its saved identity or menu label.'
     } finally {
         $script:rotation=$previousRotation
         $script:accountTasks=$previousAccountTasks
@@ -90,16 +115,8 @@ try {
     Assert-AccountRecord ($draft.Accounts.TEST[0].Name -ceq '嫩牛五方' -and
         $draft.Accounts.TEST[0].Realm -ceq 'CN5 Realm 7 PvP' -and $draft.Accounts.TEST[0].Enabled -and
         $draft.Accounts.TEST[0].Mode -ceq 'fight' -and -not $draft.Accounts.TEST[0].UseItem) 'Displayed full names changed persistent task identities.'
-    $legacyPath = Join-Path $account '旧服务器\嫩牛五方\SavedVariables\wow_tools.lua'
-    [IO.File]::WriteAllText($legacyPath, $record.Replace('CN5 Realm 7 PvP', '旧服务器'))
-    $catalog = @(Get-WowAccountCatalog $temporaryRoot)
-    Assert-AccountRecord (@($catalog[0].Characters).Count -eq 2) 'Legacy realm/name layout was rejected.'
     $legacyRecord = @($catalog[0].Characters | Where-Object Realm -ceq '旧服务器')[0]
     Assert-AccountRecord ($legacyRecord.FullName -ceq '嫩牛五方-旧服务器') 'Legacy full names lost their realm suffix.'
-    $realmSaved = Join-Path $account 'SavedVariables'
-    [IO.Directory]::CreateDirectory($realmSaved) | Out-Null
-    [IO.File]::WriteAllText((Join-Path $realmSaved 'wow_tools.lua'), 'wowToolsRealmLevels = { ["CN5 Realm 7 PvP"] = { maxLevel = 60, recordedAt = 1794842263, }, }')
-    $catalog = @(Get-WowAccountCatalog $temporaryRoot)
     Assert-AccountRecord ($catalog[0].RealmLevels['CN5 Realm 7 PvP'].MaxLevel -eq 60) 'Connected-realm snapshots lost their native realm-level key.'
 } finally {
     $resolved = [IO.Path]::GetFullPath($temporaryRoot)
@@ -110,4 +127,4 @@ try {
 $skillRecord = ConvertFrom-WowCharacterRecord ($record.Replace('["professions"] = "?"', '["professions"] = "171|Alchemy|225|300;182|Herbalism|200|300"').Replace('["secondarySkills"] = ""', '["secondarySkills"] = "356|Fishing|175|225"'))
 Assert-AccountRecord ((Format-WowCharacterSkills $skillRecord.Professions) -ceq "Alchemy 225/300`nHerbalism 200/300" -and
     (Format-WowCharacterSkills $skillRecord.SecondarySkills) -ceq 'Fishing 175/225') 'Skill snapshots did not reach the display formatter.'
-Write-Output 'PASS: character snapshot literal parsing, v1-v6 compatibility and legacy/connected-realm directory contracts.'
+Write-Output 'PASS: character database literal parsing, legacy import, native realm keys, menu aliases and shared skills.'

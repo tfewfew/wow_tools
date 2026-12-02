@@ -4,12 +4,17 @@ local flavor = assert(TEST_FLAVOR)
 local frame = {}
 local env = setmetatable({
     CreateFrame = function(kind) assert(kind == "Frame"); return frame end,
-    WoWTools = {},
+    WoWTools = {modules={character_info={}}},
 }, { __index = _G })
 function frame:RegisterEvent() end
 function frame:UnregisterEvent() end
 function frame:SetScript(event, callback) self[event] = callback end
-local chunk = assert(loadfile(root .. "/addon/" .. flavor .. "/wow_tools/CharacterRecord.lua"))
+local source = root .. "/addon/" .. flavor .. "/wow_tools/character_info/"
+local chunk = assert(loadfile(source .. "CharacterData.Profile.lua"))
+setfenv(chunk, env)
+chunk()
+local OnProfileEvent = frame.OnEvent
+chunk = assert(loadfile(source .. "CharacterData.lua"))
 setfenv(chunk, env)
 chunk()
 
@@ -27,7 +32,7 @@ local function FindUpvalue(callback, target, visited)
         end
     end
 end
-local Skills = assert(FindUpvalue(frame.OnEvent, "CharacterSkills"))
+local Skills = assert(FindUpvalue(OnProfileEvent, "CharacterSkills"))
 local secret = {}
 env.issecretvalue = function(value) return rawequal(value, secret) end
 local loaded, queries = 8, 0
@@ -54,11 +59,21 @@ assert(secondary == learnedSecondary, secondary)
 env.UnitFullName = function(unit) assert(unit == "player"); return "角色", "服务器" end
 env.GetRealmName = function() return "服务器" end
 env.time = function() return 12345678 end
-frame.OnEvent(frame, "ADDON_LOADED", "wow_tools")
-frame.OnEvent(frame, "PLAYER_ENTERING_WORLD")
-assert(env.WoWTools.GetCharacterSnapshot().secondarySkills == learnedSecondary)
-assert(env.wowToolsCharacterRecord.secondarySkills == "185|Cooking|100|150;356|Fishing|175|225",
-    "The desktop character snapshot must still be compatible with the v6 skill ID list")
+env.GetMaxPlayerLevel = function() return 60 end
+env.GetMaxLevelForLatestExpansion = env.GetMaxPlayerLevel
+env.C_Container = {
+    GetContainerNumSlots = function(bag) return bag == 0 and 16 or 0 end,
+    GetContainerNumFreeSlots = function(bag) assert(bag == 0); return 0, 0 end,
+}
+OnProfileEvent(frame, "ADDON_LOADED", "wow_tools")
+OnProfileEvent(frame, "PLAYER_ENTERING_WORLD")
+local db = env.wowToolsCharacterInfoDB
+local role = db.characters["角色@服务器"]
+assert(role.secondarySkills == learnedSecondary and role.professions == primary,
+    "The shared character record must preserve both skill categories, including First Aid")
+assert(role.freeBagSlots == 0 and role.recordedAt == 12345678, "Missing or invalid saved profile fields")
+assert(db.realmLevels["服务器"].maxLevel == 60 and db.realmLevels["服务器"].recordedAt == role.recordedAt)
+assert(env.wowToolsCharacterRecord == nil and env.wowToolsRealmLevels == nil)
 loaded, queries = 0, 0
 primary, secondary = Skills()
 assert(primary == "?" and secondary == "?" and queries == 0)

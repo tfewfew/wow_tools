@@ -25,7 +25,7 @@ $remoteCommit = ($remoteRef -split '\s+')[0]
 if ($remoteCommit -ne $headCommit) { throw 'Local HEAD is not the current remote branch commit; push before syncing.' }
 
 . (Join-Path $PSScriptRoot 'client-profiles.ps1')
-. (Join-Path $PSScriptRoot 'migrate-bigfoot.ps1')
+. (Join-Path $PSScriptRoot 'migrate-character-data.ps1')
 . (Join-Path $PSScriptRoot 'sync-lstoasts.ps1')
 $profiles=@(Get-WowToolsDeploymentProfiles -RepoRoot $repo -Flavor $Flavor -GameRoot $GameRoot -TitanGameRoot $TitanGameRoot -ForerverGameRoot $ForerverGameRoot)
 # Validate all requested clients and sources before writing to either installation.
@@ -40,9 +40,25 @@ foreach ($profile in $profiles) {
         throw "Source TOC does not match $($profile.Flavor) interface $($profile.Interface)."
     }
 }
+$migrations = foreach ($profile in $profiles) {
+    foreach ($account in Get-WowDataDirectories (Join-Path $profile.GameRoot 'WTF\Account')) {
+        $migration = New-WowCharacterDataMigration $account.FullName
+        if ($migration) {
+            Assert-WowCharacterMigrationClientClosed $profile
+            [pscustomobject]@{Profile=$profile; Account=$account.Name; Data=$migration}
+        }
+    }
+}
 $desktop = [Environment]::GetFolderPath('Desktop')
 $backup = Join-Path $repo ('.local-backups\' + [DateTime]::Now.ToString('yyyyMMdd-HHmmss-fff'))
 New-Item -ItemType Directory -Path $backup -Force | Out-Null
+foreach ($entry in $migrations) {
+    Assert-WowCharacterMigrationClientClosed $entry.Profile
+    $data = $entry.Data
+    $destination = Join-Path $backup "$($entry.Profile.Flavor)\SavedVariables\$($entry.Account)\CharacterDataMigration"
+    Write-WowLuaDataFile $data.SavedPath $destination $data.HadTarget $data.Original $data.Merged
+    Write-Output "Migrated $($entry.Profile.Flavor) character data for $($entry.Account) ($($data.AddedRoles) imported roles)."
+}
 
 function Copy-Verified([string]$Source, [string]$Destination, [string]$BackupName) {
     New-Item -ItemType Directory -Path (Split-Path $Destination -Parent) -Force | Out-Null
@@ -67,7 +83,7 @@ foreach ($profile in $profiles) {
         -Target (Join-Path $profile.Target 'ls_toasts') `
         -BackupPath (Join-Path $backup "$($profile.Flavor)\retired-ls_toasts")
     if ($retiredToasts) { Write-Output "Archived $retiredToasts obsolete ls_Toasts files for $($profile.Flavor)." }
-    $retiredFiles = @('Rotation.lua')
+    $retiredFiles = @('Rotation.lua', 'CharacterRecord.lua')
     if ($profile.Flavor -eq 'forerver') {
         $retiredFiles += @(
             'raynna_bestiary\RecipeView.lua'

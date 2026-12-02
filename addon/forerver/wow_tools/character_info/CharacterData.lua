@@ -40,9 +40,13 @@ end
 
 local function Database()
     if type(wowToolsCharacterInfoDB) ~= "table" then
-        wowToolsCharacterInfoDB = {characters={}, tokenPrices={}, auctionPrices={}}
+        wowToolsCharacterInfoDB = {}
     end
-    return wowToolsCharacterInfoDB
+    local db = wowToolsCharacterInfoDB
+    db.characters = db.characters or {}
+    db.tokenPrices = db.tokenPrices or {}
+    db.auctionPrices = db.auctionPrices or {}
+    return db
 end
 module.Database = Database
 
@@ -50,24 +54,46 @@ local function RoleKey(name, realm)
     return name .. "@" .. realm:gsub("%s", "")
 end
 
-local function SetIdentity()
-    local name, realm = WoWTools.GetCharacterIdentity()
-    if not Text(name) or not Text(realm) then return nil end
+local function Character(name, realm)
     local db = Database()
     local key = RoleKey(name, realm)
     local record = db.characters[key]
     if not record then
-        record = {}
+        record = {name=name, realm=realm}
         db.characters[key] = record
     end
-    record.name, record.realm = name, realm
+    return record, key
+end
+
+function module.RecordProfile(profile, recordedAt)
+    local record = Character(profile.name, profile.realm)
+    record.level = profile.level or record.level
+    record.classId = profile.classId or record.classId
+    record.professions = profile.professions or record.professions
+    record.secondarySkills = profile.secondarySkills or record.secondarySkills
+    record.bindLocation = profile.bindLocation or record.bindLocation
+    if recordedAt then
+        record.recordedAt = recordedAt
+        record.freeBagSlots = profile.freeBagSlots
+        if profile.realmLevel then
+            local db = Database()
+            db.realmLevels = db.realmLevels or {}
+            db.realmLevels[profile.realm] = profile.realmLevel
+        end
+    elseif profile.freeBagSlots ~= nil then
+        record.freeBagSlots = profile.freeBagSlots
+    end
+    changed = true
+end
+
+local function SetIdentity()
+    local name, realm = module.PlayerIdentity()
+    if not Text(name) or not Text(realm) then return nil end
+    local record, key = Character(name, realm)
     currentKey, changed = key, true
 
-    local classOK, _, classFile, classId = pcall(UnitClass, "player")
-    if classOK then
-        record.classFile = Text(classFile) or record.classFile
-        record.classId = Number(classId) or record.classId
-    end
+    local classOK, _, classFile = pcall(UnitClass, "player")
+    if classOK then record.classFile = Text(classFile) or record.classFile end
     local raceOK, race, raceFile, raceId = pcall(UnitRace, "player")
     if raceOK then
         record.race, record.raceFile = Text(race) or record.race, Text(raceFile) or record.raceFile
@@ -281,17 +307,6 @@ local function CaptureTrade()
     end
 end
 
-function collect.profile(record)
-    local profile = WoWTools.GetCharacterSnapshot and WoWTools.GetCharacterSnapshot()
-    if profile and profile.name == record.name and profile.realm == record.realm then
-        record.professions = profile.professions ~= "?" and profile.professions or record.professions
-        record.secondarySkills = profile.secondarySkills ~= "?" and profile.secondarySkills or record.secondarySkills
-        record.bindLocation = profile.bindLocation or record.bindLocation
-        record.freeBagSlots = profile.freeBagSlots or record.freeBagSlots
-        changed = true
-    end
-end
-
 function module.BoostedRestRemaining(record, online)
     if not online then return Number(record.boostedRestSeconds) end
     if boostedRestRecord ~= record then return end
@@ -344,7 +359,6 @@ function collect.overview(record)
     local zone = Text(Safe(GetRealZoneText)) or Text(Safe(GetZoneText))
     local subzone = Text(Safe(GetSubZoneText))
     if zone then record.location = subzone and subzone ~= zone and (zone .. " · " .. subzone) or zone end
-    record.bindLocation = Text(Safe(GetBindLocation)) or record.bindLocation
     changed = true
 end
 
@@ -541,7 +555,7 @@ local function Queue(...)
 end
 
 local function RequestSnapshots()
-    Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns", "boostedRest")
+    Queue("identity", "bags", "equipment", "overview", "currency", "salt", "cooldowns", "boostedRest")
     Safe(RequestRaidInfo)
     Safe(RequestTimePlayed)
 end
@@ -585,7 +599,7 @@ local handlers = {
                 collect.boostedRest(role)
             end
             RequestSnapshots()
-        else Queue("identity", "bags", "equipment", "profile", "overview", "currency", "salt", "cooldowns", "boostedRest") end
+        else Queue("identity", "bags", "equipment", "overview", "currency", "salt", "cooldowns", "boostedRest") end
     end,
     PLAYER_LEAVING_WORLD = function()
         local role = Current()
@@ -613,7 +627,7 @@ local handlers = {
         if record and Number(level) then record.level = level; changed = true end
         Queue("overview")
     end,
-    BAG_UPDATE_DELAYED = function() Queue("bags", "profile"); if bankOpen then Queue("bank") end end,
+    BAG_UPDATE_DELAYED = function() Queue("bags"); if bankOpen then Queue("bank") end end,
     BAG_UPDATE_COOLDOWN = function() Queue("salt") end,
     BANKFRAME_OPENED = function() bankOpen = true; Queue("bank") end,
     BANKFRAME_CLOSED = function() bankOpen = false end,

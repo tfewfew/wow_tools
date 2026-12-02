@@ -1,5 +1,6 @@
 ﻿# Account-scoped task configuration. Loading and legacy migration never rewrite user files.
 . (Join-Path $PSScriptRoot 'wowAuto.Timing.ps1')
+. (Join-Path $PSScriptRoot '..\..\skills\wow-tools\scripts\character-data.ps1')
 function ConvertTo-TaskMap($Value) {
     if ($Value -is [Collections.IDictionary]) {$map=@{};foreach($key in $Value.Keys){$map[$key]=ConvertTo-TaskMap $Value[$key]};return $map}
     if ($Value -is [pscustomobject]) {$map=@{};foreach($property in $Value.PSObject.Properties){$map[$property.Name]=ConvertTo-TaskMap $property.Value};return $map}
@@ -83,7 +84,7 @@ function Test-AccountTaskConfiguration($Config) {
         if($Config.Accounts[$key] -isnot [array]){throw '子战网角色任务必须为列表。'}
         $names=@{}
         foreach($role in $Config.Accounts[$key]) {
-            if ($role.Name -isnot [string] -or $role.Name -notmatch '^[\p{L}\p{M}]{1,24}$' -or
+            if ($role.Name -isnot [string] -or -not (Test-WowDataName $role.Name) -or
                 $role.Realm -isnot [string] -or -not $role.Realm -or $role.Realm -match '[\\/\p{C}]' -or
                 $role.Mode -cnotin @('fish','fight','rest','shop') -or $role.Enabled -isnot [bool] -or $role.UseItem -isnot [bool]) {throw '角色任务字段无效。'}
             if ($role.Mode -ceq 'rest' -and ($key -cnotlike 'forerver:*' -or $role.UseItem)) {throw '放号仅支持无限服，钓鱼道具须关闭。'}
@@ -192,6 +193,7 @@ function Get-AccountDiscoveryCandidates($Row) {
                 OcrNames=@(if($Row.Client.Flavor -eq 'forerver') {
                     foreach($record in $script:accountTasks.Catalog[$key].Characters) {
                         @{Name=$record.Name;Text=($record.FullName -replace '[-\s]','')}
+                        if ($record.Name.Contains(' ')) { @{Name=$record.Name;Text=$record.Name.Replace(' ', '')} }
                     }
                 })
                 Roles=@(Get-AccountTaskRoles $Row $account)

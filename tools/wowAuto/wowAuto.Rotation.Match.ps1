@@ -2,7 +2,7 @@
 function Resolve-RotationOcrName([string]$Text,[string[]]$Configured,$Aliases=@()) {
     # OCR may misread one glyph. Keep the text length and every other position exact.
     # Full display labels are compared intact and resolve to the saved task identity.
-    $labels=@(foreach ($name in $Configured) {[pscustomobject]@{Name=$name;Text=$name}})
+    $labels=@(foreach ($name in $Configured) {[pscustomobject]@{Name=$name;Text=$name.Replace(' ', '')}})
     $labels+=@($Aliases | Where-Object {$_.Name -cin $Configured})
     $matches=@(foreach ($label in $labels) {
         if ($Text.Length -ne $label.Text.Length -or $label.Text.Length -lt 2) {continue}

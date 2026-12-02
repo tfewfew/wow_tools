@@ -254,7 +254,7 @@ local tradeChannels = {
 
 local function OptionRows(rows, refresh)
     local preferences = module.Preferences()
-    Action(rows, "采集角色信息", preferences.recordingPaused and "已暂停" or "已开启", function()
+    Action(rows, "采集详细角色信息", preferences.recordingPaused and "已暂停" or "已开启", function()
         module.PauseRecording(not preferences.recordingPaused)
         refresh()
     end)

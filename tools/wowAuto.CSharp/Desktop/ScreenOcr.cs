@@ -76,7 +76,7 @@ internal static partial class ScreenOcr
         if (!menu)
             return new(false, [], clientSize);
 
-        var known = catalog.SelectMany(role => new[] { role.Name, $"{role.Name}-{role.DisplayRealm}" }).ToHashSet();
+        var known = catalog.SelectMany(role => new[] { role.MenuName, role.MenuFullName }).ToHashSet();
         double expectedFirst = flavor == "forerver" ? .1432 : .119;
         double expectedStep = flavor == "forerver" ? .082 : .0743;
         (double first, double step) = Geometry(labels, expectedFirst, expectedStep);
