@@ -148,6 +148,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scrip
 
 安装像素版时加 `-Pixel`，用 `-ArchivePath` 指定归档的像素版 ZIP，并用 `-Flavor` 选择与同名 `.zip.json` 校验记录一致的客户端。只核对安装记录和数量时再加 `-VerifyOnly`。
 
+复古地下城版 `ai_prompt` 使用固定的 6×6 图板和 OpenAI 图片编辑 API 批量重绘。发布时按请求时间戳归档 ZIP 和实际使用的提示词。[ai_prompt 操作说明](tools/IconMaker/src/ai_prompt/README.md)
+
 ## 自动战斗
 
 两服均增加独立 `fight_detector` 模块（时光服2.1.8，永恒服 / 无限服2.2.7）。右键小地图图标选择它即可显示并启动，面板“关闭”停止检测并隐藏；`/fightdetector on|off|status` 可控制。插件用主色驱动开怪 / 正常战斗，用额外独立色块驱动非战斗恢复 / 战斗紧急恢复；生命值进入 / 退出阈值在插件按职业配置。检测 / 开怪距离按职业保存，默认30码；开始战斗距离按客户端账号全局保存，默认5码。发现怪物后开怪一次，等待接近期间不下发按键，进入攻击距离才攻击；怪物退远后重新等待。怪物死亡后按可拾取 → 拾取完成 → 可剥皮的检测状态驱动交互，四向移动暂仅响应面板单次请求，自动移动规则待定。独立自动拾取模块在打开战利品时拾取未锁定槽位，并自动确认拾取绑定提示。
