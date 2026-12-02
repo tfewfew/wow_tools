@@ -1,0 +1,100 @@
+--- a/Questie/Modules/Options/QuestieOptionsDefaults.lua
++++ b/Questie/Modules/Options/QuestieOptionsDefaults.lua
+@@ -83,6 +83,7 @@
+             enableTooltipDroprates = true,
+             enableMapIcons = true,
+             enableMiniMapIcons = true,
++            minimapQuestIconsOnly = false,
+             questieShutUp = false,
+             bugWorkarounds = true,
+             hideIconsOnContinents = false,
+--- a/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua
++++ b/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua
+@@ -498,6 +498,22 @@
+                         set = function(_, value)
+                             Questie.db.profile.enableMiniMapIcons = value
+                             QuestieQuest:ToggleNotes(value)
++                        end,
++                    },
++                    minimapQuestIconsOnly = {
++                        type = "checkbox",
++                        order = 4.15,
++                        title = "Show Quest Icons Only",
++                        width = "full",
++                        enabled = _IsMinimapEnabled,
++                        get = function() return Questie.db.profile.minimapQuestIconsOnly end,
++                        set = function(_, value)
++                            Questie.db.profile.minimapQuestIconsOnly = value
++                            if value then
++                                MapIconVisibility.HideManualIcons(true)
++                            else
++                                MapIconVisibility.ShowManualIcons(true)
++                            end
+                         end,
+                     },
+                     alwaysGlowMinimap = {
+--- a/Questie/Modules/Map/MapIconVisibility.lua
++++ b/Questie/Modules/Map/MapIconVisibility.lua
+@@ -115,17 +115,18 @@
+     end
+ 
+     if icon.miniMapIcon then
+-        return profile.enableMiniMapIcons
++        return profile.enableMiniMapIcons and (not profile.minimapQuestIconsOnly)
+     end
+     return profile.enableMapIcons
+ end
+ 
+-function MapIconVisibility.ShowManualIcons()
++---@param minimapOnly? boolean
++function MapIconVisibility.ShowManualIcons(minimapOnly)
+     for _, townsfolk in pairs(QuestieMap.manualFrames) do
+         for _, frameList in pairs(townsfolk) do
+             for _, frameName in pairs(frameList) do
+                 local icon = _G[frameName];
+-                if icon ~= nil and icon.hidden and _ShouldShowManualIcon(icon) then
++                if icon ~= nil and (not minimapOnly or icon.miniMapIcon) and icon.hidden and _ShouldShowManualIcon(icon) then
+                     icon:FakeShow()
+                 end
+             end
+@@ -133,12 +134,13 @@
+     end
+ end
+ 
+-function MapIconVisibility.HideManualIcons()
++---@param minimapOnly? boolean
++function MapIconVisibility.HideManualIcons(minimapOnly)
+     for _, townsfolk in pairs(QuestieMap.manualFrames) do
+         for _, frameList in pairs(townsfolk) do
+             for _, frameName in pairs(frameList) do
+                 local icon = _G[frameName];
+-                if icon ~= nil and (not icon.hidden) and (not _ShouldShowManualIcon(icon)) then
++                if icon ~= nil and (not minimapOnly or icon.miniMapIcon) and (not icon.hidden) and (not _ShouldShowManualIcon(icon)) then
+                     icon:FakeHide()
+                 end
+             end
+--- a/Questie/Modules/Map/QuestieMap.lua
++++ b/Questie/Modules/Map/QuestieMap.lua
+@@ -630,7 +630,7 @@
+         if isUnexplored or (not Questie.db.profile.enableMapIcons) then
+             icon:FakeHide()
+         end
+-        if isUnexplored or (not Questie.db.profile.enableMiniMapIcons) then
++        if isUnexplored or (not Questie.db.profile.enableMiniMapIcons) or Questie.db.profile.minimapQuestIconsOnly then
+             iconMinimap:FakeHide()
+         end
+     end
+--- a/Questie/Localization/Translations/Options/Icons.lua
++++ b/Questie/Localization/Translations/Options/Icons.lua
+@@ -146,6 +146,11 @@
+         ["zhCN"] = "启用或停用小地图上的所有图标",
+         ["zhTW"] = "顯示/隱藏小地圖上的所有圖示",
+     },
++    ["Show Quest Icons Only"] = {
++        ["enUS"] = true,
++        ["zhCN"] = "只显示任务标记",
++        ["zhTW"] = "只顯示任務標記",
++    },
+     ["Hide Icons in Unexplored Areas"] = {
+         ["enUS"] = true,
+         ["deDE"] = "Icons in nicht entdeckten Gebieten verbergen",
