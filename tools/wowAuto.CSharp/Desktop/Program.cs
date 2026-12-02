@@ -19,13 +19,18 @@ internal static class Program
         bool restart;
         using (var unique = new Mutex(false, $@"Local\{Wire.PipeName}-{WindowsIdentity.GetCurrent().User?.Value}"))
         {
-            bool acquired;
-            try { acquired = unique.WaitOne(0); }
-            catch (AbandonedMutexException) { acquired = true; }
-            if (!acquired)
+            var wait = Stopwatch.StartNew();
+            while (!TryAcquire(unique))
             {
-                MessageBox.Show("当前 Windows 会话已经运行 C# 版 wowAuto。", "wowAuto", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return 1;
+                if (ExistingWindow.TryActivate())
+                    return 0;
+                if (wait.ElapsedMilliseconds >= 3000)
+                {
+                    MessageBox.Show("当前 Windows 会话已经运行 C# 版 wowAuto，暂时无法切换到它的窗口。", "wowAuto",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return 1;
+                }
+                Thread.Sleep(50);
             }
             try { restart = Run(data); }
             catch (Exception error)
@@ -43,6 +48,12 @@ internal static class Program
             Process.Start(start)?.Dispose();
         }
         return 0;
+    }
+
+    private static bool TryAcquire(Mutex unique)
+    {
+        try { return unique.WaitOne(0); }
+        catch (AbandonedMutexException) { return true; }
     }
 
     private static bool Run(string directory)
