@@ -126,3 +126,7 @@
 - PRR 1.8.0 发布包 9874805 的 `dataflows/recipe_index.lua` 已提供 `RecipeIndex.Get`。删除被上游同名定义覆盖的本地旧实现，保留原版查询入口。`events/items.lua` 和 `utilities/game_data.lua` 共用学习记录入口，生成表已剔除上游吸收的 95 条学习补值、89 条等级校准及 25 条变色阈值。逐配方教学资料、已学图标和原生训练师熟练度提示仍有独立用途。
 - Raynna 2.4.8 的 `LootSources.lua` 仍缺少本地独立剥皮和商人资料。Lueur 2.0.0 原版 `CVars.lua` 仍写入 SoftTargetInteract，保留由游戏原生设置管理此项的改动。
 - 大脚聊天、Better Vendor UI 1.3.4 和 PetXPBarPlus 1.3.1 的原版仍使用各自独立入口、账号配置和客户端处理，继续保留上述适配。Clean Icons 官方版本与 SHA-256 均和锁定值一致。
+
+## 2026-12-02 Questie 小地图标记
+
+- 已安装的独立版 Questie 12.17.1 在「启用小地图标记」下新增「只显示任务标记」，由现有 QuestieConfig 配置保存。勾选时小地图保留任务接取、目标及交付标记，并隐藏城镇功能及手动标记。沿用各自的 TOC 和上游版本，文件基线见[补丁清单](../../addon_fix/forerver/Questie/minimap-quest-icons-only/12.17.1/manifest.json)。

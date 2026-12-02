@@ -79,3 +79,7 @@
 - Forever 3D Portraits v1.0.11 继续使用上游模型加载和显示处理。两个客户端已停用的离屏快照入口由 `Style.lua` 清除旧字段，其余模型调试参数继续使用。官方发布包不包含本地模型调试页。
 - Accountant Classic v2.12.32 的原始 `Core/Core.lua` 仍挂接 CursorHasItem。Questie 12.16.0 的原版 `EventHandler.lua` 仍在技能事件刷新。PIG 11.409 和大脚 3.80.2.276 的拾取接口及小地图收纳按现有补丁继续维护。
 - 大脚聊天仍需宿主配置、频道和聊天 API 接入。Better Vendor UI 1.3.4 的上游发布包仍无已学配方标记和简体中文设置。PetXPBarPlus 1.3.1 的官方包仍使用独立插件设置和通用客户端判断，保留本服接口适配。Clean Icons 官方版本与 SHA-256 均和锁定值一致。
+
+## 2026-12-02 Questie 小地图标记
+
+- 已安装的独立版 Questie 12.16.0 在「启用小地图标记」下新增「只显示任务标记」，由现有 QuestieConfig 配置保存。勾选时小地图保留任务接取、目标及交付标记，并隐藏城镇功能及手动标记。沿用各自的 TOC 和上游版本，文件基线见[补丁清单](../../addon_fix/titan/Questie/minimap-quest-icons-only/12.16.0/manifest.json)。

@@ -210,6 +210,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "minimap-quest-icons-only",
+        "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
+        "variants": [
+          "minimap-quest-icons-only/12.17.1/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "QuestieTrace": [

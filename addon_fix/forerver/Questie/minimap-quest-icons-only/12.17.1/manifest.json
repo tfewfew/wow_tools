@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "minimap-quest-icons-only",
+  "version": "12.17.1",
+  "patch": "fix.patch",
+  "patchSha256": "8cf65ba1c5780dfb0d2ee955b07eb0ed953b6ca05a6af9c0ab4e77f3331adb35",
+  "files": [
+    {
+      "path": "Questie/Modules/Options/QuestieOptionsDefaults.lua",
+      "originalSha256": "4c6272b48e15c012a50533545a9ff4dd3aaada590059bc0bfc7e05ab8abeaf79",
+      "patchedSha256": "ecf486c1876086fc2a5802d1a30025d634d35f6cee265dbd52425ae4e184c15d"
+    },
+    {
+      "path": "Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua",
+      "originalSha256": "1d34112f86c2e4cf88c2c69d50fb0cedcdd4d801898682f0f7df0ef7241e4a57",
+      "patchedSha256": "3447cd7f19da9859c0c9088ae1d42a303209e487c6b7b307b8b723a6156e5f69"
+    },
+    {
+      "path": "Questie/Modules/Map/MapIconVisibility.lua",
+      "originalSha256": "3d6a59485b116278fd8c9edb98360c95629b516e46d1bfee357cf5159cac7a6a",
+      "patchedSha256": "ea1254aee9e38903d65345ba27ffc2c0ef8948d9d1c36436556ece6d26a2c786"
+    },
+    {
+      "path": "Questie/Modules/Map/QuestieMap.lua",
+      "originalSha256": "17948e964b10c5a3d1914ab0f159b737fc6e359e34e82f818f05624175e8b285",
+      "patchedSha256": "f526830c9bd35509494fe061441af8ab36d31d0fcfa1f6136dd21a759dab26e2"
+    },
+    {
+      "path": "Questie/Localization/Translations/Options/Icons.lua",
+      "originalSha256": "c9fc7c7bf180d1b951e3793961eff75176472e994acc5b3a70a34a8ecb7ad0b6",
+      "patchedSha256": "12cdfe6ef0892ae375eb341cc4b20387548f2a55591d6d0beead22b4dd45216e"
+    }
+  ],
+  "loadOrder": [
+    "Localization/Translations/Translations.xml",
+    "Modules/Map/QuestieMap.lua",
+    "Modules/Map/MapIconVisibility.lua",
+    "Modules/Options/QuestieOptionsDefaults.lua",
+    "Modules/Options/NativeOptions/NativeOptionsIcons.lua"
+  ]
+}
