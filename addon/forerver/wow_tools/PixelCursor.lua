@@ -1,10 +1,11 @@
 local HARDWARE_CURSOR = "HardwareCursor"
 local CURSOR_SIZE = "cursorSizePreferred"
 local SIZES = { [0] = 32, 48, 64, 96, 128 }
+local BLANK_CURSOR = "Interface\\AddOns\\wow_tools\\Media\\PixelCursorBlank.tga"
 
 local driver, picture, texture, worldLayer
 local active, nativeHidden, changingCursor
-local hardwareBefore, drawnScale, spriteSize
+local hardwareBefore, drawnSize, spriteSize
 local externalCursor, externalFocus, worldTooltip
 local hooksInstalled, fishingPole
 
@@ -73,13 +74,18 @@ local function SetupWorldLayer()
 end
 
 local function SetSprite()
-    local size = SIZES[tonumber(C_CVar.GetCVar(CURSOR_SIZE))] or 64
+    local size = SIZES[tonumber(C_CVar.GetCVar(CURSOR_SIZE))]
+    if not size then
+        return false, "自动光标尺寸未向插件提供像素值。请先在游戏设置中选择明确的光标尺寸。"
+    end
     local atlas = "Cursor_Point_" .. size
-    if not C_Texture.GetAtlasInfo(atlas) then return false end
+    if not C_Texture.GetAtlasInfo(atlas) then
+        return false, "当前光标尺寸没有可用的像素图。"
+    end
 
     texture:SetAtlas(atlas)
     spriteSize = size
-    drawnScale = nil
+    drawnSize = nil
     return true
 end
 
@@ -150,19 +156,19 @@ local function Update()
     end
 
     changingCursor = true
-    local ok, result = pcall(SetCursorByMode, Enum.Cursormode.NoCursor)
-    if not ok or (result == false and not nativeHidden) then
-        ok, result = pcall(SetCursor, "NO_CURSOR")
-    end
+    -- An explicit transparent texture replaces the software cursor's image.
+    -- Selecting NoCursor by mode can leave the original pointer visible.
+    local ok, result = pcall(SetCursor, BLANK_CURSOR)
     changingCursor = false
-    if not ok or (result == false and not nativeHidden) then
+    nativeHidden = true
+    if not ok or result ~= true then
         GiveBackCursor()
         return
     end
-    nativeHidden = true
-    if drawnScale ~= scale then
-        picture:SetSize(spriteSize / scale, spriteSize / scale)
-        drawnScale = scale
+    local size = PixelUtil.ConvertPixelsToUIForRegion(spriteSize, picture)
+    if drawnSize ~= size then
+        picture:SetSize(size, size)
+        drawnSize = size
     end
     picture:ClearAllPoints()
     picture:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x / scale, y / scale)
@@ -197,9 +203,12 @@ local function OnEvent(_, event, value)
         if cvar == HARDWARE_CURSOR:lower() and C_CVar.GetCVar(HARDWARE_CURSOR) ~= "0" then
             Disable()
             print("像素光标试用已关闭。")
-        elseif cvar == CURSOR_SIZE:lower() and not SetSprite() then
-            Disable()
-            print("当前光标尺寸没有可用的像素图。")
+        elseif cvar == CURSOR_SIZE:lower() then
+            local ok, message = SetSprite()
+            if not ok then
+                Disable()
+                print(message)
+            end
         end
     end
 end
@@ -212,6 +221,7 @@ local function Enable()
     end
     if not (C_CVar and C_Texture and C_TooltipInfo and GetMouseFoci and IsCursorVisible
             and IsUsingGamepad and SetCursor and ResetCursor and SetCursorByMode
+            and PixelUtil and PixelUtil.ConvertPixelsToUIForRegion
             and Enum and Enum.Cursormode and Enum.WorldCursorAnchorType) then
         print("当前客户端缺少像素光标试用所需的接口。")
         return false
@@ -226,8 +236,9 @@ local function Enable()
         driver = CreateFrame("Frame")
         driver:SetScript("OnEvent", OnEvent)
     end
-    if not SetSprite() then
-        print("当前光标尺寸没有可用的像素图。")
+    local spriteReady, message = SetSprite()
+    if not spriteReady then
+        print(message)
         return false
     end
 
@@ -260,7 +271,9 @@ SLASH_WOWTOOLSPIXELCURSOR1 = "/pixelcursor"
 SlashCmdList.WOWTOOLSPIXELCURSOR = function(message)
     local command = message:match("^%s*(%S*)"):lower()
     if command == "on" then
-        if Enable() then print("像素光标试用已开启。输入 /pixelcursor off 关闭。") end
+        if Enable() then
+            print("像素光标试用已开启（" .. spriteSize .. " px）。输入 /pixelcursor off 关闭。")
+        end
     elseif command == "off" then
         Disable()
         print("像素光标试用已关闭。")
