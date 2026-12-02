@@ -85,7 +85,8 @@
           "background-scans/2.0.3-20261126/manifest.json",
           "background-scans/2.0.3-20261129/manifest.json",
           "background-scans/2.0.3-20261129-b/manifest.json",
-          "background-scans/2.0.4/manifest.json"
+          "background-scans/2.0.4/manifest.json",
+          "background-scans/2.0.4-20261202/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -115,7 +116,8 @@
           "cursor-repair-hook/2.30.03/manifest.json",
           "cursor-repair-hook/2.30.05/manifest.json",
           "cursor-repair-hook/2.30.07/manifest.json",
-          "cursor-repair-hook/2.30.08/manifest.json"
+          "cursor-repair-hook/2.30.08/manifest.json",
+          "cursor-repair-hook/2.31.01/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
