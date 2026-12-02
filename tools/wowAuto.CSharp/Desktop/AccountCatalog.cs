@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using WowAutoFight;
 
 namespace WowAuto.Desktop;
@@ -5,11 +6,14 @@ namespace WowAuto.Desktop;
 internal sealed record CharacterRecord(string Account, string Name, string Realm, string DisplayRealm,
     int? Level, int? FreeBagSlots, int? ClassId, long? RecordedAt, string? Professions, string? SecondarySkills, string? BindLocation)
 {
+    public string? LegacyName { get; init; }
+    public string? LegacyRealm { get; init; }
+    public string FullName => (LegacyName ?? Name) + "-" + DisplayRealm;
     public string MenuName => Name.Replace(" ", "");
-    public string MenuFullName => MenuName + "-" + DisplayRealm.Replace(" ", "");
+    public string MenuFullName => FullName.Replace(" ", "");
 }
 
-internal static class AccountCatalog
+internal static partial class AccountCatalog
 {
     public static CharacterRecord[] Read(Client client) => ReadDirectory(Path.GetDirectoryName(client.Path)!);
 
@@ -64,22 +68,95 @@ internal static class AccountCatalog
                 LimitedText(role.Text("secondarySkills"), 4096), LimitedText(role.Text("bindLocation"), 256)));
         }
 
-        // The connected-realm directory name can supply the menu label for newly recorded characters.
+        // Directory labels identify the surname of regional characters during the transition from realm names.
+        var aliases = ReadDisplayRealms(account);
         var uniqueNames = records.GroupBy(role => role.Name, StringComparer.Ordinal)
             .Where(group => group.Count() == 1).Select(group => group.Key).ToHashSet(StringComparer.Ordinal);
-        if (uniqueNames.Count > 0)
+        var regional = new Dictionary<(string Name, string Scope), int>();
+        for (int i = 0; i < records.Count; i++)
         {
-            var aliases = ReadDisplayRealms(account);
-            for (int i = 0; i < records.Count; i++)
+            CharacterRecord role = records[i];
+            int space = role.Name.IndexOf(' ');
+            if (space > 0 && RegionalScope(role.Realm))
             {
-                CharacterRecord role = records[i];
-                if (role.DisplayRealm == role.Realm && uniqueNames.Contains(role.Name) &&
-                    aliases.TryGetValue(role.Name, out string? alias) && alias is not null)
-                    records[i] = role with { DisplayRealm = alias };
+                string name = role.Name[..space], surname = role.Name[(space + 1)..];
+                if (aliases.GetValueOrDefault(name) == surname)
+                {
+                    regional.Add((name, role.Realm), i);
+                    records[i] = role with { DisplayRealm = surname, LegacyName = name };
+                }
+            }
+            else if (role.DisplayRealm == role.Realm && uniqueNames.Contains(role.Name) &&
+                aliases.GetValueOrDefault(role.Name) is { } alias)
+                records[i] = role with { DisplayRealm = alias };
+        }
+
+        var pairs = records.Select((role, index) => (Role: role, Index: index))
+            .Where(item => item.Role.LegacyName is null)
+            .Select(item => (item.Role, item.Index, Scope: LegacyScope(item.Role.Realm)))
+            .Where(item => item.Scope is not null && regional.ContainsKey((item.Role.Name, item.Scope)))
+            .GroupBy(item => regional[(item.Role.Name, item.Scope!)]);
+        var duplicates = new HashSet<int>();
+        foreach (var pair in pairs)
+        {
+            CharacterRecord current = records[pair.Key];
+            var legacy = pair.Where(item => item.Role.DisplayRealm == current.DisplayRealm).ToArray();
+            if (legacy.Length != 1)
+                continue;
+            var (old, oldIndex, _) = legacy[0];
+            CharacterRecord latest = old.RecordedAt > current.RecordedAt ? old : current;
+            records[pair.Key] = latest with
+            {
+                Name = current.Name, Realm = current.Realm, DisplayRealm = current.DisplayRealm,
+                LegacyName = old.Name, LegacyRealm = old.Realm
+            };
+            duplicates.Add(oldIndex);
+        }
+        return records.Where((_, index) => !duplicates.Contains(index)).ToArray();
+    }
+
+    public static List<RoleSettings> NormalizeRoles(RoleSettings[] saved, CharacterRecord[] records)
+    {
+        if (saved.Length == 0 || !records.Any(role => role.LegacyName is not null))
+            return new(saved);
+
+        var byIdentity = records.ToDictionary(role => (role.Realm, role.Name));
+        var aliases = records.Where(role => role.LegacyName is not null)
+            .ToDictionary(role => (role.Realm, Name: role.LegacyName!));
+        var roles = new List<RoleSettings>();
+        var indices = new Dictionary<(string Realm, string Name), int>();
+        foreach (RoleSettings role in saved)
+        {
+            var identity = (role.Realm, role.Name);
+            CharacterRecord? canonical = null;
+            if (!byIdentity.ContainsKey(identity) && LegacyScope(role.Realm) is { } scope &&
+                aliases.TryGetValue((scope, role.Name), out CharacterRecord? alias) &&
+                (alias.LegacyRealm is null || alias.LegacyRealm == role.Realm))
+                canonical = alias;
+
+            RoleSettings next = canonical is null ? role : role with { Name = canonical.Name, Realm = canonical.Realm };
+            var key = (next.Realm, next.Name);
+            if (indices.TryGetValue(key, out int index))
+            {
+                RoleSettings previous = roles[index];
+                // A saved unchecked entry must take effect even if another spelling is still enabled.
+                roles[index] = (canonical is null ? next : previous) with { Enabled = previous.Enabled && next.Enabled };
+            }
+            else
+            {
+                indices.Add(key, roles.Count);
+                roles.Add(next);
             }
         }
-        return records.ToArray();
+        return roles;
     }
+
+    private static bool RegionalScope(string realm) => realm is "PvE" or "PvP" or "RP" or "RP-PvP" or "Hardcore";
+    private static string? LegacyScope(string realm) => LegacyRealmName().Match(realm) is { Success: true } match &&
+        RegionalScope(match.Groups[1].Value) ? match.Groups[1].Value : null;
+
+    [GeneratedRegex(@"\ACN[0-9]+ Realm [0-9]+ ([A-Za-z-]+)\z")]
+    private static partial Regex LegacyRealmName();
 
     private static Dictionary<string, string?> ReadDisplayRealms(DirectoryInfo account)
     {

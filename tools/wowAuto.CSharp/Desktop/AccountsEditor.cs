@@ -103,7 +103,8 @@ internal sealed class AccountsEditor
             foreach (var (account, records) in client.Catalog)
             {
                 string accountKey = client.Flavor + ":" + account;
-                RoleSettings[] saved = config.Saved.Accounts.GetValueOrDefault(accountKey, []);
+                RoleSettings[] stored = config.Saved.Accounts.GetValueOrDefault(accountKey, []);
+                var saved = AccountCatalog.NormalizeRoles(stored, records);
                 var merged = MergeRoles(saved, records);
                 if (edits.TryGetValue(accountKey, out var changes))
                 {
@@ -116,7 +117,7 @@ internal sealed class AccountsEditor
                         merged[index] = edit.Value;
                     }
                 }
-                if (!saved.SequenceEqual(merged))
+                if (!stored.SequenceEqual(merged))
                     updates.Add(new("/Accounts/" + accountKey.Replace("~", "~0", StringComparison.Ordinal),
                         JsonSerializer.Serialize(merged, SettingsJson.Options)));
             }
@@ -133,7 +134,7 @@ internal sealed class AccountsEditor
         catch (Exception error) { feedback.Text = error.Message; }
     }
 
-    private static List<RoleSettings> MergeRoles(RoleSettings[] saved, CharacterRecord[] records)
+    private static List<RoleSettings> MergeRoles(List<RoleSettings> saved, CharacterRecord[] records)
     {
         var identities = saved.Select(role => (role.Realm, role.Name)).ToHashSet();
         var roles = new List<RoleSettings>(saved);
@@ -271,7 +272,7 @@ internal sealed class AccountsEditor
                     return;
                 }
                 string key = Flavor + ":" + selected;
-                RoleSettings[] saved = owner.automation.Config.Saved.Accounts.GetValueOrDefault(key, []);
+                var saved = AccountCatalog.NormalizeRoles(owner.automation.Config.Saved.Accounts.GetValueOrDefault(key, []), records);
                 var byIdentity = records.GroupBy(record => (record.Realm, record.Name))
                     .Where(group => group.Count() == 1).ToDictionary(group => group.Key, group => group.Single());
                 var savedIds = saved.Select(role => (role.Realm, role.Name)).ToHashSet();
@@ -323,7 +324,7 @@ internal sealed class AccountsEditor
             RoleSettings role = edit.Value;
             var (classLabel, classColor) = Ui.Class(record.ClassId);
             var row = (DataGridViewRow)grid.RowTemplate.Clone();
-            row.CreateCells(grid, role.Enabled, $"{record.Name}-{record.DisplayRealm}", classLabel, record.DisplayRealm,
+            row.CreateCells(grid, role.Enabled, record.FullName, classLabel, record.DisplayRealm,
                 Ui.ModeLabel(role.Mode), role.UseItem, record.Level?.ToString() ?? "未知", record.FreeBagSlots?.ToString() ?? "未知",
                 FormatSkills(record.Professions), FormatSkills(record.SecondarySkills),
                 record.BindLocation is null or "" or "?" ? "未知" : record.BindLocation);

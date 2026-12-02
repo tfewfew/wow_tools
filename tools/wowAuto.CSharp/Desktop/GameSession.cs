@@ -44,13 +44,13 @@ internal sealed partial class GameSession
     private string mode;
     private readonly bool direct;
     private readonly long version;
-    private string? role, account, target;
+    private string? role, roleRealm, account, target;
+    private CharacterRecord[] accountRecords = [];
     private string phase = "starting", message = "正在开始任务。", position = "";
     private object? metrics;
     private long? deadline;
     private long nextPosition, nextRotate, retryAt;
     private bool roleUseItem, shopPrepared;
-    private int index = -1;
     private int rotationSwitches;
     private RotationBatch? batch;
     private Task run = Task.CompletedTask;
@@ -231,10 +231,13 @@ internal sealed partial class GameSession
 
     private long RotationDue() => !direct && settings.Rotation.IntervalSeconds > 0 ? Now + 1000L * settings.Rotation.IntervalSeconds : long.MaxValue;
 
-    private bool ShouldRotate() => !direct && (Now >= nextRotate || !ConfiguredRoles().Any(item => item.Name == role && item.Mode == mode));
+    private bool ShouldRotate() => !direct && (Now >= nextRotate || !ConfiguredRoles().Any(IsSelectedTask));
+
+    private bool IsSelectedRole(RoleSettings item) => item.Name == role && item.Realm == roleRealm;
+    private bool IsSelectedTask(RoleSettings item) => IsSelectedRole(item) && item.Mode == mode;
 
     private RoleSettings[] ConfiguredRoles() => account is not null && settings.Accounts.TryGetValue($"{Client.Flavor}:{account}", out var roles)
-        ? roles.Where(item => item.Enabled).ToArray() : [];
+        ? AccountCatalog.NormalizeRoles(roles, accountRecords).Where(item => item.Enabled).ToArray() : [];
 
     private RoleSettings[] Eligible() => ConfiguredRoles().Where(item => !excluded.Contains(item.Name) &&
         (item.Mode != "rest" || restVisits.GetValueOrDefault(item.Name) < settings.Rest.Rounds) &&

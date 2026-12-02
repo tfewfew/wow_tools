@@ -15,10 +15,14 @@ internal sealed partial class GameSession
         CharacterRecord[] catalog = AccountCatalog.Read(Client);
         if (catalog.Length == 0)
             throw new InvalidOperationException("此客户端没有可校验的插件角色记录。");
-        if (account is not null && !catalog.Any(item => item.Account == account))
-            throw new InvalidOperationException("已识别子战网的插件角色记录不可用。");
-        if (account is not null && !ChooseRole(catalog))
-            return false;
+        if (account is not null)
+        {
+            accountRecords = catalog.Where(item => item.Account == account).ToArray();
+            if (accountRecords.Length == 0)
+                throw new InvalidOperationException("已识别子战网的插件角色记录不可用。");
+            if (!ChooseRole())
+                return false;
+        }
 
         long lastLogout = Now;
         if (await ObserveMode() != "unknown")
@@ -94,15 +98,14 @@ internal sealed partial class GameSession
                 account = ResolveAccount(frame.Targets, catalog);
                 if (account is not null)
                 {
+                    accountRecords = catalog.Where(item => item.Account == account).ToArray();
                     message = $"OCR 已识别子战网 {account}。";
-                    ChooseRole(catalog);
-                    if (role is null)
+                    if (!ChooseRole())
                         return false;
                 }
             }
             var matches = account is null || role is null ? [] : frame.Targets
-                .Where(item => ResolveName(item.Raw, catalog.Where(record => record.Account == account).ToArray())?.Name == role)
-                .DistinctBy(item => item.Row).ToArray();
+                .GroupBy(item => item.Row).Where(MatchesSelectedRole).Select(group => group.First()).ToArray();
             if (matches.Length > 1)
                 throw new InvalidOperationException("选角界面存在多个同名角色。");
             if (matches.Length == 0)
@@ -135,19 +138,21 @@ internal sealed partial class GameSession
                 continue;
             message = $"已定位第 {selected.Row} 个槽位 {role}，等待其他进程。";
             await Barrier(currentBatch, 2);
-            if (!ConfiguredRoles().Any(item => item.Name == role && item.Mode == mode))
+            ApplyConfig();
+            if (!ConfiguredRoles().Any(IsSelectedTask))
             {
                 currentBatch.Clear(Endpoint.Key, 2);
-                role = null;
-                if (!ChooseRole(catalog))
+                if (!ChooseRole())
                     return false;
                 repeats = 0;
+                prior = null;
                 continue;
             }
             int min = settings.Operations.ClickMinMs, max = settings.Operations.ClickMaxMs;
             int first = Random.Shared.Next(min, max + 1), second = Random.Shared.Next(min, max + 1);
             Size baseline = priorSize;
-            var click = await Operate("Rotation.Click", op => LoginMode() == "unknown" && Rotation.ClickCharacter(
+            var click = await Operate("Rotation.Click", op => automation.Config.Revision == seenConfig &&
+                LoginMode() == "unknown" && Rotation.ClickCharacter(
                 Client.ProcessId, Client.StartTicks, Client.Path, selected.X, selected.Y, baseline.Width, baseline.Height,
                 first, second, min, max));
             if (click.Executed)
@@ -179,34 +184,46 @@ internal sealed partial class GameSession
             if (confirmations < 3)
                 await Tick(settings.Periods.LoginMs);
         }
+        ApplyConfig();
+        if (!ConfiguredRoles().Any(IsSelectedTask))
+        {
+            message = $"角色 {role} 的任务设置已更改。";
+            return false;
+        }
         await Enable("Rotation.Enable");
         await Barrier(currentBatch, 8);
         deadline = null;
         return Current;
     }
 
-    private bool ChooseRole(CharacterRecord[] catalog)
+    private bool ChooseRole()
     {
-        var candidates = Eligible().Where(item => catalog.Any(record => record.Account == account &&
+        var candidates = Eligible().Where(item => accountRecords.Any(record =>
             record.Name == item.Name && record.Realm == item.Realm)).ToArray();
         RoleSettings? pick = null;
         if (target is not null)
         {
             pick = candidates.FirstOrDefault(item => item.Name == target);
             if (pick is null)
+            {
+                var aliases = accountRecords.Where(record => record.LegacyName == target).ToArray();
+                if (aliases.Length == 1)
+                    pick = candidates.FirstOrDefault(item => item.Name == aliases[0].Name && item.Realm == aliases[0].Realm);
+            }
+            if (pick is null)
                 throw new InvalidOperationException($"角色 {target} 不在当前子战网的可运行列表中。");
             target = null;
         }
         if (candidates.Length == 0)
         {
-            role = null;
+            role = roleRealm = null;
             message = "当前子战网没有启用且可校验的角色任务。";
             return false;
         }
-        int previous = Array.FindIndex(candidates, candidate => candidate.Name == role);
-        index = (previous + 1) % candidates.Length;
-        pick ??= candidates[index];
+        int previous = Array.FindIndex(candidates, IsSelectedRole);
+        pick ??= candidates[(previous + 1) % candidates.Length];
         role = pick.Name;
+        roleRealm = pick.Realm;
         mode = pick.Mode;
         roleUseItem = pick.UseItem;
         return true;
@@ -235,16 +252,25 @@ internal sealed partial class GameSession
         if (hits.Length == 0)
             return null;
         var evidence = exact.Length == 0 ? hits : exact;
-        var possible = evidence[0].Accounts.ToHashSet(StringComparer.Ordinal);
+        var possible = evidence[0].Records.Select(item => item.Account).ToHashSet(StringComparer.Ordinal);
         foreach (var match in evidence.Skip(1))
-            possible.IntersectWith(match.Accounts);
+            possible.IntersectWith(match.Records.Select(item => item.Account));
         if (possible.Count > 1)
             foreach (var match in hits.Where(match => !match.Exact))
-                possible.IntersectWith(match.Accounts);
+                possible.IntersectWith(match.Records.Select(item => item.Account));
         return possible.Count == 1 ? possible.Single() : null;
     }
 
-    private sealed record NameMatch(string Name, bool Exact, string[] Accounts);
+    private bool MatchesSelectedRole(IEnumerable<MenuTarget> row)
+    {
+        var hits = row.Select(item => ResolveName(item.Raw, accountRecords)).OfType<NameMatch>().ToArray();
+        var exact = hits.Where(hit => hit.Exact).ToArray();
+        var matches = (exact.Length > 0 ? exact : hits).SelectMany(hit => hit.Records)
+            .DistinctBy(item => (item.Realm, item.Name)).ToArray();
+        return matches.Length == 1 && matches[0].Name == role && matches[0].Realm == roleRealm;
+    }
+
+    private sealed record NameMatch(bool Exact, CharacterRecord[] Records);
 
     private static NameMatch? ResolveName(string text, CharacterRecord[] catalog)
     {
@@ -253,7 +279,7 @@ internal sealed partial class GameSession
         if (!exact)
             matches = catalog.Where(role => Near(text, role.MenuName) || Near(text, role.MenuFullName)).ToArray();
         string[] names = matches.Select(role => role.Name).Distinct().ToArray();
-        return names.Length == 1 ? new(names[0], exact, matches.Select(role => role.Account).Distinct().ToArray()) : null;
+        return names.Length == 1 ? new(exact, matches) : null;
     }
 
     private static bool Near(string text, string name) => text.Length == name.Length && name.Length >= 2 &&
