@@ -34,3 +34,15 @@ python $iconMakerAi publish --flavor forerver --request $iconMakerRequest
 `generate` 跳过已有响应或已回收的图板。`collect` 从响应提取 PNG，检查图板尺寸、分隔带和图标格，拒收的响应会移入 `rejected`。用同一个时间戳续跑会只补缺失的图板。`crop` 按固定坐标输出 TGA。`publish` 校验完整 ZIP 的原版文件名、数量与 CRC，再发布 ZIP 和提示词。
 
 交付目录为 `tools/IconMaker/artifect/ai_prompt/<客户端>/<请求时间戳>/`，只包含 `CleanIcons-<客户端>-<原版版本>-AI-Prompt.zip` 和与该 ZIP 对应的 `prompt.txt`。图板、中间结果、用量和校验记录放在 `.local-backups/IconMaker/ai_prompt/<客户端>/<请求时间戳>/`。
+
+## 无限服透明光标
+
+`cursor_alpha.py` 使用原版光标 ZIP 和提取时保存的光标图块计划。需要 Pillow 和 NumPy。准备步骤将 6×6 图板保存为 RGBA，沿用图标图板的格子位置，格间和画布边缘保持全透明。用支持透明输出的图像编辑工具逐板重绘，放回原请求目录后按板号回收。
+
+```powershell
+python .\tools\IconMaker\src\ai_prompt\cursor_alpha.py prepare --work "<请求目录>" --source "<原版光标 ZIP>" --schedule "<atlas/plan.json>" --schedule "<standalone/plan.json>" --prompt "<提示词>"
+python .\tools\IconMaker\src\ai_prompt\cursor_alpha.py collect --work "<请求目录>" --board 1 --image "<重绘图板 PNG>"
+python .\tools\IconMaker\src\ai_prompt\cursor_alpha.py publish --work "<请求目录>" --destination "<交付目录>"
+```
+
+回收时对齐图块，打包时保留源 BLP 的每一级 Alpha、图集坐标和文件路径。归档包括光标 ZIP 和实际提示词，核验记录保存在请求目录。
