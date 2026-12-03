@@ -516,8 +516,8 @@ def normalize(parser, args, root, cache_dir, report, target_lufs):
 
 def write_report(path, root, files, processed, client_version, target_lufs):
     counts = {}
-    for path, row in zip(files, processed):
-        row["file"] = path.relative_to(root).as_posix()
+    for audio_path, row in zip(files, processed):
+        row["file"] = audio_path.relative_to(root).as_posix()
         status = row["status"]
         counts[status] = counts.get(status, 0) + 1
     report = {
