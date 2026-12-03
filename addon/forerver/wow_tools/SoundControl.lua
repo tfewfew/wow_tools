@@ -6,6 +6,7 @@ local channels = {
     { label = "环境音", volume = "Sound_AmbienceVolume", enabled = "Sound_EnableAmbience" },
     { label = "对话", volume = "Sound_DialogVolume", enabled = "Sound_EnableDialog" },
 }
+local backgroundSound = "Sound_EnableSoundWhenGameIsInBG"
 local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice
 local views = {}
 local Refresh, RefreshDevices
@@ -39,6 +40,24 @@ end
 
 local function Status(message)
     for _, view in ipairs(views) do view.status:SetText(message or "") end
+end
+
+local function CreateToggle(parent, key)
+    local toggle = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+    toggle:SetSize(24, 24)
+    toggle:SetScript("OnClick", function(self)
+        local enabled = Read(key)
+        if enabled ~= 0 and enabled ~= 1 then Refresh(); return end
+        local ok = Write(key, self:GetChecked() and 1 or 0)
+        Refresh()
+        Status(ok and "" or "声音开关设置失败，请重试。")
+    end)
+    return toggle
+end
+
+local function RefreshToggle(toggle, enabled)
+    toggle:SetEnabled(enabled == 0 or enabled == 1)
+    toggle:SetChecked(enabled == 1)
 end
 
 local function OutputDevices()
@@ -108,10 +127,10 @@ Refresh = function()
             row.slider:SetEnabled(available)
             row.slider:SetValue(available and math.floor(volume * 100 + 0.5) or 0)
             row.value:SetText(available and (math.floor(volume * 100 + 0.5) .. "%") or "—")
-            row.toggle:SetEnabled(enabled == 0 or enabled == 1)
-            row.toggle:SetText(enabled == 1 and "禁用" or enabled == 0 and "启用" or "不可用")
+            RefreshToggle(row.toggle, enabled)
             row.label:SetTextColor(1, 1, 1, enabled == 1 and masterEnabled == 1 and 1 or 0.5)
         end
+        RefreshToggle(view.backgroundToggle, Read(backgroundSound))
     end
     refreshing = false
 end
@@ -138,7 +157,7 @@ end
 local function CreatePanel(parent)
     local panel = CreateFrame("Frame", parent and "wowToolsSoundSettingsPanel" or "wowToolsSoundControlPanel", parent or UIParent,
         not parent and "BasicFrameTemplateWithInset" or nil)
-    panel:SetSize(344, 240)
+    panel:SetSize(344, 266)
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
@@ -186,9 +205,8 @@ local function CreatePanel(parent)
         row.value:SetPoint("LEFT", row.slider, "RIGHT", 6, 0)
         row.value:SetWidth(40)
         row.value:SetJustifyH("RIGHT")
-        row.toggle = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
-        row.toggle:SetSize(58, 22)
-        row.toggle:SetPoint("LEFT", panel, "TOPLEFT", 274, y)
+        row.toggle = CreateToggle(panel, channel.enabled)
+        row.toggle:SetPoint("CENTER", panel, "TOPLEFT", 303, y)
         row.slider:SetScript("OnValueChanged", function(_, value)
             if refreshing then return end
             value = Number(value)
@@ -204,22 +222,19 @@ local function CreatePanel(parent)
         row.slider:SetScript("OnMouseWheel", function(self, delta)
             if self:IsEnabled() then self:SetValue(self:GetValue() + delta) end
         end)
-        row.toggle:SetScript("OnClick", function()
-            local enabled = Read(channel.enabled)
-            if enabled ~= 0 and enabled ~= 1 then Refresh(); return end
-            local ok = Write(channel.enabled, 1 - enabled)
-            Refresh()
-            Status(ok and "" or "声音开关设置失败，请重试。")
-        end)
         rows[index] = row
     end
 
+    panel.backgroundToggle = CreateToggle(panel, backgroundSound)
+    panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 12, -176)
+    panel.backgroundToggle.Text:SetText("背景声音")
+
     local deviceTitle = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 12, -192)
+    deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 12, -218)
     deviceTitle:SetText("输出设备")
     panel.deviceDropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
     panel.deviceDropdown:SetSize(256, 25)
-    panel.deviceDropdown:SetPoint("TOPLEFT", 76, -180)
+    panel.deviceDropdown:SetPoint("TOPLEFT", 76, -206)
     panel.deviceDropdown:SetupMenu(function(dropdown, root)
         -- The native dropdown also calls this on every open, refreshing hotplugged devices.
         local devices = OutputDevices()
@@ -266,7 +281,7 @@ local function CreatePanel(parent)
         panel:SetAllPoints(parent)
         local function Layout()
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
-            local step = math.min(64, math.max(38, (height - 160) / 6))
+            local step = math.min(64, math.max(38, (height - 160) / 7))
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
@@ -276,12 +291,14 @@ local function CreatePanel(parent)
                 row.slider:SetWidth(width - 270)
                 row.toggle:ClearAllPoints()
                 row.toggle:SetPoint("RIGHT", panel, "TOPRIGHT", -16, y)
-                row.toggle:SetWidth(80)
             end
+            local backgroundY = -76 - #rows * step
+            panel.backgroundToggle:ClearAllPoints()
+            panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY)
             deviceTitle:ClearAllPoints()
-            deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 16, -106 - 5 * step)
+            deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY - step)
             panel.deviceDropdown:ClearAllPoints()
-            panel.deviceDropdown:SetPoint("TOPLEFT", 100, -94 - 5 * step)
+            panel.deviceDropdown:SetPoint("TOPLEFT", 100, backgroundY - step + 12)
             panel.deviceDropdown:SetWidth(width - 116)
             panel.status:SetWidth(width - 32)
         end
