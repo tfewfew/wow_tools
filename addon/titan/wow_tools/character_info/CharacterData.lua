@@ -354,6 +354,50 @@ local function SaveCooldown(record, id, name, remaining, profession)
     end
 end
 
+local function CooldownClassColor(role)
+    local classFile = Text(role.classFile)
+    if not classFile then
+        local classId = Number(role.classId)
+        local info = classId and Safe(C_CreatureInfo and C_CreatureInfo.GetClassInfo, classId)
+        if type(info) == "table" then classFile = Text(info.classFile) end
+    end
+    return classFile and Safe(C_ClassColor and C_ClassColor.GetClassColor, classFile)
+end
+
+local function ShowCooldownLines(lines)
+    local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
+    local content = CreateFrame("Frame")
+    local label = content:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    label:SetPoint("CENTER")
+    label:SetWordWrap(false)
+    label:SetNonSpaceWrap(false)
+    label:SetMaxLines(1)
+
+    local index = 1
+    local function ShowNext()
+        local line = lines[index]
+        local name = line.color and line.color:WrapTextInColorCode(line.name) or line.name
+        local message = ("%s 的 %s CD 已经抵达"):format(name, line.cooldown)
+        label:SetText((message:gsub("[\r\n]+", " "):gsub("|n", " ")))
+        content:SetSize(math.ceil(label:GetUnboundedStringWidth()) + 32, math.ceil(label:GetStringHeight()))
+        content:Show()
+        if StaticPopup_Show(key, "", nil, nil, content) then
+            index = index + 1
+        else
+            content:Hide()
+            C_Timer.After(0.5, ShowNext)
+        end
+    end
+
+    StaticPopupDialogs[key] = {
+        text="", button1=OKAY or "确定", timeout=0, whileDead=true, hideOnEscape=true,
+        OnHide=function(dialog)
+            if not dialog:IsShown() and lines[index] then C_Timer.After(0, ShowNext) end
+        end,
+    }
+    ShowNext()
+end
+
 local function ShowCooldownNotice()
     if not cooldownNoticePending then return end
     cooldownNoticePending = false
@@ -372,7 +416,7 @@ local function ShowCooldownNotice()
                 end
             end
             if #cooldowns > 0 then
-                due[#due + 1] = {name=name, realm=Text(role.realm), cooldowns=cooldowns}
+                due[#due + 1] = {role=role, cooldowns=cooldowns}
                 nameCounts[name] = (nameCounts[name] or 0) + 1
             end
         end
@@ -381,23 +425,21 @@ local function ShowCooldownNotice()
 
     local lines = {}
     for _, entry in ipairs(due) do
-        local name = entry.name
-        if nameCounts[name] > 1 and entry.realm then
-            name = name .. "-" .. entry.realm
+        local role = entry.role
+        local name, realm = role.name, Text(role.realm)
+        if nameCounts[name] > 1 and realm then
+            name = name .. "-" .. realm
         end
+        local color = CooldownClassColor(role)
         for _, cooldown in ipairs(entry.cooldowns) do
-            lines[#lines + 1] = ("%s 的 %s CD 已经抵达"):format(name, cooldown)
+            lines[#lines + 1] = {name=name, cooldown=cooldown, color=color}
         end
     end
-    table.sort(lines)
-    local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
-    StaticPopupDialogs[key] = StaticPopupDialogs[key] or {
-        text="%s", button1=OKAY or "确定", timeout=0, whileDead=true, hideOnEscape=true,
-    }
-    local message = table.concat(lines, "\n")
-    if not StaticPopup_Show(key, message) and StaticPopup_Queue then
-        StaticPopup_Queue(key, message)
-    end
+    table.sort(lines, function(a, b)
+        if a.name == b.name then return a.cooldown < b.cooldown end
+        return a.name < b.name
+    end)
+    ShowCooldownLines(lines)
 end
 
 function collect.salt(record)
