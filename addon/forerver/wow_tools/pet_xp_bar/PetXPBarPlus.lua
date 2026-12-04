@@ -243,9 +243,12 @@ function Addon.Initialize()
     f.bar.percentText:SetPoint("CENTER", f.bar, "CENTER")
     f.bar.percentText:SetTextColor(1, 1, 1)
     local percentFont = f.bar.percentText:GetFont()
-    if percentFont then
-        f.bar.percentText:SetFont(percentFont, 9, "OUTLINE")
+    function Addon.ApplyXPTextFontSize()
+        if percentFont then
+            f.bar.percentText:SetFont(percentFont, Addon.db.xpTextFontSize, "OUTLINE")
+        end
     end
+    Addon.ApplyXPTextFontSize()
     f.bar.percentText:Hide()
 
     local function RefreshPercentVisibility()

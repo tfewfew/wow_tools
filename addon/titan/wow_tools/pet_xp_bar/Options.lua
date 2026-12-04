@@ -3,6 +3,7 @@ local Compat = Addon.Compat
 
 local PURPLE = { r = 108 / 255, g = 0, b = 187 / 255 }
 local BLUE = { r = 8 / 255, g = 36 / 255, b = 161 / 255 }
+local minXPTextFontSize, maxXPTextFontSize = 8, 24
 
 local DEFAULTS = {
     showXPBar = true,
@@ -10,6 +11,7 @@ local DEFAULTS = {
     xpTextMode = "percent",
     showXPPercent = false,
     xpPercentDecimals = 0,
+    xpTextFontSize = 9,
     alwaysShowXPBar = false,
     alwaysShowPetLevel = false,
     locked = false,
@@ -48,6 +50,9 @@ function Addon.InitializeDB()
             Addon.db[key] = value
         end
     end
+    local size = tonumber(db.xpTextFontSize)
+    if not size or size ~= size then size = DEFAULTS.xpTextFontSize end
+    db.xpTextFontSize = math.floor(math.max(minXPTextFontSize, math.min(maxXPTextFontSize, size)) + 0.5)
 
     if type(Addon.db.badgeTextColor) ~= "table" then
         Addon.db.badgeTextColor = DefaultBadgeColor()
@@ -134,6 +139,7 @@ function Addon.BuildOptions(parent)
         Addon.db.xpColor = CopyColor(Compat.isForever and PURPLE or BLUE)
         Addon.db.xpColorMode = Compat.isForever and "purple" or "blue"
         RefreshControls()
+        Addon.ApplyXPTextFontSize()
         Apply()
         if Addon.ResetPosition then
             Addon.ResetPosition()
@@ -146,7 +152,7 @@ function Addon.BuildOptions(parent)
     scroll:SetPoint("BOTTOMRIGHT", -26, 40)
     local panel = CreateFrame("Frame", nil, scroll)
     panel.name = "宠物经验"
-    panel:SetSize(math.max(1, parent:GetWidth() - 26), 718)
+    panel:SetSize(math.max(1, parent:GetWidth() - 26), 760)
     scroll:SetScrollChild(panel)
     scroll:SetScript("OnSizeChanged", function(_, width) panel:SetWidth(math.max(1, width)) end)
     Addon.optionsPanel = panel
@@ -334,7 +340,7 @@ function Addon.BuildOptions(parent)
     MakeTextRadio("value", "当前经验 / 所需经验", -340)
     MakeTextRadio("none", "隐藏文字", -370)
 
-    local function MakeSizeSlider(key, label, minimum, maximum, y, x)
+    local function MakeSizeSlider(key, label, minimum, maximum, y, apply, x)
         local slider = CreateFrame("Slider", nil, panel, "MinimalSliderTemplate")
         slider:SetPoint("TOPLEFT", x or 250, y)
         slider:SetSize(170, 16)
@@ -348,28 +354,28 @@ function Addon.BuildOptions(parent)
             caption:SetText(label .. " " .. value)
             if not refreshingSliders and Addon.db then
                 Addon.db[key] = value
-                Addon.ApplyBarSize()
-                Addon.ApplyBadgeAppearance()
+                apply()
             end
         end)
         sliders[key] = slider
         caption:SetText(label .. " " .. DEFAULTS[key])
     end
 
-    MakeSizeSlider("barWidth", "经验条宽度", 30, 300, -418)
-    MakeSizeSlider("barHeight", "经验条高度", 4, 32, -460)
-    MakeSizeSlider("borderThickness", "边框粗细", 0, 5, -502)
+    MakeSizeSlider("xpTextFontSize", "经验文字字号", minXPTextFontSize, maxXPTextFontSize, -418, Addon.ApplyXPTextFontSize)
+    MakeSizeSlider("barWidth", "经验条宽度", 30, 300, -460, Addon.ApplyBarSize)
+    MakeSizeSlider("barHeight", "经验条高度", 4, 32, -502, Addon.ApplyBarSize)
+    MakeSizeSlider("borderThickness", "边框粗细", 0, 5, -544, Addon.ApplyBarSize)
 
     local badgeTitle = panel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-    badgeTitle:SetPoint("TOPLEFT", 16, -536)
+    badgeTitle:SetPoint("TOPLEFT", 16, -578)
     badgeTitle:SetText("等级徽章外观")
-    MakeCheckbox("显示徽章背景", "showBadgeBackground", -556)
-    MakeSizeSlider("badgeSize", "徽章尺寸", 12, 64, -600, 26)
-    MakeSizeSlider("badgeFontSize", "等级字号", 6, 32, -600)
-    MakeSizeSlider("badgeX", "水平偏移", -100, 100, -646, 26)
-    MakeSizeSlider("badgeY", "垂直偏移", -100, 100, -646)
+    MakeCheckbox("显示徽章背景", "showBadgeBackground", -598)
+    MakeSizeSlider("badgeSize", "徽章尺寸", 12, 64, -642, Addon.ApplyBadgeAppearance, 26)
+    MakeSizeSlider("badgeFontSize", "等级字号", 6, 32, -642, Addon.ApplyBadgeAppearance)
+    MakeSizeSlider("badgeX", "水平偏移", -100, 100, -688, Addon.ApplyBadgeAppearance, 26)
+    MakeSizeSlider("badgeY", "垂直偏移", -100, 100, -688, Addon.ApplyBadgeAppearance)
 
-    MakeButton("等级文字颜色", 250, -556, 150, function()
+    MakeButton("等级文字颜色", 250, -598, 150, function()
         local old = CopyColor(Addon.db.badgeTextColor)
         local function changed()
             local r, g, b = ColorPickerFrame:GetColorRGB()
@@ -399,7 +405,7 @@ function Addon.BuildOptions(parent)
         end
     end)
 
-    local defaultsButton = MakeButton("恢复默认", 16, -694, 96, ResetDefaults)
+    local defaultsButton = MakeButton("恢复默认", 16, -736, 96, ResetDefaults)
     defaultsButton:SetParent(parent)
     defaultsButton:ClearAllPoints()
     defaultsButton:SetPoint("BOTTOMLEFT", 16, 8)

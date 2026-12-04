@@ -144,6 +144,7 @@ local function widget(name, parent, kind)
     end
     function object:SetFormattedText(format, ...) self:SetText(string.format(format, ...)) end
     function object:GetFont() return "mock-font", 12, "" end
+    function object:SetFont(path, size, flags) self.appliedFont = { path, size, flags } end
     if kind == "FontString" then
         function object:GetStringHeight() return 36 end
         function object:GetStringWidth() return #self.text * 8 end
@@ -208,7 +209,7 @@ local function widget(name, parent, kind)
     local harmless = {
         "SetBackdrop", "SetBackdropColor", "SetBackdropBorderColor", "SetHitRectInsets", "SetFrameLevel", "SetScale", "SetButtonState", "LockHighlight", "UnlockHighlight", "SetClampedToScreen", "SetMovable", "EnableMouse",
         "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
-        "ClearAllPoints", "SetFont", "SetAutoFocus",
+        "ClearAllPoints", "SetAutoFocus",
         "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
         "SetAtlas", "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
         "SetPropagateKeyboardInput", "EnableKeyboard",
@@ -508,6 +509,9 @@ if TEST_THIRD_PARTY_DISABLED then
         raynna_bestiary = false, prr = false, character_info = false, lueur = false}}
 end
 wowDetectorDB = wowDetectorDB or {}
+if flavor == "forerver" and not TEST_THIRD_PARTY_DISABLED then
+    wowDetectorDB.petXPBar = { db = { xpTextFontSize = 16 } }
+end
 if flavor == "forerver" then
     wowDetectorDB.lueur = {db = {schema = 11, savedCVars = {SoftTargetInteract = "1", SoftTargetInteractRange = "20"}}}
     wowToolsCharacterSettings = wowToolsCharacterSettings or {}
@@ -1202,6 +1206,11 @@ else
     WoWTools.settings.Open("pet_xp_bar")
     assert(petXP.optionsPanel and petXP.optionsPanel.name == "宠物经验", "Pet XP options builder contract failed")
     assert(type(petXP.Refresh) == "function" and type(petXP.HandleCommand) == "function", "Pet XP runtime load order failed")
+    local expectedFontSize = flavor == "forerver" and 16 or 9
+    local font = petXP.frame.bar.percentText.appliedFont
+    assert(petXP.db.xpTextFontSize == expectedFontSize, "Pet XP setting stored the wrong font size")
+    assert(font and font[1] == petXP.frame.bar.percentText:GetFont()
+        and font[2] == expectedFontSize and font[3] == "OUTLINE", "Pet XP must scale the experience text using its font template")
     WoWTools.settings.Open("wowDetector")
 end
 
