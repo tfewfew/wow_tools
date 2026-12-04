@@ -341,12 +341,13 @@ internal sealed class AccountsEditor
             }
         }
 
-        private static DataGridViewRow CreateRoleRow(DataGridView grid, RoleEdit edit, CharacterRecord record, int max)
+        private DataGridViewRow CreateRoleRow(DataGridView grid, RoleEdit edit, CharacterRecord record, int max)
         {
             RoleSettings role = edit.Value;
             var (classLabel, classColor) = Ui.Class(record.ClassId);
+            string realmLabel = Flavor == "forerver" ? AccountCatalog.RegionalRealmLabel(record) : record.DisplayRealm;
             var row = (DataGridViewRow)grid.RowTemplate.Clone();
-            row.CreateCells(grid, role.Enabled, record.FullName, classLabel, record.DisplayRealm,
+            row.CreateCells(grid, role.Enabled, record.FullName, classLabel, realmLabel,
                 Ui.ModeLabel(role.Mode), role.DurationSeconds > 0 ? role.DurationSeconds.ToString() : "",
                 role.Rounds > 0 ? role.Rounds.ToString() : "", role.UseItem,
                 record.Level?.ToString() ?? "未知", record.FreeBagSlots?.ToString() ?? "未知",

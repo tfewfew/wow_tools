@@ -19,6 +19,12 @@ internal static partial class AccountCatalog
 
     public static CharacterRecord[] ReadDirectory(string directory) => ReadCatalog(directory).Records;
 
+    public static string RegionalRealmLabel(CharacterRecord record)
+    {
+        string? scope = RegionalScope(record.Realm) ? record.Realm : LegacyScope(record.Realm);
+        return scope == "PvP" ? "PVP" : scope ?? record.DisplayRealm;
+    }
+
     public static (CharacterRecord[] Records, IReadOnlyDictionary<string, int> RealmLevels) ReadCatalog(string directory)
     {
         var records = new List<CharacterRecord>();
