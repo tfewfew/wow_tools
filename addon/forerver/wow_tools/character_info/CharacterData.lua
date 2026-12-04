@@ -3,9 +3,11 @@ local module = WoWTools.modules.character_info
 local collect = {}
 local currentKey, changed, bankOpen, mailboxOpen, auctionOpen, inWorld
 local pending = {}
+local cooldownNoticePending = true
 local lastRestSample
 local boostedRestRecord, boostedRestExpires
 local boostedRestSpellID = 1229451
+local dedicatedStudySpellID = 1225469
 local queued
 local trackedCooldowns = {
     [19566] = {name="筛盐", profession="制皮"},
@@ -366,14 +368,54 @@ local function SaveCooldown(record, id, name, remaining, profession)
     local duration = Number(remaining)
     if not Number(id) or duration == nil then return end
     record.cooldowns = record.cooldowns or {}
-    local stamp = Now()
     local existing = record.cooldowns[id]
-    if duration > 0 or name and (not existing or existing.expires <= stamp) then
-        local expires = duration > 0 and stamp + math.ceil(duration) or 0
-        if not existing or existing.expires ~= expires then
-            record.cooldowns[id] = {name=name, expires=expires, profession=profession}
-            changed = true
+    -- Zero means available. Keep a recorded expiry so it can still be found at login.
+    if duration == 0 and (existing or not name) then return end
+    local expires = duration > 0 and Now() + math.ceil(duration) or 0
+    if not existing or existing.expires ~= expires then
+        record.cooldowns[id] = {name=name, expires=expires, profession=profession}
+        changed = true
+    end
+end
+
+local function ShowCooldownNotice()
+    if not cooldownNoticePending then return end
+    cooldownNoticePending = false
+    if not StaticPopupDialogs or not StaticPopup_Show then return end
+
+    local stamp = Now()
+    local due, nameCounts = {}, {}
+    for _, role in pairs(Database().characters) do
+        local name = Text(role.name)
+        if name then
+            for _, cooldown in pairs(role.cooldowns or {}) do
+                local expires = Number(cooldown.expires)
+                if expires and expires > 0 and expires <= stamp then
+                    due[#due + 1] = role
+                    nameCounts[name] = (nameCounts[name] or 0) + 1
+                    break
+                end
+            end
         end
+    end
+    if #due == 0 then return end
+
+    local lines = {}
+    for _, role in ipairs(due) do
+        local name = role.name
+        if nameCounts[name] > 1 and Text(role.realm) then
+            name = name .. "-" .. role.realm
+        end
+        lines[#lines + 1] = name .. "角色的cd已经到达"
+    end
+    table.sort(lines)
+    local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
+    StaticPopupDialogs[key] = StaticPopupDialogs[key] or {
+        text="%s", button1=OKAY or "确定", timeout=0, whileDead=true, hideOnEscape=true,
+    }
+    local message = table.concat(lines, "\n")
+    if not StaticPopup_Show(key, message) and StaticPopup_Queue then
+        StaticPopup_Queue(key, message)
     end
 end
 
@@ -391,16 +433,28 @@ function collect.salt(record)
     end
 end
 
+local function SpellCooldownRemaining(id)
+    local cooldown = Safe(C_Spell and C_Spell.GetSpellCooldown, id)
+    if type(cooldown) ~= "table" or cooldown.isEnabled == false then return end
+    local start, duration = cooldown.startTime, Number(cooldown.duration)
+    if not Plain(start) or type(start) ~= "number" or not (math.abs(start) < math.huge) then return end
+    if start == 0 and duration == 0 then return 0 end
+    if duration and duration > 2 then return start + duration - GetTime() end
+end
+
+function collect.studyCooldown(record)
+    local id = dedicatedStudySpellID
+    local remaining = SpellCooldownRemaining(id)
+    if remaining and (remaining > 0 or remaining == 0 and Safe(C_SpellBook and C_SpellBook.IsSpellKnown, id)) then
+        SaveCooldown(record, id, "潜心研究", remaining, "传承")
+    end
+end
+
 function collect.cooldowns(record)
+    collect.studyCooldown(record)
     for id, entry in pairs(trackedCooldowns) do
-        local cooldown = Safe(C_Spell and C_Spell.GetSpellCooldown, id)
-        if type(cooldown) == "table" then
-            local start, duration = Number(cooldown.startTime), Number(cooldown.duration)
-            if start and duration and duration > 2 then
-                local remaining = start + duration - GetTime()
-                if remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
-            end
-        end
+        local remaining = SpellCooldownRemaining(id)
+        if remaining and remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
     end
     module.client.RecipeCooldowns(function(id, name, remaining, profession)
         local entry = trackedCooldowns[id]
@@ -541,10 +595,12 @@ local function Flush()
     if not inWorld or module.Preferences().recordingPaused then return end
     local record = Current()
     if work.identity or not record then record = SetIdentity() or record end
-    if not record then return end
-    for key in pairs(work) do
-        if key ~= "identity" then collect[key](record) end
+    if record then
+        for key in pairs(work) do
+            if key ~= "identity" then collect[key](record) end
+        end
     end
+    ShowCooldownNotice()
 end
 
 local function Queue(...)
@@ -588,7 +644,10 @@ end
 local handlers = {
     PLAYER_ENTERING_WORLD = function(_, initial, reload)
         inWorld = true
-        if module.Preferences().recordingPaused then return end
+        if module.Preferences().recordingPaused then
+            ShowCooldownNotice()
+            return
+        end
         if initial or reload or not currentKey then
             lastRestSample = nil
             boostedRestRecord, boostedRestExpires = nil, nil
@@ -635,14 +694,23 @@ local handlers = {
     GUILDBANKBAGSLOTS_CHANGED = function() Queue("guildBank") end,
     PLAYER_EQUIPMENT_CHANGED = function() Queue("equipment") end,
     PLAYER_TALENT_UPDATE = function() Queue("equipment") end,
-    TRAIT_CONFIG_UPDATED = function() Queue("equipment") end,
+    TRAIT_CONFIG_UPDATED = function() Queue("equipment", "studyCooldown") end,
     TRAIT_CONFIG_LIST_UPDATED = function() Queue("equipment") end,
     GLYPH_UPDATED = function() Queue("equipment") end,
     ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
+    SPELL_UPDATE_COOLDOWN = function(_, id, baseId)
+        if (Plain(id) and (id == nil or id == dedicatedStudySpellID))
+            or (Plain(baseId) and baseId == dedicatedStudySpellID) then
+            Queue("studyCooldown")
+        end
+    end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)
-        if unit == "player" and (trackedCooldowns[id] or module.client.IsCraftingOpen()) then
+        if unit ~= "player" or not Plain(id) then return end
+        if id == dedicatedStudySpellID then
+            Queue("studyCooldown")
+        elseif trackedCooldowns[id] or module.client.IsCraftingOpen() then
             Queue("salt", "cooldowns")
         end
     end,
