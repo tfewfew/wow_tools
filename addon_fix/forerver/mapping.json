@@ -13,6 +13,17 @@
         "fixedEvidence": []
       }
     ],
+    "JTCM": [
+      {
+        "id": "combat-only-display",
+        "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
+        "variants": [
+          "combat-only-display/1.0.22/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "DungeonsForever": [
       {
         "id": "background-scans",
