@@ -3,7 +3,6 @@ local module = WoWTools.modules.character_info
 local collect = {}
 local currentKey, changed, bankOpen, mailboxOpen, auctionOpen, inWorld
 local pending = {}
-local cooldownNoticePending = true
 local lastRestSample
 local boostedRestRecord, boostedRestExpires
 local boostedRestSpellID = 1229451
@@ -394,44 +393,50 @@ local function CooldownClassColor(role)
 end
 
 local function ShowCooldownLines(lines)
-    local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
-    local content = CreateFrame("Frame")
-    local label = content:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    label:SetPoint("CENTER")
+    local name = "WoWToolsCharacterCooldownNotice"
+    local popup = CreateFrame("Frame", name, UIParent, "BackdropTemplate")
+    popup:Hide()
+    popup:SetPoint("TOP", UIParent, "TOP", 0, -135)
+    popup:SetFrameStrata("DIALOG")
+    popup:SetClampedToScreen(true)
+    popup:EnableMouse(true)
+    module.panelStyle.Backdrop(popup, 0.95)
+    UISpecialFrames[#UISpecialFrames + 1] = name
+
+    local label = popup:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    label:SetPoint("TOP", 0, -16)
     label:SetWordWrap(false)
     label:SetNonSpaceWrap(false)
     label:SetMaxLines(1)
 
+    local button = CreateFrame("Button", nil, popup, "UIPanelButtonTemplate")
+    button:SetSize(96, 22)
+    button:SetPoint("BOTTOM", 0, 12)
+    button:SetText(OKAY or "确定")
+    button:SetScript("OnClick", function() popup:Hide() end)
+
     local index = 1
     local function ShowNext()
         local line = lines[index]
+        index = index + 1
         local name = line.color and line.color:WrapTextInColorCode(line.name) or line.name
         local message = ("%s 的 %s CD 已经抵达"):format(name, line.cooldown)
         label:SetText((message:gsub("[\r\n]+", " "):gsub("|n", " ")))
-        content:SetSize(math.ceil(label:GetUnboundedStringWidth()) + 32, math.ceil(label:GetStringHeight()))
-        content:Show()
-        if StaticPopup_Show(key, "", nil, nil, content) then
-            index = index + 1
-        else
-            content:Hide()
-            C_Timer.After(0.5, ShowNext)
-        end
+        popup:SetSize(math.max(192, math.ceil(label:GetUnboundedStringWidth()) + 32),
+            math.ceil(label:GetStringHeight()) + 58)
+        popup:Show()
+        Safe(PlaySound, SOUNDKIT and SOUNDKIT.IG_MAINMENU_OPEN)
     end
 
-    StaticPopupDialogs[key] = {
-        text="", button1=OKAY or "确定", timeout=0, whileDead=true, hideOnEscape=true,
-        OnHide=function(dialog)
-            if not dialog:IsShown() and lines[index] then C_Timer.After(0, ShowNext) end
-        end,
-    }
+    popup:SetScript("OnHide", function(self)
+        if self:IsShown() then return end
+        Safe(PlaySound, SOUNDKIT and SOUNDKIT.IG_MAINMENU_CLOSE)
+        if lines[index] then C_Timer.After(0, ShowNext) end
+    end)
     ShowNext()
 end
 
 local function ShowCooldownNotice()
-    if not cooldownNoticePending then return end
-    cooldownNoticePending = false
-    if not StaticPopupDialogs or not StaticPopup_Show then return end
-
     local stamp = Now()
     local due, nameCounts = {}, {}
     for _, role in pairs(Database().characters) do
@@ -698,7 +703,6 @@ local function Flush()
             if key ~= "identity" then collect[key](record) end
         end
     end
-    ShowCooldownNotice()
 end
 
 local function Queue(...)
@@ -742,10 +746,7 @@ end
 local handlers = {
     PLAYER_ENTERING_WORLD = function(_, initial, reload)
         inWorld = true
-        if module.Preferences().recordingPaused then
-            ShowCooldownNotice()
-            return
-        end
+        if module.Preferences().recordingPaused then return end
         if initial or reload or not currentKey then
             lastRestSample = nil
             boostedRestRecord, boostedRestExpires = nil, nil
@@ -911,6 +912,7 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
     if event == "ADDON_LOADED" then
         if addon ~= "wow_tools" then return end
         self:UnregisterEvent("ADDON_LOADED")
+        self:RegisterEvent("LOADING_SCREEN_DISABLED")
         local preferences = module.Preferences()
         local oldSwitches = type(wowDetectorDB) == "table" and wowDetectorDB.thirdPartyAddons
         if preferences.recordingPaused == nil and type(oldSwitches) == "table" and oldSwitches.character_info == false then
@@ -936,6 +938,17 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
             hooksecurefunc("AutoLootMailItem", function(index) TrackReceivedMail(index, nil, true) end)
         end
         module.InstallInventoryTooltip()
+    elseif event == "LOADING_SCREEN_DISABLED" then
+        self:UnregisterEvent(event)
+        if not module.Preferences().recordingPaused then
+            local role = Current() or SetIdentity()
+            if role then
+                collect.salt(role)
+                collect.cooldowns(role)
+                pending.salt, pending.cooldowns = nil, nil
+            end
+        end
+        ShowCooldownNotice()
     elseif handlers[event] and (sessionEvents[event] or not module.Preferences().recordingPaused) then
         handlers[event](self, addon, ...)
     end

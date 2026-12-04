@@ -6,8 +6,9 @@ local env = setmetatable({
     CreateFrame = function(kind) assert(kind == "Frame"); return frame end,
     WoWTools = {modules={character_info={}}},
 }, { __index = _G })
-function frame:RegisterEvent() end
-function frame:UnregisterEvent() end
+local registeredEvents = {}
+function frame:RegisterEvent(event) registeredEvents[event] = true end
+function frame:UnregisterEvent(event) registeredEvents[event] = nil end
 function frame:SetScript(event, callback) self[event] = callback end
 local source = root .. "/addon/" .. flavor .. "/wow_tools/character_info/"
 local chunk = assert(loadfile(source .. "CharacterData.Profile.lua"))
@@ -109,63 +110,91 @@ primary, secondary = Skills()
 assert(primary == "186|Mining|200|300" and secondary == "129|急救|150|225;356|Fishing|125|150")
 print("PASS: " .. flavor .. " character skill ID/tuple contracts, unloaded data, unlearned skills and restricted values.")
 
--- Native popup insertion takes a shown frame sized to a single unwrapped label.
+-- The loading-screen event can show a single-line notice without a global popup slot or timer.
 local label = {}
-function label:SetPoint(point) assert(point == "CENTER") end
+function label:SetPoint(point) assert(point == "TOP") end
 function label:SetWordWrap(wrap) assert(wrap == false) end
 function label:SetNonSpaceWrap(wrap) assert(wrap == false) end
 function label:SetMaxLines(count) assert(count == 1) end
 function label:SetText(text) self.text = text end
 function label:GetUnboundedStringWidth() return 418.25 end
 function label:GetStringHeight() return 15 end
-local content = {}
-function content:CreateFontString(_, layer, font)
+local messages, scheduled = {}, nil
+local name = "WoWToolsCharacterCooldownNotice"
+local popup = {}
+function popup:CreateFontString(_, layer, font)
     assert(layer == "ARTWORK" and font == "GameFontHighlight")
     return label
 end
-function content:SetSize(width, height) assert(width >= 419 and height >= 15) end
-function content:Show() self.shown = true end
-function content:Hide() self.shown = false end
-env.CreateFrame = function(kind) assert(kind == "Frame"); return content end
-env.WoWTools.modules.character_info.Preferences = function() return {recordingPaused=true} end
+function popup:SetSize(width, height) assert(width >= 419 and height > 15) end
+function popup:SetPoint(point) assert(point == "TOP") end
+function popup:SetFrameStrata(strata) assert(strata == "DIALOG") end
+function popup:SetClampedToScreen(value) assert(value == true) end
+function popup:EnableMouse(value) assert(value == true) end
+function popup:SetScript(event, callback) self[event] = callback end
+function popup:IsShown() return self.shown end
+function popup:Show()
+    self.shown = true
+    messages[#messages + 1] = label.text
+end
+function popup:Hide()
+    self.shown = false
+    if self.OnHide then self:OnHide() end
+end
+local button = {}
+function button:SetSize() end
+function button:SetPoint(point) assert(point == "BOTTOM") end
+function button:SetText(text) assert(text == "确定") end
+function button:SetScript(event, callback) self[event] = callback end
+env.UIParent, env.UISpecialFrames = {}, {}
+env.StaticPopup_Show = function() error("The reminder must not wait for a shared popup") end
+env.CreateFrame = function(kind, frameName, parent, template)
+    if kind == "Button" then
+        assert(parent == popup and template == "UIPanelButtonTemplate")
+        return button
+    end
+    assert(kind == "Frame" and frameName == name and parent == env.UIParent and template == "BackdropTemplate")
+    return popup
+end
+local character = env.WoWTools.modules.character_info
+character.panelStyle = { Backdrop=function(owner, opacity) assert(owner == popup and opacity > 0) end }
+character.Preferences = function() return {} end
+character.PlayerIdentity = function() return "Alpha", "West" end
+character.InstallInventoryTooltip = function() end
+character.client = {
+    recipeEvents={},
+    RecipeCooldowns=function(store) store(18560, "月布", 60, "裁缝") end,
+}
 env.C_CreatureInfo = { GetClassInfo=function(id) assert(id == 8); return {classFile="MAGE"} end }
 env.C_ClassColor = { GetClassColor=function(classFile)
     local colors = {WARRIOR="ffc79c6e", MAGE="ff3fc7eb"}
     return { WrapTextInColorCode=function(_, text) return "|c" .. assert(colors[classFile]) .. text .. "|r" end }
 end }
 db.characters = {
-    A={name="Alpha", classFile="WARRIOR", cooldowns={
+    ["Alpha@West"]={name="Alpha", classFile="WARRIOR", cooldowns={
         [17187]={name="奥金锭", expires=env.time()},
         [19566]={name="筛盐", expires=env.time()-1},
-        [18560]={name="月布", expires=env.time()+1},
+        [18560]={name="月布", expires=env.time()-1},
     }},
     B={name="Beta", classId=8, cooldowns={[1]={name="传承\r\n研习", expires=env.time()}}},
 }
-local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
-local messages, scheduled = {}, nil
-env.StaticPopupDialogs = {}
-env.StaticPopup_Show = function(which, text, text2, data, insertedFrame)
-    assert(which == key and text == "" and text2 == nil and data == nil)
-    assert(insertedFrame == content and content.shown)
-    messages[#messages + 1] = label.text
-    return content
-end
 env.C_Timer = { After=function(delay, callback)
     assert(delay == 0 and not scheduled)
     scheduled = callback
 end }
-frame.OnEvent(frame, "PLAYER_ENTERING_WORLD")
-assert(#messages == 1 and messages[1] == "|cffc79c6eAlpha|r 的 奥金锭 CD 已经抵达")
-local onHide = assert(env.StaticPopupDialogs[key].OnHide)
+frame.OnEvent(frame, "ADDON_LOADED", "wow_tools")
+assert(registeredEvents.LOADING_SCREEN_DISABLED)
+frame.OnEvent(frame, "LOADING_SCREEN_DISABLED")
+assert(not registeredEvents.LOADING_SCREEN_DISABLED and env.UISpecialFrames[1] == name)
+assert(not scheduled and #messages == 1 and messages[1] == "|cffc79c6eAlpha|r 的 奥金锭 CD 已经抵达")
 for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff3fc7ebBeta|r 的 传承 研习 CD 已经抵达"}) do
-    content:Hide()
-    onHide({IsShown=function() return false end})
+    button:OnClick()
     local callback = assert(scheduled)
     scheduled = nil
     callback()
     assert(messages[#messages] == expected)
 end
-onHide({IsShown=function() return false end})
+popup:Hide()
 assert(#messages == 3 and not scheduled)
 print("PASS: " .. flavor .. " cooldown popup frame, one-line text and class-color interfaces.")
 
