@@ -10,6 +10,7 @@ local dedicatedStudySpellID = 1225469
 local dedicatedStudyName = "潜心研究"
 local dedicatedStudyCategory = 2615
 local dedicatedStudyNode = 110284
+local dedicatedStudyEntry = 136844
 local dedicatedStudyDuration = 23 * 60 * 60
 module.dedicatedStudySpellID = dedicatedStudySpellID
 local queued
@@ -382,6 +383,10 @@ local function SaveCooldown(record, id, name, remaining, profession)
     end
 end
 
+function module.CanDisplayCooldown(id, cooldown)
+    return id ~= dedicatedStudySpellID or cooldown.learned == true
+end
+
 local function CooldownClassColor(role)
     local classFile = Text(role.classFile)
     if not classFile then
@@ -445,7 +450,7 @@ local function ShowCooldownNotice()
             local cooldowns = {}
             for id, cooldown in pairs(role.cooldowns or {}) do
                 local expires = Number(cooldown.expires)
-                if expires and expires > 0 and expires <= stamp then
+                if expires and expires > 0 and expires <= stamp and module.CanDisplayCooldown(id, cooldown) then
                     cooldowns[#cooldowns + 1] = Text(cooldown.name) or "法术 #" .. id
                 end
             end
@@ -530,25 +535,37 @@ local function DedicatedStudyLearned()
     local configID = Number(Safe(traits and traits.GetConfigIDByTreeID, 1187))
     local node = configID and configID > 0 and Safe(traits.GetNodeInfo, configID, dedicatedStudyNode)
     local entries = type(node) == "table" and node.entryIDsWithCommittedRanks
-    if Plain(entries) and type(entries) == "table" then return #entries > 0 end
-    local book = C_SpellBook
-    return Safe(book and (book.IsSpellKnownOrInSpellBook or book.IsSpellKnown), dedicatedStudySpellID) == true
+    if not Plain(entries) or type(entries) ~= "table" then return end
+    for _, entryID in ipairs(entries) do
+        if not Plain(entryID) then return end
+        if entryID == dedicatedStudyEntry then return true end
+    end
+    return false
+end
+
+local function SaveDedicatedStudyCooldown(record, remaining)
+    local id = dedicatedStudySpellID
+    record.cooldowns = record.cooldowns or {}
+    local cooldowns = record.cooldowns
+    local existing = cooldowns[id]
+    if existing and existing.learned ~= true then
+        -- Legacy entries could have picked up a cooldown without the talent.
+        cooldowns[id] = nil
+    end
+    SaveCooldown(record, id, dedicatedStudyName, remaining, "传承")
+    if not cooldowns[id] then
+        cooldowns[id] = {name=dedicatedStudyName, profession="传承"}
+        changed = true
+    end
+    cooldowns[id].learned = true
 end
 
 function collect.studyCooldown(record)
-    local id = dedicatedStudySpellID
-    local remaining = DedicatedStudyRemaining()
-    if remaining and remaining > 0 then
-        SaveCooldown(record, id, dedicatedStudyName, remaining, "传承")
-        return
-    end
-    local existing = record.cooldowns and record.cooldowns[id]
-    if existing and existing.expires ~= nil or not DedicatedStudyLearned() then return end
-    if remaining == 0 then
-        SaveCooldown(record, id, dedicatedStudyName, 0, "传承")
-    elseif not existing then
-        record.cooldowns = record.cooldowns or {}
-        record.cooldowns[id] = {name=dedicatedStudyName, profession="传承"}
+    local learned = DedicatedStudyLearned()
+    if learned then
+        SaveDedicatedStudyCooldown(record, DedicatedStudyRemaining())
+    elseif learned == false and record.cooldowns and record.cooldowns[dedicatedStudySpellID] then
+        record.cooldowns[dedicatedStudySpellID] = nil
         changed = true
     end
 end
@@ -560,6 +577,7 @@ function collect.cooldowns(record)
         if remaining and remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
     end
     module.client.RecipeCooldowns(function(id, name, remaining, profession)
+        if id == dedicatedStudySpellID then return end
         local entry = trackedCooldowns[id]
         if entry then
             SaveCooldown(record, id, entry.name, remaining or 0, entry.profession)
@@ -811,9 +829,9 @@ local handlers = {
         if unit ~= "player" or not Plain(id) then return end
         if id == dedicatedStudySpellID then
             local record = inWorld and Current()
-            if record then
+            if record and DedicatedStudyLearned() then
                 -- 71139 starts this category's 23-hour cooldown on a successful cast.
-                SaveCooldown(record, id, dedicatedStudyName, dedicatedStudyDuration, "传承")
+                SaveDedicatedStudyCooldown(record, dedicatedStudyDuration)
             end
             Queue("studyCooldown")
         elseif trackedCooldowns[id] or module.client.IsCraftingOpen() then

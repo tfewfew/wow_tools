@@ -178,6 +178,9 @@ db.characters = {
     }},
     B={name="Beta", classId=8, cooldowns={[1]={name="传承\r\n研习", expires=env.time()}}},
 }
+if flavor == "forerver" then
+    db.characters.C = {name="Gamma", cooldowns={[1225469]={name="潜心研究", expires=env.time()-1}}}
+end
 env.C_Timer = { After=function(delay, callback)
     assert(delay == 0 and not scheduled)
     scheduled = callback
@@ -203,6 +206,7 @@ if flavor == "forerver" then
     local collectors = assert(FindUpvalue(handlers.SPELL_UPDATE_COOLDOWN, "collect"))
     local studyID = 1225469
     local seconds = 82799
+    local reads = 0
     local duration = {
         HasSecretValues = function() return false end,
         GetRemainingDuration = function(self)
@@ -213,6 +217,7 @@ if flavor == "forerver" then
     env.C_Spell = {
         GetSpellCooldownDuration = function(id, ignoreGCD)
             assert(id == studyID and ignoreGCD == true)
+            reads = reads + 1
             return duration
         end,
         GetSpellCooldown = function(id)
@@ -220,6 +225,7 @@ if flavor == "forerver" then
             return { startTime=0, duration=0, isEnabled=true }
         end,
     }
+    local committed = {}
     env.C_Traits = {
         GetConfigIDByTreeID = function(treeID)
             assert(treeID == 1187)
@@ -227,19 +233,31 @@ if flavor == "forerver" then
         end,
         GetNodeInfo = function(configID, nodeID)
             assert(configID == 4 and nodeID == 110284)
-            return { entryIDsWithCommittedRanks={136844} }
+            return {activeEntry={entryID=136844, rank=1}, entryIDsWithCommittedRanks=committed}
         end,
     }
-    env.C_SpellBook = { IsSpellKnownOrInSpellBook = function() return false end }
+    env.C_SpellBook = { IsSpellKnownOrInSpellBook = function() return true end }
 
+    local unlearned = {}
+    collectors.studyCooldown(unlearned)
+    assert(not unlearned.cooldowns and reads == 0, "An uncommitted talent must not read or record a cooldown")
+
+    committed = {136843}
+    local legacy = {cooldowns={[studyID]={expires=env.time()-1}}}
+    assert(not character.CanDisplayCooldown(studyID, legacy.cooldowns[studyID]))
+    collectors.studyCooldown(legacy)
+    assert(not legacy.cooldowns[studyID] and reads == 0, "A different committed entry must clear the stale study cooldown")
+
+    committed = {136844}
     local active = {}
     collectors.studyCooldown(active)
-    assert(active.cooldowns[studyID].expires == env.time() + seconds)
+    assert(active.cooldowns[studyID].expires == env.time() + seconds and character.CanDisplayCooldown(studyID, active.cooldowns[studyID]))
 
     seconds = 0
-    local ready = {}
+    local ready = {cooldowns={[studyID]={expires=env.time()-1}}}
     collectors.studyCooldown(ready)
-    assert(ready.cooldowns[studyID].expires == 0, "The committed Legacy talent should be available with a zero cooldown")
+    assert(ready.cooldowns[studyID].expires == 0 and character.CanDisplayCooldown(studyID, ready.cooldowns[studyID]),
+        "An available talent must not inherit an unverified expiration")
 
     env.C_ActionBar = {
         FindSpellActionButtons = function(id)
@@ -254,5 +272,12 @@ if flavor == "forerver" then
     local action = {}
     collectors.studyCooldown(action)
     assert(action.cooldowns[studyID].expires == env.time() + 620, "The action cooldown should supply the active deadline")
-    print("PASS: forerver Dedicated Study spell duration, committed Legacy node and action slot interfaces.")
+
+    committed = nil
+    collectors.studyCooldown(action)
+    assert(action.cooldowns[studyID].expires == env.time() + 620, "Unavailable trait data must preserve a confirmed record")
+    committed = {}
+    collectors.studyCooldown(action)
+    assert(not action.cooldowns[studyID], "A confirmed talent reset must remove its cooldown")
+    print("PASS: forerver Dedicated Study committed entry, legacy cooldown filtering, spell duration and action slot interfaces.")
 end
