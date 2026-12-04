@@ -300,12 +300,14 @@ local function OverviewRows(rows)
         local studyCooldown
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
-            local text = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
-            cooldowns[#cooldowns + 1] = text
-            if id == module.dedicatedStudySpellID then
-                studyCooldown = text
-            else
-                otherCooldowns[#otherCooldowns + 1] = text
+            if module.CanDisplayCooldown(id, cd) then
+                local text = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
+                cooldowns[#cooldowns + 1] = text
+                if id == module.dedicatedStudySpellID then
+                    studyCooldown = text
+                else
+                    otherCooldowns[#otherCooldowns + 1] = text
+                end
             end
         end
         local cooldownText = table.concat(cooldowns, "、")
