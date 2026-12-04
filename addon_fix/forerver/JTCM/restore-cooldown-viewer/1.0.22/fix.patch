@@ -1,0 +1,57 @@
+diff --git a/JTCM/CombatMonitor/RuntimeConfig.lua b/JTCM/CombatMonitor/RuntimeConfig.lua
+--- a/JTCM/CombatMonitor/RuntimeConfig.lua
++++ b/JTCM/CombatMonitor/RuntimeConfig.lua
+@@ -7,2 +7,45 @@
+ Runtime.Scheme = {}
++
++if ns.isCamelot then
++    local applyVisibility = Runtime.ApplyCooldownViewerVisibility
++    local viewerCVar = "cooldownViewerEnabled"
++    local restoringViewer = false
++
++    local function ReadViewerEnabled()
++        local cvar = _G.C_CVar
++        if not cvar or type(cvar.GetCVarBool) ~= "function" then return nil end
++        local ok, enabled = pcall(cvar.GetCVarBool, viewerCVar)
++        if ok and not Runtime.IsSecret(enabled) and type(enabled) == "boolean" then return enabled end
++    end
++
++    local function RestoreViewerDisabled()
++        local enabled = ReadViewerEnabled()
++        if enabled ~= true then return enabled == false end
++        if type(_G.C_CVar.SetCVar) ~= "function" then return false end
++        restoringViewer = true
++        pcall(_G.C_CVar.SetCVar, viewerCVar, "0")
++        restoringViewer = false
++        return ReadViewerEnabled() == false
++    end
++
++    function Runtime.ApplyCooldownViewerVisibility()
++        if restoringViewer or InCombatLockdown() then return end
++        local record = Runtime.GetTalentGroupRecord(nil, false)
++        local config = record and record.initialized and record.config
++        if type(config) ~= "table" or type(config.enabled) ~= "boolean" then config = Runtime.GetConfig() end
++        if config then
++            local character = ns:GetCharacterDB()
++            local previous = character.wowToolsCooldownViewerBeforeEnable
++            if config.enabled ~= false then
++                -- Capture once, before the existing visibility code can turn on the CVar.
++                if type(previous) ~= "boolean" then
++                    character.wowToolsCooldownViewerBeforeEnable = ReadViewerEnabled()
++                end
++            elseif previous ~= false or RestoreViewerDisabled() then
++                character.wowToolsCooldownViewerBeforeEnable = nil
++            end
++        end
++        return applyVisibility()
++    end
++end
+ 
+diff --git a/JTCM/Data/Defaults.lua b/JTCM/Data/Defaults.lua
+--- a/JTCM/Data/Defaults.lua
++++ b/JTCM/Data/Defaults.lua
+@@ -314,3 +314,3 @@
+     combatMonitor = {
+-        enabled = true,
++        enabled = not ns.isCamelot,
+         formSwitchEnabled = false,
