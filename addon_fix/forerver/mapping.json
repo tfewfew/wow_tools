@@ -34,7 +34,8 @@
           "background-scans/2.1.141/manifest.json",
           "background-scans/2.1.142/manifest.json",
           "background-scans/2.2.4/manifest.json",
-          "background-scans/2.2.8/manifest.json"
+          "background-scans/2.2.8/manifest.json",
+          "background-scans/2.2.16/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -86,7 +87,8 @@
           "background-scans/2.0.3-20261129/manifest.json",
           "background-scans/2.0.3-20261129-b/manifest.json",
           "background-scans/2.0.4/manifest.json",
-          "background-scans/2.0.4-20261202/manifest.json"
+          "background-scans/2.0.4-20261202/manifest.json",
+          "background-scans/2.0.4-20261204/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -181,7 +183,8 @@
           "profession-panel-close/12.10.0/manifest.json",
           "profession-panel-close/12.12.0/manifest.json",
           "profession-panel-close/12.15.0/manifest.json",
-          "profession-panel-close/12.16.0/manifest.json"
+          "profession-panel-close/12.16.0/manifest.json",
+          "profession-panel-close/12.18.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -206,7 +209,8 @@
           "tracker-details-on-open-map/12.13.0/upgrade-popup.json",
           "tracker-details-on-open-map/12.14.0/manifest.json",
           "tracker-details-on-open-map/12.15.0/manifest.json",
-          "tracker-details-on-open-map/12.16.0/manifest.json"
+          "tracker-details-on-open-map/12.16.0/manifest.json",
+          "tracker-details-on-open-map/12.18.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -215,7 +219,8 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.17.1/manifest.json"
+          "minimap-quest-icons-only/12.17.1/manifest.json",
+          "minimap-quest-icons-only/12.18.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

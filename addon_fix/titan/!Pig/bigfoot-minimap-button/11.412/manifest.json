@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "bigfoot-minimap-button",
+  "version": "11.412",
+  "patch": "fix.patch",
+  "patchSha256": "e08c12dea16c32532c3cad4d4894d57c221a7881c6c5f6d25da48e614a8b3bfb",
+  "files": [
+    {
+      "path": "!Pig/Map/MiniBut.lua",
+      "originalSha256": "7e38fcda3d07bdba6e14f742c319352ccd482a76002d3e1135cbab1b6405be8c",
+      "patchedSha256": "8c80c00356f204c0312e95fb8f5bc96b4de6a74fcee50f654e80890a17cce22a"
+    }
+  ],
+  "loadOrder": [
+    "Map/load.xml"
+  ]
+}
