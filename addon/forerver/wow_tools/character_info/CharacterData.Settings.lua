@@ -296,21 +296,30 @@ local function OverviewRows(rows)
         local boost = module.BoostedRestRemaining(role, isOnline)
         local boostedRest = boost and (boost > 0 and Duration(boost) or "无") or "未采集"
         local boostSample = boost and boost > 0 and not isOnline and "下线时" or nil
-        local cooldowns = {}
+        local cooldowns, otherCooldowns = {}, {}
+        local studyCooldown
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
-            cooldowns[#cooldowns + 1] = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
+            local text = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
+            cooldowns[#cooldowns + 1] = text
+            if id == module.dedicatedStudySpellID then
+                studyCooldown = text
+            else
+                otherCooldowns[#otherCooldowns + 1] = text
+            end
         end
         local cooldownText = table.concat(cooldowns, "、")
+        local otherCooldownText = table.concat(otherCooldowns, "、")
         local skills = {}
         for _, skill in ipairs(module.ProfessionEntries(role.professions)) do
             skills[#skills + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
         end
         rows[#rows + 1] = {
             role=role, online=isOnline,
-            values={DisplayName(role), xp, rested, boostedRest, Amount(role.money), skills[1], cooldownText,
+            values={DisplayName(role), xp, rested, boostedRest, Amount(role.money), skills[1], studyCooldown or otherCooldownText,
                 role.location, role.bindLocation},
-            secondValues={[2]=xpPercent, [3]=restedPercent, [4]=boostSample, [6]=skills[2]},
+            secondValues={[2]=xpPercent, [3]=restedPercent, [4]=boostSample, [6]=skills[2],
+                [7]=studyCooldown and #otherCooldowns > 0 and otherCooldownText or nil},
             detail={["等级"]=role.level, ["当前经验"]=xp and (xp .. " " .. xpPercent),
                 ["双倍经验"]=rested and (rested .. " " .. restedPercent), ["金币"]=Amount(role.money),
                 ["强化休息"]=boostSample and (boostedRest .. " " .. boostSample) or boostedRest,

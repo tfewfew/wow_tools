@@ -8,6 +8,11 @@ local lastRestSample
 local boostedRestRecord, boostedRestExpires
 local boostedRestSpellID = 1229451
 local dedicatedStudySpellID = 1225469
+local dedicatedStudyName = "潜心研究"
+local dedicatedStudyCategory = 2615
+local dedicatedStudyNode = 110284
+local dedicatedStudyDuration = 23 * 60 * 60
+module.dedicatedStudySpellID = dedicatedStudySpellID
 local queued
 local trackedCooldowns = {
     [19566] = {name="筛盐", profession="制皮"},
@@ -370,7 +375,7 @@ local function SaveCooldown(record, id, name, remaining, profession)
     record.cooldowns = record.cooldowns or {}
     local existing = record.cooldowns[id]
     -- Zero means available. Keep a recorded expiry so it can still be found at login.
-    if duration == 0 and (existing or not name) then return end
+    if duration == 0 and (not name or existing and existing.expires ~= nil) then return end
     local expires = duration > 0 and Now() + math.ceil(duration) or 0
     if not existing or existing.expires ~= expires then
         record.cooldowns[id] = {name=name, expires=expires, profession=profession}
@@ -442,11 +447,57 @@ local function SpellCooldownRemaining(id)
     if duration and duration > 2 then return start + duration - GetTime() end
 end
 
+local function ReadCooldownDuration(duration)
+    if type(duration) ~= "userdata" and type(duration) ~= "table" then return end
+    if Safe(duration.HasSecretValues, duration) then return end
+    return Number(Safe(duration.GetRemainingDuration, duration))
+end
+
+local function DedicatedStudyRemaining()
+    local id = dedicatedStudySpellID
+    local spell = C_Spell
+    local duration = ReadCooldownDuration(Safe(spell and spell.GetSpellCooldownDuration, id, true))
+    if duration and duration > 0 then return duration end
+
+    local remaining = SpellCooldownRemaining(id)
+    if remaining and remaining > 0 then return remaining end
+
+    local actionBar = C_ActionBar
+    local slots = Safe(actionBar and actionBar.FindSpellActionButtons, id)
+    if type(slots) == "table" then
+        for _, slot in ipairs(slots) do
+            local actionDuration = ReadCooldownDuration(Safe(actionBar.GetActionCooldownDuration, slot, true))
+            if actionDuration and actionDuration > 0 then return actionDuration end
+        end
+    end
+    return duration or remaining
+end
+
+local function DedicatedStudyLearned()
+    local traits = C_Traits
+    local configID = Number(Safe(traits and traits.GetConfigIDByTreeID, 1187))
+    local node = configID and configID > 0 and Safe(traits.GetNodeInfo, configID, dedicatedStudyNode)
+    local entries = type(node) == "table" and node.entryIDsWithCommittedRanks
+    if Plain(entries) and type(entries) == "table" then return #entries > 0 end
+    local book = C_SpellBook
+    return Safe(book and (book.IsSpellKnownOrInSpellBook or book.IsSpellKnown), dedicatedStudySpellID) == true
+end
+
 function collect.studyCooldown(record)
     local id = dedicatedStudySpellID
-    local remaining = SpellCooldownRemaining(id)
-    if remaining and (remaining > 0 or remaining == 0 and Safe(C_SpellBook and C_SpellBook.IsSpellKnown, id)) then
-        SaveCooldown(record, id, "潜心研究", remaining, "传承")
+    local remaining = DedicatedStudyRemaining()
+    if remaining and remaining > 0 then
+        SaveCooldown(record, id, dedicatedStudyName, remaining, "传承")
+        return
+    end
+    local existing = record.cooldowns and record.cooldowns[id]
+    if existing and existing.expires ~= nil or not DedicatedStudyLearned() then return end
+    if remaining == 0 then
+        SaveCooldown(record, id, dedicatedStudyName, 0, "传承")
+    elseif not existing then
+        record.cooldowns = record.cooldowns or {}
+        record.cooldowns[id] = {name=dedicatedStudyName, profession="传承"}
+        changed = true
     end
 end
 
@@ -695,20 +746,27 @@ local handlers = {
     PLAYER_EQUIPMENT_CHANGED = function() Queue("equipment") end,
     PLAYER_TALENT_UPDATE = function() Queue("equipment") end,
     TRAIT_CONFIG_UPDATED = function() Queue("equipment", "studyCooldown") end,
-    TRAIT_CONFIG_LIST_UPDATED = function() Queue("equipment") end,
+    TRAIT_CONFIG_LIST_UPDATED = function() Queue("equipment", "studyCooldown") end,
     GLYPH_UPDATED = function() Queue("equipment") end,
     ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
-    SPELL_UPDATE_COOLDOWN = function(_, id, baseId)
+    PLAYER_REGEN_ENABLED = function() Queue("studyCooldown") end,
+    SPELL_UPDATE_COOLDOWN = function(_, id, baseId, category)
         if (Plain(id) and (id == nil or id == dedicatedStudySpellID))
-            or (Plain(baseId) and baseId == dedicatedStudySpellID) then
+            or (Plain(baseId) and baseId == dedicatedStudySpellID)
+            or (Plain(category) and category == dedicatedStudyCategory) then
             Queue("studyCooldown")
         end
     end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)
         if unit ~= "player" or not Plain(id) then return end
         if id == dedicatedStudySpellID then
+            local record = inWorld and Current()
+            if record then
+                -- 71139 starts this category's 23-hour cooldown on a successful cast.
+                SaveCooldown(record, id, dedicatedStudyName, dedicatedStudyDuration, "传承")
+            end
             Queue("studyCooldown")
         elseif trackedCooldowns[id] or module.client.IsCraftingOpen() then
             Queue("salt", "cooldowns")

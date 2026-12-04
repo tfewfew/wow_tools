@@ -108,3 +108,62 @@ end
 primary, secondary = Skills()
 assert(primary == "186|Mining|200|300" and secondary == "129|急救|150|225;356|Fishing|125|150")
 print("PASS: " .. flavor .. " character skill ID/tuple contracts, unloaded data, unlearned skills and restricted values.")
+
+if flavor == "forerver" then
+    local handlers = assert(FindUpvalue(frame.OnEvent, "handlers"))
+    local collectors = assert(FindUpvalue(handlers.SPELL_UPDATE_COOLDOWN, "collect"))
+    local studyID = 1225469
+    local seconds = 82799
+    local duration = {
+        HasSecretValues = function() return false end,
+        GetRemainingDuration = function(self)
+            assert(type(self) == "table")
+            return seconds
+        end,
+    }
+    env.C_Spell = {
+        GetSpellCooldownDuration = function(id, ignoreGCD)
+            assert(id == studyID and ignoreGCD == true)
+            return duration
+        end,
+        GetSpellCooldown = function(id)
+            assert(id == studyID)
+            return { startTime=0, duration=0, isEnabled=true }
+        end,
+    }
+    env.C_Traits = {
+        GetConfigIDByTreeID = function(treeID)
+            assert(treeID == 1187)
+            return 4
+        end,
+        GetNodeInfo = function(configID, nodeID)
+            assert(configID == 4 and nodeID == 110284)
+            return { entryIDsWithCommittedRanks={136844} }
+        end,
+    }
+    env.C_SpellBook = { IsSpellKnownOrInSpellBook = function() return false end }
+
+    local active = {}
+    collectors.studyCooldown(active)
+    assert(active.cooldowns[studyID].expires == env.time() + seconds)
+
+    seconds = 0
+    local ready = {}
+    collectors.studyCooldown(ready)
+    assert(ready.cooldowns[studyID].expires == 0, "The committed Legacy talent should be available with a zero cooldown")
+
+    env.C_ActionBar = {
+        FindSpellActionButtons = function(id)
+            assert(id == studyID)
+            return { 13 }
+        end,
+        GetActionCooldownDuration = function(slot, ignoreGCD)
+            assert(slot == 13 and ignoreGCD == true)
+            return { GetRemainingDuration=function() return 620 end }
+        end,
+    }
+    local action = {}
+    collectors.studyCooldown(action)
+    assert(action.cooldowns[studyID].expires == env.time() + 620, "The action cooldown should supply the active deadline")
+    print("PASS: forerver Dedicated Study spell duration, committed Legacy node and action slot interfaces.")
+end
