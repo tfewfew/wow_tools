@@ -109,6 +109,66 @@ primary, secondary = Skills()
 assert(primary == "186|Mining|200|300" and secondary == "129|急救|150|225;356|Fishing|125|150")
 print("PASS: " .. flavor .. " character skill ID/tuple contracts, unloaded data, unlearned skills and restricted values.")
 
+-- Native popup insertion takes a shown frame sized to a single unwrapped label.
+local label = {}
+function label:SetPoint(point) assert(point == "CENTER") end
+function label:SetWordWrap(wrap) assert(wrap == false) end
+function label:SetNonSpaceWrap(wrap) assert(wrap == false) end
+function label:SetMaxLines(count) assert(count == 1) end
+function label:SetText(text) self.text = text end
+function label:GetUnboundedStringWidth() return 418.25 end
+function label:GetStringHeight() return 15 end
+local content = {}
+function content:CreateFontString(_, layer, font)
+    assert(layer == "ARTWORK" and font == "GameFontHighlight")
+    return label
+end
+function content:SetSize(width, height) assert(width >= 419 and height >= 15) end
+function content:Show() self.shown = true end
+function content:Hide() self.shown = false end
+env.CreateFrame = function(kind) assert(kind == "Frame"); return content end
+env.WoWTools.modules.character_info.Preferences = function() return {recordingPaused=true} end
+env.C_CreatureInfo = { GetClassInfo=function(id) assert(id == 8); return {classFile="MAGE"} end }
+env.C_ClassColor = { GetClassColor=function(classFile)
+    local colors = {WARRIOR="ffc79c6e", MAGE="ff3fc7eb"}
+    return { WrapTextInColorCode=function(_, text) return "|c" .. assert(colors[classFile]) .. text .. "|r" end }
+end }
+db.characters = {
+    A={name="Alpha", classFile="WARRIOR", cooldowns={
+        [17187]={name="奥金锭", expires=env.time()},
+        [19566]={name="筛盐", expires=env.time()-1},
+        [18560]={name="月布", expires=env.time()+1},
+    }},
+    B={name="Beta", classId=8, cooldowns={[1]={name="传承\r\n研习", expires=env.time()}}},
+}
+local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
+local messages, scheduled = {}, nil
+env.StaticPopupDialogs = {}
+env.StaticPopup_Show = function(which, text, text2, data, insertedFrame)
+    assert(which == key and text == "" and text2 == nil and data == nil)
+    assert(insertedFrame == content and content.shown)
+    messages[#messages + 1] = label.text
+    return content
+end
+env.C_Timer = { After=function(delay, callback)
+    assert(delay == 0 and not scheduled)
+    scheduled = callback
+end }
+frame.OnEvent(frame, "PLAYER_ENTERING_WORLD")
+assert(#messages == 1 and messages[1] == "|cffc79c6eAlpha|r 的 奥金锭 CD 已经抵达")
+local onHide = assert(env.StaticPopupDialogs[key].OnHide)
+for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff3fc7ebBeta|r 的 传承 研习 CD 已经抵达"}) do
+    content:Hide()
+    onHide({IsShown=function() return false end})
+    local callback = assert(scheduled)
+    scheduled = nil
+    callback()
+    assert(messages[#messages] == expected)
+end
+onHide({IsShown=function() return false end})
+assert(#messages == 3 and not scheduled)
+print("PASS: " .. flavor .. " cooldown popup frame, one-line text and class-color interfaces.")
+
 if flavor == "forerver" then
     local handlers = assert(FindUpvalue(frame.OnEvent, "handlers"))
     local collectors = assert(FindUpvalue(handlers.SPELL_UPDATE_COOLDOWN, "collect"))
