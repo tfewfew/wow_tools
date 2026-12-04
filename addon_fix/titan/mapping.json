@@ -20,7 +20,8 @@
         "variants": [
           "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.8.0/manifest.json",
-          "profession-panel-close/12.0.3/manifest.json"
+          "profession-panel-close/12.0.3/manifest.json",
+          "profession-panel-close/12.18.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -29,7 +30,8 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.16.0/manifest.json"
+          "minimap-quest-icons-only/12.16.0/manifest.json",
+          "minimap-quest-icons-only/12.18.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -42,14 +44,27 @@
         "variants": [
           "titan-loot-roll-api/11.409/manifest.json"
         ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
+        "skipFromVersion": "11.412",
+        "fixedEvidence": [
+          {
+            "version": "11.412",
+            "reason": "RollFrame.lua 在构造掷骰窗口时对 Enum 及 EncounterLootDropRollState 的六个值逐项作短路保护并提供默认值；UpdateRollBut 根据 wuxianfu 分流，经典拾取事件沿用 C_LootHistory，时光服缺少新版枚举时也能继续登录初始化。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "1a46c844a50e047543e0510d6928aa691132be314eacb2e3580ee37ad8c29aa0"
+              }
+            ],
+            "checkedAt": "2026-12-04T13:29:30+00:00"
+          }
+        ]
       },
       {
         "id": "bigfoot-minimap-button",
         "description": "保留大脚本体按钮在小地图上，由 PIG 收纳其他插件的按钮。",
         "variants": [
-          "bigfoot-minimap-button/11.409/manifest.json"
+          "bigfoot-minimap-button/11.409/manifest.json",
+          "bigfoot-minimap-button/11.412/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

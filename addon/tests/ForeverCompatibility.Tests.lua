@@ -99,6 +99,11 @@ local function widget(name, parent, kind)
     function object:GetObjectType() return self.kind end
     function object:GetNumPoints() return self.point and 1 or 0 end
     function object:SetFrameStrata(value) self.strata = value end
+    -- SimpleFrameAPI exposes the same boolean signature on both clients.
+    function object:SetUserPlaced(value)
+        assert(self.kind == "Frame" and type(value) == "boolean", "SetUserPlaced requires a frame and a boolean")
+        self.userPlaced = value
+    end
     function object:GetFrameStrata()
         return self.strata or (self.mockParent and self.mockParent:GetFrameStrata()) or "MEDIUM"
     end
@@ -1186,7 +1191,7 @@ end
 local petXP = WoWTools.petXPBar
 assert(petXP == WoWTools.modules.pet_xp_bar, "Pet XP module export failed")
 assert(WoWTools.settings.pages.pet_xp_bar.frame == petXP.settingsPanel, "Pet XP settings page binding failed")
-assert(petXP.sourceVersion == "1.3.1" and petXP.sourceCommit == "0c5da2aef6b2b56e307a77e37151fe4675be6c82",
+assert(petXP.sourceVersion == "1.4.0" and petXP.sourceCommit == "76f8e03d3e595039870fd5a28e5bd9233f9f0f32",
     "Pet XP upstream identity mismatch")
 assert(petXP.Compat.isForever == (flavor == "forerver"), "Pet XP client identity mismatch")
 assert(petXP.Compat.GetLevelCap() == (flavor == "titan" and 80 or 60), "Pet XP level-cap API binding failed")

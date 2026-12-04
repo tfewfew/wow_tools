@@ -1,6 +1,6 @@
 local Addon = {
-    sourceVersion = "1.3.1",
-    sourceCommit = "0c5da2aef6b2b56e307a77e37151fe4675be6c82",
+    sourceVersion = "1.4.0",
+    sourceCommit = "76f8e03d3e595039870fd5a28e5bd9233f9f0f32",
 }
 WoWTools.petXPBar = Addon
 WoWTools.modules.pet_xp_bar = Addon
