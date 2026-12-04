@@ -22,6 +22,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "restore-cooldown-viewer",
+        "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
+        "variants": [
+          "restore-cooldown-viewer/1.0.22/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "DungeonsForever": [
