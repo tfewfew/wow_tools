@@ -139,7 +139,7 @@ internal sealed partial class GameSession
             message = $"已定位第 {selected.Row} 个槽位 {role}，等待其他进程。";
             await Barrier(currentBatch, 2);
             ApplyConfig();
-            if (!ConfiguredRoles().Any(IsSelectedTask))
+            if (!ConfiguredRoles().Any(item => IsSelectedTask(item) && IsEligible(item)))
             {
                 currentBatch.Clear(Endpoint.Key, 2);
                 if (!ChooseRole())
@@ -175,7 +175,7 @@ internal sealed partial class GameSession
                 excluded.Add(role!);
                 message = $"角色 {role} 已死亡。";
                 currentBatch.Drop(Endpoint.Key);
-                if (Eligible().Length == 0)
+                if (!ConfiguredRoles().Any(IsEligible))
                     return false;
                 batch = await automation.JoinRotation(Endpoint, Token);
                 return await Rotate(batch);
@@ -198,11 +198,11 @@ internal sealed partial class GameSession
 
     private bool ChooseRole()
     {
-        var candidates = Eligible().Where(item => accountRecords.Any(record =>
-            record.Name == item.Name && record.Realm == item.Realm)).ToArray();
+        RoleSettings[] configured = ConfiguredRoles();
         RoleSettings? pick = null;
         if (target is not null)
         {
+            var candidates = configured.Where(IsEligible).ToArray();
             pick = candidates.FirstOrDefault(item => item.Name == target);
             if (pick is null)
             {
@@ -214,17 +214,18 @@ internal sealed partial class GameSession
                 throw new InvalidOperationException($"角色 {target} 不在当前子战网的可运行列表中。");
             target = null;
         }
-        if (candidates.Length == 0)
+        int previous = Array.FindIndex(configured, IsSelectedRole);
+        pick ??= configured.Skip(previous + 1).Concat(configured.Take(previous + 1)).FirstOrDefault(IsEligible);
+        if (pick is null)
         {
             role = roleRealm = null;
             message = "当前子战网没有启用且可校验的角色任务。";
             return false;
         }
-        int previous = Array.FindIndex(candidates, IsSelectedRole);
-        pick ??= candidates[(previous + 1) % candidates.Length];
         role = pick.Name;
         roleRealm = pick.Realm;
         mode = pick.Mode;
+        selectedRole = pick;
         roleUseItem = pick.UseItem;
         return true;
     }

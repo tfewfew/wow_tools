@@ -9,7 +9,8 @@ namespace WowAuto.Desktop;
 internal sealed record ProcessView(int Pid, long StartTicks, string Flavor, string Title, string Position,
     string Phase, string? Mode, string? Account, string? Role, bool Direct, int Round, long Cycles, long BiteTimeouts,
     long SessionVersion, long ConfigRevision, long TaskRevision, long SampledAt, long? Deadline, string Message, object? Metrics,
-    long? RotationDueAt = null, int RotationSwitches = 0, string? TargetRole = null);
+    long? RotationDueAt = null, int RotationSwitches = 0, string? TargetRole = null,
+    int? RoleRound = null, int? RoleRounds = null);
 
 internal sealed class GameRow(Client client, Endpoint endpoint)
 {
@@ -28,14 +29,14 @@ internal sealed record AppliedTaskConfiguration(long ConfigRevision, TaskOverrid
 
 internal sealed partial class GameSession
 {
+    private const string RoundCompleted = "本轮任务已完成";
     private readonly Automation automation;
     private readonly GameRow row;
     private readonly CancellationTokenSource stop = new();
     private readonly Channel<ManualAction> manual = Channel.CreateBounded<ManualAction>(16);
     private readonly SemaphoreSlim wake = new(0, 1);
-    private readonly Dictionary<string, int> restVisits = new(StringComparer.Ordinal);
+    private readonly Dictionary<(string Realm, string Name, string Mode), int> completedRounds = [];
     private readonly HashSet<string> excluded = new(StringComparer.Ordinal);
-    private readonly HashSet<string> shoppingFinished = new(StringComparer.Ordinal);
     private readonly TaskCompletionSource<bool> started = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private TaskOverrides overrides = new(0, [], null);
     private AppliedTaskConfiguration? applied;
@@ -45,6 +46,7 @@ internal sealed partial class GameSession
     private readonly bool direct;
     private readonly long version;
     private string? role, roleRealm, account, target;
+    private RoleSettings? selectedRole;
     private CharacterRecord[] accountRecords = [];
     private string phase = "starting", message = "正在开始任务。", position = "";
     private object? metrics;
@@ -52,6 +54,7 @@ internal sealed partial class GameSession
     private long nextPosition, nextRotate, retryAt;
     private bool roleUseItem, shopPrepared;
     private int rotationSwitches;
+    private int roleRound, roleRounds;
     private RotationBatch? batch;
     private Task run = Task.CompletedTask;
     private ManualAction? activeManual;
@@ -155,7 +158,14 @@ internal sealed partial class GameSession
                 row.Round++;
                 if (!direct && started.Task.IsCompletedSuccessfully)
                     rotationSwitches++;
-                nextRotate = RotationDue();
+                if (!direct)
+                {
+                    RoleSettings schedule = ConfiguredRoles().FirstOrDefault(IsSelectedTask) ?? selectedRole!;
+                    selectedRole = schedule;
+                    roleRound = CompletedRounds(schedule) + 1;
+                    roleRounds = schedule.RoundLimit(settings);
+                }
+                nextRotate = RotationDue(settings);
                 message = "任务已开始。";
                 Publish();
                 started.TrySetResult(true);
@@ -175,15 +185,15 @@ internal sealed partial class GameSession
                     break;
                 if (result is "角色死亡" or "背包已满")
                     excluded.Add(role!);
-                if (result == "放号完成")
-                    restVisits[role!] = restVisits.GetValueOrDefault(role!) + 1;
-                if (result == "购物结束")
-                    shoppingFinished.Add(role!);
+                if (result is RoundCompleted or "购物结束")
+                {
+                    completedRounds[RoleTaskKey(selectedRole!)] = roleRound;
+                    automation.Log(Client.ProcessId, "rotation", $"{role} 完成{Ui.ModeLabel(mode)}第 {roleRound} 轮。");
+                }
                 if (result == "买到商品，已请求退出")
                     break;
                 ApplyConfig();
-                var roles = Eligible();
-                if (roles.Length == 0)
+                if (!ConfiguredRoles().Any(IsEligible))
                 {
                     if (excluded.Count > 0 && !ConfiguredRoles().Any(r => !excluded.Contains(r.Name)))
                         await automation.CloseClient(row, version, settings, Token);
@@ -221,17 +231,32 @@ internal sealed partial class GameSession
         if (global.Revision == seenConfig && local.Revision == seenOverride)
             return;
         Settings merged = local.Changes.Count == 0 ? global.Effective : SettingsStore.Patch(global.Effective, local.Changes);
-        if (settings.Rotation.IntervalSeconds != merged.Rotation.IntervalSeconds && nextRotate != 0)
-            nextRotate = !direct && merged.Rotation.IntervalSeconds > 0 ? Now + 1000L * merged.Rotation.IntervalSeconds : long.MaxValue;
+        if (settings.Rotation.IntervalSeconds != merged.Rotation.IntervalSeconds &&
+            phase == "running" && selectedRole is { DurationSeconds: 0 })
+            nextRotate = RotationDue(merged);
         settings = merged;
         seenConfig = global.Revision;
         seenOverride = local.Revision;
         Volatile.Write(ref applied, new(seenConfig, local, merged));
     }
 
-    private long RotationDue() => !direct && settings.Rotation.IntervalSeconds > 0 ? Now + 1000L * settings.Rotation.IntervalSeconds : long.MaxValue;
+    private int RoleDuration(int defaultSeconds) => selectedRole is { DurationSeconds: > 0 } selected
+        ? selected.DurationSeconds : defaultSeconds;
 
-    private bool ShouldRotate() => !direct && (Now >= nextRotate || !ConfiguredRoles().Any(IsSelectedTask));
+    private long RotationDue(Settings config)
+    {
+        int seconds = RoleDuration(config.Rotation.IntervalSeconds);
+        return !direct && mode is "fish" or "fight" && seconds > 0 ? Now + 1000L * seconds : long.MaxValue;
+    }
+
+    private string? RotationResult()
+    {
+        if (direct)
+            return null;
+        if (!ConfiguredRoles().Any(IsSelectedTask))
+            return "角色任务已变更";
+        return Now >= nextRotate ? RoundCompleted : null;
+    }
 
     private bool IsSelectedRole(RoleSettings item) => item.Name == role && item.Realm == roleRealm;
     private bool IsSelectedTask(RoleSettings item) => IsSelectedRole(item) && item.Mode == mode;
@@ -239,9 +264,16 @@ internal sealed partial class GameSession
     private RoleSettings[] ConfiguredRoles() => account is not null && settings.Accounts.TryGetValue($"{Client.Flavor}:{account}", out var roles)
         ? AccountCatalog.NormalizeRoles(roles, accountRecords).Where(item => item.Enabled).ToArray() : [];
 
-    private RoleSettings[] Eligible() => ConfiguredRoles().Where(item => !excluded.Contains(item.Name) &&
-        (item.Mode != "rest" || restVisits.GetValueOrDefault(item.Name) < settings.Rest.Rounds) &&
-        (item.Mode != "shop" || !shoppingFinished.Contains(item.Name))).ToArray();
+    private static (string Realm, string Name, string Mode) RoleTaskKey(RoleSettings item) => (item.Realm, item.Name, item.Mode);
+
+    private int CompletedRounds(RoleSettings item) => completedRounds.GetValueOrDefault(RoleTaskKey(item));
+
+    private bool IsEligible(RoleSettings item)
+    {
+        int limit = item.RoundLimit(settings);
+        return !excluded.Contains(item.Name) && (limit == 0 || CompletedRounds(item) < limit) &&
+            accountRecords.Any(record => record.Name == item.Name && record.Realm == item.Realm);
+    }
 
     private void Publish()
     {
@@ -249,7 +281,9 @@ internal sealed partial class GameSession
             account, role ?? target, direct, row.Round, row.Cycles, row.BiteTimeouts,
             version, seenConfig, seenOverride, Now, deadline, message, metrics,
             phase == "running" && nextRotate is > 0 and < long.MaxValue ? nextRotate : null, rotationSwitches,
-            phase == "switching" ? target : null);
+            phase == "switching" ? target : null,
+            phase == "running" && !direct ? roleRound : null,
+            phase == "running" && roleRounds > 0 ? roleRounds : null);
         if (ReferenceEquals(row.Session, this))
         {
             string before = Volatile.Read(ref row.View).Message;
@@ -273,6 +307,8 @@ internal sealed partial class GameSession
             position = Native.ReadWindowPosition(Client);
         }
         Publish();
+        if (phase == "running" && nextRotate < long.MaxValue)
+            delay = (int)Math.Clamp(nextRotate - Now, 1, Math.Max(1, delay));
         await wake.WaitAsync(Math.Max(1, delay), Token);
     }
 
@@ -293,7 +329,8 @@ internal sealed partial class GameSession
     private string LureColor() => NativeInput.ReadLureColor(Client.ProcessId, Client.StartTicks, Client.Path);
     private string ShopState() => Rotation.ReadShoppingState(Client.ProcessId, Client.StartTicks, Client.Path, true);
     private bool LoggedIn() => LoginMode() is not ("unknown" or "dead");
-    private bool Key(Operation operation, params string[] keys) => automation.Operator.Keys(operation, Client, keys);
+    private bool Key(Operation operation, params string[] keys) =>
+        (phase != "running" || Now < nextRotate) && automation.Operator.Keys(operation, Client, keys);
     private bool Chat(Operation operation, string action) => NativeInput.SendShoppingCommand(Client.ProcessId, Client.StartTicks,
         Client.Path, action, operation.Timing.ChatKeyPressMs);
 

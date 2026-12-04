@@ -29,8 +29,8 @@ internal sealed partial class GameSession
             while (Current)
             {
                 ApplyConfig();
-                if (ShouldRotate())
-                    return "准备切换角色";
+                if (RotationResult() is { } rotation)
+                    return rotation;
                 string login;
                 try
                 {
@@ -97,7 +97,7 @@ internal sealed partial class GameSession
                 }
 
                 bool useItem = Volatile.Read(ref overrides).UseItem ??
-                    (direct ? fish.DirectStartUseItem : ConfiguredRoles().FirstOrDefault(item => item.Name == role)?.UseItem ?? roleUseItem);
+                    (direct ? fish.DirectStartUseItem : ConfiguredRoles().FirstOrDefault(IsSelectedTask)?.UseItem ?? roleUseItem);
                 bool usable = now >= colorRetry && now >= retryAt && color is "red" or "green";
                 if (waiting > 0 && reel == 0 && audio is not null && Interlocked.Read(ref bite) == currentArm)
                 {

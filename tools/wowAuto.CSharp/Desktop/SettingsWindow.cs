@@ -71,10 +71,10 @@ internal sealed partial class SettingsWindow : GrayForm
         var draft = Draft();
         var bar = new Panel { Height = Ui.Length(62), Dock = DockStyle.Top, AutoScroll = true, BackColor = Ui.Surface };
         Controls.Add(bar);
-        Ui.Label(bar, "全局角色轮换（秒，0关闭）", 12, 12, 285, 30);
-        draft.Number(bar, "Rotation.IntervalSeconds", 300, 8, 130, 0, int.MaxValue);
-        Label status = Ui.Label(bar, "", 635, 12, 330, 32);
-        Ui.Button(bar, "保存全局设置", 450, 8, 170, 34, () => draft.SaveWithFeedback(status, "已保存。"));
+        Ui.Label(bar, "钓鱼 / 战斗默认每轮秒数（0 不限时）", 12, 12, 325, 30);
+        draft.Number(bar, "Rotation.IntervalSeconds", 350, 8, 130, 0, int.MaxValue);
+        Label status = Ui.Label(bar, "", 685, 12, 330, 32);
+        Ui.Button(bar, "保存全局设置", 500, 8, 170, 34, () => draft.SaveWithFeedback(status, "已保存。"));
     }
 
     private void BuildDirectories()
@@ -151,8 +151,8 @@ internal sealed partial class SettingsWindow : GrayForm
         var draft = Draft();
         TabPage page = Ui.Page(tabs, "放号");
         Ui.Label(page, "「直接开始」只在当前角色放号，单次倒计时结束后停止本行。确认放号色块后按间隔跳跃。\r\n" +
-            "无限服可在子战网配置放号角色，通过「开始」按编排轮次执行。", 18, 18, 1000, 100);
-        (string Id, string Label)[] fields = [("DurationSeconds", "单次时间（秒）"), ("Rounds", "编排轮次"), ("JumpIntervalSeconds", "跳跃间隔（秒）")];
+            "无限服可在子战网为放号角色设置每轮秒数和轮次。留空的字段使用此页默认值。", 18, 18, 1000, 100);
+        (string Id, string Label)[] fields = [("DurationSeconds", "默认单次时间（秒）"), ("Rounds", "默认编排轮次"), ("JumpIntervalSeconds", "跳跃间隔（秒）")];
         for (int index = 0; index < fields.Length; index++)
         {
             int y = 138 + index * 56;

@@ -139,6 +139,15 @@ internal sealed record RoleSettings
     public string Mode { get; init; } = "fish";
     public bool Enabled { get; init; }
     public bool UseItem { get; init; }
+    [Range(0, int.MaxValue)] public int DurationSeconds { get; init; }
+    [Range(0, int.MaxValue)] public int Rounds { get; init; }
+
+    public int RoundLimit(Settings settings) => Rounds > 0 ? Rounds : Mode switch
+    {
+        "rest" => settings.Rest.Rounds,
+        "shop" => 1,
+        _ => 0
+    };
 }
 
 internal sealed record RotationSettings
@@ -238,6 +247,8 @@ internal static class SettingsRules
                     (role.UseItem && role.Mode != "fish") || (role.Mode == "rest" && !id.StartsWith("forerver:", StringComparison.Ordinal)) ||
                     !identities.Add((role.Realm, role.Name)) || (role.Enabled && !enabled.Add(role.Name)))
                     throw new ArgumentException($"无效或重复的角色配置 {id}/{role.Name}。");
+                if (role.Mode is "fish" or "fight" && role.Rounds > 0 && role.DurationSeconds == 0 && value.Rotation.IntervalSeconds == 0)
+                    throw new ArgumentException($"{id}/{role.Name} 设置钓鱼或战斗轮次时，请填写角色或默认每轮秒数。");
             }
         }
         foreach (string directory in new[] { value.Rotation.TitanDirectory, value.Rotation.ForerverDirectory })

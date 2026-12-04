@@ -12,8 +12,8 @@ internal sealed partial class GameSession
         while (Current)
         {
             ApplyConfig();
-            if (ShouldRotate())
-                return "准备切换角色";
+            if (RotationResult() is { } rotation)
+                return rotation;
             Native.Observation view = Native.Observe(Client);
             if (view.Pending)
             {
@@ -21,8 +21,12 @@ internal sealed partial class GameSession
                 continue;
             }
             var packet = view.Packet;
-            if (packet?.Action == "dead" || await ObserveMode() == "dead")
-                return "角色死亡";
+            try
+            {
+                if (packet?.Action == "dead" || LoginMode() == "dead")
+                    return "角色死亡";
+            }
+            catch (WowAutoCapture.PendingException) { await RepairCapture(); continue; }
             if (packet is null)
             {
                 message = "战斗色块暂不可读。";
@@ -104,7 +108,7 @@ internal sealed partial class GameSession
                 string selected = action;
                 bool StillAllowed()
                 {
-                    if (LoginMode() != "fight" || Native.Read(Client) is not { } fresh || fresh.ClassId != classId || fresh.Busy ||
+                    if (Now >= nextRotate || LoginMode() != "fight" || Native.Read(Client) is not { } fresh || fresh.ClassId != classId || fresh.Busy ||
                         (Now >= recovery && fresh.Recovery == "unknown") ||
                         (Now >= recovery && fresh.Recovery == "recover" && selected != "Fight.Recover"))
                         return false;

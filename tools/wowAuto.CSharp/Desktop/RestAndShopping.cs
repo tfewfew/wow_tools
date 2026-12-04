@@ -11,9 +11,9 @@ internal sealed partial class GameSession
         while (Current)
         {
             ApplyConfig();
-            if (!direct && !ConfiguredRoles().Any(item => item.Name == role && item.Mode == "rest"))
+            if (!direct && !ConfiguredRoles().Any(IsSelectedTask))
                 return "角色任务已变更";
-            long duration = 1000L * settings.Rest.DurationSeconds;
+            long duration = 1000L * RoleDuration(settings.Rest.DurationSeconds);
             if (direct)
             {
                 long end = startedAt + duration;
@@ -46,7 +46,7 @@ internal sealed partial class GameSession
             long elapsed = direct ? now - startedAt : accumulated;
             long remaining = Math.Max(0, duration - elapsed);
             if (remaining == 0 && (direct || (startedRest && inRest)))
-                return "放号完成";
+                return direct ? "放号完成" : RoundCompleted;
             long next = lastJump + 1000L * settings.Rest.JumpIntervalSeconds;
             deadline = direct || (startedRest && inRest) ? now + remaining : null;
             bool canJump = inRest && now >= retryAt && (!startedRest || next <= now);
@@ -54,7 +54,7 @@ internal sealed partial class GameSession
             if (canJump)
             {
                 long? expires = deadline;
-                using var jumpBudget = direct ? CancellationTokenSource.CreateLinkedTokenSource(Token) : null;
+                using var jumpBudget = expires is not null ? CancellationTokenSource.CreateLinkedTokenSource(Token) : null;
                 if (jumpBudget is not null)
                     jumpBudget.CancelAfter((int)Math.Clamp(expires!.Value - Now, 1, int.MaxValue));
                 ActionResult result;
@@ -84,9 +84,9 @@ internal sealed partial class GameSession
                 }
             }
             metrics = new { inRest, accumulated = elapsed, remaining, nextJumpAt = next,
-                round = restVisits.GetValueOrDefault(role ?? "") + 1, rounds = direct ? 1 : settings.Rest.Rounds, startedRest };
+                round = direct ? 1 : roleRound, rounds = direct ? 1 : roleRounds, startedRest };
             message = inRest ? "放号计时中。" : direct ? "等待放号色块，倒计时继续。" : "放号色块暂不可读，计时暂停。";
-            await Tick(direct ? (int)Math.Clamp(deadline!.Value - Now, 1, settings.Periods.LoginMs) : settings.Periods.LoginMs);
+            await Tick(deadline is { } due ? (int)Math.Clamp(due - Now, 1, settings.Periods.LoginMs) : settings.Periods.LoginMs);
         }
         return "已停止";
     }
@@ -100,7 +100,7 @@ internal sealed partial class GameSession
         while (Current)
         {
             ApplyConfig();
-            if (!direct && !ConfiguredRoles().Any(item => item.Name == role && item.Mode == "shop"))
+            if (!direct && !ConfiguredRoles().Any(IsSelectedTask))
             {
                 await CancelShop();
                 return "角色任务已变更";
@@ -112,7 +112,7 @@ internal sealed partial class GameSession
                 return "角色死亡";
             ShopSettings options = settings.Shop;
             long now = Now;
-            long end = startedShop + 1000L * options.DurationSeconds;
+            long end = startedShop + 1000L * RoleDuration(options.DurationSeconds);
             if (state == "bought")
             {
                 var receipt = await Operate("Shop.Logout", op => LoginMode() == "shop" && ShopState() == "bought" &&

@@ -436,7 +436,7 @@ internal sealed partial class MainWindow : GrayForm
             {
                 "fish" or null => $"\r\n循环 {current.Cycles} · 无咬钩超时 {current.BiteTimeouts}",
                 "shop" => "\r\n购物",
-                "rest" when Number("round") is { } round && Number("rounds") is { } rounds => $"\r\n放号轮次 {round} / {rounds}",
+                "rest" when current.Direct => "\r\n放号",
                 _ => ""
             }));
             Ui.SetText(account, current.Account ?? (rotating ? "识别中（等待选角界面）" : "未识别（开始任务后自动识别）"));
@@ -450,7 +450,9 @@ internal sealed partial class MainWindow : GrayForm
             string role = !busy ? "未运行" : roleName is { Length: > 0 } activeRole
                 ? (current.Phase == "switching" ? "切换至" : "") + activeRole
                 : current.Direct ? "当前已登录角色" : "确认中";
-            Ui.SetText(progress, $"当前角色：{role}   剩余时间：{remaining}   切换：{current.RotationSwitches}次");
+            string round = current.RoleRound is { } visit
+                ? current.RoleRounds is { } limit ? $"   轮次：{visit}/{limit}" : $"   轮次：{visit}" : "";
+            Ui.SetText(progress, $"当前角色：{role}{round}   剩余：{remaining}   切换：{current.RotationSwitches}次");
 
             string detail = current.Deadline > now && current.Phase == "running"
                 ? "\r\n剩余 " + (current.Mode == "rest" ? Seconds(current.Deadline.Value, now) : $"{current.Deadline - now} ms") : "";

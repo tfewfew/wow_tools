@@ -185,10 +185,19 @@ internal sealed class AccountsEditor
             leveling = BuildGrid(page, 394);
             accounts.SelectedIndexChanged += (_, _) =>
             {
-                if (!loading)
+                if (loading)
+                    return;
+                try
                 {
                     Capture();
                     ShowAccount();
+                }
+                catch (InvalidOperationException error)
+                {
+                    loading = true;
+                    try { accounts.SelectedItem = selected; }
+                    finally { loading = false; }
+                    owner.feedback.Text = error.Message;
                 }
             };
         }
@@ -218,7 +227,7 @@ internal sealed class AccountsEditor
             }
             hint.Text = accounts.Items.Count == 0
                 ? "尚未发现该服的子战网角色记录，请检查游戏目录，正常下线保存角色记录后刷新进程。"
-                : "满级角色在上，未满级按等级降序。分表保留轮转顺序，新角色默认停用。资料为最近保存快照；上线和下线都会采集，需下线或 /reload 落盘后刷新。";
+                : "每轮秒数、轮次留空或填 0 时沿用默认值。为钓鱼或战斗设置轮次时，每轮时长须大于 0。角色资料在下线或 /reload 落盘后刷新。";
             ShowAccount();
         }
 
@@ -227,8 +236,8 @@ internal sealed class AccountsEditor
             if (selected is null)
                 return;
             string key = Flavor + ":" + selected;
-            if (!owner.edits.TryGetValue(key, out var changes))
-                changes = [];
+            var changes = owner.edits.TryGetValue(key, out var previous)
+                ? new Dictionary<(string Realm, string Name), RoleEdit>(previous) : [];
             foreach (DataGridView grid in new[] { full, leveling })
             {
                 if (!grid.EndEdit())
@@ -242,7 +251,9 @@ internal sealed class AccountsEditor
                     {
                         Enabled = row.Cells["Enabled"].Value is true,
                         Mode = mode,
-                        UseItem = mode == "fish" && row.Cells["UseItem"].Value is true
+                        UseItem = mode == "fish" && row.Cells["UseItem"].Value is true,
+                        DurationSeconds = ReadScheduleValue(row, "DurationSeconds"),
+                        Rounds = ReadScheduleValue(row, "Rounds")
                     };
                     var id = (next.Realm, next.Name);
                     if (next == entry.Original)
@@ -255,6 +266,17 @@ internal sealed class AccountsEditor
                 owner.edits[key] = changes;
             else
                 owner.edits.Remove(key);
+        }
+
+        private static int ReadScheduleValue(DataGridViewRow row, string column)
+        {
+            string? value = row.Cells[column].Value?.ToString()?.Trim();
+            if (string.IsNullOrEmpty(value))
+                return 0;
+            if (int.TryParse(value, out int number) && number >= 0)
+                return number;
+            string label = row.Cells[column].OwningColumn!.HeaderText;
+            throw new InvalidOperationException($"{row.Cells["Name"].Value} 的{label}须填写正整数，或留空沿用默认值。");
         }
 
         public void ShowAccount()
@@ -325,7 +347,9 @@ internal sealed class AccountsEditor
             var (classLabel, classColor) = Ui.Class(record.ClassId);
             var row = (DataGridViewRow)grid.RowTemplate.Clone();
             row.CreateCells(grid, role.Enabled, record.FullName, classLabel, record.DisplayRealm,
-                Ui.ModeLabel(role.Mode), role.UseItem, record.Level?.ToString() ?? "未知", record.FreeBagSlots?.ToString() ?? "未知",
+                Ui.ModeLabel(role.Mode), role.DurationSeconds > 0 ? role.DurationSeconds.ToString() : "",
+                role.Rounds > 0 ? role.Rounds.ToString() : "", role.UseItem,
+                record.Level?.ToString() ?? "未知", record.FreeBagSlots?.ToString() ?? "未知",
                 FormatSkills(record.Professions), FormatSkills(record.SecondarySkills),
                 record.BindLocation is null or "" or "?" ? "未知" : record.BindLocation);
             row.Tag = edit;
@@ -366,7 +390,8 @@ internal sealed class AccountsEditor
             (string Id, string Label, int Width)[] columns =
             [
                 ("Enabled", "启用", 65), ("Name", "角色全名", 240), ("Class", "职业", 100), ("Realm", "服务器", 125),
-                ("Mode", "任务", 85), ("UseItem", "钓鱼道具", 90), ("Level", "等级", 55), ("FreeBagSlots", "背包空格", 90),
+                ("Mode", "任务", 85), ("DurationSeconds", "每轮秒数", 104), ("Rounds", "轮次", 76),
+                ("UseItem", "钓鱼道具", 90), ("Level", "等级", 55), ("FreeBagSlots", "背包空格", 90),
                 ("Professions", "生产 / 采集技能", 210), ("SecondarySkills", "生活技能", 170), ("BindLocation", "炉石位置", 170)
             ];
             foreach (var (id, label, width) in columns)
@@ -375,6 +400,7 @@ internal sealed class AccountsEditor
                 {
                     "Enabled" or "UseItem" => new DataGridViewCheckBoxColumn { CellTemplate = new GrayCheckBoxCell() },
                     "Mode" => new DataGridViewComboBoxColumn { FlatStyle = FlatStyle.Flat },
+                    "DurationSeconds" or "Rounds" => new DataGridViewTextBoxColumn { MaxInputLength = 10 },
                     _ => new DataGridViewTextBoxColumn { ReadOnly = true }
                 };
                 if (column is DataGridViewComboBoxColumn mode)
@@ -419,7 +445,7 @@ internal sealed class AccountsEditor
             grid.DpiChangedAfterParent += (_, _) => SizeCells();
             grid.CurrentCellDirtyStateChanged += (_, _) =>
             {
-                if (grid.IsCurrentCellDirty)
+                if (grid.IsCurrentCellDirty && grid.CurrentCell is DataGridViewCheckBoxCell or DataGridViewComboBoxCell)
                     grid.CommitEdit(DataGridViewDataErrorContexts.Commit);
             };
             grid.CellValueChanged += (_, args) =>
