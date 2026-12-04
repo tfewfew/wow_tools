@@ -2,7 +2,8 @@ param(
     [ValidateSet('all','titan','forerver')][string]$Flavor='all',
     [string]$GameRoot,
     [string]$TitanGameRoot='C:\Program Files (x86)\World of Warcraft\_classic_titan_',
-    [string]$ForerverGameRoot='C:\Program Files (x86)\World of Warcraft\_forever_'
+    [string]$ForerverGameRoot='C:\Program Files (x86)\World of Warcraft\_forever_',
+    [switch]$AddonFilesOnly
 )
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
@@ -40,12 +41,14 @@ foreach ($profile in $profiles) {
         throw "Source TOC does not match $($profile.Flavor) interface $($profile.Interface)."
     }
 }
-$migrations = foreach ($profile in $profiles) {
-    foreach ($account in Get-WowDataDirectories (Join-Path $profile.GameRoot 'WTF\Account')) {
-        $migration = New-WowCharacterDataMigration $account.FullName
-        if ($migration) {
-            Assert-WowCharacterMigrationClientClosed $profile
-            [pscustomobject]@{Profile=$profile; Account=$account.Name; Data=$migration}
+$migrations = if (-not $AddonFilesOnly) {
+    foreach ($profile in $profiles) {
+        foreach ($account in Get-WowDataDirectories (Join-Path $profile.GameRoot 'WTF\Account')) {
+            $migration = New-WowCharacterDataMigration $account.FullName
+            if ($migration) {
+                Assert-WowCharacterMigrationClientClosed $profile
+                [pscustomobject]@{Profile=$profile; Account=$account.Name; Data=$migration}
+            }
         }
     }
 }
@@ -109,75 +112,79 @@ foreach ($profile in $profiles) {
 & (Join-Path $PSScriptRoot 'install-desktop-shortcut.ps1') `
     -ToolRoot (Join-Path $repo 'tools\wowAuto') -DesktopPath $desktop -BackupPath (Join-Path $backup 'Desktop')
 
-# The addon filename changed, but the saved table remains wowDetectorDB.
-# Import existing on-disk settings once; never overwrite newer wow_tools settings.
-foreach ($profile in $profiles) {
-    $accountsPath=Join-Path $profile.GameRoot 'WTF\Account'
-    if (Test-Path -LiteralPath $accountsPath) {
-        foreach ($account in Get-ChildItem -LiteralPath $accountsPath -Directory) {
-            $savedPath = Join-Path $account.FullName 'SavedVariables'
-            $oldSettings = Join-Path $savedPath 'wowDetector.lua'
-            $newSettings = Join-Path $savedPath 'wow_tools.lua'
-            if ((Test-Path -LiteralPath $oldSettings) -and -not (Test-Path -LiteralPath $newSettings)) {
-                Copy-Verified $oldSettings $newSettings (Join-Path "$($profile.Flavor)\SavedVariables\$($account.Name)" 'wow_tools.lua')
-            }
-            $chatBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\BigFootMigration"
-            if (Merge-WowBigFootSettings -SavedPath $savedPath -BackupPath $chatBackup) {
-                Write-Output "Migrated $($profile.Flavor) BigFoot chat settings for $($account.Name)."
-            }
-            $portraitBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\ForeverFacesMigration"
-            if (Merge-WowForeverFacesSettings -SavedPath $savedPath -BackupPath $portraitBackup) {
-                Write-Output "Migrated $($profile.Flavor) ForeverFaces settings for $($account.Name)."
-            }
-            if ($profile.Flavor -eq 'forerver') {
-                $prrBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\PRRMigration"
-                if (Merge-WowPRRSettings -SavedPath $savedPath -BackupPath $prrBackup) {
-                    Write-Output "Migrated PRR settings for $($account.Name)."
+if ($AddonFilesOnly) {
+    Write-Output 'Skipped SavedVariables migration and standalone addon archival.'
+} else {
+    # The addon filename changed, but the saved table remains wowDetectorDB.
+    # Import existing on-disk settings once; never overwrite newer wow_tools settings.
+    foreach ($profile in $profiles) {
+        $accountsPath=Join-Path $profile.GameRoot 'WTF\Account'
+        if (Test-Path -LiteralPath $accountsPath) {
+            foreach ($account in Get-ChildItem -LiteralPath $accountsPath -Directory) {
+                $savedPath = Join-Path $account.FullName 'SavedVariables'
+                $oldSettings = Join-Path $savedPath 'wowDetector.lua'
+                $newSettings = Join-Path $savedPath 'wow_tools.lua'
+                if ((Test-Path -LiteralPath $oldSettings) -and -not (Test-Path -LiteralPath $newSettings)) {
+                    Copy-Verified $oldSettings $newSettings (Join-Path "$($profile.Flavor)\SavedVariables\$($account.Name)" 'wow_tools.lua')
                 }
-                $lueurBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\LueurMigration"
-                if (Merge-WowLueurSettings -SavedPath $savedPath -BackupPath $lueurBackup) {
-                    Write-Output "Migrated Lueur settings for $($account.Name)."
+                $chatBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\BigFootMigration"
+                if (Merge-WowBigFootSettings -SavedPath $savedPath -BackupPath $chatBackup) {
+                    Write-Output "Migrated $($profile.Flavor) BigFoot chat settings for $($account.Name)."
                 }
-                foreach ($realm in Get-ChildItem -LiteralPath $account.FullName -Directory) {
-                    if ($realm.Name -eq 'SavedVariables') { continue }
-                    foreach ($character in Get-ChildItem -LiteralPath $realm.FullName -Directory) {
-                        $characterSaved = Join-Path $character.FullName 'SavedVariables'
-                        $bestiaryBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\RaynnaBestiaryMigration"
-                        if (Merge-WowRaynnaBestiarySettings -SavedPath $characterSaved -BackupPath $bestiaryBackup) {
-                            Write-Output "Migrated Raynna's Bestiary settings for $($realm.Name)/$($character.Name)."
-                        }
-                        $lueurCharacterBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\LueurMigration"
-                        if (Merge-WowLueurSettings -SavedPath $characterSaved -BackupPath $lueurCharacterBackup -Character) {
-                            Write-Output "Migrated Lueur settings for $($realm.Name)/$($character.Name)."
+                $portraitBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\ForeverFacesMigration"
+                if (Merge-WowForeverFacesSettings -SavedPath $savedPath -BackupPath $portraitBackup) {
+                    Write-Output "Migrated $($profile.Flavor) ForeverFaces settings for $($account.Name)."
+                }
+                if ($profile.Flavor -eq 'forerver') {
+                    $prrBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\PRRMigration"
+                    if (Merge-WowPRRSettings -SavedPath $savedPath -BackupPath $prrBackup) {
+                        Write-Output "Migrated PRR settings for $($account.Name)."
+                    }
+                    $lueurBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\LueurMigration"
+                    if (Merge-WowLueurSettings -SavedPath $savedPath -BackupPath $lueurBackup) {
+                        Write-Output "Migrated Lueur settings for $($account.Name)."
+                    }
+                    foreach ($realm in Get-ChildItem -LiteralPath $account.FullName -Directory) {
+                        if ($realm.Name -eq 'SavedVariables') { continue }
+                        foreach ($character in Get-ChildItem -LiteralPath $realm.FullName -Directory) {
+                            $characterSaved = Join-Path $character.FullName 'SavedVariables'
+                            $bestiaryBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\RaynnaBestiaryMigration"
+                            if (Merge-WowRaynnaBestiarySettings -SavedPath $characterSaved -BackupPath $bestiaryBackup) {
+                                Write-Output "Migrated Raynna's Bestiary settings for $($realm.Name)/$($character.Name)."
+                            }
+                            $lueurCharacterBackup = Join-Path $backup "forerver\SavedVariables\$($account.Name)\$($realm.Name)\$($character.Name)\LueurMigration"
+                            if (Merge-WowLueurSettings -SavedPath $characterSaved -BackupPath $lueurCharacterBackup -Character) {
+                                Write-Output "Migrated Lueur settings for $($realm.Name)/$($character.Name)."
+                            }
                         }
                     }
                 }
-            }
-            $vendorBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\BetterVendorUIMigration"
-            if (Merge-WowBetterVendorUISettings -SavedPath $savedPath -BackupPath $vendorBackup) {
-                Write-Output "Migrated $($profile.Flavor) Better Vendor UI settings for $($account.Name)."
-            }
-            $toastBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\LsToastsMigration"
-            if (Merge-WowLsToastsSettings -SavedPath $savedPath -BackupPath $toastBackup) {
-                Write-Output "Migrated $($profile.Flavor) ls_Toasts settings for $($account.Name)."
+                $vendorBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\BetterVendorUIMigration"
+                if (Merge-WowBetterVendorUISettings -SavedPath $savedPath -BackupPath $vendorBackup) {
+                    Write-Output "Migrated $($profile.Flavor) Better Vendor UI settings for $($account.Name)."
+                }
+                $toastBackup = Join-Path $backup "$($profile.Flavor)\SavedVariables\$($account.Name)\LsToastsMigration"
+                if (Merge-WowLsToastsSettings -SavedPath $savedPath -BackupPath $toastBackup) {
+                    Write-Output "Migrated $($profile.Flavor) ls_Toasts settings for $($account.Name)."
+                }
             }
         }
     }
-}
 
-# Retire standalone addons only after new files have been copied and verified.
-foreach ($profile in $profiles) {
-    $profileBackup=[IO.Path]::GetFullPath((Join-Path $backup $profile.Flavor))
-    if ((Split-Path $profileBackup -Parent) -ne $backup) { throw 'Client backup path check failed.' }
-    New-Item -ItemType Directory -Path $profileBackup -Force | Out-Null
-    $legacyNames = @(Get-WowToolsRetiredAddonNames -Flavor $profile.Flavor)
-    foreach ($legacyName in $legacyNames) {
-        $legacyAddon = [IO.Path]::GetFullPath((Join-Path $profile.AddOns $legacyName))
-        $legacyBackup = [IO.Path]::GetFullPath((Join-Path $profileBackup $legacyName))
-        if ((Split-Path $legacyAddon -Parent) -ne $profile.AddOns -or
-            (Split-Path $legacyBackup -Parent) -ne $profileBackup) { throw 'Legacy addon archive path check failed.' }
-        if (Test-Path -LiteralPath $legacyAddon) {
-            Move-Item -LiteralPath $legacyAddon -Destination $legacyBackup
+    # Retire standalone addons only after new files have been copied and verified.
+    foreach ($profile in $profiles) {
+        $profileBackup=[IO.Path]::GetFullPath((Join-Path $backup $profile.Flavor))
+        if ((Split-Path $profileBackup -Parent) -ne $backup) { throw 'Client backup path check failed.' }
+        New-Item -ItemType Directory -Path $profileBackup -Force | Out-Null
+        $legacyNames = @(Get-WowToolsRetiredAddonNames -Flavor $profile.Flavor)
+        foreach ($legacyName in $legacyNames) {
+            $legacyAddon = [IO.Path]::GetFullPath((Join-Path $profile.AddOns $legacyName))
+            $legacyBackup = [IO.Path]::GetFullPath((Join-Path $profileBackup $legacyName))
+            if ((Split-Path $legacyAddon -Parent) -ne $profile.AddOns -or
+                (Split-Path $legacyBackup -Parent) -ne $profileBackup) { throw 'Legacy addon archive path check failed.' }
+            if (Test-Path -LiteralPath $legacyAddon) {
+                Move-Item -LiteralPath $legacyAddon -Destination $legacyBackup
+            }
         }
     }
 }
