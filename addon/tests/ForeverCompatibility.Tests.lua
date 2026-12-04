@@ -254,6 +254,7 @@ function CreateFrame(kind, name, parent, template)
         object:SetScript("OnClick", function(self) self.nativeClicks = (self.nativeClicks or 0) + 1 end)
     end
     if template == "BasicFrameTemplateWithInset" then
+        object.CloseButton = widget(nil, object, "Button")
         object.TitleText = widget(nil, object, "FontString")
         object.Bg = widget(nil, object, "Texture")
         object.InsetBg = widget(nil, object, "Texture")
@@ -534,6 +535,19 @@ end
 assert(WoWTools.settings and type(WoWTools.settings.Open) == "function", "Missing settings interface")
 assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
+do
+    local minimapButton = names.wowToolsMinimapButton
+    minimapButton:GetScript("OnClick")(minimapButton, "LeftButton")
+    local soundPanel = names.wowToolsSoundControlPanel
+    assert(soundPanel:IsShown() and soundPanel.events.CVAR_UPDATE and soundPanel.events.SOUND_DEVICE_UPDATE,
+        "Sound popup must use the minimap entry point and register sound events")
+    local closeButton = soundPanel.CloseButton
+    local close = assert(closeButton:GetScript("OnClick"), "Sound popup must bind the template close button")
+    close(closeButton)
+    assert(not soundPanel:IsShown() and not soundPanel.events.CVAR_UPDATE
+        and not soundPanel.events.SOUND_DEVICE_UPDATE and soundPanel.deviceDropdown.menuClosed,
+        "Sound popup close button must hide its parent and run the OnHide cleanup")
+end
 if flavor == "forerver" then
     local bestiary, prr = WoWTools.raynnaBestiary, WoWTools.prr
     local lueur = assert(WoWTools.lueur, "Missing Lueur namespace")

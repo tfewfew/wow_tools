@@ -175,6 +175,8 @@ local function CreatePanel(parent)
         title:SetText("音量与输出设备")
     else
         panel.TitleText:SetText("声音控制")
+        -- The minimap popup manages its own visibility.
+        panel.CloseButton:SetScript("OnClick", function(button) button:GetParent():Hide() end)
         UISpecialFrames[#UISpecialFrames + 1] = "wowToolsSoundControlPanel"
     end
     panel:Hide()
