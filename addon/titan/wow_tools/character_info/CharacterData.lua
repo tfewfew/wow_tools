@@ -364,25 +364,30 @@ local function ShowCooldownNotice()
     for _, role in pairs(Database().characters) do
         local name = Text(role.name)
         if name then
-            for _, cooldown in pairs(role.cooldowns or {}) do
+            local cooldowns = {}
+            for id, cooldown in pairs(role.cooldowns or {}) do
                 local expires = Number(cooldown.expires)
                 if expires and expires > 0 and expires <= stamp then
-                    due[#due + 1] = role
-                    nameCounts[name] = (nameCounts[name] or 0) + 1
-                    break
+                    cooldowns[#cooldowns + 1] = Text(cooldown.name) or "法术 #" .. id
                 end
+            end
+            if #cooldowns > 0 then
+                due[#due + 1] = {name=name, realm=Text(role.realm), cooldowns=cooldowns}
+                nameCounts[name] = (nameCounts[name] or 0) + 1
             end
         end
     end
     if #due == 0 then return end
 
     local lines = {}
-    for _, role in ipairs(due) do
-        local name = role.name
-        if nameCounts[name] > 1 and Text(role.realm) then
-            name = name .. "-" .. role.realm
+    for _, entry in ipairs(due) do
+        local name = entry.name
+        if nameCounts[name] > 1 and entry.realm then
+            name = name .. "-" .. entry.realm
         end
-        lines[#lines + 1] = name .. "角色的cd已经到达"
+        for _, cooldown in ipairs(entry.cooldowns) do
+            lines[#lines + 1] = ("%s 的 %s CD 已经抵达"):format(name, cooldown)
+        end
     end
     table.sort(lines)
     local key = "WOWTOOLS_CHARACTER_INFO_COOLDOWN_READY"
