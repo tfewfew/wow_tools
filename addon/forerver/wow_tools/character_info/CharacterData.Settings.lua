@@ -769,6 +769,19 @@ function module.BuildCharacterView(host)
             if state.descending then return x > y end
             return x < y
         end) end
+        if state.section == "总览" and #trail > 0 then
+            local professionIndex, secondaryIndex
+            for index, row in ipairs(filtered) do
+                local title = row.values[1]
+                if title == "专业" then professionIndex = index
+                elseif title == "生活专业" then secondaryIndex = index end
+            end
+            if professionIndex and secondaryIndex and secondaryIndex ~= professionIndex + 1 then
+                local secondaryRow = table.remove(filtered, secondaryIndex)
+                if secondaryIndex < professionIndex then professionIndex = professionIndex - 1 end
+                table.insert(filtered, professionIndex + 1, secondaryRow)
+            end
+        end
         local list = useGrid and grid or scroll
         if useGrid then
             local groups = {}
