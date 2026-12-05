@@ -4,12 +4,12 @@
   "id": "remember-reopen-zoom",
   "version": "v0.8.15",
   "patch": "fix.patch",
-  "patchSha256": "85d2578947548a10bc1c01ff3a0075fa8f805e283d2346717af45638c4e546b9",
+  "patchSha256": "1fe0238cafb0bde234c021d3f91b13661ff6286d9e65b54eb6fc418f772e7292",
   "files": [
     {
       "path": "OpenMap/Map/WorldMap.lua",
       "originalSha256": "4f97aaa0ac3461e7cbc93807c392ba17b100061da809e7ee3b31f404c56c659f",
-      "patchedSha256": "b9649ce25dedd4f82a4a9e2555100a87fddd4ed06e8194565fc896f3275a5246"
+      "patchedSha256": "ff225dad9401aa7788f7ffd06c26bbdc105e22033b4115620a56fe89c12121ef"
     },
     {
       "path": "OpenMap/Map/Nav.lua",
