@@ -1,4 +1,4 @@
--- Titan's five independent sound channels and output drivers, in one panel.
+-- Titan's sound and display controls.
 local channels = {
     { label = "主音量", volume = "Sound_MasterVolume", enabled = "Sound_EnableAllSound" },
     { label = "音效", volume = "Sound_SFXVolume", enabled = "Sound_EnableSFX" },
@@ -7,9 +7,10 @@ local channels = {
     { label = "对话", volume = "Sound_DialogVolume", enabled = "Sound_EnableDialog" },
 }
 local backgroundSound = "Sound_EnableSoundWhenGameIsInBG"
-local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice
+local displayMode, displayMonitor = "gxMaximize", "gxMonitor"
+local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice, changingWindow
 local views = {}
-local Refresh, RefreshDevices
+local Refresh, RefreshDevices, RefreshVideo
 
 local function Readable(value)
     return not (issecretvalue and issecretvalue(value))
@@ -116,6 +117,87 @@ local function SelectDevice(index, expectedName)
     else Status("切换失败，请检查游戏声音设置中的输出设备。") end
 end
 
+local function MonitorOptions()
+    if type(GetMonitorCount) ~= "function" or type(GetMonitorName) ~= "function" then return nil end
+    local ok, count = pcall(GetMonitorCount)
+    count = ok and Number(count) or nil
+    if not count or count < 1 or count ~= math.floor(count) then return nil end
+
+    -- Match the native graphics menu: 0 follows the primary monitor, and later
+    -- entries use a CVar value one less than the index passed to GetMonitorName.
+    local primary = VIDEO_OPTIONS_MONITOR_PRIMARY or "主显示器"
+    local options = { { value = 0, label = primary } }
+    for index = 2, count do
+        local read, name, isPrimary = pcall(GetMonitorName, index)
+        if not read then return nil end
+        local label = Readable(name) and type(name) == "string" and name ~= "" and name or ("显示器 " .. index)
+        if Readable(isPrimary) and isPrimary == true then label = label .. " [" .. primary .. "]" end
+        options[index] = { value = index - 1, label = label }
+    end
+    return options
+end
+
+local function UpdateGameWindow()
+    local ok, result = pcall(UpdateWindow)
+    return ok and Readable(result) and result ~= false
+end
+
+local function SelectVideoSetting(key, value)
+    if changingWindow then return end
+    local previous = Read(key)
+    if previous == nil or type(UpdateWindow) ~= "function" then
+        Status("客户端的显示设置接口不可用。")
+        return
+    end
+    if value == previous then Status(); return end
+
+    changingWindow = true
+    local written = Write(key, value)
+    local applied = written and UpdateGameWindow() and Read(key) == value
+    local restored = true
+    if not applied and Read(key) ~= previous then
+        restored = Write(key, previous) and (not written or UpdateGameWindow())
+    end
+    changingWindow = false
+    RefreshVideo()
+    if applied then Status("显示设置已应用。")
+    elseif restored then Status("显示设置切换失败，当前设置已保留。")
+    else Status("切换失败，请检查游戏的图形设置。") end
+end
+
+local function SetupDisplayModeMenu(dropdown, root)
+    local current = Read(displayMode)
+    dropdown:SetEnabled((current == 0 or current == 1) and type(UpdateWindow) == "function")
+    dropdown:SetDefaultText("显示模式不可用")
+    local function IsSelected(value) return Read(displayMode) == value end
+    local function Select(value) SelectVideoSetting(displayMode, value) end
+    root:CreateRadio("全屏（窗口化）", IsSelected, Select, 1)
+    root:CreateRadio("窗口化", IsSelected, Select, 0)
+end
+
+local function SetupMonitorMenu(dropdown, root)
+    local options = MonitorOptions()
+    dropdown:SetEnabled(options ~= nil and Read(displayMonitor) ~= nil and type(UpdateWindow) == "function")
+    dropdown:SetDefaultText(options and "请选择显示器" or "显示器列表不可用")
+    if not options then return end
+
+    local function IsSelected(option) return Read(displayMonitor) == option.value end
+    local function Select(option)
+        local latest = MonitorOptions()
+        local current = latest and latest[option.value + 1]
+        if not current or current.label ~= option.label then
+            RefreshVideo()
+            Status("显示器列表已变化，请重新选择。")
+            return
+        end
+        SelectVideoSetting(displayMonitor, option.value)
+    end
+    root:SetScrollMode(200)
+    for _, option in ipairs(options) do
+        root:CreateRadio(option.label, IsSelected, Select, option)
+    end
+end
+
 Refresh = function()
     refreshing = true
     local masterEnabled = Read("Sound_EnableAllSound")
@@ -142,6 +224,15 @@ RefreshDevices = function()
     end
 end
 
+RefreshVideo = function()
+    for _, view in ipairs(views) do
+        if view:IsVisible() then
+            view.modeDropdown:GenerateMenu()
+            view.monitorDropdown:GenerateMenu()
+        end
+    end
+end
+
 local function PositionPanel()
     local x, y = minimapAnchor:GetCenter()
     local centerX, centerY = UIParent:GetCenter()
@@ -157,7 +248,7 @@ end
 local function CreatePanel(parent)
     local panel = CreateFrame("Frame", parent and "wowToolsSoundSettingsPanel" or "wowToolsSoundControlPanel", parent or UIParent,
         not parent and "BasicFrameTemplateWithInset" or nil)
-    panel:SetSize(344, 266)
+    panel:SetSize(344, 322)
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
@@ -172,9 +263,9 @@ local function CreatePanel(parent)
         panel:SetScript("OnDragStop", nil)
         local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
         title:SetPoint("TOPLEFT", 12, -12)
-        title:SetText("音量与输出设备")
+        title:SetText("音视频控制")
     else
-        panel.TitleText:SetText("声音控制")
+        panel.TitleText:SetText("音视频控制")
         -- The minimap popup manages its own visibility.
         panel.CloseButton:SetScript("OnClick", function(button) button:GetParent():Hide() end)
         UISpecialFrames[#UISpecialFrames + 1] = "wowToolsSoundControlPanel"
@@ -231,13 +322,19 @@ local function CreatePanel(parent)
     panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 12, -176)
     panel.backgroundToggle.Text:SetText("背景声音")
 
-    local deviceTitle = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 12, -218)
-    deviceTitle:SetText("输出设备")
-    panel.deviceDropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
-    panel.deviceDropdown:SetSize(256, 25)
-    panel.deviceDropdown:SetPoint("TOPLEFT", 76, -206)
-    panel.deviceDropdown:SetupMenu(function(dropdown, root)
+    local dropdowns = {}
+    local function AddDropdown(label, y, setup)
+        local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+        title:SetPoint("LEFT", panel, "TOPLEFT", 12, y)
+        title:SetText(label)
+        local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
+        dropdown:SetSize(256, 25)
+        dropdown:SetPoint("TOPLEFT", 76, y + 12)
+        dropdown:SetupMenu(setup)
+        dropdowns[#dropdowns + 1] = { title = title, dropdown = dropdown }
+        return dropdown
+    end
+    panel.deviceDropdown = AddDropdown("输出设备", -218, function(dropdown, root)
         -- The native dropdown also calls this on every open, refreshing hotplugged devices.
         local devices = OutputDevices()
         local current = Read("Sound_OutputDriverIndex")
@@ -251,6 +348,8 @@ local function CreatePanel(parent)
                 function(data) SelectDevice(data.index, data.name) end, device)
         end
     end)
+    panel.modeDropdown = AddDropdown("显示模式", -246, SetupDisplayModeMenu)
+    panel.monitorDropdown = AddDropdown("显示器", -274, SetupMonitorMenu)
     panel.status = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     panel.status:SetPoint("BOTTOMLEFT", 12, 10)
     panel.status:SetWidth(320)
@@ -260,22 +359,29 @@ local function CreatePanel(parent)
         Status()
         Refresh()
         RefreshDevices()
+        RefreshVideo()
         self:RegisterEvent("CVAR_UPDATE")
         self:RegisterEvent("SOUND_DEVICE_UPDATE")
+        self:RegisterEvent("DISPLAY_SIZE_CHANGED")
+        self:RegisterEvent("ADAPTER_LIST_CHANGED")
     end)
     panel:SetScript("OnHide", function(self)
         self:UnregisterEvent("CVAR_UPDATE")
         self:UnregisterEvent("SOUND_DEVICE_UPDATE")
-        self.deviceDropdown:CloseMenu()
+        self:UnregisterEvent("DISPLAY_SIZE_CHANGED")
+        self:UnregisterEvent("ADAPTER_LIST_CHANGED")
+        for _, row in ipairs(dropdowns) do row.dropdown:CloseMenu() end
         GameTooltip:Hide()
     end)
     panel:SetScript("OnEvent", function(_, event, key)
-        if refreshing or changingDevice then return end
+        if refreshing or changingDevice or changingWindow then return end
         if event == "SOUND_DEVICE_UPDATE" then RefreshDevices()
+        elseif event == "DISPLAY_SIZE_CHANGED" or event == "ADAPTER_LIST_CHANGED" then RefreshVideo()
         elseif type(key) == "string" and Readable(key) then
             local name = key:lower()
             if name == "sound_outputdriverindex" then RefreshDevices()
-            elseif name:match("^sound_") then Refresh() end
+            elseif name:match("^sound_") then Refresh()
+            elseif name == "gxmaximize" or name == "gxmonitor" then RefreshVideo() end
         end
     end)
     if parent then
@@ -283,7 +389,7 @@ local function CreatePanel(parent)
         panel:SetAllPoints(parent)
         local function Layout()
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
-            local step = math.min(64, math.max(38, (height - 160) / 7))
+            local step = math.min(64, math.max(38, (height - 160) / (#rows + #dropdowns + 1)))
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
@@ -297,11 +403,14 @@ local function CreatePanel(parent)
             local backgroundY = -76 - #rows * step
             panel.backgroundToggle:ClearAllPoints()
             panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY)
-            deviceTitle:ClearAllPoints()
-            deviceTitle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY - step)
-            panel.deviceDropdown:ClearAllPoints()
-            panel.deviceDropdown:SetPoint("TOPLEFT", 100, backgroundY - step + 12)
-            panel.deviceDropdown:SetWidth(width - 116)
+            for index, row in ipairs(dropdowns) do
+                local y = backgroundY - index * step
+                row.title:ClearAllPoints()
+                row.title:SetPoint("LEFT", panel, "TOPLEFT", 16, y)
+                row.dropdown:ClearAllPoints()
+                row.dropdown:SetPoint("TOPLEFT", 100, y + 12)
+                row.dropdown:SetWidth(width - 116)
+            end
             panel.status:SetWidth(width - 32)
         end
         panel:SetScript("OnSizeChanged", Layout)
