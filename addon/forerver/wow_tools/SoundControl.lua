@@ -165,14 +165,11 @@ local function SelectVideoSetting(key, value)
     else Status("切换失败，请检查游戏的图形设置。") end
 end
 
-local function SetupDisplayModeMenu(dropdown, root)
-    local current = Read(displayMode)
-    dropdown:SetEnabled((current == 0 or current == 1) and type(UpdateWindow) == "function")
-    dropdown:SetDefaultText("显示模式不可用")
-    local function IsSelected(value) return Read(displayMode) == value end
-    local function Select(value) SelectVideoSetting(displayMode, value) end
-    root:CreateRadio("全屏（窗口化）", IsSelected, Select, 1)
-    root:CreateRadio("窗口化", IsSelected, Select, 0)
+local function CreateModeButton(parent, label, value)
+    local button = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
+    button:SetText(label)
+    button:SetScript("OnClick", function() SelectVideoSetting(displayMode, value) end)
+    return button
 end
 
 local function SetupMonitorMenu(dropdown, root)
@@ -248,9 +245,16 @@ RefreshDevices = function()
 end
 
 RefreshVideo = function()
+    local current = Read(displayMode)
+    local available = (current == 0 or current == 1) and type(UpdateWindow) == "function"
     for _, view in ipairs(views) do
         if view:IsVisible() then
-            view.modeDropdown:GenerateMenu()
+            for value, button in pairs(view.modeButtons) do
+                local selected = current == value
+                button:SetEnabled(available)
+                button:SetNormalFontObject(selected and GameFontHighlightOutline or GameFontNormalOutline)
+                if selected then button:LockHighlight() else button:UnlockHighlight() end
+            end
             view.monitorDropdown:GenerateMenu()
         end
     end
@@ -345,19 +349,19 @@ local function CreatePanel(parent)
     panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 12, -176)
     panel.backgroundToggle.Text:SetText("背景声音")
 
-    local dropdowns = {}
-    local function AddDropdown(label, y, setup)
+    local controlRows = {}
+    local function AddControl(label, y, frameType, template)
         local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
         title:SetPoint("LEFT", panel, "TOPLEFT", 12, y)
         title:SetText(label)
-        local dropdown = CreateFrame("DropdownButton", nil, panel, "WowStyle1DropdownTemplate")
-        dropdown:SetSize(256, 25)
-        dropdown:SetPoint("TOPLEFT", 76, y + 12)
-        dropdown:SetupMenu(setup)
-        dropdowns[#dropdowns + 1] = { title = title, dropdown = dropdown }
-        return dropdown
+        local control = CreateFrame(frameType, nil, panel, template)
+        control:SetSize(256, 25)
+        control:SetPoint("TOPLEFT", 76, y + 12)
+        controlRows[#controlRows + 1] = { title = title, control = control }
+        return control
     end
-    panel.deviceDropdown = AddDropdown("输出设备", -218, function(dropdown, root)
+    panel.deviceDropdown = AddControl("输出设备", -218, "DropdownButton", "WowStyle1DropdownTemplate")
+    panel.deviceDropdown:SetupMenu(function(dropdown, root)
         -- The native dropdown also calls this on every open, refreshing hotplugged devices.
         local devices = OutputDevices()
         local current = Read("Sound_OutputDriverIndex")
@@ -371,8 +375,17 @@ local function CreatePanel(parent)
                 function(data) SelectDevice(data.index, data.name) end, device)
         end
     end)
-    panel.modeDropdown = AddDropdown("显示模式", -246, SetupDisplayModeMenu)
-    panel.monitorDropdown = AddDropdown("显示器", -274, SetupMonitorMenu)
+    local modeRow = AddControl("显示模式", -246, "Frame")
+    local windowed = CreateModeButton(modeRow, "窗口化", 0)
+    windowed:SetPoint("TOPLEFT", modeRow)
+    windowed:SetPoint("BOTTOMRIGHT", modeRow, "BOTTOM", -4, 0)
+    local fullscreen = CreateModeButton(modeRow, "全屏", 1)
+    fullscreen:SetPoint("TOPLEFT", modeRow, "TOP", 4, 0)
+    fullscreen:SetPoint("BOTTOMRIGHT", modeRow)
+    panel.modeButtons = { [0] = windowed, [1] = fullscreen }
+
+    panel.monitorDropdown = AddControl("显示器", -274, "DropdownButton", "WowStyle1DropdownTemplate")
+    panel.monitorDropdown:SetupMenu(SetupMonitorMenu)
 
     local function AddSettingsButton(label, getCategory)
         local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
@@ -414,7 +427,8 @@ local function CreatePanel(parent)
         self:UnregisterEvent("SOUND_DEVICE_UPDATE")
         self:UnregisterEvent("DISPLAY_SIZE_CHANGED")
         self:UnregisterEvent("ADAPTER_LIST_CHANGED")
-        for _, row in ipairs(dropdowns) do row.dropdown:CloseMenu() end
+        self.deviceDropdown:CloseMenu()
+        self.monitorDropdown:CloseMenu()
         GameTooltip:Hide()
     end)
     panel:SetScript("OnEvent", function(_, event, key)
@@ -433,7 +447,7 @@ local function CreatePanel(parent)
         panel:SetAllPoints(parent)
         local function Layout()
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
-            local step = math.min(64, math.max(32, (height - 160) / (#rows + #dropdowns + 1)))
+            local step = math.min(64, math.max(32, (height - 160) / (#rows + #controlRows + 1)))
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
@@ -447,13 +461,13 @@ local function CreatePanel(parent)
             local backgroundY = -76 - #rows * step
             panel.backgroundToggle:ClearAllPoints()
             panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY)
-            for index, row in ipairs(dropdowns) do
+            for index, row in ipairs(controlRows) do
                 local y = backgroundY - index * step
                 row.title:ClearAllPoints()
                 row.title:SetPoint("LEFT", panel, "TOPLEFT", 16, y)
-                row.dropdown:ClearAllPoints()
-                row.dropdown:SetPoint("TOPLEFT", 100, y + 12)
-                row.dropdown:SetWidth(width - 116)
+                row.control:ClearAllPoints()
+                row.control:SetPoint("TOPLEFT", 100, y + 12)
+                row.control:SetWidth(width - 116)
             end
             panel.status:SetWidth(width - 32)
         end
