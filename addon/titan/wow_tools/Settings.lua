@@ -17,7 +17,7 @@ local groups = {
     { key="button_style", label="按钮皮肤", category="game_settings" },
     { key="inner_graphic_config", label="画面设置", category="game_settings" },
     { key="ui_addons", label="UI插件", category="game_settings" },
-    { key="sound_control", label="声音控制", category="game_settings" },
+    { key="sound_control", label="音视频控制", category="game_settings" },
     { key="pet_skills", label="宠物技能", category="information" },
     { key="character_info", label="角色数据", category="information" },
     { key="macro_generator", label="宏生成", category="utilities" },
