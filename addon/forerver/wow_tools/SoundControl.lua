@@ -198,6 +198,29 @@ local function SetupMonitorMenu(dropdown, root)
     end
 end
 
+local function AudioSettingsCategory()
+    local id = Settings.AUDIO_CATEGORY_ID
+    return id and Settings.GetCategory(id)
+end
+
+local function VideoSettingsCategory()
+    -- The native graphics page has no exported category ID on these clients.
+    for _, category in ipairs(SettingsPanel:GetAllCategories()) do
+        if category:GetCategorySet() == Settings.CategorySet.Game and category:GetName() == GRAPHICS_LABEL then
+            return category
+        end
+    end
+end
+
+local function OpenGameSettings(category)
+    if SettingsPanel:IsShown() then
+        -- Reopening the Blizzard panel clears its pending changes.
+        SettingsPanel:SelectCategory(category)
+    else
+        Settings.OpenToCategory(category:GetID())
+    end
+end
+
 Refresh = function()
     refreshing = true
     local masterEnabled = Read("Sound_EnableAllSound")
@@ -248,7 +271,7 @@ end
 local function CreatePanel(parent)
     local panel = CreateFrame("Frame", parent and "wowToolsSoundSettingsPanel" or "wowToolsSoundControlPanel", parent or UIParent,
         not parent and "BasicFrameTemplateWithInset" or nil)
-    panel:SetSize(344, 322)
+    panel:SetSize(344, 354)
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
@@ -350,6 +373,27 @@ local function CreatePanel(parent)
     end)
     panel.modeDropdown = AddDropdown("显示模式", -246, SetupDisplayModeMenu)
     panel.monitorDropdown = AddDropdown("显示器", -274, SetupMonitorMenu)
+
+    local function AddSettingsButton(label, getCategory)
+        local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
+        button:SetSize(112, 24)
+        button:SetText(label)
+        button:SetScript("OnClick", function()
+            local category = getCategory()
+            if not category or not pcall(OpenGameSettings, category) then
+                Status(label .. "暂不可用。")
+                return
+            end
+            if not parent then panel:Hide() end
+            WoWTools.settings.window:Hide()
+        end)
+        return button
+    end
+    local audioSettings = AddSettingsButton("音频设置", AudioSettingsCategory)
+    audioSettings:SetPoint("TOPLEFT", panel.monitorDropdown, "BOTTOMLEFT", 0, -8)
+    local videoSettings = AddSettingsButton("视频设置", VideoSettingsCategory)
+    videoSettings:SetPoint("LEFT", audioSettings, "RIGHT", 8, 0)
+
     panel.status = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     panel.status:SetPoint("BOTTOMLEFT", 12, 10)
     panel.status:SetWidth(320)
@@ -389,7 +433,7 @@ local function CreatePanel(parent)
         panel:SetAllPoints(parent)
         local function Layout()
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
-            local step = math.min(64, math.max(38, (height - 160) / (#rows + #dropdowns + 1)))
+            local step = math.min(64, math.max(32, (height - 160) / (#rows + #dropdowns + 1)))
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
