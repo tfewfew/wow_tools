@@ -276,6 +276,15 @@ local function OptionRows(rows, refresh)
     end
 end
 
+local function ProfessionLabels(encoded)
+    local labels = {}
+    if type(encoded) ~= "string" then return labels end
+    for _, skill in ipairs(module.ProfessionEntries(encoded)) do
+        labels[#labels + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
+    end
+    return labels
+end
+
 local function OverviewRows(rows)
     local characters = module.Database().characters
     local function NumberText(value)
@@ -299,9 +308,10 @@ local function OverviewRows(rows)
             cooldowns[#cooldowns + 1] = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
         end
         local cooldownText = table.concat(cooldowns, "、")
-        local skills = {}
-        for _, skill in ipairs(module.ProfessionEntries(role.professions)) do
-            skills[#skills + 1] = ("%s %d/%d"):format(skill.name, skill.rank, skill.maximum)
+        local skills = ProfessionLabels(role.professions)
+        local secondaryText = table.concat(ProfessionLabels(role.secondarySkills), "、")
+        if secondaryText == "" then
+            secondaryText = role.secondarySkills == "" and "未学习" or "未采集"
         end
         rows[#rows + 1] = {
             role=role, online=isOnline,
@@ -310,7 +320,7 @@ local function OverviewRows(rows)
             secondValues={[2]=xpPercent, [3]=restedPercent, [5]=skills[2]},
             detail={["等级"]=role.level, ["当前经验"]=xp and (xp .. " " .. xpPercent),
                 ["双倍经验"]=rested and (rested .. " " .. restedPercent), ["金币"]=Amount(role.money),
-                ["专业"]=table.concat(skills, "、"), ["专业CD"]=cooldownText,
+                ["专业"]=table.concat(skills, "、"), ["生活专业"]=secondaryText, ["专业CD"]=cooldownText,
                 ["所处位置"]=role.location, ["炉石绑定位置"]=role.bindLocation},
         }
     end
