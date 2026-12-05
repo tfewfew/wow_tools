@@ -724,7 +724,7 @@ if flavor == "forerver" then
         prr.Dataflows = prrDataflows
         local crafting = assert(bestiary.ReferenceItem(raptor.item).drops[craftingID],
             "Bestiary did not use PRR's created-item index")
-        assert(crafting.kind == "Crafting" and crafting.source == "PRR"
+        assert(crafting.kind == "Crafting" and crafting.source == "PRR" and crafting.spellID == raptor.spellID
             and crafting.name == prr.GameData.SpellName(raptor.spellID)
             and crafting.details == prr.GameData.ProfessionName(raptor.profession)
             and not bestiary.ReferenceItem(raptor.recipeItem).drops[craftingID],
@@ -759,7 +759,21 @@ if flavor == "forerver" then
             and craftingRow.entry.id == craftingID and craftingRow.location:GetText() == crafting.details
             and craftingRow.detail:GetText() == (expectedLanguage == "zh" and "制造业" or "Crafting"),
             "Bestiary primary tooltip did not bind the crafted item and its profession source row")
-        detail:Hide()
+        local itemWindow = prr.Components.ItemWindow
+        local showCraftingRecipe = assert(itemWindow.ShowCraftingRecipe, "PRR crafting navigation entry point is missing")
+        local openedItem, openedSpell
+        itemWindow.ShowCraftingRecipe = function(itemID, spellID)
+            openedItem, openedSpell = itemID, spellID
+        end
+        local clickCrafting = assert(craftingRow:GetScript("OnClick"))
+        clickCrafting(craftingRow, "RightButton")
+        assert(not openedItem and detail:IsShown(), "Bestiary sent a right click to PRR")
+        clickCrafting(craftingRow, "LeftButton")
+        itemWindow.ShowCraftingRecipe = showCraftingRecipe
+        assert(openedItem == raptor.item and openedSpell == raptor.spellID and not detail:IsShown(),
+            "Bestiary crafting source did not hand off the crafted item and spell to PRR")
+        bestiaryItemPostCall(GameTooltip, produced)
+        assert(not detail:IsShown(), "The same Alt press reopened Bestiary after the PRR handoff")
         GameTooltip.primaryInfo = nil
         IsAltKeyDown, C_Container.GetContainerItemID = originalAlt, originalContainerID
         local savedScale = bestiary.db.bestiary.scale

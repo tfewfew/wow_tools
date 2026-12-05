@@ -329,6 +329,22 @@ function RecipeList.Create(parent, options)
         self:Render()
     end
 
+    function list:RevealCraftingRecipe(spellID)
+        local recipe = RecipeIndex.Get(spellID)
+        if not recipe or recipe.item ~= self.query.itemID then return end
+        local key = "crafted:" .. (recipe.profession or 0)
+        if filteredCollapsed[key] then
+            filteredCollapsed[key] = nil
+            self:Show(self.query, true)
+        end
+        for _, entry in ipairs(self.entries) do
+            if entry.recipe == recipe then
+                self:ScrollTo(entry.y)
+                return
+            end
+        end
+    end
+
     -- query: { itemID, search }; keepPosition -- the same query redrawn.
     function list:Show(query, keepPosition)
         local isNewFilter = query.itemID ~= self.query.itemID or query.search ~= self.query.search

@@ -323,6 +323,7 @@ function Addon.ReferenceItem(item)
             if not recipe.ignored and not recipe.isUnavailable then
                 drops['crafting:' .. recipe.spellID] = {
                     kind = 'Crafting',
+                    spellID = recipe.spellID,
                     name = prr.GameData.SpellName(recipe.spellID) or recipe.name or name or (T('Item ') .. item),
                     details = recipe.profession and prr.GameData.ProfessionName(recipe.profession) or T('Profession unknown'),
                     source = 'PRR',

@@ -7,6 +7,7 @@ local chinese = {
     ["Forever + Classic"] = "无限服与经典旧世参考",
     ["Forever sources + Classic fallback rates\nClassic % unverified for Forever; ? unknown"] = "无限服来源与经典旧世参考掉率\n经典掉率尚待无限服验证，? 为未知",
     ["Click to view item sources"] = "点击查看物品来源",
+    ["Click to view recipe in PRR"] = "左键点击在 PRR 中查看配方",
     ["No matching tracked monsters."] = "未找到匹配的追踪怪物。",
     ["Clear"] = "清除",
     ["Clear search and Tracker filter"] = "清除搜索和追踪筛选",
