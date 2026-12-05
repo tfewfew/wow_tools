@@ -153,7 +153,7 @@ function Addon.MonsterZones(npcID)
     return #zones > 0 and table.concat(zones, ', ') or T('Zone unavailable')
 end
 
--- Reverse lookup: item to monster, skinning, vendor and quest sources
+-- Reverse lookup: item to monster, skinning, vendor, quest and crafting sources
 function Addon.ReferenceItem(item)
     if not itemDropCache[item] then
         local drops, lootCache, memo = {}, {}, {}
@@ -313,6 +313,21 @@ function Addon.ReferenceItem(item)
         if drop.kind == 'Skinning' then
             drop.minLevel = get('Npc', id, 'minLevel') or drop.minLevel
             drop.maxLevel = get('Npc', id, 'maxLevel') or drop.maxLevel
+        end
+    end
+    -- Read the live PRR index so scans and recipe fixes are reflected on the next lookup.
+    local prr = WoWTools.prr
+    local recipeIndex = prr and prr.Dataflows and prr.Dataflows.RecipeIndex
+    if recipeIndex then
+        for _, recipe in ipairs(recipeIndex.CraftedBy(item) or {}) do
+            if not recipe.ignored and not recipe.isUnavailable then
+                drops['crafting:' .. recipe.spellID] = {
+                    kind = 'Crafting',
+                    name = prr.GameData.SpellName(recipe.spellID) or recipe.name or name or (T('Item ') .. item),
+                    details = recipe.profession and prr.GameData.ProfessionName(recipe.profession) or T('Profession unknown'),
+                    source = 'PRR',
+                }
+            end
         end
     end
     return {

@@ -5,7 +5,7 @@ WoWTools.thirdPartyCatalog = {
     forever_faces = { name = "Forever 3D Portraits", version = "1.0.11", updatedAt = "2026-12-01" },
     better_vendor_ui = { name = "Better Vendor UI", version = "1.3.4", updatedAt = "2026-11-27" },
     pet_xp_bar = { name = "PetXPBarPlus", version = "1.4.0", updatedAt = "2026-12-04" },
-    raynna_bestiary = { name = "Raynna's Bestiary", version = "2.4.8", updatedAt = "2026-11-27" },
+    raynna_bestiary = { name = "Raynna's Bestiary", version = "2.4.8", updatedAt = "2026-12-05" },
     prr = { name = "PRR", version = "1.8.0", updatedAt = "2026-12-01" },
     lueur = { name = "Lueur", version = "2.0.0", updatedAt = "2026-12-01" },
 }
