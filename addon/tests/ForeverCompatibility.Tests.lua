@@ -1299,11 +1299,15 @@ do
     assert(settings.selectedCategory == "utilities" and settings.tabs.macro_generator:GetParent() == settingsCanvas,
         "Macro generator settings category binding failed")
     local page = settings.pages.macro_generator.frame
-    local tab, drop = page:GetChildren()
-    assert(tab.template == "MinimalTabTemplate" and tab.point[1] == "TOPLEFT"
-        and tab.Text:GetText() == "指向宏" and tab.selectionGroup,
-        "Mouseover macro page must use the horizontal native tab")
+    local drop, open, third = page:GetChildren()
+    assert(not third and drop:GetText() == "拖放生成指向宏" and open:GetText() == "打开宏面板",
+        "Macro generator must show the drop area and the native macro shortcut directly")
     local receive = assert(drop:GetScript("OnReceiveDrag"), "Spell drop handler is missing")
+    local showMacroFrame, opened = ShowMacroFrame, false
+    function ShowMacroFrame() opened = true end
+    assert(open:GetScript("OnClick"), "Macro panel shortcut is missing")(open)
+    ShowMacroFrame = showMacroFrame
+    assert(opened, "Macro panel shortcut must open the native window")
 
     local accountLimit = 120
     local savedConstants, savedSpellBook = Constants, C_SpellBook
