@@ -1,0 +1,69 @@
+diff --git a/GatherLite/scripts/main.lua b/GatherLite/scripts/main.lua
+index b585582..f5e0d2d 100644
+--- a/GatherLite/scripts/main.lua
++++ b/GatherLite/scripts/main.lua
+@@ -11,7 +11,7 @@ local minimapIcon = LibStub("LibDataBroker-1.1"):NewDataObject("GatherLiteMinima
+     OnClick = function(_, button)
+         if button == "LeftButton" then
+             -- Button drawers can hide the launcher before the menu receives the click.
+-            GatherLite:OpenTrackingMenu(UIParent, "minimap")
++            GatherLite:OpenTrackingMenu(UIParent, "worldmap", true)
+         elseif button == "RightButton" then
+             if not GatherLite:IsGamepadUI() then Menu.GetManager():CloseMenus() end
+             GatherLite:ShowSettings()
+diff --git a/GatherLite/scripts/methods.lua b/GatherLite/scripts/methods.lua
+index d75cb34..9b7369c 100644
+--- a/GatherLite/scripts/methods.lua
++++ b/GatherLite/scripts/methods.lua
+@@ -1228,7 +1228,7 @@ function GatherLite:IsGamepadUI()
+     return InputUtil ~= nil and InputUtil.IsGamepadUIEnabled ~= nil and InputUtil.IsGamepadUIEnabled() == true
+ end
+ 
+-function GatherLite:OpenTrackingMenu(owner, target)
++function GatherLite:OpenTrackingMenu(owner, target, includeMinimap)
+     if GatherLite:IsGamepadUI() then
+         -- A Blizzard menu opened from this addon's click handler registers its
+         -- controller bindings from addon code. Closing it later makes Blizzard's
+@@ -1240,21 +1240,31 @@ function GatherLite:OpenTrackingMenu(owner, target)
+         return
+     end
+     return MenuUtil.CreateContextMenu(owner, function(_, root)
+-        root:CreateTitle(_GatherLite.name)
+-        local function isSelected(nodeType)
+-            return GatherLite:GetNodeTracking(target, nodeType)
+-        end
+-        local function toggle(nodeType)
+-            GatherLite:SetNodeTracking(target, nodeType, not isSelected(nodeType))
++        local title = target == "minimap" and "settings.minimap" or "settings.map"
++        root:CreateTitle(GatherLite:translate(title))
++
++        local function addTrackingOptions(menu, map)
++            local function isSelected(nodeType)
++                return GatherLite:GetNodeTracking(map, nodeType)
++            end
++            local function toggle(nodeType)
++                GatherLite:SetNodeTracking(map, nodeType, not isSelected(nodeType))
++            end
++            menu:CreateCheckbox(GatherLite:translate("mining"), isSelected, toggle, "mining")
++            menu:CreateCheckbox(GatherLite:translate("herbalism"), isSelected, toggle, "herbalism")
++            menu:CreateCheckbox(GatherLite:translate("containers"), isSelected, toggle, "containers")
++            menu:CreateCheckbox(GatherLite:translate("fish"), isSelected, toggle, "fishing")
+         end
+-        root:CreateCheckbox(GatherLite:translate("mining"), isSelected, toggle, "mining")
+-        root:CreateCheckbox(GatherLite:translate("herbalism"), isSelected, toggle, "herbalism")
+-        root:CreateCheckbox(GatherLite:translate("containers"), isSelected, toggle, "containers")
+-        root:CreateCheckbox(GatherLite:translate("fish"), isSelected, toggle, "fishing")
++
++        addTrackingOptions(root, target)
+         if target == "worldmap" then
+             root:CreateDivider()
++            if includeMinimap then
++                local minimap = root:CreateButton(GatherLite:translate("settings.minimap"))
++                addTrackingOptions(minimap, "minimap")
++            end
+             root:CreateButton(GatherLite:translate("window.action.open_settings"), function()
+-                if _GatherLite.Window then _GatherLite.Window:ShowSettings() end
++                if _GatherLite.Window then _GatherLite.Window:ShowSettings(target) end
+             end)
+         end
+     end)
