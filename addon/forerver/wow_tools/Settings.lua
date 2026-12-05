@@ -7,6 +7,7 @@ local categories = {
     { key="game_settings", label="游戏设置" },
     { key="third_party", label="三方插件" },
     { key="information", label="信息展示" },
+    { key="utilities", label="便利工具" },
 }
 local groups = {
     { key="wowDetector", label="钓鱼检测", category="game_assist" },
@@ -19,6 +20,7 @@ local groups = {
     { key="sound_control", label="声音控制", category="game_settings" },
     { key="pet_skills", label="宠物技能", category="information" },
     { key="character_info", label="角色数据", category="information" },
+    { key="macro_generator", label="宏生成", category="utilities" },
     { key="third_party", label="插件列表", category="third_party" },
     { key="bigfoot_channel", category="third_party", app="WoWToolsBigFootChannel" },
     { key="ls_toasts", category="third_party", app="ls_Toasts" },

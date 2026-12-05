@@ -2,7 +2,7 @@
 ## Title: wow_tools (Titan)
 ## Notes-zhCN: 时光服工具合集：钓鱼检测、战斗检测、自动抓宠、自动购物、声音控制、大脚频道聊天增强、拾取与金币提示、商人增强、宠物经验、内部画面设置与商店一键卖鱼。
 ## Author: Ray
-## Version: 2.1.164
+## Version: 2.1.165
 ## X-WoWTools-Flavor: titan
 ## SavedVariables: wowDetectorDB, fightDetectorDB, wowToolsCharacterInfoDB
 
@@ -70,4 +70,5 @@ fight_detector\Range.lua
 fight_detector\fight_detector.lua
 inner_graphic_config\Core.lua
 Core.lua
+MacroGenerator.lua
 Settings.lua
