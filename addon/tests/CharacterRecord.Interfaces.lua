@@ -236,17 +236,23 @@ if flavor == "forerver" then
             return {activeEntry={entryID=136844, rank=1}, entryIDsWithCommittedRanks=committed}
         end,
     }
-    env.C_SpellBook = { IsSpellKnownOrInSpellBook = function() return true end }
+    local spellKnown = false
+    env.C_SpellBook = {
+        IsSpellKnown = function(id) assert(id == studyID); return spellKnown end,
+        IsSpellKnownOrInSpellBook = function() return true end,
+    }
 
     local unlearned = {}
     collectors.studyCooldown(unlearned)
     assert(not unlearned.cooldowns and reads == 0, "An uncommitted talent must not read or record a cooldown")
 
     committed = {136843}
-    local legacy = {cooldowns={[studyID]={expires=env.time()-1}}}
+    local oldExpiry = env.time() - 1
+    local legacy = {cooldowns={[studyID]={expires=oldExpiry}}}
     assert(not character.CanDisplayCooldown(studyID, legacy.cooldowns[studyID]))
     collectors.studyCooldown(legacy)
-    assert(not legacy.cooldowns[studyID] and reads == 0, "A different committed entry must clear the stale study cooldown")
+    assert(legacy.cooldowns[studyID].learned == false and reads == 0,
+        "A different committed entry must leave the old cooldown hidden without reading a new timer")
 
     committed = {136844}
     local active = {}
@@ -254,10 +260,18 @@ if flavor == "forerver" then
     assert(active.cooldowns[studyID].expires == env.time() + seconds and character.CanDisplayCooldown(studyID, active.cooldowns[studyID]))
 
     seconds = 0
-    local ready = {cooldowns={[studyID]={expires=env.time()-1}}}
+    local ready = {}
     collectors.studyCooldown(ready)
     assert(ready.cooldowns[studyID].expires == 0 and character.CanDisplayCooldown(studyID, ready.cooldowns[studyID]),
-        "An available talent must not inherit an unverified expiration")
+        "A new available talent must record zero remaining seconds")
+
+    committed = {}
+    spellKnown = true
+    collectors.studyCooldown(legacy)
+    assert(legacy.cooldowns[studyID].expires == oldExpiry and character.CanDisplayCooldown(studyID, legacy.cooldowns[studyID]),
+        "An exactly known spell must restore the saved expiry while the trait entry is unavailable")
+    spellKnown = false
+    committed = {136844}
 
     env.C_ActionBar = {
         FindSpellActionButtons = function(id)
@@ -278,6 +292,7 @@ if flavor == "forerver" then
     assert(action.cooldowns[studyID].expires == env.time() + 620, "Unavailable trait data must preserve a confirmed record")
     committed = {}
     collectors.studyCooldown(action)
-    assert(not action.cooldowns[studyID], "A confirmed talent reset must remove its cooldown")
-    print("PASS: forerver Dedicated Study committed entry, legacy cooldown filtering, spell duration and action slot interfaces.")
+    assert(action.cooldowns[studyID].learned == false and action.cooldowns[studyID].expires == env.time() + 620,
+        "A confirmed talent reset must hide the cooldown and preserve its cached expiry")
+    print("PASS: forerver Dedicated Study trait and spellbook proof, saved expiry, spell duration and action slot interfaces.")
 end
