@@ -16,17 +16,31 @@ diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
  -- wheel: zoom about the point under the cursor (zooming in never takes it out: deep over a cave,
  -- with the cursor moved off it)
  local function ZoomAtCursor(factor)
-@@ -861,7 +869,8 @@
+@@ -861,7 +869,22 @@
  
  -- the view for Close.lua (minimap, grain, caves): centre, half extents (normalized), zoom
  -- (Blizzard reports a pan several times a frame: the work is done once, on the next frame)
 -local live                      -- { u, v, zoom, width, height }: the view on screen, and the view's size then
 +local live                      -- { u, v, zoom, width, height, mapID = id }: the drawn view and its host
-+local reopenTimer
++local reopen = {}
++function reopen.Cancel()
++	if reopen.timer then reopen.timer:Cancel() reopen.timer = nil end
++	if reopen.untilTime then ns.UnregisterEvent(reopen, "GLOBAL_MOUSE_DOWN") end
++	reopen.untilTime = nil
++end
++
++function reopen.TakingInput()
++	if reopen.untilTime then reopen.Cancel() end
++end
++
++function reopen.Restoring()
++	return reopen.untilTime and GetTime() <= reopen.untilTime
++end
++
  local viewFrame = CreateFrame("Frame")
  viewFrame:Hide()
  viewFrame:SetScript("OnUpdate", Ours("view update", function(self)
-@@ -874,6 +883,7 @@
+@@ -874,6 +897,7 @@
  	local u, v, zoom = View()
  	live = live or {}                             -- (kept: the view updates every frame of a pan)
  	live[1], live[2], live[3], live[4], live[5] = u, v, zoom, sc:GetWidth(), sc:GetHeight()
@@ -34,7 +48,7 @@ diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
  	local pu, pv = PerPx(zoom)
  	local g, t0 = Before(), Clock()
  	S.SetView(u, v, sc:GetWidth() / 2 * pu, sc:GetHeight() / 2 * pv, zoom * DetailK(), zoom / (ns.ClientMaps and ns.ClientMaps.zoom or 1))
-@@ -892,6 +902,44 @@
+@@ -892,6 +916,61 @@
  	After("zoom", g)
  	Clocked("OpenMap's zoom update", t0)
  	ApplyView()
@@ -42,13 +56,10 @@ diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
 +
 +function mod:OnMapHidden()
 +	anim = nil
-+	if reopenTimer then
-+		-- Closing before restoration leaves the last saved view available for the next opening.
-+		reopenTimer:Cancel()
-+		reopenTimer = nil
-+		return
-+	end
-+	if not active or not mod.RememberView then return end
++	local pending = reopen.timer
++	reopen.Cancel()
++	-- Closing before restoration leaves the last saved view available for the next opening.
++	if pending or not active or not mod.RememberView then return end
 +	-- The scroll container can already have cleared its current scale and scroll on hide.
 +	if own.on then
 +		mod.RememberView(View())
@@ -57,38 +68,63 @@ diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
 +	end
 +end
 +
-+function mod:OnMapShown()
-+	-- ResetView handles the first map. Reapply the saved view if the client switches maps while opening.
-+	if not mod.SavedView or not mod.SavedView(nil, true) then return end
-+	if reopenTimer then reopenTimer:Cancel() end
-+	reopenTimer = C_Timer.NewTimer(0, function()
-+		reopenTimer = nil
++function reopen.Queue()
++	if reopen.timer then return end
++	reopen.timer = C_Timer.NewTimer(0, function()
++		reopen.timer = nil
 +		if not active or not map:IsShown() or anim then return end
 +		local details = QuestMapFrame and QuestMapFrame.DetailsFrame
 +		if details and details:IsShown() then return end
-+		local u, v, zoom, keepZoom = mod.SavedView(map:GetMapID(), true)
++		-- An ordinary toggle has no requested map. Its host can change while the map opens.
++		local mapID
++		if not reopen.untilTime then mapID = map:GetMapID() end
++		local u, v, zoom, keepZoom = mod.SavedView(mapID, true)
 +		if not u then return end
 +		zoom = LimitRestoredZoom(u, v, zoom, keepZoom)
 +		local nu, nv, nz = View()
 +		if nu and math.abs(nu - u) < 1e-4 and math.abs(nv - v) < 1e-4 and math.abs(nz - zoom) < 1e-3 then return end
-+		-- The early opening frame may have drawn a temporary view. Save the next view drawn after restoration.
++		-- Save the next view drawn after restoration.
 +		live = nil
 +		ShowWorld(u, v, zoom)
 +		userMoved = true
 +	end)
++end
++
++function mod:OnMapShown()
++	if mod.SavedView and mod.SavedView(nil, true) then reopen.Queue() end
++end
++
++function mod:OnMapToggled()
++	-- The secure post-hook runs after the map's OnShow, whose timer identifies a new opening.
++	if not reopen.timer or reopen.untilTime or not map:IsShown() or mod.GetReopenView() ~= "zoom" then return end
++	reopen.untilTime = GetTime() + SWITCH_AFTER
++	ns.RegisterEvent(reopen, "GLOBAL_MOUSE_DOWN", reopen.TakingInput)
++end
++
++function mod:OnMapTargeted(mapID)
++	if mapID then reopen.TakingInput() end
++end
++
++function mod:OnReopenQuestDetailsClosed()
++	if reopen.Restoring() then reopen.Queue() end
  end
  
  -- a map is about to show: decide whether it's stitched, then lay the art out for it
-@@ -1088,7 +1136,7 @@
+@@ -1087,8 +1166,12 @@
+ local function ResetView(self)
  	userMoved = false
  	anim = nil
++	if reopen.Restoring() then
++		-- Another host can reset the zoom after the first saved view has been drawn.
++		reopen.Queue()
++	end
  	if live and map:IsShown() then beforeReset = { live[1], live[2], live[3], at = GetTime() } end
 -	local u, v, zoom
 +	local u, v, zoom, keepZoom
  	if resize and map:IsShown() then
  		-- (the drag's view, noted as it began: this runs after the game's reset, a hook, and the view now is its
  		-- whole map's. At the same scale: the zoom for it in the window's new size)
-@@ -1097,14 +1145,17 @@
+@@ -1097,14 +1180,17 @@
  		-- (a fight just over: the view it ended on, whatever the game resets as it lays its map out again then:
  		-- its quest log's update held over the fight, the window laid out again ... the map went out as it ended)
  		u, v, zoom = afterFight[1], afterFight[2], afterFight[3]
@@ -109,6 +145,25 @@ diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
  		local nu, nv, nz = View()
  		if resize or not (nu and math.abs(nu - u) < 1e-4 and math.abs(nv - v) < 1e-4 and math.abs(nz - zoom) < 1e-3) then
  			ShowWorld(u, v, zoom)
+@@ -1249,6 +1335,7 @@
+ -- wheel: a step, about the point under the cursor
+ local function OnMouseWheel(_, delta)
+ 	if not active then return end
++	reopen.TakingInput()
+ 	ZoomAtCursor(delta > 0 and ZOOM_STEP or 1 / ZOOM_STEP)
+ end
+ 
+@@ -1539,6 +1626,10 @@
+ 	hooksecurefunc(sc, "CreateZoomLevels", Ours("zoom levels", OnCreateZoomLevels))
+ 	-- (hooked after Blizzard's, never in its place: Blizzard's code calling OpenMap's taints what it does next,
+ 	-- the quest log's protected calls included, #345. Its reset done, ours puts the view where it should be)
++	if map.HandleUserActionToggleSelf then hooksecurefunc(map, "HandleUserActionToggleSelf", mod.OnMapToggled) end
++	if map.HandleUserActionOpenSelf then hooksecurefunc(map, "HandleUserActionOpenSelf", mod.OnMapTargeted) end
++	if map.HandleUserActionOpenQuestLog then hooksecurefunc(map, "HandleUserActionOpenQuestLog", mod.OnMapTargeted) end
++	if QuestMapFrame_CloseQuestDetails then hooksecurefunc("QuestMapFrame_CloseQuestDetails", mod.OnReopenQuestDetailsClosed) end
+ 	local ourReset = Ours("reset zoom", ResetView)
+ 	hooksecurefunc(sc, "ResetZoom", function(self)
+ 		if not active or switching then return end
 diff --git a/OpenMap/Map/Nav.lua b/OpenMap/Map/Nav.lua
 --- a/OpenMap/Map/Nav.lua
 +++ b/OpenMap/Map/Nav.lua

@@ -171,8 +171,9 @@
       },
       {
         "id": "remember-reopen-zoom",
-        "description": "快速重开及同一地图重新布局时保留已绘制的视图，恢复主城额外缩放。",
+        "description": "重开及地图重新布局时保留缩放，普通开图时在底层地图切换后重新恢复视图。",
         "variants": [
+          "remember-reopen-zoom/0.8.15-cn-after-city-zoom-fix/manifest.json",
           "remember-reopen-zoom/0.8.15-cn-city-zoom/manifest.json",
           "remember-reopen-zoom/0.8.15-cn-after-reopen-fix-city-zoom/manifest.json",
           "remember-reopen-zoom/0.8.15-cn-after-map-refresh-fix/manifest.json",
