@@ -476,6 +476,16 @@ function Addon.BuildBestiary()
                         if npcID or source.objectID then
                             showSourceOnMap(npcID, source.objectID, source.name, nil)
                         end
+                    elseif source.kind == 'Crafting' then
+                        local prr = WoWTools.prr
+                        local itemWindow = prr and prr.Components and prr.Components.ItemWindow
+                        if itemWindow then
+                            local craftedItemID = selectedSubject.itemID
+                            hideRowTooltip()
+                            bestiaryFrame:Hide()
+                            itemLockedForAlt = IsAltKeyDown()
+                            itemWindow.ShowCraftingRecipe(craftedItemID, source.spellID)
+                        end
                     elseif source.itemID then
                         hideRowTooltip()
                         Addon.ShowBestiary(Addon.ReferenceItem(source.itemID), false, true)
@@ -505,7 +515,9 @@ function Addon.BuildBestiary()
                             0.8,
                             true
                         )
-                        if #Addon.SourceLocations(sourceNPC(self.entry), self.entry.drop.objectID) > 0 then
+                        if self.entry.drop.kind == 'Crafting' then
+                            GameTooltip:AddLine(T('Click to view recipe in PRR'), 0.4, 0.9, 0.6, true)
+                        elseif #Addon.SourceLocations(sourceNPC(self.entry), self.entry.drop.objectID) > 0 then
                             GameTooltip:AddLine(T('Right-click to show on map'), 0.4, 0.9, 0.6, true)
                         end
                         GameTooltip:AddLine(

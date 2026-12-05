@@ -427,6 +427,15 @@ local function SetSearchText(text)
     searchText = text
 end
 
+function ItemWindow.ShowCraftingRecipe(itemID, spellID)
+    if frame then
+        frame.search:ClearFocus()
+        SetSearchText("")
+    end
+    ItemWindow.SetItem(itemID)
+    frame.list:RevealCraftingRecipe(spellID)
+end
+
 -- Empty slot and search: every recipe.
 function ItemWindow.ClearSearch()
     if not frame then return end
