@@ -1,0 +1,20 @@
+diff --git a/GatherLite/scripts/compat.lua b/GatherLite/scripts/compat.lua
+--- a/GatherLite/scripts/compat.lua
++++ b/GatherLite/scripts/compat.lua
+@@ -29,6 +29,16 @@
+     end
+     name = name:lower()
+ 
++    -- Gathering labels can differ from the localized names of the skills.
++    local skillLineID
++    if name == GatherLite:translate("mining"):lower() then
++        skillLineID = 186
++    elseif name == GatherLite:translate("herbalism"):lower() then
++        skillLineID = 182
++    end
++    local rank = API.GetProfessionLevelByID(skillLineID)
++    if rank ~= nil then return rank end
++
+     if C_SkillInfo and C_SkillInfo.GetNumSkillLines and C_SkillInfo.GetSkillLineInfo then
+         -- Lookup by ID also works when the profession header is collapsed.
+         if C_SkillInfo.GetSkillLineInfoByID then

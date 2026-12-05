@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "plugin": "GatherLite",
+  "id": "tooltip-profession-rank",
+  "version": "8.5.0",
+  "patch": "fix.patch",
+  "patchSha256": "2da6f40a54d169abcc8f5d756f43598f76aa5348d4ffaaf1643800a98d107288",
+  "files": [
+    {
+      "path": "GatherLite/scripts/compat.lua",
+      "originalSha256": "8a4f7ca84c9c498eb3522db11cc6e5e8f67ac4a05f395bf069a6577a0ba92a12",
+      "patchedSha256": "4de49147abc3572093c519e0894303b0ab6c52ca59e874c129c1b5080af53c29"
+    }
+  ],
+  "loadOrder": [
+    "scripts/embeds.xml"
+  ]
+}

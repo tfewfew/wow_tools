@@ -257,6 +257,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "tooltip-profession-rank",
+        "description": "矿脉和草药提示按原生采矿或草药学技能 ID 读取熟练度，避免把采集分类的译名当作专业名称而误标红。",
+        "variants": [
+          "tooltip-profession-rank/8.5.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "RareScanner": [
