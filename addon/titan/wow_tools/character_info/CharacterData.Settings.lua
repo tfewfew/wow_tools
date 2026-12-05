@@ -603,19 +603,18 @@ function module.BuildCharacterView(host)
         for index, cell in ipairs(row.cells) do
             local column = columns[index]
             local character = index == 1 and columns == overviewColumns and item and item.role
+            local split = column ~= nil and columns == overviewColumns and item and item.secondValues
+                and item.secondValues[index] ~= nil
+            local second = row.secondCells[index]
             cell:SetShown(column ~= nil and not character)
+            if second then second:SetShown(split == true) end
             if column then
                 local inset = item and item.icon and index == 1 and 23 or 4
                 local size = width * column[2] / 100
                 local cellWidth = math.max(1, size - inset - 4)
-                local split = columns == overviewColumns and item and item.secondValues and item.secondValues[index] ~= nil
-                local second = row.secondCells[index]
                 cell:SetPoint("LEFT", row, "LEFT", offset + inset, split and 9 or 0)
                 cell:SetWidth(cellWidth)
-                if second then
-                    second:SetWidth(cellWidth)
-                    second:SetShown(split == true)
-                end
+                if second then second:SetWidth(cellWidth) end
                 if character and row.overviewCharacter then
                     row.overviewCharacter:SetWidth(size)
                     row.overviewCharacter.characterText:SetWidth(cellWidth)
