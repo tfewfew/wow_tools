@@ -535,38 +535,47 @@ local function DedicatedStudyLearned()
     local configID = Number(Safe(traits and traits.GetConfigIDByTreeID, 1187))
     local node = configID and configID > 0 and Safe(traits.GetNodeInfo, configID, dedicatedStudyNode)
     local entries = type(node) == "table" and node.entryIDsWithCommittedRanks
-    if not Plain(entries) or type(entries) ~= "table" then return end
-    for _, entryID in ipairs(entries) do
-        if not Plain(entryID) then return end
-        if entryID == dedicatedStudyEntry then return true end
+    local learned
+    if Plain(entries) and type(entries) == "table" then
+        learned = false
+        for _, entryID in ipairs(entries) do
+            if not Plain(entryID) then
+                learned = nil
+            elseif entryID == dedicatedStudyEntry then
+                return true
+            end
+        end
     end
-    return false
+    -- Check the exact player spell when the Legacy tree has not reported the committed entry.
+    if Safe(C_SpellBook and C_SpellBook.IsSpellKnown, dedicatedStudySpellID) == true then return true end
+    return learned
 end
 
 local function SaveDedicatedStudyCooldown(record, remaining)
     local id = dedicatedStudySpellID
-    record.cooldowns = record.cooldowns or {}
-    local cooldowns = record.cooldowns
-    local existing = cooldowns[id]
-    if existing and existing.learned ~= true then
-        -- Legacy entries could have picked up a cooldown without the talent.
-        cooldowns[id] = nil
-    end
     SaveCooldown(record, id, dedicatedStudyName, remaining, "传承")
-    if not cooldowns[id] then
-        cooldowns[id] = {name=dedicatedStudyName, profession="传承"}
+    record.cooldowns = record.cooldowns or {}
+    local cooldown = record.cooldowns[id]
+    if not cooldown then
+        cooldown = {name=dedicatedStudyName, profession="传承"}
+        record.cooldowns[id] = cooldown
+    end
+    if cooldown.learned ~= true then
+        cooldown.learned = true
         changed = true
     end
-    cooldowns[id].learned = true
 end
 
 function collect.studyCooldown(record)
     local learned = DedicatedStudyLearned()
     if learned then
         SaveDedicatedStudyCooldown(record, DedicatedStudyRemaining())
-    elseif learned == false and record.cooldowns and record.cooldowns[dedicatedStudySpellID] then
-        record.cooldowns[dedicatedStudySpellID] = nil
-        changed = true
+    elseif learned == false then
+        local cooldown = record.cooldowns and record.cooldowns[dedicatedStudySpellID]
+        if cooldown and cooldown.learned ~= false then
+            cooldown.learned = false
+            changed = true
+        end
     end
 end
 
@@ -818,6 +827,7 @@ local handlers = {
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
     PLAYER_REGEN_ENABLED = function() Queue("studyCooldown") end,
+    SPELLS_CHANGED = function() Queue("studyCooldown") end,
     SPELL_UPDATE_COOLDOWN = function(_, id, baseId, category)
         if (Plain(id) and (id == nil or id == dedicatedStudySpellID))
             or (Plain(baseId) and baseId == dedicatedStudySpellID)
