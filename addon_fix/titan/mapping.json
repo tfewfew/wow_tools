@@ -41,9 +41,7 @@
       {
         "id": "titan-loot-roll-api",
         "description": "限定新版拾取骰子枚举的读取范围，恢复时光服背包和地图的登录初始化。",
-        "variants": [
-          "titan-loot-roll-api/11.409/manifest.json"
-        ],
+        "variants": [],
         "skipFromVersion": "11.412",
         "fixedEvidence": [
           {
