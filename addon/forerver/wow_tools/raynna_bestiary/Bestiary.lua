@@ -142,6 +142,10 @@ local function refreshWindow()
                     return aVendor
                 end
             end
+            local aCrafting, bCrafting = a.drop.kind == 'Crafting', b.drop.kind == 'Crafting'
+            if aCrafting ~= bCrafting then
+                return aCrafting
+            end
             if (a.drop.rate or -1) ~= (b.drop.rate or -1) then
                 return (a.drop.rate or -1) > (b.drop.rate or -1)
             end

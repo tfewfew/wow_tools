@@ -715,6 +715,20 @@ if flavor == "forerver" then
         local raptor = prr.Dataflows.RecipeIndex.Get(1250153)
         assert(raptor.item == 250076 and raptor.recipeItem == 250184,
             "PRR Raptor Rouladen output and recipe IDs changed")
+        local craftingID = "crafting:" .. raptor.spellID
+        local prrDataflows = prr.Dataflows
+        prr.Dataflows = nil -- PRR bootstrap is present even when its runtime sources are disabled.
+        assert(not bestiary.ReferenceItem(raptor.item).drops[craftingID]
+            and bestiary.ReferenceItem(raptor.recipeItem).drops[4357],
+            "Bestiary item sources must work with PRR disabled")
+        prr.Dataflows = prrDataflows
+        local crafting = assert(bestiary.ReferenceItem(raptor.item).drops[craftingID],
+            "Bestiary did not use PRR's created-item index")
+        assert(crafting.kind == "Crafting" and crafting.source == "PRR"
+            and crafting.name == prr.GameData.SpellName(raptor.spellID)
+            and crafting.details == prr.GameData.ProfessionName(raptor.profession)
+            and not bestiary.ReferenceItem(raptor.recipeItem).drops[craftingID],
+            "Bestiary crafting provenance, recipe name, profession or item identity binding failed")
         local originalAlt, originalContainerID = IsAltKeyDown, C_Container.GetContainerItemID
         function IsAltKeyDown() return true end
         function C_Container.GetContainerItemID(bag, slot)
@@ -740,8 +754,11 @@ if flavor == "forerver" then
         detail:Hide()
         GameTooltip.primaryInfo = {getterName = "GetItemByID", getterArgs = {raptor.item}, tooltipData = produced}
         bestiaryItemPostCall(GameTooltip, produced)
-        assert(detail:IsShown() and detail.name:GetText() == "物品" .. raptor.item,
-            "Bestiary source lookup changed the identity of the crafted food")
+        local craftingRow = detail.columns[1].rows[1]
+        assert(detail:IsShown() and detail.name:GetText() == "物品" .. raptor.item
+            and craftingRow.entry.id == craftingID and craftingRow.location:GetText() == crafting.details
+            and craftingRow.detail:GetText() == (expectedLanguage == "zh" and "制造业" or "Crafting"),
+            "Bestiary primary tooltip did not bind the crafted item and its profession source row")
         detail:Hide()
         GameTooltip.primaryInfo = nil
         IsAltKeyDown, C_Container.GetContainerItemID = originalAlt, originalContainerID
