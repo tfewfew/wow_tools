@@ -11,3 +11,5 @@
 `remember-reopen-zoom` 处理快速关闭和重开地图时丢失缩放。无限服 71139 的原生 `MapCanvasScrollControllerMixin:OnHide` 会清除当前缩放和滚动值。OpenMap 关闭时改为保存已绘制的视图，战斗中读取其独立视图。关闭时取消该次打开的延迟恢复，恢复过程中再次关闭沿用上次保存值。继续按原有重开选项和任务详情规则恢复视图。[无限服原生源码](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_MapCanvas/MapCanvas_ScrollContainerMixin.lua#L225)
 
 同一地图重新载入地图画面时，原生 `MapCanvasMixin:SetMapID` 会在画面资源 ID 变化后重新布局画布并重置缩放。OpenMap 的 `ResetView` 改为沿用该地图最后绘制的中心点和缩放。不同地图继续使用原有的切换逻辑。此项还提供从上一版缩放补丁直接升级的变体。[地图画面的刷新入口](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_MapCanvas/Blizzard_MapCanvas.lua#L59)
+
+2026-12-05 核对「以玩家为中心，保持缩放」的主城缩放。滚轮按指针位置允许主城的 1.5 倍缩放上限，重开和同图重新布局却按视图中心重新限幅，中心落在城市矩形外便会缩小。恢复原视图、同一玩家地图上重新居中及同图重新布局时，恢复入口共用当前设置的主城上限。跨区域重新居中沿用目的地限幅，任务详情继续走现有地图规则。v0.8.16 已吸收此前的快速重开和同图刷新修复，其恢复入口仍按中心限幅。[v0.8.16 源码](https://github.com/openmap-world/openmap/blob/fa2df50540b31a25c8b4e5ae632e3edc444b2932/OpenMap/Map/WorldMap.lua#L1107)

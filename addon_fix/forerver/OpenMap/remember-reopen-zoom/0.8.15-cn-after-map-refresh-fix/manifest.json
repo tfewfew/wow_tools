@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "plugin": "OpenMap",
+  "id": "remember-reopen-zoom",
+  "version": "v0.8.15",
+  "patch": "fix.patch",
+  "patchSha256": "85d2578947548a10bc1c01ff3a0075fa8f805e283d2346717af45638c4e546b9",
+  "files": [
+    {
+      "path": "OpenMap/Map/WorldMap.lua",
+      "originalSha256": "4f97aaa0ac3461e7cbc93807c392ba17b100061da809e7ee3b31f404c56c659f",
+      "patchedSha256": "b9649ce25dedd4f82a4a9e2555100a87fddd4ed06e8194565fc896f3275a5246"
+    },
+    {
+      "path": "OpenMap/Map/Nav.lua",
+      "originalSha256": "b8d607cf9f4b137b1e5ddbcd58ddd9303518175deedd36f281ae3ff802996d7c",
+      "patchedSha256": "4e9bb8a61e8674df0298f1d8fc02f4c71569364c09896a40b6a574614a783e37"
+    }
+  ],
+  "loadOrder": [
+    "NameCN.lua",
+    "Map/WorldMap.lua",
+    "Map/Nav.lua"
+  ]
+}
