@@ -1253,8 +1253,9 @@ local expectedCategories = {
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
     raynna_bestiary="third_party", prr="third_party", lueur="third_party",
     pet_skills="information", character_info="information",
+    macro_generator="utilities",
 }
-assert(#WoWTools.settings.categories == 4, "Wrong primary settings category count")
+assert(#WoWTools.settings.categories == 5, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
 local divider = assert(settingsCanvas.categoryDivider, "Missing primary navigation divider")
 assert(divider:GetParent() == settingsCanvas and divider.kind == "Texture" and divider:GetHeight() == 1,
@@ -1264,7 +1265,7 @@ assert(divider.point[1] == "TOPRIGHT" and divider.point[2] == settingsCanvas
     "Primary divider must stretch across the canvas below the tabs")
 assert(divider.color[1] == 0.4 and divider.color[2] == 0.4 and divider.color[3] == 0.4 and divider.color[4] == 1,
     "Primary divider color binding failed")
-for index, label in ipairs({"游戏辅助", "游戏设置", "三方插件", "信息展示"}) do
+for index, label in ipairs({"游戏辅助", "游戏设置", "三方插件", "信息展示", "便利工具"}) do
     local category = WoWTools.settings.categories[index]
     local tab = WoWTools.settings.categoryTabs[category.key]
     assert(category.label == label and tab.Text:GetText() == label and tab.Text.wordWrap == false,
@@ -1290,6 +1291,78 @@ for _, group in ipairs(WoWTools.settings.groups) do
             "Secondary tab anchor must use the left column")
         secondaryRow = secondaryRow + 1
     end
+end
+do
+    local settings = WoWTools.settings
+    local previous = settings.selected
+    settings.Select("macro_generator")
+    assert(settings.selectedCategory == "utilities" and settings.tabs.macro_generator:GetParent() == settingsCanvas,
+        "Macro generator settings category binding failed")
+    local page = settings.pages.macro_generator.frame
+    local tab, drop = page:GetChildren()
+    assert(tab.template == "MinimalTabTemplate" and tab.point[1] == "TOPLEFT"
+        and tab.Text:GetText() == "指向宏" and tab.selectionGroup,
+        "Mouseover macro page must use the horizontal native tab")
+    local receive = assert(drop:GetScript("OnReceiveDrag"), "Spell drop handler is missing")
+
+    local accountLimit = 120
+    local savedConstants, savedSpellBook = Constants, C_SpellBook
+    local savedBank = Enum.SpellBookSpellBank
+    local savedAccountLimit, savedCharacterLimit = MAX_ACCOUNT_MACROS, MAX_CHARACTER_MACROS
+    local savedBookType = BOOKTYPE_SPELL
+    local name, spellID, slot = "真言术：盾", 17, 12
+    local cursor, createdBody = "spell"
+    if flavor == "forerver" then
+        Constants = { MacroConsts = { MAX_ACCOUNT_MACROS = accountLimit, MAX_CHARACTER_MACROS = 30 } }
+        Enum.SpellBookSpellBank = { Player = 0, Pet = 1 }
+        C_SpellBook = { GetSpellBookItemName = function(index, bank)
+            assert(index == slot and bank == Enum.SpellBookSpellBank.Player, "Forever expects a numeric spell bank")
+            return name
+        end }
+    else
+        MAX_ACCOUNT_MACROS, MAX_CHARACTER_MACROS, BOOKTYPE_SPELL = accountLimit, 30, "spell"
+        function GetSpellInfo(id)
+            assert(id == spellID, "Titan expects a spell ID")
+            return name
+        end
+    end
+    function GetCursorInfo()
+        if cursor == "spell" then return cursor, slot, "spell", flavor == "titan" and spellID or nil end
+        return cursor
+    end
+    function GetNumMacros() return 0, createdBody and 1 or 0 end
+    function GetMacroInfo(index)
+        assert(index == accountLimit + 1, "Macro lookup must use the character macro index")
+        return name, 134400, createdBody
+    end
+    function GetMacroIndexByName(macroName)
+        assert(macroName == name, "Unexpected localized character macro name")
+        return 0
+    end
+    function CreateMacro(macroName, icon, body, perCharacter)
+        assert(not createdBody, "An identical character macro must be reused")
+        assert(macroName == name and icon == 134400 and perCharacter == true, "Invalid native CreateMacro signature")
+        assert(body == "#showtooltip\n/cast [@mouseover,exists][@target,exists][@focus,exists][@player,exists] " .. name,
+            "Unexpected macro target order")
+        createdBody = body
+        return accountLimit + 1
+    end
+    function ClearCursor() cursor = nil end
+    function PickupMacro(index)
+        assert(index == accountLimit + 1 and cursor == nil, "PickupMacro must receive the index on a cleared cursor")
+        cursor = "macro"
+    end
+    receive(drop)
+    assert(createdBody and cursor == "macro", "The native macro creation and pickup contract did not complete")
+    cursor = "spell"
+    receive(drop)
+    assert(cursor == "macro", "An identical character macro must also be picked up")
+
+    GetCursorInfo, GetNumMacros, GetMacroInfo, GetMacroIndexByName, CreateMacro, ClearCursor, PickupMacro = nil, nil, nil, nil, nil, nil, nil
+    Constants, C_SpellBook, Enum.SpellBookSpellBank = savedConstants, savedSpellBook, savedBank
+    MAX_ACCOUNT_MACROS, MAX_CHARACTER_MACROS, BOOKTYPE_SPELL = savedAccountLimit, savedCharacterLimit, savedBookType
+    if flavor == "titan" then GetSpellInfo = nil end
+    settings.Select(previous)
 end
 do
     local settings = WoWTools.settings
