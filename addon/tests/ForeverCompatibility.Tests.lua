@@ -175,6 +175,13 @@ local function widget(name, parent, kind)
     elseif kind == "ScrollFrame" then
         function object:UpdateScrollChildRect() self.scrollRectUpdated = true end
         function object:GetVerticalScroll() return self.verticalScroll or 0 end
+        function object:GetVerticalScrollRange()
+            return self.scrollChild and math.max(0, self.scrollChild:GetHeight() - self:GetHeight()) or 0
+        end
+        function object:SetScrollChild(child)
+            assert(type(child) == "table" and child.GetChildren, "SetScrollChild requires a frame")
+            self.scrollChild = child
+        end
         function object:SetVerticalScroll(value)
             assert(type(value) == "number", "Vertical scroll expects a numeric offset")
             self.verticalScroll = value
@@ -210,7 +217,7 @@ local function widget(name, parent, kind)
         "SetBackdrop", "SetBackdropColor", "SetBackdropBorderColor", "SetHitRectInsets", "SetFrameLevel", "SetScale", "SetButtonState", "LockHighlight", "UnlockHighlight", "SetClampedToScreen", "SetMovable", "EnableMouse",
         "RegisterForDrag", "RegisterForClicks", "SetHighlightTexture", "SetTexture", "SetNormalFontObject",
         "ClearAllPoints", "SetAutoFocus",
-        "SetMaxLetters", "ClearFocus", "SetScrollChild", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
+        "SetMaxLetters", "ClearFocus", "StartMoving", "StopMovingOrSizing", "SetMultiLine", "SetFontObject", "SetBlendMode", "SetTexCoord",
         "SetAtlas", "SetOrientation", "SetMinMaxValues", "SetValueStep", "SetObeyStepOnDrag", "SetThumbTexture", "EnableMouseWheel", "SetTextColor",
         "SetPropagateKeyboardInput", "EnableKeyboard",
     }
@@ -253,6 +260,18 @@ function CreateFrame(kind, name, parent, template)
         object.MinimizeButton = widget(nil, object, "Button")
     end
     if template == "UICheckButtonTemplate" then object.Text = widget(nil, object, "FontString") end
+    if template == "ScrollFrameTemplate" then
+        assert(kind == "ScrollFrame", "ScrollFrameTemplate requires a ScrollFrame")
+        object.ScrollBar = widget(nil, object, "EventFrame")
+        function object.ScrollBar:SetHideIfUnscrollable(value)
+            assert(type(value) == "boolean", "HideIfUnscrollable requires a boolean")
+            self.hideIfUnscrollable = value
+        end
+        function object:SetPanExtent(value)
+            assert(type(value) == "number", "Pan extent requires a numeric offset")
+            self.panExtent = value
+        end
+    end
     if template == "MinimalTabTemplate" then
         object.Text = widget(nil, object, "FontString")
         function object:SetSelected(value) self.selected = value end

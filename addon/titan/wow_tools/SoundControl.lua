@@ -8,6 +8,8 @@ local channels = {
 }
 local backgroundSound = "Sound_EnableSoundWhenGameIsInBG"
 local displayMode, displayMonitor = "gxMaximize", "gxMonitor"
+local monitorButtonHeight, monitorRowStep, visibleMonitorRows, monitorInset = 24, 28, 3, 4
+local popupBaseHeight = 329
 local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice, changingWindow
 local views = {}
 local Refresh, RefreshDevices, RefreshVideo
@@ -172,27 +174,122 @@ local function CreateModeButton(parent, label, value)
     return button
 end
 
-local function SetupMonitorMenu(dropdown, root)
-    local options = MonitorOptions()
-    dropdown:SetEnabled(options ~= nil and Read(displayMonitor) ~= nil and type(UpdateWindow) == "function")
-    dropdown:SetDefaultText(options and "请选择显示器" or "显示器列表不可用")
-    if not options then return end
+local function RefreshVideoButton(button, available, selected)
+    button:SetEnabled(available)
+    button:SetNormalFontObject(selected and GameFontHighlightOutline or GameFontNormalOutline)
+    if selected then button:LockHighlight() else button:UnlockHighlight() end
+end
 
-    local function IsSelected(option) return Read(displayMonitor) == option.value end
-    local function Select(option)
-        local latest = MonitorOptions()
-        local current = latest and latest[option.value + 1]
-        if not current or current.label ~= option.label then
-            RefreshVideo()
-            Status("显示器列表已变化，请重新选择。")
-            return
+local function MonitorRowsHeight(count)
+    return (math.max(1, count) - 1) * monitorRowStep + monitorButtonHeight
+end
+
+local function SetupMonitorGroup(group)
+    group:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Buttons\\WHITE8X8",
+        edgeSize = 1,
+        insets = { left = 1, right = 1, top = 1, bottom = 1 },
+    })
+    group:SetBackdropColor(0.07, 0.07, 0.08, 1)
+    group:SetBackdropBorderColor(0.48, 0.51, 0.56, 1)
+
+    local scroll = CreateFrame("ScrollFrame", nil, group, "ScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", group, "TOPLEFT", monitorInset, -monitorInset)
+    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -monitorInset, monitorInset)
+    scroll.ScrollBar:ClearAllPoints()
+    scroll.ScrollBar:SetPoint("TOPRIGHT", group, "TOPRIGHT", -5, -5)
+    scroll.ScrollBar:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -5, 5)
+    scroll.ScrollBar:SetHideIfUnscrollable(true)
+    scroll:SetPanExtent(monitorRowStep)
+
+    local content = CreateFrame("Frame", nil, scroll)
+    content:SetSize(1, monitorButtonHeight)
+    scroll:SetScrollChild(content)
+    scroll:HookScript("OnSizeChanged", function(_, width) content:SetWidth(math.max(1, width)) end)
+
+    local empty = group:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    empty:SetPoint("CENTER")
+    empty:SetText("显示器列表不可用")
+    group.scroll, group.content, group.empty, group.buttons = scroll, content, empty, {}
+end
+
+local function SelectMonitor(button)
+    -- A monitor can be disconnected or renamed before the click arrives.
+    local option = button.option
+    local latest = MonitorOptions()
+    local current = latest and latest[option.value + 1]
+    if not current or current.label ~= option.label then
+        RefreshVideo()
+        Status("显示器列表已变化，请重新选择。")
+        return
+    end
+    SelectVideoSetting(displayMonitor, option.value)
+end
+
+local function CreateMonitorButton(content, index)
+    local button = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
+    local y = -(index - 1) * monitorRowStep
+    button:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y)
+    button:SetPoint("TOPRIGHT", content, "TOPRIGHT", 0, y)
+    button:SetHeight(monitorButtonHeight)
+    button:SetScript("OnClick", SelectMonitor)
+    local label = button:GetFontString()
+    label:ClearAllPoints()
+    label:SetPoint("LEFT", button, "LEFT", 8, 0)
+    label:SetPoint("RIGHT", button, "RIGHT", -8, 0)
+    label:SetWordWrap(false)
+    button:HookScript("OnEnter", function(self)
+        if not label:IsTruncated() then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(self.option.label)
+        GameTooltip:Show()
+    end)
+    button:HookScript("OnLeave", function(self)
+        if GameTooltip:IsOwned(self) then GameTooltip:Hide() end
+    end)
+    return button
+end
+
+local function RefreshMonitorButtons(group, options, current, available)
+    local count = #options
+    local scroll, content, buttons = group.scroll, group.content, group.buttons
+    local height = MonitorRowsHeight(math.min(count, visibleMonitorRows)) + 2 * monitorInset
+    local resized = group:GetHeight() ~= height
+    if resized then group:SetHeight(height) end
+    local rightInset = count > visibleMonitorRows and 26 or monitorInset
+    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -rightInset, monitorInset)
+    content:SetSize(math.max(1, scroll:GetWidth()), MonitorRowsHeight(count))
+    group.empty:SetShown(count == 0)
+
+    local activeIndex
+    for index, option in ipairs(options) do
+        local button = buttons[index]
+        if not button then
+            button = CreateMonitorButton(content, index)
+            buttons[index] = button
         end
-        SelectVideoSetting(displayMonitor, option.value)
+        local selected = current == option.value
+        if selected then activeIndex = index end
+        button.option = option
+        button:SetText(option.label)
+        RefreshVideoButton(button, available, selected)
+        button:Show()
     end
-    root:SetScrollMode(200)
-    for _, option in ipairs(options) do
-        root:CreateRadio(option.label, IsSelected, Select, option)
+    for index = count + 1, #buttons do buttons[index]:Hide() end
+
+    scroll:UpdateScrollChildRect()
+    local offset, range = scroll:GetVerticalScroll(), scroll:GetVerticalScrollRange()
+    local nextOffset = math.min(offset, range)
+    if activeIndex and activeIndex ~= group.activeIndex then
+        local y = (activeIndex - 1) * monitorRowStep
+        if y < nextOffset or y + monitorButtonHeight > nextOffset + scroll:GetHeight() then
+            nextOffset = math.min(y, range)
+        end
     end
+    if nextOffset ~= offset then scroll:SetVerticalScroll(nextOffset) end
+    group.activeIndex = activeIndex
+    return resized
 end
 
 local function AudioSettingsCategory()
@@ -245,17 +342,21 @@ RefreshDevices = function()
 end
 
 RefreshVideo = function()
-    local current = Read(displayMode)
-    local available = (current == 0 or current == 1) and type(UpdateWindow) == "function"
+    local mode, monitor = Read(displayMode), Read(displayMonitor)
+    local options = MonitorOptions() or {}
+    local canUpdate = type(UpdateWindow) == "function"
     for _, view in ipairs(views) do
         if view:IsVisible() then
             for value, button in pairs(view.modeButtons) do
-                local selected = current == value
-                button:SetEnabled(available)
-                button:SetNormalFontObject(selected and GameFontHighlightOutline or GameFontNormalOutline)
-                if selected then button:LockHighlight() else button:UnlockHighlight() end
+                RefreshVideoButton(button, canUpdate and (mode == 0 or mode == 1), mode == value)
             end
-            view.monitorDropdown:GenerateMenu()
+            if RefreshMonitorButtons(view.monitorGroup, options, monitor, canUpdate and monitor ~= nil) then
+                if view.LayoutControls then
+                    view.LayoutControls()
+                else
+                    view:SetHeight(popupBaseHeight + view.monitorGroup:GetHeight())
+                end
+            end
         end
     end
 end
@@ -275,7 +376,7 @@ end
 local function CreatePanel(parent)
     local panel = CreateFrame("Frame", parent and "wowToolsSoundSettingsPanel" or "wowToolsSoundControlPanel", parent or UIParent,
         not parent and "BasicFrameTemplateWithInset" or nil)
-    panel:SetSize(344, 354)
+    panel:SetSize(344, popupBaseHeight + MonitorRowsHeight(1) + 2 * monitorInset)
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
@@ -384,8 +485,8 @@ local function CreatePanel(parent)
     fullscreen:SetPoint("BOTTOMRIGHT", modeRow)
     panel.modeButtons = { [0] = windowed, [1] = fullscreen }
 
-    panel.monitorDropdown = AddControl("显示器", -274, "DropdownButton", "WowStyle1DropdownTemplate")
-    panel.monitorDropdown:SetupMenu(SetupMonitorMenu)
+    panel.monitorGroup = AddControl("显示器", -274, "Frame", "BackdropTemplate")
+    SetupMonitorGroup(panel.monitorGroup)
 
     local function AddSettingsButton(label, getCategory)
         local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
@@ -403,7 +504,7 @@ local function CreatePanel(parent)
         return button
     end
     local audioSettings = AddSettingsButton("音频设置", AudioSettingsCategory)
-    audioSettings:SetPoint("TOPLEFT", panel.monitorDropdown, "BOTTOMLEFT", 0, -8)
+    audioSettings:SetPoint("TOPLEFT", panel.monitorGroup, "BOTTOMLEFT", 0, -8)
     local videoSettings = AddSettingsButton("视频设置", VideoSettingsCategory)
     videoSettings:SetPoint("LEFT", audioSettings, "RIGHT", 8, 0)
 
@@ -413,6 +514,7 @@ local function CreatePanel(parent)
     panel.status:SetJustifyH("LEFT")
     panel:SetScript("OnShow", function(self)
         if not parent then PositionPanel() end
+        self.monitorGroup.activeIndex = nil
         Status()
         Refresh()
         RefreshDevices()
@@ -428,7 +530,6 @@ local function CreatePanel(parent)
         self:UnregisterEvent("DISPLAY_SIZE_CHANGED")
         self:UnregisterEvent("ADAPTER_LIST_CHANGED")
         self.deviceDropdown:CloseMenu()
-        self.monitorDropdown:CloseMenu()
         GameTooltip:Hide()
     end)
     panel:SetScript("OnEvent", function(_, event, key)
@@ -447,7 +548,10 @@ local function CreatePanel(parent)
         panel:SetAllPoints(parent)
         local function Layout()
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
-            local step = math.min(64, math.max(32, (height - 160) / (#rows + #controlRows + 1)))
+            local rowCount = #rows + #controlRows
+            local step = math.min(64, math.max(32, (height - 160) / (rowCount + 1)))
+            -- Leave space below the monitor group for the shortcuts and status.
+            step = math.min(step, (height - 128 - panel.monitorGroup:GetHeight()) / rowCount)
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
@@ -471,6 +575,7 @@ local function CreatePanel(parent)
             end
             panel.status:SetWidth(width - 32)
         end
+        panel.LayoutControls = Layout
         panel:SetScript("OnSizeChanged", Layout)
         Layout()
     end
