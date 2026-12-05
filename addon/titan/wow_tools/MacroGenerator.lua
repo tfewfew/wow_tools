@@ -67,29 +67,28 @@ function module.BuildSettings(parent)
     local page = CreateFrame("Frame", nil, parent)
     page:SetAllPoints(parent)
 
-    local tab = CreateFrame("Button", nil, page, "MinimalTabTemplate")
-    tab:SetSize(104, 33)
-    tab:SetPoint("TOPLEFT", 16, -8)
-    tab.Text:SetText("指向宏")
-    tab.Text:SetWordWrap(false)
-    local tabs = CreateRadioButtonGroup()
-    tabs:AddButton(tab)
-    tabs:SelectAtIndex(1)
-
-    local divider = page:CreateTexture(nil, "ARTWORK")
-    divider:SetPoint("TOPLEFT", 16, -44)
-    divider:SetPoint("TOPRIGHT", -16, -44)
-    divider:SetHeight(1)
-    divider:SetColorTexture(0.4, 0.4, 0.4, 1)
-
     local hint = page:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    hint:SetPoint("TOPLEFT", 20, -64)
+    hint:SetPoint("TOPLEFT", 20, -16)
     hint:SetText("从法术书拖入法术。鼠标指向 → 当前目标 → 焦点 → 自己")
 
     local drop = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
     drop:SetSize(220, 48)
     drop:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, -16)
-    drop:SetText("拖入法术")
+    drop:SetText("拖放生成指向宏")
+
+    local open = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    open:SetSize(132, 32)
+    open:SetPoint("LEFT", drop, "RIGHT", 12, 0)
+    open:SetText("打开宏面板")
+    open:SetScript("OnClick", function()
+        ShowMacroFrame()
+        if MacroFrame and MacroFrame:IsShown() then
+            WoWTools.settings.window:Hide()
+            if SettingsPanel and SettingsPanel:IsShown() then
+                HideUIPanel(SettingsPanel)
+            end
+        end
+    end)
 
     local status = page:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
     status:SetPoint("TOPLEFT", drop, "BOTTOMLEFT", 0, -12)
