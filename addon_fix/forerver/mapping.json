@@ -251,6 +251,17 @@
         "fixedEvidence": []
       }
     ],
+    "GatherLite": [
+      {
+        "id": "map-tracking-menu",
+        "description": "小地图旁快捷菜单的主列表沿用世界地图追踪设置，小地图追踪通过同一菜单的独立子菜单调整。",
+        "variants": [
+          "map-tracking-menu/8.5.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "RareScanner": [
       {
         "id": "hide-library-books",

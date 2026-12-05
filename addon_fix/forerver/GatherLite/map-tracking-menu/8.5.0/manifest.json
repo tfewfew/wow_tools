@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "plugin": "GatherLite",
+  "id": "map-tracking-menu",
+  "version": "8.5.0",
+  "patch": "fix.patch",
+  "patchSha256": "1d6946947977345bcb67f1adc06e973f0b53793c43ad8ecd9c4e1fe2f37e0423",
+  "files": [
+    {
+      "path": "GatherLite/scripts/main.lua",
+      "originalSha256": "7a6973a72b5321f5079b51232e1964f903e864eff017a6cdfaa941c614e0e76a",
+      "patchedSha256": "e91e03ce7f9d22783047edf1836cc32c379dfa57685abe6e97bcc6d1c338a0c7"
+    },
+    {
+      "path": "GatherLite/scripts/methods.lua",
+      "originalSha256": "f3278e7ca1858e7185841dd1a8256ee39582caf990f2a77203871b77b56c92e5",
+      "patchedSha256": "77efd5470009f19819965fc0a61e2b1d227427e2491475d74c6d3aadd09ba7f7"
+    }
+  ],
+  "loadOrder": [
+    "scripts/embeds.xml",
+    "plugins/openmap/openmap.lua",
+    "scripts/window.lua"
+  ]
+}
