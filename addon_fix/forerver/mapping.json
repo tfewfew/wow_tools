@@ -250,6 +250,17 @@
         "fixedEvidence": []
       }
     ],
+    "RareScanner": [
+      {
+        "id": "hide-library-books",
+        "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
+        "variants": [
+          "hide-library-books/1.60.1.17/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
     "QuestieTrace": [
       {
         "id": "skill-scan-read-only",
