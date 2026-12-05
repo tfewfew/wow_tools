@@ -1,0 +1,171 @@
+diff --git a/OpenMap/Map/WorldMap.lua b/OpenMap/Map/WorldMap.lua
+--- a/OpenMap/Map/WorldMap.lua
++++ b/OpenMap/Map/WorldMap.lua
+@@ -388,6 +388,14 @@
+ 	return most
+ end
+ 
++-- The cursor can reach city zoom while the centre of the view is outside the city.
++-- An already drawn zoom can still use the configured city ceiling when restored.
++local function LimitRestoredZoom(u, v, zoom, keepZoom)
++	local most = MaxZoomAt(u, v)
++	if keepZoom then most = math.max(most, mod.db.maxZoom * CITY_ZOOM) end
++	return Clamp(zoom, LeastZoom(), most)
++end
++
+ -- wheel: zoom about the point under the cursor (zooming in never takes it out: deep over a cave,
+ -- with the cursor moved off it)
+ local function ZoomAtCursor(factor)
+@@ -861,7 +869,8 @@
+ 
+ -- the view for Close.lua (minimap, grain, caves): centre, half extents (normalized), zoom
+ -- (Blizzard reports a pan several times a frame: the work is done once, on the next frame)
+-local live                      -- { u, v, zoom, width, height }: the view on screen, and the view's size then
++local live                      -- { u, v, zoom, width, height, mapID = id }: the drawn view and its host
++local reopenTimer
+ local viewFrame = CreateFrame("Frame")
+ viewFrame:Hide()
+ viewFrame:SetScript("OnUpdate", Ours("view update", function(self)
+@@ -874,6 +883,7 @@
+ 	local u, v, zoom = View()
+ 	live = live or {}                             -- (kept: the view updates every frame of a pan)
+ 	live[1], live[2], live[3], live[4], live[5] = u, v, zoom, sc:GetWidth(), sc:GetHeight()
++	live.mapID = map:GetMapID()
+ 	local pu, pv = PerPx(zoom)
+ 	local g, t0 = Before(), Clock()
+ 	S.SetView(u, v, sc:GetWidth() / 2 * pu, sc:GetHeight() / 2 * pv, zoom * DetailK(), zoom / (ns.ClientMaps and ns.ClientMaps.zoom or 1))
+@@ -892,6 +902,44 @@
+ 	After("zoom", g)
+ 	Clocked("OpenMap's zoom update", t0)
+ 	ApplyView()
++end
++
++function mod:OnMapHidden()
++	anim = nil
++	if reopenTimer then
++		-- Closing before restoration leaves the last saved view available for the next opening.
++		reopenTimer:Cancel()
++		reopenTimer = nil
++		return
++	end
++	if not active or not mod.RememberView then return end
++	-- The scroll container can already have cleared its current scale and scroll on hide.
++	if own.on then
++		mod.RememberView(View())
++	elseif live then
++		mod.RememberView(live[1], live[2], live[3])
++	end
++end
++
++function mod:OnMapShown()
++	-- ResetView handles the first map. Reapply the saved view if the client switches maps while opening.
++	if not mod.SavedView or not mod.SavedView(nil, true) then return end
++	if reopenTimer then reopenTimer:Cancel() end
++	reopenTimer = C_Timer.NewTimer(0, function()
++		reopenTimer = nil
++		if not active or not map:IsShown() or anim then return end
++		local details = QuestMapFrame and QuestMapFrame.DetailsFrame
++		if details and details:IsShown() then return end
++		local u, v, zoom, keepZoom = mod.SavedView(map:GetMapID(), true)
++		if not u then return end
++		zoom = LimitRestoredZoom(u, v, zoom, keepZoom)
++		local nu, nv, nz = View()
++		if nu and math.abs(nu - u) < 1e-4 and math.abs(nv - v) < 1e-4 and math.abs(nz - zoom) < 1e-3 then return end
++		-- The early opening frame may have drawn a temporary view. Save the next view drawn after restoration.
++		live = nil
++		ShowWorld(u, v, zoom)
++		userMoved = true
++	end)
+ end
+ 
+ -- a map is about to show: decide whether it's stitched, then lay the art out for it
+@@ -1088,7 +1136,7 @@
+ 	userMoved = false
+ 	anim = nil
+ 	if live and map:IsShown() then beforeReset = { live[1], live[2], live[3], at = GetTime() } end
+-	local u, v, zoom
++	local u, v, zoom, keepZoom
+ 	if resize and map:IsShown() then
+ 		-- (the drag's view, noted as it began: this runs after the game's reset, a hook, and the view now is its
+ 		-- whole map's. At the same scale: the zoom for it in the window's new size)
+@@ -1097,14 +1145,17 @@
+ 		-- (a fight just over: the view it ended on, whatever the game resets as it lays its map out again then:
+ 		-- its quest log's update held over the fight, the window laid out again ... the map went out as it ended)
+ 		u, v, zoom = afterFight[1], afterFight[2], afterFight[3]
+-	elseif live and map:IsShown() and (math.abs(sc:GetWidth() - live[4]) > 0.5 or math.abs(sc:GetHeight() - live[5]) > 0.5) then
++	elseif live and map:IsShown() and (live.mapID == self.mapID
++		or math.abs(sc:GetWidth() - live[4]) > 0.5 or math.abs(sc:GetHeight() - live[5]) > 0.5) then
++		-- Reloading phased art can reset the canvas on the same map without resizing it.
+ 		u, v, zoom = live[1], live[2], live[3]
++		keepZoom = live.mapID == self.mapID
+ 	elseif not live and mod.SavedView then          -- (no view drawn yet: the map is opening)
+-		u, v, zoom = mod.SavedView(self.mapID)
++		u, v, zoom, keepZoom = mod.SavedView(self.mapID)
+ 	end
+ 	if not u and mod.ReturnView then u, v, zoom = mod.ReturnView(self.mapID) end   -- (out of a dungeon's map: Dungeons.lua)
+ 	if u then
+-		zoom = Clamp(zoom, LeastZoom(), MaxZoomAt(u, v))
++		zoom = LimitRestoredZoom(u, v, zoom, keepZoom)
+ 		local nu, nv, nz = View()
+ 		if resize or not (nu and math.abs(nu - u) < 1e-4 and math.abs(nv - v) < 1e-4 and math.abs(nz - zoom) < 1e-3) then
+ 			ShowWorld(u, v, zoom)
+diff --git a/OpenMap/Map/Nav.lua b/OpenMap/Map/Nav.lua
+--- a/OpenMap/Map/Nav.lua
++++ b/OpenMap/Map/Nav.lua
+@@ -89,8 +89,7 @@
+ 	return mod.db.reopenView
+ end
+ 
+-function mod:OnMapHidden()
+-	local u, v, zoom = mod.ViewNow()
++function mod.RememberView(u, v, zoom)
+ 	-- (never a view that isn't one, NaN: reopened on, it left the map blank, #260)
+ 	if u and Safe.Finite(u, v, zoom) and zoom > 0 then saved = { u, v, zoom, Safe.Call(C_Map.GetBestMapForUnit, "player"), mod.HostMap() } end
+ end
+@@ -101,6 +100,7 @@
+ -- Blizzard shows it, or the view would move the map back and Blizzard would close the quest.
+ -- (No mapID: whether there's a view to reopen on at all. onlySaved: only a view saved when the map
+ -- closed, never the one on the player)
++-- The fourth return value lets a saved view keep city zoom when its centre is outside the city.
+ function mod.SavedView(mapID, onlySaved)
+ 	local mode = mod.GetReopenView()
+ 	local zone = Safe.Call(C_Map.GetBestMapForUnit, "player")
+@@ -119,36 +119,19 @@
+ 	local display = Safe.Call(MapUtil and MapUtil.GetDisplayableMapForPlayer)
+ 	if restore then
+ 		if mapID and mapID ~= saved[5] and mapID ~= zone and mapID ~= display then return end
+-		return saved[1], saved[2], saved[3]
++		return saved[1], saved[2], saved[3], true
+ 	end
+ 	if mapID and mapID ~= zone and mapID ~= display then return end
+ 	-- (where your map fits, but never past the deepest zoom set: a city fits further in than that, its
+ 	-- own extra half that the wheel can still go to; with "zoom", the zoom it closed at)
+ 	local u, v, best = UnitWorld("player")
+-	if u and mode == "zoom" and saved then return u, v, saved[3] end   -- (the zoom it closed at)
++	if u and mode == "zoom" and saved then return u, v, saved[3], zone == saved[4] end
+ 	-- ("inzone": the whole zone you're in, in the middle, wherever you are in it: #143)
+ 	if u and mode == "inzone" and best then
+ 		local l, r, t, b = S.Rect(best)
+ 		if l then return (l + r) / 2, (t + b) / 2, math.min(mod.FitZoom(best), mod.db.maxZoom or math.huge) end
+ 	end
+ 	if u then return u, v, math.min(mod.FitZoom(best), mod.db.maxZoom or math.huge) end
+-end
+-
+-function mod:OnMapShown()
+-	-- (Blizzard's zoom reset on opening goes straight there, WorldMap.lua; this is for when
+-	-- Blizzard puts up another map after it, on the next frame: only if it's not there yet. Only a
+-	-- view saved as the map closed: centred on the player, the reset has done it, and moving the view
+-	-- again would have the map underneath follow it, away from a quest's zone the quest log put up)
+-	if not mod.SavedView(nil, true) then return end
+-	C_Timer.After(0, function()
+-		local d = QuestMapFrame and QuestMapFrame.DetailsFrame   -- (a quest's details up: they stay on its map, #224)
+-		if d and d:IsShown() then return end
+-		local u, v, zoom = mod.SavedView(mod.HostMap(), true)
+-		if not u or not mod.IsStitched() then return end
+-		local nu, nv, nz = mod.ViewNow()
+-		if nu and math.abs(nu - u) < 1e-4 and math.abs(nv - v) < 1e-4 and math.abs(nz - zoom) < 1e-3 then return end
+-		mod.ShowNow(u, v, zoom)
+-	end)
+ end
+ 
+ --------------------------------------------------------------------------------
