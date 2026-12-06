@@ -3,6 +3,8 @@ WoWTools.modules.enemy_handbook = module
 local style = WoWTools.modules.character_info.panelStyle
 
 local records, refreshPage
+-- First deployment of the legacy handbook, before the recording start was saved.
+local firstRelease = 1796543800
 local seen, nextPrune = {}, 0
 local factionByRace = {
     Human = "Alliance", Dwarf = "Alliance", NightElf = "Alliance", Gnome = "Alliance", Draenei = "Alliance",
@@ -24,6 +26,12 @@ end
 local function PlayerGUID(value)
     return NonEmpty(value) and value:match("^Player%-%d+%-%x+$") and value or nil
 end
+module.PlayerGUID = PlayerGUID
+
+module.damageOffsets = {
+    SWING_DAMAGE = 1, ENVIRONMENTAL_DAMAGE = 2, SPELL_DAMAGE = 4,
+    SPELL_PERIODIC_DAMAGE = 4, RANGE_DAMAGE = 4, DAMAGE_SHIELD = 4, DAMAGE_SPLIT = 4,
+}
 
 local function Level(unit)
     local value = UnitLevel(unit)
@@ -99,21 +107,65 @@ function module.GetDeathContext()
     }
 end
 
-function module.IdentifyKiller(death, sourceGuid, sourceName, flags)
+function module.IdentifyParticipant(death, sourceGuid, sourceName)
     local guid = PlayerGUID(sourceGuid)
-    if not guid or guid == death.victimGuid or not Readable(flags, "number")
-        or bit.band(flags, 0x440) ~= 0x440 then return end -- Player and hostile reaction
+    if not guid or guid == death.victimGuid then return end
     local name, level, race, class, classFile = Enemy(guid, sourceName, death.faction)
     if not name then return end
-    death.sourceGuid, death.source, death.sourceLevel = guid, name, level
-    death.sourceRace, death.sourceClass, death.sourceClassFile = race, class, classFile
-    return death
+    return {
+        sourceGuid = guid, source = name, sourceLevel = level,
+        sourceRace = race, sourceClass = class, sourceClassFile = classFile,
+    }
 end
 
-function module.Record(death)
-    death.faction = nil
-    records[#records + 1] = death
-    if refreshPage then refreshPage() end
+function module.RecordDeath(death, participants, recovery)
+    local seen = {}
+    if recovery then
+        for _, record in ipairs(records) do
+            if record.victimGuid == death.victimGuid and record.sourceGuid and math.abs(record.at - death.at) <= 5 then
+                seen[record.sourceGuid] = true
+            end
+        end
+    end
+    local count = 0
+    for _, participant in ipairs(participants) do
+        local guid = participant.sourceGuid
+        if not seen[guid] then
+            seen[guid] = true
+            participant.at, participant.location = death.at, death.location
+            participant.victimGuid, participant.victim = death.victimGuid, death.victim
+            participant.victimLevel = death.victimLevel
+            records[#records + 1] = participant
+            count = count + 1
+        end
+    end
+    if count > 0 and refreshPage then refreshPage() end
+    return count
+end
+
+function module.HistoricalTime(timestamp, now)
+    if not Readable(timestamp, "number") then return end
+    local at = math.floor(timestamp > 1000000000000 and timestamp / 1000 or timestamp)
+    if at >= wowDetectorDB.enemyHandbookStartedAt and at <= now + 2 then return at end
+end
+
+function module.HistoricalContext(victimGuid, at)
+    if not at then return end
+    local closest, distance
+    for _, record in ipairs(records) do
+        if record.victimGuid == victimGuid then
+            local gap = math.abs(record.at - at)
+            if gap <= 5 and (not distance or gap < distance) then
+                closest, distance = record, gap
+            end
+        end
+    end
+    local faction = UnitFactionGroup("player")
+    if not closest or not NonEmpty(faction) or (faction ~= "Alliance" and faction ~= "Horde") then return end
+    return {
+        at = closest.at, faction = faction, location = closest.location,
+        victimGuid = victimGuid, victim = closest.victim, victimLevel = closest.victimLevel,
+    }
 end
 
 local events = CreateFrame("Frame")
@@ -122,6 +174,11 @@ events:SetScript("OnEvent", function(self, event, unit)
     if event == "ADDON_LOADED" then
         if unit ~= "wow_tools" then return end
         if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
+        if type(wowDetectorDB.enemyHandbookStartedAt) ~= "number" then
+            local existing = type(wowDetectorDB.enemyHandbook) == "table"
+            local now = GetServerTime and GetServerTime() or firstRelease
+            wowDetectorDB.enemyHandbookStartedAt = existing and firstRelease or math.max(firstRelease, now)
+        end
         if type(wowDetectorDB.enemyHandbook) ~= "table" then wowDetectorDB.enemyHandbook = {} end
         records = wowDetectorDB.enemyHandbook
         self:UnregisterEvent(event)
@@ -138,7 +195,7 @@ end)
 
 local columns = {
     { key = "at", label = "时间", width = 20 },
-    { key = "source", label = "击杀者", width = 16 },
+    { key = "source", label = "对立玩家", width = 16 },
     { key = "sourceLevel", label = "等级", width = 7 },
     { key = "sourceRace", label = "种族", width = 9 },
     { key = "sourceClass", label = "职业", width = 9 },
@@ -183,6 +240,7 @@ local function ShowTooltip(row)
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GameTooltip:AddLine(entry.time)
     GameTooltip:AddDoubleLine(record.source, record.sourceGuid)
+    GameTooltip:AddLine(record.killingBlow == false and "参与伤害" or "致命一击")
     GameTooltip:AddLine(("等级 %s  ·  %s  ·  %s"):format(record.sourceLevel or "未知", record.sourceRace or "种族未知",
         record.sourceClass or "职业未知"))
     GameTooltip:AddDoubleLine(record.victim, record.victimGuid)

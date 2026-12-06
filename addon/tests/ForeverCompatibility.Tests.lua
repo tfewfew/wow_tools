@@ -1449,13 +1449,14 @@ do
     assert((collector.events.COMBAT_LOG_EVENT_UNFILTERED == true) == (flavor == "titan"),
         "Enemy handbook used the wrong client combat log interface")
     local records = assert(wowDetectorDB.enemyHandbook, "Missing account SavedVariables binding")
-    local keys = {"UnitGUID", "UnitFullName", "UnitFactionGroup", "UnitLevel", "UnitTokenFromGUID", "UnitRace", "UnitClass", "IsInInstance",
+    local keys = {"UnitGUID", "UnitFullName", "UnitFactionGroup", "UnitLevel", "UnitTokenFromGUID", "UnitRace", "UnitClass",
+        "UnitIsDead", "UnitIsGhost", "IsInInstance",
         "GetPlayerInfoByGUID", "GetSubZoneText", "GetServerTime", "C_CombatLog", "C_DeathRecap", "bit"}
     local saved = {}
     for _, key in ipairs(keys) do saved[key] = _G[key] end
 
     local victim, attacker, unseen = "Player-1000-0000000A", "Player-1001-0000000B", "Player-1001-0000000C"
-    local flags, stamp, instance = 0x548, 1780435200, "pvp"
+    local flags, stamp, instance = 0x548, 1796545000, "pvp"
     function UnitGUID(unit) return unit == "player" and victim or unit == "nameplate1" and attacker end
     function UnitTokenFromGUID(guid) if guid == attacker then return "nameplate1" end end
     function UnitFullName(unit)
@@ -1480,32 +1481,108 @@ do
     assert(not handbook.GetDeathContext(), "Battleground is eligible for enemy handbook")
     instance = "none"
     local out = collector.scripts.OnEvent
+    local nextEvent, recap
+    local oldAfter = C_Timer.After
+    C_Timer.After = function(delay, callback)
+        assert(type(delay) == "number" and type(callback) == "function")
+        callback()
+    end
+    local function Hit(at, guid, name, overkill)
+        return {at, "SPELL_PERIODIC_DAMAGE", false, guid, name, flags, 0, victim, "角色甲", 0, 0,
+            123, "测试法术", 32, 345, overkill}
+    end
+    local function Recap(at)
+        return {
+            {timestamp = at, event = "SPELL_PERIODIC_DAMAGE", sourceGUID = attacker, sourceName = "角色乙-邻服"},
+            {timestamp = at - 1, event = "SWING_DAMAGE", sourceGUID = attacker, sourceName = "角色乙-邻服"},
+            {timestamp = at - 3, event = "SPELL_DAMAGE", sourceGUID = unseen, sourceName = "角色丙-邻服"},
+            {timestamp = at - 4, event = "SWING_DAMAGE", sourceGUID = "Creature-0-1-2-3-4-FADE"},
+        }
+    end
     if flavor == "titan" then
         C_CombatLog = {GetCurrentEventInfo = function(...)
             assert(select("#", ...) == 0, "Titan requires a zero-argument combat log getter")
-            return stamp, "SPELL_PERIODIC_DAMAGE", false, attacker, "角色乙-邻服", flags, 0, victim, "角色甲", 0, 0,
-                123, "测试法术", 32, 345, 0
+            return unpack(nextEvent)
         end}
-        out(collector, "COMBAT_LOG_EVENT_UNFILTERED")
+        for _, entry in ipairs({ Hit(stamp - 3, unseen, "角色丙-邻服", -1), Hit(stamp - 1, attacker, "角色乙-邻服", -1),
+            Hit(stamp, attacker, "角色乙-邻服", 0) }) do
+            nextEvent = entry
+            out(collector, "COMBAT_LOG_EVENT_UNFILTERED")
+        end
     else
+        recap = Recap(1943.47)
         C_DeathRecap = {GetRecapEvents = function(...)
             assert(select("#", ...) == 1 and ... == nil, "Forever requires the local player's default death recap")
-            return {
-                {timestamp = 1943.47, event = "SPELL_PERIODIC_DAMAGE", sourceGUID = attacker, sourceName = "角色乙-邻服"},
-                {timestamp = 1943.21, event = "SWING_DAMAGE", sourceGUID = "Creature-0-1-2-3-4-FADE", overkill = 2},
-            }
+            return recap
         end}
     end
     out(collector, "PLAYER_DEAD")
-    local record = assert(records[1], "Native death payload did not bind to the account record")
+    assert(#records == 2, "Each distinct hostile player in the death payload must have one record")
+    local record = records[1].sourceGuid == attacker and records[1] or records[2]
+    local participant = records[1].sourceGuid == unseen and records[1] or records[2]
     assert(record.victimGuid == victim and record.sourceGuid == attacker and record.victim == "角色甲-测试服务器"
         and record.source == "角色乙-邻服" and record.victimLevel == 55 and record.sourceLevel == 60
         and record.sourceRace == "矮人" and record.sourceClass == "猎人" and record.sourceClassFile == "HUNTER"
-        and record.at == stamp and record.location == "测试区域 / 码头", "Wrong account death record fields")
-    local inferred = assert(handbook.IdentifyKiller(handbook.GetDeathContext(), unseen, "角色丙-邻服", flags))
-    assert(inferred.sourceRace == "侏儒" and inferred.sourceClass == "法师" and inferred.sourceClassFile == "MAGE",
-        "Enemy handbook must read race and class from the native GUID tuple when the unit is unavailable")
-    records[1] = nil
+        and record.at == stamp and record.location == "测试区域 / 码头" and record.killingBlow == true,
+        "Wrong account death record fields")
+    assert(participant.sourceGuid == unseen and participant.killingBlow == false and participant.at == stamp
+        and participant.victimGuid == victim and participant.sourceRace == "侏儒" and participant.sourceClass == "法师",
+        "Combat participant did not bind the native GUID tuple and death context")
+
+    local historical = stamp - 60
+    function UnitIsDead(unit) assert(unit == "player"); return true end
+    function UnitIsGhost(unit) assert(unit == "player"); return false end
+    if flavor == "titan" then
+        local entries = {
+            {historical, "UNIT_DIED", false, false, "", 0, 0, victim, "角色甲", 0, 0},
+            Hit(historical, attacker, "角色乙-邻服", 0),
+            Hit(historical - 2, unseen, "角色丙-邻服", -1),
+        }
+        local cursor
+        function C_CombatLog.GetEntryCount(ignoreFilter) assert(ignoreFilter == true); return #entries end
+        function C_CombatLog.SeekToNewestEntry(ignoreFilter) assert(ignoreFilter == true); cursor = 1; return true end
+        function C_CombatLog.SeekToPreviousEntry(ignoreFilter) assert(ignoreFilter == true); cursor = cursor + 1; return cursor <= #entries end
+        function C_CombatLog.GetCurrentEntryInfo() return unpack(entries[cursor]) end
+    else
+        recap = Recap(historical)
+    end
+    out(collector, "PLAYER_ENTERING_WORLD", false, true)
+    assert(#records == 4 and records[3].at == historical and records[4].at == historical
+        and records[3].victimGuid == victim and records[4].victimGuid == victim,
+        "Retained native death data did not bind to its original death time and account")
+    out(collector, "PLAYER_ENTERING_WORLD", false, true)
+    assert(#records == 4, "Reloading must not duplicate retained death records")
+    local missing = table.remove(records)
+    function UnitIsDead() return false end
+    out(collector, "PLAYER_ENTERING_WORLD", false, true)
+    assert(#records == 4 and records[4].sourceGuid == missing.sourceGuid and records[4].at == historical,
+        "A retained death must fill a missing participant using the existing death context")
+    if flavor == "forerver" then
+        local previousMeter, previousTypes = C_DamageMeter, Enum.DamageMeterType
+        local older = historical - 20
+        local olderRecap = Recap(older)
+        records[5] = { at = older, sourceGuid = attacker, source = "角色乙-邻服", victimGuid = victim,
+            victim = "角色甲-测试服务器", victimLevel = 55, location = "测试区域 / 码头" }
+        Enum.DamageMeterType = { Deaths = 9 }
+        C_DamageMeter = {
+            GetAvailableCombatSessions = function() return {{sessionID = 32}} end,
+            GetCombatSessionFromID = function(id, kind)
+                assert(id == 32 and kind == Enum.DamageMeterType.Deaths)
+                return { combatSources = {{isLocalPlayer = true, sourceGUID = victim, deathRecapID = 17}} }
+            end,
+        }
+        C_DeathRecap.GetRecapEvents = function(id)
+            if id == nil then return recap end
+            assert(id == 17, "Archived session must use the native death recap ID")
+            return olderRecap
+        end
+        out(collector, "PLAYER_ENTERING_WORLD", false, true)
+        assert(#records == 6 and records[6].sourceGuid == unseen and records[6].at == older
+            and records[6].location == records[5].location, "Archived death recap must enrich the matching world death")
+        C_DamageMeter, Enum.DamageMeterType = previousMeter, previousTypes
+    end
+    wipe(records)
+    C_Timer.After = oldAfter
     for _, key in ipairs(keys) do _G[key] = saved[key] end
 end
 do
