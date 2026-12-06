@@ -57,6 +57,20 @@ function AuctionPrices.HasAuctionator()
     return AuctionatorApi() ~= nil
 end
 
+local function ReadAuctionatorPrice(api, itemID)
+    local callerID = ns.Constants.ADDON_SHORT_TITLE
+    local ok, price = pcall(api.GetAuctionPriceByItemID, callerID, itemID)
+    if not ok or type(price) ~= "number" or not (price > 0) then return nil end
+
+    if type(api.GetAuctionAgeByItemID) == "function" then
+        local isRead, days = pcall(api.GetAuctionAgeByItemID, callerID, itemID)
+        if isRead and type(days) == "number" then
+            return price, days
+        end
+    end
+    return price
+end
+
 -- The prices Auctionator saved from its own scans for these items:
 -- { [item id] = { price, age = days since it saw it (nil -- not told) } }, how
 -- many, the age of the newest (nil -- none told). Nothing without Auctionator
@@ -65,17 +79,9 @@ function AuctionPrices.ReadAuctionator(itemIDs)
     local api = AuctionatorApi()
     local found, count, newest = {}, 0, nil
     if not api then return found, count, newest end
-    local callerID = ns.Constants.ADDON_SHORT_TITLE
-    local hasAge = type(api.GetAuctionAgeByItemID) == "function"
     for _, itemID in ipairs(itemIDs) do
-        -- an error inside Auctionator must not break the planner
-        local ok, price = pcall(api.GetAuctionPriceByItemID, callerID, itemID)
-        if ok and type(price) == "number" and price > 0 then
-            local age = nil
-            if hasAge then
-                local isRead, days = pcall(api.GetAuctionAgeByItemID, callerID, itemID)
-                age = isRead and type(days) == "number" and days or nil
-            end
+        local price, age = ReadAuctionatorPrice(api, itemID)
+        if price then
             found[itemID] = { price = price, age = age }
             count = count + 1
             if age and (not newest or age < newest) then
@@ -94,6 +100,25 @@ local function DayStart(moment)
     end
     day.hour, day.min, day.sec = 0, 0, 0
     return time(day)
+end
+
+-- Prefer a usable Auctionator price when PRR has none or can tell it is older.
+-- Auctionator records whole days, so a PRR price from the same day takes precedence.
+function AuctionPrices.GetLatest(itemID)
+    local savedPrice = AuctionPrices.Get(itemID)
+    local api = AuctionatorApi()
+    if not api then return savedPrice end
+
+    local price, age = ReadAuctionatorPrice(api, itemID)
+    if not price then return savedPrice end
+    if not savedPrice then return price end
+    if age and age >= 0 then
+        local seenAt = DayStart(time()) - age * SECONDS_PER_DAY
+        if seenAt > (AuctionPrices.SeenAt(itemID) or 0) then
+            return price
+        end
+    end
+    return savedPrice
 end
 
 -- Auctionator's prices into ours; a price of ours seen later stays (a PRR scan

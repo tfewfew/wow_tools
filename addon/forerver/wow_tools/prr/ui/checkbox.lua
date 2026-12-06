@@ -13,6 +13,7 @@ local TOOLTIP_TEXT_COLOR = { 1, 1, 1 }
 
 -- options: text, checked, onChange(checked),
 -- tooltip -- a description shown on hover under the label as its title (optional)
+-- disabledTooltip -- a replacement description when the checkbox is disabled (optional)
 function ns.UI.Checkbox(parent, options)
     local checkbox = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
     checkbox:SetSize(BOX_SIZE, BOX_SIZE)
@@ -37,10 +38,17 @@ function ns.UI.Checkbox(parent, options)
     end)
 
     if options.tooltip then
+        if options.disabledTooltip then
+            checkbox:SetMotionScriptsWhileDisabled(true)
+        end
         checkbox:SetScript("OnEnter", function(self)
+            local tooltip = options.tooltip
+            if options.disabledTooltip and not self:IsEnabled() then
+                tooltip = options.disabledTooltip
+            end
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(options.text or "")
-            GameTooltip:AddLine(options.tooltip,
+            GameTooltip:AddLine(tooltip,
                 TOOLTIP_TEXT_COLOR[1], TOOLTIP_TEXT_COLOR[2], TOOLTIP_TEXT_COLOR[3], true)
             GameTooltip:Show()
         end)

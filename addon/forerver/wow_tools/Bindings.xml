@@ -27,4 +27,9 @@
 		BFC_SetChatType()
 	</Binding>
 
+	<Binding name="LUEUR_TOGGLE" header="LUEUR" category="ADDONS">if Lueur_Binding then Lueur_Binding("toggle") end</Binding>
+	<Binding name="LUEUR_SWITCH" category="ADDONS">if Lueur_Binding then Lueur_Binding("switch") end</Binding>
+	<Binding name="LUEUR_IGNORE" category="ADDONS">if Lueur_Binding then Lueur_Binding("ignore") end</Binding>
+	<Binding name="RAYNNABESTIARY_INSPECT" header="RAYNNABESTIARY" category="ADDONS">if WoWToolsRaynnaInspect then WoWToolsRaynnaInspect() end</Binding>
+	<Binding name="RAYNNABESTIARY_HOVER" category="ADDONS" runOnUp="true">if WoWToolsRaynnaHover then WoWToolsRaynnaHover(keystate) end</Binding>
 </Bindings>

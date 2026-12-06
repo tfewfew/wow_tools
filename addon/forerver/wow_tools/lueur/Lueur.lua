@@ -10,20 +10,21 @@ local L = ns.L
 
 local S, glow = ns.state, ns.glow
 local Print, SafeCall, IsSecret, CategoryName, StateName = ns.Print, ns.SafeCall, ns.IsSecret, ns.CategoryName, ns.StateName
-local GetCVarValue, EnsureIconCVars, SetGate, WantedRange = ns.GetCVarValue, ns.EnsureIconCVars, ns.SetGate, ns.WantedRange
+local GetCVarValue, WantedRange = ns.GetCVarValue, ns.WantedRange
 local ApplyCVars, ApplyRange, RestoreCVars, ReturnCVars = ns.ApplyCVars, ns.ApplyRange, ns.RestoreCVars, ns.ReturnCVars
+local GuardCVars, CVarWriter = ns.GuardCVars, ns.CVarWriter
 local NameKey, questTexts, MatchQuestObjective, LearnFromTooltip = ns.NameKey, ns.questTexts, ns.MatchQuestObjective, ns.LearnFromTooltip
 local ReadLine, ReadCursor, ObjectID, MatchContainer, LearnContainers = ns.ReadLine, ns.ReadCursor, ns.ObjectID, ns.MatchContainer, ns.LearnContainers
 local Classify, Trained, ReadState, gathered = ns.Classify, ns.Trained, ns.ReadState, ns.gathered
 local GetNamePlate, ResolveTarget, activeUnits = ns.GetNamePlate, ns.ResolveTarget, ns.activeUnits
-local SetState, ShowLabel, Release, Attach, Present, Mute, Unmute, Shut = ns.SetState, ns.ShowLabel, ns.Release, ns.Attach, ns.Present, ns.Mute, ns.Unmute, ns.Shut
+local SetState, ShowLabel, Release, Attach, Present = ns.SetState, ns.ShowLabel, ns.Release, ns.Attach, ns.Present
 
 local db, cdb
 ns.OnSettings(function(account, character) db, cdb = account, character end)
 
 
 local POLL_INTERVAL = 0.12   -- réévaluation de la cible et de son état (secondes)
-
+local GUARD_INTERVAL = 1     -- entre deux regards sur les CVars que Lueur tient (secondes)
 local inCombat = false       -- entre PLAYER_REGEN_DISABLED et PLAYER_REGEN_ENABLED
 local leaving = false        -- déconnexion en cours : les CVars sont rendues, plus rien ne doit y toucher
 
@@ -64,74 +65,92 @@ local function DescribeTarget(unit, name, via, cursor, inRange)
 	return table.concat(parts, " | ")
 end
 
+-- Le joueur avait-il éteint l'icône des objets du décor avant que Lueur ne l'allume pour avoir leur
+-- nameplate ? Sur les objets qu'elle n'éclaire pas, Lueur masque alors ce que le jeu y dessine : la roue
+-- dentée sur l'eau quand le flotteur n'est pas éclairé, le nom et l'icône d'un banc écarté (signalé le
+-- 2026-11-20 et le 2026-11-29). Pas avec la lumière seule : la nameplate y est laissée au jeu.
+local function PlayerHidesObjectIcons()
+	return db.savedCVars ~= nil and db.savedCVars.SoftTargetIconGameObject == "0" and not glow.Bare()
+end
+
+-- Retire la lueur ; la nameplate d'un objet laissé dans l'ombre garde le choix du joueur
+local function Leave(plate)
+	Release()
+	if plate and PlayerHidesObjectIcons() then ns.HideNative(plate) end
+end
+
 -- La lueur est-elle suspendue par le contexte : en combat, ou en instance, si le joueur l'a demandé
 local function Paused()
 	if db.hideInCombat and (inCombat or InCombatLockdown()) then return true end
 	return db.hideInInstance and IsInInstance ~= nil and SafeCall(IsInInstance) == true
 end
 
--- Détermine la cible d'interaction courante, puis met en accord avec elle l'affichage natif
--- du jeu (ouvert seulement si elle mérite d'être mise en lumière) et la lueur elle-même.
--- Renvoie la nameplate d'une cible sans lueur que le jeu montre quand même, faute de pouvoir
--- refermer son affichage : Evaluate la masque.
+-- Détermine la cible d'interaction courante, et y met la lueur si elle le mérite. L'affichage natif
+-- du jeu n'est touché que sur la nameplate qui porte la lueur (HideNative) : le reste, nameplates de
+-- PNJ et de cadavres comprises, est ce que les réglages du joueur en font.
 local function Decide()
 	if leaving or glow.preview and not glow.preview.soft then return end
 	if not db.enabled then Release() return end
 	if Paused() then
 		Report(L.DEBUG_PAUSED)
 		Release()
-		local unit, plate = ResolveTarget()
-		if unit then return Shut(unit, plate) end
-		SetGate(false)
 		return
 	end
 
-	local unit, plate, via, unknown = ResolveTarget()
+	local unit, plate, via = ResolveTarget()
 	if plate or not unit then glow.plateMissingSince = nil end
 	if not unit then
 		if S.lastReport then Report(L.DEBUG_NO_TARGET) end
-		SetGate(unknown == true) -- faute de savoir, on laisse le jeu montrer sa cible
 		Release()
 		return
 	end
 	local name = SafeCall(UnitName, unit)
 	local label = name or "?"
-	-- seuls les objets du décor sont mis en lumière : ni PNJ, ni cadavres
+	-- The glow only applies to world objects.
 	if SafeCall(UnitIsGameObject, unit) ~= true then
 		Report(L.DEBUG_IGNORED:format(label))
 		Release()
-		return Shut(unit, plate)
+		return
 	end
 	-- ni les objets que le joueur a écartés par leur nom ; ceux que le jeu ne nomme pas (une chaise,
 	-- un banc) s'écartent tous ensemble, sous le nom vide
 	local known = glow.NameOf(unit)
 	if known and db.ignored[NameKey(known)] then
 		Report(L.DEBUG_SKIPPED:format(known == "" and L.NAME_UNNAMED or label))
-		Release()
-		return Shut(unit, plate)
+		Leave(plate)
+		return
 	end
 
-	local category, blocked, cursor, id = Classify(unit, name)
+	local category, blocked, cursor, id, readable = Classify(unit, name)
+	-- l'objet que le jeu désigne : si son butin s'ouvre, c'est de lui qu'il vient (LearnContainers)
+	if id then S.lastObject = { id = id, at = GetTime() } end
 	if id and (category == "ore" or category == "herb") then gathered[id] = true end
 	local state, inRange = ReadState(unit, blocked)
 	local wanted = category and cdb.categories[category] or false
 	if not wanted then
 		Report(L.DEBUG_HIDDEN:format(label, CategoryName(category)),
 			function() return DescribeTarget(unit, name, via, cursor, inRange) end)
-		Release()
-		return Shut(unit, plate)
+		Leave(plate)
+		return
 	end
 	-- ni une plante ou un filon que ce personnage ne sait pas récolter (demandé par des joueurs le 2026-10-14)
 	if db.hideUntrained and Trained(category) == false then
 		Report(L.DEBUG_UNTRAINED:format(label, CategoryName(category)),
 			function() return DescribeTarget(unit, name, via, cursor, inRange) end)
-		Release()
-		return Shut(unit, plate)
+		Leave(plate)
+		return
 	end
-	SetGate(true)
+	-- des autres objets, seulement ceux qui se lisent, si le joueur le demande (2026-11-20 : « only
+	-- highlight readables/books »)
+	if category == "other" and cdb.otherReadables and not readable then
+		Report(L.DEBUG_NOT_READABLE:format(label),
+			function() return DescribeTarget(unit, name, via, cursor, inRange) end)
+		Leave(plate)
+		return
+	end
 	if not plate then
-		-- la nameplate vient d'être demandée au jeu : la lueur s'y posera à son arrivée.
-		-- Si elle tarde, c'est que le jeu connaît la cible sans vouloir l'afficher.
+		-- la nameplate n'est pas encore là : la lueur s'y posera à son arrivée. Si elle tarde, c'est
+		-- que le jeu connaît la cible sans vouloir l'afficher.
 		Release()
 		local now = GetTime()
 		glow.plateMissingSince = glow.plateMissingSince or now
@@ -152,9 +171,8 @@ end
 -- ne la lui prend (`glow.held`, que Release regarde).
 local function Evaluate()
 	glow.held = glow.preview and glow.preview.soft or nil
-	local plate = Decide()
+	Decide()
 	glow.held = nil
-	if plate then Mute(plate) else Unmute() end
 end
 Evaluate = ns.Timed("evaluate", Evaluate) -- (son coût, pour /lueur status)
 
@@ -186,7 +204,6 @@ end
 local function StartPreview(anchor, category, soft)
 	glow.held = nil
 	Release()
-	if not soft then Unmute() end
 	Attach(anchor, category, "far")
 	glow.preview = { stage = 1, left = PREVIEW_STAGES[1][2], soft = soft or nil }
 	ShowLabel(nil, SampleName(category), category)
@@ -218,8 +235,43 @@ end
 local events = CreateFrame("Frame")
 local sincePoll = 0
 
+-- Un autre addon peut défaire les CVars de Lueur juste après le chargement : Plater les remet à
+-- VARIABLES_LOADED + 0,2 s (voir CVars.lua, Drifted) ; d'autres en cours de jeu. Lueur les revérifie
+-- RECHECK secondes après VARIABLES_LOADED et après chaque écran de chargement, toutes les
+-- GUARD_INTERVAL secondes, et juste après que le jeu a dit qu'une d'elles changeait (CVAR_UPDATE).
+local RECHECK = { 1, 5 }
+local rechecks = {}  -- moments (GetTime) des vérifications à venir
+local sinceGuard = 0
+
+local function ScheduleRecheck()
+	local now = GetTime()
+	for index, delay in ipairs(RECHECK) do rechecks[index] = now + delay end
+end
+
+-- Nom de l'addon qui a écrit une CVar en dernier, tel qu'il se dit
+local function WriterName(name)
+	local writer = CVarWriter(name)
+	return writer and writer.by ~= "?" and writer.by or L.WRITER_UNKNOWN
+end
+
+local function Recheck()
+	local outcome, name = GuardCVars()
+	if outcome == "back" then
+		Report(L.DEBUG_CVARS_BACK:format(name, WriterName(name)))
+	elseif outcome == "given" then
+		Print(L.MSG_CVAR_GIVEN:format(name, WriterName(name)))
+
+	end
+end
+
 events:SetScript("OnUpdate", function(_, elapsed)
 	if not db or leaving then return end
+	sinceGuard = sinceGuard + elapsed
+	if (rechecks[1] and GetTime() >= rechecks[1]) or sinceGuard >= GUARD_INTERVAL then
+		if rechecks[1] and GetTime() >= rechecks[1] then table.remove(rechecks, 1) end
+		sinceGuard = 0
+		Recheck()
+	end
 	if glow.preview then
 		UpdatePreview(elapsed)
 		if not (glow.preview and glow.preview.soft) then return end
@@ -228,7 +280,6 @@ events:SetScript("OnUpdate", function(_, elapsed)
 	if sincePoll >= POLL_INTERVAL then
 		sincePoll = 0
 		WatchLine()
-		EnsureIconCVars()
 		Evaluate()
 	end
 end)
@@ -271,25 +322,35 @@ end
 -- écraser nos valeurs : on les réapplique à ces moments-là.
 function handlers.VARIABLES_LOADED()
 	if db.enabled then ApplyCVars() end
+	ScheduleRecheck()
 end
 
 function handlers.PLAYER_ENTERING_WORLD()
 	if db.enabled then ApplyCVars() end
+	ScheduleRecheck()
 end
 
 function handlers.PLAYER_LOGOUT()
 	Release()
-	Unmute()
 	ReturnCVars()
 	leaving = true
 end
 
--- Les CVars ne se touchent plus une fois en combat : juste avant, on rouvre l'affichage
--- natif pour que la lueur continue d'apparaître sur les objets croisés pendant le combat,
--- ou on le referme si le joueur ne veut pas de lueur en combat.
 function handlers.PLAYER_REGEN_DISABLED()
-	if db.enabled then SetGate(not db.hideInCombat) end
 	inCombat = true
+end
+
+-- Une CVar a changé : si c'est une de celles que Lueur tient, elle est revue à l'image suivante, une
+-- fois l'écriture finie (CVars.lua, GuardCVars)
+function handlers.CVAR_UPDATE(name, value)
+	if ns.CVarChanged(name, value) then sinceGuard = GUARD_INTERVAL end
+end
+
+-- Clavier ou manette : Blizzard pose ou retire ses valeurs temporaires (CVars.lua, GAMEPAD_HELD), et
+-- Lueur réapplique les siennes une fois qu'il a fini
+function handlers.INPUT_DEVICE_INTERFACE_TRANSITION()
+	sinceGuard = GUARD_INTERVAL
+	if db.enabled then S.cvarsWaiting = true end
 end
 
 function handlers.PLAYER_REGEN_ENABLED()

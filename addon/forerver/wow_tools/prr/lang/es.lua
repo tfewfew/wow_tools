@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("es", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Componentes:",
         "crafted_by": "Fabricado con:",
         "reagent_for": "Componente de:",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("es", [==[
         }
     },
     "window": {
+        "shopping_lists": "Listas de compras",
+        "shopping_lists_tooltip": "Muestra el campo de cantidad y el botón de lista de compras de Auctionator en las recetas.",
+        "shopping_lists_requires_auctionator": "Instala y activa Auctionator para crear listas de compras para las recetas.",
+        "shopping_craft_count": "Número de elaboraciones. Las cantidades de componentes por elaboración se multiplican por este número.",
+        "shopping_create": "Crea o actualiza la lista de compras de Auctionator para esta receta.",
+        "shopping_names_loading": "Aún se están cargando algunos nombres de objetos. Vuelve a pulsar en un momento.",
         "slot_hint": "Mayús+clic en un objeto de las bolsas o arrástralo aquí",
         "reagent_for": "Componente de (%d):",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("es", [==[
             "language": "Idioma"
         },
         "sections": {
+            "recipe_costs": "Costes de componentes",
             "general": "General",
             "crafting": "Fabricación",
             "auction": "Casa de subastas",
@@ -138,6 +146,13 @@ ns.Localization.Add("es", [==[
             "links": "Enlaces de Wowhead",
             "loot_window": "Ventana de botín",
             "language": "Idioma del addon"
+        },
+        "tooltip_visibility": {
+            "name": "Mostrar descripciones cuando",
+            "description": "Elige cuándo aparecen las líneas de PRR en estas descripciones.",
+            "always": "Siempre",
+            "shift": "Mayús pulsada",
+            "ctrl": "Ctrl pulsado"
         },
         "show_tooltip": {
             "name": "Mostrar PRR en las descripciones",
@@ -158,6 +173,11 @@ ns.Localization.Add("es", [==[
         "show_auction_price": {
             "name": "Precio de subasta",
             "description": "La compra inmediata más baja de tu último escaneo del planificador, con la fecha."
+        },
+        "show_recipe_cost": {
+            "name": "Mostrar los costes de componentes",
+            "description": "Muestra el coste de subasta de los componentes para una elaboración en las descripciones de recetas y objetos.",
+            "profession_description": "Muestra los costes de componentes de esta profesión."
         },
         "show_disenchant": {
             "name": "Se desencanta en",

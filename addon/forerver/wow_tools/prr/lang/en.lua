@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("en", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Reagents:",
         "crafted_by": "Crafted by:",
         "reagent_for": "Reagent for:",
         "created_count": "x%d",
@@ -83,6 +84,12 @@ ns.Localization.Add("en", [==[
         }
     },
     "window": {
+        "shopping_lists": "Shopping lists",
+        "shopping_lists_tooltip": "Show the quantity field and the Auctionator shopping list button in recipe rows.",
+        "shopping_lists_requires_auctionator": "Install and enable Auctionator to create shopping lists for recipes.",
+        "shopping_craft_count": "Number of crafts. Reagent quantities per craft are multiplied by this number.",
+        "shopping_create": "Create or update the Auctionator shopping list for this recipe.",
+        "shopping_names_loading": "Some item names are still loading. Click again in a moment.",
         "slot_hint": "Shift+click an item in the bags or drag it here",
         "reagent_for": "Reagent for (%d):",
         "profession_count": "%s (%d)",
@@ -133,6 +140,7 @@ ns.Localization.Add("en", [==[
             "language": "Language"
         },
         "sections": {
+            "recipe_costs": "Reagent Costs",
             "general": "General",
             "crafting": "Crafting",
             "auction": "Auction House",
@@ -148,6 +156,13 @@ ns.Localization.Add("en", [==[
             "links": "Wowhead Links",
             "loot_window": "Loot Window",
             "language": "Addon Language"
+        },
+        "tooltip_visibility": {
+            "name": "Show tooltips when",
+            "description": "Choose when PRR lines appear in these tooltips.",
+            "always": "Always",
+            "shift": "Shift Pressed",
+            "ctrl": "Ctrl Pressed"
         },
         "show_tooltip": {
             "name": "Show PRR in item tooltips",
@@ -168,6 +183,11 @@ ns.Localization.Add("en", [==[
         "show_auction_price": {
             "name": "Auction price",
             "description": "The lowest buyout of the item from your last craft planner scan, with the scan date."
+        },
+        "show_recipe_cost": {
+            "name": "Show reagent costs",
+            "description": "Shows the auction cost of reagents for one craft in recipe and item tooltips.",
+            "profession_description": "Show reagent costs for this profession."
         },
         "show_disenchant": {
             "name": "Disenchants into",

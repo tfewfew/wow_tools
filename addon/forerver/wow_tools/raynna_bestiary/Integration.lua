@@ -19,6 +19,9 @@ events:SetScript("OnEvent", function(self, event, name)
         addon.db.bestiary = addon.db.bestiary or {}
         addon.db.appearance = addon.db.appearance or {}
         addon.InitializeLanguage()
+        BINDING_HEADER_RAYNNABESTIARY = addon.Text("Raynna's Bestiary")
+        BINDING_NAME_RAYNNABESTIARY_HOVER = addon.Text("Hover inspection key")
+        BINDING_NAME_RAYNNABESTIARY_INSPECT = addon.Text("Inspect current target")
         addon.WarmLootIndex()
         addon.PreloadTrackerPortraits()
         addon.BuildBestiary()

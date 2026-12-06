@@ -62,6 +62,15 @@ function Utilities.Open(value)
     return value
 end
 
+function Utilities.TooltipModeAllows(mode)
+    if mode == "shift" then
+        return IsShiftKeyDown()
+    elseif mode == "ctrl" then
+        return IsControlKeyDown()
+    end
+    return true
+end
+
 function Utilities.Lower(text)
     local lowered = text:lower()
     lowered = lowered:gsub("\208[\129\144-\175]", LowerCyrillic)

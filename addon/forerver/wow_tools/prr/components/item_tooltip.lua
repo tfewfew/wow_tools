@@ -25,6 +25,7 @@ local Config = ns.Config
 local GameData = ns.GameData
 local ItemNames = ns.Dataflows.ItemNames
 local RecipeIndex = ns.Dataflows.RecipeIndex
+local CraftPlanner = ns.Dataflows.CraftPlanner
 local Text = ns.Localization.Text
 
 local ItemTooltip = {}
@@ -32,6 +33,8 @@ ns.Components.ItemTooltip = ItemTooltip
 
 local LOADING_NAME = "..."
 local INDENT = "  "
+local ADDON_MARK = Config.COLOR_ADDON_MARK .. ns.Constants.ADDON_SHORT_TITLE .. "|r"
+local RECIPE_COST_SPACER_FONT_SIZE = 1   -- with the normal line spacing, a 3 px gap
 
 -- The profession with the skill levels of the recipe: [learn][yellow][green][gray].
 local function ProfessionTitle(recipe)
@@ -68,6 +71,18 @@ local function AddTeaches(tooltip, recipes, showLevels)
     end
 end
 
+local function RecipeCostText(recipe, requirePrice)
+    local settings = ns.db.settings
+    if not settings.showRecipeCost or not recipe or not recipe.reagents or #recipe.reagents == 0 then return nil end
+    if settings.recipeCostHiddenProfessions[recipe.profession] then return nil end
+
+    local evaluation = CraftPlanner.Evaluate(recipe, ns.Dataflows.AuctionPrices.GetLatest)
+    if requirePrice and evaluation.missing == #recipe.reagents then return nil end
+    local cost = ns.Components.SkillZones.CostValueText(evaluation, false)
+    return Config.COLOR_HEADER .. Text("tooltip.recipe_reagents") .. "|r " .. cost
+end
+
+local AddRecipeCostLine
 local function AddCraftedBy(tooltip, recipes, showAll)
     local shown = #recipes
     if not showAll then
@@ -80,9 +95,13 @@ local function AddCraftedBy(tooltip, recipes, showAll)
         if recipe.count > 1 then
             title = title .. Config.COLOR_TEXT .. " " .. Text("tooltip.created_count", recipe.count) .. "|r"
         end
-        tooltip:AddLine(title)
+        tooltip:AddDoubleLine(title, ADDON_MARK)
         tooltip:AddLine(INDENT .. ReagentsText(recipe), 1, 1, 1, true)
         ns.RecipeSources.AddTooltip(tooltip, recipe)
+        local costText = RecipeCostText(recipe, true)
+        if costText then
+            AddRecipeCostLine(tooltip, costText)
+        end
     end
     if shown < #recipes then
         tooltip:AddLine(INDENT .. Config.COLOR_HINT .. Text("tooltip.more_shift", #recipes - shown) .. "|r")
@@ -142,7 +161,7 @@ end
 -- the average worth of a disenchant.
 local function AddDisenchant(tooltip, results, showPrice)
     tooltip:AddDoubleLine(Config.COLOR_HEADER .. Text("tooltip.disenchant") .. "|r",
-        Config.COLOR_ADDON_MARK .. ns.Constants.ADDON_SHORT_TITLE .. "|r")
+        ADDON_MARK)
     for _, result in ipairs(results) do
         local itemID = result[1]
         local icon = C_Item.GetItemIconByID and C_Item.GetItemIconByID(itemID)
@@ -177,62 +196,91 @@ local function ShownRecipes(recipes)
     return shown
 end
 
--- A gap of a few pixels under our lines, before the lines of other addons: a
--- line " " in a tiny font (a usual blank line is ~14 px). The tooltip reuses
--- its font strings, so the font goes back when the tooltip is cleared.
-local spacerFont
-local shrunkLines = {}       -- [font string] = its font object before
+-- A line of space in a tiny font. The tooltip reuses its font strings, so
+-- restore their fonts when the tooltip is cleared.
+local spacerFonts = {}
+local shrunkLines = {}       -- [tooltip][font string] = its font object before
 local hookedTooltips = {}
 
-local function SpacerFont()
-    if not spacerFont and CreateFont then
-        spacerFont = CreateFont("WoWToolsPRRTooltipSpacerFont")
+local function SpacerFont(fontSize)
+    local font = spacerFonts[fontSize]
+    if not font and CreateFont then
+        local name = fontSize == Config.TOOLTIP_SPACER_FONT_SIZE and "WoWToolsPRRTooltipSpacerFont"
+            or "WoWToolsPRRTooltipSpacerFont" .. fontSize
+        font = CreateFont(name)
         local path = GameTooltipText and GameTooltipText:GetFont()
-        spacerFont:SetFont(path or "Fonts\\FRIZQT__.TTF", Config.TOOLTIP_SPACER_FONT_SIZE, "")
+        font:SetFont(path or "Fonts\\FRIZQT__.TTF", fontSize, "")
+        spacerFonts[fontSize] = font
     end
-    return spacerFont
+    return font
 end
 
-local function RestoreLines()
-    for line, fontObject in pairs(shrunkLines) do
+local function RestoreLines(tooltip)
+    local lines = shrunkLines[tooltip]
+    if not lines then return end
+    for line, fontObject in pairs(lines) do
         line:SetFontObject(fontObject)
-        shrunkLines[line] = nil
     end
+    shrunkLines[tooltip] = nil
 end
 
-local function AddSpacer(tooltip)
-    tooltip:AddLine(" ")
-    local name = tooltip.GetName and tooltip:GetName()
-    local font = SpacerFont()
-    if not name or not font or not tooltip.NumLines then return end
-    local line = _G[name .. "TextLeft" .. tooltip:NumLines()]
+local function ShrinkSpacerLine(tooltip, index, fontSize)
+    if not index then return end
+    local font = SpacerFont(fontSize)
+    if not font then return end
+    local line = tooltip.GetLeftLine and tooltip:GetLeftLine(index)
+    if not line then
+        local name = tooltip.GetName and tooltip:GetName()
+        line = name and _G[name .. "TextLeft" .. index]
+    end
     if not line then return end
-    shrunkLines[line] = shrunkLines[line] or line:GetFontObject() or GameTooltipText
+    local lines = shrunkLines[tooltip] or {}
+    shrunkLines[tooltip] = lines
+    lines[line] = lines[line] or line:GetFontObject() or GameTooltipText
     line:SetFontObject(font)
     if not hookedTooltips[tooltip] then
         hookedTooltips[tooltip] = true
         tooltip:HookScript("OnTooltipCleared", RestoreLines)
     end
 end
+
+local function AddSpacer(tooltip)
+    tooltip:AddLine(" ")
+    local index = tooltip.NumLines and tooltip:NumLines()
+    ShrinkSpacerLine(tooltip, index, Config.TOOLTIP_SPACER_FONT_SIZE)
+end
 ItemTooltip.AddSpacer = AddSpacer   -- the gathering lines end the same way
+
+function AddRecipeCostLine(tooltip, costText)
+    tooltip:AddLine(" ")
+    local index = tooltip.NumLines and tooltip:NumLines()
+    tooltip:AddDoubleLine(costText, ADDON_MARK, 1, 1, 1)
+    ShrinkSpacerLine(tooltip, index, RECIPE_COST_SPACER_FONT_SIZE)
+end
+
+function ItemTooltip.AddRecipeCost(tooltip, recipe)
+    local costText = RecipeCostText(recipe)
+    if not costText then return false end
+    AddRecipeCostLine(tooltip, costText)
+    return true
+end
 
 function ItemTooltip.Fill(tooltip, itemID)
     local settings = ns.db.settings
-    if not settings.showTooltip then return end
+    if not settings.showTooltip or not ns.Utilities.TooltipModeAllows(settings.itemTooltipVisibility) then return end
     local hasPrice = settings.showAuctionPrice and AddAuctionPrice(tooltip, itemID)
-    local craftedBy = settings.showCraftedBy and ShownRecipes(RecipeIndex.CraftedBy(itemID))
+    local craftedRecipes = (settings.showCraftedBy or settings.showRecipeCost) and RecipeIndex.CraftedBy(itemID)
+    local craftedBy = settings.showCraftedBy and ShownRecipes(craftedRecipes)
     local reagentFor = settings.showReagentFor and ShownRecipes(RecipeIndex.ReagentFor(itemID))
-    local teaches = (settings.showSkillLevels or settings.showCraftedBy) and ShownRecipes(RecipeIndex.TaughtBy(itemID))
+    local taughtRecipes = RecipeIndex.TaughtBy(itemID)
+    local teaches = (settings.showSkillLevels or settings.showCraftedBy) and ShownRecipes(taughtRecipes)
     local disenchant = settings.showDisenchant and ns.Dataflows.Disenchant.Results(itemID)
-    if not craftedBy and not reagentFor and not teaches and not disenchant then
-        if hasPrice then
-            tooltip:Show()
-        end
-        return
-    end
-
+    local hasDetails = craftedBy or reagentFor or teaches or disenchant
     local showAll = IsShiftKeyDown()
-    tooltip:AddLine(" ")
+
+    if hasDetails then
+        tooltip:AddLine(" ")
+    end
     if teaches then
         AddTeaches(tooltip, teaches, settings.showSkillLevels)
     end
@@ -245,7 +293,31 @@ function ItemTooltip.Fill(tooltip, itemID)
     if disenchant then
         AddDisenchant(tooltip, disenchant, settings.showDisenchantPrice)
     end
-    AddSpacer(tooltip)
-    tooltip:Show()
+    -- Visible Crafted by entries already include their costs.
+    if settings.showRecipeCost and craftedRecipes then
+        local remaining = showAll and #craftedRecipes or Config.TOOLTIP_CRAFTED_RECIPES
+        for _, recipe in ipairs(craftedRecipes) do
+            if not settings.showCraftedBy or settings.tooltipHiddenProfessions[recipe.profession] then
+                local costText = RecipeCostText(recipe, true)
+                if costText then
+                    AddRecipeCostLine(tooltip, costText)
+                    hasDetails = true
+                    remaining = remaining - 1
+                    if remaining == 0 then break end
+                end
+            end
+        end
+    end
+    for _, recipe in ipairs(taughtRecipes or {}) do
+        if ItemTooltip.AddRecipeCost(tooltip, recipe) then
+            hasDetails = true
+        end
+    end
+    if hasDetails then
+        AddSpacer(tooltip)
+    end
+    if hasDetails or hasPrice then
+        tooltip:Show()
+    end
 end
 end)

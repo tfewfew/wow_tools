@@ -53,7 +53,7 @@ local function BuildCursorLookup()
 		for _, prefix in ipairs({ "", "Unable" }) do
 			local path = "Interface\\Cursor\\" .. prefix .. name
 			local id = SafeCall(GetFileIDFromPath, path) or SafeCall(GetFileIDFromPath, path .. ".blp")
-			if id then cursorLookup[id] = { category, prefix ~= "" } end
+			if id then cursorLookup[id] = { category, prefix ~= "", name:lower() } end
 		end
 	end
 end
@@ -249,38 +249,41 @@ local CURSOR_KEYWORDS = {
 }
 
 -- Renvoie la catégorie et l'indicateur "grisé" (variante Unable : interaction impossible
--- pour l'instant) lus dans un nom de curseur
+-- pour l'instant) lus dans un nom de curseur, et le mot qui l'a reconnu
 local function ReadCursorName(name)
 	if type(name) ~= "string" then return nil end
 	name = name:lower()
 	local blocked = name:find("unable", 1, true) ~= nil
 	for _, entry in ipairs(CURSOR_KEYWORDS) do
-		if name:find(entry[1], 1, true) then return entry[2], blocked end
+		if name:find(entry[1], 1, true) then return entry[2], blocked, entry[1] end
 	end
 	return nil, blocked
 end
 
--- Renvoie : l'objet a-t-il une icône de curseur, sa catégorie, grisée ou non, et le nom
--- brut du curseur (pour le debug)
+-- Renvoie : l'objet a-t-il une icône de curseur, sa catégorie, grisée ou non, le nom brut du
+-- curseur (pour le debug) et le mot qui l'a reconnu ("inspect" : la loupe d'un livre, d'un écriteau).
+-- Le cinquième argument, preferGamepadIcon (UnitDocumentation, build 1.60.1.71139), est donné faux :
+-- en interface manette, c'est le curseur qu'il faut lire, pas l'image d'un bouton.
 local function ReadCursor(unit)
-	if not SafeCall(SetUnitCursorTexture, probe, unit, nil, true) then return false end
+	if not SafeCall(SetUnitCursorTexture, probe, unit, nil, true, false) then return false end
 	local texture = probe:GetTexture()
 	local atlas = probe.GetAtlas and probe:GetAtlas()
 	if IsSecret(texture) then texture = nil end
 	if IsSecret(atlas) then atlas = nil end
 
-	local category, blocked
+	local category, blocked, kind
 	local known = type(texture) == "number" and cursorLookup[texture]
 	if known then
 		category, blocked = known[1], known[2]
+		kind = select(3, ReadCursorName(known[3]))
 	else
-		category, blocked = ReadCursorName(texture)
+		category, blocked, kind = ReadCursorName(texture)
 		if not category then
-			local fromAtlas, atlasBlocked = ReadCursorName(atlas)
-			category, blocked = fromAtlas, blocked or atlasBlocked
+			local fromAtlas, atlasBlocked, atlasKind = ReadCursorName(atlas)
+			category, blocked, kind = fromAtlas, blocked or atlasBlocked, atlasKind
 		end
 	end
-	return true, category, blocked or false, atlas or texture
+	return true, category, blocked or false, atlas or texture, kind
 end
 
 -- Numéro de l'objet dans les données du jeu, le même pour tous les objets d'une sorte. Il se lit
@@ -314,21 +317,43 @@ end
 -- Le butin s'ouvre : le jeu dit de quel objet vient chaque part (son GUID). Le numéro d'un objet
 -- du décor que le joueur fouille est retenu : c'est ce qui range parmi les coffres une caisse ou
 -- un tonneau, dont le nom ne dit rien, et tout coffre dans une langue que CHEST_WORDS n'a pas.
--- Ni le flotteur, ni les filons et les plantes, que leur curseur désigne.
+-- Ni le flotteur, ni les filons et les plantes, que leur curseur désigne. Et seulement l'objet que le
+-- jeu venait de désigner (S.lastObject, noté par Lueur.lua), hors pêche (un banc de poissons est un
+-- objet du décor), et pas un objet qui ne donnait que du butin de quête : un caisson de quête n'est
+-- pas un coffre, et le reconnaître à tort l'en retire. (Les gardes de Sparklescope6000, Sparkles.lua.)
 local gathered = {}  -- numéro des filons et des plantes que le jeu a désignés depuis le chargement
+local LEARN_DELAY = 10 -- secondes au plus entre la désignation d'un objet et l'ouverture de son butin
+
+-- La part `slot` du butin ouvert est-elle un objet de quête ? nil si le jeu ne le dit pas
+local function QuestLoot(slot)
+	if not GetLootSlotInfo then return nil end
+	local ok, _, _, _, _, _, _, isQuestItem = pcall(GetLootSlotInfo, slot)
+	if not ok or IsSecret(isQuestItem) then return nil end
+	return isQuestItem == true
+end
 
 local function LearnContainers()
 	if not (GetNumLootItems and GetLootSourceInfo) then return end
-	for slot = 1, SafeCall(GetNumLootItems) or 0 do
+	if IsFishingLoot and SafeCall(IsFishingLoot) == true then return end
+	local last = S.lastObject
+	if not (last and last.id and GetTime() - last.at <= LEARN_DELAY) then return end
+	local count = SafeCall(GetNumLootItems) or 0
+	local questOnly = count > 0
+	for slot = 1, count do
+		if QuestLoot(slot) ~= true then questOnly = false end
+	end
+	for slot = 1, count do
 		local id = GUIDObject(SafeCall(GetLootSourceInfo, slot))
-		if id and not BOBBER_IDS[id] and not gathered[id] then db.containers[id] = true end
+		if id and id == last.id and not BOBBER_IDS[id] and not gathered[id] then
+			db.containers[id] = not questOnly or nil
+		end
 	end
 end
 
--- Renvoie la catégorie de l'objet, l'indicateur "grisé", le nom de curseur brut et le numéro de
--- l'objet, si le jeu le donne
+-- Renvoie la catégorie de l'objet, l'indicateur "grisé", le nom de curseur brut, le numéro de
+-- l'objet, si le jeu le donne, et s'il se lit (un livre, un écriteau : le curseur loupe)
 local function Classify(unit, name)
-	local hasCursor, category, blocked, cursor = ReadCursor(unit)
+	local hasCursor, category, blocked, cursor, kind = ReadCursor(unit)
 	-- Un curseur de service dit ce qu'est l'objet : ni son nom ni la pêche n'en font autre chose.
 	-- (Vu en jeu le 2026-10-13 : « Boîte aux lettres → quête », par le mot « boîte » d'un objectif.)
 	-- Seul le jeu peut encore le rattacher à une quête.
@@ -357,7 +382,7 @@ local function Classify(unit, name)
 	if not category and (hasCursor or (UnitIsInteractable and SafeCall(UnitIsInteractable, unit) == true)) then
 		category = "other"
 	end
-	return category, blocked, cursor, id
+	return category, blocked, cursor, id, kind == "inspect"
 end
 
 -- Le personnage a-t-il le métier qui récolte cette catégorie ? true, false, ou nil quand le jeu ne le

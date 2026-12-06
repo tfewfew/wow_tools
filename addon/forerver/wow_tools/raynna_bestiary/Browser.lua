@@ -6,6 +6,45 @@ local frame, search, scrollbar, countLabel
 local results, rows, offset = {}, {}, 0
 local tracked, scope = {}, 'all'
 local trackerOnly = false
+local families = {
+    wolf = {'wolf', 'worg', 'timber', 'ice claw', 'black wolf', 'pack'},
+    bear = {'bear', 'grizzly', 'ursa', 'skitterweb'},
+    cat = {'cat', 'panther', 'tiger', 'lion', 'saber'},
+    spider = {'spider', 'tarantula', 'webwood', 'skitterweb'},
+    boar = {'boar', 'tusk', 'razor'},
+    raptor = {'raptor', 'strider'},
+    crocolisk = {'crocolisk', 'crocodile'},
+}
+
+local function queryTokens(query)
+    local tokens = {}
+    for token in string.lower(query or ''):gmatch('%S+') do
+        tokens[#tokens + 1] = token
+    end
+    return tokens
+end
+local function matchesName(name, query, tokens)
+    name = string.lower(name or '')
+    if name:find(query, 1, true) then return true end
+    -- Token prefixes and a small set of creature-family terms let "wolf"
+    -- find related named creatures, not only NPC names containing that word.
+    local words = {}
+    for word in name:gmatch('%a+') do words[word] = true end
+    for _, token in ipairs(tokens) do
+        local found = false
+        for word in pairs(words) do
+            if word:sub(1, #token) == token then found = true; break end
+        end
+        if not found then
+            for _, family in ipairs(families[token] or {}) do
+                if name:find(family, 1, true) then found = true; break end
+            end
+        end
+        if not found then return false end
+    end
+    return true
+end
+
 local names, englishNames
 
 function A.FindNPCs(query, source)
@@ -41,13 +80,14 @@ function A.FindNPCs(query, source)
             allowed[id] = true
         end
     end
-    query = string.lower(query or '')
+    query = string.lower(query or ''):gsub('%s+', ' '):match('^%s*(.-)%s*$')
+    local tokens = queryTokens(query)
     local result = {}
     for id, name in pairs(names) do
         if
             (not allowed or allowed[id])
-            and (query == '' or tostring(id) == query or string.find(string.lower(name), query, 1, true)
-                or string.find(string.lower(englishNames[id] or ''), query, 1, true))
+            and (query == '' or tostring(id) == query or matchesName(name, query, tokens)
+                or matchesName(englishNames[id], query, tokens))
         then
             result[#result + 1] = { id = id, name = name }
         end
@@ -56,7 +96,7 @@ function A.FindNPCs(query, source)
         if
             not names[id]
             and (not allowed or allowed[id])
-            and (query == '' or tostring(id) == query or string.find(string.lower(name), query, 1, true))
+            and (query == '' or tostring(id) == query or matchesName(name, query, tokens))
         then
             result[#result + 1] = { id = id, name = name }
         end

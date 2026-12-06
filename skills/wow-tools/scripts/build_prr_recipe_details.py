@@ -27,19 +27,21 @@ PROFESSIONS = ('Alchemy', 'Blacksmithing', 'Cooking', 'Enchanting', 'Engineering
                'Firstaid', 'Fishing', 'Herbalism', 'Leatherworking', 'Mining', 'Skinning', 'Tailoring')
 # These IDs lack names in ProfessionDB. Cross-checked against the bundled QuestieDB 1.1.1 NPC records.
 TRAINER_NAMES = {3184: "Miao'zan", 3484: "Kil'hala", 4159: "Me'lynn", 7871: "Se'Jib"}
-CALIBRATION_BUILD = '1.60.1.71037'
+CALIBRATION_BUILD = '1.60.1.71139'
 CALIBRATION_TABLES = {
-    'SkillLineAbility': SKILLLINE_SHA256,
-    'ItemSparse': '40a846d609a35d6fa4df63dfe0fed4166a96e753d2fe8f7f87fb0023ab50a1b0',
-    'ItemEffect': '0272d47d6bed698febbe29a4b58882adcf6c2bf43d211f926bfd96be47ae8a23',
-    'ItemXItemEffect': 'dd612cf4d32a4287861f57b9a19421f6bf111531b084197a3033a4f8c794c397',
-    'SpellEffect': 'a0afcd6a6bfd078e6eaf77df82922c435a9a4558593cf78dfb483631a7b9bfd3',
+    'SkillLineAbility': 'ecdc96fca011a72281802b0a10e6e36dbcc9c072c2dfae93b5ceaa9f31aa74e7',
+    'ItemSparse': '04ef3ef49aed8f98b0ffe357f980b08afd6e32b62ef592afe03e620ab95e6648',
+    'ItemEffect': '91cb8d9389de3088660965501c1ca720050abd48655e3369efb55565dcee5b99',
+    'ItemXItemEffect': '34545365043a710f0fc9a312fc547dec0162ac5b9ee97d5c58be1ff918bb7fd8',
+    'SpellEffect': '970158fb0ea34695b1d59837a8a612d72b76592f941324372095e1566ea461f2',
 }
-CALIBRATION_TRAINER_COMMIT = '5d76a9e5bbba33b97a98774103ccc607ad2463c1'
+CALIBRATION_TRAINER_COMMIT = '0b2a341c4e28f2a8a1e1bced558f52327f9ed82c'
 CALIBRATION_TRAINERS = {
     '1.60.1.70938': '4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad',
-    '1.60.1.70959': 'ee9d2ae0b58b332ae0508421ad2816ae9bdcbbc623f1fdbea1cca559ec1cf154',
-    '1.60.1.71037': 'c78ea2bbaef22059f8bd4c8d542b246ce9126e3ba0f65395da7c320286f18f03',
+    '1.60.1.70959': '8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8',
+    '1.60.1.71037': '5b36c5705f7a0144ce5df0b5d2123c4e0425dc63dde65b70285d360bef33b699',
+    '1.60.1.71091': 'e45c4b3f08807d034df4810512c745d81f227ce155668e1b6369a588c14b8685',
+    '1.60.1.71139': 'd1e603e478694a167532f4ce1fe3d87e100df35fddc89dd1b135528980669a16',
 }
 TRAINER_SKILL_NAMES = {
     129: {'First Aid'}, 164: {'Blacksmithing'}, 165: {'Leatherworking'},
@@ -738,7 +740,7 @@ def main():
     write_utf8(target / 'LICENSE-ProfessionDB.txt', archive.read('ProfessionDB/LICENSE').decode('utf8').rstrip() + '\n')
     write_utf8(target / 'LICENSE-EfficientGames.txt', (args.forever_data / 'LICENSE').read_text(encoding='utf8').rstrip() + '\n')
     provenance = {
-        'updatedAt': '2026-11-30',
+        'updatedAt': '2026-12-06',
         'prrUpstreamMerge': {
             'auditBaselineCommit': PRR_AUDIT_BASELINE,
             'adoptedVersion': adopted_source['version'],

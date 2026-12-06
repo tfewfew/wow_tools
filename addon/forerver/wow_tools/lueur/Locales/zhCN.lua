@@ -89,11 +89,12 @@ L.EFFECT_SPARKLE_TIP = "点点闪光在物体周围闪烁，没有任何光圈�
 -- Menu
 ---------------------------------------------------------------------------
 
-L.HEADER_SILHOUETTE = "轮廓"
+L.HEADER_SILHOUETTE = "角色周围的裁切"
 L.HEADER_OBJECTS = "高亮的物体"
 L.HEADER_HIDE = "隐藏特效"
 L.HEADER_DETECTION = "检测"
 L.HEADER_GENERAL = "综合"
+L.HEADER_ADVANCED = "高级"
 L.SETTINGS = "设置"
 
 L.SCOPE_ALL = "全部"
@@ -113,25 +114,25 @@ L.INTENSITY = "亮度"
 L.INTENSITY_TIP = "特效的明亮程度。"
 L.OFFSET = "垂直偏移"
 L.OFFSET_TIP = "相对于物体的姓名板上下移动特效。预览会显示它的位置。"
-L.FADE = "随姓名板淡出"
+L.FADE = "被场景遮挡时淡出"
 L.FADE_TIP = "特效随物体的姓名板一起淡出，例如被场景遮挡时。"
 
 L.SILHOUETTE = "从我的角色身后穿过"
 L.SILHOUETTE_TIP = "特效沿你的角色轮廓被裁切，看起来像从你身后穿过，而不是盖住你。"
-L.ZONE_SIZE = "裁切大小"
+L.ZONE_SIZE = "大小"
 L.ZONE_SIZE_TIP = "特效盖到角色时调大，离角色太远时调小。每个角色单独保存。"
-L.ZONE_HEIGHT = "裁切高度"
+L.ZONE_HEIGHT = "高度"
 L.ZONE_HEIGHT_TIP = "上下移动裁切区域。每个角色单独保存。"
-L.ZONE_SHOW = "显示裁切区域"
+L.ZONE_SHOW = "显示轮廓"
 L.ZONE_SHOW_TIP = "用红线勾出裁切区域：它应当贴合你的角色。关闭此窗口后消失。"
 
 L.SHOW_NAME = "显示名称"
 L.SHOW_NAME_TIP = "在物体上方显示它的名称，取代游戏自带的名称。"
 L.SHOW_ICON = "显示图标"
 L.SHOW_ICON_TIP = "在物体上方显示它的互动图标，取代游戏自带的图标。"
-L.TEXT_SIZE = "文字大小"
+L.TEXT_SIZE = "名称大小"
 L.TEXT_SIZE_TIP = "物体上方名称的大小，相对于游戏自带的文字。"
-L.FONT = "字体"
+L.FONT = "名称字体"
 L.FONT_TIP = "物体上方名称的字体。"
 L.FONT_GAME = "游戏字体"
 L.COLOR = "颜色"
@@ -144,17 +145,17 @@ L.TIP_COLOR_SET = "左键点击：选择颜色"
 L.TIP_COLOR_RESET = "右键点击：恢复原始颜色"
 L.IGNORED = "已忽略的物体：%d"
 L.IGNORED_TIP = "无论属于哪个类别都不会显示特效的物体。/lueur ignore list 列出它们，/lueur ignore clear 全部清除。"
-L.IGNORE_TARGET = "忽略目标"
-L.IGNORE_TARGET_TIP = "忽略你当前面对的物体，以及所有同名物体。对已忽略的物体点击两次可取消忽略。"
+L.IGNORE_TARGET = "忽略发光的物体"
+L.IGNORE_TARGET_TIP = "忽略 Lueur 当前照亮的物体，以及所有同名物体。面对已忽略的物体时，点击两次可取消忽略。"
 
 L.HIDE_COMBAT = "战斗中"
 L.HIDE_COMBAT_TIP = "战斗中不显示特效。"
 L.HIDE_INSTANCE = "副本中"
 L.HIDE_INSTANCE_TIP = "在地下城、团队副本和战场中不显示特效。"
-L.HIDE_LOCKED = "无法使用的物体"
+L.HIDE_LOCKED = "我无法使用的物体"
 L.HIDE_LOCKED_TIP = "游戏暂时不允许使用的物体不显示特效：技能太低、物体已上锁…游戏只有在你进入互动距离后才会给出提示。"
-L.HIDE_UNTRAINED = "未学专业的草药和矿石"
-L.HIDE_UNTRAINED_TIP = "此角色未学草药学时草药不显示特效，未学采矿时矿石不显示特效。"
+L.HIDE_UNTRAINED = "草药和矿石：仅限已学专业"
+L.HIDE_UNTRAINED_TIP = "此角色学了草药学，草药才会发光；学了采矿，矿石才会发光。"
 
 L.RANGE = "距离"
 L.RANGE_TIP = "游戏可以在多远的距离内选取要高亮的物体。"
@@ -166,9 +167,7 @@ L.ARC_1 = "前方"
 L.ARC_1_TIP = "你前方的所有物体。"
 L.ARC_2 = "所有方向"
 L.ARC_2_TIP = "任何方向，包括你的背后。"
-L.EXCLUSIVE = "只显示高亮的目标"
-L.EXCLUSIVE_TIP = "游戏不再标出没有特效的互动目标：NPC、邮箱…取消勾选后，游戏会在每个互动目标上显示名称和图标。"
-L.GLOW_ONLY = "仅光效"
+L.GLOW_ONLY = "保留游戏的名称和图标"
 L.GLOW_ONLY_TIP = "Lueur 不再显示物体的名称和图标，保留游戏或其他插件在那里显示的内容。启用 Plumber 的 Soft Target 姓名板时始终生效。"
 
 L.KEY = "互动键"
@@ -183,7 +182,6 @@ L.TIP_KEY_CLEAR = "右键点击：清除按键"
 L.LANGUAGE = "语言"
 L.LANGUAGE_TIP = "Lueur 的文本和命令使用的语言。"
 L.LANGUAGE_AUTO = "自动"
-L.LANGUAGE_AUTO_TIP = "跟随游戏的语言。"
 
 L.ENABLE = "启用 Lueur"
 L.ENABLE_TIP = "禁用后，Lueur 会把你原来的目标选取设置还给游戏。"
@@ -192,10 +190,10 @@ L.MINIMAP_TIP = "在小地图边缘显示 Lueur 的按钮。"
 L.DEBUG = "在聊天窗口显示诊断"
 L.DEBUG_TIP = "在聊天窗口中说明每个被选取的物体，以及 Lueur 对它的判断。"
 
-L.HEADER_SWITCH = "两个采集专业"
+L.HEADER_SWITCH = "草药和矿石追踪"
 L.NODE_SWITCH = "交替切换两种追踪"
 L.NODE_SWITCH_TIP = "游戏只显示寻找草药或寻找矿物的标记，不能同时显示。每当你移动了足够的距离，Lueur 就会切换到另一种追踪。每个角色单独设置。"
-L.NODE_SWITCH_YARDS = "切换间隔距离"
+L.NODE_SWITCH_YARDS = "切换间隔"
 L.NODE_SWITCH_YARDS_TIP = "你移动多远后 Lueur 切换到另一种追踪。"
 
 L.PREVIEW_NO_MODEL = "此客户端无法显示 3D 模型"
@@ -213,8 +211,8 @@ L.PROFILE_DELETE = "删除"
 L.PROFILE_DELETE_TIP = "删除此配置文件。使用它的角色将改用第一个配置文件。再次点击以确认。"
 L.PROFILE_OK = "确定"
 L.PROFILE_CANCEL = "取消"
-L.DEFAULTS = "默认设置"
-L.DEFAULTS_TIP = "将特效和检测设置恢复为原始值。再次点击以确认。"
+L.DEFAULTS = "重置"
+L.DEFAULTS_TIP = "将此配置文件和此角色的设置恢复为原始值。再次点击以确认。"
 L.FOOTER = "Lueur %s  ·  /lueur help：全部命令"
 
 L.OPTIONS_NOTE = "当你靠近矿脉、草药、任务物体和宝箱时，让它们发光。"
@@ -233,8 +231,6 @@ L.TIP_DRAG = "拖动：移动此按钮"
 L.MSG_ENABLED = "已启用。"
 L.MSG_DISABLED = "已禁用，你原来的设置已恢复。"
 L.MSG_RESTART = "请完全重启游戏以完成 Lueur 的更新。"
-L.MSG_EXCLUSIVE_ON = "游戏不再标出没有特效的目标。"
-L.MSG_EXCLUSIVE_OFF = "游戏会显示每个互动目标（NPC、场景物体…）的名称和图标。"
 L.MSG_SILHOUETTE_ON = "特效从你的角色身后穿过。"
 L.MSG_SILHOUETTE_OFF = "特效盖住你的角色。"
 L.MSG_CUTOUT_UNAVAILABLE = "裁切不可用：%s。"
@@ -274,10 +270,7 @@ L.STATUS_CLIENT = "客户端 %s（%s），语言 %s；Lueur 的文本：%s。当
 L.STATUS_CVAR_UNKNOWN = "此客户端没有该项"
 L.STATUS_CVAR_DEFAULT = " （默认 %s）"
 L.STATUS_EXPECTED = "Lueur 期望的值：距离 %d，范围 %d"
-L.STATUS_GATE = "只标出高亮的目标：%s | 游戏原生显示当前：%s"
 L.STATUS_GLOW_ONLY = "仅光效：%s | Plumber 的软目标名称：%s"
-L.GATE_OPEN = "开启"
-L.GATE_CLOSED = "关闭"
 L.STATUS_SILHOUETTE = "特效在角色身后：%s"
 L.STATUS_UNAVAILABLE = "不可用，%s"
 L.STATUS_DIRECT = "直接从“softinteract”读取目标：%s"
@@ -318,6 +311,7 @@ L.DEBUG_SKIPPED = "%s 已忽略（在你的忽略列表中）"
 L.DEBUG_HIDDEN = "%s → %s，无特效（类别已隐藏或未知）"
 L.DEBUG_UNTRAINED = "%s → %s，无特效（此角色未学该专业）"
 L.DEBUG_NO_PLATE = "%s → %s，已检测到但没有姓名板：无法显示特效"
+L.DEBUG_CVARS_BACK = "%s 被 %s 改动：Lueur 重新应用其设置。"
 L.DEBUG_SHOWN = "%s → %s，%s"
 L.DEBUG_CURSOR = "鼠标指针：%s"
 L.DEBUG_VIA = "目标：%s"
@@ -343,6 +337,36 @@ L.DEBUG_BEHIND = "在镜头后方：%s"
 ---------------------------------------------------------------------------
 
 L.HELP_HEADER = "命令："
+-- 2.1.0 : son, PNJ, objets à lire, alternance en ville, raccourcis
+L.SOUND = "发现提示音"
+L.SOUND_TIP = "新物体发光时播放的声音（同一物体每 30 秒一次）。"
+L.SOUND_NONE = "无"
+L.SOUND_WAYPOINT = "路径点"
+L.SOUND_PING = "信号"
+L.SOUND_CHIME = "钟声"
+L.SOUND_TOAST = "通知"
+L.SOUND_COIN = "硬币"
+L.SOUND_PAGE = "翻页"
+L.MSG_SOUNDS = "声音：%s。当前：%s。"
+L.NPC_PAUSE = "在友方 NPC 附近暂停 Lueur"
+L.NPC_PAUSE_TIP = "当游戏选中友方角色作为互动目标时，Lueur 会暂时还原你自己的互动键设置，直到你走开：无目标施放的法术会落在你身上，而不是他身上。"
+L.OTHER_READABLES = "其他物体：仅可阅读的"
+L.OTHER_READABLES_TIP = "在“其他物体”类别中，只有书本、便条和告示牌会发光。"
+L.NODE_SWITCH_REST = "城市和旅店除外"
+L.NODE_SWITCH_REST_TIP = "在休息区域不交替追踪。乘坐飞行点、站在船上、战斗中、面对敌对目标或公共冷却期间也从不交替。"
+L.DEBUG_NPC_PAUSE = "%s：友方角色，暂时还原你的互动键"
+L.DEBUG_NOT_READABLE = "%s → 不可阅读的其他物体：无效果"
+L.MSG_CVAR_GIVEN = "%s 不断被 %s 改动：Lueur 不再恢复它。请关闭该插件的相应选项，然后 /lueur on。"
+L.MSG_INTERACT_OFF = "互动键已在游戏选项中关闭：Lueur 也随之关闭，它需要这个键。/lueur on 可同时重新开启两者。"
+L.WRITER_UNKNOWN = "游戏或未知插件"
+L.STATUS_WRITER = "%s 最后由 %s 改动，%d 秒前"
+L.STATUS_GIVEN = "%s 已让给 %s"
+L.STATUS_GAMEPAD = "手柄界面：%s（此时游戏会自行设定互动键、距离和方向）"
+L.STATUS_NPC = "不干扰 NPC：%s，进行中：%s"
+L.BINDING_TOGGLE = "开启或关闭 Lueur"
+L.BINDING_SWITCH = "开启或关闭追踪交替"
+L.BINDING_IGNORE = "忽略发光的物体"
+
 L.HELP = {
 	"/lueur — 打开或关闭设置窗口（等同于点击小地图按钮）",
 	"/lueur minimap — 显示或隐藏小地图按钮",
@@ -361,13 +385,16 @@ L.HELP = {
 	"/lueur silhouette show | <大小 %> [高度 %] — 显示并调整裁切区域",
 	"/lueur range <{range}> — 游戏选取物体的距离，单位为码（默认 {range=}）",
 	"/lueur arc <{arc}> — 0 正前方，1 前方，2 所有方向（默认 {arc=}）",
-	"/lueur exclusive — 游戏是否只标出有特效的目标",
 	"/lueur glowonly — Lueur 是否只绘制光效，把目标的姓名板（名称、图标）交给游戏或其他插件",
 	"/lueur combat | instance | unavailable | profession — 是否在战斗中、副本中、无法使用的物体上、未学专业的草药和矿石上隐藏特效",
 	"/lueur key <按键> | none — 绑定用来拾取高亮物体的按键（F, SHIFT-E, BUTTON4…）；不带按键时显示当前按键",
 	"/lueur ore | herb | quest | chest | bobber | other — 为此角色显示或隐藏某个类别",
 	"/lueur profile [<名称>] — 列出配置文件，或让此角色使用该名称的配置文件",
 	"/lueur switch [<{nodeSwitchYards}>] — 同时拥有两个采集专业时：随着你的移动交替切换寻找草药和寻找矿物；数字用来设置切换间隔，单位为码（默认 {nodeSwitchYards=}）",
+	"/lueur sound [类别] <名称> | none — 新物体发光时的声音；不带名称则列出",
+	"/lueur npc — 在友方 NPC 附近是否暂时还原你的互动键，让无目标法术落在你身上",
+	"/lueur books — 其他物体中是否只让可阅读的发光（书本、告示牌）",
+	"/lueur switch rest — 在城市和旅店中是否暂停交替追踪",
 	"/lueur ignore — 忽略你面对的物体及同名物体（对已忽略的物体执行两次：取消忽略）；ignore list, ignore clear, ignore <名称>",
 	"/lueur language <auto | de | en | es | fr | it | ko | pt | ru | zhCN | zhTW> — Lueur 的文本和命令使用的语言",
 	"/lueur debug — 说明每个被选取的物体，以及 Lueur 对它的判断",

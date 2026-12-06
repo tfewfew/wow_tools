@@ -19,6 +19,7 @@
     <Script file="PortraitDisplays.lua"/>
     <Script file="ForeverPortraits.lua"/>
     <Script file="Portraits.lua"/>
+    <Script file="Controller.lua"/>
     <Script file="Bestiary.lua"/>
     <Script file="Browser.lua"/>
     <Script file="Settings.lua"/>

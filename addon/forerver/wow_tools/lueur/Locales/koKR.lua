@@ -91,11 +91,12 @@ L.EFFECT_SPARKLE_TIP = "원 없이 사물 주위에서 빛이 반짝입니다."
 -- Menu
 ---------------------------------------------------------------------------
 
-L.HEADER_SILHOUETTE = "실루엣"
+L.HEADER_SILHOUETTE = "캐릭터 주변 오림"
 L.HEADER_OBJECTS = "강조할 사물"
 L.HEADER_HIDE = "효과 숨기기"
 L.HEADER_DETECTION = "감지"
 L.HEADER_GENERAL = "일반"
+L.HEADER_ADVANCED = "고급"
 L.SETTINGS = "설정"
 
 L.SCOPE_ALL = "전체"
@@ -115,25 +116,25 @@ L.INTENSITY = "밝기"
 L.INTENSITY_TIP = "효과의 밝기입니다."
 L.OFFSET = "세로 위치"
 L.OFFSET_TIP = "사물의 이름표를 기준으로 효과를 위아래로 옮깁니다. 미리보기에서 위치를 확인할 수 있습니다."
-L.FADE = "이름표와 함께 흐려짐"
+L.FADE = "지형 뒤에서 흐려짐"
 L.FADE_TIP = "지형에 가려질 때처럼 사물의 이름표가 흐려지면 효과도 함께 흐려집니다."
 
 L.SILHOUETTE = "내 캐릭터 뒤로 지나가기"
 L.SILHOUETTE_TIP = "효과를 캐릭터 둘레로 오려 내어, 캐릭터를 덮지 않고 뒤로 지나가는 것처럼 보이게 합니다."
-L.ZONE_SIZE = "오림 영역 크기"
+L.ZONE_SIZE = "크기"
 L.ZONE_SIZE_TIP = "효과가 캐릭터를 침범하면 높이고, 너무 멀리 떨어지면 낮추세요. 캐릭터별로 저장됩니다."
-L.ZONE_HEIGHT = "오림 영역 높이"
+L.ZONE_HEIGHT = "높이"
 L.ZONE_HEIGHT_TIP = "오림 영역을 위아래로 옮깁니다. 캐릭터별로 저장됩니다."
-L.ZONE_SHOW = "오림 영역 표시"
+L.ZONE_SHOW = "윤곽선 표시"
 L.ZONE_SHOW_TIP = "오림 영역을 빨간 윤곽선으로 표시합니다. 캐릭터에 꼭 맞아야 합니다. 이 창을 닫으면 사라집니다."
 
 L.SHOW_NAME = "이름 표시"
 L.SHOW_NAME_TIP = "게임이 쓰는 이름 대신 사물 위에 이름을 표시합니다."
 L.SHOW_ICON = "아이콘 표시"
 L.SHOW_ICON_TIP = "게임이 그리는 아이콘 대신 사물 위에 상호작용 아이콘을 표시합니다."
-L.TEXT_SIZE = "글자 크기"
+L.TEXT_SIZE = "이름 크기"
 L.TEXT_SIZE_TIP = "게임의 글자 크기를 기준으로 한, 사물 위 이름의 크기입니다."
-L.FONT = "글꼴"
+L.FONT = "이름 글꼴"
 L.FONT_TIP = "사물 위에 표시되는 이름의 글꼴입니다."
 L.FONT_GAME = "게임 글꼴"
 L.COLOR = "색상"
@@ -146,17 +147,17 @@ L.TIP_COLOR_SET = "왼쪽 클릭: 색상 선택"
 L.TIP_COLOR_RESET = "오른쪽 클릭: 원래 색상으로"
 L.IGNORED = "무시하는 사물: %d"
 L.IGNORED_TIP = "분류와 관계없이 효과가 나타나지 않는 사물입니다. /lueur ignore list 명령어로 목록을 보고, /lueur ignore clear 명령어로 모두 지웁니다."
-L.IGNORE_TARGET = "대상 무시"
-L.IGNORE_TARGET_TIP = "지금 마주 보고 있는 사물과 같은 이름의 모든 사물을 무시합니다. 이미 무시 중인 사물에서는 두 번 클릭하면 무시를 해제합니다."
+L.IGNORE_TARGET = "빛나는 사물 무시"
+L.IGNORE_TARGET_TIP = "지금 Lueur가 비추는 사물과 같은 이름의 모든 사물을 무시합니다. 이미 무시 중인 사물 앞에서는 두 번 클릭하면 무시를 해제합니다."
 
 L.HIDE_COMBAT = "전투 중"
 L.HIDE_COMBAT_TIP = "전투 중에는 효과를 표시하지 않습니다."
 L.HIDE_INSTANCE = "인스턴스 안"
 L.HIDE_INSTANCE_TIP = "던전, 공격대, 전장에서는 효과를 표시하지 않습니다."
-L.HIDE_LOCKED = "사용할 수 없는 사물"
+L.HIDE_LOCKED = "내가 사용할 수 없는 사물"
 L.HIDE_LOCKED_TIP = "숙련도 부족, 잠긴 사물 등 게임이 지금 사용을 허용하지 않는 사물에서는 효과가 꺼집니다. 게임은 거리 안에 들어와야만 이를 알려 줍니다."
-L.HIDE_UNTRAINED = "전문 기술 없는 약초와 광석"
-L.HIDE_UNTRAINED_TIP = "이 캐릭터에게 약초채집이 없으면 약초에, 채광이 없으면 광석에 효과를 표시하지 않습니다."
+L.HIDE_UNTRAINED = "약초와 광석: 전문 기술이 있을 때만"
+L.HIDE_UNTRAINED_TIP = "이 캐릭터에게 약초채집이 있을 때만 약초가, 채광이 있을 때만 광석이 빛납니다."
 
 L.RANGE = "거리"
 L.RANGE_TIP = "게임이 강조할 사물을 고를 수 있는 최대 거리입니다."
@@ -168,9 +169,7 @@ L.ARC_1 = "앞쪽"
 L.ARC_1_TIP = "앞쪽에 있는 모든 것을 찾습니다."
 L.ARC_2 = "모든 방향"
 L.ARC_2_TIP = "등 뒤를 포함한 모든 방향에서 찾습니다."
-L.EXCLUSIVE = "강조된 대상만 표시"
-L.EXCLUSIVE_TIP = "NPC, 우체통처럼 효과가 없는 상호작용 대상을 게임이 더 이상 표시하지 않습니다. 선택을 해제하면 모든 대상에 이름과 아이콘이 표시됩니다."
-L.GLOW_ONLY = "빛만 표시"
+L.GLOW_ONLY = "게임의 이름과 아이콘 유지"
 L.GLOW_ONLY_TIP = "Lueur가 사물의 이름과 아이콘을 표시하지 않고, 게임이나 다른 애드온이 표시하는 것을 그대로 둡니다. Plumber의 Soft Target 이름표가 켜져 있으면 항상 적용됩니다."
 
 L.KEY = "상호작용 단축키"
@@ -185,7 +184,6 @@ L.TIP_KEY_CLEAR = "오른쪽 클릭: 단축키 해제"
 L.LANGUAGE = "언어"
 L.LANGUAGE_TIP = "Lueur의 문구와 명령어에 쓰이는 언어입니다."
 L.LANGUAGE_AUTO = "자동"
-L.LANGUAGE_AUTO_TIP = "게임의 언어를 따릅니다."
 
 L.ENABLE = "Lueur 사용"
 L.ENABLE_TIP = "사용하지 않으면 Lueur가 원래의 대상 지정 설정을 게임에 되돌려 줍니다."
@@ -195,7 +193,7 @@ L.DEBUG = "대화창에 진단 표시"
 L.DEBUG_TIP = "대상이 된 사물과 Lueur가 그것을 어떻게 판단했는지 대화창에 표시합니다."
 
 -- alternance des deux pistages
-L.HEADER_SWITCH = "채집 전문 기술 두 가지"
+L.HEADER_SWITCH = "약초와 광석 추적"
 L.NODE_SWITCH = "두 추적 번갈아 켜기"
 L.NODE_SWITCH_TIP = "게임은 약초 찾기와 광물 찾기 중 하나의 점만 표시합니다. Lueur가 충분히 이동할 때마다 다른 쪽 추적을 켭니다. 캐릭터별로 설정됩니다."
 L.NODE_SWITCH_YARDS = "전환 간격"
@@ -216,8 +214,8 @@ L.PROFILE_DELETE = "삭제"
 L.PROFILE_DELETE_TIP = "이 프로필을 삭제합니다. 이 프로필을 쓰던 캐릭터는 첫 번째 프로필로 돌아갑니다. 한 번 더 클릭하면 확정됩니다."
 L.PROFILE_OK = "확인"
 L.PROFILE_CANCEL = "취소"
-L.DEFAULTS = "기본값"
-L.DEFAULTS_TIP = "효과와 감지 설정을 원래 값으로 되돌립니다. 한 번 더 클릭하면 확정됩니다."
+L.DEFAULTS = "초기화"
+L.DEFAULTS_TIP = "이 프로필과 이 캐릭터의 설정을 원래 값으로 되돌립니다. 한 번 더 클릭하면 확정됩니다."
 L.FOOTER = "Lueur %s  ·  /lueur help: 모든 명령어"
 
 L.OPTIONS_NOTE = "광맥, 약초, 퀘스트 사물, 상자에 다가가면 빛나게 합니다."
@@ -236,8 +234,6 @@ L.TIP_DRAG = "끌기: 이 버튼 이동"
 L.MSG_ENABLED = "사용합니다."
 L.MSG_DISABLED = "사용하지 않습니다. 원래 설정을 복원했습니다."
 L.MSG_RESTART = "Lueur 업데이트를 마치려면 게임을 완전히 다시 시작하세요."
-L.MSG_EXCLUSIVE_ON = "효과가 없는 대상은 게임이 더 이상 표시하지 않습니다."
-L.MSG_EXCLUSIVE_OFF = "게임이 모든 상호작용 대상(NPC, 사물…)의 이름과 아이콘을 표시합니다."
 L.MSG_SILHOUETTE_ON = "효과가 캐릭터 뒤로 지나갑니다."
 L.MSG_SILHOUETTE_OFF = "효과가 캐릭터를 덮습니다."
 L.MSG_CUTOUT_UNAVAILABLE = "오림을 쓸 수 없습니다: %s."
@@ -277,10 +273,7 @@ L.STATUS_CLIENT = "클라이언트 %s (%s), 언어 %s; Lueur 문구: %s. 적용 
 L.STATUS_CVAR_UNKNOWN = "이 클라이언트에 없음"
 L.STATUS_CVAR_DEFAULT = " (기본값 %s)"
 L.STATUS_EXPECTED = "Lueur가 기대하는 값: 거리 %d, 방향 %d"
-L.STATUS_GATE = "강조된 대상만 표시: %s | 현재 게임 기본 표시: %s"
 L.STATUS_GLOW_ONLY = "빛만 표시: %s | Plumber의 대상 이름: %s"
-L.GATE_OPEN = "열림"
-L.GATE_CLOSED = "닫힘"
 L.STATUS_SILHOUETTE = "캐릭터 뒤로 지나가는 효과: %s"
 L.STATUS_UNAVAILABLE = "사용 불가, %s"
 L.STATUS_DIRECT = "“softinteract”에서 대상을 직접 읽음: %s"
@@ -321,6 +314,7 @@ L.DEBUG_SKIPPED = "%s 무시됨 (무시하는 사물 목록에 있음)"
 L.DEBUG_HIDDEN = "%s → %s, 효과 없음 (분류가 숨겨졌거나 알 수 없음)"
 L.DEBUG_UNTRAINED = "%s → %s, 효과 없음 (이 캐릭터에게 전문 기술이 없음)"
 L.DEBUG_NO_PLATE = "%s → %s, 감지했으나 이름표가 없음: 효과를 표시할 수 없음"
+L.DEBUG_CVARS_BACK = "%s 값을 %s이(가) 바꿨습니다. Lueur가 값을 다시 적용합니다."
 L.DEBUG_SHOWN = "%s → %s, %s"
 L.DEBUG_CURSOR = "커서: %s"
 L.DEBUG_VIA = "대상: %s"
@@ -346,6 +340,36 @@ L.DEBUG_BEHIND = "카메라 뒤: %s"
 ---------------------------------------------------------------------------
 
 L.HELP_HEADER = "명령어:"
+-- 2.1.0 : son, PNJ, objets à lire, alternance en ville, raccourcis
+L.SOUND = "감지 소리"
+L.SOUND_TIP = "새 물체가 빛날 때 재생되는 소리 (같은 물체는 30초에 한 번)."
+L.SOUND_NONE = "없음"
+L.SOUND_WAYPOINT = "경유지"
+L.SOUND_PING = "신호"
+L.SOUND_CHIME = "차임"
+L.SOUND_TOAST = "알림"
+L.SOUND_COIN = "동전"
+L.SOUND_PAGE = "책장"
+L.MSG_SOUNDS = "소리: %s. 현재: %s."
+L.NPC_PAUSE = "우호적인 NPC 근처에서 Lueur 일시 정지"
+L.NPC_PAUSE_TIP = "게임이 상호작용 대상으로 우호적인 캐릭터를 고르면, 멀어질 때까지 Lueur가 상호작용 키 설정을 원래대로 돌려줍니다. 대상 없이 시전한 주문이 그 캐릭터가 아니라 당신에게 걸립니다."
+L.OTHER_READABLES = "기타 사물: 읽을 수 있는 것만"
+L.OTHER_READABLES_TIP = "기타 사물 중 책, 쪽지, 표지판만 빛납니다."
+L.NODE_SWITCH_REST = "도시와 여관에서는 제외"
+L.NODE_SWITCH_REST_TIP = "휴식 지역에서는 찾기를 번갈아 켜지 않습니다. 비행 중, 배 위에 서 있을 때, 전투 중, 적대적인 대상 앞, 전역 재사용 대기시간 동안에도 번갈아 켜지 않습니다."
+L.DEBUG_NPC_PAUSE = "%s: 우호적인 캐릭터, 상호작용 키를 잠시 돌려줍니다"
+L.DEBUG_NOT_READABLE = "%s → 읽을 수 없는 기타 물체: 효과 없음"
+L.MSG_CVAR_GIVEN = "%s 값을 %s이(가) 계속 바꿉니다. Lueur가 더 이상 되돌리지 않습니다. 그 애드온의 해당 옵션을 끈 뒤 /lueur on."
+L.MSG_INTERACT_OFF = "게임 설정에서 상호작용 키가 꺼졌습니다. Lueur도 꺼집니다(이 키가 필요합니다). /lueur on으로 둘 다 다시 켭니다."
+L.WRITER_UNKNOWN = "게임 또는 알 수 없는 애드온"
+L.STATUS_WRITER = "%s 마지막 변경: %s, %d초 전"
+L.STATUS_GIVEN = "%s: %s에 맡김"
+L.STATUS_GAMEPAD = "게임패드 인터페이스: %s (이때 게임이 상호작용 키, 거리, 방향을 직접 정합니다)"
+L.STATUS_NPC = "NPC 건드리지 않기: %s, 진행 중: %s"
+L.BINDING_TOGGLE = "Lueur 켜기/끄기"
+L.BINDING_SWITCH = "찾기 번갈아 켜기 시작/중지"
+L.BINDING_IGNORE = "빛나는 사물 무시"
+
 L.HELP = {
 	"/lueur — 설정 창을 열거나 닫습니다 (미니맵 버튼 클릭과 같음)",
 	"/lueur minimap — 미니맵 버튼을 표시하거나 숨깁니다",
@@ -364,13 +388,16 @@ L.HELP = {
 	"/lueur silhouette show | <크기 %> [높이 %] — 오림 영역을 표시하고 조정합니다",
 	"/lueur range <{range}> — 게임이 사물을 고르는 거리, 미터 단위 (기본값 {range=})",
 	"/lueur arc <{arc}> — 0 정면, 1 앞쪽, 2 모든 방향 (기본값 {arc=})",
-	"/lueur exclusive — 효과가 있는 대상만 게임이 표시할지 여부",
 	"/lueur glowonly — Lueur가 빛만 그리고 대상의 이름표(이름, 아이콘)는 게임이나 다른 애드온에 맡길지 여부",
 	"/lueur combat | instance | unavailable | profession — 전투 중, 인스턴스 안, 사용할 수 없는 사물, 전문 기술 없는 약초와 광석에서 효과를 숨길지 여부",
 	"/lueur key <키> | none — 강조된 사물을 줍는 단축키를 지정합니다 (F, SHIFT-E, BUTTON4…); 키가 없으면 현재 단축키를 표시",
 	"/lueur ore | herb | quest | chest | bobber | other — 이 캐릭터에서 분류를 표시하거나 숨깁니다",
 	"/lueur profile [<이름>] — 프로필 목록을 표시하거나, 그 이름의 프로필을 이 캐릭터에 적용합니다",
 	"/lueur switch [<{nodeSwitchYards}>] — 채집 전문 기술이 둘일 때: 이동하는 동안 약초 찾기와 광물 찾기를 번갈아 켭니다; 숫자는 전환 간격을 미터 단위로 설정 (기본값 {nodeSwitchYards=})",
+	"/lueur sound [분류] <이름> | none — 새 물체가 빛날 때의 소리; 이름 없이 목록 표시",
+	"/lueur npc — 우호적인 NPC 근처에서 Lueur가 상호작용 키를 잠시 돌려줄지 여부 (대상 없는 주문이 당신에게 걸리도록)",
+	"/lueur books — 기타 물체 중 읽을 수 있는 것만 빛날지 여부 (책, 표지판)",
+	"/lueur switch rest — 도시와 여관에서 찾기 전환을 멈출지 여부",
 	"/lueur ignore — 마주 보고 있는 사물과 같은 이름의 사물을 무시합니다 (무시 중인 사물에서 두 번: 무시 해제); ignore list, ignore clear, ignore <이름>",
 	"/lueur language <auto | de | en | es | fr | it | ko | pt | ru | zhCN | zhTW> — Lueur의 문구와 명령어에 쓰이는 언어",
 	"/lueur debug — 대상이 된 사물과 Lueur가 그것을 어떻게 판단했는지 표시합니다",
