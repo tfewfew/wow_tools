@@ -1311,7 +1311,10 @@ local expectedCategories = {
     pet_skills="information", character_info="information",
     macro_generator="utilities",
 }
-if flavor == "forerver" then expectedCategories.hit_gear = "information" end
+if flavor == "forerver" then
+    expectedCategories.hit_gear = "information"
+    expectedCategories.proc_gear = "information"
+end
 assert(#WoWTools.settings.categories == 5, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
 local divider = assert(settingsCanvas.categoryDivider, "Missing primary navigation divider")
@@ -1353,6 +1356,9 @@ if flavor == "forerver" then
     assert(WoWTools.settings.tabs.hit_gear:GetParent() == settingsCanvas
         and WoWTools.settings.tabs.hit_gear.Text:GetText() == "命中装备"
         and WoWTools.settings.pages.hit_gear.frame, "Hit gear catalog is missing its settings integration")
+    assert(WoWTools.settings.tabs.proc_gear:GetParent() == settingsCanvas
+        and WoWTools.settings.tabs.proc_gear.Text:GetText() == "触伤装备"
+        and WoWTools.settings.pages.proc_gear.frame, "Proc gear catalog is missing its settings integration")
 end
 do
     local settings = WoWTools.settings
@@ -1667,15 +1673,30 @@ do
     if flavor == "forerver" then
         local settings = WoWTools.settings
         local previous = settings.selected
-        settings.Open("hit_gear")
-        local page = settings.pages.hit_gear.frame
-        local catalog = WoWTools.modules.hit_gear.catalog
-        local listing
-        for _, candidate in ipairs(frames) do
-            if candidate.contractEntries and candidate:GetParent():GetParent() == page then listing = candidate; break end
+        for _, key in ipairs({"hit_gear", "proc_gear"}) do
+            settings.Open(key)
+            local page = settings.pages[key].frame
+            local catalog = WoWTools.modules[key].catalog
+            local listing
+            for _, candidate in ipairs(frames) do
+                if candidate.contractEntries and candidate:GetParent():GetParent() == page then
+                    listing = candidate
+                    break
+                end
+            end
+            assert(listing and #listing.contractEntries == #catalog and listing.contractRow.cells[8],
+                key .. " must bind the catalog to its native scroll list and eight columns")
+            if key == "proc_gear" then
+                local byID = {}
+                for _, entry in ipairs(listing.contractEntries) do
+                    assert(not byID[entry.id] and entry.trigger and entry.effectDetail ~= "" and entry.source ~= "",
+                        "Proc gear rows must include a unique item ID, trigger, effect and source")
+                    byID[entry.id] = entry
+                end
+                assert(byID[1168].trigger == "受击反伤" and byID[17182].effect == "命中触发\n受击反伤",
+                    "Proc gear settings must bind all trigger categories for an item")
+            end
         end
-        assert(listing and #listing.contractEntries == #catalog and listing.contractRow.cells[8],
-            "Hit gear settings must bind the catalog to its native scroll list and eight columns")
         settings.Select(previous)
     end
     function GetServerTime() return 12345678 end

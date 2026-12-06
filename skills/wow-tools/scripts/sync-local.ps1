@@ -95,6 +95,7 @@ foreach ($profile in $profiles) {
             'forever_faces\Minimap.lua'
             'forever_faces\Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua'
             'forever_faces\Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua'
+            'hit_gear\Settings.lua'
         )
     }
     foreach ($relative in $retiredFiles) {
