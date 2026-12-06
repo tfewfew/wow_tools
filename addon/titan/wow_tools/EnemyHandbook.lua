@@ -1,5 +1,6 @@
 local module = {}
 WoWTools.modules.enemy_handbook = module
+local style = WoWTools.modules.character_info.panelStyle
 
 local records, refreshPage
 local seen, nextPrune = {}, 0
@@ -52,7 +53,12 @@ local function ObserveUnit(unit, guid)
             if now - observation.at > 15 then seen[key] = nil end
         end
     end
-    local observation = { name = name, realm = qualifier, faction = faction, level = Level(unit), at = now }
+    local race = UnitRace(unit)
+    local class, classFile = UnitClass(unit)
+    local observation = {
+        name = name, realm = qualifier, faction = faction, level = Level(unit), at = now,
+        race = NonEmpty(race), class = NonEmpty(class), classFile = NonEmpty(classFile),
+    }
     seen[guid] = observation
     return observation
 end
@@ -63,17 +69,18 @@ local function Enemy(guid, logName, ownFaction)
     local recent = seen[guid]
     if recent and GetTime() - recent.at > 15 then recent = nil end
 
-    local ok, _, _, _, race, _, name, realm = pcall(GetPlayerInfoByGUID, guid)
-    if not ok then race, name, realm = nil, nil, nil end
+    local ok, class, classFile, race, raceFile, _, name, realm = pcall(GetPlayerInfoByGUID, guid)
+    if not ok then class = nil end
     local observed = live or recent
-    local faction = observed and observed.faction or factionByRace[NonEmpty(race)]
+    local faction = observed and observed.faction or factionByRace[NonEmpty(raceFile)]
     if (faction ~= "Alliance" and faction ~= "Horde") or faction == ownFaction then return end
 
     logName = NonEmpty(logName)
     local logRealm = logName and logName:match("%-(.+)$")
     local identity = FullName(observed and observed.name or NonEmpty(name),
         observed and observed.realm or NonEmpty(realm) or logRealm or NonEmpty(GetNormalizedRealmName()))
-    return identity or logName or guid, observed and observed.level
+    return identity or logName or guid, observed and observed.level, observed and observed.race or NonEmpty(race),
+        observed and observed.class or NonEmpty(class), observed and observed.classFile or NonEmpty(classFile)
 end
 
 function module.GetDeathContext()
@@ -96,9 +103,10 @@ function module.IdentifyKiller(death, sourceGuid, sourceName, flags)
     local guid = PlayerGUID(sourceGuid)
     if not guid or guid == death.victimGuid or not Readable(flags, "number")
         or bit.band(flags, 0x440) ~= 0x440 then return end -- Player and hostile reaction
-    local name, level = Enemy(guid, sourceName, death.faction)
+    local name, level, race, class, classFile = Enemy(guid, sourceName, death.faction)
     if not name then return end
     death.sourceGuid, death.source, death.sourceLevel = guid, name, level
+    death.sourceRace, death.sourceClass, death.sourceClassFile = race, class, classFile
     return death
 end
 
@@ -128,114 +136,243 @@ events:SetScript("OnEvent", function(self, event, unit)
     end
 end)
 
-function module.BuildSettings(parent)
-    local page = CreateFrame("Frame", nil, parent)
-    page:SetAllPoints(parent)
+local columns = {
+    { key = "at", label = "时间", width = 20 },
+    { key = "source", label = "击杀者", width = 16 },
+    { key = "sourceLevel", label = "等级", width = 7 },
+    { key = "sourceRace", label = "种族", width = 9 },
+    { key = "sourceClass", label = "职业", width = 9 },
+    { key = "victim", label = "被击杀角色", width = 16 },
+    { key = "victimLevel", label = "等级", width = 7 },
+    { key = "location", label = "地点", width = 16 },
+}
 
-    local hint = page:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    hint:SetPoint("TOPLEFT", 16, -16)
-    hint:SetText("自动记录战场和竞技场以外，敌对阵营玩家对本子账号角色的击杀。")
+local filters = {
+    { key = "victim", label = "全部被击杀角色", width = 146 },
+    { key = "sourceRace", label = "全部种族", width = 112 },
+    { key = "sourceClass", label = "全部职业", width = 112 },
+    { key = "location", label = "全部地点", width = 155 },
+}
+local searchFields = {
+    "source", "sourceGuid", "sourceRace", "sourceClass", "sourceLevel", "victim", "victimGuid", "victimLevel", "location",
+}
 
-    local previous = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
-    previous:SetSize(64, 24)
-    previous:SetPoint("BOTTOMLEFT", 16, 16)
-    previous:SetText("上一页")
-    local nextPage = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
-    nextPage:SetSize(64, 24)
-    nextPage:SetPoint("LEFT", previous, "RIGHT", 6, 0)
-    nextPage:SetText("下一页")
-    local counter = page:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-    counter:SetPoint("LEFT", nextPage, "RIGHT", 12, 0)
-    local empty = page:CreateFontString(nil, "ARTWORK", "GameFontDisable")
-    empty:SetPoint("TOPLEFT", 16, -81)
-    empty:SetText("暂无击杀记录")
+local function PositionColumns(width, place)
+    local left = 0
+    for index, column in ipairs(columns) do
+        local size = width * column.width / 100
+        place(index, left, size)
+        left = left + size
+    end
+end
 
-    local function MakeRow(y, font, labels)
-        local row = CreateFrame("Frame", nil, page)
-        row:SetPoint("TOPLEFT", 16, y)
-        row:SetPoint("TOPRIGHT", -16, y)
-        row:SetHeight(28)
-        for index = 1, 4 do
-            local label = row:CreateFontString(nil, "ARTWORK", font)
-            label:SetJustifyH("LEFT")
-            label:SetWordWrap(false)
-            if index == 1 then label:SetPoint("LEFT") else label:SetPoint("LEFT", row[index - 1], "RIGHT", 8, 0) end
-            if labels then label:SetText(labels[index]) end
-            row[index] = label
+local function PositionCells(row)
+    PositionColumns(row:GetWidth(), function(index, left, width)
+        row.cells[index]:SetPoint("LEFT", row, "LEFT", left + 4, 0)
+        row.cells[index]:SetWidth(math.max(1, width - 8))
+    end)
+end
+
+local function HideTooltip(row)
+    if GameTooltip:IsOwned(row) then GameTooltip:Hide() end
+end
+
+local function ShowTooltip(row)
+    local entry = row.entry
+    local record = entry.record
+    GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(entry.time)
+    GameTooltip:AddDoubleLine(record.source, record.sourceGuid)
+    GameTooltip:AddLine(("等级 %s  ·  %s  ·  %s"):format(record.sourceLevel or "未知", record.sourceRace or "种族未知",
+        record.sourceClass or "职业未知"))
+    GameTooltip:AddDoubleLine(record.victim, record.victimGuid)
+    GameTooltip:AddLine("等级 " .. (record.victimLevel or "未知"))
+    if record.location then GameTooltip:AddLine(record.location) end
+    GameTooltip:Show()
+end
+
+local function InitRow(row, entry)
+    if not row.cells then
+        row.cells = {}
+        row:SetHighlightTexture("Interface/Buttons/UI-Listbox-Highlight2")
+        for index = 1, #columns do
+            local cell = style.Font(row, 14, true, true)
+            cell:SetJustifyH("LEFT")
+            cell:SetWordWrap(false)
+            row.cells[index] = cell
         end
-        return row
+        row:SetScript("OnSizeChanged", PositionCells)
+        row:SetScript("OnEnter", ShowTooltip)
+        row:SetScript("OnLeave", HideTooltip)
+        row:SetScript("OnHide", HideTooltip)
     end
+    local record = entry.record
+    if row.entry and row.entry.record ~= record then HideTooltip(row) end
+    row.entry = entry
+    for index, column in ipairs(columns) do
+        local value = column.key == "at" and entry.time or record[column.key]
+        row.cells[index]:SetText(value ~= nil and tostring(value) or "未知")
+    end
+    local color = RAID_CLASS_COLORS and RAID_CLASS_COLORS[record.sourceClassFile]
+    if color then row.cells[2]:SetTextColor(color.r, color.g, color.b) else row.cells[2]:SetTextColor(1, 1, 1) end
+    PositionCells(row)
+end
 
-    local heading = MakeRow(-40, "GameFontNormal", { "时间", "击杀者 / 等级", "被击杀角色 / 等级", "地点" })
-    local function Character(name, level)
-        return name .. (level and ("（" .. level .. "级）") or "（等级未知）")
+local function MatchesSearch(record, time, query)
+    if query == "" then return true end
+    if time:find(query, 1, true) then return true end
+    for _, key in ipairs(searchFields) do
+        if tostring(record[key] or "未知"):lower():find(query, 1, true) then return true end
     end
-    local rows = {}
-    for index = 1, 12 do
-        local row = MakeRow(-68 - (index - 1) * 28, "GameFontHighlight")
-        row:EnableMouse(true)
-        row:SetScript("OnEnter", function(self)
-            local record = self.record
-            if not record then return end
-            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-            GameTooltip:AddLine(date("%Y-%m-%d %H:%M:%S", record.at))
-            GameTooltip:AddDoubleLine(Character(record.source, record.sourceLevel), record.sourceGuid)
-            GameTooltip:AddDoubleLine(Character(record.victim, record.victimLevel), record.victimGuid)
-            if record.location then GameTooltip:AddLine(record.location) end
-            GameTooltip:Show()
+    return false
+end
+
+local function BuildTable(page)
+    local selection, menus, headers = {}, {}, {}
+    local sortKey, descending = "at", true
+    local Render
+
+    local search = CreateFrame("EditBox", nil, page, "SearchBoxTemplate")
+    search:SetPoint("TOPLEFT", 14, -8)
+    search:SetPoint("TOPRIGHT", -14, -8)
+    search:SetHeight(24)
+    search:SetAutoFocus(false)
+
+    local x = 10
+    for _, filter in ipairs(filters) do
+        local key, label = filter.key, filter.label
+        local button = style.Dropdown(page, label, function(root)
+            local function Option(value, text)
+                root:CreateRadio(text, function() return selection[key] == value end, function()
+                    selection[key] = value
+                    Render(true)
+                end)
+            end
+            local seen, choices = {}, {}
+            for _, record in ipairs(records or {}) do
+                local value = record[key] or "未知"
+                if not seen[value] then
+                    seen[value] = true
+                    choices[#choices + 1] = value
+                end
+            end
+            table.sort(choices)
+            Option(nil, label)
+            for _, value in ipairs(choices) do Option(value, value) end
         end)
-        row:SetScript("OnLeave", function() GameTooltip:Hide() end)
-        rows[index] = row
+        button:SetPoint("TOPLEFT", x, -38)
+        button:SetSize(filter.width, 24)
+        menus[key] = button
+        x = x + filter.width + 6
     end
+    local clear = style.Button(page, "清除筛选", function()
+        wipe(selection)
+        if search:GetText() == "" then Render(true) else search:SetText("") end
+        search:ClearFocus()
+    end)
+    clear:SetPoint("TOPLEFT", x, -38)
+    clear:SetSize(96, 24)
 
-    local function LayoutRow(row, width)
-        row[1]:SetWidth(width * 0.22)
-        row[2]:SetWidth(width * 0.25)
-        row[3]:SetWidth(width * 0.25)
-        row[4]:SetWidth(width * 0.28)
+    local counter = style.Font(page, 14, false, true)
+    counter:SetPoint("BOTTOMLEFT", 10, 8)
+    local empty = style.Font(page, 14, false, true)
+    empty:SetPoint("CENTER", 0, -16)
+    local body = style.Frame(page)
+    body:SetPoint("TOPLEFT", 10, -93)
+    body:SetPoint("BOTTOMRIGHT", -10, 28)
+    local list = style.List(body, 25, InitRow)
+
+    local function PositionHeaders()
+        PositionColumns(list:GetWidth(), function(index, left, width)
+            local header = headers[index]
+            header:SetPoint("TOPLEFT", list, "TOPLEFT", left, 25)
+            header:SetSize(math.max(1, width - 2), 24)
+        end)
     end
-
-    local pageNumber, pageCount = 1, 1
-    local function Refresh()
-        local width = math.max(4, page:GetWidth() - 56)
-        local pageSize = math.min(#rows, math.max(1, math.floor((page:GetHeight() - 116) / 28)))
-        local count = records and #records or 0
-        pageCount = math.max(1, math.ceil(count / pageSize))
-        pageNumber = math.min(pageNumber, pageCount)
-        LayoutRow(heading, width)
-        for index, row in ipairs(rows) do
-            local record = index <= pageSize and records and records[count - (pageNumber - 1) * pageSize - index + 1]
-            row.record = record
-            if record then
-                LayoutRow(row, width)
-                row[1]:SetText(date("%Y-%m-%d %H:%M:%S", record.at))
-                row[2]:SetText(Character(record.source, record.sourceLevel))
-                row[3]:SetText(Character(record.victim, record.victimLevel))
-                row[4]:SetText(record.location or "地点未知")
-                row:Show()
+    for index, column in ipairs(columns) do
+        local key = column.key
+        headers[index] = style.Button(page, column.label, function()
+            if sortKey == key then
+                descending = not descending
             else
-                row:Hide()
+                sortKey, descending = key, key == "at"
+            end
+            Render(true)
+        end)
+    end
+    list:HookScript("OnSizeChanged", PositionHeaders)
+    PositionHeaders()
+
+    Render = function(resetScroll)
+        local query = (search:GetText() or ""):match("^%s*(.-)%s*$"):lower()
+        local entries = {}
+        for index, record in ipairs(records or {}) do
+            local matches = true
+            for key, value in pairs(selection) do
+                if (record[key] or "未知") ~= value then
+                    matches = false
+                    break
+                end
+            end
+            if matches then
+                local time = date("%Y-%m-%d %H:%M:%S", record.at)
+                if MatchesSearch(record, time, query) then
+                    entries[#entries + 1] = { record = record, index = index, time = time }
+                end
             end
         end
-        empty:SetShown(count == 0)
-        previous:SetEnabled(pageNumber > 1)
-        nextPage:SetEnabled(pageNumber < pageCount)
-        counter:SetFormattedText("%d / %d 页　共 %d 条", pageNumber, pageCount, count)
+        table.sort(entries, function(a, b)
+            local left, right = a.record[sortKey], b.record[sortKey]
+            if type(left) == "string" then left = left:lower() end
+            if type(right) == "string" then right = right:lower() end
+            if left == right then
+                if a.record.at ~= b.record.at then return a.record.at > b.record.at end
+                return a.index > b.index
+            end
+            if left == nil then return false end
+            if right == nil then return true end
+            if descending then return left > right end
+            return left < right
+        end)
+        for _, filter in ipairs(filters) do menus[filter.key]:SetDefaultText(selection[filter.key] or filter.label) end
+        for index, column in ipairs(columns) do
+            local arrow = sortKey == column.key and (descending and " ↓" or " ↑") or ""
+            headers[index]:SetText(column.label .. arrow)
+        end
+        local total = records and #records or 0
+        style.Populate(list, entries)
+        if resetScroll then list:ScrollToBegin(true) end
+        empty:SetText(total == 0 and "暂无击杀记录" or "没有符合筛选条件的记录")
+        empty:SetShown(#entries == 0)
+        counter:SetFormattedText("%d / %d 条", #entries, total)
     end
+    search:HookScript("OnTextChanged", function() Render(true) end)
+    return Render
+end
 
-    refreshPage = function()
-        if page:IsVisible() then Refresh() end
+function module.BuildSettings(parent)
+    local viewport = CreateFrame("Frame", nil, parent)
+    viewport:SetAllPoints(parent)
+    local tablePage, render
+    local function Fit()
+        if not tablePage then return end
+        local width = math.max(viewport:GetWidth(), 1)
+        local scale = math.min(1, width / 740)
+        tablePage:SetScale(scale)
+        tablePage:SetSize(width / scale, math.max(viewport:GetHeight(), 1) / scale)
     end
-    previous:SetScript("OnClick", function()
-        pageNumber = math.max(1, pageNumber - 1)
-        Refresh()
+    viewport:SetScript("OnSizeChanged", Fit)
+    viewport:SetScript("OnShow", function()
+        if not tablePage then
+            tablePage = CreateFrame("Frame", nil, viewport)
+            tablePage:SetPoint("TOPLEFT")
+            Fit()
+            render = BuildTable(tablePage)
+        end
+        render()
     end)
-    nextPage:SetScript("OnClick", function()
-        pageNumber = math.min(pageCount, pageNumber + 1)
-        Refresh()
-    end)
-    page:SetScript("OnShow", Refresh)
-    page:SetScript("OnSizeChanged", Refresh)
-    Refresh()
-    return page
+    refreshPage = function()
+        if render and viewport:IsVisible() then render() end
+    end
+    return viewport
 end

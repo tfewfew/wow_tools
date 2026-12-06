@@ -1438,9 +1438,7 @@ do
 end
 do
     local settings = WoWTools.settings
-    local previous = settings.selected
-    settings.Select("enemy_handbook")
-    assert(settings.selectedCategory == "utilities" and settings.tabs.enemy_handbook.Text:GetText() == "仇人手册",
+    assert(settings.tabs.enemy_handbook.Text:GetText() == "仇人手册",
         "Enemy handbook settings category binding failed")
     local collector
     for _, frame in ipairs(frames) do
@@ -1451,15 +1449,15 @@ do
     assert((collector.events.COMBAT_LOG_EVENT_UNFILTERED == true) == (flavor == "titan"),
         "Enemy handbook used the wrong client combat log interface")
     local records = assert(wowDetectorDB.enemyHandbook, "Missing account SavedVariables binding")
-    local keys = {"UnitGUID", "UnitFullName", "UnitFactionGroup", "UnitLevel", "UnitTokenFromGUID", "IsInInstance",
+    local keys = {"UnitGUID", "UnitFullName", "UnitFactionGroup", "UnitLevel", "UnitTokenFromGUID", "UnitRace", "UnitClass", "IsInInstance",
         "GetPlayerInfoByGUID", "GetSubZoneText", "GetServerTime", "C_CombatLog", "C_DeathRecap", "bit"}
     local saved = {}
     for _, key in ipairs(keys) do saved[key] = _G[key] end
 
-    local victim, attacker = "Player-1000-0000000A", "Player-1001-0000000B"
+    local victim, attacker, unseen = "Player-1000-0000000A", "Player-1001-0000000B", "Player-1001-0000000C"
     local flags, stamp, instance = 0x548, 1780435200, "pvp"
     function UnitGUID(unit) return unit == "player" and victim or unit == "nameplate1" and attacker end
-    function UnitTokenFromGUID(guid) assert(guid == attacker); return "nameplate1" end
+    function UnitTokenFromGUID(guid) if guid == attacker then return "nameplate1" end end
     function UnitFullName(unit)
         if unit == "player" then return "角色甲", "测试服务器" end
         assert(unit == "nameplate1")
@@ -1467,8 +1465,14 @@ do
     end
     function UnitFactionGroup(unit) return unit == "player" and "Horde" or "Alliance" end
     function UnitLevel(unit) return unit == "player" and 55 or 60 end
+    function UnitRace(unit) assert(unit == "nameplate1"); return "矮人", "Dwarf", 3 end
+    function UnitClass(unit) assert(unit == "nameplate1"); return "猎人", "HUNTER", 3 end
     function IsInInstance() return instance ~= "none", instance end
-    function GetPlayerInfoByGUID(guid) assert(guid == attacker); return nil, nil, nil, "Dwarf", nil, "角色乙", "邻服" end
+    function GetPlayerInfoByGUID(guid)
+        if guid == attacker then return "猎人", "HUNTER", "矮人", "Dwarf", 2, "角色乙", "邻服" end
+        assert(guid == unseen)
+        return "法师", "MAGE", "侏儒", "Gnome", 3, "角色丙", "邻服"
+    end
     function GetSubZoneText() return "码头" end
     function GetServerTime() return stamp end
     bit = {band = function(value, mask) assert(value == flags and mask == 0x440); return 0x440 end}
@@ -1494,10 +1498,13 @@ do
     local record = assert(records[1], "Native death payload did not bind to the account record")
     assert(record.victimGuid == victim and record.sourceGuid == attacker and record.victim == "角色甲-测试服务器"
         and record.source == "角色乙-邻服" and record.victimLevel == 55 and record.sourceLevel == 60
+        and record.sourceRace == "矮人" and record.sourceClass == "猎人" and record.sourceClassFile == "HUNTER"
         and record.at == stamp and record.location == "测试区域 / 码头", "Wrong account death record fields")
+    local inferred = assert(handbook.IdentifyKiller(handbook.GetDeathContext(), unseen, "角色丙-邻服", flags))
+    assert(inferred.sourceRace == "侏儒" and inferred.sourceClass == "法师" and inferred.sourceClassFile == "MAGE",
+        "Enemy handbook must read race and class from the native GUID tuple when the unit is unavailable")
     records[1] = nil
     for _, key in ipairs(keys) do _G[key] = saved[key] end
-    settings.Select(previous)
 end
 do
     local settings = WoWTools.settings
@@ -1732,6 +1739,28 @@ do
             end
         end
         function scroll:ScrollToBegin() end
+    end
+    do
+        local settings = WoWTools.settings
+        local previous = settings.selected
+        local records = wowDetectorDB.enemyHandbook
+        records[1] = { at = 1780435200, source = "角色甲-邻服", sourceLevel = 60, victim = "角色乙-测试服务器",
+            victimLevel = 55, location = "码头" }
+        settings.Open("enemy_handbook")
+        local viewport = settings.pages.enemy_handbook.frame
+        local list
+        for _, frame in ipairs(frames) do
+            if frame.contractEntries and frame:GetParent():GetParent():GetParent() == viewport then list = frame end
+        end
+        assert(settings.selectedCategory == "utilities" and list and #list.contractEntries == 1,
+            "Enemy handbook must bind the saved account records to the shared table")
+        local cells = list.contractRow.cells
+        assert(#cells == 8 and cells[2]:GetText() == records[1].source and cells[3]:GetText() == "60"
+            and cells[4]:GetText() == "未知" and cells[5]:GetText() == "未知"
+            and cells[6]:GetText() == records[1].victim and cells[7]:GetText() == "55",
+            "Enemy handbook must show separate name and level columns and accept records without race or class")
+        records[1] = nil
+        settings.Select(previous)
     end
     if flavor == "forerver" then
         local settings = WoWTools.settings
