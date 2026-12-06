@@ -1489,9 +1489,11 @@ do
         out(collector, "COMBAT_LOG_EVENT_UNFILTERED")
     else
         C_DeathRecap = {GetRecapEvents = function(...)
-            assert(select("#", ...) == 0, "Forever requires the local player's death recap")
-            return {{timestamp = stamp, event = "SPELL_PERIODIC_DAMAGE", sourceGUID = attacker,
-                sourceName = "角色乙-邻服", sourceFlags = flags, overkill = 0}}
+            assert(select("#", ...) == 1 and ... == nil, "Forever requires the local player's default death recap")
+            return {
+                {timestamp = 1943.47, event = "SPELL_PERIODIC_DAMAGE", sourceGUID = attacker, sourceName = "角色乙-邻服"},
+                {timestamp = 1943.21, event = "SWING_DAMAGE", sourceGUID = "Creature-0-1-2-3-4-FADE", overkill = 2},
+            }
         end}
     end
     out(collector, "PLAYER_DEAD")

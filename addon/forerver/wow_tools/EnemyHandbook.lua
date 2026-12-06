@@ -99,10 +99,9 @@ function module.GetDeathContext()
     }
 end
 
-function module.IdentifyKiller(death, sourceGuid, sourceName, flags)
+function module.IdentifyKiller(death, sourceGuid, sourceName)
     local guid = PlayerGUID(sourceGuid)
-    if not guid or guid == death.victimGuid or not Readable(flags, "number")
-        or bit.band(flags, 0x440) ~= 0x440 then return end -- Player and hostile reaction
+    if not guid or guid == death.victimGuid then return end
     local name, level, race, class, classFile = Enemy(guid, sourceName, death.faction)
     if not name then return end
     death.sourceGuid, death.source, death.sourceLevel = guid, name, level
