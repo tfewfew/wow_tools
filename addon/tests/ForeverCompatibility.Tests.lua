@@ -1309,7 +1309,7 @@ local expectedCategories = {
     bigfoot_channel="third_party", ls_toasts="third_party", forever_faces="third_party", better_vendor_ui="third_party", pet_xp_bar="third_party", third_party="third_party",
     raynna_bestiary="third_party", prr="third_party", lueur="third_party",
     pet_skills="information", character_info="information",
-    macro_generator="utilities",
+    macro_generator="utilities", enemy_handbook="utilities",
 }
 if flavor == "forerver" then
     expectedCategories.hit_gear = "information"
@@ -1434,6 +1434,69 @@ do
     Constants, C_SpellBook, Enum.SpellBookSpellBank = savedConstants, savedSpellBook, savedBank
     MAX_ACCOUNT_MACROS, MAX_CHARACTER_MACROS, BOOKTYPE_SPELL = savedAccountLimit, savedCharacterLimit, savedBookType
     if flavor == "titan" then GetSpellInfo = nil end
+    settings.Select(previous)
+end
+do
+    local settings = WoWTools.settings
+    local previous = settings.selected
+    settings.Select("enemy_handbook")
+    assert(settings.selectedCategory == "utilities" and settings.tabs.enemy_handbook.Text:GetText() == "仇人手册",
+        "Enemy handbook settings category binding failed")
+    local collector
+    for _, frame in ipairs(frames) do
+        local onEvent = frame.scripts.OnEvent
+        if onEvent and debug.getinfo(onEvent, "S").source:match("EnemyHandbook%.%w+%.lua$") then collector = frame end
+    end
+    assert(collector and collector.events.PLAYER_DEAD, "Missing enemy handbook death event")
+    assert((collector.events.COMBAT_LOG_EVENT_UNFILTERED == true) == (flavor == "titan"),
+        "Enemy handbook used the wrong client combat log interface")
+    local records = assert(wowDetectorDB.enemyHandbook, "Missing account SavedVariables binding")
+    local keys = {"UnitGUID", "UnitFullName", "UnitFactionGroup", "UnitLevel", "UnitTokenFromGUID", "IsInInstance",
+        "GetPlayerInfoByGUID", "GetSubZoneText", "GetServerTime", "C_CombatLog", "C_DeathRecap", "bit"}
+    local saved = {}
+    for _, key in ipairs(keys) do saved[key] = _G[key] end
+
+    local victim, attacker = "Player-1000-0000000A", "Player-1001-0000000B"
+    local flags, stamp, instance = 0x548, 1780435200, "pvp"
+    function UnitGUID(unit) return unit == "player" and victim or unit == "nameplate1" and attacker end
+    function UnitTokenFromGUID(guid) assert(guid == attacker); return "nameplate1" end
+    function UnitFullName(unit)
+        if unit == "player" then return "角色甲", "测试服务器" end
+        assert(unit == "nameplate1")
+        return "角色乙", "邻服"
+    end
+    function UnitFactionGroup(unit) return unit == "player" and "Horde" or "Alliance" end
+    function UnitLevel(unit) return unit == "player" and 55 or 60 end
+    function IsInInstance() return instance ~= "none", instance end
+    function GetPlayerInfoByGUID(guid) assert(guid == attacker); return nil, nil, nil, "Dwarf", nil, "角色乙", "邻服" end
+    function GetSubZoneText() return "码头" end
+    function GetServerTime() return stamp end
+    bit = {band = function(value, mask) assert(value == flags and mask == 0x440); return 0x440 end}
+    local handbook = WoWTools.modules.enemy_handbook
+    assert(not handbook.GetDeathContext(), "Battleground is eligible for enemy handbook")
+    instance = "none"
+    local out = collector.scripts.OnEvent
+    if flavor == "titan" then
+        C_CombatLog = {GetCurrentEventInfo = function(...)
+            assert(select("#", ...) == 0, "Titan requires a zero-argument combat log getter")
+            return stamp, "SPELL_PERIODIC_DAMAGE", false, attacker, "角色乙-邻服", flags, 0, victim, "角色甲", 0, 0,
+                123, "测试法术", 32, 345, 0
+        end}
+        out(collector, "COMBAT_LOG_EVENT_UNFILTERED")
+    else
+        C_DeathRecap = {GetRecapEvents = function(...)
+            assert(select("#", ...) == 0, "Forever requires the local player's death recap")
+            return {{timestamp = stamp, event = "SPELL_PERIODIC_DAMAGE", sourceGUID = attacker,
+                sourceName = "角色乙-邻服", sourceFlags = flags, overkill = 0}}
+        end}
+    end
+    out(collector, "PLAYER_DEAD")
+    local record = assert(records[1], "Native death payload did not bind to the account record")
+    assert(record.victimGuid == victim and record.sourceGuid == attacker and record.victim == "角色甲-测试服务器"
+        and record.source == "角色乙-邻服" and record.victimLevel == 55 and record.sourceLevel == 60
+        and record.at == stamp and record.location == "测试区域 / 码头", "Wrong account death record fields")
+    records[1] = nil
+    for _, key in ipairs(keys) do _G[key] = saved[key] end
     settings.Select(previous)
 end
 do

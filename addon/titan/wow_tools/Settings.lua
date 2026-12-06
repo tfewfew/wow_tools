@@ -21,6 +21,7 @@ local groups = {
     { key="pet_skills", label="宠物技能", category="information" },
     { key="character_info", label="角色数据", category="information" },
     { key="macro_generator", label="宏生成", category="utilities" },
+    { key="enemy_handbook", label="仇人手册", category="utilities" },
     { key="third_party", label="插件列表", category="third_party" },
     { key="bigfoot_channel", category="third_party", app="WoWToolsBigFootChannel" },
     { key="ls_toasts", category="third_party", app="ls_Toasts" },

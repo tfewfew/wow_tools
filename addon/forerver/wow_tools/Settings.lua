@@ -23,6 +23,7 @@ local groups = {
     { key="hit_gear", label="命中装备", category="information" },
     { key="proc_gear", label="触伤装备", category="information" },
     { key="macro_generator", label="宏生成", category="utilities" },
+    { key="enemy_handbook", label="仇人手册", category="utilities" },
     { key="third_party", label="插件列表", category="third_party" },
     { key="bigfoot_channel", category="third_party", app="WoWToolsBigFootChannel" },
     { key="ls_toasts", category="third_party", app="ls_Toasts" },
