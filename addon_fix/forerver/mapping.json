@@ -19,7 +19,8 @@
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
           "combat-only-display/1.0.22/manifest.json",
-          "combat-only-display/1.0.23/manifest.json"
+          "combat-only-display/1.0.23/manifest.json",
+          "combat-only-display/1.0.25/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -276,7 +277,8 @@
         "id": "hide-library-books",
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.17/manifest.json"
+          "hide-library-books/1.60.1.17/manifest.json",
+          "hide-library-books/1.60.1.18/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

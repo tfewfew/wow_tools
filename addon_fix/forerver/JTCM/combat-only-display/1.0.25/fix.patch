@@ -1,0 +1,207 @@
+diff --git a/JTCM/CombatMonitor/PlayerResource.lua b/JTCM/CombatMonitor/PlayerResource.lua
+index 3b17f65..c83fb9b 100644
+--- a/JTCM/CombatMonitor/PlayerResource.lua
++++ b/JTCM/CombatMonitor/PlayerResource.lua
+@@ -362,7 +362,8 @@ end
+ 
+ local function CreateFrameOnce()
+     if frame then return end
+-    frame = CreateFrame("Frame", "JTCM_PlayerResourceMonitor", UIParent)
++    local monitorRuntime = ns.CombatMonitorRuntime
++    frame = CreateFrame("Frame", "JTCM_PlayerResourceMonitor", monitorRuntime.GetDisplayParent())
+     frame:SetSize(200, 38)
+     frame:SetFrameStrata("MEDIUM")
+     frame:SetClampedToScreen(true)
+diff --git a/JTCM/CombatMonitor/Runtime.lua b/JTCM/CombatMonitor/Runtime.lua
+index 411f067..efe2abf 100644
+--- a/JTCM/CombatMonitor/Runtime.lua
++++ b/JTCM/CombatMonitor/Runtime.lua
+@@ -51,6 +51,7 @@ end
+ function Monitor:Initialize()
+     if not Runtime.SUPPORTED or self.initialized then return end
+     self.initialized = true
++    Runtime.RefreshCombatDisplay()
+     if ns.PlayerResourceMonitor and ns.PlayerResourceMonitor.Initialize then
+         ns.PlayerResourceMonitor:Initialize()
+     end
+@@ -97,6 +98,13 @@ function Monitor:Initialize()
+     Runtime.EventState.frame:RegisterUnitEvent("UNIT_DISPLAYPOWER", "player")
+     Runtime.EventState.frame:SetScript("OnEvent", function(_, event, ...)
+         local argument, value, checks = ...
++        if event == "PLAYER_REGEN_DISABLED" then
++            Runtime.RefreshCombatDisplay(true)
++        elseif event == "PLAYER_REGEN_ENABLED" then
++            Runtime.RefreshCombatDisplay(false)
++        elseif event == "PLAYER_ENTERING_WORLD" then
++            Runtime.RefreshCombatDisplay()
++        end
+         local pendingProtectedRefresh = false
+         local itemDataProbeStarted
+         if event == "ITEM_DATA_LOAD_RESULT" and Runtime.BagProbe and Runtime.BagProbe.active then
+diff --git a/JTCM/CombatMonitor/RuntimeCore.lua b/JTCM/CombatMonitor/RuntimeCore.lua
+index ec3d3a0..ebb844e 100644
+--- a/JTCM/CombatMonitor/RuntimeCore.lua
++++ b/JTCM/CombatMonitor/RuntimeCore.lua
+@@ -6,6 +6,34 @@ ns.CombatMonitor = Monitor
+ local Runtime = {}
+ ns.CombatMonitorRuntime = Runtime
+ 
++local displayParent
++
++function Runtime.GetDisplayParent()
++    if not ns.isCamelot then return UIParent end
++    if not displayParent then
++        displayParent = CreateFrame("Frame", nil, UIParent)
++        displayParent:SetAllPoints(UIParent)
++        displayParent:SetFrameStrata(UIParent:GetFrameStrata())
++        displayParent:SetFrameLevel(UIParent:GetFrameLevel())
++    end
++    return displayParent
++end
++
++function Runtime.IsCombatOnlyDisplay()
++    local character = _G.JTCMCharDB
++    return type(character) == "table" and character.wowToolsCombatOnlyDisplay == true
++end
++
++function Runtime.RefreshCombatDisplay(inCombat)
++    if not ns.isCamelot then return end
++    if inCombat == nil then inCombat = InCombatLockdown() end
++    -- Keep the configured frames and native aura bindings ready for combat lockdown.
++    local alpha = (not Runtime.IsCombatOnlyDisplay() or inCombat or Runtime.layoutMode) and 1 or 0
++    Runtime.GetDisplayParent():SetAlpha(alpha)
++    local comboRow = Runtime.FrameState.comboRow
++    if comboRow then comboRow:SetAlpha(alpha) end
++end
++
+ Runtime.SUPPORTED = ns.isCamelot or ns.isMainline
+ Runtime.ZONES = { "core", "secondary", "left", "right", "free" }
+ Runtime.PROGRESS_DESTINATIONS = { "progress", "freeProgress" }
+diff --git a/JTCM/CombatMonitor/RuntimeLayout.lua b/JTCM/CombatMonitor/RuntimeLayout.lua
+index cc8862d..70e40f0 100644
+--- a/JTCM/CombatMonitor/RuntimeLayout.lua
++++ b/JTCM/CombatMonitor/RuntimeLayout.lua
+@@ -131,6 +131,7 @@ end
+ 
+ function Runtime.SetLayoutMode(enabled)
+     Runtime.layoutMode = enabled == true
++    Runtime.RefreshCombatDisplay()
+     if not Monitor.regionMovers then return end
+     for _, mover in pairs(Monitor.regionMovers) do
+         mover:SetMovable(Runtime.layoutMode)
+@@ -514,6 +515,7 @@ function Runtime.CreateComboRow(frame)
+     if Runtime.FrameState.comboRow then return end
+     local count = math.max(1, tonumber(ns.Defaults and ns.Defaults.MaxComboPoints) or 5)
+     Runtime.FrameState.comboRow = CreateFrame("Frame", nil, frame)
++    Runtime.RefreshCombatDisplay()
+     Runtime.FrameState.comboRow.count = count
+     Runtime.FrameState.comboRow.segments = {}
+     for index = 1, count do
+@@ -1177,12 +1179,16 @@ function Runtime.Apply(reason, defaultsInitialized, reuseUnchangedIconState, for
+         return false
+     end
+     if not Monitor.coreRow then
+-        Monitor.coreRow = CreateFrame("Frame", nil, UIParent)
+-        Monitor.secondaryRow = CreateFrame("Frame", nil, UIParent)
+-        Monitor.freeRow = CreateFrame("Frame", nil, UIParent)
+-        Monitor.progressAnchor = CreateFrame("Frame", nil, UIParent)
+-        Monitor.freeProgressAnchor = CreateFrame("Frame", nil, UIParent)
+-        Monitor.sideRows = { left = CreateFrame("Frame", nil, UIParent), right = CreateFrame("Frame", nil, UIParent) }
++        local displayParent = Runtime.GetDisplayParent()
++        Monitor.coreRow = CreateFrame("Frame", nil, displayParent)
++        Monitor.secondaryRow = CreateFrame("Frame", nil, displayParent)
++        Monitor.freeRow = CreateFrame("Frame", nil, displayParent)
++        Monitor.progressAnchor = CreateFrame("Frame", nil, displayParent)
++        Monitor.freeProgressAnchor = CreateFrame("Frame", nil, displayParent)
++        Monitor.sideRows = {
++            left = CreateFrame("Frame", nil, displayParent),
++            right = CreateFrame("Frame", nil, displayParent),
++        }
+         Runtime.CreateRegionMovers()
+     end
+     if not customResource then
+diff --git a/JTCM/CombatMonitor/RuntimeNative.lua b/JTCM/CombatMonitor/RuntimeNative.lua
+index a3b715d..22f3ce8 100644
+--- a/JTCM/CombatMonitor/RuntimeNative.lua
++++ b/JTCM/CombatMonitor/RuntimeNative.lua
+@@ -1579,7 +1579,7 @@ end
+ 
+ local function EnsureNativeProgressAuraHost(bar, progress)
+     if not bar.nativeAuraHost then
+-        bar.nativeAuraHost = CreateFrame("Frame", nil, UIParent)
++        bar.nativeAuraHost = CreateFrame("Frame", nil, Runtime.GetDisplayParent())
+         bar.nativeAuraHost:EnableMouse(false)
+     end
+     bar.nativeAuraHost:ClearAllPoints()
+diff --git a/JTCM/CombatMonitor/RuntimeWidgets.lua b/JTCM/CombatMonitor/RuntimeWidgets.lua
+index 9234790..ea95640 100644
+--- a/JTCM/CombatMonitor/RuntimeWidgets.lua
++++ b/JTCM/CombatMonitor/RuntimeWidgets.lua
+@@ -702,7 +702,7 @@ end
+ 
+ 
+ function Runtime.CreateIcon(zoneID)
+-    local icon = CreateFrame("Frame", nil, UIParent)
++    local icon = CreateFrame("Frame", nil, Runtime.GetDisplayParent())
+     local anchorFrame = Runtime.GetCombatMonitorAnchorFrame()
+     if anchorFrame then
+         icon:SetFrameStrata(anchorFrame:GetFrameStrata())
+@@ -1015,7 +1015,7 @@ function Runtime.EnsureProgressCount(count, destination)
+     local bars = Runtime.FrameState[destination]
+     Runtime.RefreshState.GetProgressDurationFormatter()
+     for index = #bars + 1, count do
+-        local bar = CreateFrame("StatusBar", nil, UIParent)
++        local bar = CreateFrame("StatusBar", nil, Runtime.GetDisplayParent())
+         local anchorFrame = Runtime.GetCombatMonitorAnchorFrame()
+         if anchorFrame then
+             bar:SetFrameStrata(anchorFrame:GetFrameStrata())
+@@ -1027,7 +1027,7 @@ function Runtime.EnsureProgressCount(count, destination)
+         bar.bg = bar:CreateTexture(nil, "BACKGROUND")
+         bar.bg:SetAllPoints()
+         bar.bg:SetColorTexture(0.03, 0.03, 0.04, 1)
+-        bar.iconHost = CreateFrame("Frame", nil, UIParent)
++        bar.iconHost = CreateFrame("Frame", nil, Runtime.GetDisplayParent())
+         bar.iconHost:EnableMouse(false)
+         bar.iconHost:SetFrameStrata(bar:GetFrameStrata())
+         bar.iconHost:SetFrameLevel(bar:GetFrameLevel() + 32)
+diff --git a/JTCM/Locale/enUS.lua b/JTCM/Locale/enUS.lua
+index 1421c45..a57e494 100644
+--- a/JTCM/Locale/enUS.lua
++++ b/JTCM/Locale/enUS.lua
+@@ -179,6 +179,7 @@ ns.LocaleData.enUSLoader = function()
+     ["焦点施法条"] = "Focus Bar",
+     ["宠物施法条"] = "Pet Bar",
+     ["布局设置"] = "Layout",
++    ["仅在战斗中显示"] = "Show Only in Combat",
+     ["%s 的布局设置"] = "%s Layout",
+     ["外观设置"] = "Appearance",
+     ["核心监控"] = "Core",
+diff --git a/JTCM/UI/Settings/CombatMonitor.lua b/JTCM/UI/Settings/CombatMonitor.lua
+index f87bc57..7458e3d 100644
+--- a/JTCM/UI/Settings/CombatMonitor.lua
++++ b/JTCM/UI/Settings/CombatMonitor.lua
+@@ -1712,6 +1712,14 @@ function Settings:BuildSettings(page, settingsPanel)
+     useNativeTrinketSlots:SetPoint("TOPLEFT", layout, "TOPLEFT", 20, -78)
+     profileUI.enable_useNativeTrinketSlots = useNativeTrinketSlots
+     profileUI.enableChecks.useNativeTrinketSlots = useNativeTrinketSlots
++    if ns.isCamelot then
++        local combatOnly = MakeCheck(layout, "仅在战斗中显示", Runtime.IsCombatOnlyDisplay(), function(value)
++            ns:GetCharacterDB().wowToolsCombatOnlyDisplay = value == true
++            Runtime.RefreshCombatDisplay()
++        end)
++        combatOnly:SetPoint("LEFT", useNativeTrinketSlots.text, "RIGHT", 18, 0)
++        profileUI.enableChecks.combatOnlyDisplay = combatOnly
++    end
+ 
+     local preview = CreateFrame("Frame", nil, layout, BackdropTemplateMixin and "BackdropTemplate" or nil)
+     preview:SetPoint("TOPLEFT", layout, "TOPLEFT", 18, -96)
+@@ -3158,6 +3166,9 @@ function Settings:RefreshSettings()
+     profileUI.enable_progress:SetChecked(config.progress.enabled == true)
+     profileUI.enable_hideBlizzardCDM:SetChecked(config.hideBlizzardCDM == true)
+     profileUI.enable_useNativeTrinketSlots:SetChecked(config.useNativeTrinketSlots == true)
++    if profileUI.enableChecks.combatOnlyDisplay then
++        profileUI.enableChecks.combatOnlyDisplay:SetChecked(Runtime.IsCombatOnlyDisplay())
++    end
+     profileUI.priorityDropdown:SetJTCMValue(config.auraPriority, true)
+ 
+     for zoneID, controls in pairs(profileUI.zones) do
