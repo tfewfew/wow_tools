@@ -3,6 +3,8 @@ WoWTools.modules.enemy_handbook = module
 local style = WoWTools.modules.character_info.panelStyle
 
 local records, review, refreshPage
+local enemies = {}
+local enemyTooltipLabel = "仇人手册 · 仇人"
 -- First deployment of the legacy handbook, before the recording start was saved.
 local firstRelease = 1796543800
 local seen, nextPrune = {}, 0
@@ -27,6 +29,25 @@ local function PlayerGUID(value)
     return NonEmpty(value) and value:match("^Player%-%d+%-%x+$") and value or nil
 end
 module.PlayerGUID = PlayerGUID
+
+local function TooltipUnitGUID(tooltip)
+    local _, unit = tooltip:GetUnit()
+    if NonEmpty(unit) then return UnitGUID(unit) end
+end
+
+local function AddEnemyTooltipLine(tooltip, guid)
+    if not enemies[PlayerGUID(guid)] then return end
+    for index = 1, tooltip:NumLines() do
+        local line = tooltip:GetLeftLine(index)
+        local text = line and line:GetText()
+        if Readable(text, "string") and text == enemyTooltipLabel then return end
+    end
+    tooltip:AddLine(enemyTooltipLabel, 1, 0.38, 0.3)
+end
+
+GameTooltip:HookScript("OnTooltipSetUnit", function(tooltip)
+    if not tooltip:IsForbidden() then AddEnemyTooltipLine(tooltip, TooltipUnitGUID(tooltip)) end
+end)
 
 module.damageOffsets = {
     SWING_DAMAGE = 1, ENVIRONMENTAL_DAMAGE = 2, SPELL_DAMAGE = 4,
@@ -140,6 +161,7 @@ function module.RecordDeath(death, participants, recovery)
             participant.victimLevel = death.victimLevel
             participant.recapKey = death.recapKey
             records[#records + 1] = participant
+            enemies[guid] = true
             count = count + 1
         end
     end
@@ -220,6 +242,10 @@ events:SetScript("OnEvent", function(self, event, unit)
         if type(wowDetectorDB.enemyHandbookReview) ~= "table" then wowDetectorDB.enemyHandbookReview = {} end
         records = wowDetectorDB.enemyHandbook
         review = wowDetectorDB.enemyHandbookReview
+        for _, record in ipairs(records) do
+            local guid = PlayerGUID(record.sourceGuid)
+            if guid then enemies[guid] = true end
+        end
         self:UnregisterEvent(event)
         self:RegisterEvent("PLAYER_ENTERING_WORLD")
         self:RegisterEvent("NAME_PLATE_UNIT_ADDED")

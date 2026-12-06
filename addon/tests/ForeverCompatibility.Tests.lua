@@ -359,12 +359,18 @@ MenuUtil = { CreateContextMenu = function(owner, generator)
 end }
 Enum = { WeaponSlot = {MainHand = 0}, ItemEnchantType = {Permanent = 1, Temporary = 2, Imbue = 3} }
 local trainerSpellPostCall
+local enemyUnitTooltipPostCall
 local itemTooltipPostCalls = {}
 if flavor == "forerver" then
-    Enum.TooltipDataType = {Item = 0, Spell = 1}
+    Enum.TooltipDataType = {Item = 0, Spell = 1, Unit = 2}
     TooltipDataProcessor = {AddTooltipPostCall = function(dataType, callback)
         if dataType == Enum.TooltipDataType.Item then
             itemTooltipPostCalls[#itemTooltipPostCalls + 1] = callback
+            return
+        end
+        if dataType == Enum.TooltipDataType.Unit and debug.getinfo(callback, "S").source:match("EnemyHandbook%.lua$") then
+            assert(not enemyUnitTooltipPostCall, "Enemy handbook registered the unit tooltip twice")
+            enemyUnitTooltipPostCall = callback
             return
         end
         if dataType ~= Enum.TooltipDataType.Spell then return end
@@ -1544,6 +1550,41 @@ do
     assert(participant.sourceGuid == unseen and participant.killingBlow == false and participant.at == stamp
         and participant.victimGuid == victim and participant.sourceRace == "侏儒" and participant.sourceClass == "法师",
         "Combat participant did not bind the native GUID tuple and death context")
+
+    do
+        local tip = GameTooltip
+        local getUnit, numLines, getLine, lines, primaryInfo = tip.GetUnit, tip.NumLines, tip.GetLeftLine, tip.lines, tip.primaryInfo
+        local oldUnitGUID = UnitGUID
+        local unitGuid = attacker
+        function UnitGUID(unit) if unit == "mouseover" then return unitGuid end; return oldUnitGUID(unit) end
+        function tip:GetUnit() return "角色乙", "mouseover" end
+        function tip:NumLines() return #self.lines end
+        function tip:GetLeftLine(index) return {GetText = function() return self.lines[index] end} end
+
+        local function Rebuild(guid)
+            unitGuid = guid
+            if flavor == "titan" then
+                assert(tip.scripts.OnTooltipSetUnit, "Titan enemy label must use the native unit-tooltip script")(tip)
+            else
+                local data = { guid = guid }
+                tip.primaryInfo = {tooltipData = data}
+                assert(enemyUnitTooltipPostCall, "Forever enemy label must bind the unit post-call")(tip, data)
+            end
+        end
+
+        tip.lines = {"角色乙"}
+        Rebuild(attacker)
+        Rebuild(attacker)
+        assert(#tip.lines == 2 and tip.lines[2] == "仇人手册 · 仇人", "Tracked GUID must add exactly one tooltip line")
+        tip.lines = {"角色乙"}
+        Rebuild("Player-1002-0000000D")
+        assert(#tip.lines == 1, "Same-name players must be matched by GUID")
+        Rebuild(attacker)
+        assert(#tip.lines == 2, "A native tooltip rebuild must restore the enemy line")
+
+        UnitGUID = oldUnitGUID
+        tip.GetUnit, tip.NumLines, tip.GetLeftLine, tip.lines, tip.primaryInfo = getUnit, numLines, getLine, lines, primaryInfo
+    end
 
     local historical = stamp - 60
     function UnitIsDead(unit) assert(unit == "player"); return true end
