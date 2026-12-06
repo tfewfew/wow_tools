@@ -564,17 +564,40 @@ assert(WoWTools.settings and type(WoWTools.settings.Open) == "function", "Missin
 assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
 do
+    local drivers = { "系统默认", "扬声器", "耳机", "显示器音频" }
+    local getCVar = C_CVar.GetCVar
+    C_CVar.GetCVar = function(key)
+        if key == "Sound_OutputDriverIndex" then return "2" end
+        return getCVar(key)
+    end
+    Sound_GameSystem_GetNumOutputDrivers = function() return #drivers end
+    Sound_GameSystem_GetOutputDriverNameByIndex = function(index)
+        assert(type(index) == "number" and drivers[index + 1], "Expected a zero-based output driver index")
+        return drivers[index + 1]
+    end
+    Sound_GameSystem_RestartSoundSystem = function() error("Reading output devices must not restart sound") end
     local minimapButton = names.wowToolsMinimapButton
     minimapButton:GetScript("OnClick")(minimapButton, "LeftButton")
     local soundPanel = names.wowToolsSoundControlPanel
     assert(soundPanel:IsShown() and soundPanel.events.CVAR_UPDATE and soundPanel.events.SOUND_DEVICE_UPDATE,
         "Sound popup must use the minimap entry point and register sound events")
+    local output = soundPanel.outputGroup
+    assert(output.template == "BackdropTemplate" and output.scroll.template == "ScrollFrameTemplate"
+        and #output.buttons == #drivers and output.selectedIndex == 3, "Output device group failed its client API contract")
+    for index, button in ipairs(output.buttons) do
+        assert(button:GetParent() == output.content and button:GetText() == drivers[index]
+            and type(button:GetScript("OnClick")) == "function", "Output driver button was not bound")
+    end
     local closeButton = soundPanel.CloseButton
     local close = assert(closeButton:GetScript("OnClick"), "Sound popup must bind the template close button")
     close(closeButton)
     assert(not soundPanel:IsShown() and not soundPanel.events.CVAR_UPDATE
-        and not soundPanel.events.SOUND_DEVICE_UPDATE and soundPanel.deviceDropdown.menuClosed,
+        and not soundPanel.events.SOUND_DEVICE_UPDATE and not soundPanel.events.DISPLAY_SIZE_CHANGED
+        and not soundPanel.events.ADAPTER_LIST_CHANGED,
         "Sound popup close button must hide its parent and run the OnHide cleanup")
+    C_CVar.GetCVar = getCVar
+    Sound_GameSystem_GetNumOutputDrivers, Sound_GameSystem_GetOutputDriverNameByIndex = nil, nil
+    Sound_GameSystem_RestartSoundSystem = nil
 end
 if flavor == "forerver" then
     local bestiary, prr = WoWTools.raynnaBestiary, WoWTools.prr
