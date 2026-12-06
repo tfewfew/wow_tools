@@ -141,3 +141,24 @@ DungeonsForeverProf Core/Data directory and Efficient Games data/wowf directory.
 The generator pins input SHA256 values and uses Lua 5.1 through lupa. It emits
 1791 links for 943 item IDs. These are merged with QuestieDB vendor records by
 item and NPC ID at query time. Only evidenced offers are listed.
+
+2026-12-06 Forever references
+----------------------------
+QuestieDB 1.1.10 Forever e1850586952b2968cfe17bc2382eb7ece3cdb5af is the
+embedded Metadata.lua, Relations.lua and Locations.lua source. SOURCE.json pins
+the release archive, baked TOC and Raynna build tools. Run build_metadata.py,
+build_codex_relations.py and the Questie coordinate export in
+build_codex_forever.py against that TOC. Wrap the scripts in RegisterSource.
+Relations retains the host's existing projection without RequiredItems.
+The original cMaNGOS Full_DB snapshot Git blob remains identical. NorgannonDB
+v1.7.1 regenerates the same 34 credited dungeons and 1,475 boss/item relations.
+
+RecipeVendors.lua now checks the Forever 71139 Item classification,
+DungeonsForeverProf 2.0.4 Data/Meta.lua and Data/Sources.lua, and 71139
+vendor observations from CC BY 4.0 Efficient Games revision
+0b2a341c4e28f2a8a1e1bced558f52327f9ed82c. Prior observations use their
+original 423d6c9645cd102406782e7400805a7c738e2d69 fingerprints.
+The generator retains earlier DungeonsForeverProf reference areas from
+commit 8109df69593f26cc678643f341df8e81cb0a3e32 and labels earlier-only
+NPC offers as historical. The generated supplement contains 1,851 offers
+for 944 recipes. Offers are reference data, without live stock or prices.

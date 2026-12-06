@@ -9,7 +9,7 @@ WoWTools.prr.RegisterSource(function(...)
 -- the search. The star after the item name adds it to the favorites, shown by
 -- "Favorites" at the left of the window (components/favorites_panel.lua).
 -- The search field looks through every recipe by name and, with the checkbox
--- "Reagents" right of it (settings.window.searchReagents), through the reagents
+-- "Reagents" above it (settings.window.searchReagents), through the reagents
 -- and the recipes that use them; with an item in the slot it narrows that item's
 -- recipes. Empty slot and search -- every recipe. While a search is on, the
 -- contents of the list stand at the right (components/search_contents.lua); the
@@ -34,10 +34,16 @@ local HEADER_HEIGHT = 32         -- the title band of the border
 local PADDING = 14
 local SLOT_SIZE = 40
 local SLOT_TEXT_GAP = 10
-local SEARCH_TOP_GAP = 8         -- between the slot and the search field
+local OPTIONS_TOP_GAP = 8        -- below the Clear button
+local OPTIONS_HEIGHT = 30
+local OPTIONS_PADDING = 8
+local OPTIONS_DIVIDER_GAP = 10
+local OPTIONS_DIVIDER_HEIGHT = 14
+local OPTIONS_DIVIDER_WIDTH = 1
+local OPTIONS_DIVIDER_COLOR = { 0.5, 0.4, 0.2, 0.6 }
+local SEARCH_TOP_GAP = 7         -- below the options panel
 local SEARCH_LEFT_INSET = 6      -- the field's frame is drawn outside of it on the left
 local LIST_TOP_GAP = 8           -- between the search field and the list
-local CHECKBOX_GAP = 8           -- between the search field and the "Reagents" checkbox
 local CHECKBOX_BOX_WIDTH = 24    -- the box and the gap to its label (ui/checkbox.lua)
 local CONTENTS_GAP = 8           -- between the list's scroll bar and the contents
 local CLEAR_BUTTON_WIDTH = 70     -- "Clear" under the icon buttons, right of the slot
@@ -73,7 +79,8 @@ end
 -- after a resize the window is anchored by its top left corner: the position changed too
 local function SaveSize(window)
     if IsRecipesTab() then
-        ns.db.settings.window.size = { window:GetWidth(), window:GetHeight() }
+        -- Keep the saved width on the same scale as existing settings.
+        ns.db.settings.window.size = { window:GetWidth() - Config.RECIPES_WIDTH_INCREASE, window:GetHeight() }
     end
     SavePosition(window)
 end
@@ -84,7 +91,8 @@ local function RecipesSize()
     if not size then
         return Config.WINDOW_WIDTH, Config.WINDOW_HEIGHT
     end
-    return math.max(Config.WINDOW_MIN_WIDTH, size[1]), math.max(Config.WINDOW_MIN_HEIGHT, size[2])
+    local width = size[1] + Config.RECIPES_WIDTH_INCREASE
+    return math.max(Config.WINDOW_MIN_WIDTH, width), math.max(Config.WINDOW_MIN_HEIGHT, size[2])
 end
 
 -- How to put an item in: the click chosen in the settings (if any, and not
@@ -135,6 +143,45 @@ local function AcceptDroppedItem()
     if itemID then
         ItemWindow.SetItem(itemID)
     end
+end
+
+local function CreateRecipeOptions(parent)
+    local panel = CreateFrame("Frame", nil, parent, "InsetFrameTemplate")
+    frame.reagentsCheckbox = ns.UI.Checkbox(panel, {
+        text = Text("window.search_reagents"),
+        tooltip = Text("window.search_reagents_tooltip"),
+        checked = ns.db.settings.window.searchReagents,
+        onChange = function(checked)
+            ns.db.settings.window.searchReagents = checked
+            ItemWindow.Refresh(false)
+        end,
+    })
+    frame.reagentsCheckbox:SetPoint("LEFT", panel, "LEFT", OPTIONS_PADDING, 0)
+
+    local divider = panel:CreateTexture(nil, "ARTWORK")
+    divider:SetSize(OPTIONS_DIVIDER_WIDTH, OPTIONS_DIVIDER_HEIGHT)
+    divider:SetColorTexture(unpack(OPTIONS_DIVIDER_COLOR))
+    divider:SetPoint("LEFT", frame.reagentsCheckbox.label, "RIGHT", OPTIONS_DIVIDER_GAP, 0)
+
+    frame.shoppingListsCheckbox = ns.UI.Checkbox(panel, {
+        text = Text("window.shopping_lists"),
+        tooltip = Text("window.shopping_lists_tooltip"),
+        disabledTooltip = Text("window.shopping_lists_requires_auctionator"),
+        onChange = function(checked)
+            ns.db.settings.window.showShoppingLists = checked
+            frame.list:Render()
+        end,
+    })
+    frame.shoppingListsCheckbox:SetPoint("LEFT", divider, "RIGHT", OPTIONS_DIVIDER_GAP, 0)
+
+    local reagentCheckboxWidth = CHECKBOX_BOX_WIDTH + frame.reagentsCheckbox.label:GetStringWidth()
+    local shoppingCheckboxWidth = CHECKBOX_BOX_WIDTH + frame.shoppingListsCheckbox.label:GetStringWidth()
+    local panelWidth = OPTIONS_PADDING * 2 + reagentCheckboxWidth + OPTIONS_DIVIDER_GAP * 2
+        + OPTIONS_DIVIDER_WIDTH + shoppingCheckboxWidth
+    panel:SetSize(panelWidth, OPTIONS_HEIGHT)
+    frame.reagentsCheckbox:SetHitRectInsets(0, frame.reagentsCheckbox:GetWidth() - reagentCheckboxWidth, 0, 0)
+    frame.shoppingListsCheckbox:SetHitRectInsets(0, frame.shoppingListsCheckbox:GetWidth() - shoppingCheckboxWidth, 0, 0)
+    return panel
 end
 
 local CreateTabs
@@ -255,6 +302,9 @@ local function Create()
     frame.hint:SetWordWrap(true)
     frame.hint:SetMaxLines(HINT_MAX_LINES)
 
+    local recipeOptions = CreateRecipeOptions(page)
+    recipeOptions:SetPoint("TOPRIGHT", frame.clearButton, "BOTTOMRIGHT", 0, -OPTIONS_TOP_GAP)
+
     frame.search = ns.UI.SearchBox(page, {
         placeholder = Text("window.search"),
         onChange = function(text)
@@ -268,30 +318,13 @@ local function Create()
             ns.Components.HistoryPanel.Refresh()
         end,
     })
-    -- the buttons right of the slot are taller than it: the search field goes under both
-    local buttonsHeight = TOOL_BUTTON_SIZE + CLEAR_BUTTON_GAP + CLEAR_BUTTON_HEIGHT
-    local searchTop = SEARCH_TOP_GAP + math.max(0, buttonsHeight - SLOT_SIZE)
-    frame.search:SetPoint("TOPLEFT", frame.slot, "BOTTOMLEFT", SEARCH_LEFT_INSET, -searchTop)
-
-    -- "Reagents": the search finds reagents too
-    frame.reagentsCheckbox = ns.UI.Checkbox(page, {
-        text = Text("window.search_reagents"),
-        tooltip = Text("window.search_reagents_tooltip"),
-        checked = ns.db.settings.window.searchReagents,
-        onChange = function(checked)
-            ns.db.settings.window.searchReagents = checked
-            ItemWindow.Refresh(false)
-        end,
-    })
-    local checkboxWidth = CHECKBOX_BOX_WIDTH + frame.reagentsCheckbox.label:GetStringWidth()
-    frame.search:SetPoint("RIGHT", -(PADDING + CHECKBOX_GAP + checkboxWidth), 0)
-    frame.reagentsCheckbox:SetPoint("LEFT", frame.search, "RIGHT", CHECKBOX_GAP, 0)
+    frame.search:SetPoint("TOPRIGHT", recipeOptions, "BOTTOMRIGHT", 0, -SEARCH_TOP_GAP)
+    frame.search:SetPoint("LEFT", PADDING + SEARCH_LEFT_INSET, 0)
 
     frame.list = ns.Components.RecipeList.Create(page, {
         onOpenItem = ItemWindow.SetItem,
     })
-    local listTop = -(searchTop + frame.search:GetHeight() + LIST_TOP_GAP)
-    frame.list.area:SetPoint("TOPLEFT", frame.slot, "BOTTOMLEFT", 0, listTop)
+    frame.list.area:SetPoint("TOPLEFT", frame.search, "BOTTOMLEFT", -SEARCH_LEFT_INSET, -LIST_TOP_GAP)
 
     frame.contents = ns.Components.SearchContents.Create(page, function(y)
         frame.list:ScrollTo(y)
@@ -477,6 +510,9 @@ end
 function ItemWindow.Refresh(keepPosition)
     if not frame then return end
     local itemID = ns.db.settings.window.itemID
+    local hasAuctionator = ns.Utilities.HasAuctionatorShoppingLists()
+    frame.shoppingListsCheckbox:SetEnabled(hasAuctionator)
+    frame.shoppingListsCheckbox:SetChecked(hasAuctionator and ns.db.settings.window.showShoppingLists)
     frame.slot:SetItem(itemID)
     frame.hint:SetText(SlotHint())   -- the click in the settings may have changed
     frame.list:Show({ itemID = itemID, search = searchText }, keepPosition)

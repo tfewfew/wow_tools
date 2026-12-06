@@ -11,9 +11,9 @@
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定，清除停用的像素化快照设置 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
-| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9784268) | 2.4.8 | 上游未公布该版本 Git commit，官方文件 9784268 的发布包 SHA256 及文件指纹见 raynna_bestiary/SOURCE.json | 2026-12-05 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09 | 正式包 9784268 的掉落索引和旧世掉落采用分批加载。物品来源按成品 ID 读取 PRR 制造配方索引 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/9874805) | 1.8.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-01 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 9874805 增加拍卖行面板、Auctionator 价格导入、训练师导航及专业规划学习入口。保留逐配方核实的教学地点与本服等级校准 |
-| lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/9661950) | 2.0.0 | Forever 发布包 9661950，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-01 | LU-01、LU-02 | 官方发布包与本机安装逐文件一致。原版下线恢复 SoftTargetInteract，Plater 会保存写回的旧值。核对 Forever 1.60.1.71139 原生 Controls.lua 及本机勾选前后记录 |
+| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9947955) | 2.4.16 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-06 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09 | 接入查看键、手柄来源列表和怪物搜索，更新 QuestieDB Forever 及配方商人资料 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10057784) | 1.9.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-06 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 10057784 增加配方材料成本和购物量提示。用 1.60.1.71139 数据复核学习等级与变色阈值 |
+| lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/10064031) | 2.2.0 | Forever 发布包 10064031，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-06 | LU-01、LU-02 | 新增 CVar 冲突处理、光效设置及快捷键，沿用客户端控制页的交互开关 |
 
 ## 客户端资源包
 
@@ -55,7 +55,7 @@
 - RB-03 保留中英语言和中文名称接入。`raynna_bestiary/Localization.lua`、`Settings.lua`、`Bestiary.lua`、`Browser.lua`、`LootSources.lua` 增加默认中文及角色语言选择，界面文字使用语言资源，NPC 和任务名称按 ID 优先取 QuestieDB 中文或客户端名称，并按实体类型及 ID 缓存。依据为收编后的 f09b9c4。
 - RB-05 物品来源列表加入独立剥皮记录。`SkinningReference.lua` 从既有 cMaNGOS Classic SQL blob 提取 924 个怪物的 SkinningLootId、774 个剥皮表及物品名称，生成器校验原始 Git blob，复用现有引用池与概率解析。`LootSources.lua` 以 `skinning:<npcID>` 保留独立来源和物品查询缓存，`Bestiary.lua` 显示剥皮标识、头像、等级、区域及参考掉率，`Localization.lua` 提供中英文文案。已知剥皮关联覆盖未区分拾取类型的元数据，实际尸体掉落记录继续单列。沿用独立剥皮数据基线，经典旧世覆盖和掉率尚待无限服验证，离线数据无持续轮询。
 - RB-06 怪物掉落窗口按尸体掉落与剥皮并排显示。`LootSources.lua` 为怪物查询添加独立剥皮表，复用既有引用池概率解析与缓存，未分类元数据中的已知剥皮关系归入剥皮列。`Bestiary.lua` 按两列最大行数设置整体高度，各列分别排序与滚动，剥皮行保留物品提示、掉率及来源点击入口。未固定窗口按物理像素、UIParent 和窗口有效缩放计算整窗位置，优先指针右侧，右侧空间不足时置于左侧，必要时临时缩小以容纳整窗，保存缩放值继续保留。物品来源保持单列，经典旧世参考范围沿用 RB-05。
-- RB-07 物品来源窗优先显示配方商人。按无限服 71037 的 Item 分类核对 DungeonsForeverProf 2.0.3、Efficient Games 商人观察及 QuestieDB，按配方物品和 NPC ID 合并去重。来源行显示商人、区域和出处，有坐标可沿用右键地图入口。生成器及数据依据见 REFERENCE-SOURCES.txt。
+- RB-07 物品来源窗优先显示配方商人。按无限服 71139 的 Item 分类核对 DungeonsForeverProf 2.0.4、Efficient Games 商人观察及 QuestieDB，按配方物品和 NPC ID 合并去重。来源行显示商人、区域和出处，有坐标可沿用右键地图入口。生成器及数据依据见 REFERENCE-SOURCES.txt。
 - RB-08 物品来源按无限服原生悬停提示的主数据与请求参数识别。依照 bebcb6bf309cf41b41bd74f8ca651e6a105b2676 的 TooltipDataHandler，接受物品 ID、物品链接与背包格入口，并跳过追加的预览数据。迅猛龙肉卷食谱以 250184 查血沼鞭尾龙，成品 250076 沿用独立物品来源。
 - RB-09 物品来源窗按成品 ID 调用 PRR 1.8.0 的 `RecipeIndex.CraftedBy`，逐条显示可用制造配方与所属专业。左键点击制造业来源时，将成品 ID 和配方法术 ID 传给 PRR，打开配方页并定位到该配方。配方索引沿用 PRR 的扫描和修正，无额外持久化。PRR 停用时继续显示现有来源。接口检查使用迅猛龙肉卷及其食谱核对成品与图纸的 ID 和来源。
 - PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
@@ -140,3 +140,10 @@
 - Questie 12.18.0、DungeonsForever 2.2.16 和 DungeonsForeverProf 2.0.4 的适配已按本机安装文件复核。Explore、Spell、PIG 银行标签及 QuestieTrace 沿用适用清单。[补丁映射](../../addon_fix/forerver/mapping.json)
 - 上游发布了 Raynna’s Bestiary 2.4.16（9947955，SHA-256 `3a4680bfa0e5847bbb7b501f9dbba2d8e575d276ee36fcbf3f94ae30290b0c14`）。新增可配置的检查按键与手柄导航，依赖独立版 ItemsUI 和绑定入口。当前收编版采用 2.4.8 的来源窗口，含剥皮和配方商人适配。[上游发布包](https://www.curseforge.com/wow/addons/beastiary/files/9947955)
 - 独立版 OpenMap 有 0.8.16 无限服正式包（9984039，SHA-256 `b8baa34dd6147f3a747e3aa3349729c51cc06036f01e86fbba93c61d0892c706`）。新版修改了瓦片淡入、Questie 集成及地图视图文件。本次 fix 核对当前已安装的 0.8.15，三项补丁均通过哈希检查。[无限服发布包](https://www.curseforge.com/wow/addons/openmap/files/9984039)
+
+## 2026-12-06 正式版与数据库核对
+
+- PRR 1.9.0 官方包仍声明 PRRDB，新增设置转接宿主 AceConfig，旧成本开关迁移到现有账号数据。item_tooltip.lua 和 events/tooltip.lua 保留逐配方学习地点及原生训练师实时门槛，制作页和 Raynna 继续共用配方索引。配方、修正、采集和训练师数据文件与 1.8.0 发布包逐文件一致。1.60.1.71139 客户端表及 Efficient Games 的新训练师记录重新校准了 2,523 项配方，现有运行时覆盖结果一致，来源指纹与审查结果见 RECIPE-SOURCES.json。
+- Raynna 2.4.16 的 TOC 及 Controller.lua 沿用独立保存表和 ItemsUI。收编版在宿主按键设置定义查看当前目标及自定义悬停键，方向键在当前来源窗滚动并切换尸体与剥皮列。保留双语搜索、商人、配方入口及原生提示框数据处理。内嵌快照按 QuestieDB 1.1.10 Forever 重新生成。NorgannonDB 1.7.1 的 34 个已授权副本及 1,475 条首领掉落关系与上一基线一致。
+- Lueur 2.2.0 的 TOC 仍声明独立配置，按键移入宿主 Bindings.xml，运行库及账号和角色配置继续由宿主管理。独立版在登录、与友方 NPC 交互和下线时会写入 SoftTargetInteract。收编版沿用原生控制页，其他受管变量接入新冲突处理与退役恢复。按无限服原生按键及临时 CVar 接口核对。
+- 两服独立 QuestieDB 1.1.10 与各自的官方包逐文件核对，时光服 Wrath 包 74 个文件，无限服 Forever 包 66 个文件，指纹均一致。大脚、ls_Toasts、3D 头像、Better Vendor UI、PetXPBarPlus、LibProfessionDB 和 Clean Icons 已核对正式发布版本。Clean Icons 的 ZIP 指纹与锁定值一致。

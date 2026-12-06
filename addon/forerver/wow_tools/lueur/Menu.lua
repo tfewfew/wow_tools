@@ -9,7 +9,7 @@ WoWTools.lueur.RegisterSource(function(...)
 -- onglets de son bord droit. La première est une cabine d'essayage : en haut les objets que Lueur
 -- met en lumière, chacun avec son icône, sa case et sa couleur ; dessous, à gauche l'aperçu de
 -- ceux que l'on y choisit (Preview.lua), à droite leur apparence. La seconde réunit le reste :
--- détection, réglages généraux, masquage, alternance des pistages, silhouette, profil.
+-- réglages généraux, détection, masquage ; alternance des pistages, découpe, dépannage, profil.
 
 local _, ns = ...
 local L = ns.L
@@ -18,7 +18,7 @@ local MEDIA = ns.media
 local ICONS = "Interface\\Icons\\"
 local FALLBACK_ICON = "Interface\\Cooldown\\star4"
 
-local WIDTH, HEIGHT = 800, 658
+local WIDTH, HEIGHT = 800, 698
 local EDGE = 12               -- marge entre le cadre de la fenêtre et ses panneaux
 local TOP, FOOT = 62, 42      -- ce que la fenêtre garde au-dessus des panneaux (son portrait) et dessous (ses boutons)
 local GAP = 6                 -- espace entre deux panneaux
@@ -30,6 +30,8 @@ local ROW = 30                -- hauteur d'une ligne de case à cocher (la case 
 local RADIO_ROW = 22          -- hauteur d'une ligne de boutons radio
 local PER_ROW = 5             -- effets par ligne
 local VALUE = 46              -- place de la valeur d'un curseur, à sa droite
+local CARD_FOOT = 10          -- ce qu'un panneau garde sous son dernier contrôle
+local SUB = 22                -- retrait d'un réglage qui dépend de celui du dessus
 local CONFIRM_TIME = 4        -- secondes laissées pour confirmer la remise à zéro
 local BUTTON_RADIUS = 5       -- écart entre le bord de la minimap et le centre du bouton, comme les autres addons
 
@@ -143,10 +145,17 @@ local function NewCard(page, x, y, width, height, name)
 	return column
 end
 
+-- Met en retrait ce qui se pose ensuite dans la colonne : les réglages qui dépendent de celui du
+-- dessus. L'appel inverse la remet en place.
+local function Indent(column, by)
+	column.x, column.width = column.x + by, column.width - by
+end
+
 -- Case à cocher, suivie de son nom, qui se clique aussi
 local function AddCheckbox(column, name, get, set)
 	local check = CreateFrame("CheckButton", nil, column.parent, "MinimalCheckboxTemplate")
 	check:SetPoint("TOPLEFT", column.x - 3, column.y + 1)
+	check:SetMotionScriptsWhileDisabled(true) -- grisée, elle dit encore à son survol ce qu'elle règle
 	column.y = column.y - ROW
 	local label = check:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
 	label:SetPoint("LEFT", check, "RIGHT", 1, 0)
@@ -283,6 +292,69 @@ local function AddFont(column, name, width)
 		row:SetAvailable(#list > 1 and ns.GetOption("showName", ScopeCategory()) and not Bare())
 	end
 	return row
+end
+
+-- Choix d'une valeur parmi celles de `list`, une à la fois entre les flèches d'un curseur du jeu dont la
+-- barre est cachée, comme la police. `text(valeur)` donne ce qui s'écrit entre les flèches ; `picked`,
+-- s'il y en a un, est appelé avec la valeur que le joueur vient de choisir. Sur la ligne, comme un
+-- curseur `inline` : les flèches s'arrêtent à `inset` du bord droit (la place de la valeur d'un curseur,
+-- faute de le dire).
+local function AddStepper(column, name, width, list, get, set, text, picked, inset)
+	local row = CreateFrame("Frame", nil, column.parent)
+	row:SetSize(column.width, 28)
+	row:SetPoint("TOPLEFT", column.x, column.y)
+	row:EnableMouse(true)
+	column.y = column.y - (column.tight and 28 or 32)
+	local label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+	label:SetPoint("LEFT", 0, 0)
+	Caption(label, name)
+	local stepper = CreateFrame("Frame", nil, row, "MinimalSliderWithSteppersTemplate")
+	stepper:SetSize(width, 20)
+	stepper:SetPoint("RIGHT", -(inset or VALUE), 0)
+	stepper.Slider:Hide()
+	local shown = stepper:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+	shown:SetPoint("CENTER", stepper.Slider, "CENTER", 0, 0)
+	local function Show(key)
+		shown:SetText(text(key))
+	end
+	stepper:Init(1, 1, #list, #list - 1)
+	stepper:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, number)
+		local key = list[math.floor(number + 0.5)]
+		if not key then return end
+		Show(key)
+		if not refreshing and key ~= get() then
+			set(key)
+			if picked then picked(key) end
+		end
+	end, row)
+	SetTooltip(row, name)
+	row.slider = stepper
+	captions[#captions + 1] = function() Show(get()) end
+	refreshers[#refreshers + 1] = function()
+		local key = get()
+		for index, choice in ipairs(list) do
+			if choice == key then stepper:SetValue(index) end
+		end
+		Show(key)
+	end
+	return row
+end
+
+-- Son d'un objet qui s'allume (Core.lua, SOUNDS). Choisi, il se joue une fois.
+local function AddSound(column, name, width)
+	return AddStepper(column, name, width, ns.SOUND_ORDER, ScopedGetter("sound"), ScopedSetter("sound"), function(key)
+		return L["SOUND_" .. key:upper()]
+	end, ns.PreviewSound)
+end
+
+-- Langue des textes de Lueur : celle du jeu, ou l'une de celles que ce client sait écrire (Locales.lua).
+-- Chacune se présente sous le nom qu'elle se donne, pour rester reconnaissable depuis n'importe quelle autre.
+local function AddLanguage(column, name, width)
+	local list = { "auto" }
+	for _, code in ipairs(ns.LanguageChoices()) do list[#list + 1] = code end
+	return AddStepper(column, name, width, list, Getter("language"), Setter("language"), function(code)
+		return ns.LOCALES[code] and ns.LOCALES[code].LANGUAGE_NAME or L.LANGUAGE_AUTO
+	end, nil, 0)
 end
 
 -- Choix entre quelques valeurs, par des boutons radio rangés `perRow` par ligne sous le nom
@@ -497,7 +569,7 @@ local function AddIgnore(column)
 		GameTooltip:Show()
 	end)
 	row:SetScript("OnLeave", function() GameTooltip:Hide() end)
-	local button = AddButton(row, "IGNORE_TARGET", ns.IgnoreTarget, 150)
+	local button = AddButton(row, "IGNORE_TARGET", ns.IgnoreTarget, 170)
 	button:SetPoint("RIGHT", 0, 0)
 	refreshers[#refreshers + 1] = function() label:SetText(L.IGNORED:format(#ns.IgnoredNames())) end
 end
@@ -545,7 +617,7 @@ local function AddKeybind(column, name)
 	SetTooltip(row, name)
 
 	local button = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
-	button:SetSize(150, 22)
+	button:SetSize(170, 22)
 	button:SetPoint("RIGHT", 0, 0)
 	button:RegisterForClicks("AnyUp")
 	button:EnableKeyboard(false) -- ne pas capter de touches tant qu'on n'écoute pas
@@ -856,6 +928,29 @@ local function AddProfile(column)
 	end
 	-- la fenêtre refermée en pleine saisie : elle se rouvre sur le choix du profil
 	parent:HookScript("OnHide", function() naming, confirmLeft = nil, nil end)
+	column.y = top - 60
+end
+
+-- Range des panneaux en colonne sur une page, du haut jusqu'au pied : `cards` donne pour chacun le nom
+-- de son titre et la fonction qui le remplit. Chacun prend la hauteur de ce qu'il contient, et ils se
+-- partagent ce qui reste de `height`, pour que deux colonnes voisines finissent ensemble.
+local function Pile(page, x, width, height, cards)
+	local columns, used = {}, (#cards - 1) * GAP
+	for index, card in ipairs(cards) do
+		local column = NewCard(page, x, 0, width, 100, card[1])
+		card[2](column)
+		column.height = CARD_FOOT - column.y
+		used = used + column.height
+		columns[index] = column
+	end
+	local spare, y = math.max(0, math.floor((height - used) / #cards)), 0
+	for index, column in ipairs(columns) do
+		local tall = index == #columns and height + y or column.height + spare
+		column.parent:SetHeight(tall)
+		column.parent:ClearAllPoints()
+		column.parent:SetPoint("TOPLEFT", x, y)
+		y = y - tall - GAP
+	end
 end
 
 local function CreateMenu()
@@ -961,69 +1056,85 @@ local function CreateMenu()
 		textSize:SetAvailable(not bare and ns.GetOption("showName", ScopeCategory()))
 	end
 	AddFont(column, "FONT", 200)
+	AddSound(column, "SOUND", 200)
 
-	local half = (page:GetWidth() - GAP) / 2
-
-	-- Page des réglages : cinq panneaux, qui valent pour tous les objets
+	-- Page des réglages : deux colonnes de panneaux, qui valent pour tous les objets. À gauche ce que
+	-- chacun règle : Lueur allumé ou non et sa touche, où le jeu cherche, quand la lumière se tait. À
+	-- droite ce qui ne sert qu'à certains : l'alternance des deux pistages, la découpe à la taille du
+	-- personnage, les réglages de dépannage, le profil.
 	page = pages.settings
-	local upper = 236 -- (trois rangées de langues dans le panneau général)
-	column = NewCard(page, 0, 0, half, upper, "HEADER_DETECTION")
-	AddSlider(column, "RANGE", "range", "FORMAT_RANGE", false, 170)
-	AddChoice(column, "DIRECTION", ARC_CHOICES, Getter("arc"), Setter("arc"), 3)
-	AddOption(column, "EXCLUSIVE", "exclusive")
-	local stopListening = AddKeybind(column, "KEY")
-	AddIgnore(column)
+	local half = (page:GetWidth() - GAP) / 2
+	local stopListening
+	Pile(page, 0, half, height, {
+		{ "HEADER_GENERAL", function(column)
+			AddOption(column, "ENABLE", "enabled")
+			AddCheckbox(column, "MINIMAP", function() return not ns.db.minimap.hide end, ns.ShowMinimapButton)
+			stopListening = AddKeybind(column, "KEY")
+			AddLanguage(column, "LANGUAGE", 170)
+		end },
+		-- jusqu'où et de quel côté le jeu cherche, puis ce qu'il trouve et qui ne s'allume pas : les
+		-- deux catégories qui se restreignent (grisées quand elles ne sont pas montrées) et les objets
+		-- écartés par leur nom
+		{ "HEADER_DETECTION", function(column)
+			AddSlider(column, "RANGE", "range", "FORMAT_RANGE", false, 170)
+			AddChoice(column, "DIRECTION", ARC_CHOICES, Getter("arc"), Setter("arc"), 3)
+			column.y = column.y - 4
+			AddDivider(column)
+			local trained = AddOption(column, "HIDE_UNTRAINED", "hideUntrained")
+			local readables = AddOption(column, "OTHER_READABLES", "otherReadables")
+			AddIgnore(column)
+			refreshers[#refreshers + 1] = function()
+				trained:SetAvailable((ns.IsCategoryShown("ore") or ns.IsCategoryShown("herb")) and true or false)
+				readables:SetAvailable(ns.IsCategoryShown("other") and true or false)
+			end
+		end },
+		{ "HEADER_HIDE", function(column)
+			AddOption(column, "HIDE_COMBAT", "hideInCombat")
+			AddOption(column, "HIDE_INSTANCE", "hideInInstance")
+			AddOption(column, "HIDE_LOCKED", "hideLocked")
+		end },
+	})
+	Pile(page, half + GAP, half, height, {
+		-- l'alternance des deux pistages, pour qui a les deux métiers de récolte (Tracking.lua, qu'une
+		-- mise à jour faite pendant que le jeu tourne n'a pas encore chargé : grisée d'ici là, comme sur
+		-- un client qui ne donne pas la liste de ses pistages)
+		{ "HEADER_SWITCH", function(column)
+			local switch = AddOption(column, "NODE_SWITCH", "nodeSwitch")
+			-- (en retrait et grisés tant que l'alternance est arrêtée : ils ne règlent qu'elle)
+			Indent(column, SUB)
+			local yards = AddSlider(column, "NODE_SWITCH_YARDS", "nodeSwitchYards", "FORMAT_RANGE", false, 150)
+			local rest = AddOption(column, "NODE_SWITCH_REST", "nodeSwitchRest")
+			Indent(column, -SUB)
+			refreshers[#refreshers + 1] = function()
+				local available = ns.CanSwitch ~= nil and ns.CanSwitch() and true or false
+				local running = available and ns.GetOption("nodeSwitch") and true or false
+				switch:SetAvailable(available)
+				yards:SetAvailable(running)
+				rest:SetAvailable(running)
+			end
+		end },
+		{ "HEADER_SILHOUETTE", function(column)
+			local zoneScale = AddSlider(column, "ZONE_SIZE", "bodyScale", "FORMAT_PERCENT", false, 170)
+			local zoneShift = AddSlider(column, "ZONE_HEIGHT", "bodyShift", "FORMAT_PERCENT", false, 170)
+			local zoneShown = AddCheckbox(column, "ZONE_SHOW", ns.IsZoneShown, ns.ShowZone)
+			refreshers[#refreshers + 1] = function()
+				-- sur un client qui ne sait pas découper, il n'y a rien à régler
+				local available = not ns.SilhouetteFailure()
+				zoneScale:SetAvailable(available)
+				zoneShift:SetAvailable(available)
+				zoneShown:SetAvailable(available)
+			end
+		end },
+		-- ce à quoi l'on ne touche que lorsque quelque chose cloche : un autre addon sur la nameplate,
+		-- des sorts qui partent sur les PNJ, un objet mal reconnu
+		{ "HEADER_ADVANCED", function(column)
+			AddOption(column, "GLOW_ONLY", "glowOnly")
 
-	column = NewCard(page, half + GAP, 0, half, upper, "HEADER_GENERAL")
-	AddOption(column, "ENABLE", "enabled")
-	-- (à côté : la lumière seule, la nameplate laissée au jeu ou à Plumber ; les deux noms sont courts)
-	column.x, column.y = column.x + column.width / 2, column.y + ROW
-	AddOption(column, "GLOW_ONLY", "glowOnly")
-	column.x = column.x - column.width / 2
-	AddCheckbox(column, "MINIMAP", function() return not ns.db.minimap.hide end, ns.ShowMinimapButton)
-	AddOption(column, "DEBUG", "debug")
-	-- chaque langue se présente sous le nom qu'elle se donne, pour rester reconnaissable depuis
-	-- n'importe quelle autre
-	-- (celles que ce client sait écrire : Locales.lua)
-	local languages = { { "auto", "LANGUAGE_AUTO" } }
-	for _, code in ipairs(ns.LanguageChoices()) do languages[#languages + 1] = { code, nil, ns.LOCALES[code].LANGUAGE_NAME } end
-	AddChoice(column, "LANGUAGE", languages, Getter("language"), Setter("language"), 3)
-
-	local hide = 170
-	column = NewCard(page, 0, -upper - GAP, half, hide, "HEADER_HIDE")
-	AddOption(column, "HIDE_COMBAT", "hideInCombat")
-	AddOption(column, "HIDE_INSTANCE", "hideInInstance")
-	AddOption(column, "HIDE_LOCKED", "hideLocked")
-	AddOption(column, "HIDE_UNTRAINED", "hideUntrained")
-
-	-- Sous lui, l'alternance des deux pistages, pour qui a les deux métiers de récolte (Tracking.lua,
-	-- qu'une mise à jour faite pendant que le jeu tourne n'a pas encore chargé : grisée d'ici là, comme
-	-- sur un client qui ne donne pas la liste de ses pistages)
-	column = NewCard(page, 0, -upper - hide - 2 * GAP, half, height - upper - hide - 2 * GAP, "HEADER_SWITCH")
-	local switches = {
-		AddOption(column, "NODE_SWITCH", "nodeSwitch"),
-		AddSlider(column, "NODE_SWITCH_YARDS", "nodeSwitchYards", "FORMAT_RANGE"),
-	}
-	refreshers[#refreshers + 1] = function()
-		local available = ns.CanSwitch ~= nil and ns.CanSwitch()
-		for _, control in ipairs(switches) do control:SetAvailable(available) end
-	end
-
-	local profile = 112
-	column = NewCard(page, half + GAP, -upper - GAP, half, height - upper - profile - 2 * GAP, "HEADER_SILHOUETTE")
-	local zoneScale = AddSlider(column, "ZONE_SIZE", "bodyScale", "FORMAT_PERCENT")
-	local zoneShift = AddSlider(column, "ZONE_HEIGHT", "bodyShift", "FORMAT_PERCENT")
-	local zoneShown = AddCheckbox(column, "ZONE_SHOW", ns.IsZoneShown, ns.ShowZone)
-	refreshers[#refreshers + 1] = function()
-		-- sur un client qui ne sait pas découper, il n'y a rien à régler
-		local available = not ns.SilhouetteFailure()
-		zoneScale:SetAvailable(available)
-		zoneShift:SetAvailable(available)
-		zoneShown:SetAvailable(available)
-	end
-
-	-- Sous elle, le profil du personnage (Settings.lua)
-	AddProfile(NewCard(page, half + GAP, -(height - profile), half, profile, "HEADER_PROFILE"))
+			AddOption(column, "DEBUG", "debug")
+		end },
+		-- le profil du personnage (Settings.lua)
+		{ "HEADER_PROFILE", AddProfile },
+	})
 
 	for name, shown in pairs(pages) do shown:SetShown(name == openPage) end
 

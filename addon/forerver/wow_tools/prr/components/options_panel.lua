@@ -59,6 +59,24 @@ local function IsOn(key)
     return function() return Saved()[key] == true end
 end
 
+local function TooltipVisibility(key)
+    return {
+        kind = "dropdown",
+        id = key,
+        label = Text("options.tooltip_visibility.name"),
+        tooltip = Text("options.tooltip_visibility.description"),
+        values = function()
+            return {
+                { "always", Text("options.tooltip_visibility.always") },
+                { "shift", Text("options.tooltip_visibility.shift") },
+                { "ctrl", Text("options.tooltip_visibility.ctrl") },
+            }
+        end,
+        get = function() return Saved()[key] end,
+        set = function(value) Saved()[key] = value end,
+    }
+end
+
 local function AreRecipesShown()
     local settings = Saved()
     return settings.showTooltip and (settings.showCraftedBy or settings.showReagentFor or settings.showSkillLevels)
@@ -113,12 +131,38 @@ local function ProfessionRows()
     return rows
 end
 
+local function RecipeCostRows()
+    local rows = {
+        Section("recipe_costs"),
+        Toggle("showRecipeCost", "show_recipe_cost", { enabled = IsOn("showTooltip") }),
+    }
+    local tooltip = Text("options.show_recipe_cost.profession_description")
+    local function AreRecipeCostsShown()
+        return Saved().showTooltip and Saved().showRecipeCost
+    end
+    for _, profession in ipairs(ns.Dataflows.RecipeIndex.Professions()) do
+        table.insert(rows, {
+            kind = "toggle",
+            id = "recipeCostProfession" .. profession,
+            label = ns.GameData.ProfessionName(profession),
+            tooltip = tooltip,
+            default = true,
+            get = function() return not Saved().recipeCostHiddenProfessions[profession] end,
+            set = function(value) Saved().recipeCostHiddenProfessions[profession] = (not value) or nil end,
+            parent = "showRecipeCost",
+            enabled = AreRecipeCostsShown,
+        })
+    end
+    return rows
+end
+
 -- ---------------------------------------------------------------------------
 -- The pages.
 
 local function TooltipPage()
     local rows = {
         Section("general"),
+        TooltipVisibility("itemTooltipVisibility"),
         Toggle("showTooltip", "show_tooltip"),
         Section("crafting"),
         Toggle("showCraftedBy", "show_crafted_by", { enabled = IsOn("showTooltip") }),
@@ -131,6 +175,9 @@ local function TooltipPage()
         Toggle("showDisenchantPrice", "show_disenchant_price", { enabled = function() return Saved().showTooltip and Saved().showDisenchant end }),
     }
     for _, row in ipairs(ProfessionRows()) do
+        table.insert(rows, row)
+    end
+    for _, row in ipairs(RecipeCostRows()) do
         table.insert(rows, row)
     end
     return { key = "tooltip", title = Text("options.pages.tooltip"), rows = rows }
@@ -170,6 +217,8 @@ local function GatheringPage()
         key = "gathering",
         title = Text("options.pages.gathering"),
         rows = {
+            Section("general"),
+            TooltipVisibility("gatheringTooltipVisibility"),
             Section("herbalism"),
             Toggle("showHerbNodes", "show_herb_nodes"),
             Section("mining"),

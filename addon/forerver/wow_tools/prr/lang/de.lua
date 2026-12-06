@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("de", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Reagenzien:",
         "crafted_by": "Hergestellt durch:",
         "reagent_for": "Reagenz für:",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("de", [==[
         }
     },
     "window": {
+        "shopping_lists": "Einkaufslisten",
+        "shopping_lists_tooltip": "Zeigt in den Rezeptzeilen das Mengenfeld und die Schaltfläche für die Auctionator-Einkaufsliste an.",
+        "shopping_lists_requires_auctionator": "Installiere und aktiviere Auctionator, um Einkaufslisten für Rezepte zu erstellen.",
+        "shopping_craft_count": "Anzahl der Herstellungsvorgänge. Die Reagenzienmenge pro Vorgang wird damit multipliziert.",
+        "shopping_create": "Auctionator-Einkaufsliste für dieses Rezept erstellen oder aktualisieren.",
+        "shopping_names_loading": "Einige Gegenstandsnamen werden noch geladen. Klicke gleich noch einmal.",
         "slot_hint": "Umschalt+Klick auf einen Gegenstand in den Taschen oder hierher ziehen",
         "reagent_for": "Reagenz für (%d):",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("de", [==[
             "language": "Sprache"
         },
         "sections": {
+            "recipe_costs": "Reagenzienkosten",
             "general": "Allgemein",
             "crafting": "Handwerk",
             "auction": "Auktionshaus",
@@ -138,6 +146,13 @@ ns.Localization.Add("de", [==[
             "links": "Wowhead-Links",
             "loot_window": "Beutefenster",
             "language": "Sprache des Addons"
+        },
+        "tooltip_visibility": {
+            "name": "Tooltips anzeigen, wenn",
+            "description": "Legt fest, wann PRR-Zeilen in den Tooltips auf dieser Seite erscheinen.",
+            "always": "Immer",
+            "shift": "Bei gedrückter Umschalttaste",
+            "ctrl": "Bei gedrückter Strg-Taste"
         },
         "show_tooltip": {
             "name": "PRR in Gegenstandstooltips zeigen",
@@ -158,6 +173,11 @@ ns.Localization.Add("de", [==[
         "show_auction_price": {
             "name": "Auktionspreis",
             "description": "Der niedrigste Sofortkaufpreis aus deinem letzten Scan des Handwerksplaners, mit Datum."
+        },
+        "show_recipe_cost": {
+            "name": "Reagenzienkosten anzeigen",
+            "description": "Zeigt die Auktionskosten der Reagenzien für einen Herstellungsvorgang in Rezept- und Gegenstandstooltips an.",
+            "profession_description": "Zeigt die Reagenzienkosten für diesen Beruf an."
         },
         "show_disenchant": {
             "name": "Entzaubert zu",

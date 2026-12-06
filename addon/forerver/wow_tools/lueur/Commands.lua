@@ -38,6 +38,12 @@ local function UseLanguage()
 	for word, command in pairs(L.COMMANDS) do ALIASES[Fold(word)] = command end
 	for _, key in ipairs(ns.EFFECT_ORDER) do ALIASES[Fold(EffectLabel(key))] = key end
 	for _, key in ipairs(ns.FontChoices()) do ALIASES[Fold(ns.FontName(key) or L.FONT_GAME)] = key end
+	for _, key in ipairs(ns.SOUND_ORDER) do
+		if key ~= "none" then ALIASES[Fold(L["SOUND_" .. key:upper()])] = key end
+	end
+	-- les noms des raccourcis de Lueur dans la fenêtre des raccourcis du jeu (Bindings.xml)
+	BINDING_HEADER_LUEUR = "Lueur"
+	BINDING_NAME_LUEUR_TOGGLE, BINDING_NAME_LUEUR_SWITCH, BINDING_NAME_LUEUR_IGNORE = L.BINDING_TOGGLE, L.BINDING_SWITCH, L.BINDING_IGNORE
 end
 ns.ApplyLanguage = UseLanguage -- Settings.lua : au chargement des réglages, et quand la langue change
 
@@ -193,6 +199,28 @@ function COMMANDS.font(arg)
 	Print(L.MSG_FONTS:format(table.concat(names, ", "), ns.FontName(Look(category, "textFont")) or L.FONT_GAME))
 end
 
+-- Nom affiché d'un son (Core.lua, SOUNDS)
+local function SoundLabel(key)
+	return L["SOUND_" .. key:upper()]
+end
+
+-- "/lueur sound waypoint", "/lueur sound herb chime", "/lueur sound none" : le son d'un objet qui
+-- s'allume, pour tous ou pour une catégorie, joué une fois pour l'entendre ; sans son reconnu, la
+-- commande liste les sons et rappelle celui en place
+function COMMANDS.sound(arg)
+	local category, rest = Scoped(arg)
+	local key = ALIASES[rest] or rest
+	if ns.SOUND_IDS[key] ~= nil then
+		SetOption("sound", key, category)
+		ns.PreviewSound(key)
+		Print(L.SETTING:format(Named(L.SOUND, category), SoundLabel(key)))
+	else
+		local names = {}
+		for index, name in ipairs(ns.SOUND_ORDER) do names[index] = SoundLabel(name) end
+		Print(L.MSG_SOUNDS:format(table.concat(names, ", "), SoundLabel(Look(category, "sound"))))
+	end
+end
+
 -- Commande d'un réglage oui/non de personnalisation, annoncé sous le nom qu'il a dans le menu
 local function LookToggle(key, name)
 	return function(arg)
@@ -221,6 +249,17 @@ COMMANDS.unavailable = ToggleCommand("hideLocked", "MSG_HIDE_LOCKED")
 COMMANDS.profession = ToggleCommand("hideUntrained", "MSG_HIDE_UNTRAINED")
 COMMANDS.glowonly = ToggleCommand("glowOnly", "MSG_GLOW_ONLY")
 
+-- Commande d'un réglage oui/non, annoncé sous le nom de sa case dans le menu
+local function SettingToggle(key, name)
+	return function(arg)
+		if arg ~= "" then return false end
+		SetOption(key, not GetOption(key))
+		Print(L.SETTING:format(L[name], Flag(GetOption(key))))
+	end
+end
+
+COMMANDS.books = SettingToggle("otherReadables", "OTHER_READABLES")
+
 -- Sans argument, écarte l'objet visé (ou cesse de l'écarter) ; "list" donne les objets écartés,
 -- "clear" les oublie tous ; tout autre argument est le nom d'un objet
 function COMMANDS.ignore(arg)
@@ -241,11 +280,6 @@ function COMMANDS.ignore(arg)
 		if ignored == nil then return false end
 		Print((ignored and L.MSG_IGNORED or L.MSG_UNIGNORED):format(known or arg))
 	end
-end
-
-function COMMANDS.exclusive()
-	SetOption("exclusive", not db.exclusive)
-	Print(db.exclusive and L.MSG_EXCLUSIVE_ON or L.MSG_EXCLUSIVE_OFF)
 end
 
 function COMMANDS.silhouette(arg)
@@ -323,6 +357,9 @@ function COMMANDS.switch(arg, number)
 	elseif arg == "" then
 		SetOption("nodeSwitch", not cdb.nodeSwitch)
 		Print(L.SETTING:format(L.NODE_SWITCH, Flag(cdb.nodeSwitch)))
+	elseif arg == "rest" then
+		SetOption("nodeSwitchRest", not cdb.nodeSwitchRest)
+		Print(L.SETTING:format(L.NODE_SWITCH_REST, Flag(cdb.nodeSwitchRest)))
 	else
 		return false
 	end
@@ -400,8 +437,18 @@ function COMMANDS.status()
 				default and L.STATUS_CVAR_DEFAULT:format(tostring(default)) or ""))
 		end
 	end
+	-- qui a écrit en dernier chaque CVar que Lueur tient, et celles qu'elle a laissées à un autre addon
+	for _, name in ipairs(MANAGED_CVARS) do
+		local writer = ns.CVarWriter(name)
+		if writer then
+			print("  " .. L.STATUS_WRITER:format(name, writer.by ~= "?" and writer.by or L.WRITER_UNKNOWN, math.floor(GetTime() - writer.at)))
+		end
+		local given = ns.CVarGivenTo(name)
+		if given then print("  " .. L.STATUS_GIVEN:format(name, given ~= "?" and given or L.WRITER_UNKNOWN)) end
+	end
 	print("  " .. L.STATUS_EXPECTED:format(WantedRange(), db.arc))
-	print("  " .. L.STATUS_GATE:format(Flag(db.exclusive), S.gateOpen == nil and "?" or S.gateOpen and L.GATE_OPEN or L.GATE_CLOSED))
+	print("  " .. L.STATUS_GAMEPAD:format(Flag(ns.GamepadUI())))
+
 	print("  " .. L.STATUS_GLOW_ONLY:format(Flag(db.glowOnly), Flag(glow.Plumber())))
 	print("  " .. L.STATUS_SILHOUETTE:format(silhouette.failed and L.STATUS_UNAVAILABLE:format(SilhouetteFailure())
 		or Flag(db.silhouette)))
@@ -435,6 +482,20 @@ function COMMANDS.status()
 end
 
 COMMANDS.help = ShowHelp
+
+-- Les raccourcis de Lueur (Bindings.xml), que le joueur règle dans la fenêtre des raccourcis du jeu,
+-- sous AddOns : allumer ou éteindre Lueur, lancer ou arrêter l'alternance des pistages (demandé le
+-- 2026-11-17), écarter l'objet visé
+function Lueur_Binding(action)
+	if not db then return end
+	if action == "toggle" then
+		ns.Toggle(not db.enabled)
+	elseif action == "switch" then
+		COMMANDS.switch("")
+	elseif action == "ignore" then
+		ns.IgnoreTarget()
+	end
+end
 
 SLASH_LUEUR1 = "/lueur"
 SlashCmdList.LUEUR = function(input)

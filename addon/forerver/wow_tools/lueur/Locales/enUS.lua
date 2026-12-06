@@ -95,11 +95,12 @@ L.EFFECT_SPARKLE_TIP = "Glints twinkle around the object, with no circle at all.
 -- Menu
 ---------------------------------------------------------------------------
 
-L.HEADER_SILHOUETTE = "Silhouette"
+L.HEADER_SILHOUETTE = "Cut-out around the character"
 L.HEADER_OBJECTS = "Highlighted objects"
 L.HEADER_HIDE = "Hide the effect"
 L.HEADER_DETECTION = "Detection"
 L.HEADER_GENERAL = "General"
+L.HEADER_ADVANCED = "Advanced"
 L.SETTINGS = "Settings"
 
 L.SCOPE_ALL = "All"
@@ -119,25 +120,25 @@ L.INTENSITY = "Intensity"
 L.INTENSITY_TIP = "How bright the effect is."
 L.OFFSET = "Vertical offset"
 L.OFFSET_TIP = "Moves the effect up or down from the object's nameplate. The preview shows where it lands."
-L.FADE = "Fade with the nameplate"
+L.FADE = "Fade behind scenery"
 L.FADE_TIP = "The effect fades along with the object's nameplate, for instance when the scenery hides it."
 
 L.SILHOUETTE = "Pass behind my character"
 L.SILHOUETTE_TIP = "The effect is cut out around your character, so it seems to pass behind you instead of covering you."
-L.ZONE_SIZE = "Cut-out size"
+L.ZONE_SIZE = "Size"
 L.ZONE_SIZE_TIP = "Raise it if the effect bites into your character, lower it if the effect stays too far away. Each character keeps its own."
-L.ZONE_HEIGHT = "Cut-out height"
+L.ZONE_HEIGHT = "Height"
 L.ZONE_HEIGHT_TIP = "Moves the cut-out up or down. Each character keeps its own."
-L.ZONE_SHOW = "Show the cut-out"
+L.ZONE_SHOW = "Show the outline"
 L.ZONE_SHOW_TIP = "Outlines the cut-out in red: it should hug your character. It goes away when this window closes."
 
 L.SHOW_NAME = "Show the name"
 L.SHOW_NAME_TIP = "Writes the object's name above it, in place of the one the game writes."
 L.SHOW_ICON = "Show the icon"
 L.SHOW_ICON_TIP = "Shows the object's interaction icon above it, in place of the one the game draws."
-L.TEXT_SIZE = "Text size"
+L.TEXT_SIZE = "Name size"
 L.TEXT_SIZE_TIP = "Size of the name written above the object, compared with the game's own text."
-L.FONT = "Font"
+L.FONT = "Name font"
 L.FONT_TIP = "Font of the name written above the object."
 L.FONT_GAME = "Game font"
 L.COLOR = "Color"
@@ -150,8 +151,8 @@ L.TIP_COLOR_SET = "Left-click: choose a color"
 L.TIP_COLOR_RESET = "Right-click: back to the original color"
 L.IGNORED = "Ignored objects: %d"
 L.IGNORED_TIP = "Objects that never get an effect, whatever their category. /lueur ignore list names them, /lueur ignore clear forgets them all."
-L.IGNORE_TARGET = "Ignore target"
-L.IGNORE_TARGET_TIP = "Ignores the object you are facing right now, and every object of the same name. On an object already ignored, click twice to stop ignoring it."
+L.IGNORE_TARGET = "Ignore highlighted object"
+L.IGNORE_TARGET_TIP = "Ignores the object Lueur is highlighting right now, and every object of the same name. In front of an object already ignored, click twice to stop ignoring it."
 
 L.HIDE_COMBAT = "In combat"
 L.HIDE_COMBAT_TIP = "No effect while you are in combat."
@@ -159,23 +160,21 @@ L.HIDE_INSTANCE = "In instances"
 L.HIDE_INSTANCE_TIP = "No effect in dungeons, raids and battlegrounds."
 L.HIDE_LOCKED = "On objects I cannot use"
 L.HIDE_LOCKED_TIP = "The effect goes out on an object the game refuses for now: skill too low, object locked… The game only says so once you are within reach."
-L.HIDE_UNTRAINED = "Herbs and ore without the profession"
-L.HIDE_UNTRAINED_TIP = "No effect on herbs if this character does not have Herbalism, nor on ore without Mining."
+L.HIDE_UNTRAINED = "Herbs and ore: only with the profession"
+L.HIDE_UNTRAINED_TIP = "Herbs only light up if this character has Herbalism, ore only if it has Mining."
 
 L.RANGE = "Range"
 L.RANGE_TIP = "How far away the game may pick an object to highlight."
 L.DIRECTION = "Direction"
 L.DIRECTION_TIP = "Where the game looks for an object to pick."
-L.ARC_0 = "Dead ahead"
+L.ARC_0 = "Straight ahead"
 L.ARC_0_TIP = "Only what stands right in front of you."
 L.ARC_1 = "In front"
 L.ARC_1_TIP = "Anything in front of you."
 L.ARC_2 = "Everywhere"
 L.ARC_2_TIP = "In every direction, even behind your back."
-L.EXCLUSIVE = "Only show highlighted targets"
-L.EXCLUSIVE_TIP = "The game no longer points out interaction targets that get no effect: NPCs, mailboxes… Unchecked, it shows a name and an icon on every one of them."
-L.GLOW_ONLY = "Glow only"
-L.GLOW_ONLY_TIP = "Lueur no longer writes the object's name and icon, and leaves what the game or another addon shows there. Always on while Plumber's Soft Target nameplate is enabled."
+L.GLOW_ONLY = "Keep the game's name and icon"
+L.GLOW_ONLY_TIP = "Lueur only draws the light: it no longer writes the object's name and icon, and leaves what the game or another addon shows there. Always on while Plumber's Soft Target nameplate is enabled."
 
 L.KEY = "Interact key"
 L.KEY_TIP = "The key that picks up, gathers or uses the highlighted object once it is within reach. It is the game's own interact key: it works on NPCs too, and can also be changed in the game's key bindings."
@@ -189,20 +188,19 @@ L.TIP_KEY_CLEAR = "Right-click: remove the key"
 L.LANGUAGE = "Language"
 L.LANGUAGE_TIP = "The language of Lueur's texts and commands."
 L.LANGUAGE_AUTO = "Automatic"
-L.LANGUAGE_AUTO_TIP = "Follows the language of the game."
 
 L.ENABLE = "Enable Lueur"
 L.ENABLE_TIP = "When disabled, Lueur hands your original targeting settings back to the game."
 L.MINIMAP = "Minimap button"
 L.MINIMAP_TIP = "Shows Lueur's button on the edge of the minimap."
-L.DEBUG = "Diagnostics in chat"
+L.DEBUG = "Show diagnostics in chat"
 L.DEBUG_TIP = "Describes in the chat window each object targeted and what Lueur makes of it."
 
 -- page de la minimap
-L.HEADER_SWITCH = "Two gathering professions"
+L.HEADER_SWITCH = "Herb and mineral tracking"
 L.NODE_SWITCH = "Alternate the two trackings"
 L.NODE_SWITCH_TIP = "The game shows the dots of Find Herbs or those of Find Minerals, never both. Lueur turns the other one on each time you have moved far enough. Each character has its own setting."
-L.NODE_SWITCH_YARDS = "Distance between switches"
+L.NODE_SWITCH_YARDS = "Switch every"
 L.NODE_SWITCH_YARDS_TIP = "How far you travel before Lueur turns the other tracking on."
 
 L.PREVIEW_NO_MODEL = "3D model unavailable on this client"
@@ -220,8 +218,8 @@ L.PROFILE_DELETE = "Delete"
 L.PROFILE_DELETE_TIP = "Deletes this profile. Characters that used it go back to the first one. A second click confirms."
 L.PROFILE_OK = "OK"
 L.PROFILE_CANCEL = "Cancel"
-L.DEFAULTS = "Defaults"
-L.DEFAULTS_TIP = "Puts the effect and detection settings back to their original values. A second click confirms."
+L.DEFAULTS = "Reset"
+L.DEFAULTS_TIP = "Puts the settings of this profile and of this character back to their original values. A second click confirms."
 L.FOOTER = "Lueur %s  ·  /lueur help: all commands"
 
 L.OPTIONS_NOTE = "Makes ore veins, herbs, quest objects and chests glow as you approach them."
@@ -240,8 +238,6 @@ L.TIP_DRAG = "Drag: move this button"
 L.MSG_ENABLED = "enabled."
 L.MSG_DISABLED = "disabled, your original settings are restored."
 L.MSG_RESTART = "restart the game completely to finish updating Lueur."
-L.MSG_EXCLUSIVE_ON = "the game no longer points out targets that get no effect."
-L.MSG_EXCLUSIVE_OFF = "the game shows the name and icon of every interaction target (NPCs, world objects…)."
 L.MSG_SILHOUETTE_ON = "the effect passes behind your character."
 L.MSG_SILHOUETTE_OFF = "the effect covers your character."
 L.MSG_CUTOUT_UNAVAILABLE = "cut-out unavailable: %s."
@@ -281,10 +277,7 @@ L.STATUS_CLIENT = "client %s (%s), language %s; Lueur's texts: %s. Values in eff
 L.STATUS_CVAR_UNKNOWN = "unknown to this client"
 L.STATUS_CVAR_DEFAULT = " (default %s)"
 L.STATUS_EXPECTED = "expected by Lueur: range %d, arc %d"
-L.STATUS_GATE = "only highlighted targets pointed out: %s | native display right now: %s"
 L.STATUS_GLOW_ONLY = "glow only: %s | Plumber's soft target name: %s"
-L.GATE_OPEN = "open"
-L.GATE_CLOSED = "closed"
 L.STATUS_SILHOUETTE = "effect behind the character: %s"
 L.STATUS_UNAVAILABLE = "unavailable, %s"
 L.STATUS_DIRECT = "target read straight from “softinteract”: %s"
@@ -325,6 +318,7 @@ L.DEBUG_SKIPPED = "%s ignored (on your list of ignored objects)"
 L.DEBUG_HIDDEN = "%s → %s, no effect (category hidden or unknown)"
 L.DEBUG_UNTRAINED = "%s → %s, no effect (this character does not have the profession)"
 L.DEBUG_NO_PLATE = "%s → %s, detected but without a nameplate: no effect possible"
+L.DEBUG_CVARS_BACK = "%s had been changed by %s: Lueur sets its values again."
 L.DEBUG_SHOWN = "%s → %s, %s"
 L.DEBUG_CURSOR = "cursor: %s"
 L.DEBUG_VIA = "target: %s"
@@ -350,6 +344,36 @@ L.DEBUG_BEHIND = "behind the camera: %s"
 ---------------------------------------------------------------------------
 
 L.HELP_HEADER = "commands:"
+-- 2.1.0 : son, PNJ, objets à lire, alternance en ville, raccourcis
+L.SOUND = "Detection sound"
+L.SOUND_TIP = "Sound played when a new object lights up (once per object every 30 seconds)."
+L.SOUND_NONE = "None"
+L.SOUND_WAYPOINT = "Waypoint"
+L.SOUND_PING = "Ping"
+L.SOUND_CHIME = "Chime"
+L.SOUND_TOAST = "Toast"
+L.SOUND_COIN = "Coin"
+L.SOUND_PAGE = "Page"
+L.MSG_SOUNDS = "Sounds: %s. In place: %s."
+L.NPC_PAUSE = "Pause Lueur near friendly NPCs"
+L.NPC_PAUSE_TIP = "When the game targets a friendly character for interaction, Lueur pauses and gives you back your own Interact Key setting until you move away, so that a spell cast without a target lands on you rather than on them."
+L.OTHER_READABLES = "Other objects: only what can be read"
+L.OTHER_READABLES_TIP = "In the Other objects category, only books, notes and signs light up."
+L.NODE_SWITCH_REST = "Except in cities and inns"
+L.NODE_SWITCH_REST_TIP = "The trackings do not alternate in a rest area. They never alternate on a flight path, standing on a boat, in combat, facing a hostile target or during the global cooldown."
+L.DEBUG_NPC_PAUSE = "%s: friendly character, your Interact Key is given back to you for a moment"
+L.DEBUG_NOT_READABLE = "%s → other object that cannot be read: no effect"
+L.MSG_CVAR_GIVEN = "%s keeps being changed by %s: Lueur stops putting it back. Turn off that addon's option for it, then /lueur on."
+L.MSG_INTERACT_OFF = "The Interact Key was turned off in the game options: Lueur is off too, as it needs the key. /lueur on turns both back on."
+L.WRITER_UNKNOWN = "the game or an unknown addon"
+L.STATUS_WRITER = "%s last changed by %s, %d s ago"
+L.STATUS_GIVEN = "%s left to %s"
+L.STATUS_GAMEPAD = "Gamepad interface: %s (the game then sets the interact key, range and direction itself)"
+L.STATUS_NPC = "Leave NPCs alone: %s, in progress: %s"
+L.BINDING_TOGGLE = "Turn Lueur on or off"
+L.BINDING_SWITCH = "Alternate the trackings on or off"
+L.BINDING_IGNORE = "Ignore the highlighted object"
+
 L.HELP = {
 	"/lueur — opens or closes the settings window (like a click on the minimap button)",
 	"/lueur minimap — shows or hides the minimap button",
@@ -368,13 +392,16 @@ L.HELP = {
 	"/lueur silhouette show | <size %> [height %] — shows and adjusts the cut-out",
 	"/lueur range <{range}> — how far the game picks objects, in yards (default {range=})",
 	"/lueur arc <{arc}> — 0 dead ahead, 1 in front, 2 every direction (default {arc=})",
-	"/lueur exclusive — whether the game only points out the targets that get an effect",
 	"/lueur glowonly — whether Lueur only draws the light, leaving the target's nameplate (name, icon) to the game or another addon",
 	"/lueur combat | instance | unavailable | profession — whether the effect hides in combat, in instances, on objects you cannot use, on herbs and ore without the profession",
 	"/lueur key <KEY> | none — binds the key that picks up the highlighted object (F, SHIFT-E, BUTTON4…); without a key, shows it",
 	"/lueur ore | herb | quest | chest | bobber | other — shows or hides a category, for this character",
 	"/lueur profile [<name>] — lists the profiles, or gives this character the one with that name",
 	"/lueur switch [<{nodeSwitchYards}>] — with both gathering professions: alternates Find Herbs and Find Minerals as you move; a number sets how far apart, in yards (default {nodeSwitchYards=})",
+	"/lueur sound [category] <name> | none — sound played when a new object lights up; without a name, lists them",
+	"/lueur npc — whether Lueur gives you back your own Interact Key for a moment near friendly NPCs, so that a spell cast without a target lands on you",
+	"/lueur books — whether, among other objects, only those you can read light up (books, signs)",
+	"/lueur switch rest — whether the trackings wait in cities and inns",
 	"/lueur ignore — ignores the object you are facing and those of the same name (twice on an ignored object: stops ignoring it); ignore list, ignore clear, ignore <name>",
 	"/lueur language <auto | de | en | es | fr | it | ko | pt | ru | zhCN | zhTW> — language of Lueur's texts and commands",
 	"/lueur debug — describes each object targeted and what Lueur makes of it",

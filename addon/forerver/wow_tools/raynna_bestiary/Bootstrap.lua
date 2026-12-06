@@ -1,4 +1,4 @@
-local addon = { sourceVersion = "2.4.8", sources = {} }
+local addon = { sourceVersion = "2.4.16", sources = {} }
 WoWTools.raynnaBestiary = addon
 WoWTools.modules.raynna_bestiary = addon
 

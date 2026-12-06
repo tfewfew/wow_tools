@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("ru", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Реагенты:",
         "crafted_by": "Создаётся:",
         "reagent_for": "Реагент для:",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("ru", [==[
         }
     },
     "window": {
+        "shopping_lists": "Списки покупок",
+        "shopping_lists_tooltip": "Показывает в строках рецептов поле количества и кнопку списка покупок Auctionator.",
+        "shopping_lists_requires_auctionator": "Установите и включите Auctionator, чтобы создавать списки покупок для рецептов.",
+        "shopping_craft_count": "Количество крафтов. На это число умножается расход реагентов за один крафт.",
+        "shopping_create": "Создать или обновить список покупок Auctionator для этого рецепта.",
+        "shopping_names_loading": "Имена некоторых предметов ещё загружаются. Нажмите ещё раз через пару секунд.",
         "slot_hint": "Shift+клик по предмету в сумке или перетащите его сюда",
         "reagent_for": "Реагент для (%d):",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("ru", [==[
             "language": "Язык"
         },
         "sections": {
+            "recipe_costs": "Стоимость реагентов",
             "general": "Общие",
             "crafting": "Ремесло",
             "auction": "Аукцион",
@@ -138,6 +146,13 @@ ns.Localization.Add("ru", [==[
             "links": "Ссылки Wowhead",
             "loot_window": "Окно добычи",
             "language": "Язык аддона"
+        },
+        "tooltip_visibility": {
+            "name": "Когда показывать подсказки",
+            "description": "Выберите, когда показывать строки PRR в этих подсказках.",
+            "always": "Всегда",
+            "shift": "При нажатом Shift",
+            "ctrl": "При нажатом Ctrl"
         },
         "show_tooltip": {
             "name": "Показывать PRR в подсказках предметов",
@@ -158,6 +173,11 @@ ns.Localization.Add("ru", [==[
         "show_auction_price": {
             "name": "Цена на аукционе",
             "description": "Минимальный выкуп предмета по последнему скану планировщика крафта, с датой скана."
+        },
+        "show_recipe_cost": {
+            "name": "Показывать стоимость реагентов",
+            "description": "Показывает в подсказках рецептов и предметов аукционную стоимость реагентов за одно изготовление.",
+            "profession_description": "Показывает стоимость реагентов для этой профессии."
         },
         "show_disenchant": {
             "name": "Распыляется на",

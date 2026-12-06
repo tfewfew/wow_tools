@@ -31,11 +31,10 @@ Config.SKILL_ZONE_COLORS = {
 }
 
 -- item window (components/item_window.lua)
-Config.WINDOW_WIDTH = 520
+Config.RECIPES_WIDTH_INCREASE = 130
+Config.WINDOW_WIDTH = 520 + Config.RECIPES_WIDTH_INCREASE
 Config.WINDOW_HEIGHT = 480
--- the list and the search contents at its right side by side: 360 for the list,
--- SEARCH_CONTENTS_WIDTH and its gap for the contents
-Config.WINDOW_MIN_WIDTH = 520
+Config.WINDOW_MIN_WIDTH = 520 + Config.RECIPES_WIDTH_INCREASE
 Config.WINDOW_MIN_HEIGHT = 240
 Config.SIDE_PANEL_WIDTH = 260   -- the history and favorites panels
 Config.HISTORY_LIMIT = 1000   -- items and searches kept in the history
@@ -97,10 +96,13 @@ Config.defaults = {
         -- (utilities/localization.lua; another one takes a reload of the UI)
         language = "zh",
         showTooltip = true,      -- recipe lines in item tooltips at all
+        itemTooltipVisibility = "always",
+        gatheringTooltipVisibility = "always",
         showCraftedBy = true,    -- "Crafted by" block in the tooltip
         showReagentFor = true,   -- "Reagent for" block in the tooltip
         showSkillLevels = true,  -- the colored skill levels of a recipe: after "Crafted by", "Skill levels" of a recipe item
         showAuctionPrice = true, -- the auction price of the planner's scan in the tooltip
+        showRecipeCost = true,  -- total reagent cost in recipe tooltips
         showDisenchant = true,   -- "Disenchant" block in the tooltip (dataflows/disenchant.lua)
         showDisenchantPrice = true,   -- ...with the auction price of each material and the average
         showHerbNodes = true,    -- herbs in the world: skill, zone, loot (components/gather_tooltip.lua)
@@ -116,6 +118,7 @@ Config.defaults = {
         recordGathering = true,      -- count what skinning, mining and herbalism give (services/gather_recorder.lua)
         gatheringHistory = 100,      -- ...the last loots kept of each creature and node, 40..1000
         tooltipHiddenProfessions = {},   -- [skill line] = true: its recipes are not in tooltips
+        recipeCostHiddenProfessions = {}, -- [skill line] = true: its reagent costs are hidden
         copyLink = true,         -- Ctrl+C over an item: a Wowhead link to copy
         lootGlow = true,         -- favorite items in the loot window glow
         showSkillZones = true,   -- the skill-up zones of a recipe in the game's profession window
@@ -146,12 +149,13 @@ Config.defaults = {
         auctionPanel = { collapsed = false, position = "right_bottom", isUnlocked = false, point = nil },
         window = {
             position = { "CENTER", "CENTER", 0, 0 },
-            size = nil,     -- { width, height } after the player resized the window
+            size = nil,     -- { width before RECIPES_WIDTH_INCREASE, height } after resizing
             itemID = nil,   -- the item in the slot
             tab = "recipes", -- the open tab: "recipes" | "prices" | "planner" (components/item_window.lua)
             collapsed = {}, -- ["all:<profession>"] = true/false: the "all recipes" view, components/recipe_list.lua;
                             -- ["section:reagents"]: the reagents found by the search
             searchReagents = true,   -- the search finds reagents too (the checkbox by the search field)
+            showShoppingLists = true,
         },
     },
     -- [recipe spell id] = { item, profession, count, reagents = { itemID, count, itemID, count } }:

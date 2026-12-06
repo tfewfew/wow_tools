@@ -91,11 +91,12 @@ L.EFFECT_SPARKLE_TIP = "Luccichii brillano attorno all'oggetto, senza cerchio."
 -- Menu
 ---------------------------------------------------------------------------
 
-L.HEADER_SILHOUETTE = "Silhouette"
+L.HEADER_SILHOUETTE = "Ritaglio attorno al personaggio"
 L.HEADER_OBJECTS = "Oggetti evidenziati"
 L.HEADER_HIDE = "Nascondi effetto"
 L.HEADER_DETECTION = "Rilevamento"
 L.HEADER_GENERAL = "Generale"
+L.HEADER_ADVANCED = "Avanzate"
 L.SETTINGS = "Opzioni"
 
 L.SCOPE_ALL = "Tutti"
@@ -115,25 +116,25 @@ L.INTENSITY = "Intensità"
 L.INTENSITY_TIP = "Luminosità dell'effetto."
 L.OFFSET = "Scarto verticale"
 L.OFFSET_TIP = "Alza o abbassa l'effetto rispetto alla nameplate dell'oggetto. L'anteprima mostra dove va."
-L.FADE = "Svanisce con la nameplate"
+L.FADE = "Svanisce dietro lo scenario"
 L.FADE_TIP = "L'effetto svanisce insieme alla nameplate dell'oggetto, ad esempio quando lo scenario lo copre."
 
 L.SILHOUETTE = "Passa dietro al personaggio"
 L.SILHOUETTE_TIP = "L'effetto è ritagliato attorno al tuo personaggio e sembra passargli dietro invece di coprirlo."
-L.ZONE_SIZE = "Dimensione del ritaglio"
+L.ZONE_SIZE = "Dimensione"
 L.ZONE_SIZE_TIP = "Aumenta se l'effetto morde il personaggio, riduci se resta troppo lontano. Ogni personaggio ha la sua."
-L.ZONE_HEIGHT = "Altezza del ritaglio"
+L.ZONE_HEIGHT = "Altezza"
 L.ZONE_HEIGHT_TIP = "Alza o abbassa il ritaglio. Ogni personaggio ha la sua."
-L.ZONE_SHOW = "Mostra il ritaglio"
+L.ZONE_SHOW = "Mostra il contorno"
 L.ZONE_SHOW_TIP = "Traccia in rosso il ritaglio: deve aderire al tuo personaggio. Sparisce alla chiusura della finestra."
 
 L.SHOW_NAME = "Mostra il nome"
 L.SHOW_NAME_TIP = "Scrive il nome sopra l'oggetto, al posto di quello del gioco."
 L.SHOW_ICON = "Mostra l'icona"
 L.SHOW_ICON_TIP = "Mostra sopra l'oggetto la sua icona d'interazione, al posto di quella del gioco."
-L.TEXT_SIZE = "Dimensione testo"
+L.TEXT_SIZE = "Dimensione del nome"
 L.TEXT_SIZE_TIP = "Dimensione del nome sopra l'oggetto, rispetto al testo del gioco."
-L.FONT = "Font"
+L.FONT = "Font del nome"
 L.FONT_TIP = "Font del nome sopra l'oggetto."
 L.FONT_GAME = "Font del gioco"
 L.COLOR = "Colore"
@@ -146,17 +147,17 @@ L.TIP_COLOR_SET = "Clic sinistro: scegli un colore"
 L.TIP_COLOR_RESET = "Clic destro: colore originale"
 L.IGNORED = "Oggetti ignorati: %d"
 L.IGNORED_TIP = "Oggetti che non ricevono mai un effetto, di qualunque categoria. /lueur ignore list li elenca, /lueur ignore clear li dimentica tutti."
-L.IGNORE_TARGET = "Ignora bersaglio"
-L.IGNORE_TARGET_TIP = "Ignora l'oggetto che hai davanti ora e tutti quelli con lo stesso nome. Su un oggetto già ignorato, clicca due volte per non ignorarlo più."
+L.IGNORE_TARGET = "Ignora questo oggetto"
+L.IGNORE_TARGET_TIP = "Ignora l'oggetto che Lueur illumina ora e tutti quelli con lo stesso nome. Davanti a un oggetto già ignorato, clicca due volte per non ignorarlo più."
 
 L.HIDE_COMBAT = "In combattimento"
 L.HIDE_COMBAT_TIP = "Nessun effetto in combattimento."
 L.HIDE_INSTANCE = "In istanza"
 L.HIDE_INSTANCE_TIP = "Nessun effetto in spedizioni, incursioni e campi di battaglia."
-L.HIDE_LOCKED = "Su oggetti indisponibili"
+L.HIDE_LOCKED = "Sugli oggetti che non posso usare"
 L.HIDE_LOCKED_TIP = "L'effetto si spegne su un oggetto che il gioco rifiuta per ora: abilità troppo bassa, oggetto chiuso… Il gioco lo dice solo a portata."
-L.HIDE_UNTRAINED = "Erbe e vene senza professione"
-L.HIDE_UNTRAINED_TIP = "Nessun effetto sulle erbe se il personaggio non ha Erbalismo, né sulle vene senza Estrazione."
+L.HIDE_UNTRAINED = "Erbe e minerali: solo con la professione"
+L.HIDE_UNTRAINED_TIP = "Le erbe si illuminano solo se il personaggio ha Erbalismo, le vene solo con Estrazione."
 
 L.RANGE = "Portata"
 L.RANGE_TIP = "Fino a che distanza il gioco può scegliere un oggetto da evidenziare."
@@ -168,9 +169,7 @@ L.ARC_1 = "Davanti"
 L.ARC_1_TIP = "Tutto ciò che hai davanti."
 L.ARC_2 = "Ovunque"
 L.ARC_2_TIP = "In ogni direzione, anche alle spalle."
-L.EXCLUSIVE = "Mostra solo i bersagli evidenziati"
-L.EXCLUSIVE_TIP = "Il gioco non segnala più i bersagli d'interazione senza effetto: PNG, cassette della posta… Se disattivato, mostra nome e icona su ognuno."
-L.GLOW_ONLY = "Solo luce"
+L.GLOW_ONLY = "Mantieni nome e icona del gioco"
 L.GLOW_ONLY_TIP = "Lueur non scrive più nome e icona dell'oggetto e lascia ciò che mostrano il gioco o un altro addon. Sempre attivo se lo è la nameplate Soft Target di Plumber."
 
 L.KEY = "Tasto d'interazione"
@@ -185,20 +184,19 @@ L.TIP_KEY_CLEAR = "Clic destro: rimuovi il tasto"
 L.LANGUAGE = "Lingua"
 L.LANGUAGE_TIP = "La lingua dei testi e dei comandi di Lueur."
 L.LANGUAGE_AUTO = "Automatica"
-L.LANGUAGE_AUTO_TIP = "Segue la lingua del gioco."
 
 L.ENABLE = "Attiva Lueur"
 L.ENABLE_TIP = "Se disattivato, Lueur rende al gioco le tue impostazioni di mira."
 L.MINIMAP = "Pulsante minimappa"
 L.MINIMAP_TIP = "Mostra il pulsante di Lueur sul bordo della minimappa."
-L.DEBUG = "Diagnostica in chat"
+L.DEBUG = "Mostra la diagnostica in chat"
 L.DEBUG_TIP = "Descrive in chat ogni oggetto mirato e ciò che Lueur ne deduce."
 
 -- alternance des deux pistages
-L.HEADER_SWITCH = "Due professioni di raccolta"
+L.HEADER_SWITCH = "Tracciamento di erbe e minerali"
 L.NODE_SWITCH = "Alterna i tracciamenti"
 L.NODE_SWITCH_TIP = "Il gioco mostra i punti di Individuazione Erbe o di Individuazione Minerali, mai entrambi. Lueur attiva l'altro ogni volta che ti sei spostato abbastanza. Ogni personaggio ha la sua."
-L.NODE_SWITCH_YARDS = "Distanza tra due cambi"
+L.NODE_SWITCH_YARDS = "Cambia ogni"
 L.NODE_SWITCH_YARDS_TIP = "Quanto percorri prima che Lueur attivi l'altro tracciamento."
 
 L.PREVIEW_NO_MODEL = "Modello 3D non disponibile qui"
@@ -216,8 +214,8 @@ L.PROFILE_DELETE = "Elimina"
 L.PROFILE_DELETE_TIP = "Elimina questo profilo. I personaggi che lo usavano tornano al primo. Un secondo clic conferma."
 L.PROFILE_OK = "OK"
 L.PROFILE_CANCEL = "Annulla"
-L.DEFAULTS = "Predefiniti"
-L.DEFAULTS_TIP = "Riporta effetto e rilevamento ai valori originali. Un secondo clic conferma."
+L.DEFAULTS = "Ripristina"
+L.DEFAULTS_TIP = "Riporta le impostazioni di questo profilo e di questo personaggio ai valori originali. Un secondo clic conferma."
 L.FOOTER = "Lueur %s  ·  /lueur help: tutti i comandi"
 
 L.OPTIONS_NOTE = "Fa brillare vene, erbe, oggetti di missione e forzieri quando ti avvicini."
@@ -236,8 +234,6 @@ L.TIP_DRAG = "Trascina: sposta il pulsante"
 L.MSG_ENABLED = "attivato."
 L.MSG_DISABLED = "disattivato, le tue impostazioni originali sono ripristinate."
 L.MSG_RESTART = "riavvia del tutto il gioco per completare l'aggiornamento di Lueur."
-L.MSG_EXCLUSIVE_ON = "il gioco non segnala più i bersagli senza effetto."
-L.MSG_EXCLUSIVE_OFF = "il gioco mostra nome e icona di ogni bersaglio d'interazione (PNG, oggetti del mondo…)."
 L.MSG_SILHOUETTE_ON = "l'effetto passa dietro al tuo personaggio."
 L.MSG_SILHOUETTE_OFF = "l'effetto copre il tuo personaggio."
 L.MSG_CUTOUT_UNAVAILABLE = "ritaglio non disponibile: %s."
@@ -277,10 +273,7 @@ L.STATUS_CLIENT = "client %s (%s), lingua %s; testi di Lueur: %s. Valori effetti
 L.STATUS_CVAR_UNKNOWN = "sconosciuta a questo client"
 L.STATUS_CVAR_DEFAULT = " (predefinito %s)"
 L.STATUS_EXPECTED = "atteso da Lueur: portata %d, arco %d"
-L.STATUS_GATE = "solo i bersagli evidenziati sono segnalati: %s | visualizzazione nativa ora: %s"
 L.STATUS_GLOW_ONLY = "solo luce: %s | nome del bersaglio di Plumber: %s"
-L.GATE_OPEN = "aperto"
-L.GATE_CLOSED = "chiuso"
 L.STATUS_SILHOUETTE = "effetto dietro al personaggio: %s"
 L.STATUS_UNAVAILABLE = "non disponibile, %s"
 L.STATUS_DIRECT = "bersaglio letto direttamente da “softinteract”: %s"
@@ -321,6 +314,7 @@ L.DEBUG_SKIPPED = "%s ignorato (nella tua lista di oggetti ignorati)"
 L.DEBUG_HIDDEN = "%s → %s, nessun effetto (categoria nascosta o sconosciuta)"
 L.DEBUG_UNTRAINED = "%s → %s, nessun effetto (questo personaggio non ha la professione)"
 L.DEBUG_NO_PLATE = "%s → %s, rilevato ma senza nameplate: nessun effetto possibile"
+L.DEBUG_CVARS_BACK = "%s è stata cambiata da %s: Lueur riapplica i suoi valori."
 L.DEBUG_SHOWN = "%s → %s, %s"
 L.DEBUG_CURSOR = "cursore: %s"
 L.DEBUG_VIA = "bersaglio: %s"
@@ -346,6 +340,36 @@ L.DEBUG_BEHIND = "dietro la telecamera: %s"
 ---------------------------------------------------------------------------
 
 L.HELP_HEADER = "comandi:"
+-- 2.1.0 : son, PNJ, objets à lire, alternance en ville, raccourcis
+L.SOUND = "Suono di rilevamento"
+L.SOUND_TIP = "Suono riprodotto quando si illumina un nuovo oggetto (una volta per oggetto ogni 30 secondi)."
+L.SOUND_NONE = "Nessuno"
+L.SOUND_WAYPOINT = "Punto di riferimento"
+L.SOUND_PING = "Segnale"
+L.SOUND_CHIME = "Campanella"
+L.SOUND_TOAST = "Avviso"
+L.SOUND_COIN = "Monete"
+L.SOUND_PAGE = "Pagina"
+L.MSG_SOUNDS = "Suoni: %s. In uso: %s."
+L.NPC_PAUSE = "Metti in pausa Lueur vicino ai PNG amici"
+L.NPC_PAUSE_TIP = "Quando il gioco sceglie un personaggio amico per l'interazione, Lueur ti restituisce la tua impostazione del tasto di interazione finché non ti allontani: un incantesimo lanciato senza bersaglio colpisce te e non lui."
+L.OTHER_READABLES = "Altri oggetti: solo ciò che si legge"
+L.OTHER_READABLES_TIP = "Nella categoria Altri oggetti si illuminano solo libri, note e cartelli."
+L.NODE_SWITCH_REST = "Tranne in città e nelle locande"
+L.NODE_SWITCH_REST_TIP = "Le individuazioni non si alternano in una zona di riposo. Non si alternano mai in volo con un maestro di volo, fermi su una nave, in combattimento, davanti a un bersaglio ostile né durante il tempo di recupero globale."
+L.DEBUG_NPC_PAUSE = "%s: personaggio amico, il tasto di interazione ti viene restituito per un momento"
+L.DEBUG_NOT_READABLE = "%s → altro oggetto che non si legge: nessun effetto"
+L.MSG_CVAR_GIVEN = "%s viene cambiata di continuo da %s: Lueur smette di ripristinarla. Disattiva quell'opzione dell'altro addon, poi /lueur on."
+L.MSG_INTERACT_OFF = "Il tasto di interazione è stato disattivato nelle opzioni del gioco: anche Lueur si spegne, ne ha bisogno. /lueur on li riattiva entrambi."
+L.WRITER_UNKNOWN = "il gioco o un addon sconosciuto"
+L.STATUS_WRITER = "%s cambiata per ultimo da %s, %d s fa"
+L.STATUS_GIVEN = "%s lasciata a %s"
+L.STATUS_GAMEPAD = "Interfaccia controller: %s (il gioco imposta allora da sé tasto di interazione, portata e direzione)"
+L.STATUS_NPC = "Lascia stare i PNG: %s, in corso: %s"
+L.BINDING_TOGGLE = "Attiva o disattiva Lueur"
+L.BINDING_SWITCH = "Attiva o disattiva l'alternanza delle individuazioni"
+L.BINDING_IGNORE = "Ignora l'oggetto illuminato"
+
 L.HELP = {
 	"/lueur — apre o chiude la finestra delle opzioni (come un clic sul pulsante della minimappa)",
 	"/lueur minimap — mostra o nasconde il pulsante della minimappa",
@@ -364,13 +388,16 @@ L.HELP = {
 	"/lueur silhouette show | <dimensione %> [altezza %] — mostra e regola il ritaglio",
 	"/lueur range <{range}> — fino a che distanza il gioco sceglie gli oggetti, in metri (predefinito {range=})",
 	"/lueur arc <{arc}> — 0 dritto, 1 davanti, 2 ogni direzione (predefinito {arc=})",
-	"/lueur exclusive — se il gioco segnala solo i bersagli che ricevono un effetto",
 	"/lueur glowonly — se Lueur disegna solo la luce, lasciando la nameplate del bersaglio (nome, icona) al gioco o a un altro addon",
 	"/lueur combat | instance | unavailable | profession — se l'effetto si nasconde in combattimento, in istanza, sugli oggetti indisponibili, su erbe e vene senza professione",
 	"/lueur key <TASTO> | none — assegna il tasto che raccoglie l'oggetto evidenziato (F, SHIFT-E, BUTTON4…); senza tasto, lo mostra",
 	"/lueur ore | herb | quest | chest | bobber | other — mostra o nasconde una categoria, per questo personaggio",
 	"/lueur profile [<nome>] — elenca i profili, o dà a questo personaggio quello con quel nome",
 	"/lueur switch [<{nodeSwitchYards}>] — con entrambe le professioni di raccolta: alterna Individuazione Erbe e Individuazione Minerali mentre ti sposti; un numero imposta la distanza tra due cambi, in metri (predefinito {nodeSwitchYards=})",
+	"/lueur sound [categoria] <nome> | none — suono quando si illumina un nuovo oggetto; senza nome, li elenca",
+	"/lueur npc — se Lueur ti restituisce per un momento il tuo tasto di interazione vicino ai PNG amici, perché un incantesimo senza bersaglio colpisca te",
+	"/lueur books — se, tra gli altri oggetti, si illuminano solo quelli leggibili (libri, cartelli)",
+	"/lueur switch rest — se le individuazioni aspettano in città e nelle locande",
 	"/lueur ignore — ignora l'oggetto che hai davanti e quelli con lo stesso nome (due volte su un oggetto ignorato: smette di ignorarlo); ignore list, ignore clear, ignore <nome>",
 	"/lueur language <auto | de | en | es | fr | it | ko | pt | ru | zhCN | zhTW> — lingua dei testi e dei comandi di Lueur",
 	"/lueur debug — descrive ogni oggetto mirato e ciò che Lueur ne deduce",

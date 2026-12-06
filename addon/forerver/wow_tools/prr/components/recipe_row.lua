@@ -1,13 +1,13 @@
 WoWTools.prr.RegisterSource(function(...)
 -- recipe_row.lua -- one recipe in the item window:
 --
---   [result icon]  [75] Handstitched Leather Boots        [pattern icon]
---                  [reagent] [reagent] [reagent]
+--   [result icon]  Handstitched Leather Boots [75]        [pattern icon]
+--                  [reagent] [reagent] [reagent] x [count] [shopping list]
 --
 -- Hover: the result icon -- the created item, a reagent -- that reagent, the
 -- rest of the row -- the recipe spell. A click on an icon opens that item in
 -- the window. The window's own item and the reagents the search found are
--- underlined.
+-- underlined. A recipe's tooltip also shows the cost of its reagents.
 
 local ADDON, ns = ...
 ns.Components = ns.Components or {}
@@ -15,6 +15,7 @@ ns.Components = ns.Components or {}
 local Config = ns.Config
 local Favorites = ns.Dataflows.Favorites
 local ItemNames = ns.Dataflows.ItemNames
+local CraftService = ns.Services.CraftService
 local Text = ns.Localization.Text
 
 local RecipeRow = {}
@@ -26,6 +27,12 @@ local ROW_HIGHLIGHT_ALPHA = 0.35
 local MARK_HEIGHT = 2
 local REAGENT_STAR_SIZE = 10   -- the favorite star of the small icons
 local MARK_COLOR = { 0.25, 1, 0.25, 1 }
+local SHOPPING_ICON = "Interface\\AddOns\\wow_tools\\prr\\textures\\icon_auction_gavel"
+local SHOPPING_BUTTON_SIZE = 18
+local DEFAULT_CRAFT_COUNT = 1
+local CRAFT_COUNT_WIDTH = 36
+local CRAFT_COUNT_HEIGHT = 20
+local CRAFT_COUNT_DIGITS = 4
 
 -- Match Better Vendor UI's learned-recipe icon treatment.
 local function UpdateKnownRecipeMarker(button, known)
@@ -75,6 +82,90 @@ local function CreateReagentButton(row)
     return button
 end
 
+local function NormalizeCraftCount(input)
+    local count = math.max(input:GetNumber(), DEFAULT_CRAFT_COUNT)
+    input:SetNumber(count)
+    input:SetCursorPosition(0)
+    return count
+end
+
+local function SendToShoppingList(recipe, craftCount)
+    local resultName = ItemNames.RecipePlainName(recipe)
+    local entries = {}
+    local entriesByName = {}
+    local areNamesLoaded = resultName ~= nil
+    for _, reagent in ipairs(recipe.reagents) do
+        local name = ItemNames.ItemPlainName(reagent[1])
+        if name then
+            local entry = entriesByName[name]
+            if not entry then
+                entry = { name = name, quantity = 0 }
+                entriesByName[name] = entry
+                table.insert(entries, entry)
+            end
+            entry.quantity = entry.quantity + reagent[2] * craftCount
+        else
+            areNamesLoaded = false
+        end
+    end
+    if not areNamesLoaded then
+        ns.Utilities.Print(Text("window.shopping_names_loading"))
+        return
+    end
+
+    local listName = ns.Constants.ADDON_SHORT_TITLE .. ": " .. resultName
+    if ns.Utilities.CreateAuctionatorShoppingList(listName, entries) then
+        ns.Utilities.Print(Text("planner.shopping_list_done", listName, #entries))
+    else
+        ns.Utilities.Print(Text("planner.shopping_list_failed"))
+    end
+end
+
+local function CreateShoppingControls(row)
+    local controls = CreateFrame("Frame", nil, row)
+    controls:SetAllPoints(row)
+    local multiplier = controls:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    controls.multiplier = multiplier
+    multiplier:SetText("x")
+
+    local input = CreateFrame("EditBox", nil, controls, "InputBoxTemplate")
+    controls.input = input
+    input:SetSize(CRAFT_COUNT_WIDTH, CRAFT_COUNT_HEIGHT)
+    input:SetPoint("LEFT", multiplier, "RIGHT", 12, 0)
+    input:SetAutoFocus(false)
+    input:SetFontObject("GameFontHighlight")
+    input:SetJustifyH("CENTER")
+    input:SetTextInsets(2, 2, 0, 0)
+    input:SetNumeric(true)
+    input:SetMaxLetters(CRAFT_COUNT_DIGITS)
+    input:SetNumber(DEFAULT_CRAFT_COUNT)
+    input:HookScript("OnEnterPressed", input.ClearFocus)
+    input:HookScript("OnEscapePressed", input.ClearFocus)
+    input:HookScript("OnEditFocusLost", NormalizeCraftCount)
+    input:HookScript("OnHide", input.ClearFocus)
+    input:HookScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
+        GameTooltip:SetText(Text("window.shopping_craft_count"))
+        GameTooltip:Show()
+    end)
+    input:HookScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+
+    local button = ns.UI.IconToolButton(controls, {
+        size = SHOPPING_BUTTON_SIZE,
+        icon = SHOPPING_ICON,
+        tooltip = Text("window.shopping_create"),
+        onClick = function()
+            local craftCount = NormalizeCraftCount(input)
+            input:ClearFocus()
+            SendToShoppingList(row.recipe, craftCount)
+        end,
+    })
+    button:SetPoint("LEFT", input, "RIGHT", 7, 0)
+    return controls
+end
+
 -- onOpenItem(itemID) -- a click on an icon.
 function RecipeRow.Create(parent, onOpenItem)
     local row = CreateFrame("Button", nil, parent)
@@ -119,6 +210,7 @@ function RecipeRow.Create(parent, onOpenItem)
     row.trainers:SetWordWrap(false)
 
     row.reagentButtons = {}
+    row.shopping = false
 
     -- Shift+click -- the recipe's link into the open chat;
     -- developer mode: a right click opens the fix menu
@@ -161,7 +253,7 @@ local function TitleText(recipe)
     -- [learn][yellow][green][gray]; recipes found only by the scan have none
     local levels = ns.SkillRange.Text(recipe)
     if levels then
-        name = levels .. " " .. name
+        name = name .. " " .. levels
     end
     if ns.db.settings.developer then
         name = name .. Config.COLOR_HINT .. "  #" .. recipe.spellID .. "|r"
@@ -175,6 +267,7 @@ end
 -- itemID -- the window's item, markedItems -- a set of item ids (the reagents the
 -- search found): both are marked among the reagents.
 function RecipeRow.Fill(row, recipe, itemID, markedItems)
+    local previousRecipe = row.recipe
     row.recipe = recipe
     if recipe.item then
         row.result:SetItem(recipe.item, recipe.count)
@@ -224,6 +317,23 @@ function RecipeRow.Fill(row, recipe, itemID, markedItems)
     end
     for i = #reagents + 1, #row.reagentButtons do
         row.reagentButtons[i]:Hide()
+    end
+
+    local canShopForRecipe = recipe.item ~= nil or CraftService.IsEnchant(recipe)
+    local showShopping = ns.db.settings.window.showShoppingLists
+        and canShopForRecipe and #reagents > 0 and ns.Utilities.HasAuctionatorShoppingLists()
+    if showShopping then
+        row.shopping = row.shopping or CreateShoppingControls(row)
+        row.shopping.multiplier:SetPoint("LEFT", row.reagentButtons[#reagents], "RIGHT", 8, 0)
+        if not previousRecipe or previousRecipe.spellID ~= recipe.spellID then
+            local input = row.shopping.input
+            input:ClearFocus()
+            input:SetNumber(DEFAULT_CRAFT_COUNT)
+            input:SetCursorPosition(0)
+        end
+        row.shopping:Show()
+    elseif row.shopping then
+        row.shopping:Hide()
     end
 end
 end)

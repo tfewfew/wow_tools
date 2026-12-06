@@ -1,11 +1,11 @@
 WoWTools.raynnaBestiary.RegisterSource(function(...)
--- Generated metadata snapshot from QuestieDB 1.1.3 (Forever).
+-- Generated metadata snapshot from QuestieDB 1.1.10 (Forever).
 -- Attribution and upstream terms: LICENSE-QuestieDB.txt; GPL-3.0.txt.
--- Source TOC SHA-256: ace910659975d6bf089372c96535dda44b2ec1c4281bb9efb4b9f188b7321f26
+-- Source TOC SHA-256: e7343e2fa153dd8405649610e42d2981f17596b2185d793e8fd0c1772a549712
 local _, Addon = ...
 Addon.BundledMetadata = {Npc={}, Item={}, Quest={}, factions={}}
 local data = Addon.BundledMetadata
-data.sourceVersion="1.1.3"
+data.sourceVersion="1.1.10"
 data.Npc[1]={["name"]="Waypoint (Only GM can see it)",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[2]={["name"]="Spawn Point (Only GM can see it)",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[3]={["name"]="Flesh Eater",["minLevel"]=24,["maxLevel"]=25,["spawns"]={[10]=true},["zoneID"]=10}
@@ -1134,7 +1134,7 @@ data.Npc[1488]={["name"]="Zanzil Zombie",["minLevel"]=43,["maxLevel"]=44,["spawn
 data.Npc[1489]={["name"]="Zanzil Hunter",["minLevel"]=43,["maxLevel"]=44,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[1490]={["name"]="Zanzil Witch Doctor",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[1491]={["name"]="Zanzil Naga",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[33]=true},["zoneID"]=33}
-data.Npc[1492]={["name"]="Gorlash",["minLevel"]=47,["maxLevel"]=47,["spawns"]={[33]=true},["zoneID"]=33}
+data.Npc[1492]={["name"]="Gorlash",["minLevel"]=46,["maxLevel"]=47,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[1493]={["name"]="Mok'rash",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[1494]={["name"]="Negolash",["minLevel"]=52,["maxLevel"]=52,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[1495]={["name"]="Deathguard Linnea",["minLevel"]=22,["maxLevel"]=22,["spawns"]={[85]=true},["zoneID"]=85}
@@ -1801,7 +1801,7 @@ data.Npc[2268]={["name"]="Hillsbrad Footman",["minLevel"]=25,["maxLevel"]=26,["s
 data.Npc[2269]={["name"]="Hillsbrad Miner",["minLevel"]=26,["maxLevel"]=27,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[2270]={["name"]="Hillsbrad Sentry",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[2271]={["name"]="Dalaran Shield Guard",["minLevel"]=31,["maxLevel"]=32,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[2272]={["name"]="Dalaran Theurgist",["minLevel"]=32,["maxLevel"]=33,["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[2272]={["name"]="Dalaran Theurgist",["minLevel"]=32,["maxLevel"]=33,["spawns"]={[36]=true,[267]=true},["zoneID"]=36}
 data.Npc[2274]={["name"]="Stanley",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[2275]={["name"]="Enraged Stanley",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[267]=true}}
 data.Npc[2276]={["name"]="Magistrate Henry Maleb",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[267]=true},["zoneID"]=267}
@@ -2320,7 +2320,7 @@ data.Npc[2846]={["name"]="Blixrez Goodstitch",["minLevel"]=43,["maxLevel"]=43,["
 data.Npc[2847]={["name"]="Jansen Underwood",["minLevel"]=49,["maxLevel"]=49,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[2848]={["name"]="Glyx Brewright",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[2849]={["name"]="Qixdi Goodstitch",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[33]=true},["zoneID"]=33}
-data.Npc[2850]={["name"]="Broken Tooth",["minLevel"]=37,["maxLevel"]=37,["spawns"]={[3]=true},["zoneID"]=3}
+data.Npc[2850]={["name"]="Broken Tooth",["minLevel"]=37,["maxLevel"]=60,["spawns"]={[3]=true},["zoneID"]=3}
 data.Npc[2851]={["name"]="Urda",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[45]=true},["zoneID"]=45}
 data.Npc[2852]={["name"]="Enslaved Druid of the Talon",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[2853]={["name"]="Freed Druid of the Talon",["minLevel"]=10,["maxLevel"]=10}
@@ -7601,7 +7601,7 @@ data.Npc[11697]={["name"]="Mannoroc Lasher",["minLevel"]=29,["maxLevel"]=30,["sp
 data.Npc[11698]={["name"]="Hive'Ashi Stinger",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[1377]=true},["zoneID"]=1377}
 data.Npc[11699]={["name"]="Varian Wrynn",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[11700]={["name"]="Sarin Starlight",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1657]=true},["zoneID"]=1657}
-data.Npc[11701]={["name"]="Mor'vek",["minLevel"]=60,["maxLevel"]=60}
+data.Npc[11701]={["name"]="Mor'vek",["minLevel"]=60,["maxLevel"]=60,["zoneID"]=490}
 data.Npc[11702]={["name"]="Arin'sor",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[11703]={["name"]="Graw Cornerstone",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[51]=true},["zoneID"]=51}
 data.Npc[11704]={["name"]="Kriss Goldenlight",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[139]=true},["zoneID"]=139}
@@ -8228,7 +8228,7 @@ data.Npc[13151]={["name"]="Syndicate Master Ryson",["minLevel"]=60,["maxLevel"]=
 data.Npc[13152]={["name"]="Commander Malgor",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[2597]=true},["zoneID"]=2597}
 data.Npc[13153]={["name"]="Commander Mulfort",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[2597]=true},["zoneID"]=2597}
 data.Npc[13154]={["name"]="Commander Louis Philips",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[2597]=true},["zoneID"]=2597}
-data.Npc[13155]={["name"]="Deathstalker Agent",["minLevel"]=61,["maxLevel"]=61}
+data.Npc[13155]={["name"]="Deathstalker Agent",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[13156]={["name"]="Carrosh",["minLevel"]=12,["maxLevel"]=12}
 data.Npc[13157]={["name"]="Makasgar",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[14]=true},["zoneID"]=14}
 data.Npc[13158]={["name"]="Lieutenant Sanders",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
@@ -10128,6 +10128,7 @@ data.Npc[18039]={["name"]="Spirit of Victory",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[18078]={["name"]="The Evil Rabbit",["minLevel"]=5,["maxLevel"]=5}
 data.Npc[18153]={["name"]="Spirit Healer (DND)",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[18199]={["name"]="Silithus Dust Turnin Quest Doodad Horde",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1377]=true},["zoneID"]=1377}
+data.Npc[18232]={["name"]="Nimrida"}
 data.Npc[20735]={["name"]="Archmage Lan'dalock",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[23909]={["name"]="Sinister Squashling"}
 data.Npc[27059]={["name"]="Plague Zombie"}
@@ -10143,16 +10144,16 @@ data.Npc[28990]={["name"]="Anthony Durain",["minLevel"]=26,["maxLevel"]=28,["spa
 data.Npc[29049]={["name"]="Arille Azuregaze",["minLevel"]=26,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29491]={["name"]="Karandonna",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29512]={["name"]="Ainderu Summerleaf",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[29534]={["name"]="\"Baroness\" Llana",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[29534]={["name"]="\"Baroness\" Llana",["minLevel"]=55,["maxLevel"]=60,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29537]={["name"]="Darahir",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29538]={["name"]="Hexil Garrot",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29547]={["name"]="Applebough",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[29568]={["name"]="\"Techs\" Rickard Rustbolt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[29660]={["name"]="Sai",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[29660]={["name"]="Sai",["minLevel"]=35,["maxLevel"]=60,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[30027]={["name"]="Plague Zombie"}
-data.Npc[30028]={["name"]="Plague Zombie",["minLevel"]=50,["maxLevel"]=50,["spawns"]={{{50.13,40.74},{50.81,40.39},{51.25,39.81},{52.84,35.4}}},["zoneID"]=1}
-data.Npc[30029]={["name"]="Plague Zombie",["minLevel"]=40,["maxLevel"]=40,["spawns"]={{{50.87,40.28},{51.35,39.97},{51.64,36.99},{51.68,37.99}}},["zoneID"]=1}
-data.Npc[30030]={["name"]="Plague Zombie"}
+data.Npc[30028]={["name"]="Plague Zombie",["minLevel"]=50,["maxLevel"]=50,["spawns"]={{{48.58,41.99},{50.13,40.74},{50.81,40.39},{51.24,39.82},{51.61,37.74},{52.84,35.4}}},["zoneID"]=1}
+data.Npc[30029]={["name"]="Plague Zombie",["minLevel"]=40,["maxLevel"]=40,["spawns"]={{{49.83,40.95},{50.28,40.68},{50.86,40.28},{51.35,39.96},{51.64,36.99},{51.66,38.17}}},["zoneID"]=1}
+data.Npc[30030]={["name"]="Plague Zombie",["spawns"]={{{50.04,51.3}}},["zoneID"]=1}
 data.Npc[30031]={["name"]="Plague Zombie"}
 data.Npc[30032]={["name"]="Plague Zombie"}
 data.Npc[30033]={["name"]="Plague Zombie"}
@@ -10206,18 +10207,18 @@ data.Npc[35826]={["name"]="Kaye Toogie",["minLevel"]=35,["maxLevel"]=35,["spawns
 data.Npc[36856]={["name"]="Shandy Glossgleam",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[40833]={["name"]="Tiala Whitemane",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[41861]={["name"]="Fayran Elthas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[41938]={["name"]="Tremor Totem",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{28.79,67.98},{28.8,67.08},{28.83,66.24},{28.86,68.63}}},["zoneID"]=1}
+data.Npc[41938]={["name"]="Tremor Totem",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{28.79,67.11},{28.82,68.83},{28.83,66.23},{28.83,67.94}}},["zoneID"]=1}
 data.Npc[41940]={["name"]="Windfury Totem"}
 data.Npc[42604]={["name"]="Elemental Resistance Totem"}
 data.Npc[42605]={["name"]="Flametongue Totem"}
-data.Npc[43408]={["name"]="Aili Greenwillow",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
+data.Npc[43408]={["name"]="Aili Greenwillow",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16]=true,[17]=true,[331]=true,[616]=true},["zoneID"]=616}
 data.Npc[43411]={["name"]="Lenedil Moonwing",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[49808]={["name"]="Grenhild Darktalon",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[38]=true},["zoneID"]=38}
 data.Npc[55571]={["name"]="Lunar Lantern"}
 data.Npc[55574]={["name"]="Festival Lantern"}
 data.Npc[71488]={["name"]="Blossoming Ancient"}
 data.Npc[162539]={["name"]="World Talent Master"}
-data.Npc[165189]={["name"]="Generic Hunter Pet",["spawns"]={[12]=true,[17]=true},["zoneID"]=17}
+data.Npc[165189]={["name"]="Cat",["minLevel"]=7,["maxLevel"]=30,["spawns"]={[10]=true,[11]=true,[12]=true,[14]=true,[17]=true,[38]=true,[40]=true,[44]=true,[85]=true,[148]=true,[267]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true,[1638]=true,[16593]=true},["zoneID"]=17}
 data.Npc[167875]={["name"]="RTC Player Dummy"}
 data.Npc[169106]={["name"]="Shea Dorrisist"}
 data.Npc[176552]={["name"]="Orgrimmar"}
@@ -10229,7 +10230,7 @@ data.Npc[183713]={["name"]="Season 02 Controller - Fresh Start"}
 data.Npc[184157]={["name"]="Apprentice Watcher",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1537]=true,[1657]=true}}
 data.Npc[184314]={["name"]="Beta Vendor and Raid Teleporter"}
 data.Npc[184383]={["name"]="Sulfuron Harbinger"}
-data.Npc[185317]={["name"]="Incubus",["spawns"]={[11]=true,[14]=true,[36]=true,[40]=true,[85]=true,[148]=true,[1637]=true},["zoneID"]=85}
+data.Npc[185317]={["name"]="Incubus",["minLevel"]=20,["maxLevel"]=30,["spawns"]={[11]=true,[85]=true,[148]=true,[1497]=true,[1519]=true,[1637]=true},["zoneID"]=1519}
 data.Npc[185320]={["name"]="Unstable Chromatic Drake",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=2677}
 data.Npc[185331]={["name"]="Avelina Lilly Projection"}
 data.Npc[185332]={["name"]="Isaac Pearson Projection"}
@@ -10395,7 +10396,7 @@ data.Npc[208809]={["name"]="Hunter's Vision"}
 data.Npc[208810]={["name"]="Hunter's Vision"}
 data.Npc[208811]={["name"]="Hunter's Vision"}
 data.Npc[208812]={["name"]="Jorul",["minLevel"]=8,["maxLevel"]=8,["spawns"]={{{35.4,43.6},{37.2,42.4},{37.4,42.6},{37.8,42.4},{38.4,43.4},{38.4,43.6},{38.6,43.4}}},["zoneID"]=1}
-data.Npc[208841]={["name"]="Unknown",["minLevel"]=58,["maxLevel"]=60,["spawns"]={[46]=true},["zoneID"]=46}
+data.Npc[208841]={["name"]="Revered Champion",["minLevel"]=56,["maxLevel"]=60,["spawns"]={[46]=true},["zoneID"]=46}
 data.Npc[208842]={["name"]="The Gardener",["minLevel"]=50,["maxLevel"]=50}
 data.Npc[208843]={["name"]="Abominable Snowman"}
 data.Npc[208844]={["name"]="Scarlet Revenant",["minLevel"]=34,["maxLevel"]=34}
@@ -10482,17 +10483,17 @@ data.Npc[211765]={["name"]="Gemela",["minLevel"]=21,["maxLevel"]=22,["zoneID"]=2
 data.Npc[211875]={["name"]="Decayed Elemental",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[130]=true,[1637]=true}}
 data.Npc[211941]={["name"]="Dream Stalker"}
 data.Npc[211951]={["name"]="Koartul",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[267]=true},["zoneID"]=267}
-data.Npc[211952]={["name"]="Omni Diffusion Armor",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true},["zoneID"]=40}
-data.Npc[211953]={["name"]="Bulky Protective Ironweave",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true},["zoneID"]=40}
+data.Npc[211952]={["name"]="Omni Diffusion Armor",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true,[85]=true},["zoneID"]=40}
+data.Npc[211953]={["name"]="Bulky Protective Ironweave",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true,[85]=true},["zoneID"]=40}
 data.Npc[211954]={["name"]="Electrostatic Discharge Shielding",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true,[85]=true},["zoneID"]=40}
-data.Npc[211955]={["name"]="Auxiliary Anti-Tamper Mechanism",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true},["zoneID"]=40}
+data.Npc[211955]={["name"]="Auxiliary Anti-Tamper Mechanism",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true,[85]=true},["zoneID"]=40}
 data.Npc[211956]={["name"]="Scarimous the Wandering",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[331]=true,[357]=true}}
 data.Npc[211965]={["name"]="Carrodin",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[211967]={["name"]="Leech Stalker Corpse"}
 data.Npc[212159]={["name"]="Old Serra'kis",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=719}
 data.Npc[212186]={["name"]="Grugimdern",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[212209]={["name"]="Vodyanoi",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[11]=true},["zoneID"]=11}
-data.Npc[212252]={["name"]="Harvest Golem V000-A",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true,[85]=true},["zoneID"]=40}
+data.Npc[212252]={["name"]="Harvest Golem V000-A",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[12]=true,[40]=true,[85]=true},["zoneID"]=40}
 data.Npc[212261]={["name"]="Awakened Lich",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[10]=true},["zoneID"]=10}
 data.Npc[212330]={["name"]="Explrgl"}
 data.Npc[212333]={["name"]="Blackfathom Tendril"}
@@ -10657,7 +10658,7 @@ data.Npc[217620]={["name"]="Reckless Warlock",["minLevel"]=35,["maxLevel"]=35,["
 data.Npc[217669]={["name"]="Scorched Screeching Roguefeather",["minLevel"]=29,["maxLevel"]=30,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[217683]={["name"]="Altar of the Wind Spirit",["minLevel"]=30,["maxLevel"]=30}
 data.Npc[217689]={["name"]="Ziri \"The Wrench\" Littlesprocket",["minLevel"]=40,["maxLevel"]=40,["zoneID"]=721}
-data.Npc[217703]={["name"]="Singed Highperch Consort",["minLevel"]=28,["maxLevel"]=29,["spawns"]={[400]=true},["zoneID"]=400}
+data.Npc[217703]={["name"]="Singed Highperch Consort",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[217706]={["name"]="Kazragore",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[331]=true},["zoneID"]=331}
 data.Npc[217707]={["name"]="Felore Moonray",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[331]=true},["zoneID"]=331}
 data.Npc[217711]={["name"]="Seared Needles Cougar",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[400]=true},["zoneID"]=400}
@@ -10906,7 +10907,7 @@ data.Npc[221651]={["name"]="Ceruleos",["minLevel"]=50,["maxLevel"]=50,["spawns"]
 data.Npc[221656]={["name"]="Stern-faced Bar Patron",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[15]=true},["zoneID"]=15}
 data.Npc[221658]={["name"]="[DNT] Stalker"}
 data.Npc[221732]={["name"]="Atal'ai Defenders Controller"}
-data.Npc[221740]={["name"]="Calefactus the Unleashed",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[4]=true},["zoneID"]=4}
+data.Npc[221740]={["name"]="Calefactus the Unleashed",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[4]=true,[8]=true},["zoneID"]=4}
 data.Npc[221759]={["name"]="Gasher",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=1477}
 data.Npc[221761]={["name"]="Hakkar"}
 data.Npc[221762]={["name"]="Hakkar"}
@@ -10924,9 +10925,9 @@ data.Npc[221837]={["name"]="Zul'Lor",["minLevel"]=9999,["maxLevel"]=9999,["zoneI
 data.Npc[221838]={["name"]="Josh's Kill Credit Creature P3"}
 data.Npc[221916]={["name"]="Stalker"}
 data.Npc[221924]={["name"]="Kazkaz the Unholy",["minLevel"]=48,["maxLevel"]=48}
-data.Npc[221928]={["name"]="Hippogryph Avatar",["minLevel"]=48,["maxLevel"]=50,["spawns"]={[16]=true},["zoneID"]=16}
-data.Npc[221933]={["name"]="Moonkin Avatar",["minLevel"]=47,["maxLevel"]=50,["spawns"]={[47]=true},["zoneID"]=47}
-data.Npc[221935]={["name"]="Treant Avatar",["minLevel"]=44,["maxLevel"]=50,["spawns"]={[357]=true},["zoneID"]=357}
+data.Npc[221928]={["name"]="Hippogryph Avatar",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[221933]={["name"]="Moonkin Avatar",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[47]=true},["zoneID"]=47}
+data.Npc[221935]={["name"]="Treant Avatar",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[221942]={["name"]="Morphaz",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=1477}
 data.Npc[221943]={["name"]="Hazzas",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=1477}
 data.Npc[221981]={["name"]="[DNT] Sleeping Copy"}
@@ -10946,7 +10947,7 @@ data.Npc[222198]={["name"]="Nightmare Amalgamation",["minLevel"]=9999,["maxLevel
 data.Npc[222210]={["name"]="Josh's Kill Credit Creature P3"}
 data.Npc[222225]={["name"]="Josh's Kill Credit Creature P3"}
 data.Npc[222228]={["name"]="Fel Sliver",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[17]=true,[40]=true,[130]=true,[148]=true}}
-data.Npc[222232]={["name"]="Corrupt Moderate Manifestation of Air",["minLevel"]=46,["maxLevel"]=47,["spawns"]={[47]=true},["zoneID"]=47}
+data.Npc[222232]={["name"]="Corrupt Moderate Manifestation of Air",["minLevel"]=46,["maxLevel"]=46,["spawns"]={[47]=true},["zoneID"]=47}
 data.Npc[222233]={["name"]="Ohk'zi",["minLevel"]=43,["maxLevel"]=43,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[222243]={["name"]="Zopilote",["minLevel"]=43,["maxLevel"]=43,["spawns"]={[440]=true},["zoneID"]=440}
 data.Npc[222244]={["name"]="[DNT] Spinning Flower"}
@@ -11010,7 +11011,7 @@ data.Npc[222580]={["name"]="Child of Apa'ro",["minLevel"]=50,["maxLevel"]=50,["s
 data.Npc[222617]={["name"]="Moderate Manifestation of Fire",["minLevel"]=47,["maxLevel"]=48,["spawns"]={[51]=true,[357]=true}}
 data.Npc[222620]={["name"]="Corrupt Moderate Manifestation of Fire",["minLevel"]=47,["maxLevel"]=48,["spawns"]={[51]=true},["zoneID"]=51}
 data.Npc[222623]={["name"]="Moderate Manifestation of Earth",["minLevel"]=45,["maxLevel"]=46,["spawns"]={[357]=true,[440]=true}}
-data.Npc[222625]={["name"]="Corrupt Moderate Manifestation of Earth",["minLevel"]=45,["maxLevel"]=46,["spawns"]={[440]=true},["zoneID"]=440}
+data.Npc[222625]={["name"]="Corrupt Moderate Manifestation of Earth",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[440]=true},["zoneID"]=440}
 data.Npc[222636]={["name"]="Ancient Shrine"}
 data.Npc[222647]={["name"]="Ancient Spirit"}
 data.Npc[222648]={["name"]="Wild Shrine"}
@@ -11190,7 +11191,7 @@ data.Npc[228614]={["name"]="Archmage Bones"}
 data.Npc[228615]={["name"]="Harrison Bones"}
 data.Npc[228616]={["name"]="Doctor Bones"}
 data.Npc[228618]={["name"]="Kill Credit Creature"}
-data.Npc[228619]={["name"]="Orthas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[228619]={["name"]="Orthas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[139]=true,[1537]=true},["zoneID"]=139}
 data.Npc[228620]={["name"]="Slack-Jawed Ghoul",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[228621]={["name"]="[DNT] Challenge"}
 data.Npc[228622]={["name"]="Orthas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[139]=true},["zoneID"]=139}
@@ -11254,8 +11255,8 @@ data.Npc[228929]={["name"]="Baj'ura",["spawns"]={[41]=true},["zoneID"]=41}
 data.Npc[228930]={["name"]="Syrnoya",["spawns"]={[41]=true},["zoneID"]=41}
 data.Npc[228931]={["name"]="Father Lazarus",["spawns"]={[41]=true},["zoneID"]=41}
 data.Npc[228932]={["name"]="Divine Apprehension"}
-data.Npc[228934]={["name"]="Thane Korth'azz",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[139]=true},["zoneID"]=139}
-data.Npc[228935]={["name"]="Enraged Spirit",["minLevel"]=60,["maxLevel"]=60,["zoneID"]=139}
+data.Npc[228934]={["name"]="Thane Korth'azz",["minLevel"]=63,["maxLevel"]=63,["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[228935]={["name"]="Enraged Spirit",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[228936]={["name"]="Lingering Blessing",["spawns"]={[41]=true},["zoneID"]=41}
 data.Npc[228944]={["name"]="Electromantic Resonance Transducer",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[228945]={["name"]="[DNT] Challenge"}
@@ -11266,7 +11267,7 @@ data.Npc[228973]={["name"]="[DNT]"}
 data.Npc[228976]={["name"]="Altruist Ward",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[3]=true,[41]=true,[45]=true,[1377]=true,[1637]=true}}
 data.Npc[229001]={["name"]="Core Hound"}
 data.Npc[229009]={["name"]="Spirit of Magmadar"}
-data.Npc[229016]={["name"]="Orthas",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[229016]={["name"]="Orthas",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[229018]={["name"]="Rotting Dwarf Corpse",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[229035]={["name"]="Korth'azz's Chest"}
 data.Npc[229037]={["name"]="[DNT]"}
@@ -11290,8 +11291,8 @@ data.Npc[229485]={["name"]="Stalker"}
 data.Npc[229515]={["name"]="Rift"}
 data.Npc[229549]={["name"]="[DNT]"}
 data.Npc[229564]={["name"]="Meteor"}
-data.Npc[229631]={["name"]="Southsea Cutthroat",["minLevel"]=59,["maxLevel"]=60}
-data.Npc[229632]={["name"]="Southsea Buccaneer",["minLevel"]=59,["maxLevel"]=60}
+data.Npc[229631]={["name"]="Southsea Cutthroat",["minLevel"]=49,["maxLevel"]=50}
+data.Npc[229632]={["name"]="Southsea Buccaneer",["minLevel"]=49,["maxLevel"]=50}
 data.Npc[229731]={["name"]="Dungeons"}
 data.Npc[229732]={["name"]="Zilbagob",["minLevel"]=62,["maxLevel"]=62,["zoneID"]=15475}
 data.Npc[229733]={["name"]="Zilbagob"}
@@ -11506,7 +11507,7 @@ data.Npc[233249]={["name"]="Estelenn",["minLevel"]=60,["maxLevel"]=60,["spawns"]
 data.Npc[233264]={["name"]="Red Whelp",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[233308]={["name"]="Undermine Coin"}
 data.Npc[233315]={["name"]="Beldruk Doombrow",["zoneID"]=796}
-data.Npc[233335]={["name"]="Rune Broker",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1]=true,[12]=true,[141]=true,[1537]=true,[1657]=true}}
+data.Npc[233335]={["name"]="Rune Broker",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[233382]={["name"]="Korialstrasz",["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[233383]={["name"]="DNT"}
 data.Npc[233414]={["name"]="The Cleaner"}
@@ -11596,8 +11597,8 @@ data.Npc[235825]={["name"]="Horde Druid"}
 data.Npc[235826]={["name"]="Horde Hunter"}
 data.Npc[235827]={["name"]="Horde Mage"}
 data.Npc[235828]={["name"]="Horde Priest"}
-data.Npc[235843]={["name"]="Balnazzar",["spawns"]={[139]=true},["zoneID"]=139}
-data.Npc[235844]={["name"]="Grand Crusader Dathrohan",["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[235843]={["name"]="Balnazzar",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[235844]={["name"]="Grand Crusader Dathrohan",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[235880]={["name"]="Blood-Caked Raptor"}
 data.Npc[235881]={["name"]="Blood-Caked Tiger"}
 data.Npc[235892]={["name"]="Prince Halanox",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16]=true},["zoneID"]=16}
@@ -12117,7 +12118,7 @@ data.Npc[242477]={["name"]="Animated Detritus",["minLevel"]=60,["maxLevel"]=61}
 data.Npc[242479]={["name"]="Immolation Trap"}
 data.Npc[242496]={["name"]="[DNT] Kill Credit"}
 data.Npc[242497]={["name"]="[DNT] Kill Credit"}
-data.Npc[242498]={["name"]="Reagent Bot",["minLevel"]=25,["maxLevel"]=25,["zoneID"]=40}
+data.Npc[242498]={["name"]="Reagent Bot",["minLevel"]=25,["maxLevel"]=25}
 data.Npc[242499]={["name"]="Highlord Mograine",["minLevel"]=9999,["maxLevel"]=9999,["zoneID"]=796}
 data.Npc[242501]={["name"]="The Will of the Ashbringer",["minLevel"]=9999,["maxLevel"]=9999}
 data.Npc[242510]={["name"]="Scarlet Hollow",["minLevel"]=61,["maxLevel"]=61,["zoneID"]=16236}
@@ -12390,9 +12391,9 @@ data.Npc[245731]={["name"]="Mana Tide Totem IV"}
 data.Npc[245999]={["name"]="Arcane Anomaly"}
 data.Npc[246003]={["name"]="Fel Ancient",["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[246008]={["name"]="Mana Devourer",["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[246016]={["name"]="Arcanic Enigma",["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[246017]={["name"]="Unstable Sentinel"}
-data.Npc[246020]={["name"]="Shade of the Archmage",["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[246016]={["name"]="Arcanic Enigma",["spawns"]={[16544]=true},["zoneID"]=16544}
+data.Npc[246017]={["name"]="Unstable Sentinel",["spawns"]={[16544]=true},["zoneID"]=16544}
+data.Npc[246020]={["name"]="Shade of the Archmage",["spawns"]={[16544]=true},["zoneID"]=16544}
 data.Npc[246050]={["name"]="Coral Test"}
 data.Npc[246058]={["name"]="Bell Test"}
 data.Npc[246065]={["name"]="Troll Enemy Test"}
@@ -12430,10 +12431,10 @@ data.Npc[246389]={["name"]="Hilda the Breaker",["minLevel"]=55,["maxLevel"]=55,[
 data.Npc[246393]={["name"]="Jorin Croge",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[246394]={["name"]="Ander Solliden",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[246589]={["name"]="Skinning Bear"}
-data.Npc[246600]={["name"]="Mana Echo",["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[246600]={["name"]="Mana Echo",["spawns"]={[16544]=true},["zoneID"]=16544}
 data.Npc[246602]={["name"]="Mana Fiend"}
 data.Npc[246611]={["name"]="Sevren Callahan"}
-data.Npc[246664]={["name"]="Fragmented Sentry"}
+data.Npc[246664]={["name"]="Fragmented Sentry",["spawns"]={[16544]=true},["zoneID"]=16544}
 data.Npc[246668]={["name"]="Kirin Tor Wizard"}
 data.Npc[246683]={["name"]="Mana Phantom"}
 data.Npc[246684]={["name"]="Mana Ray"}
@@ -12479,7 +12480,7 @@ data.Npc[246797]={["name"]="Jessa Weaver",["minLevel"]=28,["maxLevel"]=28,["spaw
 data.Npc[246799]={["name"]="Arcane Sentry"}
 data.Npc[246800]={["name"]="Kirin Tor Wizard"}
 data.Npc[246805]={["name"]="Kirin Tor Wizard"}
-data.Npc[246848]={["name"]="Kirin Tor Guard",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[36]=true,[130]=true,[267]=true},["zoneID"]=36}
+data.Npc[246848]={["name"]="Kirin Tor Guard",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[36]=true,[267]=true},["zoneID"]=36}
 data.Npc[246888]={["name"]="Arcane Elemental"}
 data.Npc[246890]={["name"]="Arcane Manaling"}
 data.Npc[246893]={["name"]="Arcane Manaling"}
@@ -12490,22 +12491,22 @@ data.Npc[246990]={["name"]="Phantasm"}
 data.Npc[246991]={["name"]="Magister Hawkhelm",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[16]=true},["zoneID"]=16}
 data.Npc[246992]={["name"]="Arcane Echo"}
 data.Npc[246993]={["name"]="Mana Stalker"}
-data.Npc[247001]={["name"]="Saturated Remnant",["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[247003]={["name"]="Seeking Remnant"}
+data.Npc[247001]={["name"]="Saturated Remnant",["spawns"]={[16544]=true},["zoneID"]=16544}
+data.Npc[247003]={["name"]="Seeking Remnant",["spawns"]={[16544]=true},["zoneID"]=16544}
 data.Npc[247006]={["name"]="Lieutenant Suncrest",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[16]=true},["zoneID"]=16}
 data.Npc[247013]={["name"]="Ranger Lydrea",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[16]=true},["zoneID"]=16}
-data.Npc[247015]={["name"]="Vek'zol",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[4]=true,[8]=true},["zoneID"]=4}
+data.Npc[247015]={["name"]="Vek'zol",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[4]=true},["zoneID"]=4}
 data.Npc[247016]={["name"]="Suffused Treant"}
 data.Npc[247017]={["name"]="Suffused Treant"}
 data.Npc[247032]={["name"]="Lyn the Ignored",["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[247033]={["name"]="Bloodshrike",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[16]=true},["zoneID"]=16}
 data.Npc[247047]={["name"]="Mindless Skeleton"}
-data.Npc[247126]={["name"]="Atrexis the Grave Knight"}
-data.Npc[247195]={["name"]="Withermaw"}
-data.Npc[247198]={["name"]="Bonesnout the Unbroken"}
-data.Npc[247206]={["name"]="Impaan the Imprisoner"}
-data.Npc[247207]={["name"]="Blackmaw Behemoth"}
-data.Npc[247209]={["name"]="Elder Shaman Bloodmane"}
+data.Npc[247126]={["name"]="Atrexis the Grave Knight",["spawns"]={[16544]=true},["zoneID"]=16544}
+data.Npc[247195]={["name"]="Withermaw",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247198]={["name"]="Bonesnout the Unbroken",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247206]={["name"]="Impaan the Imprisoner",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247207]={["name"]="Blackmaw Behemoth",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247209]={["name"]="Elder Shaman Bloodmane",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[247215]={["name"]="Alfred the Alchemist"}
 data.Npc[247216]={["name"]="Jason Stonepike"}
 data.Npc[247217]={["name"]="Sarah Fairwater"}
@@ -12519,14 +12520,14 @@ data.Npc[247226]={["name"]="Kelsey Fargo",["minLevel"]=60,["maxLevel"]=60,["spaw
 data.Npc[247227]={["name"]="Riley Peltskinner",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[247228]={["name"]="Rebecca Thimble"}
 data.Npc[247229]={["name"]="Daniel",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[12]=true},["zoneID"]=12}
-data.Npc[247231]={["name"]="Unbound Spirit"}
-data.Npc[247234]={["name"]="Varrox Bleakhoof"}
-data.Npc[247235]={["name"]="Legashi Subjugator"}
-data.Npc[247237]={["name"]="Blackmaw Berserker",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
-data.Npc[247248]={["name"]="Legashi Summoner"}
-data.Npc[247249]={["name"]="Felfire Imp"}
+data.Npc[247231]={["name"]="Unbound Spirit",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247234]={["name"]="Varrox Bleakhoof",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247235]={["name"]="Legashi Subjugator",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247237]={["name"]="Blackmaw Berserker",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true,[16554]=true},["zoneID"]=16554}
+data.Npc[247248]={["name"]="Legashi Summoner",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[247249]={["name"]="Felfire Imp",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[247264]={["name"]="Emissary Jacques",["minLevel"]=26,["maxLevel"]=28,["spawns"]={[267]=true},["zoneID"]=267}
-data.Npc[247412]={["name"]="Mopes"}
+data.Npc[247412]={["name"]="Mopes",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[247416]={["name"]="(DNT) Implode Stalker"}
 data.Npc[247432]={["name"]="Imp"}
 data.Npc[247442]={["name"]="Sealing Crystal"}
@@ -12571,7 +12572,7 @@ data.Npc[248265]={["name"]="Ormin Pelford",["minLevel"]=35,["maxLevel"]=35,["spa
 data.Npc[248266]={["name"]="Hagar Lowe",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[248277]={["name"]="Merell Ross",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[248278]={["name"]="Croaky",["minLevel"]=11,["maxLevel"]=11,["spawns"]={[10]=true,[12]=true},["zoneID"]=12}
-data.Npc[248299]={["name"]="Elmpaw",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[10]=true,[12]=true},["zoneID"]=12}
+data.Npc[248299]={["name"]="Elmpaw",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[248301]={["name"]="Minimus Tentaculus"}
 data.Npc[248333]={["name"]="Minimus Tentaculus"}
 data.Npc[248347]={["name"]="Tree Invis Stalker"}
@@ -12672,7 +12673,7 @@ data.Npc[249662]={["name"]="REUSE ME"}
 data.Npc[249698]={["name"]="Frosty Lashling"}
 data.Npc[249699]={["name"]="Viridian Lashling"}
 data.Npc[249700]={["name"]="Flowery Lashling"}
-data.Npc[249702]={["name"]="Wilted Lashling"}
+data.Npc[249702]={["name"]="Unknown"}
 data.Npc[249713]={["name"]="Odd Child",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[40]=true},["zoneID"]=40}
 data.Npc[249717]={["name"]="Flesh-Eating Lasher"}
 data.Npc[249719]={["name"]="Stalker"}
@@ -12685,9 +12686,9 @@ data.Npc[249853]={["name"]="Lorekeeper Nok",["minLevel"]=50,["maxLevel"]=50,["sp
 data.Npc[249855]={["name"]="Unele",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[16]=true},["zoneID"]=16}
 data.Npc[249968]={["name"]="Hnaz Blunderflame",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[249974]={["name"]="Battlescarred Steelbeak",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[250023]={["name"]="Blackmaw Thrall",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true,[331]=true},["zoneID"]=16}
-data.Npc[250027]={["name"]="Blackmaw Headhunter",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
-data.Npc[250034]={["name"]="Tunnelweb Matriarch"}
+data.Npc[250023]={["name"]="Blackmaw Thrall",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true,[16554]=true},["zoneID"]=16554}
+data.Npc[250027]={["name"]="Blackmaw Headhunter",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true,[331]=true,[16554]=true},["zoneID"]=16554}
+data.Npc[250034]={["name"]="Tunnelweb Matriarch",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[250036]={["name"]="Tunnelweb Stalker"}
 data.Npc[250063]={["name"]="Grizzled Timbermaw Bear"}
 data.Npc[250072]={["name"]="Feral Timbermaw Boar"}
@@ -12740,12 +12741,12 @@ data.Npc[250686]={["name"]="Tabitha Heartweaver",["minLevel"]=25,["maxLevel"]=25
 data.Npc[250689]={["name"]="Living Monstrosity",["spawns"]={[16611]=true},["zoneID"]=16611}
 data.Npc[250735]={["name"]="Venom Lurker"}
 data.Npc[250741]={["name"]="Spider"}
-data.Npc[250783]={["name"]="Gear Adjustment"}
-data.Npc[250812]={["name"]="Battery"}
-data.Npc[250819]={["name"]="Gear Adjustment"}
+data.Npc[250783]={["name"]="Gear Adjustment",["minLevel"]=60,["maxLevel"]=60}
+data.Npc[250812]={["name"]="Battery",["minLevel"]=60,["maxLevel"]=60}
+data.Npc[250819]={["name"]="Gear Adjustment",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[250831]={["name"]="Skeleton"}
 data.Npc[250842]={["name"]="Edward Heartweaver"}
-data.Npc[250856]={["name"]="Battery"}
+data.Npc[250856]={["name"]="Battery",["minLevel"]=60,["maxLevel"]=60}
 data.Npc[250861]={["name"]="Beholder"}
 data.Npc[250868]={["name"]="Vuldren",["minLevel"]=6,["maxLevel"]=6,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[250873]={["name"]="Juvenile Vuldren",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -12769,7 +12770,7 @@ data.Npc[250935]={["name"]="Ursera Defender"}
 data.Npc[250936]={["name"]="Den'dralass",["minLevel"]=12,["maxLevel"]=13,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[250937]={["name"]="Ursera Scavenger",["minLevel"]=4,["maxLevel"]=4,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[250938]={["name"]="Aggressive Manticore"}
-data.Npc[250942]={["name"]="Toumani Dabati"}
+data.Npc[250942]={["name"]="Toumani Dabati",["minLevel"]=50,["maxLevel"]=50}
 data.Npc[250943]={["name"]="Lift"}
 data.Npc[250966]={["name"]="Lift"}
 data.Npc[250967]={["name"]="Lift"}
@@ -12822,7 +12823,7 @@ data.Npc[251428]={["name"]="Hoarder",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[
 data.Npc[251437]={["name"]="Fireflies",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[251448]={["name"]="Al'Aketh Neophyte",["minLevel"]=4,["maxLevel"]=4,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[251451]={["name"]="Al'Aketh Ambusher",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[251461]={["name"]="Altairus",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[251461]={["name"]="Altairus",["minLevel"]=63,["maxLevel"]=63,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[251469]={["name"]="Cirrusfly Hive"}
 data.Npc[251478]={["name"]="Stalker"}
 data.Npc[251486]={["name"]="Viaara Shadowsong"}
@@ -12976,7 +12977,7 @@ data.Npc[252355]={["name"]="Lily",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]
 data.Npc[252356]={["name"]="Roger",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[252357]={["name"]="Chicken",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[252359]={["name"]="Lotheluum Starbreeze",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[252360]={["name"]="Alley",["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[252360]={["name"]="Alley",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[252362]={["name"]="Toby",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[252363]={["name"]="Merry",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[252364]={["name"]="Pancakes",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
@@ -13058,8 +13059,8 @@ data.Npc[252666]={["name"]="Commander Belguilos",["minLevel"]=10,["maxLevel"]=10
 data.Npc[252691]={["name"]="Adarien",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[252695]={["name"]="Pylon Protector",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[252696]={["name"]="Shard Guard",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[252703]={["name"]="Shen'dralar Pylon"}
-data.Npc[252711]={["name"]="Decrepit Pylon Protector",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[215]=true,[16651]=true},["zoneID"]=16651}
+data.Npc[252703]={["name"]="Shen'dralar Pylon",["minLevel"]=63,["maxLevel"]=63}
+data.Npc[252711]={["name"]="Decrepit Pylon Protector",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[252754]={["name"]="Vincent"}
 data.Npc[252758]={["name"]="Al'Akir the Windlord"}
 data.Npc[252762]={["name"]="Al'Aketh Guardian",["minLevel"]=10,["maxLevel"]=11,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13100,7 +13101,7 @@ data.Npc[253214]={["name"]="Ravasaur Hunter"}
 data.Npc[253215]={["name"]="Ravasaur Matriarch"}
 data.Npc[253218]={["name"]="Izha'Rel"}
 data.Npc[253226]={["name"]="DNT"}
-data.Npc[253272]={["name"]="Magram Necromancer",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[405]=true,[16651]=true},["zoneID"]=16651}
+data.Npc[253272]={["name"]="Magram Necromancer",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[405]=true},["zoneID"]=16651}
 data.Npc[253274]={["name"]="Magram Necrokhan",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253275]={["name"]="Outcast Necrokhan",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253277]={["name"]="Griswold"}
@@ -13132,9 +13133,9 @@ data.Npc[253471]={["name"]="Mordent Evenshade",["minLevel"]=60,["maxLevel"]=60,[
 data.Npc[253474]={["name"]="Peacekeeper",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[253479]={["name"]="Nyliaris",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253511]={["name"]="Al'Aketh Pillager",["minLevel"]=8,["maxLevel"]=9,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[253524]={["name"]="Bristleback Nomad",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[215]=true,[16651]=true},["zoneID"]=16651}
+data.Npc[253524]={["name"]="Bristleback Nomad",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253525]={["name"]="Bristleback Thornweaver",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[253526]={["name"]="Bristleback Skullcrusher",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[405]=true,[16651]=true},["zoneID"]=16651}
+data.Npc[253526]={["name"]="Bristleback Skullcrusher",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253527]={["name"]="Kog'thug the Brave",["minLevel"]=43,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253529]={["name"]="Bristleback Snortsnout",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253533]={["name"]="Frightened Bristleback Child",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
@@ -13154,8 +13155,8 @@ data.Npc[253787]={["name"]="Al'Aketh Attacker"}
 data.Npc[253812]={["name"]="Elaadrin Evengale",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[253813]={["name"]="Ayessa Dawnsinger",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[253844]={["name"]="Valennia Stormfist",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[253847]={["name"]="Elaadrin Evengale",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[253849]={["name"]="Ayessa Dawnsinger",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[253847]={["name"]="Elaadrin Evengale",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[253849]={["name"]="Ayessa Dawnsinger",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[253851]={["name"]="Hagiak",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[253852]={["name"]="Bristleback Quilboar"}
 data.Npc[253860]={["name"]="Stick Stalker"}
@@ -13224,12 +13225,12 @@ data.Npc[254626]={["name"]="Al'Aketh Assassin",["minLevel"]=9,["maxLevel"]=10,["
 data.Npc[254644]={["name"]="Personal Survival Pack",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[254656]={["name"]="Magister Kirandis",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[254674]={["name"]="Woodwyrd",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[254695]={["name"]="Repair Bot",["minLevel"]=25,["maxLevel"]=25,["zoneID"]=85}
+data.Npc[254695]={["name"]="Repair Bot",["minLevel"]=25,["maxLevel"]=25}
 data.Npc[254717]={["name"]="Vindael",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[254762]={["name"]="Ball and Chain",["minLevel"]=39,["maxLevel"]=42,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[254770]={["name"]="Pelluk",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[8]=true},["zoneID"]=8}
 data.Npc[254775]={["name"]="Karana",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[8]=true},["zoneID"]=8}
-data.Npc[254777]={["name"]="Personal Survival Pack"}
+data.Npc[254777]={["name"]="Personal Survival Pack",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[254797]={["name"]="Lost One"}
 data.Npc[254825]={["name"]="Gelkis Captive"}
 data.Npc[254826]={["name"]="Tattered Parachute"}
@@ -13255,8 +13256,8 @@ data.Npc[255113]={["name"]="Tobin Wheeldon",["minLevel"]=40,["maxLevel"]=40,["sp
 data.Npc[255115]={["name"]="Jaston Valarias",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[255151]={["name"]="Rhylin Stonethorn",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[255159]={["name"]="Stalker"}
-data.Npc[255165]={["name"]="Brown Horse",["minLevel"]=2,["maxLevel"]=2,["spawns"]={[400]=true},["zoneID"]=400}
-data.Npc[255166]={["name"]="Pinto",["minLevel"]=2,["maxLevel"]=2,["spawns"]={[400]=true},["zoneID"]=400}
+data.Npc[255165]={["name"]="Brown Horse",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[400]=true},["zoneID"]=400}
+data.Npc[255166]={["name"]="Pinto",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[255174]={["name"]="Blind Screecher",["minLevel"]=41,["maxLevel"]=42,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255183]={["name"]="Jezerelle the Swaying",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[255191]={["name"]="Veteran of the Third War",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[400]=true},["zoneID"]=400}
@@ -13265,17 +13266,17 @@ data.Npc[255207]={["name"]="Prowler",["minLevel"]=41,["maxLevel"]=43,["spawns"]=
 data.Npc[255238]={["name"]="Magram Outrunner",["minLevel"]=40,["maxLevel"]=41,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255242]={["name"]="Elsa"}
 data.Npc[255246]={["name"]="Spectral Gryphon"}
-data.Npc[255247]={["name"]="Swarming Imp",["minLevel"]=55,["maxLevel"]=56,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[255247]={["name"]="Swarming Imp",["minLevel"]=55,["maxLevel"]=56,["spawns"]={[16]=true,[16554]=true},["zoneID"]=16554}
 data.Npc[255250]={["name"]="Spectral Horse"}
-data.Npc[255262]={["name"]="Alcaz Chaplain"}
+data.Npc[255262]={["name"]="Alcaz Chaplain",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255266]={["name"]="Spectral Cat"}
 data.Npc[255267]={["name"]="Slavering Hound"}
-data.Npc[255271]={["name"]="Defias Truthfinder"}
+data.Npc[255271]={["name"]="Defias Truthfinder",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255272]={["name"]="Tobin Wheeldon",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[44]=true},["zoneID"]=44}
 data.Npc[255273]={["name"]="Jaston Valarias",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[44]=true},["zoneID"]=44}
 data.Npc[255274]={["name"]="Spectral Citizen"}
 data.Npc[255275]={["name"]="Spectral Citizen"}
-data.Npc[255276]={["name"]="Defias Mercenary"}
+data.Npc[255276]={["name"]="Defias Mercenary",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255277]={["name"]="Spectral Citizen"}
 data.Npc[255279]={["name"]="Spectral Citizen"}
 data.Npc[255281]={["name"]="Spectral Citizen"}
@@ -13283,7 +13284,7 @@ data.Npc[255303]={["name"]="Stalker"}
 data.Npc[255305]={["name"]="Veteran of the Third War",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[44]=true},["zoneID"]=44}
 data.Npc[255307]={["name"]="Spectral Farmer"}
 data.Npc[255308]={["name"]="Spectral Farmer"}
-data.Npc[255309]={["name"]="Defias Bounty Hunter"}
+data.Npc[255309]={["name"]="Defias Bounty Hunter",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255314]={["name"]="Jess Sunfall"}
 data.Npc[255315]={["name"]="Rose Irons"}
 data.Npc[255316]={["name"]="Falsted Krighton"}
@@ -13302,16 +13303,16 @@ data.Npc[255343]={["name"]="Mikayla Marley"}
 data.Npc[255344]={["name"]="Yenne Aryel"}
 data.Npc[255345]={["name"]="Mort Anvel"}
 data.Npc[255346]={["name"]="Lordaeron Guard"}
-data.Npc[255347]={["name"]="Legashi Slayer",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
-data.Npc[255364]={["name"]="Renegade Conjurer"}
+data.Npc[255347]={["name"]="Legashi Slayer",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true,[16554]=true},["zoneID"]=16554}
+data.Npc[255364]={["name"]="Renegade Conjurer",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255366]={["name"]="Molten Servitor"}
 data.Npc[255367]={["name"]="Frozen Servitor"}
 data.Npc[255369]={["name"]="Arcane Servitor"}
-data.Npc[255373]={["name"]="Strashaz Enchantress"}
-data.Npc[255377]={["name"]="Alcaz Jailer"}
+data.Npc[255373]={["name"]="Strashaz Enchantress",["spawns"]={[16620]=true},["zoneID"]=16620}
+data.Npc[255377]={["name"]="Alcaz Jailer",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255385]={["name"]="Liranne",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[255391]={["name"]="Overseer Wrex"}
-data.Npc[255394]={["name"]="Blackmaw Champion",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[255391]={["name"]="Overseer Wrex",["spawns"]={[16620]=true},["zoneID"]=16620}
+data.Npc[255394]={["name"]="Blackmaw Champion",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[16]=true,[331]=true,[16554]=true},["zoneID"]=16554}
 data.Npc[255396]={["name"]="Spectral Citizen"}
 data.Npc[255398]={["name"]="Tom Gin"}
 data.Npc[255399]={["name"]="Jef McKinley"}
@@ -13321,8 +13322,8 @@ data.Npc[255404]={["name"]="Sashia Nella"}
 data.Npc[255424]={["name"]="Rift"}
 data.Npc[255425]={["name"]="Outland Imp",["minLevel"]=52,["maxLevel"]=52,["spawns"]={[4]=true},["zoneID"]=4}
 data.Npc[255426]={["name"]="Outland Hound",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[4]=true},["zoneID"]=4}
-data.Npc[255428]={["name"]="Draenei Refugee",["spawns"]={[4]=true},["zoneID"]=4}
-data.Npc[255429]={["name"]="Outland Infernal",["spawns"]={[4]=true},["zoneID"]=4}
+data.Npc[255428]={["name"]="Draenei Refugee",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[4]=true},["zoneID"]=4}
+data.Npc[255429]={["name"]="Outland Infernal",["minLevel"]=54,["maxLevel"]=54,["spawns"]={[4]=true},["zoneID"]=4}
 data.Npc[255467]={["name"]="Dahlia"}
 data.Npc[255486]={["name"]="Historian Biraxas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255523]={["name"]="Collector of Suffering"}
@@ -13334,7 +13335,7 @@ data.Npc[255561]={["name"]="Gelkis Guardian",["minLevel"]=39,["maxLevel"]=41,["s
 data.Npc[255587]={["name"]="Bothered Bone Worm",["minLevel"]=37,["maxLevel"]=38,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255597]={["name"]="Father Tuttle",["minLevel"]=34,["maxLevel"]=34,["spawns"]={[8]=true},["zoneID"]=8}
 data.Npc[255638]={["name"]="[DNT] Kill Credit: Woodwyrd Extinguished"}
-data.Npc[255669]={["name"]="Virulent Blood of Agamaggan"}
+data.Npc[255669]={["name"]="Virulent Blood of Agamaggan",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[255678]={["name"]="Quolga the Wise",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255679]={["name"]="Corswyn Aseril",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[255683]={["name"]="Shalla'kal",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
@@ -13344,25 +13345,25 @@ data.Npc[255693]={["name"]="Kala'th",["minLevel"]=60,["maxLevel"]=60,["spawns"]=
 data.Npc[255697]={["name"]="Shen'dralar Scholar",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255699]={["name"]="Lordaeron Captain",["zoneID"]=16611}
 data.Npc[255701]={["name"]="Maralus",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[255702]={["name"]="Blazeroar"}
+data.Npc[255702]={["name"]="Blazeroar",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255703]={["name"]="Naria",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255704]={["name"]="Arondel",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255705]={["name"]="Kerelle",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[255707]={["name"]="Zarla Ober"}
+data.Npc[255707]={["name"]="Zarla Ober",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255721]={["name"]="Jarael",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255724]={["name"]="Melanori",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[255759]={["name"]="Shen'dralas Protector",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16651]=true},["zoneID"]=16651}
-data.Npc[255769]={["name"]="Redridge Brute",["minLevel"]=37,["maxLevel"]=38,["spawns"]={[44]=true,[16591]=true},["zoneID"]=16591}
-data.Npc[255770]={["name"]="Redridge Mystic",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[44]=true,[16591]=true},["zoneID"]=16591}
+data.Npc[255769]={["name"]="Redridge Brute",["minLevel"]=37,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
+data.Npc[255770]={["name"]="Redridge Mystic",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255771]={["name"]="Whisperfur",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[255772]={["name"]="Redridge Trapper",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[44]=true,[16591]=true},["zoneID"]=16591}
+data.Npc[255772]={["name"]="Redridge Trapper",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255773]={["name"]="Brie",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[255774]={["name"]="Redridge Scout",["minLevel"]=35,["maxLevel"]=36,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255775]={["name"]="Butterfly",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[255777]={["name"]="Credit"}
 data.Npc[255829]={["name"]="Clugfist",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255830]={["name"]="Malevolent Storm",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[255831]={["name"]="Mangled Corpse",["minLevel"]=30,["maxLevel"]=30}
+data.Npc[255831]={["name"]="Mangled Corpse",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[8]=true}}
 data.Npc[255833]={["name"]="Rohash",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[255849]={["name"]="Bolder'ok Magus",["minLevel"]=40,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255850]={["name"]="Bolder'ok Brute",["minLevel"]=42,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -13384,31 +13385,31 @@ data.Npc[255900]={["name"]="Murloc Raider"}
 data.Npc[255901]={["name"]="Sand Crawler",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255903]={["name"]="Murloc Hunter"}
 data.Npc[255904]={["name"]="Murloc Tidebringer"}
-data.Npc[255906]={["name"]="Snargl",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[44]=true,[16591]=true},["zoneID"]=16591}
+data.Npc[255906]={["name"]="Snargl",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[255940]={["name"]="Donaal Downbreeze",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[255951]={["name"]="Gnome Engineer",["spawns"]={[11]=true},["zoneID"]=11}
+data.Npc[255951]={["name"]="Gnome Engineer",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[255952]={["name"]="Therminston Copperblast"}
 data.Npc[255964]={["name"]="Fallen Necromancer",["spawns"]={[16611]=true},["zoneID"]=16611}
 data.Npc[255965]={["name"]="Firemane Guard"}
 data.Npc[255979]={["name"]="Thendal Grove Ranger",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[255993]={["name"]="Grakna",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[255995]={["name"]="Strashaz Soldier"}
+data.Npc[255995]={["name"]="Strashaz Soldier",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[255996]={["name"]="Rog'mar Grunt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[255997]={["name"]="Tidemistress Ca'zass"}
+data.Npc[255997]={["name"]="Tidemistress Ca'zass",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[256028]={["name"]="The Lost One",["minLevel"]=6,["maxLevel"]=6,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256035]={["name"]="Viktor the Vile",["zoneID"]=16611}
 data.Npc[256040]={["name"]="Deep Widow"}
 data.Npc[256076]={["name"]="Damaged Construct",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256083]={["name"]="Riaani Nightwind",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256092]={["name"]="Shadowgale Shriekling",["minLevel"]=10,["maxLevel"]=11,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[256097]={["name"]="Bjork"}
+data.Npc[256097]={["name"]="Bjork",["zoneID"]=16611}
 data.Npc[256102]={["name"]="Crest of Lordaeron"}
 data.Npc[256108]={["name"]="Shadowgale Shrieker",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256121]={["name"]="Broken Construct Parts"}
 data.Npc[256222]={["name"]="Ketharas",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[256236]={["name"]="The Questioner"}
+data.Npc[256236]={["name"]="The Questioner",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[256247]={["name"]="Belathaan Brightwish",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[256249]={["name"]="High Priestess Lorthuna",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[256249]={["name"]="High Priestess Lorthuna",["minLevel"]=11,["maxLevel"]=11,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256250]={["name"]="Living Storm",["minLevel"]=9,["maxLevel"]=9,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256251]={["name"]="Living Storm"}
 data.Npc[256252]={["name"]="Whispering Winds",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13481,8 +13482,8 @@ data.Npc[256575]={["name"]="Basket of Textile Supplies",["minLevel"]=60,["maxLev
 data.Npc[256617]={["name"]="Duke Anvillaxx",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256618]={["name"]="Windshaper Shaman",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256619]={["name"]="High Order Mage",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[256620]={["name"]="Muln Earthfury",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[256621]={["name"]="Archmage Ansirem Runeweaver",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[256620]={["name"]="Muln Earthfury",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[256621]={["name"]="Archmage Ansirem Runeweaver",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[256626]={["name"]="Fennar Mossmane",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[256627]={["name"]="Elder Mistpaw",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[256628]={["name"]="Thalruk Thickfur",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
@@ -13496,7 +13497,7 @@ data.Npc[256657]={["name"]="Kreza Darkthorn",["minLevel"]=40,["maxLevel"]=40,["s
 data.Npc[256658]={["name"]="Gur'dok",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[256660]={["name"]="Thobon Sapclaw",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[256672]={["name"]="Kurvelk Shadowhoof",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[17]=true},["zoneID"]=17}
-data.Npc[256673]={["name"]="Grik",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
+data.Npc[256673]={["name"]="Grik",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[10]=true,[33]=true,[85]=true,[16591]=true},["zoneID"]=16591}
 data.Npc[256675]={["name"]="Innkeeper Toka",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[256678]={["name"]="Tainted Vilethorn"}
 data.Npc[256710]={["name"]="Tran'gul",["minLevel"]=39,["maxLevel"]=39,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -13545,7 +13546,7 @@ data.Npc[257005]={["name"]="Valiena Swiftgale",["minLevel"]=10,["maxLevel"]=10,[
 data.Npc[257006]={["name"]="Nyalah Brightfire",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[257007]={["name"]="Melasa Fairmend",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[257008]={["name"]="Baelann Swiftcurrent",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[257016]={["name"]="Katerina the Cleaner"}
+data.Npc[257016]={["name"]="Katerina the Cleaner",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[257017]={["name"]="Twilight Worg",["minLevel"]=37,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[257018]={["name"]="Naleeia Tattermend",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[257019]={["name"]="Nyassa Swiftdraught",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13598,7 +13599,7 @@ data.Npc[257429]={["name"]="Furious Shadowforge Digger",["minLevel"]=36,["maxLev
 data.Npc[257437]={["name"]="Garyanne Fleezlebop",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[3]=true},["zoneID"]=3}
 data.Npc[257446]={["name"]="Teo Hammerstorm",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{28.79,66.18}}},["zoneID"]=1}
 data.Npc[257450]={["name"]="Rog'mar Scout",["minLevel"]=38,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[257480]={["name"]="Traveler's Sign"}
+data.Npc[257480]={["name"]="Traveler's Sign",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[3]=true,[14]=true,[33]=true,[46]=true,[51]=true,[85]=true,[139]=true,[357]=true,[1377]=true,[1519]=true,[1537]=true,[1637]=true,[16591]=true},["zoneID"]=46}
 data.Npc[257490]={["name"]="[DNT] Kill Credit: Stegodon"}
 data.Npc[257521]={["name"]="High Order Apprentice",["minLevel"]=5,["maxLevel"]=6,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[257532]={["name"]="Windshaper Novice Seer",["minLevel"]=5,["maxLevel"]=6,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13626,8 +13627,8 @@ data.Npc[257754]={["name"]="Spectral Charger",["minLevel"]=62,["maxLevel"]=62,["
 data.Npc[257808]={["name"]="Braldir Ashmantle",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[38]=true},["zoneID"]=38}
 data.Npc[257841]={["name"]="Cap'n Placeholder"}
 data.Npc[257861]={["name"]="Admiral Lamora",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[257862]={["name"]="Earthen Ring Shaman",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[257866]={["name"]="Kirin Tor Mage",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[257862]={["name"]="Earthen Ring Shaman",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16593]=true},["zoneID"]=16593}
+data.Npc[257866]={["name"]="Kirin Tor Mage",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[257885]={["name"]="Krol'dok Centurion"}
 data.Npc[257888]={["name"]="Krol'dok Shaman"}
 data.Npc[257900]={["name"]="Redridge Prisoner"}
@@ -13645,15 +13646,15 @@ data.Npc[258031]={["name"]="Neza Bloodsnout",["minLevel"]=39,["maxLevel"]=39,["s
 data.Npc[258032]={["name"]="Twilight Forgemaster",["minLevel"]=46,["maxLevel"]=46,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258038]={["name"]="Shadowhide Bully"}
 data.Npc[258040]={["name"]="Shadowhide Curseweaver"}
-data.Npc[258042]={["name"]="Twilight Grunt"}
+data.Npc[258042]={["name"]="Twilight Grunt",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[258043]={["name"]="Norric Lochthane",["minLevel"]=32,["maxLevel"]=32,["spawns"]={[38]=true},["zoneID"]=38}
 data.Npc[258048]={["name"]="Jom-jom",["minLevel"]=41,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258049]={["name"]="Al'Aketh Turncoat"}
 data.Npc[258088]={["name"]="Irna Kindlevein"}
 data.Npc[258098]={["name"]="Eldrun Stormbreaker",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[1537]=true},["zoneID"]=1537}
-data.Npc[258100]={["name"]="Twilight Warlock"}
-data.Npc[258102]={["name"]="Twilight Outrider"}
-data.Npc[258104]={["name"]="Twilight Lieutenant"}
+data.Npc[258100]={["name"]="Twilight Warlock",["spawns"]={[16842]=true},["zoneID"]=16842}
+data.Npc[258102]={["name"]="Twilight Outrider",["spawns"]={[16842]=true},["zoneID"]=16842}
+data.Npc[258104]={["name"]="Twilight Lieutenant",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[258113]={["name"]="Ingrid Dunwald",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{47.58,51.95}}},["zoneID"]=1}
 data.Npc[258130]={["name"]="Jorel Windsinger",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[258133]={["name"]="Naanel Shadowfoot",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13663,12 +13664,12 @@ data.Npc[258136]={["name"]="Hyneena Fiercefang",["minLevel"]=10,["maxLevel"]=10,
 data.Npc[258137]={["name"]="Telenos Leafwhisper",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[258138]={["name"]="Nayeela Snarlfang",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[258139]={["name"]="Frothrik Saegrund",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[11]=true},["zoneID"]=11}
-data.Npc[258152]={["name"]="Blackmaw Spearfisher"}
+data.Npc[258152]={["name"]="Blackmaw Spearfisher",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[258203]={["name"]="Hervdana Saegrund",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[258239]={["name"]="Maelgwyn Shadowtale",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[258253]={["name"]="Kaena Swiftpaw",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[258260]={["name"]="Thylonell Bitterwind",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[258264]={["name"]="Depraved Owlbeast"}
+data.Npc[258264]={["name"]="Depraved Owlbeast",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[258267]={["name"]="Mithraless Sterngale"}
 data.Npc[258270]={["name"]="(DNT) Deprave Stalker"}
 data.Npc[258272]={["name"]="Maeleneth Barrowbrother",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13689,7 +13690,7 @@ data.Npc[258316]={["name"]="Farholde Scout"}
 data.Npc[258317]={["name"]="Benjy Wheeler",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258322]={["name"]="Howling Ravager"}
 data.Npc[258326]={["name"]="Peacekeeper Elite"}
-data.Npc[258329]={["name"]="Bloated Grizzly"}
+data.Npc[258329]={["name"]="Bloated Grizzly",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[258331]={["name"]="Young Paletusk",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258335]={["name"]="Arondis"}
 data.Npc[258339]={["name"]="Kelly Tanner"}
@@ -13718,8 +13719,8 @@ data.Npc[258464]={["name"]="Bettana"}
 data.Npc[258465]={["name"]="Hana Stonehoof"}
 data.Npc[258466]={["name"]="Boramu",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[1638]=true},["zoneID"]=1638}
 data.Npc[258491]={["name"]="Kronk",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[258508]={["name"]="Blackmaw Shaman"}
-data.Npc[258516]={["name"]="Blackmaw Druid"}
+data.Npc[258508]={["name"]="Blackmaw Shaman",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[258516]={["name"]="Blackmaw Druid",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[258522]={["name"]="Sootfur",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258546]={["name"]="Heidi Deepforge"}
 data.Npc[258548]={["name"]="Ellie Stonebrow",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[1537]=true},["zoneID"]=1537}
@@ -13738,14 +13739,14 @@ data.Npc[258626]={["name"]="Mog'thar",["minLevel"]=43,["maxLevel"]=43,["spawns"]
 data.Npc[258652]={["name"]="Twilight Thrall",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258657]={["name"]="\"Lucky\" Lazzo Shortshot"}
 data.Npc[258661]={["name"]="Minor Manifestation of Water"}
-data.Npc[258668]={["name"]="Legashi Ritualist"}
+data.Npc[258668]={["name"]="Legashi Ritualist",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[258670]={["name"]="(DNT) Ritual Stalker"}
 data.Npc[258686]={["name"]="Farholde Lookout",["minLevel"]=46,["maxLevel"]=46,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258687]={["name"]="Krol'dok Brute"}
 data.Npc[258697]={["name"]="Farmer Elbrim",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258761]={["name"]="Troll Test"}
 data.Npc[258785]={["name"]="High Priestess Mims",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1]=true,[1537]=true},["zoneID"]=1537}
-data.Npc[258792]={["name"]="Risen Sentry"}
+data.Npc[258792]={["name"]="Risen Sentry",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[258794]={["name"]="Drowned Hexxer"}
 data.Npc[258797]={["name"]="Champion of the Deep"}
 data.Npc[258799]={["name"]="Brinescale Explorer"}
@@ -13769,18 +13770,18 @@ data.Npc[258908]={["name"]="Noruu",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[
 data.Npc[258912]={["name"]="Elaren Stargrove",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[258921]={["name"]="Volunteer Lumberjack"}
 data.Npc[258922]={["name"]="Hungry Crocolisk",["minLevel"]=37,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[258924]={["name"]="Var'Taka"}
+data.Npc[258924]={["name"]="Var'Taka",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[258930]={["name"]="Isaac Chan",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[258934]={["name"]="Reason",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[258935]={["name"]="Curly",["minLevel"]=36,["maxLevel"]=36,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[258963]={["name"]="Hurley",["minLevel"]=36,["maxLevel"]=36,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[258964]={["name"]="Nar'gurk"}
+data.Npc[258964]={["name"]="Nar'gurk",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[258966]={["name"]="Slavecrusher Grox"}
-data.Npc[258968]={["name"]="Overlord Mugg"}
-data.Npc[258972]={["name"]="Twilight Commander Zarmok"}
+data.Npc[258968]={["name"]="Overlord Mugg",["spawns"]={[16842]=true},["zoneID"]=16842}
+data.Npc[258972]={["name"]="Twilight Commander Zarmok",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[258973]={["name"]="[DNT] Kill Credit: Slumbering Druid Communed with"}
 data.Npc[258976]={["name"]="Slumbering Druid"}
-data.Npc[259003]={["name"]="Terry Lawrence",["zoneID"]=1519}
+data.Npc[259003]={["name"]="Terry Lawrence",["minLevel"]=10,["maxLevel"]=10,["zoneID"]=1519}
 data.Npc[259004]={["name"]="Wind Spirit (Ghost Visual Only)"}
 data.Npc[259005]={["name"]="Gustjumper",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[259006]={["name"]="Musical Gustjumper",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13788,7 +13789,7 @@ data.Npc[259011]={["name"]="Ban'aethal Refugee",["minLevel"]=10,["maxLevel"]=10,
 data.Npc[259012]={["name"]="Ealaane Nimbuswalker",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[259013]={["name"]="Resaan Nimbuswalker",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[259021]={["name"]="Zavirax"}
-data.Npc[259023]={["name"]="Veyric Thunderhame",["minLevel"]=37,["maxLevel"]=37,["spawns"]={[45]=true,[1537]=true},["zoneID"]=45}
+data.Npc[259023]={["name"]="Veyric Thunderhame",["minLevel"]=37,["maxLevel"]=37,["spawns"]={[45]=true},["zoneID"]=45}
 data.Npc[259034]={["name"]="[DNT] Kill Credit: Bough cleansed"}
 data.Npc[259046]={["name"]="Freshwater Crocolisk",["minLevel"]=38,["maxLevel"]=39,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259049]={["name"]="Robbie Holmsby",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -13799,14 +13800,14 @@ data.Npc[259054]={["name"]="Wildplains Patriarch",["minLevel"]=38,["maxLevel"]=3
 data.Npc[259055]={["name"]="Wildplains Huntress",["minLevel"]=38,["maxLevel"]=39,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259056]={["name"]="Komuk",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259057]={["name"]="Dunston Willis",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[259058]={["name"]="Windshaper Shaman",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[215]=true,[16593]=true},["zoneID"]=16593}
+data.Npc[259058]={["name"]="Windshaper Shaman",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[215]=true,[16593]=true},["zoneID"]=215}
 data.Npc[259060]={["name"]="High Order Mage",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[259084]={["name"]="Denaaris Stargale",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[259093]={["name"]="Hallin"}
 data.Npc[259094]={["name"]="Riding Gryphon"}
 data.Npc[259096]={["name"]="Cenarion Warden",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[259102]={["name"]="Gurgthock"}
-data.Npc[259118]={["name"]="Muln Earthfury",["minLevel"]=9999,["maxLevel"]=9999,["spawns"]={[215]=true},["zoneID"]=215}
+data.Npc[259118]={["name"]="Muln Earthfury",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[259119]={["name"]="Alaana Stormwalker",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[259158]={["name"]="Fuzzle",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259175]={["name"]="Docile Galestrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -13830,7 +13831,7 @@ data.Npc[259219]={["name"]="Herb Garden"}
 data.Npc[259224]={["name"]="Rock Garden"}
 data.Npc[259232]={["name"]="Slumbering Druid",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[259233]={["name"]="Slumbering Druid",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
-data.Npc[259234]={["name"]="Slumbering Druid",["spawns"]={[493]=true},["zoneID"]=493}
+data.Npc[259234]={["name"]="Slumbering Druid",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[259235]={["name"]="Slumbering Druid",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[259236]={["name"]="Slumbering Druid",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[259250]={["name"]="Alphonse Dumas",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -13838,7 +13839,7 @@ data.Npc[259251]={["name"]="Emerald Dreamer"}
 data.Npc[259252]={["name"]="Zesha Bloodmark"}
 data.Npc[259253]={["name"]="Marcus Tilwell"}
 data.Npc[259254]={["name"]="Lost Horse",["minLevel"]=37,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[259256]={["name"]="Tunk"}
+data.Npc[259256]={["name"]="Tunk",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[259258]={["name"]="Converted Farmer",["minLevel"]=41,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259263]={["name"]="Coyote Prowler",["minLevel"]=36,["maxLevel"]=37,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259266]={["name"]="Fiendish Imp"}
@@ -13878,7 +13879,7 @@ data.Npc[259776]={["name"]="Emerald Dreamer"}
 data.Npc[259782]={["name"]="Trip Vine"}
 data.Npc[259801]={["name"]="Mosh'gra",["minLevel"]=41,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259818]={["name"]="Ivory Galestrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[259842]={["name"]="Unknown",["spawns"]={[14]=true,[130]=true,[1537]=true,[1637]=true,[16593]=true},["zoneID"]=1637}
+data.Npc[259842]={["name"]="Unknown",["minLevel"]=1,["maxLevel"]=30,["spawns"]={[11]=true,[14]=true,[17]=true,[130]=true,[148]=true,[1637]=true,[16593]=true},["zoneID"]=16593}
 data.Npc[259843]={["name"]="Musical Gustjumper",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[259852]={["name"]="Nightmare Fiend"}
 data.Npc[259857]={["name"]="Farholde Sentry"}
@@ -13902,10 +13903,10 @@ data.Npc[259957]={["name"]="Dummy"}
 data.Npc[259961]={["name"]="Wharfmaster Whizzbuzz",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259962]={["name"]="Fimbo Greasemitz",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[259966]={["name"]="Ott"}
-data.Npc[259979]={["name"]="Saltseer Murderer"}
-data.Npc[259981]={["name"]="Saltseer Cultist"}
+data.Npc[259979]={["name"]="Saltseer Murderer",["spawns"]={[16550]=true},["zoneID"]=16550}
+data.Npc[259981]={["name"]="Saltseer Cultist",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[259983]={["name"]="Rinkle"}
-data.Npc[259987]={["name"]="Saltseer Manhunter"}
+data.Npc[259987]={["name"]="Saltseer Manhunter",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[259988]={["name"]="Gorgegut",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260017]={["name"]="Greenhouse"}
 data.Npc[260018]={["name"]="Greenhouse"}
@@ -13914,7 +13915,7 @@ data.Npc[260020]={["name"]="Greenhouse"}
 data.Npc[260021]={["name"]="Greenhouse"}
 data.Npc[260023]={["name"]="Farholde Ambusher",["minLevel"]=38,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260026]={["name"]="Scout Bolain",["minLevel"]=36,["maxLevel"]=36,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[260042]={["name"]="Captain Dreadrise"}
+data.Npc[260042]={["name"]="Captain Dreadrise",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[260045]={["name"]="Sentry Woods",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260046]={["name"]="Sentry Mayberry",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260047]={["name"]="Sentry Albright",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -13946,7 +13947,7 @@ data.Npc[260093]={["name"]="Garen Largo",["minLevel"]=20,["maxLevel"]=20,["spawn
 data.Npc[260096]={["name"]="Brinescale Priestess"}
 data.Npc[260101]={["name"]="Paladin Trainee",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[260102]={["name"]="Bandarion Keep Paladin",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[260105]={["name"]="Seed Hybridizer",["spawns"]={[14]=true},["zoneID"]=14}
+data.Npc[260105]={["name"]="Seed Hybridizer",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[260107]={["name"]="Illusion"}
 data.Npc[260114]={["name"]="Azka Bloodsnout"}
 data.Npc[260117]={["name"]="Liferoot"}
@@ -13971,8 +13972,8 @@ data.Npc[260138]={["name"]="Prisoner"}
 data.Npc[260146]={["name"]="Sully McCleary",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[15]=true},["zoneID"]=15}
 data.Npc[260148]={["name"]="Scourge Reanimator",["minLevel"]=59,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[260150]={["name"]="Abyssal Bubble"}
-data.Npc[260157]={["name"]="Elder Snow Leopard",["minLevel"]=9,["maxLevel"]=10,["spawns"]={{{64.84,58.43},{69.82,52.47},{70.07,53.02},{70.66,50.76},{70.72,52.75},{70.79,51.4},{70.8,53.22},{70.87,52.15},{71.06,53.69},{71.32,52.06},{71.47,53.2},{71.49,54.06},{71.55,62.24},{71.63,61.67},{72.02,54.03},{72.06,54.6},{72.07,61.03},{72.13,57.58},{72.15,52.58},{72.16,58.1},{72.19,53.15},{72.21,57.11},{72.22,58.69},{72.25,59.39},{72.28,55.15},{72.28,61.47},{72.3,60.48},{72.32,59.94},{72.37,61.97},{72.46,56.24},{72.46,62.59},{72.58,55.56},{72.84,54.63},{72.84,57.12},{72.84,60.04},{72.9,60.88},{72.94,56.35},{73.1,50.24},{73.2,55.31},{73.21,61.93},{73.36,53.91},{73.42,49.78},{73.54,53.21},{73.61,54.63},{73.63,51.2},{73.66,62.58},{73.67,60.97},{73.71,52.57},{73.76,51.86},{73.91,53.63},{73.92,55.58},{73.97,50.24},{74.01,55.12},{74.1,50.85},{74.11,52.87},{74.2,52.39},{74.31,49.57},{74.42,61.09},{74.44,55.72},{74.48,54.45},{74.55,50.35},{74.64,52.74},{74.79,53.24},{74.89,62.93},{74.96,61.35},{74.97,59.37},{74.99,53.93},{75,56.24},{75.01,55.44},{75.02,51},{75.07,52.4},{75.11,51.66},{75.44,53.22},{75.44,54.76},{75.46,50.61},{75.5,56.92},{75.54,56.3},{75.54,61.17},{75.58,54.19},{75.74,52.64},{75.74,61.76},{75.77,52.05},{75.84,55.42},{76.03,60.87},{76.05,56.99},{76.12,54.27},{76.16,57.65},{76.16,60},{76.19,62.32},{76.21,54.8},{76.24,61.63},{76.29,56.48},{76.36,59.08},{76.41,55.92},{76.44,58.33},{76.56,60.57},{76.58,61.18},{76.76,55.46},{76.76,59.7},{76.76,61.76},{76.91,57.97},{76.93,56.86},{76.96,58.76},{77.1,56.36},{77.14,57.49},{77.28,60.34},{77.3,55.1},{77.38,62.5},{77.43,59.18},{77.56,55.96},{77.72,61.33},{77.73,54.61},{77.76,57.13},{77.82,59.94},{77.87,60.62},{77.96,58.28},{78.1,61.9},{78.17,59.46},{78.36,58.92},{78.37,59.92},{78.45,56.6},{78.46,53.38},{78.51,60.58},{78.52,54.25},{78.52,57.96},{78.55,56.03},{78.56,57.19},{78.63,54.99},{78.77,55.52},{78.77,59.57},{78.8,58.43},{78.82,61.31},{78.86,52.02},{79,59.01},{79,59.99},{79.01,53.6},{79.1,57.06},{79.18,57.65},{79.31,56.34},{79.32,55.69},{79.36,54.18},{79.37,54.97},{79.5,58.44},{79.67,53.62},{79.75,56.82},{79.79,52.89},{80.01,55.98},{80.05,55.52},{80.28,57.47},{80.56,57.13},{80.64,55.33},{80.67,53.33},{80.88,54.85},{81,57.74},{81.18,55.39},{81.22,57.27},{81.29,55.88},{81.37,54.49},{81.41,56.77},{81.61,53.83},{81.72,55.36},{81.83,57.15},{81.89,56.34},{82.07,55.78},{82.16,53.54}}},["zoneID"]=1}
-data.Npc[260202]={["name"]="Deathless Marrow"}
+data.Npc[260157]={["name"]="Elder Snow Leopard",["minLevel"]=9,["maxLevel"]=10,["spawns"]={{{64.84,58.44},{69.8,52.46},{69.92,53.39},{70.28,52.81},{70.49,53.72},{70.64,51.91},{70.77,54.65},{70.84,53.13},{71.01,62.16},{71.1,52.46},{71.11,53.99},{71.3,61.31},{71.42,53.32},{71.45,62.02},{71.5,54.65},{71.77,55.83},{71.8,52.82},{71.85,54.03},{71.86,61.46},{71.94,60.61},{71.98,55.19},{72.07,62.13},{72.15,57.59},{72.21,58.69},{72.23,59.68},{72.24,53.07},{72.34,53.88},{72.36,56.41},{72.4,61.31},{72.41,54.66},{72.44,60.55},{72.63,55.53},{72.8,60.02},{72.84,53.15},{72.89,54.08},{72.95,61.63},{72.99,52.05},{72.99,60.91},{73.03,54.88},{73.03,56.1},{73.31,50.8},{73.32,53},{73.33,60.27},{73.44,55.51},{73.46,51.92},{73.47,53.82},{73.61,60.97},{73.63,54.75},{73.81,52.74},{73.85,51.21},{73.85,55.85},{73.95,51.99},{74.03,53.5},{74.19,55.31},{74.2,54.46},{74.28,50.73},{74.34,56.05},{74.34,61.09},{74.36,52.67},{74.67,55.16},{74.82,55.84},{74.85,53.38},{74.88,56.75},{74.95,52.47},{74.96,61.37},{75,54.4},{75.22,60.68},{75.27,57.13},{75.28,62.05},{75.3,55.43},{75.3,56.41},{75.37,53.43},{75.47,61.36},{75.58,54.41},{75.59,57.63},{75.76,56.95},{75.77,55.48},{75.8,60.77},{75.81,62.25},{75.88,58.33},{76,59.13},{76,59.96},{76.01,56.2},{76.09,61.59},{76.25,57.66},{76.26,54.79},{76.27,60.8},{76.29,56.84},{76.35,62.32},{76.44,58.73},{76.49,55.78},{76.59,59.72},{76.69,61.61},{76.75,57.47},{76.8,56.81},{76.82,60.66},{76.86,58.11},{77.01,54.92},{77.06,55.71},{77.06,59.62},{77.11,58.92},{77.26,57.4},{77.31,61.44},{77.32,60.34},{77.51,56.41},{77.59,59.43},{77.68,57.86},{77.77,55.03},{77.84,60.98},{77.93,60.07},{77.93,61.63},{77.98,58.58},{78.03,57},{78.05,55.85},{78.09,54.36},{78.32,59.32},{78.38,60.65},{78.49,58.02},{78.54,54.36},{78.57,56.08},{78.6,57.1},{78.61,59.97},{78.65,55.2},{78.79,58.73},{79.03,59.48},{79.06,57.56},{79.07,54.56},{79.13,55.67},{79.28,56.69},{79.3,58.43},{79.52,55.06},{79.58,57.62},{79.82,55.93},{79.98,57.02},{80.07,57.87},{80.29,55.69},{80.35,56.5},{80.5,57.39},{80.56,58.08},{80.64,54.55},{80.71,55.26},{81.01,57.65},{81.24,54.86},{81.26,55.69},{81.34,56.91},{81.54,54.08},{81.73,55.49},{81.8,57.15},{81.99,53.54}}},["zoneID"]=1}
+data.Npc[260202]={["name"]="Deathless Marrow",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[260205]={["name"]="Deathless Watcher"}
 data.Npc[260211]={["name"]="Scoutmaster Vargas",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260213]={["name"]="Deathless Guardian"}
@@ -13991,15 +13992,15 @@ data.Npc[260274]={["name"]="Min'loth the Serpent"}
 data.Npc[260300]={["name"]="Campfire Marker"}
 data.Npc[260322]={["name"]="Saltspine"}
 data.Npc[260325]={["name"]="Shadetooth",["spawns"]={[16732]=true},["zoneID"]=16732}
-data.Npc[260326]={["name"]="Relic Guardian"}
+data.Npc[260326]={["name"]="Relic Guardian",["spawns"]={[16732]=true},["zoneID"]=16732}
 data.Npc[260343]={["name"]="Maka",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[260353]={["name"]="Saltseer Coroner"}
+data.Npc[260353]={["name"]="Saltseer Coroner",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[260354]={["name"]="(DNT) Saltseer Cultist Stalker"}
 data.Npc[260359]={["name"]="Sadi",["minLevel"]=41,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260373]={["name"]="Credit"}
 data.Npc[260374]={["name"]="Credit"}
 data.Npc[260383]={["name"]="Sergeant Ulka",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[15]=true},["zoneID"]=15}
-data.Npc[260386]={["name"]="Commander Folkar"}
+data.Npc[260386]={["name"]="Commander Folkar",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[260390]={["name"]="Captain Bentcoin",["minLevel"]=43,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260391]={["name"]="Captain Haynes",["minLevel"]=43,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260396]={["name"]="Whispering Horror",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[85]=true},["zoneID"]=85}
@@ -14027,7 +14028,7 @@ data.Npc[260478]={["name"]="(DNT) Saltseer Pyromancer Stalker"}
 data.Npc[260481]={["name"]="Om'kug",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[46]=true},["zoneID"]=46}
 data.Npc[260487]={["name"]="Gritta Chumwater",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260494]={["name"]="Farholde Sentry",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[260525]={["name"]="Tallow Sparksocket",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
+data.Npc[260525]={["name"]="Tallow Sparksocket",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[10]=true,[12]=true,[16591]=true},["zoneID"]=16591}
 data.Npc[260540]={["name"]="Jasper Geartoggle",["minLevel"]=39,["maxLevel"]=39,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260543]={["name"]="Mizzy",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260558]={["name"]="Krix",["minLevel"]=43,["maxLevel"]=43,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -14055,11 +14056,11 @@ data.Npc[260798]={["name"]="Young Crocolisk"}
 data.Npc[260799]={["name"]="Young Riptooth"}
 data.Npc[260800]={["name"]="Thicket Lurker",["spawns"]={[16732]=true},["zoneID"]=16732}
 data.Npc[260801]={["name"]="Thicket Hunter",["spawns"]={[16732]=true},["zoneID"]=16732}
-data.Npc[260802]={["name"]="Thicket Matriarch"}
+data.Npc[260802]={["name"]="Thicket Matriarch",["spawns"]={[16732]=true},["zoneID"]=16732}
 data.Npc[260803]={["name"]="Highland Spider",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[260804]={["name"]="Highland Lurker",["minLevel"]=28,["maxLevel"]=29,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[260807]={["name"]="Highland Creeper"}
-data.Npc[260808]={["name"]="Highland Horror",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[11]=true},["zoneID"]=11}
+data.Npc[260808]={["name"]="Highland Horror",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[11]=true,[16732]=true},["zoneID"]=16732}
 data.Npc[260809]={["name"]="Highland Tortoise",["minLevel"]=26,["maxLevel"]=26,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[260810]={["name"]="Highland Snapper"}
 data.Npc[260818]={["name"]="Frezzlie Popwhiz",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[616]=true},["zoneID"]=616}
@@ -14087,6 +14088,7 @@ data.Npc[260993]={["name"]="Crag'rog",["minLevel"]=42,["maxLevel"]=42,["spawns"]
 data.Npc[260995]={["name"]="Ogre Miner",["minLevel"]=42,["maxLevel"]=43,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[260996]={["name"]="Twilight Subjugator",["minLevel"]=41,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[261023]={["name"]="Bonzo \"The Brain\" Greasepit"}
+data.Npc[261025]={["name"]="Invisible Stalker",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[261026]={["name"]="Ka'ya Speartusk"}
 data.Npc[261027]={["name"]="Liu the Lookout"}
 data.Npc[261028]={["name"]="Cadrya Balen"}
@@ -14178,7 +14180,7 @@ data.Npc[261992]={["name"]="Injured Soldier",["minLevel"]=60,["maxLevel"]=60,["s
 data.Npc[261993]={["name"]="King Op"}
 data.Npc[261998]={["name"]="Cenarion Hold Berserker",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1377]=true},["zoneID"]=1377}
 data.Npc[262000]={["name"]="Pterrordax"}
-data.Npc[262006]={["name"]="Twilight Ritual Circle",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262006]={["name"]="Twilight Ritual Circle",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16591]=true}}
 data.Npc[262016]={["name"]="Fallen Adventurer",["minLevel"]=49,["maxLevel"]=49,["spawns"]={[28]=true},["zoneID"]=28}
 data.Npc[262024]={["name"]="Kirala Fairgrass",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[28]=true},["zoneID"]=28}
 data.Npc[262027]={["name"]="Tar Beast"}
@@ -14225,7 +14227,7 @@ data.Npc[262388]={["name"]="Juo",["minLevel"]=49,["maxLevel"]=49,["spawns"]={[47
 data.Npc[262397]={["name"]="Brinescale Skirmisher",["minLevel"]=36,["maxLevel"]=38,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[262399]={["name"]="Gelinda Coppergleam",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[262420]={["name"]="Redridge Prisoner"}
-data.Npc[262465]={["name"]="Daewyn Songblade"}
+data.Npc[262465]={["name"]="Daewyn Songblade",["spawns"]={[16732]=true},["zoneID"]=16732}
 data.Npc[262469]={["name"]="Tuu'li",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[406]=true},["zoneID"]=406}
 data.Npc[262471]={["name"]="Xaphod Bizznox",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[406]=true},["zoneID"]=406}
 data.Npc[262472]={["name"]="Cinderscale Flamecaller"}
@@ -14233,14 +14235,14 @@ data.Npc[262473]={["name"]="Cinderscale Whelp",["minLevel"]=39,["maxLevel"]=40,[
 data.Npc[262477]={["name"]="Cinderscale Warrior",["minLevel"]=41,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[262492]={["name"]="Rimblat Earthshatter",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[262502]={["name"]="Brix Xizzix",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[215]=true},["zoneID"]=215}
-data.Npc[262504]={["name"]="Earthen Ring Shaman",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[215]=true,[405]=true,[406]=true},["zoneID"]=215}
+data.Npc[262504]={["name"]="Earthen Ring Shaman",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[215]=true,[405]=true},["zoneID"]=215}
 data.Npc[262520]={["name"]="Pack Kodo"}
 data.Npc[262523]={["name"]="Galestrider",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[262539]={["name"]="Forlorn Ghost"}
 data.Npc[262558]={["name"]="Palah Thunderhoof",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[262560]={["name"]="Hana Lighthoof",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[262585]={["name"]="Enraged Ghost"}
-data.Npc[262681]={["name"]="Ardin Grassman"}
+data.Npc[262681]={["name"]="Ardin Grassman",["spawns"]={[16732]=true},["zoneID"]=16732}
 data.Npc[262682]={["name"]="Creeping Sludge"}
 data.Npc[262684]={["name"]="Seeping Slime"}
 data.Npc[262685]={["name"]="Ravasaur Trapper"}
@@ -14254,20 +14256,20 @@ data.Npc[262696]={["name"]="Ravasaur Juvenile"}
 data.Npc[262697]={["name"]="Ravasaur Trapper"}
 data.Npc[262713]={["name"]="Orcish Tradeskill Signpost"}
 data.Npc[262716]={["name"]="Kroog"}
-data.Npc[262718]={["name"]="Alchemy"}
+data.Npc[262718]={["name"]="Alchemy",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[262720]={["name"]="Blacksmithing"}
 data.Npc[262721]={["name"]="Cooking"}
-data.Npc[262722]={["name"]="Enchanting"}
+data.Npc[262722]={["name"]="Enchanting",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[262723]={["name"]="Engineering"}
-data.Npc[262724]={["name"]="Leatherworking"}
-data.Npc[262725]={["name"]="Tailoring"}
-data.Npc[262727]={["name"]="Dwarven Tradeskill Signpost"}
-data.Npc[262728]={["name"]="Alchemy"}
-data.Npc[262729]={["name"]="Blacksmithing"}
+data.Npc[262724]={["name"]="Leatherworking",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262725]={["name"]="Tailoring",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262727]={["name"]="Dwarven Tradeskill Signpost",["spawns"]={[139]=true},["zoneID"]=139}
+data.Npc[262728]={["name"]="Alchemy",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262729]={["name"]="Blacksmithing",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[262730]={["name"]="Cooking"}
-data.Npc[262731]={["name"]="Enchanting"}
-data.Npc[262732]={["name"]="Engineering"}
-data.Npc[262733]={["name"]="Leatherworking"}
+data.Npc[262731]={["name"]="Enchanting",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262732]={["name"]="Engineering",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[262733]={["name"]="Leatherworking",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[262734]={["name"]="Tailoring"}
 data.Npc[262838]={["name"]="Magram Marauder",["minLevel"]=41,["maxLevel"]=43,["spawns"]={[16651]=true},["zoneID"]=16651}
 data.Npc[262986]={["name"]="Rusty Wolf Pup"}
@@ -14282,7 +14284,7 @@ data.Npc[263113]={["name"]="Myriaal Mistwake",["minLevel"]=10,["maxLevel"]=10,["
 data.Npc[263120]={["name"]="Gray Dawnbright",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[263141]={["name"]="Scaldaron",["minLevel"]=43,["maxLevel"]=43,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[263190]={["name"]="Tan'jani",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[263196]={["name"]="Profane Necromancer"}
+data.Npc[263196]={["name"]="Profane Necromancer",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[263225]={["name"]="[DNT] Kill Credit: Freshwater Crocolisk"}
 data.Npc[263229]={["name"]="Drowned Spirit"}
 data.Npc[263230]={["name"]="Dorb",["minLevel"]=41,["maxLevel"]=41,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -14300,7 +14302,7 @@ data.Npc[263380]={["name"]="Ghostmaw",["minLevel"]=42,["maxLevel"]=42,["spawns"]
 data.Npc[263384]={["name"]="Mister Graphed",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[263389]={["name"]="Enraged Apparition",["spawns"]={[16919]=true},["zoneID"]=16919}
 data.Npc[263390]={["name"]="Tormented Soul",["spawns"]={[16919]=true},["zoneID"]=16919}
-data.Npc[263394]={["name"]="Bethra'zel",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
+data.Npc[263394]={["name"]="Bethra'zel the Feeble",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[263396]={["name"]="Dark Iron Looter"}
 data.Npc[263397]={["name"]="Dark Iron Engineer"}
 data.Npc[263398]={["name"]="Camp Tent"}
@@ -14326,7 +14328,7 @@ data.Npc[263491]={["name"]="[DNT] Kill Credit: Shen'dralas wildlife slain with t
 data.Npc[263493]={["name"]="Ghostly Beast",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[263558]={["name"]="By'zaali"}
 data.Npc[263559]={["name"]="Child of By'zaali"}
-data.Npc[263569]={["name"]="Bryanna Embreeze",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[15]=true,[17]=true},["zoneID"]=17}
+data.Npc[263569]={["name"]="Bryanna Embreeze",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[263570]={["name"]="Creeg Bothunk",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[263611]={["name"]="Diseased Soldier",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[263613]={["name"]="Brother Lowley",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[16591]=true},["zoneID"]=16591}
@@ -14352,23 +14354,23 @@ data.Npc[263852]={["name"]="High Order Mage"}
 data.Npc[263854]={["name"]="Translocation"}
 data.Npc[263860]={["name"]="Altar of the Wind Spirit"}
 data.Npc[263886]={["name"]="Primeval Elemental"}
-data.Npc[263899]={["name"]="Undying Offering"}
+data.Npc[263899]={["name"]="Undying Offering",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[263911]={["name"]="Dummy Quest Kill Credit"}
 data.Npc[263918]={["name"]="Thalanaar Hippogryph"}
 data.Npc[263919]={["name"]="Searshrike Wormwing"}
 data.Npc[263922]={["name"]="[DNT] Kill Credit: Bones thrown into the Sime Pit"}
 data.Npc[263930]={["name"]="Peacekeeper",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[263935]={["name"]="Old Rusthowl",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
+data.Npc[263935]={["name"]="Old Rusthowl",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[263980]={["name"]="Seaforium Blasting Powder"}
 data.Npc[263981]={["name"]="Bloodhound Runt"}
 data.Npc[264041]={["name"]="Burning Bunny"}
 data.Npc[264072]={["name"]="Yorn Grimtotem",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[264074]={["name"]="Mazu'kon",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[264078]={["name"]="Sutara Plainstalker",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[215]=true},["zoneID"]=215}
-data.Npc[264079]={["name"]="Gloomrise Hatchling",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[215]=true,[406]=true},["zoneID"]=215}
-data.Npc[264081]={["name"]="Gloomrise Spinner",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[215]=true,[405]=true,[406]=true},["zoneID"]=215}
+data.Npc[264079]={["name"]="Gloomrise Hatchling",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[215]=true},["zoneID"]=215}
+data.Npc[264081]={["name"]="Gloomrise Spinner",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[215]=true,[405]=true},["zoneID"]=215}
 data.Npc[264082]={["name"]="Broodmother Valraxx",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[215]=true},["zoneID"]=215}
-data.Npc[264083]={["name"]="Gloomrise Soldier",["minLevel"]=28,["maxLevel"]=29,["spawns"]={[215]=true,[405]=true,[406]=true},["zoneID"]=215}
+data.Npc[264083]={["name"]="Gloomrise Soldier",["minLevel"]=28,["maxLevel"]=29,["spawns"]={[215]=true,[405]=true},["zoneID"]=215}
 data.Npc[264089]={["name"]="Eluneth",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[264096]={["name"]="Gnawed Corpse",["minLevel"]=28,["maxLevel"]=29,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[264139]={["name"]="Stalker"}
@@ -14409,19 +14411,19 @@ data.Npc[264709]={["name"]="[DNT] Kill Credit:"}
 data.Npc[264712]={["name"]="High Priestess Lorthuna"}
 data.Npc[264713]={["name"]="Commander Haalien"}
 data.Npc[264715]={["name"]="Wisp"}
-data.Npc[264770]={["name"]="Mason Connery"}
+data.Npc[264770]={["name"]="Mason Connery",["spawns"]={[16550]=true},["zoneID"]=16550}
 data.Npc[264773]={["name"]="Bossman Toof"}
 data.Npc[264795]={["name"]="Marn Euhorn",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[264797]={["name"]="Aisarra Nightmeadow",["minLevel"]=63,["maxLevel"]=63,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[264839]={["name"]="[DNT] Kill Credit: Armor slot selected for study"}
 data.Npc[264845]={["name"]="Mason Connery"}
-data.Npc[264850]={["name"]="Unknown",["spawns"]={[11]=true,[33]=true,[85]=true,[361]=true,[1497]=true},["zoneID"]=85}
+data.Npc[264850]={["name"]="Unknown",["minLevel"]=20,["maxLevel"]=38,["spawns"]={[10]=true,[11]=true,[85]=true,[267]=true,[331]=true,[1519]=true},["zoneID"]=11}
 data.Npc[264861]={["name"]="KC Creature"}
 data.Npc[264867]={["name"]="Ghansurok",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[264881]={["name"]="[DNT] Kill Credit"}
 data.Npc[264936]={["name"]="Earthseer Farsen",["minLevel"]=13,["maxLevel"]=13,["spawns"]={{{64.87,58.47}}},["zoneID"]=1}
-data.Npc[264937]={["name"]="Farsen's Totem",["minLevel"]=10,["maxLevel"]=10,["spawns"]={{{64.32,58.6},{64.69,59.44},{64.81,58.43},{65.12,59.14},{65.27,58.33},{65.47,57.28},{65.52,59.69}}},["zoneID"]=1}
-data.Npc[264943]={["name"]="Afadra Dunwall",["minLevel"]=13,["maxLevel"]=13,["spawns"]={{{34.58,51.65}}},["zoneID"]=1}
+data.Npc[264937]={["name"]="Farsen's Totem",["minLevel"]=10,["maxLevel"]=10,["spawns"]={{{64.35,58.48},{64.67,59.48},{64.83,58.46},{65.11,59.14},{65.27,58.33},{65.48,57.26},{65.68,59.58}}},["zoneID"]=1}
+data.Npc[264943]={["name"]="Afadra Dunwall",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[265002]={["name"]="Ghostly Attendant",["spawns"]={[16919]=true},["zoneID"]=16919}
 data.Npc[265003]={["name"]="Thom Filch",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[265026]={["name"]="Murkborn Elemental",["minLevel"]=59,["maxLevel"]=59,["spawns"]={[616]=true},["zoneID"]=616}
@@ -14446,7 +14448,7 @@ data.Npc[265577]={["name"]="Zippie Fizzbolt",["minLevel"]=58,["maxLevel"]=58,["s
 data.Npc[265586]={["name"]="Thylaen",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[265653]={["name"]="Ochre Skeletal Warhorse",["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[265654]={["name"]="Faladriaal Featherfall",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[265675]={["name"]="High Order Mage",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[36]=true,[130]=true,[267]=true,[1519]=true,[16593]=true},["zoneID"]=36}
+data.Npc[265675]={["name"]="High Order Mage",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[36]=true,[1519]=true,[16593]=true},["zoneID"]=36}
 data.Npc[265682]={["name"]="Stalker"}
 data.Npc[265684]={["name"]="Darkspear Islands Battlemaster"}
 data.Npc[265696]={["name"]="Knight Jaston Valarias",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
@@ -14471,7 +14473,7 @@ data.Npc[265809]={["name"]="Brakk",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[
 data.Npc[265810]={["name"]="Kaga Wildhoof",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[265811]={["name"]="Lyreena Duskblade",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[265812]={["name"]="Eleanor Shackleton",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[265813]={["name"]="Eric Brighthammer",["minLevel"]=12,["maxLevel"]=12,["spawns"]={{{46.65,53.88}}},["zoneID"]=1}
+data.Npc[265813]={["name"]="Eric Brighthammer",["minLevel"]=12,["maxLevel"]=12,["spawns"]={{{46.7,53.94}}},["zoneID"]=1}
 data.Npc[265841]={["name"]="An'zalam the Keeper"}
 data.Npc[265862]={["name"]="Enho Runehoof",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[265866]={["name"]="Trigg Ironhand",["minLevel"]=56,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
@@ -14488,7 +14490,7 @@ data.Npc[265987]={["name"]="Spell Resistant Dummy"}
 data.Npc[265988]={["name"]="[DNT] Kill Credit: Escaped Sheep"}
 data.Npc[266014]={["name"]="[DNT] Kill Credit: Escaped Sheep"}
 data.Npc[266016]={["name"]="[DNT] Kill Credit: Escaped Sheep"}
-data.Npc[266025]={["name"]="Unknown",["spawns"]={[85]=true,[1497]=true,[1537]=true},["zoneID"]=1497}
+data.Npc[266025]={["name"]="Unknown",["minLevel"]=7,["maxLevel"]=21,["spawns"]={[1497]=true,[16593]=true},["zoneID"]=16593}
 data.Npc[266216]={["name"]="Lord Tomas",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[266310]={["name"]="Falric Fellhollow"}
 data.Npc[266345]={["name"]="Spider"}
@@ -14500,7 +14502,7 @@ data.Npc[266508]={["name"]="Sergeant Danneth",["minLevel"]=52,["maxLevel"]=52,["
 data.Npc[266513]={["name"]="[DNT] Kill Credit: Warlock Bones Thrown on Slime Altar"}
 data.Npc[266524]={["name"]="Lieutenant Connar",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[4]=true},["zoneID"]=4}
 data.Npc[266593]={["name"]="Sergeant Danneth",["minLevel"]=52,["maxLevel"]=52,["spawns"]={[4]=true},["zoneID"]=4}
-data.Npc[266735]={["name"]="Unknown",["spawns"]={[14]=true,[17]=true,[33]=true,[36]=true,[45]=true,[85]=true,[130]=true,[406]=true,[1497]=true,[1637]=true,[16591]=true},["zoneID"]=85}
+data.Npc[266735]={["name"]="Unknown",["minLevel"]=1,["maxLevel"]=30,["spawns"]={[14]=true,[17]=true,[33]=true,[85]=true,[130]=true,[1497]=true,[1637]=true},["zoneID"]=85}
 data.Npc[266802]={["name"]="Thark Gorax",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[266803]={["name"]="Quintus Wainworth",["minLevel"]=54,["maxLevel"]=54,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[266847]={["name"]="Anastasia Miller",["minLevel"]=36,["maxLevel"]=36,["spawns"]={[45]=true},["zoneID"]=45}
@@ -14529,7 +14531,7 @@ data.Npc[267000]={["name"]="Paige",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[
 data.Npc[267001]={["name"]="Cody",["minLevel"]=26,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[267002]={["name"]="Luna",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[267004]={["name"]="Dock Worker (Bag)"}
-data.Npc[267006]={["name"]="Dark Neophyte",["minLevel"]=11,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
+data.Npc[267006]={["name"]="Dark Neophyte",["minLevel"]=11,["maxLevel"]=12,["spawns"]={[85]=true,[1497]=true},["zoneID"]=85}
 data.Npc[267007]={["name"]="Stormwind Harbor Guard",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[267008]={["name"]="Leonid Barthalomew the Revered",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[267009]={["name"]="Hadric Harlson",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[85]=true},["zoneID"]=85}
@@ -14552,7 +14554,7 @@ data.Npc[267214]={["name"]="Va'xug Firefure",["minLevel"]=28,["maxLevel"]=28,["s
 data.Npc[267216]={["name"]="White Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[267226]={["name"]="Grey Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[267227]={["name"]="Brown Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[215]=true},["zoneID"]=215}
-data.Npc[267279]={["name"]="Cadoc Winterheart",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{29.41,70.09}}},["zoneID"]=1}
+data.Npc[267279]={["name"]="Cadoc Winterheart",["minLevel"]=5,["maxLevel"]=5,["spawns"]={{{29.4,70.08}}},["zoneID"]=1}
 data.Npc[267287]={["name"]="Sylassa Moonglow",["minLevel"]=8,["maxLevel"]=8,["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[267291]={["name"]="Emerald Riding Raptor",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[14]=true},["zoneID"]=14}
 data.Npc[267297]={["name"]="Turquoise Riding Raptor",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[14]=true},["zoneID"]=14}
@@ -14594,28 +14596,28 @@ data.Npc[267364]={["name"]="Brown Skeletal Horse",["minLevel"]=1,["maxLevel"]=1,
 data.Npc[267439]={["name"]="Doomguard Xarkul",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[267462]={["name"]="[DNT] Kill Credit"}
 data.Npc[267473]={["name"]="Brown Ram",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{64.07,50.24}}},["zoneID"]=1}
-data.Npc[267474]={["name"]="White Ram",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{64.27,50.22}}},["zoneID"]=1}
+data.Npc[267474]={["name"]="White Ram",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{64.26,50.21}}},["zoneID"]=1}
 data.Npc[267475]={["name"]="Gray Ram",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{63.96,50.45}}},["zoneID"]=1}
 data.Npc[267525]={["name"]="Wizzik Dustfizz",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[440]=true},["zoneID"]=440}
 data.Npc[267599]={["name"]="Energizing Vortex"}
 data.Npc[267674]={["name"]="Brown Horse",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[267677]={["name"]="Chestnut Mare",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[267678]={["name"]="Pinto",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[12]=true},["zoneID"]=12}
-data.Npc[267683]={["name"]="Red Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.17,48.2}}},["zoneID"]=1}
-data.Npc[267684]={["name"]="Green Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.12,48.16}}},["zoneID"]=1}
-data.Npc[267687]={["name"]="Blue Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.09,48.12}}},["zoneID"]=1}
-data.Npc[267688]={["name"]="Unpainted Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.08,48.08}}},["zoneID"]=1}
+data.Npc[267683]={["name"]="Red Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.16,48.18}}},["zoneID"]=1}
+data.Npc[267684]={["name"]="Green Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.12,48.15}}},["zoneID"]=1}
+data.Npc[267687]={["name"]="Blue Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.1,48.12}}},["zoneID"]=1}
+data.Npc[267688]={["name"]="Unpainted Mechanostrider",["minLevel"]=1,["maxLevel"]=1,["spawns"]={{{49.08,48.07}}},["zoneID"]=1}
 data.Npc[267745]={["name"]="PTR Fishing Tournament Vendor"}
 data.Npc[267806]={["name"]="\"Flipfin\"",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[33]=true},["zoneID"]=33}
-data.Npc[267842]={["name"]="Bitter Baitling"}
+data.Npc[267842]={["name"]="Unknown"}
 data.Npc[267852]={["name"]="Min'loth the Serpent"}
 data.Npc[267876]={["name"]="Aana"}
 data.Npc[267917]={["name"]="Stalker"}
 data.Npc[267936]={["name"]="Refugee Child",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[267963]={["name"]="Quadcopter",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[440]=true},["zoneID"]=440}
 data.Npc[268044]={["name"]="Loren Ravenlock",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[268047]={["name"]="Theramore Emissary",["spawns"]={[1657]=true},["zoneID"]=1657}
-data.Npc[268048]={["name"]="Darkspear Emissary"}
+data.Npc[268047]={["name"]="Theramore Emissary",["minLevel"]=22,["maxLevel"]=23,["spawns"]={[1519]=true,[1537]=true,[1657]=true},["zoneID"]=1519}
+data.Npc[268048]={["name"]="Darkspear Emissary",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[1497]=true,[1637]=true,[1638]=true},["zoneID"]=1497}
 data.Npc[268079]={["name"]="Dummy Beast"}
 data.Npc[268080]={["name"]="Dummy Demon"}
 data.Npc[268081]={["name"]="Dummy Dragonkin"}
@@ -14627,7 +14629,7 @@ data.Npc[268120]={["name"]="Mourning's Rest Spirit"}
 data.Npc[268153]={["name"]="Seagull"}
 data.Npc[268168]={["name"]="Lisbael Highfeather",["minLevel"]=57,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[268220]={["name"]="DNT Sunderbark kill credit"}
-data.Npc[268231]={["name"]="Ta'shkal"}
+data.Npc[268231]={["name"]="Ta'shkal",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[268238]={["name"]="Nordun Steadysight",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[268257]={["name"]="Dummy Mechanical"}
 data.Npc[268300]={["name"]="Mindless Gorger"}
@@ -14641,7 +14643,7 @@ data.Npc[268374]={["name"]="Unstable Crystal"}
 data.Npc[268389]={["name"]="Arcane Wraith"}
 data.Npc[268401]={["name"]="Onyxia Prime"}
 data.Npc[268420]={["name"]="Skittering Spider"}
-data.Npc[268423]={["name"]="Zalfan Moonshadow"}
+data.Npc[268423]={["name"]="Zalfan Moonshadow",["spawns"]={[16842]=true},["zoneID"]=16842}
 data.Npc[268425]={["name"]="Ranath Nightstride",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[268433]={["name"]="Nub"}
 data.Npc[268439]={["name"]="Saltseer Porter"}
@@ -14669,7 +14671,7 @@ data.Npc[268592]={["name"]="Olariaan Swiftburn",["minLevel"]=12,["maxLevel"]=12,
 data.Npc[268602]={["name"]="Skypriest Faladiel",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[268605]={["name"]="Kuramaa",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[268606]={["name"]="Thera Duskwhisper",["minLevel"]=63,["maxLevel"]=63,["spawns"]={[618]=true},["zoneID"]=618}
-data.Npc[268614]={["name"]="Ghost of Olgra",["spawns"]={[17]=true},["zoneID"]=17}
+data.Npc[268614]={["name"]="Ghost of Olgra",["minLevel"]=16,["maxLevel"]=16,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[268622]={["name"]="Encroaching Soldier",["minLevel"]=22,["maxLevel"]=23,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[268623]={["name"]="Outraged Pillager",["minLevel"]=23,["maxLevel"]=23,["spawns"]={[17]=true},["zoneID"]=17}
 data.Npc[268624]={["name"]="Razormane Raider",["minLevel"]=16,["maxLevel"]=19,["spawns"]={[17]=true},["zoneID"]=17}
@@ -14685,10 +14687,10 @@ data.Npc[268690]={["name"]="Electrified Vortex"}
 data.Npc[268700]={["name"]="Tycho",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[268701]={["name"]="Thatog",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[268705]={["name"]="Aka'rai",["minLevel"]=34,["maxLevel"]=34,["spawns"]={[405]=true},["zoneID"]=405}
-data.Npc[268707]={["name"]="Unknown",["spawns"]={[14]=true,[85]=true,[267]=true,[1497]=true,[1637]=true,[16591]=true},["zoneID"]=14}
+data.Npc[268707]={["name"]="Unknown",["minLevel"]=1,["maxLevel"]=20,["spawns"]={[14]=true,[85]=true,[130]=true,[1497]=true},["zoneID"]=85}
 data.Npc[268731]={["name"]="Jacko Boie"}
-data.Npc[268743]={["name"]="Rexxie Copperclutch"}
-data.Npc[268744]={["name"]="Unknown",["spawns"]={[11]=true,[33]=true,[36]=true,[406]=true},["zoneID"]=406}
+data.Npc[268743]={["name"]="Rexxie Copperclutch",["spawns"]={[16544]=true},["zoneID"]=16544}
+data.Npc[268744]={["name"]="Unknown",["minLevel"]=20,["maxLevel"]=28,["spawns"]={[11]=true,[17]=true,[33]=true,[36]=true,[40]=true,[85]=true,[130]=true,[148]=true,[267]=true,[400]=true,[406]=true,[1497]=true},["zoneID"]=17}
 data.Npc[268745]={["name"]="Mayhoa Skyhoof",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[268761]={["name"]="Randal",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[268762]={["name"]="Brazier of Offering",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -14697,13 +14699,13 @@ data.Npc[268765]={["name"]="Lava Spout Totem",["minLevel"]=10,["maxLevel"]=10,["
 data.Npc[268787]={["name"]="Savage Felhound"}
 data.Npc[268825]={["name"]="(DNT) Water Geyser Stalker Stalker"}
 data.Npc[268831]={["name"]="Plains Prowler",["minLevel"]=39,["maxLevel"]=40,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[268834]={["name"]="Bloodstarved Frenzy"}
-data.Npc[268840]={["name"]="Spectral Bear Cub"}
-data.Npc[268864]={["name"]="Legashi Plaguebringer"}
-data.Npc[268865]={["name"]="Festering Swarmer"}
+data.Npc[268834]={["name"]="Bloodstarved Frenzy",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[268840]={["name"]="Unknown",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[36]=true,[85]=true,[1497]=true,[1519]=true,[1638]=true},["zoneID"]=1519}
+data.Npc[268864]={["name"]="Legashi Plaguebringer",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[268865]={["name"]="Festering Swarmer",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[268878]={["name"]="Flesh Maggot"}
 data.Npc[268900]={["name"]="Dron"}
-data.Npc[268907]={["name"]="Bock",["spawns"]={[618]=true},["zoneID"]=618}
+data.Npc[268907]={["name"]="Bock",["minLevel"]=61,["maxLevel"]=62,["spawns"]={[618]=true},["zoneID"]=618}
 data.Npc[268915]={["name"]="Meat"}
 data.Npc[268924]={["name"]="Pretty Flower"}
 data.Npc[268925]={["name"]="Night Elf Courier",["minLevel"]=15,["maxLevel"]=15,["spawns"]={[406]=true},["zoneID"]=406}
@@ -14715,8 +14717,8 @@ data.Npc[269057]={["name"]="Mirrorscale",["minLevel"]=48,["maxLevel"]=48,["spawn
 data.Npc[269068]={["name"]="Eylah Sunhorn",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1638]=true},["zoneID"]=1638}
 data.Npc[269075]={["name"]="Snow Leopard Prowler",["minLevel"]=6,["maxLevel"]=6,["spawns"]={{{27.37,62.86}}},["zoneID"]=1}
 data.Npc[269077]={["name"]="Reuse"}
-data.Npc[269104]={["name"]="Moontouched Wanderer"}
-data.Npc[269111]={["name"]="Gortek the Apprentice"}
+data.Npc[269104]={["name"]="Moontouched Wanderer",["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[269111]={["name"]="Gortek the Apprentice",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[269127]={["name"]="Image of Archmage Modera",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[130]=true},["zoneID"]=130}
 data.Npc[269133]={["name"]="Skeleton"}
 data.Npc[269134]={["name"]="Kirin Tor Necromancer"}
@@ -14724,7 +14726,7 @@ data.Npc[269138]={["name"]="White Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["s
 data.Npc[269139]={["name"]="Grey Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[406]=true},["zoneID"]=406}
 data.Npc[269140]={["name"]="Brown Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[406]=true},["zoneID"]=406}
 data.Npc[269141]={["name"]="Lavender Riding Kodo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[406]=true},["zoneID"]=406}
-data.Npc[269151]={["name"]="Sabella No-Eyes"}
+data.Npc[269151]={["name"]="Sabella No-Eyes",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[269152]={["name"]="Tylana Clawhoof",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[406]=true},["zoneID"]=406}
 data.Npc[269153]={["name"]="Mountaineer Ylva",["minLevel"]=10,["maxLevel"]=17,["spawns"]={[38]=true},["zoneID"]=38}
 data.Npc[269166]={["name"]="Gemmil",["minLevel"]=9,["maxLevel"]=9,["spawns"]={[33]=true},["zoneID"]=33}
@@ -14735,7 +14737,7 @@ data.Npc[269213]={["name"]="Hailspite",["minLevel"]=60,["maxLevel"]=60,["spawns"
 data.Npc[269230]={["name"]="Kur'gok"}
 data.Npc[269232]={["name"]="Spread Incense"}
 data.Npc[269234]={["name"]="Ettina Humblerange"}
-data.Npc[269254]={["name"]="Famished Blackworg",["minLevel"]=45,["maxLevel"]=47,["spawns"]={[46]=true,[51]=true},["zoneID"]=51}
+data.Npc[269254]={["name"]="Famished Blackworg",["minLevel"]=45,["maxLevel"]=47,["spawns"]={[51]=true},["zoneID"]=51}
 data.Npc[269255]={["name"]="[DNT] Kill Credit: Spread Incense"}
 data.Npc[269270]={["name"]="[DNT] Kill Credit: Bundle of Herbs"}
 data.Npc[269271]={["name"]="[DNT] Kill Credit: Bundle of Dried Cedar Twigs"}
@@ -14809,7 +14811,7 @@ data.Npc[270422]={["name"]="Sentinel Owl"}
 data.Npc[270424]={["name"]="Credit"}
 data.Npc[270426]={["name"]="Credit"}
 data.Npc[270438]={["name"]="Deathstalker Masoj",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[267]=true},["zoneID"]=267}
-data.Npc[270451]={["name"]="Executor Asharell",["spawns"]={[46]=true},["zoneID"]=46}
+data.Npc[270451]={["name"]="Executor Asharell",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[46]=true},["zoneID"]=46}
 data.Npc[270459]={["name"]="Alfina Nightgaze",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[270513]={["name"]="Spellweaver Thaldris",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[270532]={["name"]="Redridge Prisoner"}
@@ -14820,9 +14822,9 @@ data.Npc[270545]={["name"]="Kenneth \"Kirby\" Millstead",["minLevel"]=49,["maxLe
 data.Npc[270570]={["name"]="Justine Kai",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[270571]={["name"]="Donald Armstrong",["minLevel"]=53,["maxLevel"]=53,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[270572]={["name"]="Emily",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[270573]={["name"]="Credit"}
-data.Npc[270574]={["name"]="Credit"}
-data.Npc[270575]={["name"]="Credit"}
+data.Npc[270573]={["name"]="Credit",["spawns"]={[36]=true},["zoneID"]=36}
+data.Npc[270574]={["name"]="Credit",["spawns"]={[267]=true},["zoneID"]=267}
+data.Npc[270575]={["name"]="Credit",["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[270581]={["name"]="Fyrenz Vishonar",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[270582]={["name"]="Mon'ye",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[270589]={["name"]="Nightveiled Rotheap",["minLevel"]=31,["maxLevel"]=32,["spawns"]={[11]=true},["zoneID"]=11}
@@ -14865,7 +14867,7 @@ data.Npc[271035]={["name"]="Nalrekk Fizzlewrench",["minLevel"]=55,["maxLevel"]=5
 data.Npc[271036]={["name"]="Rorschak",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[271080]={["name"]="Blightsculler",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[271167]={["name"]="Guard Jameson",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[15]=true},["zoneID"]=15}
-data.Npc[271181]={["name"]="Eye of Kilrogg",["spawns"]={[331]=true}}
+data.Npc[271181]={["name"]="Eye of Kilrogg",["minLevel"]=24,["maxLevel"]=27,["spawns"]={[331]=true},["zoneID"]=331}
 data.Npc[271182]={["name"]="Credit"}
 data.Npc[271293]={["name"]="[DNT] Kill Credit: Twilight Thrall"}
 data.Npc[271301]={["name"]="Power Crystal"}
@@ -14880,12 +14882,12 @@ data.Npc[271339]={["name"]="Ent"}
 data.Npc[271346]={["name"]="Dragonmaw Infiltrator",["minLevel"]=29,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271348]={["name"]="Dragonmaw Soulbinder",["minLevel"]=29,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271351]={["name"]="Dragonmaw Reclaimer",["minLevel"]=29,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
-data.Npc[271368]={["name"]="Unknown"}
+data.Npc[271368]={["name"]="Unknown",["minLevel"]=1,["maxLevel"]=22,["spawns"]={[10]=true,[130]=true,[148]=true,[1519]=true,[16593]=true},["zoneID"]=16593}
 data.Npc[271373]={["name"]="Subdued Dragonspawn",["minLevel"]=34,["maxLevel"]=34,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271437]={["name"]="Portal"}
 data.Npc[271446]={["name"]="Red Drake",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271458]={["name"]="Neru",["minLevel"]=32,["maxLevel"]=32,["spawns"]={[11]=true},["zoneID"]=11}
-data.Npc[271460]={["name"]="Modr",["minLevel"]=32,["maxLevel"]=32,["spawns"]={[11]=true,[45]=true},["zoneID"]=11}
+data.Npc[271460]={["name"]="Modr",["minLevel"]=32,["maxLevel"]=32,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271461]={["name"]="1.60 Raid - Barrow Deeps - Umbrinoth - Death Explosion - Summon"}
 data.Npc[271462]={["name"]="Golm",["minLevel"]=32,["maxLevel"]=32,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271465]={["name"]="Falfaan Halfwind",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -14893,26 +14895,26 @@ data.Npc[271478]={["name"]="Elaria Anvilwind",["minLevel"]=5,["maxLevel"]=5,["sp
 data.Npc[271480]={["name"]="Taliaa Brightsky",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[271481]={["name"]="Captive Fire Elemental",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[271483]={["name"]="Ergaan Eastwind",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[271486]={["name"]="Wendigo Shaman",["minLevel"]=6,["maxLevel"]=8,["spawns"]={{{38.96,47.7},{38.98,48.73},{39.28,49.31},{39.33,47.33},{39.72,48.76},{39.92,46.16},{40.04,47.57},{40.15,48.29},{40.39,46.35},{40.4,47.06},{40.66,45.52},{40.96,47.09},{41.13,49.76},{41.14,50.42},{41.19,49.3},{41.32,50.91},{41.67,45.34},{41.76,49.16},{41.86,45.85},{41.88,51.45},{41.94,54.09},{42.06,47.97},{42.08,46.29},{42.09,48.6},{42.15,53.06},{42.17,46.93},{42.18,47.42},{42.36,54.7},{42.45,51.85},{42.5,49.29},{42.54,46.1},{42.56,50.4},{43.02,49.68},{43.21,55.07},{43.27,49.13},{43.44,50.39},{43.62,50.9},{43.8,48.64},{43.94,49.97}}},["zoneID"]=1}
+data.Npc[271486]={["name"]="Wendigo Shaman",["minLevel"]=6,["maxLevel"]=8,["spawns"]={{{38.79,47.95},{38.88,48.72},{39.06,47.36},{39.24,49.7},{39.29,46.34},{39.33,48.11},{39.37,49.08},{39.65,47.39},{39.76,48.72},{39.83,46.14},{40.14,48.33},{40.28,47.53},{40.44,46.08},{40.45,46.85},{40.71,45.44},{40.94,47.09},{41.14,50.36},{41.19,49.28},{41.21,45.36},{41.46,51.18},{41.63,48.37},{41.7,45.35},{41.8,49.26},{41.96,46.05},{42.05,51.55},{42.09,47.74},{42.14,46.98},{42.16,48.65},{42.41,49.36},{42.42,50.8},{42.49,46.2},{42.62,47.06},{42.64,50.19},{43.04,49.55},{43.18,48.81},{43.41,50.29},{43.49,49.41}}},["zoneID"]=1}
 data.Npc[271511]={["name"]="Renegade Fire Elemental"}
-data.Npc[271530]={["name"]="Elder Wendigo",["minLevel"]=7,["maxLevel"]=8,["spawns"]={{{38.89,48.42},{38.99,47.79},{39.37,48.98},{39.42,47.32},{39.45,49.63},{39.52,46.19},{39.9,48.5},{39.92,47.95},{39.99,47.46},{40.37,46.29},{40.38,47.06},{40.8,45.59},{40.96,47.09},{41.12,50.47},{41.13,49.74},{41.16,49.27},{41.38,51.04},{41.66,49.03},{41.67,45.36},{41.89,51.43},{41.92,48.3},{42,54.37},{42.03,46.15},{42.17,46.83},{42.2,52.83},{42.21,47.48},{42.26,48.67},{42.26,51.91},{42.3,53.64},{42.44,54.86},{42.49,45.91},{42.49,50.52},{42.59,49.36},{42.61,46.53},{42.64,47.1},{42.81,49.95},{42.9,55.71},{43.02,55.08},{43.17,48.68},{43.26,49.41},{43.38,49.87},{43.46,50.48},{43.66,51.04},{43.75,48.69}}},["zoneID"]=1}
+data.Npc[271530]={["name"]="Elder Wendigo",["minLevel"]=7,["maxLevel"]=8,["spawns"]={{{38.52,48.5},{38.66,47.41},{38.93,48.01},{38.93,48.93},{39.13,47.25},{39.27,46.31},{39.29,49.49},{39.39,48.04},{39.45,48.66},{39.63,47.5},{39.74,46.14},{39.82,49.09},{40.03,48.33},{40.23,47.32},{40.37,47.93},{40.48,45.71},{40.49,46.37},{40.83,47.01},{40.9,45.53},{41.02,48.89},{41.1,49.58},{41.16,50.55},{41.26,45.15},{41.51,48.38},{41.52,51.23},{41.53,49.08},{41.66,45.38},{41.95,48.37},{42.05,46.34},{42.13,45.48},{42.16,47.29},{42.17,51.77},{42.2,52.68},{42.3,49.09},{42.38,51},{42.49,47.69},{42.52,46.05},{42.58,50.37},{42.63,47.01},{42.72,49.52},{42.97,50.06},{43.18,48.89},{43.28,49.59},{43.4,50.29},{43.66,48.81},{43.75,49.73}}},["zoneID"]=1}
 data.Npc[271546]={["name"]="Mountaineer Gretchen",["minLevel"]=7,["maxLevel"]=7,["spawns"]={{{44.1,57.07}}},["zoneID"]=1}
 data.Npc[271587]={["name"]="Frosthowl",["minLevel"]=9,["maxLevel"]=9,["spawns"]={{{39.33,48.79}}},["zoneID"]=1}
 data.Npc[271613]={["name"]="Unfinished Abomination",["minLevel"]=35,["maxLevel"]=35,["spawns"]={[1497]=true},["zoneID"]=1497}
-data.Npc[271636]={["name"]="Unknown",["spawns"]={[14]=true},["zoneID"]=14}
-data.Npc[271637]={["name"]="Vigilantes Active"}
-data.Npc[271638]={["name"]="Here!"}
-data.Npc[271639]={["name"]="Watchful Eyes"}
-data.Npc[271640]={["name"]="Good Camping"}
-data.Npc[271641]={["name"]="Bad Farm"}
-data.Npc[271642]={["name"]="Missed You"}
-data.Npc[271643]={["name"]="Do Not Follow"}
-data.Npc[271644]={["name"]="Unsafe Area"}
-data.Npc[271645]={["name"]="I Went This Way"}
-data.Npc[271646]={["name"]="Follow"}
-data.Npc[271647]={["name"]="Need Special Item"}
-data.Npc[271648]={["name"]="Secret Nearby"}
-data.Npc[271649]={["name"]="Death Trap"}
+data.Npc[271636]={["name"]="Unknown",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[8]=true,[10]=true,[14]=true},["zoneID"]=10}
+data.Npc[271637]={["name"]="Vigilantes Active",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271638]={["name"]="Here!",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271639]={["name"]="Watchful Eyes",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271640]={["name"]="Good Camping",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271641]={["name"]="Bad Farm",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271642]={["name"]="Missed You",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271643]={["name"]="Do Not Follow",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271644]={["name"]="Unsafe Area",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271645]={["name"]="I Went This Way",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271646]={["name"]="Follow",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271647]={["name"]="Need Special Item",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271648]={["name"]="Secret Nearby",["minLevel"]=1,["maxLevel"]=1}
+data.Npc[271649]={["name"]="Death Trap",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[271698]={["name"]="Restless Spirit",["minLevel"]=23,["maxLevel"]=23,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[271707]={["name"]="Juvenile Cloudrunner",["minLevel"]=8,["maxLevel"]=8,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[271710]={["name"]="Cloudrunner Matriarch",["minLevel"]=9,["maxLevel"]=9,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -14924,8 +14926,8 @@ data.Npc[271746]={["name"]="Corporal Twohig",["minLevel"]=40,["maxLevel"]=40,["s
 data.Npc[271749]={["name"]="Oil Slime"}
 data.Npc[271750]={["name"]="Tar Ooze"}
 data.Npc[271751]={["name"]="Blistered Ooze"}
-data.Npc[271780]={["name"]="Defias Mercenary"}
-data.Npc[271784]={["name"]="Alcaz Jailer"}
+data.Npc[271780]={["name"]="Defias Mercenary",["spawns"]={[16620]=true},["zoneID"]=16620}
+data.Npc[271784]={["name"]="Alcaz Jailer",["spawns"]={[16620]=true},["zoneID"]=16620}
 data.Npc[271786]={["name"]="Cerulean Prideclaw"}
 data.Npc[271804]={["name"]="Black Warden Saber Mount"}
 data.Npc[271805]={["name"]="Brown Warden Saber Mount"}
@@ -14942,7 +14944,7 @@ data.Npc[271857]={["name"]="Green Druid Moose Mount"}
 data.Npc[271858]={["name"]="Gray Druid Moose Mount"}
 data.Npc[271863]={["name"]="Veteran Adventurer's Loyal Companion"}
 data.Npc[271866]={["name"]="Night Watch Guard",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[10]=true},["zoneID"]=10}
-data.Npc[271867]={["name"]="Unknown",["spawns"]={[11]=true,[14]=true,[33]=true,[36]=true,[85]=true,[148]=true,[267]=true,[406]=true,[440]=true,[493]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true,[1638]=true},["zoneID"]=85}
+data.Npc[271867]={["name"]="Unknown",["spawns"]={[14]=true,[33]=true,[36]=true,[85]=true,[1497]=true,[1519]=true},["zoneID"]=85}
 data.Npc[271870]={["name"]="Galestrider Chick"}
 data.Npc[271874]={["name"]="Black Furbolg Pet"}
 data.Npc[271875]={["name"]="Brown Furbolg Pet"}
@@ -14962,16 +14964,16 @@ data.Npc[271904]={["name"]="Skeleton"}
 data.Npc[271912]={["name"]="[DNT] Kill Credit: Tarantula Egg"}
 data.Npc[271913]={["name"]="Plagued Cockroach",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1497]=true},["zoneID"]=1497}
 data.Npc[271914]={["name"]="Undercity Cockroach",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1497]=true},["zoneID"]=1497}
-data.Npc[271915]={["name"]="Jungle Boa",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[11]=true,[130]=true,[1637]=true},["zoneID"]=1637}
+data.Npc[271915]={["name"]="Jungle Boa",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[271918]={["name"]="Valaquenia",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[271919]={["name"]="Aeigelyges",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[1637]=true},["zoneID"]=1637}
-data.Npc[271929]={["name"]="Shen'dorei Windwell",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[1]=true,[8]=true,[10]=true,[11]=true,[12]=true,[14]=true,[15]=true,[17]=true,[33]=true,[38]=true,[40]=true,[44]=true,[45]=true,[85]=true,[130]=true,[141]=true,[148]=true,[215]=true,[267]=true,[331]=true,[400]=true,[405]=true,[406]=true,[440]=true,[493]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true,[1638]=true,[1657]=true,[16591]=true,[16593]=true},["zoneID"]=16593}
+data.Npc[271929]={["name"]="Shen'dorei Windwell",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[1]=true,[12]=true,[14]=true,[17]=true,[38]=true,[40]=true,[85]=true,[130]=true,[141]=true,[148]=true,[1497]=true,[1537]=true,[1637]=true,[1638]=true,[1657]=true,[16593]=true}}
 data.Npc[271961]={["name"]="Webbed Forsaken",["minLevel"]=2,["maxLevel"]=3,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[271968]={["name"]="Unknown",["minLevel"]=2,["maxLevel"]=3,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[271972]={["name"]="Brown Prairie Dog"}
-data.Npc[271979]={["name"]="Brown Ground Squirrel"}
-data.Npc[271980]={["name"]="Red Ground Squirrel"}
-data.Npc[271988]={["name"]="Greater Tarantula"}
+data.Npc[271968]={["name"]="Forsaken Adventurer",["minLevel"]=2,["maxLevel"]=3,["spawns"]={[85]=true},["zoneID"]=85}
+data.Npc[271972]={["name"]="Unknown",["spawns"]={[11]=true,[33]=true},["zoneID"]=33}
+data.Npc[271979]={["name"]="Unknown"}
+data.Npc[271980]={["name"]="Unknown"}
+data.Npc[271988]={["name"]="Greater Tarantula",["minLevel"]=18,["maxLevel"]=19}
 data.Npc[271993]={["name"]="Brown Rabbit"}
 data.Npc[272012]={["name"]="Unknown",["spawns"]={[36]=true,[1637]=true,[16591]=true},["zoneID"]=16591}
 data.Npc[272020]={["name"]="Steam Tonk"}
@@ -15014,7 +15016,7 @@ data.Npc[272260]={["name"]="Lost Stalker",["minLevel"]=24,["maxLevel"]=24,["spaw
 data.Npc[272273]={["name"]="Lost Watcher",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[10]=true},["zoneID"]=10}
 data.Npc[272279]={["name"]="Swiftwind",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[47]=true},["zoneID"]=47}
 data.Npc[272280]={["name"]="Keenclaw",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[47]=true},["zoneID"]=47}
-data.Npc[272282]={["name"]="Unknown",["spawns"]={[47]=true},["zoneID"]=47}
+data.Npc[272282]={["name"]="Sharpbeak",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[47]=true},["zoneID"]=47}
 data.Npc[272284]={["name"]="Lost Defender",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[10]=true},["zoneID"]=10}
 data.Npc[272291]={["name"]="Lost Knight",["minLevel"]=25,["maxLevel"]=25,["spawns"]={[10]=true},["zoneID"]=10}
 data.Npc[272307]={["name"]="Legashi Satyr",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16]=true},["zoneID"]=16}
@@ -15027,9 +15029,9 @@ data.Npc[272318]={["name"]="Living Blaze"}
 data.Npc[272319]={["name"]="Scorching Elemental"}
 data.Npc[272320]={["name"]="Purified Horror"}
 data.Npc[272321]={["name"]="Noxious Flayer"}
-data.Npc[272328]={["name"]="Unknown",["spawns"]={[11]=true,[14]=true,[17]=true,[33]=true,[36]=true,[40]=true,[47]=true,[85]=true,[130]=true,[215]=true,[1497]=true,[1519]=true,[1537]=true},["zoneID"]=14}
-data.Npc[272329]={["name"]="Unknown",["spawns"]={[3]=true,[11]=true,[14]=true,[36]=true,[85]=true,[130]=true,[148]=true,[267]=true,[331]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true},["zoneID"]=14}
-data.Npc[272330]={["name"]="Unknown",["spawns"]={[3]=true,[11]=true,[14]=true,[15]=true,[36]=true,[40]=true,[85]=true,[130]=true,[148]=true,[406]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true,[16591]=true,[16593]=true},["zoneID"]=14}
+data.Npc[272328]={["name"]="Unknown",["spawns"]={[14]=true,[85]=true,[130]=true,[1497]=true,[1519]=true,[1537]=true},["zoneID"]=14}
+data.Npc[272329]={["name"]="Unknown",["spawns"]={[11]=true,[14]=true,[130]=true,[148]=true,[1637]=true},["zoneID"]=14}
+data.Npc[272330]={["name"]="Unknown",["spawns"]={[14]=true,[36]=true,[85]=true,[130]=true,[148]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true},["zoneID"]=14}
 data.Npc[272342]={["name"]="Gargantuan Plaguebat",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[28]=true,[139]=true},["zoneID"]=139}
 data.Npc[272346]={["name"]="[DNT] Loot Scarab"}
 data.Npc[272374]={["name"]="Enormous Crustacean",["minLevel"]=53,["maxLevel"]=54,["spawns"]={[16]=true},["zoneID"]=16}
@@ -15038,7 +15040,7 @@ data.Npc[272384]={["name"]="Elder Daggermaw",["minLevel"]=48,["maxLevel"]=49,["s
 data.Npc[272386]={["name"]="Snickerfang Matriarch",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[4]=true},["zoneID"]=4}
 data.Npc[272387]={["name"]="Darkshore Owl"}
 data.Npc[272388]={["name"]="Duskwood Owl"}
-data.Npc[272389]={["name"]="Marsh Owl",["minLevel"]=34,["maxLevel"]=36,["spawns"]={[36]=true,[85]=true,[130]=true},["zoneID"]=36}
+data.Npc[272389]={["name"]="Marsh Owl",["minLevel"]=34,["maxLevel"]=60,["spawns"]={[36]=true,[85]=true},["zoneID"]=36}
 data.Npc[272390]={["name"]="Greenhouse"}
 data.Npc[272391]={["name"]="Moonstrider",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[272392]={["name"]="Giant Moonstrider",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[493]=true},["zoneID"]=493}
@@ -15076,7 +15078,7 @@ data.Npc[272561]={["name"]="Vitrix"}
 data.Npc[272603]={["name"]="[DNT] Kill Credit"}
 data.Npc[272608]={["name"]="Traveling Adventurer"}
 data.Npc[272609]={["name"]="Tavern Regular"}
-data.Npc[272610]={["name"]="Hungry Patron"}
+data.Npc[272610]={["name"]="Hungry Patron",["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[272612]={["name"]="Performer",["minLevel"]=52,["maxLevel"]=52,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[272614]={["name"]="Cappy",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[40]=true},["zoneID"]=40}
 data.Npc[272633]={["name"]="Nuara Tremorhoof",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[215]=true},["zoneID"]=215}
@@ -15113,7 +15115,7 @@ data.Npc[273258]={["name"]="Faith Duggins",["minLevel"]=37,["maxLevel"]=37,["spa
 data.Npc[273264]={["name"]="Talisara Valewind",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[273286]={["name"]="Crimeon",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[273287]={["name"]="Tyler Samuels",["minLevel"]=56,["maxLevel"]=56,["spawns"]={[618]=true},["zoneID"]=618}
-data.Npc[273391]={["name"]="Unknown"}
+data.Npc[273391]={["name"]="Unknown",["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[273437]={["name"]="Turlethion Moonrage",["minLevel"]=44,["maxLevel"]=44,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[273458]={["name"]="Wisp"}
 data.Npc[273459]={["name"]="Haal",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[16593]=true},["zoneID"]=16593}
@@ -15150,22 +15152,22 @@ data.Npc[273972]={["name"]="Credit"}
 data.Npc[273982]={["name"]="[DNT] Invisible Stalker"}
 data.Npc[274028]={["name"]="Unknown",["spawns"]={[14]=true},["zoneID"]=14}
 data.Npc[274081]={["name"]="Princess",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[40]=true},["zoneID"]=40}
-data.Npc[274131]={["name"]="Ancient Hilt"}
+data.Npc[274131]={["name"]="Ancient Hilt",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[274144]={["name"]="Tavern Regular",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[274203]={["name"]="Shen'dorei Wisp"}
 data.Npc[274257]={["name"]="Ice Elemental",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[618]=true},["zoneID"]=618}
 data.Npc[274258]={["name"]="Deepscar Brute",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[618]=true},["zoneID"]=618}
 data.Npc[274259]={["name"]="Deepscar Yeti",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[618]=true},["zoneID"]=618}
 data.Npc[274262]={["name"]="Milo",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[274297]={["name"]="Black Dragon Whelp"}
+data.Npc[274297]={["name"]="Unknown"}
 data.Npc[274298]={["name"]="Rhahk'Zor"}
 data.Npc[274300]={["name"]="Coldrasp",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[274334]={["name"]="Unknown",["spawns"]={[33]=true,[148]=true},["zoneID"]=33}
+data.Npc[274334]={["name"]="Unknown",["spawns"]={[33]=true,[148]=true},["zoneID"]=148}
 data.Npc[274340]={["name"]="Umber Galestrider"}
 data.Npc[274403]={["name"]="Furious Hyjal Sentinel"}
 data.Npc[274405]={["name"]="Hyjal Protector",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[274411]={["name"]="Fungus"}
-data.Npc[274412]={["name"]="Minfernal"}
+data.Npc[274412]={["name"]="Unknown"}
 data.Npc[274574]={["name"]="Dummy Healing"}
 data.Npc[274669]={["name"]="Countess Bunidict",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[274671]={["name"]="Count Ash Bunnington",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
@@ -15222,7 +15224,7 @@ data.Npc[274927]={["name"]="Faluris",["minLevel"]=20,["maxLevel"]=20,["spawns"]=
 data.Npc[274930]={["name"]="Lyvia Stormsinger",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[274931]={["name"]="Elril Everlight",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[274934]={["name"]="Amandriel",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[274935]={["name"]="Ironforge Protector",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1]=true,[1537]=true},["zoneID"]=1}
+data.Npc[274935]={["name"]="Ironforge Protector",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1]=true,[1537]=true},["zoneID"]=1537}
 data.Npc[274938]={["name"]="Waylaid Supply Guy"}
 data.Npc[274940]={["name"]="Annabella Junelight",["minLevel"]=16,["maxLevel"]=16,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[274941]={["name"]="Rayla",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[17]=true},["zoneID"]=17}
@@ -15232,7 +15234,7 @@ data.Npc[274947]={["name"]="Minimule"}
 data.Npc[274960]={["name"]="Cordy",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[274961]={["name"]="Sammi",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[274962]={["name"]="Xaya",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[493]=true},["zoneID"]=493}
-data.Npc[274963]={["name"]="Roach",["spawns"]={[493]=true},["zoneID"]=493}
+data.Npc[274963]={["name"]="Roach",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[493]=true},["zoneID"]=493}
 data.Npc[274965]={["name"]="Elderwild Alliance Defender",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[274966]={["name"]="Elderwild Horde Grunt"}
 data.Npc[274974]={["name"]="Enraged Orgrimmar Grunt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[14]=true,[1637]=true},["zoneID"]=1637}
@@ -15248,40 +15250,40 @@ data.Npc[275017]={["name"]="Magus Fansy Goodbringer",["minLevel"]=28,["maxLevel"
 data.Npc[275018]={["name"]="Bitty Frostflinger",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[275022]={["name"]="Furious Astranaar Sentinel",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[331]=true},["zoneID"]=331}
 data.Npc[275023]={["name"]="Furious Auberdine Sentinel",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[148]=true},["zoneID"]=148}
-data.Npc[275027]={["name"]="Furious Darnassus Sentinel",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[141]=true,[1657]=true},["zoneID"]=1657}
+data.Npc[275027]={["name"]="Furious Darnassus Sentinel",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1657]=true},["zoneID"]=1657}
 data.Npc[275030]={["name"]="Archivist Delv Fortuz",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[275031]={["name"]="Dalaran Adept",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[275033]={["name"]="Bluffbruiser",["spawns"]={[1638]=true},["zoneID"]=1638}
+data.Npc[275033]={["name"]="Bluffbruiser",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[1638]=true},["zoneID"]=1638}
 data.Npc[275035]={["name"]="Booty Bay Enforcer",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[275038]={["name"]="Brackenwall Smasher",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[15]=true},["zoneID"]=15}
 data.Npc[275042]={["name"]="Furious Brave",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[357]=true},["zoneID"]=357}
-data.Npc[275044]={["name"]="Dragonmaw Warder"}
-data.Npc[275045]={["name"]="Dragonmaw Saboteur"}
-data.Npc[275046]={["name"]="Dragonmaw Thaumaturgist"}
-data.Npc[275047]={["name"]="Furious Dolanaar Sentinel",["spawns"]={[141]=true},["zoneID"]=141}
+data.Npc[275044]={["name"]="Dragonmaw Warder",["spawns"]={[16732]=true},["zoneID"]=16732}
+data.Npc[275045]={["name"]="Dragonmaw Saboteur",["spawns"]={[16732]=true},["zoneID"]=16732}
+data.Npc[275046]={["name"]="Dragonmaw Thaumaturgist",["spawns"]={[16732]=true},["zoneID"]=16732}
+data.Npc[275047]={["name"]="Furious Dolanaar Sentinel",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[275048]={["name"]="Furious Feathermoon Sentinel",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[275049]={["name"]="Captive Fire Elemental"}
 data.Npc[275052]={["name"]="Furious Moonglade Warden"}
 data.Npc[275055]={["name"]="Everlook Enforcer",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[618]=true},["zoneID"]=618}
-data.Npc[275062]={["name"]="Freewind Enforcer"}
+data.Npc[275062]={["name"]="Freewind Enforcer",["minLevel"]=45,["maxLevel"]=45,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[275067]={["name"]="Gadgetzan Enforcer",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[440]=true},["zoneID"]=440}
 data.Npc[275073]={["name"]="Grom'gol Ravager",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[33]=true},["zoneID"]=33}
 data.Npc[275074]={["name"]="Enraged Kargath Grunt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[3]=true},["zoneID"]=3}
 data.Npc[275075]={["name"]="Lakeshire Protector",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[44]=true},["zoneID"]=44}
 data.Npc[275076]={["name"]="Powderfuse Enforcer"}
 data.Npc[275077]={["name"]="Ratchet Enforcer",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[17]=true},["zoneID"]=17}
-data.Npc[275078]={["name"]="Rallied Defender",["minLevel"]=41,["maxLevel"]=43,["spawns"]={[45]=true},["zoneID"]=45}
-data.Npc[275079]={["name"]="Revantusk Hunter",["spawns"]={[47]=true},["zoneID"]=47}
+data.Npc[275078]={["name"]="Rallied Defender",["minLevel"]=41,["maxLevel"]=45,["spawns"]={[45]=true},["zoneID"]=45}
+data.Npc[275079]={["name"]="Revantusk Hunter",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[47]=true},["zoneID"]=47}
 data.Npc[275080]={["name"]="Enraged Rog'mar Grunt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[275086]={["name"]="Southshore Defender",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[267]=true},["zoneID"]=267}
-data.Npc[275087]={["name"]="Steamwheedle Enforcer",["spawns"]={[14]=true},["zoneID"]=14}
+data.Npc[275087]={["name"]="Steamwheedle Enforcer",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[14]=true},["zoneID"]=14}
 data.Npc[275088]={["name"]="Enraged Stonard Grunt",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[8]=true},["zoneID"]=8}
 data.Npc[275089]={["name"]="Tarren Mill Elite",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[267]=true},["zoneID"]=267}
 data.Npc[275090]={["name"]="Theramore Defender",["minLevel"]=53,["maxLevel"]=57,["spawns"]={[15]=true},["zoneID"]=15}
-data.Npc[275095]={["name"]="Tavern Regular"}
+data.Npc[275095]={["name"]="Tavern Regular",["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[275097]={["name"]="Vigilant Deathguard"}
 data.Npc[275098]={["name"]="Deathguard Elite"}
-data.Npc[275100]={["name"]="Wildhammer Avenger",["spawns"]={[47]=true},["zoneID"]=47}
+data.Npc[275100]={["name"]="Wildhammer Avenger",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[47]=true},["zoneID"]=47}
 data.Npc[275101]={["name"]="Den Grunt"}
 data.Npc[275102]={["name"]="Mesa Brave",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[275103]={["name"]="Deathguard Veteran",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[85]=true},["zoneID"]=85}
@@ -15323,8 +15325,8 @@ data.Npc[275403]={["name"]="DNT"}
 data.Npc[275404]={["name"]="Shadow Operative"}
 data.Npc[275430]={["name"]="Investigator Kath'leen",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[275432]={["name"]="Investigator Silva",["minLevel"]=50,["maxLevel"]=50,["spawns"]={[36]=true},["zoneID"]=36}
-data.Npc[275437]={["name"]="Dark Enforcer",["minLevel"]=10,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[275487]={["name"]="Unknown",["spawns"]={[3]=true,[14]=true,[33]=true,[36]=true,[40]=true,[85]=true,[130]=true,[148]=true,[440]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true,[16593]=true},["zoneID"]=33}
+data.Npc[275437]={["name"]="Dark Enforcer",["minLevel"]=10,["maxLevel"]=12,["spawns"]={[85]=true,[1497]=true},["zoneID"]=85}
+data.Npc[275487]={["name"]="Unknown",["spawns"]={[14]=true,[33]=true,[85]=true,[440]=true,[1497]=true,[1519]=true,[1537]=true,[1637]=true},["zoneID"]=33}
 data.Npc[275491]={["name"]="Randal Emerson",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[275596]={["name"]="Rafael Langrom",["minLevel"]=26,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[275598]={["name"]="Valerie Langrom",["minLevel"]=26,["maxLevel"]=28,["spawns"]={[36]=true},["zoneID"]=36}
@@ -15351,15 +15353,15 @@ data.Npc[275847]={["name"]="Loren Ravenlock"}
 data.Npc[275929]={["name"]="Treant"}
 data.Npc[275954]={["name"]="Bareth Dawnstone",["minLevel"]=8,["maxLevel"]=8,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[275980]={["name"]="Farholde Miner",["minLevel"]=35,["maxLevel"]=36,["spawns"]={[16591]=true},["zoneID"]=16591}
-data.Npc[276003]={["name"]="Minor Ice Elemental",["minLevel"]=7,["maxLevel"]=8,["spawns"]={{{49.9,42.6},{50.06,45.56},{50.35,43.26},{50.72,48.9},{51.01,44.55},{51.03,42.68},{51.25,45.71},{51.43,45.21},{51.58,42.15},{51.66,43.26},{51.85,46.52},{52.05,47.43},{52.07,43.87},{52.21,44.34},{52.69,43.94},{52.78,41.22},{52.82,44.4},{52.84,41.87},{52.86,45},{52.91,46.99},{53,42.55},{53.12,43.2},{53.22,45.85},{53.28,43.96},{53.43,46.36},{53.44,47.45},{53.6,43.18},{53.76,44.48},{53.9,47.9},{53.96,46.69},{54.03,44.99},{54.1,45.81},{54.11,43.6},{54.44,42.66},{54.56,47.33},{54.61,45.47},{54.81,44.8},{54.91,46.15},{54.94,44.27},{55.37,46.71},{55.42,44.79},{55.44,43.8},{55.44,47.4},{55.45,42.69},{55.66,46.13},{55.85,45.39},{55.85,48.16},{55.87,44.31},{55.99,42.5},{56.1,43.67},{56.13,46.84},{56.16,47.61},{56.26,48.63},{56.33,44.84},{56.33,46.1},{56.45,49.1},{56.58,41.94},{56.59,45.48},{56.71,47.79},{56.75,44.16},{56.94,46.55},{57.05,45.07},{57.11,45.8},{57.13,51.27},{57.19,49.3},{57.22,48.49},{57.28,43.45},{57.32,47.28},{57.34,44.58},{57.36,50.49},{57.39,52.26},{57.42,49.84},{57.48,47.91},{57.49,44.07},{57.53,46.47},{57.59,42.51},{57.64,45.11},{57.75,48.36},{57.76,45.78},{57.87,47.27},{58.03,42.04},{58.12,42.71},{58.12,50.41},{58.34,45.02},{58.45,45.39},{59.17,45.39}}},["zoneID"]=1}
+data.Npc[276003]={["name"]="Minor Ice Elemental",["minLevel"]=7,["maxLevel"]=8,["spawns"]={{{51.7,43.34},{52.09,43.98},{52.38,44.67},{52.56,44.03},{52.68,43.1},{52.78,41.27},{52.84,45.59},{52.89,44.84},{52.91,42.22},{52.91,46.76},{53.21,44.07},{53.22,43.21},{53.41,46.28},{53.42,45.02},{53.59,42.82},{53.73,43.51},{53.88,44.61},{53.89,45.78},{53.96,46.7},{54.18,43.34},{54.31,45.1},{54.34,45.92},{54.5,43.89},{54.58,46.99},{54.79,45.91},{54.82,44.77},{55.09,46.8},{55.22,44.02},{55.29,45.25},{55.53,43.26},{55.54,46.26},{55.59,44.59},{55.66,47.58},{55.98,42.33},{55.98,43.83},{55.99,45.22},{56.07,47},{56.12,48.2},{56.14,43.16},{56.15,46.17},{56.38,44.51},{56.55,47.76},{56.6,45.5},{56.69,46.65},{56.7,43.87},{56.88,43.16},{56.9,48.55},{57.08,44.72},{57.12,46.08},{57.12,47.18},{57.13,45.41},{57.23,43.83},{57.41,48.26},{57.45,43},{57.52,44.35},{57.53,46.53},{57.56,45.01},{57.62,47.36},{57.72,42.2},{57.77,45.75},{58.13,45.16},{58.22,42.03}}},["zoneID"]=1}
 data.Npc[276009]={["name"]="Avala",["minLevel"]=8,["maxLevel"]=8,["spawns"]={{{58.34,42.06}}},["zoneID"]=1}
 data.Npc[276020]={["name"]="Riptear",["minLevel"]=13,["maxLevel"]=13,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[276061]={["name"]="Decrepit Harvester",["minLevel"]=8,["maxLevel"]=8,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[276067]={["name"]="Angus Hammerhand",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[276078]={["name"]="Twilight Laborer",["minLevel"]=47,["maxLevel"]=48,["spawns"]={[51]=true},["zoneID"]=51}
-data.Npc[276080]={["name"]="Mountaineer Coalbeard",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{51.72,42.88},{52.1,44.02},{52.4,44.59},{52.43,43.14},{52.93,44.31}}},["zoneID"]=1}
-data.Npc[276082]={["name"]="Mountaineer Sunhammer",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{58.6,51.06},{58.94,51.4},{59.18,50.54},{59.8,50.15},{59.97,49.41}}},["zoneID"]=1}
-data.Npc[276083]={["name"]="Mountaineer Stoneanvil",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{52.45,58.8},{53.15,58.75},{53.65,58},{54.04,58.72},{54.06,57.62},{54.35,58.04},{54.47,56.98}}},["zoneID"]=1}
+data.Npc[276080]={["name"]="Mountaineer Coalbeard",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{51.54,42.68},{51.64,44.01},{51.8,43.33},{52.11,44.04},{52.46,44.61},{52.93,44.31}}},["zoneID"]=1}
+data.Npc[276082]={["name"]="Mountaineer Sunhammer",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{58.28,50.9},{58.81,51.18},{59.2,50.55},{59.83,50.13}}},["zoneID"]=1}
+data.Npc[276083]={["name"]="Mountaineer Stoneanvil",["minLevel"]=30,["maxLevel"]=30,["spawns"]={{{51.52,58.72},{52.05,58.89},{52.54,58.75},{53.15,58.76},{53.66,58.32},{53.96,57.78},{54.09,58.85},{54.51,57.49}}},["zoneID"]=1}
 data.Npc[276089]={["name"]="The Condemned One",["minLevel"]=11,["maxLevel"]=11,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[276099]={["name"]="Wrathvine",["minLevel"]=8,["maxLevel"]=8,["spawns"]={[141]=true},["zoneID"]=141}
 data.Npc[276101]={["name"]="Nightscreech",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[141]=true},["zoneID"]=141}
@@ -15367,7 +15369,7 @@ data.Npc[276105]={["name"]="Stormherald Ukta",["minLevel"]=12,["maxLevel"]=12,["
 data.Npc[276108]={["name"]="Thornstarter Igleg",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[276109]={["name"]="Snarlsnout",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[276110]={["name"]="Knight of Mourning",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[85]=true},["zoneID"]=85}
-data.Npc[276111]={["name"]="Ghostfang",["minLevel"]=10,["maxLevel"]=10,["spawns"]={{{74.19,63.1},{74.67,62.29},{74.69,63.04},{74.82,61.17},{74.84,61.69},{75.17,62.13},{75.6,61.26},{79.37,42.95},{79.51,47.35},{79.52,48.57},{79.68,47.94},{79.74,46.74},{79.82,42.01},{79.95,42.92},{79.98,43.48},{80.19,46.47},{80.24,47.78},{80.41,44.21},{80.47,45.96},{80.61,46.91},{80.65,43},{81.08,45.33},{81.13,42.73},{81.38,54.94},{81.39,46.01},{81.56,46.85},{81.56,53.32},{81.56,55.5},{81.58,54.23},{81.75,56.65},{82.02,55.64},{82.19,54.78}}},["zoneID"]=1}
+data.Npc[276111]={["name"]="Ghostfang",["minLevel"]=10,["maxLevel"]=10,["spawns"]={{{73.84,63.1},{74.06,62.08},{74.69,63},{74.76,61.27},{74.77,63.7},{74.79,62.1},{75.6,61.26},{79.14,43.71},{79.17,47.82},{79.26,42.96},{79.43,48.73},{79.49,47.21},{79.58,47.99},{79.63,43.77},{79.71,46.21},{79.74,42.32},{79.78,42.95},{80.04,46.69},{80.17,47.41},{80.2,45.42},{80.24,43.51},{80.41,44.21},{80.46,46.02},{80.63,46.84},{80.71,42.93},{80.85,45.31},{80.92,55.04},{81.21,46.88},{81.24,45.03},{81.3,45.73},{81.31,55.65},{81.44,53.18},{81.44,55},{81.52,54.04},{81.65,46.38},{81.75,56.64},{81.93,55.58},{82.33,54.9},{82.39,55.78}}},["zoneID"]=1}
 data.Npc[276138]={["name"]="Subjugated Assistant",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[276151]={["name"]="Tim's Test Creature"}
 data.Npc[276170]={["name"]="Belanaa Windveil",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[36]=true},["zoneID"]=36}
@@ -15396,16 +15398,16 @@ data.Npc[276642]={["name"]="Spectral Wolf"}
 data.Npc[276730]={["name"]="Swift Stormsaber",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[1657]=true},["zoneID"]=1657}
 data.Npc[276731]={["name"]="Swift Mistsaber",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[1657]=true},["zoneID"]=1657}
 data.Npc[276732]={["name"]="Swift Frostsaber",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[1657]=true},["zoneID"]=1657}
-data.Npc[276734]={["name"]="Swift White Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.07,47.99}}},["zoneID"]=1}
-data.Npc[276735]={["name"]="Swift Yellow Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.14,47.9}}},["zoneID"]=1}
-data.Npc[276736]={["name"]="Swift Green Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.1,47.93}}},["zoneID"]=1}
+data.Npc[276734]={["name"]="Swift White Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.08,47.99}}},["zoneID"]=1}
+data.Npc[276735]={["name"]="Swift Yellow Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.14,47.91}}},["zoneID"]=1}
+data.Npc[276736]={["name"]="Swift Green Mechanostrider",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{49.1,47.94}}},["zoneID"]=1}
 data.Npc[276737]={["name"]="Swift Gray Ram",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{64.18,50.4}}},["zoneID"]=1}
 data.Npc[276740]={["name"]="Cedrik Stonequest",["minLevel"]=20,["maxLevel"]=20,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[276752]={["name"]="Animated Hammer"}
 data.Npc[276756]={["name"]="Solluna",["minLevel"]=24,["maxLevel"]=24,["spawns"]={[1657]=true},["zoneID"]=1657}
-data.Npc[276779]={["name"]="Swift Brown Ram",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{64.45,50.33}}},["zoneID"]=1}
+data.Npc[276779]={["name"]="Swift Brown Ram",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{64.44,50.32}}},["zoneID"]=1}
 data.Npc[276781]={["name"]="Abomination"}
-data.Npc[276783]={["name"]="Swift White Ram",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{63.73,50.54}}},["zoneID"]=1}
+data.Npc[276783]={["name"]="Swift White Ram",["minLevel"]=1,["maxLevel"]=2,["spawns"]={{{63.73,50.55}}},["zoneID"]=1}
 data.Npc[276784]={["name"]="Gargoyle"}
 data.Npc[276785]={["name"]="Swift Brown Steed",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[276786]={["name"]="Swift Palomino",["minLevel"]=1,["maxLevel"]=2,["spawns"]={[12]=true},["zoneID"]=12}
@@ -15453,10 +15455,10 @@ data.Npc[277151]={["name"]="Kyle the Friendly"}
 data.Npc[277154]={["name"]="Kyle the Frenzied",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[277182]={["name"]="Ahab Wheathoof",["minLevel"]=62,["maxLevel"]=62,["spawns"]={[215]=true},["zoneID"]=215}
 data.Npc[277184]={["name"]="Tim's Test Creature"}
-data.Npc[277185]={["name"]="Deathstalker Agent"}
-data.Npc[277186]={["name"]="Deathstalker Agent"}
-data.Npc[277187]={["name"]="SI:7 Agent"}
-data.Npc[277188]={["name"]="SI:7 Agent"}
+data.Npc[277185]={["name"]="Deathstalker Agent",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[85]=true},["zoneID"]=85}
+data.Npc[277186]={["name"]="Deathstalker Agent",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[85]=true},["zoneID"]=85}
+data.Npc[277187]={["name"]="SI:7 Agent",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true},["zoneID"]=40}
+data.Npc[277188]={["name"]="SI:7 Agent",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[40]=true},["zoneID"]=40}
 data.Npc[277205]={["name"]="Dummy Healing"}
 data.Npc[277285]={["name"]="Jamis Nulink",["minLevel"]=27,["maxLevel"]=27,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[277287]={["name"]="Dwyer",["minLevel"]=46,["maxLevel"]=46,["spawns"]={[11]=true},["zoneID"]=11}
@@ -15468,7 +15470,7 @@ data.Npc[277369]={["name"]="Brenth Arder",["minLevel"]=54,["maxLevel"]=54,["spaw
 data.Npc[277396]={["name"]="Griss Rizzlefizz",["minLevel"]=52,["maxLevel"]=52,["spawns"]={[1537]=true},["zoneID"]=1537}
 data.Npc[277402]={["name"]="Xephos Lehparsi",["minLevel"]=11,["maxLevel"]=11,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[277410]={["name"]="Cereza Galeforce",["minLevel"]=10,["maxLevel"]=10,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[277474]={["name"]="Blackmaw Devotee"}
+data.Npc[277474]={["name"]="Blackmaw Devotee",["spawns"]={[16554]=true},["zoneID"]=16554}
 data.Npc[277490]={["name"]="[DNT] Shivan"}
 data.Npc[277510]={["name"]="Oliver",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[277601]={["name"]="Armor Debuffed Dummy Boss"}
@@ -15488,21 +15490,21 @@ data.Npc[277724]={["name"]="Mattwyn \"Q\" Pons",["minLevel"]=31,["maxLevel"]=31,
 data.Npc[277726]={["name"]="Amethryn",["minLevel"]=26,["maxLevel"]=26,["spawns"]={[1657]=true},["zoneID"]=1657}
 data.Npc[277727]={["name"]="Deyrek Duke",["minLevel"]=31,["maxLevel"]=31,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[277728]={["name"]="Gelia Shardsong",["minLevel"]=9,["maxLevel"]=9,["spawns"]={[16593]=true},["zoneID"]=16593}
-data.Npc[277729]={["name"]="Arcane Elemental"}
+data.Npc[277729]={["name"]="Unknown"}
 data.Npc[277730]={["name"]="Rabid Forest Wolf",["minLevel"]=8,["maxLevel"]=9,["spawns"]={[85]=true,[130]=true},["zoneID"]=85}
 data.Npc[277765]={["name"]="Botika Montes",["minLevel"]=21,["maxLevel"]=21,["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[277766]={["name"]="Angie Cilas",["minLevel"]=12,["maxLevel"]=12,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[277769]={["name"]="Rown Leaftender",["minLevel"]=28,["maxLevel"]=28,["spawns"]={[1638]=true},["zoneID"]=1638}
-data.Npc[277818]={["name"]="Wormhole",["spawns"]={[33]=true,[361]=true},["zoneID"]=33}
+data.Npc[277818]={["name"]="Wormhole",["spawns"]={[16]=true,[33]=true,[36]=true,[361]=true,[490]=true,[1519]=true},["zoneID"]=33}
 data.Npc[277849]={["name"]="Portable Repair Bot",["minLevel"]=50,["maxLevel"]=50,["zoneID"]=33}
 data.Npc[277860]={["name"]="Ancient Crocolisk"}
 data.Npc[277864]={["name"]="\"Reliable\" Mike",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[277865]={["name"]="Wind"}
-data.Npc[277868]={["name"]="Plague Spreader",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[10]=true,[33]=true},["zoneID"]=33}
+data.Npc[277868]={["name"]="Plague Spreader",["minLevel"]=27,["maxLevel"]=28,["spawns"]={[10]=true},["zoneID"]=33}
 data.Npc[277881]={["name"]="Bloodwing Bat",["minLevel"]=24,["maxLevel"]=26,["spawns"]={[130]=true,[267]=true},["zoneID"]=267}
-data.Npc[277882]={["name"]="Foothills Duskbat",["minLevel"]=12,["maxLevel"]=13,["spawns"]={[85]=true,[130]=true},["zoneID"]=130}
-data.Npc[277945]={["name"]="Happy Camper",["minLevel"]=60,["maxLevel"]=60}
-data.Npc[277968]={["name"]="Adventurer's Tent",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1]=true,[3]=true,[8]=true,[10]=true,[11]=true,[12]=true,[14]=true,[15]=true,[17]=true,[28]=true,[33]=true,[38]=true,[40]=true,[44]=true,[45]=true,[47]=true,[51]=true,[85]=true,[130]=true,[141]=true,[148]=true,[215]=true,[267]=true,[331]=true,[361]=true,[400]=true,[405]=true,[406]=true,[440]=true,[490]=true,[493]=true,[1497]=true,[1519]=true,[1637]=true,[16591]=true,[16593]=true},["zoneID"]=12}
+data.Npc[277882]={["name"]="Foothills Duskbat",["minLevel"]=12,["maxLevel"]=13,["spawns"]={[85]=true},["zoneID"]=130}
+data.Npc[277945]={["name"]="Happy Camper",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1]=true,[14]=true},["zoneID"]=14}
+data.Npc[277968]={["name"]="Adventurer's Tent",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[1]=true,[3]=true,[8]=true,[10]=true,[11]=true,[12]=true,[14]=true,[15]=true,[17]=true,[33]=true,[38]=true,[40]=true,[44]=true,[45]=true,[51]=true,[85]=true,[130]=true,[141]=true,[148]=true,[267]=true,[331]=true,[400]=true,[405]=true,[440]=true,[1519]=true,[1637]=true,[16591]=true,[16593]=true},["zoneID"]=12}
 data.Npc[277981]={["name"]="Aidan's Test Creature DNT"}
 data.Npc[277985]={["name"]="Spectral Wolf"}
 data.Npc[277993]={["name"]="Mana Tide Totem IV"}
@@ -15513,8 +15515,8 @@ data.Npc[278088]={["name"]="Abigail Lawson",["minLevel"]=10,["maxLevel"]=10,["sp
 data.Npc[278105]={["name"]="Morty",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[278116]={["name"]="Adem Spiresong",["minLevel"]=9,["maxLevel"]=9,["spawns"]={[16593]=true},["zoneID"]=16593}
 data.Npc[278137]={["name"]="Fungal Bloom",["minLevel"]=55,["maxLevel"]=56,["spawns"]={[616]=true},["zoneID"]=616}
-data.Npc[278143]={["name"]="Ironforge Mountaineer",["spawns"]={[11]=true},["zoneID"]=11}
-data.Npc[278146]={["name"]="Dun Morogh Mountaineer",["spawns"]={[11]=true},["zoneID"]=11}
+data.Npc[278143]={["name"]="Ironforge Mountaineer",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
+data.Npc[278146]={["name"]="Dun Morogh Mountaineer",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[278147]={["name"]="Thelsamar Mountaineer",["spawns"]={[11]=true},["zoneID"]=11}
 data.Npc[278166]={["name"]="Mountaineer Cornelius",["minLevel"]=6,["maxLevel"]=6,["spawns"]={{{43.03,49.62}}},["zoneID"]=1}
 data.Npc[278184]={["name"]="Jank"}
@@ -15534,7 +15536,7 @@ data.Npc[278241]={["name"]="Samuro"}
 data.Npc[278242]={["name"]="Mai'Kyl"}
 data.Npc[278243]={["name"]="Bergrisst"}
 data.Npc[278245]={["name"]="Chief Thunder-Skins"}
-data.Npc[278256]={["name"]="Super Hogger",["spawns"]={[12]=true,[141]=true},["zoneID"]=141}
+data.Npc[278256]={["name"]="Super Hogger",["spawns"]={[12]=true,[14]=true,[141]=true},["zoneID"]=141}
 data.Npc[278268]={["name"]="Credit: Sapta"}
 data.Npc[278271]={["name"]="Beta Teleporter"}
 data.Npc[278305]={["name"]="Velician",["spawns"]={[616]=true},["zoneID"]=616}
@@ -15551,21 +15553,27 @@ data.Npc[278384]={["name"]="Ravaging Flood Elemental",["minLevel"]=38,["maxLevel
 data.Npc[278388]={["name"]="Ravaging Drought Elemental",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[400]=true},["zoneID"]=400}
 data.Npc[278395]={["name"]="Pumpkin",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[16591]=true},["zoneID"]=16591}
 data.Npc[278644]={["name"]="Warbringer Construct"}
-data.Npc[278677]={["name"]="Lord Kazzak",["spawns"]={[141]=true},["zoneID"]=141}
-data.Npc[278680]={["name"]="Gabbi Goodwhistle",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[12]=true,[141]=true},["zoneID"]=141}
-data.Npc[278779]={["name"]="Azuregos"}
+data.Npc[278677]={["name"]="Lord Kazzak",["spawns"]={[14]=true,[141]=true},["zoneID"]=14}
+data.Npc[278680]={["name"]="Gabbi Goodwhistle",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[12]=true,[14]=true,[141]=true,[1637]=true,[1638]=true},["zoneID"]=14}
+data.Npc[278779]={["name"]="Azuregos",["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[278796]={["name"]="Woodpaw Alpha"}
 data.Npc[278798]={["name"]="Woodpaw Mystic"}
-data.Npc[278799]={["name"]="Woodpaw Mongrel"}
+data.Npc[278799]={["name"]="Woodpaw Mongrel",["spawns"]={[14]=true},["zoneID"]=14}
 data.Npc[278857]={["name"]="Thunderaan",["spawns"]={[141]=true},["zoneID"]=141}
-data.Npc[278858]={["name"]="Unknown",["spawns"]={[12]=true},["zoneID"]=12}
-data.Npc[278863]={["name"]="Infernal",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[12]=true,[141]=true},["zoneID"]=12}
+data.Npc[278858]={["name"]="Unknown",["minLevel"]=33,["maxLevel"]=33,["spawns"]={[12]=true,[14]=true,[16593]=true},["zoneID"]=16593}
+data.Npc[278863]={["name"]="Infernal",["minLevel"]=30,["maxLevel"]=30,["spawns"]={[12]=true,[14]=true,[141]=true,[215]=true,[1519]=true,[1638]=true,[16593]=true},["zoneID"]=12}
 data.Npc[278875]={["name"]="Spirit Healer",["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[278978]={["name"]="Violet Flames"}
 data.Npc[279118]={["name"]="(DNT) Invisible Stalker"}
 data.Npc[279125]={["name"]="(DNT) Invisible Stalker"}
 data.Npc[279414]={["name"]="Hyjal Sentinel",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[279811]={["name"]="Young Diemetradon"}
+data.Npc[280422]={["name"]="Blackmaw Champion",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[280423]={["name"]="Blackmaw Thrall",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[280424]={["name"]="Blackmaw Headhunter",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[280425]={["name"]="Blackmaw Berserker",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16]=true},["zoneID"]=16}
+data.Npc[280426]={["name"]="Legashi Slayer",["minLevel"]=55,["maxLevel"]=57,["spawns"]={[16554]=true},["zoneID"]=16554}
+data.Npc[280427]={["name"]="Legashi Satyr",["minLevel"]=55,["maxLevel"]=55,["spawns"]={[16]=true},["zoneID"]=16}
 data.Npc[400001]={["name"]="Barber",["spawns"]={[36]=true},["zoneID"]=36}
 data.Npc[900100]={["name"]="Hyjal",["spawns"]={[1519]=true},["zoneID"]=1519}
 data.Npc[6110000]={["minLevel"]=1,["maxLevel"]=1,["spawns"]={[12]=true},["zoneID"]=12}
@@ -15607,7 +15615,7 @@ data.Item[147]={["name"]="Rugged Trapper's Pants"}
 data.Item[148]={["name"]="Rugged Trapper's Shirt"}
 data.Item[153]={["name"]="Primitive Kilt"}
 data.Item[154]={["name"]="Primitive Mantle"}
-data.Item[159]={["name"]="Refreshing Spring Water",["questRewards"]={8,381,1656,2158,2159,2160,2161},["vendors"]={151,152,227,258,274,295,465,491,734,791,829,955,982,1149,1237,1247,1250,1285,1328,1448,1452,1464,1682,1685,1691,1697,2084,2115,2134,2140,2303,2352,2364,2366,2381,2388,2397,2401,2664,2803,2806,2808,2820,2832,2908,3027,3072,3076,3085,3086,3158,3164,3186,3298,3313,3350,3400,3411,3481,3498,3541,3546,3587,3608,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4170,4181,4182,4190,4191,4192,4195,4223,4241,4255,4265,4266,4553,4554,4555,4571,4782,4875,4876,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5160,5483,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8307,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12033,12196,12246,12794,12959,12960,14371,14624,14731,14738,15174,16256,16458},["relatedQuests"]={99050}}
+data.Item[159]={["name"]="Refreshing Spring Water",["questRewards"]={8,381,1656,2158,2159,2160,2161},["vendors"]={151,152,227,258,274,295,465,491,734,791,829,955,982,1149,1237,1247,1250,1285,1328,1448,1452,1464,1682,1685,1691,1697,2084,2115,2134,2140,2303,2352,2364,2366,2381,2388,2397,2401,2664,2803,2806,2808,2820,2832,2908,3027,3072,3076,3085,3086,3158,3164,3186,3298,3313,3350,3400,3411,3481,3498,3541,3546,3587,3608,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4170,4181,4182,4190,4191,4192,4195,4223,4241,4255,4265,4266,4553,4554,4555,4571,4782,4875,4876,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5160,5483,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8307,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12033,12196,12246,12794,12959,12960,14371,14624,14731,14738,15174,16256,16458,255704},["relatedQuests"]={99050}}
 data.Item[182]={["name"]="Garrick's Head",["npcDrops"]={103}}
 data.Item[193]={["name"]="Tattered Cloth Vest",["vendors"]={2113,3160,4558}}
 data.Item[194]={["name"]="Tattered Cloth Pants",["vendors"]={2113,3160,4558}}
@@ -15625,12 +15633,12 @@ data.Item[239]={["name"]="Cured Leather Gloves",["vendors"]={1295,1695,3093,3097
 data.Item[285]={["name"]="Scalemail Vest",["vendors"]={956,1294,1341,3319,3493,3543,3682,4177,5125,5812,5819,8360}}
 data.Item[286]={["name"]="Scalemail Pants",["vendors"]={956,1294,1341,3319,3493,3543,3682,4177,5125,5812,5819,8360}}
 data.Item[287]={["name"]="Scalemail Boots",["npcDrops"]={11714},["vendors"]={956,1294,1341,3319,3493,3543,3682,4177,5125,5812,5819,8360}}
-data.Item[414]={["name"]="Dalaran Sharp",["npcDrops"]={36,95,98,114,117,121,122,123,124,126,127,154,199,391,422,423,424,426,428,430,445,446,449,450,452,453,454,456,480,481,500,501,502,504,517,518,545,547,548,550,580,589,590,594,596,598,599,619,622,623,624,625,626,634,636,639,641,657,711,712,824,830,834,1083,1093,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1183,1191,1197,1205,1210,1236,1393,1426,1725,1726,1727,1729,1731,1732,1767,1769,1770,1772,1773,1782,1867,1869,1888,1889,1891,1892,1893,1894,1895,1896,1909,1912,1913,1914,1915,1920,1940,1942,1944,1947,1948,1957,2053,2054,2058,2060,2061,2062,2063,2064,2065,2066,2067,2068,2120,2156,2157,2158,2159,2160,2168,2169,2176,2178,2180,2181,2182,2183,2185,2189,2190,2192,2202,2203,2212,2231,2234,2235,2236,2324,2332,2336,2337,2338,2339,2520,2676,3258,3260,3261,3263,3265,3266,3268,3269,3271,3272,3273,3274,3275,3278,3280,3283,3285,3286,3379,3380,3381,3382,3383,3384,3385,3386,3393,3397,3417,3454,3455,3461,3467,3528,3529,3530,3531,3532,3533,3577,3578,3586,3619,3640,3660,3662,3691,3692,3693,3694,3695,3715,3717,3732,3733,3734,3840,3853,3862,3875,3947,3989,3992,3999,4004,4012,4013,4014,4202,4416,4417,4418,5048,5055,5682,5755,5756,5761,5835,5837,6180,6669,7056,7067,7287,9316,9336,10373,10485,11910,11914,14872,261368,262119},["questRewards"]={224,97222},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265730}}
-data.Item[422]={["name"]="Dwarven Mild",["npcDrops"]={202,205,206,212,213,215,217,218,232,300,315,334,397,412,429,431,432,433,434,435,436,437,485,486,533,539,544,545,548,565,568,569,570,578,604,615,628,785,787,819,889,891,892,898,909,910,920,923,930,1007,1008,1009,1010,1011,1012,1018,1019,1024,1025,1026,1027,1028,1034,1035,1036,1051,1052,1053,1054,1057,1110,1111,1157,1158,1159,1160,1200,1251,1258,1270,1400,1418,1487,1663,1666,1706,1707,1708,1711,1715,1716,1754,1755,2090,2091,2102,2103,2238,2239,2240,2244,2260,2261,2264,2265,2266,2267,2268,2269,2270,2272,2304,2305,2335,2337,2344,2345,2346,2359,2360,2368,2371,2372,2373,2374,2375,2376,2377,2387,2403,2404,2415,2427,2428,2448,2449,2450,2451,2466,2503,2529,2850,2852,3376,3377,3378,3414,3457,3458,3459,3662,3691,3692,3693,3694,3695,3712,3715,3745,3748,3749,3750,3759,3765,3767,3770,3771,3772,3799,3801,3803,3806,3823,3844,3850,3854,3855,3857,3859,3862,3863,3866,3873,3875,3877,3897,3921,3922,3923,3924,3925,3941,3942,3988,3989,4022,4023,4024,4025,4026,4027,4032,4037,4040,4041,4050,4052,4056,4061,4064,4065,4093,4094,4095,4097,4099,4100,4101,4104,4107,4109,4275,4437,4438,4440,4442,4462,4463,4464,4490,4518,4519,4525,4531,4532,4535,4538,4539,4623,4798,4799,4805,4807,4809,4810,4811,4812,4823,4969,5414,5683,5859,5931,6206,6207,6211,6224,6226,6227,6233,6329,6523,7052,7053,7056,7068,7069,7070,7071,7072,7073,7075,7360,7603,7849,10427,12897,12902,12921,14281,14357,268622,268623},["questRewards"]={284},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4084,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265347,265730}}
+data.Item[414]={["name"]="Dalaran Sharp",["questRewards"]={224,97222},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265730,255703}}
+data.Item[422]={["name"]="Dwarven Mild",["questRewards"]={284},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4084,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265347,265730,255703}}
 data.Item[537]={["name"]="Dull Frenzy Scale",["npcDrops"]={1193,2173,2174,5185,5186,5435,6033,8236,12123,12124,12125}}
 data.Item[555]={["name"]="Rough Vulture Feathers",["npcDrops"]={154,199,462,1109}}
 data.Item[556]={["name"]="Buzzard Beak",["npcDrops"]={428,1194,1809,2829,2830,2831,2931,4692,4693,4694,4695,5428,5429,5430,5982,5983,7376,14268}}
-data.Item[647]={["name"]="Destiny"}
+data.Item[647]={["name"]="Destiny",["npcDrops"]={10558,250023,250027}}
 data.Item[710]={["name"]="Bracers of the People's Militia",["questRewards"]={102}}
 data.Item[711]={["name"]="Tattered Cloth Gloves",["vendors"]={2113,3160,4558}}
 data.Item[714]={["name"]="Dirty Leather Gloves",["vendors"]={2113,3074,3160,4558}}
@@ -15668,7 +15676,7 @@ data.Item[765]={["name"]="Silverleaf",["npcDrops"]={30,36,43,46,94,95,97,98,113,
 data.Item[766]={["name"]="Flanged Mace",["npcDrops"]={471,5288,248474,251261,251284,251622,251662,251707,251918,251966,252068,252802,252820,253195,253282,253511,254588,254589,255534,256966,256996,259433,260431,266851,270201,271486,271530,275703}}
 data.Item[767]={["name"]="Long Bo Staff",["npcDrops"]={471,3108,250282,251261,251284,251622,251662,251707,251918,251966,252068,252802,252820,253195,253282,253511,254588,254589,254596,254626,255534,256966,259433,259434,260157,260428,260430,260431,260432,266851,268530,270201,271486,271530,275703,275708,276061,276198,276415}}
 data.Item[768]={["name"]="Lumberjack Axe"}
-data.Item[769]={["name"]="Chunk of Boar Meat",["npcDrops"]={113,119,157,330,390,454,524,547,1125,1126,1127,1190,1191,1192,1689,1985,3098,3099,3100,3225}}
+data.Item[769]={["name"]="Chunk of Boar Meat",["npcDrops"]={113,119,157,330,390,454,524,547,1125,1126,1127,1190,1191,1192,1689,1985,3098,3099,3100,3225,255851}}
 data.Item[770]={["name"]="Pointy Crocolisk Tooth",["npcDrops"]={1082,1084,1087,1150,1151,1152,1400,1417,2089,2635,3581,4341,4342,4343,4344,4345,4841,13596,14233}}
 data.Item[771]={["name"]="Chipped Boar Tusk",["npcDrops"]={113,119,157,330,390,454,524,547,1125,1126,1127,1190,1191,1192,1689,3099,3100,3225}}
 data.Item[772]={["name"]="Large Candle",["npcDrops"]={40,327,475,476,248464,248474}}
@@ -15681,7 +15689,7 @@ data.Item[779]={["name"]="Shiny Seashell",["npcDrops"]={46,285,732,735,1543,1544
 data.Item[780]={["name"]="Torn Murloc Fin",["npcDrops"]={46,732,248278,276180}}
 data.Item[781]={["name"]="Stone Gnoll Hammer",["npcDrops"]={97,478}}
 data.Item[782]={["name"]="Painted Gnoll Armband",["npcDrops"]={97,478}}
-data.Item[783]={["name"]="Light Hide",["npcDrops"]={923,1189,1388,1770,2187,2974,3231,3241,3247,3416,3424,3463,3823,4129,270693}}
+data.Item[783]={["name"]="Light Hide",["npcDrops"]={1017,1892,3236,3241,3257,3653,4013,4824,5912,12431,263470,266852,270693}}
 data.Item[785]={["name"]="Mageroyal",["npcDrops"]={501,764,765,766,1030,1031,1032,1033,1039,1040,1041,1081,1812,1813,1953,1954,1955,1956,2022,2025,2027,2029,2030,2166,2655,3535,3733,3780,3781,3782,3783,3784,3834,3919,3931,4020,4021,4028,4029,4030,4541,5055,5354,5481,5485,5490,5761,5775,5881,6218,6219,6509,6510,6511,6512,6517,6518,6519,6527,6556,6557,6559,7100,7101,7104,7138,7139,7149,7584,8384,9601,10641,11458,11459,11461,11462,11464,11465,12219,12220,12223,12224,12836,13021,13022,13141,13142,13196,13197,13285,14303,14424,14448,275703},["questRewards"]={1581},["vendors"]={844,1313,3490,3548,4878,8305,14846}}
 data.Item[787]={["name"]="Slitherskin Mackerel",["npcDrops"]={113,116,379,474,478,822,1397,1993,2008,2009,2010,2011,2017,2018,2039,2949,2950,2976,2977,2978,2989,3100,3103,3104,3115,3116,3118,3121,3122,3126,3129,3195,3206,3207,3662,3691,3692,3693,3694,3695,5787,6124,7234},["vendors"]={1678,1684,2834,2842,3086,3178,3497,3540,4200,4221,4255,4305,4307,5814,6727,6738,6791,6807,7943,8137,8931,10367,11187,12962,14731}}
 data.Item[789]={["name"]="Stout Battlehammer"}
@@ -15740,7 +15748,7 @@ data.Item[863]={["name"]="Gloom Reaper"}
 data.Item[864]={["name"]="Knightly Longsword"}
 data.Item[865]={["name"]="Leaden Mace"}
 data.Item[866]={["name"]="Monk's Staff"}
-data.Item[867]={["name"]="Gloves of Holy Might"}
+data.Item[867]={["name"]="Gloves of Holy Might",["npcDrops"]={4303,7011,257910,263380}}
 data.Item[868]={["name"]="Ardent Custodian"}
 data.Item[869]={["name"]="Dazzling Longsword"}
 data.Item[870]={["name"]="Fiery War Axe",["npcDrops"]={256807}}
@@ -15773,7 +15781,7 @@ data.Item[921]={["name"]="A Faded Journal Page"}
 data.Item[922]={["name"]="Dacian Falx",["vendors"]={225,1287,1289,1441,3021,3331,3361,3539,4086,4171,4203,4569,5120,7231,11137}}
 data.Item[923]={["name"]="Longsword",["vendors"]={225,1287,1289,1441,3021,3331,3361,3539,4086,4171,4203,4569,5120,7231,11137}}
 data.Item[924]={["name"]="Maul",["vendors"]={225,1287,1289,1348,1441,3020,3360,3539,4086,4203,4233,4602,5121,11137}}
-data.Item[925]={["name"]="Flail",["vendors"]={225,1287,1289,1348,1441,3020,3360,3539,4086,4203,4233,4602,5121,11137}}
+data.Item[925]={["name"]="Flail",["vendors"]={225,1287,1289,1348,1441,3020,3360,3539,4086,4203,4233,4602,5121,11137,270570,275626}}
 data.Item[926]={["name"]="Battle Axe",["vendors"]={225,1287,1289,1441,3019,3409,3539,4086,4203,4232,4601,5119,11137,275622}}
 data.Item[927]={["name"]="Double Axe",["vendors"]={225,1287,1289,1441,3019,3409,3539,4086,4203,4232,4601,5119,11137,275622}}
 data.Item[928]={["name"]="Long Staff",["vendors"]={225,1287,1289,1348,1441,3020,3360,3409,3539,4086,4203,4233,4602,5121,11137,256507}}
@@ -15786,7 +15794,7 @@ data.Item[936]={["name"]="Midnight Mace"}
 data.Item[937]={["name"]="Black Duskwood Staff"}
 data.Item[938]={["name"]="Muddy Journal Pages"}
 data.Item[939]={["name"]="A Bloodstained Journal Page",["questRewards"]={79}}
-data.Item[940]={["name"]="Robes of Insight"}
+data.Item[940]={["name"]="Robes of Insight",["npcDrops"]={2656,5481,5648,5846,255276,255373,257916}}
 data.Item[942]={["name"]="Freezing Band"}
 data.Item[943]={["name"]="Warden Staff"}
 data.Item[944]={["name"]="Elemental Mage Staff"}
@@ -15843,7 +15851,7 @@ data.Item[1175]={["name"]="A Gold Tooth",["npcDrops"]={327}}
 data.Item[1176]={["name"]="Smelling Salts"}
 data.Item[1177]={["name"]="Oil of Olaf",["npcDrops"]={6908},["questRewards"]={61}}
 data.Item[1178]={["name"]="Explosive Rocket",["questRewards"]={61}}
-data.Item[1179]={["name"]="Ice Cold Milk",["npcDrops"]={95,98,114,117,121,122,123,124,125,126,127,157,171,199,379,391,422,423,424,426,430,440,442,445,446,449,450,452,453,454,456,458,481,485,500,501,502,504,505,506,513,515,517,518,519,520,545,547,548,550,572,578,580,589,590,594,596,598,599,619,622,623,624,625,626,634,636,639,641,642,643,644,645,646,647,657,711,712,824,834,846,1065,1083,1093,1109,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1183,1184,1191,1197,1202,1205,1206,1207,1210,1216,1222,1224,1236,1327,1380,1393,1398,1399,1424,1425,1426,1725,1726,1727,1729,1731,1732,1763,1766,1767,1768,1769,1770,1772,1773,1778,1779,1782,1797,1865,1866,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1920,1924,1939,1940,1942,1943,1944,1947,1948,1953,1954,1955,1956,1957,1958,1971,1972,1973,1974,1981,1983,2053,2054,2058,2060,2061,2062,2063,2064,2065,2066,2067,2068,2106,2120,2149,2156,2157,2158,2159,2160,2164,2167,2168,2169,2170,2171,2174,2176,2177,2178,2179,2180,2181,2182,2183,2184,2185,2186,2189,2190,2191,2192,2201,2202,2203,2204,2205,2206,2207,2208,2212,2231,2232,2234,2235,2236,2283,2324,2332,2336,2337,2338,2339,2477,2478,2520,2676,3239,3256,3258,3260,3261,3263,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3379,3380,3381,3382,3383,3384,3385,3386,3389,3393,3394,3395,3396,3397,3438,3445,3450,3452,3454,3455,3456,3461,3464,3465,3467,3470,3471,3528,3529,3530,3531,3532,3533,3577,3578,3586,3619,3640,3654,3655,3660,3662,3667,3669,3670,3671,3672,3673,3712,3713,3715,3717,3727,3730,3823,3840,3853,3855,3862,3875,3944,3947,3988,3989,3991,3992,3993,3999,4001,4003,4012,4014,4036,4070,4096,4316,4416,4417,4418,5048,5055,5682,5755,5756,5761,5775,5830,5835,5836,5837,5838,5841,5863,6020,6133,6180,6244,6466,6494,6497,6570,6606,6669,6909,7015,7016,7017,7050,7051,7053,7067,7170,7287,7288,7310,9316,9336,9456,9523,9524,10157,10158,10159,10160,10323,10373,10485,11318,11319,11322,11323,11324,11517,11518,11519,11520,11551,11714,11910,11911,11912,11913,11914,11915,11917,11918,12138,12319,12320,12321,13157,14270,14271,14429},["questRewards"]={64,97237},["vendors"]={227,258,274,295,465,491,734,791,955,982,1237,1247,1285,1328,1448,1452,1464,1682,1685,1697,2140,2303,2352,2364,2366,2388,2401,2803,2806,2832,3086,3298,3313,3411,3481,3498,3541,3546,3577,3621,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4181,4182,4190,4191,4192,4195,4255,4266,4554,4555,4571,4782,4875,4876,4879,4893,4963,4981,5111,5112,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,12019,12021,12026,12027,12196,12794,12959,12960,14371,14624,14731,15174,16256,16458,29049,32413,32631,43411,243815,252080,252390,254089,254358,255894,255895,255940,256675,257595,259860,259863,261313,265346,265730,271005}}
+data.Item[1179]={["name"]="Ice Cold Milk",["questRewards"]={64,97237},["vendors"]={227,258,274,295,465,491,734,791,955,982,1237,1247,1285,1328,1448,1452,1464,1682,1685,1697,2140,2303,2352,2364,2366,2388,2401,2803,2806,2832,3086,3298,3313,3411,3481,3498,3541,3546,3577,3621,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4181,4182,4190,4191,4192,4195,4255,4266,4554,4555,4571,4782,4875,4876,4879,4893,4963,4981,5111,5112,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,12019,12021,12026,12027,12196,12794,12959,12960,14371,14624,14731,15174,16256,16458,29049,32413,32631,43411,243815,252080,252390,254089,254358,255894,255895,255940,256675,257595,259860,259863,261313,265346,265730,271005,255704}}
 data.Item[1180]={["name"]="Scroll of Stamina",["npcDrops"]={1022,3503},["questRewards"]={103},["vendors"]={958,1316,4581,14847}}
 data.Item[1181]={["name"]="Scroll of Spirit",["vendors"]={958,1316,4581,14847}}
 data.Item[1182]={["name"]="Brass-studded Bracers",["questRewards"]={88}}
@@ -15864,7 +15872,7 @@ data.Item[1201]={["name"]="Dull Heater Shield",["vendors"]={1249,2046,3613,4240,
 data.Item[1202]={["name"]="Wall Shield",["npcDrops"]={3528},["vendors"]={3319,3528,4187,4559,4560,5107,8360}}
 data.Item[1203]={["name"]="Aegis of Stormwind"}
 data.Item[1204]={["name"]="The Green Tower"}
-data.Item[1205]={["name"]="Melon Juice",["npcDrops"]={3,48,202,203,205,206,210,212,213,215,217,218,232,288,300,314,315,334,335,379,397,412,429,431,432,433,434,435,436,437,440,445,485,486,503,507,511,518,522,531,533,534,539,544,545,565,568,569,570,578,579,584,604,615,628,703,711,771,785,787,819,889,891,892,898,909,910,920,923,930,947,948,1007,1008,1009,1010,1011,1012,1013,1014,1018,1019,1024,1025,1026,1027,1028,1029,1032,1034,1035,1036,1037,1038,1039,1040,1041,1042,1051,1052,1053,1054,1057,1071,1073,1110,1111,1157,1158,1159,1160,1169,1200,1251,1258,1259,1270,1327,1364,1400,1417,1418,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1754,1755,2089,2090,2091,2102,2103,2108,2238,2239,2240,2241,2244,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2304,2305,2319,2333,2335,2337,2344,2345,2346,2350,2354,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2387,2403,2404,2411,2413,2414,2415,2427,2428,2448,2449,2450,2451,2503,2529,2850,2852,3374,3375,3376,3377,3378,3392,3414,3434,3435,3436,3457,3458,3459,3577,3660,3664,3696,3711,3712,3713,3715,3717,3725,3727,3728,3730,3732,3733,3734,3735,3736,3737,3739,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3773,3774,3780,3781,3782,3783,3784,3789,3791,3792,3797,3799,3801,3802,3803,3804,3806,3807,3808,3833,3834,3849,3850,3851,3853,3854,3855,3857,3859,3863,3866,3872,3873,3875,3877,3879,3886,3887,3893,3897,3898,3899,3900,3914,3917,3919,3921,3922,3923,3924,3925,3926,3927,3931,3932,3940,3941,3942,3943,3944,3986,3987,3991,3993,3998,3999,4002,4003,4004,4022,4023,4024,4025,4026,4027,4028,4029,4030,4032,4037,4040,4044,4050,4051,4052,4053,4054,4056,4057,4061,4064,4065,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4111,4112,4113,4114,4116,4202,4273,4275,4278,4279,4409,4420,4421,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4490,4510,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4535,4538,4539,4619,4623,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4823,4827,4831,4832,4842,4969,5414,5418,5683,5797,5798,5799,5800,5847,5848,5849,5851,5859,5864,5915,5916,5930,5931,5932,6035,6115,6132,6168,6170,6206,6207,6208,6209,6210,6211,6212,6213,6221,6222,6223,6224,6225,6226,6227,6230,6233,6234,6243,6329,6391,6392,6407,6523,6547,6668,7053,7068,7069,7070,7071,7072,7073,7075,7360,7404,7603,7843,7849,8518,10427,10559,10617,10639,10640,10641,10643,10647,10720,10758,10759,10760,10761,10896,11656,11680,11681,11682,11683,11684,11697,11858,12579,12736,12856,12859,12860,12863,12896,12897,12902,12918,12921,14267,14275,14276,14277,14278,14281,14357,14424,14425,14426,14427,14682,14686,14693},["questRewards"]={1025},["vendors"]={227,258,274,295,465,734,791,955,982,1149,1237,1247,1285,1328,1448,1452,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3498,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4876,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32413,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,261313,265346,265730,271005}}
+data.Item[1205]={["name"]="Melon Juice",["questRewards"]={1025},["vendors"]={227,258,274,295,465,734,791,955,982,1149,1237,1247,1285,1328,1448,1452,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3498,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,3962,4082,4084,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4876,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32413,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,261313,265346,265730,271005,255704}}
 data.Item[1206]={["name"]="Moss Agate"}
 data.Item[1207]={["name"]="Murphstar"}
 data.Item[1208]={["name"]="Maybell's Love Letter"}
@@ -16021,7 +16029,7 @@ data.Item[1478]={["name"]="Scroll of Protection II",["npcDrops"]={4151},["vendor
 data.Item[1479]={["name"]="Salma's Oven Mitts",["questRewards"]={38}}
 data.Item[1480]={["name"]="Fist of the People's Militia",["questRewards"]={14}}
 data.Item[1481]={["name"]="Grimclaw",["npcDrops"]={4789,4798,4799,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4822,4823,4825,4827,12876}}
-data.Item[1482]={["name"]="Shadowfang",["npcDrops"]={2529,3855,3857,3859,3863,3865,3873,3875,3877}}
+data.Item[1482]={["name"]="Shadowfang",["npcDrops"]={2529,3855,3857,3859,3863,3865,3873,3875,3877,3868}}
 data.Item[1483]={["name"]="Face Smasher",["npcDrops"]={2529,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877}}
 data.Item[1484]={["name"]="Witching Stave",["npcDrops"]={2529,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3873,3875,3877,14682}}
 data.Item[1485]={["name"]="Pitchfork"}
@@ -16081,7 +16089,7 @@ data.Item[1630]={["name"]="Broken Electro-lantern",["npcDrops"]={674,675,676,677
 data.Item[1637]={["name"]="Letter to Ello"}
 data.Item[1639]={["name"]="Grinning Axe"}
 data.Item[1640]={["name"]="Monstrous War Axe"}
-data.Item[1645]={["name"]="Moonberry Juice",["npcDrops"]={232,359,379,422,669,670,672,674,675,676,678,679,680,687,709,710,723,742,743,744,745,746,747,750,751,752,756,768,769,781,782,783,784,818,863,864,865,922,1059,1060,1061,1081,1088,1488,1489,1490,1491,1492,1493,1494,1551,1559,1561,1562,1563,1564,1565,1653,1907,2287,2433,2521,2522,2530,2534,2535,2536,2541,2544,2546,2547,2548,2549,2550,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2676,2680,2691,2692,2693,2694,2717,2718,2719,2720,2726,2736,2817,2850,2852,2925,2927,2928,2929,2944,2945,3094,3577,3640,4328,4329,4331,4334,4403,4404,4405,4442,4465,4466,4467,4468,4505,4506,4848,4849,4853,4854,4855,4860,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5249,5251,5253,5254,5255,5256,5258,5259,5261,5263,5267,5269,5270,5271,5273,5277,5280,5283,5292,5293,5295,5296,5297,5299,5307,5327,5328,5331,5332,5333,5334,5335,5336,5337,5343,5345,5346,5354,5359,5360,5361,5362,5363,5364,5366,5399,5400,5401,5420,5422,5425,5426,5431,5451,5456,5459,5466,5467,5471,5472,5473,5474,5475,5481,5485,5490,5615,5616,5617,5618,5623,5645,5646,5647,5648,5649,5650,5839,5840,5843,5844,5846,5852,5853,5854,5855,5858,5860,5861,5862,5881,5974,5975,5976,5979,5982,5983,5996,5997,5998,5999,6000,6001,6002,6003,6004,6005,6006,6116,6117,6118,6125,6126,6127,6135,6137,6184,6185,6186,6187,6188,6190,6193,6194,6195,6196,6198,6199,6517,6647,6650,6651,7011,7012,7022,7076,7077,7078,7091,7105,7106,7109,7112,7113,7114,7115,7118,7120,7153,7154,7155,7228,7246,7247,7272,7274,7276,7286,7290,7291,7309,7320,7321,7396,7397,7438,7584,7604,7605,7606,7608,7665,7666,7669,7725,7726,7727,7767,7789,7795,7796,7797,7805,7808,7809,7847,7848,7855,7856,7857,7858,7864,7883,7899,7901,7902,7995,7996,8075,8136,8199,8200,8201,8202,8203,8210,8214,8216,8217,8218,8219,8282,8283,8296,8299,8318,8319,8337,8384,8391,8402,8419,8442,8447,8497,8504,8566,8578,8636,8637,8917,8956,9240,9318,9396,9916,10080,10081,10082,10200,10637,10802,10982,11440,11442,11443,11462,11659,11687,11738,11790,11791,11792,11793,11794,12046,12216,12217,12218,12223,12224,13141,13142,13718,13738,13739,13740,13741,13742,14123,14224,14236,14445,14446,14447,14448,14492,14523,14603,14621,14638,14639,14661},["vendors"]={258,274,295,465,734,955,982,1149,1237,1247,1285,1328,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,265730,271005}}
+data.Item[1645]={["name"]="Moonberry Juice",["vendors"]={258,274,295,465,734,955,982,1149,1237,1247,1285,1328,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,265730,271005,255704}}
 data.Item[1652]={["name"]="Sturdy Lunchbox",["npcDrops"]={675,14492}}
 data.Item[1656]={["name"]="Translated Letter"}
 data.Item[1659]={["name"]="Engineering Gloves"}
@@ -16090,7 +16098,7 @@ data.Item[1677]={["name"]="Drake-scale Vest"}
 data.Item[1678]={["name"]="Black Ogre Kickers"}
 data.Item[1679]={["name"]="Korg Bat"}
 data.Item[1680]={["name"]="Headchopper"}
-data.Item[1685]={["name"]="Troll-hide Bag",["npcDrops"]={687,731,1087,1550,1557,1558,1822,2505,2544,2657,2659,2680,2686,2725,2726,2734,2736,2791,2923,2924,2925,4324,4399,5225,5226,5244,5245,5246,5247,5260,5262,5278,5286,5287,5288,5300,5304,5305,5419,5420,5421,5422,5423,5424,5425,5426,5427,5428,5431,5432,5452,5454,5455,5456,5458,5461,5462,5850,5857,5982,5983,5984,5988,5990,5992,6505,6506,6508,6509,6511,7097,7125,7269,7977,8095,8120,8196,8311,8336,8438,8667,8675,8909,8921,8959,8960,9162,9165,9166,9318,9396,9683,10981,11777,11778,11781,11782,11783,11784,11786,11788,11789,12218,12219,12220,13323,14123,669,710,750,751,1488,1491,1562,1563,1564,1783,1791,1907,2537,2642,2644,2645,2646,2649,2655,2681,2691,2693,2694,2926,2928,2929,3976,4323,4404,4465,4466,4853,4855,4860,5229,5232,5234,5255,5259,5270,5271,5283,5291,5292,5299,5333,5334,5335,5336,5337,5471,5472,5474,5616,5617,5623,5648,5649,5650,5839,5843,5854,5855,5858,5860,5861,6117,6127,6196,7105,7109,7113,7154,7155,7246,7276,7286,7396,7397,7604,7726,7847,7855,7856,7857,7858,7996,8319,8566,8889,8890,8891,8912,8958,11790,11791,11792,12206,12216,12217,12221,12222,12223,12224,12242,13141,13142,13599,221259,221260,224386}}
+data.Item[1685]={["name"]="Troll-hide Bag",["npcDrops"]={687,731,1087,1550,1557,1558,1822,2505,2544,2657,2659,2680,2686,2725,2726,2734,2736,2791,2923,2924,2925,4324,4399,5225,5226,5244,5245,5246,5247,5260,5262,5278,5286,5287,5288,5300,5304,5305,5419,5420,5421,5422,5423,5424,5425,5426,5427,5428,5431,5432,5452,5454,5455,5456,5458,5461,5462,5850,5857,5982,5983,5984,5988,5990,5992,6505,6506,6508,6509,6511,7097,7125,7269,7977,8095,8120,8196,8311,8336,8438,8667,8675,8909,8921,8959,8960,9162,9165,9166,9318,9396,9683,10981,11777,11778,11781,11782,11783,11784,11786,11788,11789,12218,12219,12220,13323,14123,1488,1489,1907,2648,2656,2658,5234,5251,5254,5617,5650,5854,6514,7856,12221,13596,257916,258042,258687,261497}}
 data.Item[1686]={["name"]="Bristly Whisker",["npcDrops"]={681,682,683,684,728,729,736,767,768,772,976,977,1085,2406,2407,2731,2732,5934,14222}}
 data.Item[1687]={["name"]="Retractable Claw",["npcDrops"]={681,682,683,736,976,977,1085,2406,2407,5934,14222}}
 data.Item[1688]={["name"]="Long Soft Tail",["npcDrops"]={684,728,729,756,767,768,772,1713,2731,2732,2734,2850,7430,7431,7432,7433,7434,10200,10737,10741}}
@@ -16101,8 +16109,8 @@ data.Item[1702]={["name"]="Intact Basilisk Spine",["npcDrops"]={688,689,690,4041
 data.Item[1703]={["name"]="Crystal Basilisk Spine",["npcDrops"]={689}}
 data.Item[1705]={["name"]="Lesser Moonstone",["npcDrops"]={3,48,92,115,202,203,205,206,210,212,213,215,218,232,300,314,315,334,335,345,397,412,428,429,430,431,432,433,434,435,436,437,445,446,452,485,486,504,511,518,522,531,533,544,565,568,569,570,579,580,587,588,589,590,594,595,598,604,615,628,634,674,681,682,683,685,686,688,689,690,694,697,699,701,702,703,710,711,736,740,741,755,757,767,769,775,785,787,819,824,855,856,871,877,879,889,891,892,898,905,909,910,920,921,923,930,937,938,940,941,943,948,949,976,977,978,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1084,1085,1094,1096,1097,1108,1110,1111,1114,1150,1151,1152,1157,1158,1159,1160,1161,1162,1164,1165,1167,1169,1178,1180,1181,1183,1189,1200,1210,1251,1258,1259,1270,1353,1364,1393,1400,1417,1418,1426,1487,1551,1557,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1725,1727,1732,1733,1754,1755,1779,1888,1914,1947,1954,1973,1974,2054,2089,2090,2091,2102,2103,2120,2160,2183,2236,2240,2241,2242,2244,2248,2249,2250,2251,2252,2253,2254,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2283,2287,2304,2305,2318,2319,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2421,2427,2428,2431,2440,2448,2449,2450,2451,2477,2478,2503,2529,2552,2553,2554,2555,2556,2557,2559,2560,2562,2563,2564,2565,2566,2567,2572,2573,2574,2575,2577,2578,2579,2581,2582,2586,2587,2589,2590,2595,2618,2619,2628,2714,2717,2720,2721,2727,2731,2732,2734,2736,2739,2760,2791,2793,2817,2829,2850,2852,2929,3237,3238,3239,3241,3249,3250,3252,3263,3269,3273,3280,3374,3375,3376,3377,3378,3385,3392,3414,3424,3434,3435,3436,3456,3457,3458,3459,3461,3466,3472,3473,3476,3640,3660,3664,3696,3711,3715,3727,3736,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3814,3815,3817,3818,3819,3820,3821,3823,3824,3825,3833,3834,3840,3854,3855,3857,3859,3863,3865,3866,3868,3873,3875,3877,3879,3893,3899,3900,3917,3919,3921,3922,3923,3924,3925,3926,3928,3931,3932,3940,3941,3943,3944,3984,3985,3992,3993,3999,4003,4004,4012,4013,4014,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4066,4067,4070,4073,4074,4093,4094,4095,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4250,4273,4280,4281,4282,4283,4284,4285,4286,4287,4288,4291,4293,4296,4297,4299,4304,4306,4308,4409,4416,4427,4435,4436,4437,4438,4440,4442,4457,4458,4461,4462,4463,4464,4479,4480,4481,4490,4499,4504,4510,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4540,4541,4548,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4653,4655,4657,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4689,4692,4695,4696,4697,4700,4701,4711,4712,4713,4714,4715,4718,4719,4726,4727,4728,4729,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4844,4846,4851,4852,4863,4969,4978,5053,5056,5185,5247,5292,5293,5295,5336,5420,5428,5600,5623,5683,5755,5756,5762,5763,5797,5798,5799,5800,5831,5834,5851,5856,5859,5864,5916,5930,5931,5934,5937,6035,6068,6071,6072,6073,6115,6132,6167,6168,6170,6206,6207,6208,6209,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6228,6229,6230,6231,6232,6233,6234,6235,6329,6391,6392,6407,6426,6427,6509,6523,6547,6575,6668,6733,7033,7035,7047,7053,7068,7069,7071,7078,7079,7154,7156,7170,7175,7290,7327,7328,7329,7332,7333,7335,7349,7360,7361,7404,7442,7457,7603,7768,7800,7843,7855,7872,7873,7874,8518,8889,8890,8891,8892,8894,8895,8896,8899,8905,8906,8909,8910,9377,9438,9445,9476,9779,10617,10639,10644,10720,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11563,11576,11577,11578,11656,11680,11681,11682,11683,11684,11687,11697,11741,11786,11921,12347,12579,12676,12677,12678,12759,12836,12856,12876,12896,12897,12902,12918,12976,12977,13019,14277,14279,14281,14357,14426,14427,14682,14693,15808}}
 data.Item[1706]={["name"]="Azuredeep Shards",["npcDrops"]={691}}
-data.Item[1707]={["name"]="Stormwind Brie",["npcDrops"]={412,422,587,588,595,597,660,667,671,689,694,696,697,701,759,760,761,762,775,780,813,814,815,871,873,875,879,937,938,939,940,941,942,943,976,977,978,979,1081,1096,1097,1114,1142,1144,1150,1151,1421,1561,1562,1563,2240,2241,2242,2243,2245,2246,2247,2248,2249,2253,2254,2255,2256,2257,2271,2272,2287,2306,2316,2318,2319,2358,2359,2375,2376,2377,2415,2420,2421,2422,2423,2431,2434,2440,2545,2554,2555,2556,2562,2564,2566,2567,2569,2570,2571,2573,2574,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2595,2596,2597,2598,2599,2600,2604,2607,2612,2618,2628,2635,2636,2701,2715,2717,2718,2721,2723,2733,2738,2740,2742,2743,2745,2773,2780,2781,2782,2793,2817,2850,2852,2860,2893,2894,3662,3691,3692,3693,3694,3695,3715,3981,3984,3985,4095,4130,4131,4132,4133,4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4308,4460,4479,4480,4481,4540,4635,4636,4637,4640,4642,4644,4645,4654,4656,4657,4663,4664,4666,4672,4673,4674,4675,4711,4723,4834,4849,4850,4852,4855,4860,4861,4966,5044,5045,5046,5057,5085,5086,5184,5600,5601,5602,5644,5854,6238,6426,6427,6547,6575,7011,7012,7022,7030,7071,7078,7175,7290,7309,7320,7328,7329,7334,7337,7342,7344,7346,7347,7348,7353,7405,7489,8477,8637,11876,13019,14221,14356,4844,4845,4846,5616},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32403,32631,251955,252080,265730}}
-data.Item[1708]={["name"]="Sweet Nectar",["vendors"]={258,274,295,465,734,955,982,1149,1237,1247,1285,1328,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,265730,271005}}
+data.Item[1707]={["name"]="Stormwind Brie",["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32403,32631,251955,252080,265730,255703}}
+data.Item[1708]={["name"]="Sweet Nectar",["vendors"]={258,274,295,465,734,955,982,1149,1237,1247,1285,1328,1464,1697,2084,2303,2352,2364,2366,2388,2401,2803,2806,2808,2820,2832,2908,3086,3298,3313,3350,3411,3541,3546,3577,3621,3625,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4170,4181,4190,4191,4192,4195,4241,4255,4266,4554,4555,4571,4782,4875,4879,4893,4896,4963,4981,5101,5111,5112,5134,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7942,7943,8125,8137,8139,8143,8150,8152,8362,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,11555,12019,12021,12026,12027,12196,12246,12794,12959,12960,14371,14624,14731,14963,14964,15124,15125,15174,16256,16458,29049,32631,43411,243815,252080,254089,255894,255895,255897,255940,256675,257595,259860,259863,260343,265730,271005,255704}}
 data.Item[1710]={["name"]="Greater Healing Potion",["npcDrops"]={117,422,587,588,595,597,660,667,669,671,674,675,677,678,679,686,689,694,696,697,699,701,702,710,741,747,750,751,752,755,756,757,759,760,761,762,763,764,765,766,769,775,780,781,783,813,814,815,818,861,862,871,873,875,877,879,921,922,937,938,939,940,941,942,943,976,977,978,979,1059,1062,1081,1088,1094,1095,1096,1097,1106,1142,1144,1151,1421,1488,1489,1490,1491,1551,1561,1562,1563,1564,1653,1783,1784,1785,1787,1789,1793,1795,1796,1802,1806,1833,1834,1845,1884,1907,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2271,2272,2287,2304,2306,2318,2319,2320,2358,2359,2369,2374,2375,2376,2377,2407,2411,2412,2413,2414,2415,2416,2417,2420,2421,2422,2423,2431,2434,2440,2452,2453,2505,2521,2522,2534,2536,2543,2545,2552,2553,2554,2555,2556,2557,2558,2562,2564,2566,2567,2569,2570,2571,2572,2573,2574,2575,2577,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2595,2596,2597,2598,2599,2600,2601,2602,2603,2604,2606,2607,2609,2612,2618,2619,2624,2628,2636,2640,2642,2643,2644,2645,2646,2647,2649,2650,2651,2652,2653,2654,2655,2656,2676,2701,2714,2715,2716,2717,2718,2719,2720,2721,2723,2729,2733,2738,2739,2740,2742,2743,2744,2745,2764,2765,2773,2779,2780,2781,2782,2783,2793,2817,2850,2852,2892,2893,2894,2906,2907,2924,2932,2950,2992,3715,3981,3984,3985,4062,4063,4095,4096,4131,4132,4133,4260,4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4308,4358,4359,4360,4361,4362,4363,4382,4385,4386,4387,4401,4402,4457,4458,4459,4460,4461,4467,4468,4469,4475,4479,4480,4481,4493,4494,4504,4505,4506,4540,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4653,4654,4655,4656,4657,4658,4659,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4677,4679,4680,4682,4684,4686,4687,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4834,4844,4845,4846,4847,4850,4851,4852,4856,5044,5045,5046,5057,5085,5184,5224,5235,5274,5402,5472,5473,5474,5475,5477,5600,5601,5602,5615,5616,5617,5618,5622,5623,5643,5644,5645,5646,5647,5760,5771,5839,5840,5843,5844,5846,5852,5853,5854,5860,5861,5862,5933,5975,5976,6068,6069,6070,6072,6117,6126,6129,6185,6188,6190,6194,6198,6200,6201,6202,6238,6350,6426,6427,6547,6556,6557,6559,6575,6733,7011,7012,7026,7027,7028,7030,7033,7034,7035,7040,7041,7042,7043,7055,7073,7078,7086,7175,7327,7328,7329,7332,7335,7337,7340,7341,7342,7344,7345,7346,7347,7348,7352,7353,7360,7438,7439,7440,7441,7447,7450,7523,7524,7666,7855,7856,7857,7858,7872,7873,7874,7885,7895,8283,8419,8504,8521,8528,8532,8539,8542,8543,8544,8545,8546,8548,8550,8553,8556,8558,8561,8562,8566,8606,8637,8766,8837,9045,9096,9097,9098,9216,9241,9262,9263,9264,9265,9269,9447,9448,9450,9451,9452,9583,9693,9701,9716,9817,9819,9916,10083,10317,10381,10390,10398,10399,10400,10405,10406,10409,10411,10412,10419,10463,10605,10608,10943,10979,11290,11291,11317,11448,11450,11455,11473,11476,11477,11483,11559,11561,11562,11563,11657,11685,11686,11687,11791,11876,11880,12217,12221,12222,12250,12340,12387,12836,12865,12976,12977,13019,14221,14225,14226,14229,14230,14231,14356,14487,14488,15335,15747,15748,15750,15751,15753,15754,15816,15817},["vendors"]={2380,2480,2812,2848,4899,12245}}
 data.Item[1711]={["name"]="Scroll of Stamina II",["npcDrops"]={2544,2560,4151},["vendors"]={1316,2805,4581,4878,12246,14847}}
 data.Item[1712]={["name"]="Scroll of Spirit II",["npcDrops"]={687},["vendors"]={1316,2805,4581,4878}}
@@ -16351,13 +16359,13 @@ data.Item[2054]={["name"]="Trogg Hand Axe",["npcDrops"]={1718}}
 data.Item[2055]={["name"]="Small Wooden Hammer",["npcDrops"]={80}}
 data.Item[2057]={["name"]="Pitted Defias Shortsword",["npcDrops"]={38,103,251160}}
 data.Item[2058]={["name"]="Kazon's Maul"}
-data.Item[2059]={["name"]="Sentry Cloak"}
+data.Item[2059]={["name"]="Sentry Cloak",["npcDrops"]={434,1008,1009,1015,1034,1040,1111,1112,1258,2268,2372,3377,3459,3758,3763,3772,3781,4021,4053,4054,4437,4807,4818,5756,5832,5931,6210,247016,277645}}
 data.Item[2064]={["name"]="Trogg Club",["npcDrops"]={1118}}
 data.Item[2065]={["name"]="Rockjaw Blade",["npcDrops"]={1116}}
 data.Item[2066]={["name"]="Skull Hatchet",["npcDrops"]={1115}}
 data.Item[2067]={["name"]="Frostbit Staff",["npcDrops"]={1117}}
 data.Item[2069]={["name"]="Black Bear Hide Vest"}
-data.Item[2070]={["name"]="Darnassian Bleu",["npcDrops"]={38,43,46,60,61,80,94,97,103,116,285,327,448,473,474,475,476,478,525,583,706,732,880,881,1115,1117,1120,1123,1124,1135,1196,1211,1397,1501,1502,1505,1506,1507,1509,1522,1523,1529,1534,1535,1536,1537,1538,1539,1540,1543,1544,1545,1657,1660,1662,1664,1665,1667,1675,1688,1890,1916,1918,1934,1935,1936,1986,1988,1989,1993,1994,2003,2004,2005,2007,2008,2009,2010,2011,2012,2015,2017,2018,2019,2020,2021,2038,2949,2950,2951,2960,2962,2963,2964,2965,2976,2977,2978,2979,2989,2990,3103,3104,3106,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3128,3129,3130,3131,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3227,3662,3691,3692,3693,3694,3695,5786,5808,5809,6093,6113,6123,6846,6866,6927,7318,14431,259433,259434},["questRewards"]={2159},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265347,265730}}
+data.Item[2070]={["name"]="Darnassian Bleu",["questRewards"]={2159},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32413,32631,251955,252080,265347,265730,255703}}
 data.Item[2072]={["name"]="Dwarven Magestaff"}
 data.Item[2073]={["name"]="Dwarven Hatchet"}
 data.Item[2074]={["name"]="Solid Shortblade",["questRewards"]={214}}
@@ -16501,7 +16509,7 @@ data.Item[2245]={["name"]="Helm of Narv"}
 data.Item[2246]={["name"]="Myrmidon's Signet"}
 data.Item[2249]={["name"]="Militia Buckler",["questRewards"]={11}}
 data.Item[2250]={["name"]="Dusky Crab Cakes"}
-data.Item[2251]={["name"]="Gooey Spider Leg",["npcDrops"]={217,539,569,574,616,930,949,1111,1112,2348,2349,2350,2563,2565,3819,3820,3821,4040,14279}}
+data.Item[2251]={["name"]="Gooey Spider Leg",["npcDrops"]={217,539,569,574,616,930,949,1111,1112,2348,2349,2350,2563,2565,3819,3820,3821,4040,14279,260803,260804}}
 data.Item[2252]={["name"]="Miscellaneous Goblin Supplies"}
 data.Item[2254]={["name"]="Icepane Warhammer"}
 data.Item[2256]={["name"]="Skeletal Club"}
@@ -16519,7 +16527,7 @@ data.Item[2268]={["name"]="Stonesplinter Blade",["npcDrops"]={1161,1162}}
 data.Item[2271]={["name"]="Staff of the Blessed Seer",["npcDrops"]={4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4978,12876,12902}}
 data.Item[2274]={["name"]="Sapper's Gloves"}
 data.Item[2276]={["name"]="Swampwalker Boots"}
-data.Item[2277]={["name"]="Necromancer Leggings"}
+data.Item[2277]={["name"]="Necromancer Leggings",["npcDrops"]={587,588,595,671,699,858,871,940,941,1085,1096,2240,2252,2556,2557,2588,3984,4130,4341,4411,4640,4674,5935,7078,7175,7335,7349,250187,256798,258799,258804,258897}}
 data.Item[2278]={["name"]="Forest Tracker Epaulets"}
 data.Item[2280]={["name"]="Kam's Walking Stick",["npcDrops"]={1666}}
 data.Item[2281]={["name"]="Rodentia Flint Axe",["npcDrops"]={1176,1202}}
@@ -16552,10 +16560,10 @@ data.Item[2316]={["name"]="Dark Leather Cloak"}
 data.Item[2317]={["name"]="Dark Leather Tunic"}
 data.Item[2318]={["name"]="Light Leather"}
 data.Item[2319]={["name"]="Medium Leather",["npcDrops"]={213,565,2351,3238,3239,3245,3809,4067,4128,248299,260809},["vendors"]={14846}}
-data.Item[2320]={["name"]="Coarse Thread",["vendors"]={66,777,843,960,989,1148,1250,1286,1347,1454,1456,1465,1474,1672,1692,2118,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3091,3096,3168,3187,3364,3366,3367,3482,3485,3499,3556,3614,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15165,15179,3605,242498,247227,251973,251991,251993,252020,252376,252380,252449,254360,254695,257003,257024,260559,260570,267324,267327,267330,267333,267336}}
-data.Item[2321]={["name"]="Fine Thread",["vendors"]={777,843,960,989,1148,1286,1347,1454,1456,1465,1474,1672,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3482,3485,3499,3556,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,252449,254360,254695,260559,260570}}
+data.Item[2320]={["name"]="Coarse Thread",["vendors"]={66,777,843,960,989,1148,1250,1286,1347,1454,1456,1465,1474,1672,1692,2118,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3091,3096,3168,3187,3364,3366,3367,3482,3485,3499,3556,3614,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15165,15179,3605,242498,247227,251973,251991,251993,252020,252376,252380,252449,254360,254695,257003,257024,260559,260570,267324,267327,267330,267333,267336,255701}}
+data.Item[2321]={["name"]="Fine Thread",["vendors"]={777,843,960,989,1148,1286,1347,1454,1456,1465,1474,1672,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3482,3485,3499,3556,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,252449,254360,254695,255701,256629,260559,260570}}
 data.Item[2324]={["name"]="Bleach",["vendors"]={66,777,843,960,989,1250,1347,1454,1456,1465,1474,1672,1692,2118,2225,2381,2393,2394,2668,2669,2670,2672,3005,3081,3091,3096,3168,3187,3364,3482,3485,3499,3556,3614,4168,4189,4194,4577,4877,4897,5100,5135,5154,5163,5817,5944,6301,6567,6568,6574,6576,7940,7947,8145,8681,8934,9636,11557,12022,12028,12043,15165,242498,251973,251991,252380,252449,254360,254695,260570}}
-data.Item[2325]={["name"]="Black Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
+data.Item[2325]={["name"]="Black Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
 data.Item[2326]={["name"]="Ivy-weave Bracers",["questRewards"]={315}}
 data.Item[2327]={["name"]="Sturdy Leather Bracers",["npcDrops"]={480}}
 data.Item[2361]={["name"]="Battleworn Hammer"}
@@ -16747,11 +16755,11 @@ data.Item[2595]={["name"]="Jug of Bourbon",["npcDrops"]={5848},["vendors"]={258,
 data.Item[2596]={["name"]="Skin of Dwarven Stout",["npcDrops"]={5848},["vendors"]={258,277,465,955,1301,1305,1311,1328,1697,2832,5111,5112,5140,5570,5611,5848,12794,29049,32403,32424,32426,32631,265346}}
 data.Item[2598]={["name"]="Pattern: Red Linen Robe"}
 data.Item[2601]={["name"]="Pattern: Gray Woolen Robe",["npcDrops"]={3,48,115,121,122,127,154,171,202,203,205,206,212,213,215,217,218,300,345,391,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,445,446,449,452,458,485,505,517,518,531,533,539,547,548,565,568,569,570,578,580,594,598,604,615,619,622,623,624,625,626,628,634,636,641,657,683,711,785,819,824,832,898,909,920,923,930,948,949,1007,1008,1010,1011,1012,1015,1016,1020,1021,1022,1023,1024,1025,1026,1027,1028,1030,1031,1032,1033,1034,1035,1039,1040,1042,1043,1051,1052,1053,1057,1069,1083,1110,1111,1150,1157,1158,1159,1164,1165,1178,1179,1180,1181,1185,1192,1194,1210,1216,1225,1258,1270,1400,1417,1418,1696,1706,1707,1708,1711,1715,1716,1725,1726,1727,1729,1731,1732,1888,1914,1939,1940,1942,1943,1956,1974,2053,2089,2102,2103,2106,2156,2160,2165,2168,2180,2181,2182,2233,2235,2237,2244,2248,2260,2261,2265,2266,2267,2268,2269,2336,2337,2339,2344,2345,2349,2350,2351,2354,2356,2360,2369,2372,2374,2375,2384,2385,2387,2408,2427,2449,2451,2529,2559,2850,2852,3238,3239,3240,3245,3247,3249,3250,3251,3252,3256,3258,3260,3261,3263,3278,3282,3283,3286,3374,3375,3376,3377,3385,3386,3396,3424,3426,3434,3454,3456,3457,3458,3459,3463,3466,3472,3473,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3713,3715,3717,3725,3727,3733,3739,3740,3742,3743,3746,3748,3749,3750,3758,3759,3765,3767,3771,3772,3774,3783,3789,3804,3809,3810,3817,3818,3819,3820,3823,3824,3825,3840,3851,3853,3855,3857,3859,3861,3862,3863,3866,3868,3873,3875,3877,3917,3919,3921,3922,3924,3925,3926,3928,3947,3989,3991,3999,4004,4005,4006,4007,4012,4014,4015,4016,4018,4020,4022,4023,4024,4025,4026,4027,4032,4037,4040,4041,4042,4051,4052,4054,4064,4065,4067,4070,4093,4094,4095,4097,4100,4101,4104,4107,4109,4111,4114,4118,4124,4127,4128,4142,4248,4249,4281,4283,4284,4285,4306,4409,4416,4417,4418,4435,4436,4437,4440,4462,4463,4464,4511,4514,4520,4525,4532,4548,4623,4627,4632,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,5048,5053,5056,5755,5756,5761,5763,5797,6020,6035,6073,6115,6132,6206,6207,6208,6210,6211,6213,6220,6221,6222,6223,6224,6226,6233,6329,6523,6575,7603,8886,9524,10720,10758,10759,10760,11517,11656,11915,12856}}
-data.Item[2604]={["name"]="Red Dye",["vendors"]={66,843,989,1148,1250,1286,1347,1454,1465,1474,1672,1692,2118,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3091,3096,3168,3187,3364,3366,3367,3482,3485,3614,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,252449,254360,254695,260559,260570}}
+data.Item[2604]={["name"]="Red Dye",["vendors"]={66,843,989,1148,1250,1286,1347,1454,1465,1474,1672,1692,2118,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3091,3096,3168,3187,3364,3366,3367,3482,3485,3614,3779,3954,3955,3958,4168,4189,4194,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,252449,254360,254695,260559,260570,255701}}
 data.Item[2605]={["name"]="Green Dye",["vendors"]={843,1347,1454,1465,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2816,2819,2846,3005,3091,3096,3364,3366,3482,3485,3958,4168,4189,4194,4225,4577,4589,5128,5135,5154,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,8160,8681,8934,11557,11874,12942,12943,12956,15165,242498,251973,251991,251993,252380,252449,254360,254695,260570}}
 data.Item[2606]={["name"]="Lurker Venom",["npcDrops"]={1184,1185,1195,14266}}
 data.Item[2607]={["name"]="Mo'grosh Crystal",["npcDrops"]={1178,1179,1180,1181,1183,14267}}
-data.Item[2608]={["name"]="Threshadon Ambergris",["npcDrops"]={1224,2185,2187,2188,3476,3641,4388,4389,4390,4827,4830,7273,14357}}
+data.Item[2608]={["name"]="Threshadon Ambergris",["npcDrops"]={1224,2185,2187,2188,3476,3641,4388,4389,4390,4827,4830,7273,14357,256028}}
 data.Item[2609]={["name"]="Disarming Colloid"}
 data.Item[2610]={["name"]="Disarming Mixture"}
 data.Item[2611]={["name"]="Crude Flint",["npcDrops"]={1009,1010,1011,1012,1013,1014,14425,218235}}
@@ -16809,7 +16817,7 @@ data.Item[2674]={["name"]="Crawler Meat",["npcDrops"]={830,831,1216,2231,2232,22
 data.Item[2675]={["name"]="Crawler Claw",["npcDrops"]={830,831,1216,2231,2232,2233,2234,2235,2236,3812,3814,4821,4822,4823,12347,254588}}
 data.Item[2676]={["name"]="Shimmerweed",["npcDrops"]={1397}}
 data.Item[2677]={["name"]="Boar Ribs",["npcDrops"]={157,345,454,547,1190,1191,1192,4422,4511,4512,4514,7333,7334}}
-data.Item[2678]={["name"]="Mild Spices",["vendors"]={66,777,843,960,989,1148,1250,1286,1456,1465,1692,2118,2225,2381,2393,2397,2664,2810,2821,3027,3081,3085,3168,3187,3367,3400,3482,3499,3556,3614,3779,3954,3955,4194,4223,4229,4265,4553,4561,4775,4877,4897,5100,5135,5160,5163,5483,5817,6301,7947,8145,8307,8363,8934,9636,11189,12022,12028,12033,12043,12245,12941,12957,12958,14738,15179,242498,248198,251905,252020,252083,252449,254360,254695,256731,257006,259962,260559,267000,270780,272646}}
+data.Item[2678]={["name"]="Mild Spices",["vendors"]={66,777,843,960,989,1148,1250,1286,1456,1465,1692,2118,2225,2381,2393,2397,2664,2810,2821,3027,3081,3085,3168,3187,3367,3400,3482,3499,3556,3614,3779,3954,3955,4194,4223,4229,4265,4553,4561,4775,4877,4897,5100,5135,5160,5163,5483,5817,6301,7947,8145,8307,8363,8934,9636,11189,12022,12028,12033,12043,12245,12941,12957,12958,14738,15179,242498,248198,251905,252020,252083,252449,254360,254695,256731,257006,259962,260559,267000,270780,272646,255701}}
 data.Item[2679]={["name"]="Charred Wolf Meat"}
 data.Item[2680]={["name"]="Spiced Wolf Meat"}
 data.Item[2681]={["name"]="Roasted Boar Meat"}
@@ -16822,7 +16830,7 @@ data.Item[2687]={["name"]="Dry Pork Ribs"}
 data.Item[2688]={["name"]="Squirrel Nut",["relatedQuests"]={316}}
 data.Item[2690]={["name"]="Latched Belt",["questRewards"]={3905}}
 data.Item[2691]={["name"]="Outfitter Boots",["questRewards"]={21}}
-data.Item[2692]={["name"]="Hot Spices",["vendors"]={777,843,960,989,1148,1286,1456,1465,2225,2381,2393,2397,2664,2810,2821,3027,3085,3367,3400,3482,3499,3556,3779,3954,3955,4194,4223,4229,4265,4553,4561,4775,4877,4897,5100,5135,5160,5163,5483,5817,6301,7947,8145,8307,8363,8934,9636,11189,12022,12028,12033,12043,12245,12941,12957,12958,14738,15179,242498,248198,251905,252020,252083,252449,254360,254695,256731,259962,260559,267000,270780,272646}}
+data.Item[2692]={["name"]="Hot Spices",["vendors"]={777,843,960,989,1148,1286,1456,1465,2225,2381,2393,2397,2664,2810,2821,3027,3085,3367,3400,3482,3499,3556,3779,3954,3955,4194,4223,4229,4265,4553,4561,4775,4877,4897,5100,5135,5160,5163,5483,5817,6301,7947,8145,8307,8363,8934,9636,11189,12022,12028,12033,12043,12245,12941,12957,12958,14738,15179,242498,248198,251905,252020,252083,252449,254360,254695,256731,259962,260559,267000,270780,272646,255701}}
 data.Item[2694]={["name"]="Settler's Leggings",["questRewards"]={3281}}
 data.Item[2695]={["name"]="Monster - Mace, Board with Nail Club"}
 data.Item[2696]={["name"]="Cask of Evershine"}
@@ -16903,7 +16911,7 @@ data.Item[2795]={["name"]="Book: Stresses of Iron"}
 data.Item[2797]={["name"]="Heart of Mokk",["npcDrops"]={1514}}
 data.Item[2798]={["name"]="Rethban Ore",["npcDrops"]={580}}
 data.Item[2799]={["name"]="Gorilla Fang",["npcDrops"]={1108,1114,1511,1557,1558,1559,2521,5260,5262,6513,6514,6516,6585,9622,14491}}
-data.Item[2800]={["name"]="Black Velvet Robes"}
+data.Item[2800]={["name"]="Black Velvet Robes",["npcDrops"]={570,1021,1040,1418,2356,2360,2403,2404,2448,3378,3476,3746,3759,3789,3810,4015,4037,4038,4053,4805,5832,7603,246888,247016,260797,260800,260810,271334,271732}}
 data.Item[2801]={["name"]="Blade of Hanna"}
 data.Item[2802]={["name"]="Blazing Emblem"}
 data.Item[2805]={["name"]="Yeti Fur Cloak",["questRewards"]={565}}
@@ -16921,7 +16929,7 @@ data.Item[2820]={["name"]="Nifty Stopwatch",["questRewards"]={778}}
 data.Item[2821]={["name"]="Mo'grosh Masher",["npcDrops"]={1179,14267}}
 data.Item[2822]={["name"]="Mo'grosh Toothpick"}
 data.Item[2823]={["name"]="Mo'grosh Can Opener"}
-data.Item[2824]={["name"]="Hurricane"}
+data.Item[2824]={["name"]="Hurricane",["npcDrops"]={250023}}
 data.Item[2825]={["name"]="Bow of Searing Arrows"}
 data.Item[2827]={["name"]="Monster - Cleaver"}
 data.Item[2828]={["name"]="Nissa's Remains",["npcDrops"]={1655}}
@@ -16935,7 +16943,7 @@ data.Item[2835]={["name"]="Rough Stone",["npcDrops"]={3,30,36,40,43,46,48,60,80,
 data.Item[2836]={["name"]="Coarse Stone",["npcDrops"]={36,48,95,98,121,122,124,125,171,202,203,205,206,212,213,215,218,300,423,424,426,428,429,430,431,432,433,434,435,436,437,441,442,445,446,449,452,453,454,458,485,486,501,504,505,511,518,533,539,545,547,548,550,565,568,569,570,574,579,580,589,590,594,598,615,619,622,623,624,625,628,634,641,657,671,674,681,682,683,688,701,703,711,759,760,762,780,824,832,833,834,873,889,891,892,898,909,920,921,923,930,937,938,940,942,978,979,1007,1009,1010,1011,1013,1017,1018,1019,1020,1022,1023,1024,1025,1026,1027,1030,1033,1034,1035,1036,1038,1039,1044,1052,1054,1057,1069,1094,1109,1110,1111,1158,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1178,1179,1180,1181,1183,1184,1185,1186,1188,1189,1191,1192,1194,1195,1197,1205,1206,1210,1236,1251,1258,1259,1270,1353,1393,1400,1417,1426,1487,1663,1666,1706,1707,1708,1711,1715,1716,1725,1726,1727,1729,1732,1765,1769,1778,1779,1780,1782,1797,1865,1867,1888,1889,1909,1912,1914,1915,1953,1954,1957,1958,1972,1973,1974,2054,2069,2070,2071,2091,2102,2103,2156,2157,2163,2164,2169,2170,2171,2177,2178,2179,2180,2181,2182,2183,2212,2235,2237,2240,2241,2242,2244,2248,2249,2250,2254,2260,2264,2265,2267,2269,2270,2283,2287,2305,2306,2316,2318,2338,2339,2344,2346,2348,2349,2350,2351,2354,2356,2359,2360,2368,2369,2372,2373,2374,2375,2376,2377,2384,2385,2387,2406,2407,2408,2420,2421,2450,2503,2520,2529,2554,2555,2556,2559,2560,2561,2562,2563,2565,2566,2567,2569,2570,2571,2573,2574,2578,2579,2581,2583,2586,2587,2588,2589,2591,2592,2595,2612,2618,2619,2701,2718,2721,2727,2760,2762,2829,2850,2852,2893,2894,3234,3238,3239,3240,3241,3242,3244,3245,3246,3249,3250,3251,3252,3255,3256,3258,3260,3261,3263,3265,3266,3267,3268,3269,3271,3272,3273,3274,3275,3276,3278,3279,3280,3283,3284,3286,3374,3375,3376,3377,3379,3382,3385,3386,3397,3398,3415,3417,3421,3425,3426,3434,3435,3457,3458,3459,3461,3463,3475,3578,3586,3630,3640,3660,3711,3715,3728,3739,3740,3746,3750,3767,3770,3780,3782,3784,3803,3809,3810,3818,3819,3820,3821,3823,3824,3825,3840,3844,3853,3855,3859,3862,3863,3873,3875,3877,3897,3917,3921,3922,3923,3924,3926,3941,3942,3944,3947,3989,3992,3999,4003,4004,4006,4008,4009,4011,4012,4013,4014,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4032,4034,4035,4036,4037,4040,4042,4044,4050,4053,4056,4061,4064,4065,4067,4093,4094,4095,4097,4099,4100,4101,4104,4107,4109,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4127,4128,4129,4130,4131,4139,4140,4143,4144,4150,4151,4154,4158,4248,4249,4286,4287,4290,4291,4292,4293,4294,4296,4297,4298,4299,4300,4301,4302,4306,4308,4316,4416,4417,4418,4438,4440,4442,4463,4499,4518,4540,4623,4634,4636,4637,4644,4645,4647,4655,4656,4659,4664,4671,4672,4673,4676,4678,4685,4689,4692,4693,4696,4697,4699,4700,4726,4727,4728,4729,4798,4799,4805,4807,4809,4810,4811,4812,4820,4823,4827,4844,4846,4849,5048,5053,5055,5056,5601,5622,5755,5756,5760,5761,5849,5863,5899,6020,6073,6115,6168,6170,6206,6207,6210,6211,6224,6227,6230,6233,6329,6391,6392,6407,6426,6427,6547,6668,7051,7287,7329,7334,7337,7341,7342,7344,7346,7348,7360,7603,7849,8886,9336,9524,9676,10427,10491,10617,10756,10757,11321,11551,11561,11562,11563,11576,11577,11578,11911,11912,11915,11920,12759,12902,14273,14427}}
 data.Item[2837]={["name"]="Thurman's Letter",["relatedQuests"]={361}}
 data.Item[2838]={["name"]="Heavy Stone",["npcDrops"]={3,6,92,193,205,206,210,212,300,315,533,570,587,588,598,604,623,624,660,669,671,674,675,676,678,679,680,681,682,683,684,685,687,689,690,694,696,697,699,701,702,709,710,729,736,740,741,750,751,755,756,757,759,760,761,762,764,765,766,767,769,772,782,783,785,824,858,892,898,920,930,937,938,939,940,941,942,943,948,949,978,979,1018,1019,1034,1035,1036,1038,1051,1052,1054,1057,1059,1071,1073,1081,1085,1088,1094,1096,1110,1114,1152,1167,1251,1270,1393,1487,1488,1489,1490,1491,1550,1551,1552,1558,1562,1563,1564,1565,1713,1727,1787,1789,1794,1804,1831,1834,1836,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2269,2287,2305,2318,2319,2344,2345,2348,2349,2356,2359,2368,2370,2375,2376,2384,2385,2406,2407,2408,2420,2421,2422,2450,2452,2503,2544,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2572,2573,2574,2578,2579,2583,2586,2588,2589,2591,2592,2595,2596,2603,2604,2618,2628,2639,2642,2645,2647,2650,2651,2654,2655,2676,2701,2715,2717,2718,2719,2720,2721,2723,2727,2728,2729,2731,2732,2733,2734,2735,2740,2745,2760,2761,2762,2791,2793,2817,2829,2830,2831,2850,2852,2860,2892,2893,2907,2924,2925,2926,2927,2928,2929,2931,2932,2944,3660,3715,3755,3767,3784,3804,3810,3819,3820,3821,3823,3825,3834,3916,3919,3928,3981,4016,4018,4020,4022,4024,4025,4026,4027,4031,4032,4038,4042,4067,4093,4094,4095,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4130,4132,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4248,4249,4283,4286,4287,4289,4290,4291,4292,4293,4295,4296,4298,4299,4300,4301,4302,4306,4308,4416,4427,4437,4440,4460,4466,4467,4475,4481,4490,4499,4504,4511,4512,4514,4518,4525,4531,4538,4539,4540,4541,4623,4634,4635,4636,4637,4641,4642,4644,4654,4655,4656,4657,4658,4659,4663,4666,4670,4671,4674,4675,4681,4692,4693,4696,4697,4699,4715,4719,4726,4727,4728,4729,4844,4845,4846,4848,4849,4850,4851,4852,4853,4855,4856,4861,4863,4872,5229,5232,5234,5237,5268,5272,5286,5292,5293,5295,5305,5346,5414,5419,5420,5421,5422,5423,5425,5428,5429,5441,5450,5456,5457,5458,5472,5474,5600,5601,5615,5616,5617,5618,5623,5644,5645,5833,5840,5844,5846,5849,5850,5853,5854,5855,5856,5857,5861,5862,5975,5976,6005,6071,6073,6115,6129,6168,6170,6190,6193,6194,6199,6202,6206,6207,6210,6211,6218,6224,6233,6329,6350,6388,6391,6392,6407,6426,6547,6733,7012,7022,7025,7026,7027,7028,7029,7030,7033,7034,7035,7040,7041,7043,7055,7071,7072,7078,7091,7175,7290,7329,7337,7342,7346,7347,7353,7404,7405,7438,7439,7440,7441,7442,7444,7523,7524,7665,7666,7725,7726,7767,7849,7855,7856,7857,7858,7885,7996,8419,8504,8526,8539,8542,8544,8545,8546,8547,8548,8550,8556,8558,8562,8637,8667,9096,9097,9098,9199,9259,9261,9262,9263,9268,9269,9377,9416,9451,9583,9676,9701,9817,9818,9819,10083,10317,10381,10382,10390,10398,10400,10405,10406,10408,10413,10428,10463,10601,10617,10636,10638,10717,10720,10757,10941,10943,10979,10992,11291,11448,11458,11473,11476,11477,11559,11560,11561,11576,11577,11578,11680,11697,11791,12216,12223,12250,12856,12858,12976,13019,13817,14427}}
-data.Item[2839]={["name"]="A Letter to Yvette",["npcDrops"]={1520,1522,1523,260432},["startQuest"]=361}
+data.Item[2839]={["name"]="A Letter to Yvette",["npcDrops"]={1520,1522,1523},["startQuest"]=361}
 data.Item[2840]={["name"]="Copper Bar",["relatedQuests"]={95217}}
 data.Item[2841]={["name"]="Bronze Bar"}
 data.Item[2842]={["name"]="Silver Bar",["questRewards"]={140}}
@@ -16972,7 +16980,7 @@ data.Item[2876]={["name"]="Duskbat Pelt",["npcDrops"]={1553,1554}}
 data.Item[2877]={["name"]="Combatant Claymore"}
 data.Item[2878]={["name"]="Bearded Boneaxe"}
 data.Item[2879]={["name"]="Antipodean Rod",["npcDrops"]={3238,4798}}
-data.Item[2880]={["name"]="Weak Flux",["npcDrops"]={3578,9676,11145},["vendors"]={66,372,777,790,843,960,989,1148,1250,1286,1448,1456,1465,1690,1692,1694,2118,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3081,3133,3167,3168,3187,3343,3356,3358,3367,3413,3477,3482,3495,3499,3556,3578,3614,3779,3954,3955,4194,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12043,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,242498,243855,251913,252020,252449,252479,254360,254695,257022,259766,260559,260565}}
+data.Item[2880]={["name"]="Weak Flux",["npcDrops"]={3578,9676,11145},["vendors"]={66,372,777,790,843,960,989,1148,1250,1286,1448,1456,1465,1690,1692,1694,2118,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3081,3133,3167,3168,3187,3343,3356,3358,3367,3413,3477,3482,3495,3499,3556,3578,3614,3779,3954,3955,4194,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12043,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,242498,243855,251913,252020,252449,252479,254360,254695,257022,259766,260559,260565,255701}}
 data.Item[2881]={["name"]="Plans: Runed Copper Breastplate",["npcDrops"]={3,36,48,95,98,114,115,117,121,122,123,124,126,127,154,157,171,199,202,203,213,215,217,218,335,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,448,449,450,452,453,454,458,481,485,486,500,501,504,505,513,515,517,531,539,545,547,548,550,565,568,569,578,579,580,589,590,594,598,615,619,622,623,624,625,626,628,634,636,641,657,711,712,819,824,831,832,833,834,846,889,909,923,930,1007,1008,1009,1010,1011,1012,1016,1017,1020,1021,1022,1024,1027,1028,1031,1032,1039,1040,1042,1043,1069,1083,1109,1111,1118,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1183,1184,1185,1186,1188,1189,1190,1191,1192,1194,1195,1197,1202,1206,1207,1216,1222,1224,1225,1236,1388,1393,1400,1417,1426,1540,1693,1696,1706,1707,1708,1711,1715,1725,1726,1727,1729,1731,1732,1765,1766,1772,1778,1779,1780,1782,1797,1865,1866,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1909,1912,1913,1914,1923,1924,1939,1940,1942,1943,1946,1953,1954,1955,1956,1958,1961,1971,1973,1974,2053,2054,2069,2070,2071,2102,2103,2156,2157,2159,2163,2164,2165,2167,2168,2169,2170,2171,2176,2177,2178,2179,2180,2181,2182,2183,2185,2187,2189,2190,2202,2203,2205,2206,2207,2208,2212,2233,2234,2235,2236,2237,2244,2260,2261,2265,2266,2267,2268,2321,2323,2324,2336,2338,2339,2349,2350,2351,2354,2356,2360,2384,2387,2449,2451,2529,2850,2852,2965,2974,3110,3131,3198,3203,3227,3234,3238,3239,3240,3242,3244,3245,3246,3247,3248,3249,3250,3251,3252,3254,3255,3256,3258,3260,3261,3263,3265,3266,3267,3268,3269,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3283,3284,3285,3286,3374,3375,3376,3377,3380,3381,3382,3383,3384,3385,3386,3395,3397,3415,3416,3424,3425,3426,3434,3436,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3503,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3672,3711,3712,3713,3715,3717,3721,3725,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3748,3750,3758,3762,3809,3812,3814,3816,3817,3819,3823,3824,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3893,3900,3917,3921,3922,3923,3924,3925,3928,3944,3947,3988,3989,3991,3992,3999,4003,4005,4006,4007,4008,4011,4012,4014,4018,4022,4023,4024,4025,4026,4034,4036,4037,4040,4042,4044,4051,4053,4054,4061,4064,4065,4067,4070,4074,4094,4126,4127,4128,4129,4263,4416,4417,4418,4435,4436,4437,4462,4464,4511,4520,4530,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4815,4818,4819,4820,4821,4822,4823,4824,5048,5053,5055,5056,5755,5756,5761,5762,5763,5847,6020,6132,6133,6180,6206,6207,6208,6210,6213,6221,6329,6466,6497,6547,6570,6788,8886,9336,9523,9524,10158,10159,10160,10323,10559,10760,11318,11319,11320,11321,11322,11323,11324,11517,11519,11910,11912,11913,11915,12432,12856,12896,12897}}
 data.Item[2882]={["name"]="Plans: Silvered Bronze Shoulders",["npcDrops"]={3,48,98,121,122,154,171,202,203,205,206,213,215,217,391,422,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,446,449,452,485,505,531,539,547,548,565,568,569,578,580,594,598,604,615,622,623,624,625,628,634,636,641,657,681,683,703,787,824,889,909,923,930,948,1007,1008,1009,1010,1011,1012,1015,1017,1020,1021,1022,1023,1024,1025,1026,1027,1028,1031,1032,1034,1035,1039,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1164,1165,1178,1179,1180,1181,1183,1192,1194,1258,1270,1393,1400,1417,1418,1696,1706,1707,1708,1711,1715,1725,1726,1727,1729,1731,1732,1914,1924,1939,1940,1942,1943,1956,1957,1973,1974,2089,2102,2156,2157,2165,2168,2169,2183,2187,2206,2235,2236,2237,2244,2248,2260,2261,2266,2267,2268,2269,2323,2338,2344,2345,2348,2349,2350,2351,2354,2356,2360,2375,2376,2384,2387,2403,2408,2503,2529,2559,2850,2852,3236,3238,3239,3240,3245,3247,3248,3249,3250,3252,3256,3258,3260,3261,3263,3278,3279,3280,3282,3283,3286,3374,3375,3376,3377,3378,3385,3386,3416,3424,3426,3434,3456,3457,3458,3459,3461,3463,3466,3467,3473,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3712,3713,3715,3717,3725,3734,3737,3742,3743,3746,3749,3750,3752,3758,3762,3765,3770,3772,3774,3780,3781,3783,3784,3797,3808,3809,3810,3812,3814,3816,3818,3819,3820,3823,3824,3825,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3865,3866,3873,3875,3877,3917,3921,3922,3923,3924,3925,3926,3928,3947,3987,3988,3989,3991,3999,4003,4005,4006,4007,4011,4012,4013,4014,4016,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4032,4034,4036,4040,4042,4044,4050,4051,4052,4053,4054,4061,4064,4065,4067,4070,4073,4093,4094,4099,4100,4107,4109,4116,4117,4120,4124,4126,4127,4128,4142,4147,4248,4249,4264,4281,4284,4285,4293,4306,4416,4417,4418,4435,4436,4437,4440,4442,4463,4464,4499,4511,4514,4516,4520,4522,4523,4525,4530,4538,4627,4664,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,5048,5053,5056,5755,5756,5761,5762,5763,6020,6035,6132,6180,6206,6207,6208,6210,6211,6213,6220,6221,6222,6223,6224,6226,6231,6233,6329,6523,6547,6575,6668,7360,7603,7849,8886,10757,10758,10759,10760,10761,12856,12897}}
 data.Item[2883]={["name"]="Plans: Deadly Bronze Poniard",["npcDrops"]={3,48,98,121,122,202,203,205,212,213,215,217,218,232,335,345,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,449,485,486,505,517,518,531,533,539,547,548,565,568,569,570,578,579,580,594,598,615,619,622,623,624,625,626,628,634,636,641,657,681,683,785,819,824,832,889,909,923,930,948,949,1007,1008,1009,1010,1012,1015,1020,1021,1022,1023,1024,1025,1026,1027,1028,1030,1032,1033,1034,1040,1042,1043,1044,1051,1052,1053,1054,1069,1083,1111,1157,1158,1164,1165,1167,1169,1178,1179,1180,1181,1189,1192,1197,1216,1251,1258,1400,1417,1418,1696,1706,1707,1708,1711,1715,1717,1725,1726,1727,1729,1731,1732,1888,1909,1913,1914,1939,1940,1942,1947,1974,2053,2071,2089,2102,2103,2106,2156,2165,2168,2170,2179,2180,2182,2187,2206,2235,2237,2244,2248,2260,2261,2264,2265,2266,2267,2268,2270,2323,2332,2336,2337,2339,2344,2345,2346,2349,2350,2351,2354,2356,2360,2369,2376,2384,2385,2387,2408,2428,2478,2529,2559,2586,2850,2852,3238,3239,3241,3245,3247,3249,3251,3252,3256,3258,3260,3261,3263,3278,3374,3376,3377,3378,3385,3386,3426,3435,3436,3456,3457,3458,3459,3461,3463,3466,3467,3630,3631,3632,3633,3634,3636,3637,3638,3640,3713,3715,3717,3739,3743,3748,3750,3755,3758,3762,3767,3771,3772,3808,3809,3810,3812,3814,3816,3817,3818,3819,3820,3821,3823,3824,3834,3840,3849,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3893,3917,3919,3921,3922,3923,3924,3925,3928,3947,3988,3989,3991,3999,4003,4006,4007,4009,4012,4014,4016,4018,4020,4022,4023,4024,4025,4026,4028,4031,4036,4040,4041,4044,4050,4052,4053,4054,4057,4061,4064,4065,4067,4093,4094,4097,4099,4100,4104,4107,4109,4111,4114,4124,4126,4127,4128,4129,4142,4248,4249,4280,4281,4285,4293,4306,4416,4417,4418,4435,4436,4440,4442,4462,4463,4464,4511,4514,4515,4516,4517,4518,4519,4520,4522,4523,4530,4531,4532,4538,4623,4627,4633,4663,4664,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4822,4823,4825,4827,5048,5053,5056,5755,5756,5761,5763,5799,5800,6115,6132,6206,6207,6208,6210,6211,6213,6220,6221,6222,6223,6224,6225,6226,6230,6233,6329,6575,7053,7071,7603,9336,9524,10756,10758,10759,10760,10761,11517,11912,11915,12677,12856,12876,12897,14424}}
@@ -16988,7 +16996,7 @@ data.Item[2895]={["name"]="Creeping Pain"}
 data.Item[2898]={["name"]="Mountaineer Chestpiece",["npcDrops"]={1196}}
 data.Item[2899]={["name"]="Wendigo Collar"}
 data.Item[2900]={["name"]="Stone Buckler",["questRewards"]={287}}
-data.Item[2901]={["name"]="Mining Pick",["npcDrops"]={3578,9676,11145},["vendors"]={66,372,777,790,843,960,989,1148,1250,1286,1448,1456,1465,1690,1692,1694,2118,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3081,3133,3167,3168,3187,3343,3356,3358,3367,3413,3477,3482,3495,3499,3556,3578,3614,3779,3954,3955,4194,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12043,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,152,829,1285,2115,3072,3158,3313,3587,8362,242498,243855,247226,251537,251913,252020,252388,252449,252479,254360,254695,257022,259766,260559,260565,262471,267325,267328,267331,267334,267337}}
+data.Item[2901]={["name"]="Mining Pick",["npcDrops"]={3578,9676,11145},["vendors"]={66,372,777,790,843,960,989,1148,1250,1286,1448,1456,1465,1690,1692,1694,2118,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3081,3133,3167,3168,3187,3343,3356,3358,3367,3413,3477,3482,3495,3499,3556,3578,3614,3779,3954,3955,4194,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12043,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,152,829,1285,2115,3072,3158,3313,3587,8362,242498,243855,247226,251537,251913,252020,252388,252449,252479,254360,254695,257022,259766,260559,260565,262471,267325,267328,267331,267334,267337,255701}}
 data.Item[2902]={["name"]="Cloak of the Faith",["questRewards"]={223}}
 data.Item[2903]={["name"]="Daryl's Hunting Bow",["questRewards"]={257}}
 data.Item[2904]={["name"]="Daryl's Hunting Rifle",["questRewards"]={257}}
@@ -17007,7 +17015,7 @@ data.Item[2917]={["name"]="Tranquil Ring",["questRewards"]={304}}
 data.Item[2924]={["name"]="Crocolisk Meat",["npcDrops"]={1151,1400,1417,1693,2089,2476,2635,3110,3231,5053,270693}}
 data.Item[2925]={["name"]="Crocolisk Skin",["npcDrops"]={1151,1400,1417,1693,2089,2476,2635,3110,3231,5053,270693}}
 data.Item[2926]={["name"]="Head of Bazil Thredd",["npcDrops"]={1716}}
-data.Item[2928]={["name"]="Dust of Decay",["npcDrops"]={588,595,699,941,1565,2431,2573,2600,2733,2743,2817,4295,4302,4461,4647,4665,4681,4716,4844,4851,5249,5254,5331,5648,7108,7369,7370,7873,8402,8909,9200,10262,10478,11561,15200,17070,17079,17080},["vendors"]={777,989,1148,1286,1325,1326,1457,2225,2622,2810,2821,3090,3135,3334,3367,3490,3499,3542,3551,3556,3561,3779,3954,3955,3969,4229,4561,4585,4775,4897,5135,5139,5163,5169,5817,6301,6779,7947,8145,8363,8934,10364,11189,12022,12028,12043,12245,12941,12957,12958,15175,15179,252020,255897,260559,260560}}
+data.Item[2928]={["name"]="Dust of Decay",["vendors"]={777,989,1148,1286,1325,1326,1457,2225,2622,2810,2821,3090,3135,3334,3367,3490,3499,3542,3551,3556,3561,3779,3954,3955,3969,4229,4561,4585,4775,4897,5135,5139,5163,5169,5817,6301,6779,7947,8145,8363,8934,10364,11189,12022,12028,12043,12245,12941,12957,12958,15175,15179,252020,255897,260559,260560,255701}}
 data.Item[2930]={["name"]="Essence of Pain",["vendors"]={1325,1326,1457,2622,3090,3135,3334,3490,3542,3551,3561,3969,4585,5169,6779,15175,255897,260560}}
 data.Item[2931]={["name"]="Maiden's Anguish"}
 data.Item[2933]={["name"]="Seal of Wrynn",["questRewards"]={396}}
@@ -17027,10 +17035,10 @@ data.Item[2953]={["name"]="Watch Master's Cloak",["questRewards"]={55}}
 data.Item[2954]={["name"]="Night Watch Pantaloons",["questRewards"]={55}}
 data.Item[2955]={["name"]="First Mate Hat"}
 data.Item[2956]={["name"]="Report on the Defias Brotherhood"}
-data.Item[2957]={["name"]="Journeyman's Vest",["npcDrops"]={260157,260428,260430}}
+data.Item[2957]={["name"]="Journeyman's Vest",["npcDrops"]={1118,1236,1380,1549,10356,248278,250283,259433,259434,260157,260428,260430,260431,260432,267006,275437}}
 data.Item[2958]={["name"]="Journeyman's Pants",["npcDrops"]={250283,259434,260157,260428,260430,275437,276111}}
 data.Item[2959]={["name"]="Journeyman's Boots",["npcDrops"]={260157,260428,260430,260431,271080,271587}}
-data.Item[2960]={["name"]="Journeyman's Gloves",["npcDrops"]={259434,260157,260428}}
+data.Item[2960]={["name"]="Journeyman's Gloves",["npcDrops"]={99,1380,10356,250282,250283,259433,259434,260157,260428,260430,271080,271587,275437,276189,277730}}
 data.Item[2961]={["name"]="Burnt Leather Vest",["npcDrops"]={250282,259433,260428,260430,267006}}
 data.Item[2962]={["name"]="Burnt Leather Breeches",["npcDrops"]={1260,259433,259434,260157,260428,267006}}
 data.Item[2963]={["name"]="Burnt Leather Boots",["npcDrops"]={250282,250283,259434,260428,275437}}
@@ -17155,7 +17163,7 @@ data.Item[3167]={["name"]="Thick Spider Hair",["npcDrops"]={442,1184,1195,1780,1
 data.Item[3169]={["name"]="Chipped Bear Tooth",["npcDrops"]={822,1128,1129,1130,1186,1188,1189,1196,1225,1778,1797,1961,2163,2164,2165,6788,6789,12432,248299,276189}}
 data.Item[3170]={["name"]="Large Bear Tooth",["npcDrops"]={822,1128,1129,1130,1186,1188,1189,1196,1225,1778,1797,1961,2163,2164,2165,6788,6789,12432,248299,276189}}
 data.Item[3171]={["name"]="Broken Boar Tusk",["npcDrops"]={113,119,157,330,390,454,524,1125,1126,1127,1190,1689,3099,3100,3225}}
-data.Item[3172]={["name"]="Boar Intestines",["npcDrops"]={157,345,454,547,1190,1191,1192,4422,4511,4512,4514,7333,7334}}
+data.Item[3172]={["name"]="Boar Intestines",["npcDrops"]={157,345,454,547,1190,1191,1192,4422,4511,4512,4514,7333,7334,1127}}
 data.Item[3173]={["name"]="Bear Meat",["npcDrops"]={2163,2164,1188,1189,1186,2165,1797,1778,248299}}
 data.Item[3174]={["name"]="Spider Ichor",["npcDrops"]={217,442,471,505,539,569,574,616,930,949,1111,1112,1184,1185,1195,1780,1781,3819,3820,3821,4005,4006,4007,4040,4263,4264,11921,12433,14266,271898}}
 data.Item[3175]={["name"]="Ruined Dragonhide",["npcDrops"]={335,1042,1043,1044,1069,3815,4016,4017,4066}}
@@ -17171,7 +17179,7 @@ data.Item[3185]={["name"]="Acrobatic Staff"}
 data.Item[3186]={["name"]="Viking Sword"}
 data.Item[3187]={["name"]="Sacrificial Kris"}
 data.Item[3188]={["name"]="Coral Claymore"}
-data.Item[3189]={["name"]="Wood Chopper",["npcDrops"]={471,2162,251284,251622,251662,251707,251918,252068,252802,252820,253195,253282,253511,254588,254589,254596,259433,260428,260430,260431,270201,271486,271530}}
+data.Item[3189]={["name"]="Wood Chopper",["npcDrops"]={471,248474,250282,250283,250928,251261,251284,251622,251662,251707,251918,251966,252068,252802,252820,253195,253282,253511,254588,254596,254626,256966,260157,266851,268530,270201,271486,271530,275703,275708,276061,276198,276415,276416}}
 data.Item[3190]={["name"]="Beatstick",["npcDrops"]={471,583,2968,5288,248474,250282,250283,250928,251261,251284,251622,251662,251707,251918,251966,252068,252802,252820,253195,253282,253283,253511,254588,254589,254596,254626,255534,256966,256996,259433,259434,260157,260428,260431,268530,270201,271486,271530,275703,275708,276415,276416}}
 data.Item[3191]={["name"]="Arced War Axe",["npcDrops"]={4278}}
 data.Item[3192]={["name"]="Short Bastard Sword"}
@@ -17182,7 +17190,7 @@ data.Item[3196]={["name"]="Edged Bastard Sword"}
 data.Item[3197]={["name"]="Stonecutter Claymore"}
 data.Item[3198]={["name"]="Battering Hammer"}
 data.Item[3199]={["name"]="Battle Slayer"}
-data.Item[3200]={["name"]="Burnt Leather Bracers",["npcDrops"]={260157,260428}}
+data.Item[3200]={["name"]="Burnt Leather Bracers",["npcDrops"]={1533,250282,250283,260157,271587}}
 data.Item[3201]={["name"]="Barbarian War Axe"}
 data.Item[3202]={["name"]="Forest Leather Bracers"}
 data.Item[3203]={["name"]="Dense Triangle Mace"}
@@ -17247,10 +17255,10 @@ data.Item[3276]={["name"]="Deathguard Buckler",["questRewards"]={382}}
 data.Item[3277]={["name"]="Executor Staff",["questRewards"]={382},["vendors"]={3539}}
 data.Item[3279]={["name"]="Battle Chain Boots",["npcDrops"]={3108,5826,5865,6909,250927,251676,251707,252664,252665,252762,252763,252764,252765,252767,252820,253195,253282,253511,253622,254588,254596,254626,256092,258443,259398,266852,270201,272046,272096}}
 data.Item[3280]={["name"]="Battle Chain Bracers",["npcDrops"]={2967,5808,14430,250927,251622,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254596,254626,256092,257196,258443,268530,270201,272034,272096,276416}}
-data.Item[3281]={["name"]="Battle Chain Gloves",["npcDrops"]={251676,252664,252665,252762,252763,252764,252767,252820,253195,254626,256092}}
+data.Item[3281]={["name"]="Battle Chain Gloves",["npcDrops"]={2957,2968,2971,5787,5824,6911,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253511,254588,254596,254626,256092,259398,266852,270201,270298,272034,272044,272096,275666}}
 data.Item[3282]={["name"]="Battle Chain Pants",["npcDrops"]={3058,251622,252664,252665,252765,252820,256092,270201}}
 data.Item[3283]={["name"]="Battle Chain Tunic",["npcDrops"]={1132,251676,252664,252763,252765,256092,259388,270201}}
-data.Item[3284]={["name"]="Tribal Boots",["npcDrops"]={251676,251707,252664,252763,252764,252802,253282,254596,256092,270201}}
+data.Item[3284]={["name"]="Tribal Boots",["npcDrops"]={2957,2967,2968,2974,3058,3196,6133,250927,250936,251622,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253282,253511,253622,254588,254596,254626,256092,258443,266852,268530,270196,270201,272034,272044,272096,272116,272173,275666,275708,276194}}
 data.Item[3285]={["name"]="Tribal Bracers",["npcDrops"]={250927,251676,251707,252664,252665,252762,252763,252764,252765,254588,254626,256092,270201}}
 data.Item[3286]={["name"]="Tribal Gloves",["npcDrops"]={1130,2166,251676,251707,252664,252665,252764,252820,254588,256092}}
 data.Item[3287]={["name"]="Tribal Pants",["npcDrops"]={2967,2971,3056,5807,250927,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253282,253622,254588,254596,254626,256092,258443,268530,270196,270201,272096,275666,276415}}
@@ -17277,7 +17285,7 @@ data.Item[3308]={["name"]="Barbaric Cloth Gloves"}
 data.Item[3309]={["name"]="Barbaric Loincloth"}
 data.Item[3310]={["name"]="Barbaric Cloth Vest",["npcDrops"]={3241}}
 data.Item[3311]={["name"]="Ceremonial Leather Ankleguards",["npcDrops"]={2232,3231,3470}}
-data.Item[3312]={["name"]="Ceremonial Leather Bracers",["npcDrops"]={251676,252664,252665,252763,252765,254596,256092}}
+data.Item[3312]={["name"]="Ceremonial Leather Bracers",["npcDrops"]={2175,2968,2974,3051,250936,251676,252664,252665,252762,252763,252764,252765,254596,254626,256092,270201,272034,272096,275708,276416}}
 data.Item[3313]={["name"]="Ceremonial Leather Harness",["npcDrops"]={2182,3438}}
 data.Item[3314]={["name"]="Ceremonial Leather Gloves"}
 data.Item[3315]={["name"]="Ceremonial Leather Loincloth"}
@@ -17331,8 +17339,8 @@ data.Item[3367]={["name"]="Monster - Item, Pitchfork"}
 data.Item[3368]={["name"]="Monster - Item, Harpoon"}
 data.Item[3369]={["name"]="Grave Moss",["npcDrops"]={3,48,202,203,210,218,511,522,531,785,787,948,949,1011,1031,1032,1033,1110,2256,2287,2417,2420,2585,2781,3457,3458,3459,3844,4293,4306,4308,4633,4692,4695,4700,4701,4702,4726,5859,6426,6427,7334,7347,11521,12250}}
 data.Item[3370]={["name"]="Patchwork Belt"}
-data.Item[3371]={["name"]="Empty Vial",["vendors"]={66,777,843,844,958,960,983,989,1148,1250,1257,1286,1313,1325,1326,1453,1456,1457,1465,1692,2118,2225,2380,2381,2393,2480,2481,2622,2810,2812,2821,2848,3010,3014,3081,3090,3135,3168,3187,3334,3348,3367,3405,3482,3490,3499,3542,3548,3551,3556,3561,3614,3779,3954,3955,3956,3969,4194,4216,4226,4229,4561,4585,4610,4615,4775,4877,4897,4899,5100,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,9636,10364,11188,11189,12022,12028,12043,12245,12941,12957,12958,14847,15175,15179,2805,252020,252449,253004,254360,255897,257005,257019,260559,260560,262469},["relatedQuests"]={92109,99050}}
-data.Item[3372]={["name"]="Leaded Vial",["npcDrops"]={1286,1313,1326,1257,1325,5503},["vendors"]={777,844,958,960,983,989,1148,1257,1286,1313,1325,1326,1453,1456,1457,2225,2380,2381,2393,2480,2481,2622,2810,2812,2821,2848,3010,3014,3090,3135,3334,3348,3367,3405,3490,3499,3542,3548,3551,3556,3561,3779,3954,3955,3956,3969,4216,4226,4229,4561,4585,4610,4615,4775,4877,4897,4899,5100,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,9636,10364,11188,11189,12022,12028,12043,12245,12941,12957,12958,14847,15175,15179,2805,252020,253004,255897,257005,257019,260559,260560},["relatedQuests"]={2609}}
+data.Item[3371]={["name"]="Empty Vial",["vendors"]={66,777,843,844,958,960,983,989,1148,1250,1257,1286,1313,1325,1326,1453,1456,1457,1465,1692,2118,2225,2380,2381,2393,2480,2481,2622,2810,2812,2821,2848,3010,3014,3081,3090,3135,3168,3187,3334,3348,3367,3405,3482,3490,3499,3542,3548,3551,3556,3561,3614,3779,3954,3955,3956,3969,4194,4216,4226,4229,4561,4585,4610,4615,4775,4877,4897,4899,5100,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,9636,10364,11188,11189,12022,12028,12043,12245,12941,12957,12958,14847,15175,15179,2805,252020,252449,253004,254360,255897,257005,257019,260559,260560,262469,255701},["relatedQuests"]={92109,99050}}
+data.Item[3372]={["name"]="Leaded Vial",["vendors"]={777,844,958,960,983,989,1148,1257,1286,1313,1325,1326,1453,1456,1457,2225,2380,2381,2393,2480,2481,2622,2810,2812,2821,2848,3010,3014,3090,3135,3334,3348,3367,3405,3490,3499,3542,3548,3551,3556,3561,3779,3954,3955,3956,3969,4216,4226,4229,4561,4585,4610,4615,4775,4877,4897,4899,5100,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,9636,10364,11188,11189,12022,12028,12043,12245,12941,12957,12958,14847,15175,15179,2805,252020,253004,255897,257005,257019,260559,260560,255701},["relatedQuests"]={2609}}
 data.Item[3373]={["name"]="Patchwork Bracers"}
 data.Item[3374]={["name"]="Calico Belt",["npcDrops"]={2172,251676,252664,252665,252762,256092,259385,267006,275437}}
 data.Item[3375]={["name"]="Calico Bracers",["npcDrops"]={2172,6123,250283,251676,252664,252665,252762,252764,252767,256092,267006,272173,275437,275767}}
@@ -17421,7 +17429,7 @@ data.Item[3462]={["name"]="Talonstrike",["questRewards"]={442}}
 data.Item[3463]={["name"]="Silver Star",["questRewards"]={1370}}
 data.Item[3464]={["name"]="Feathered Arrow",["questRewards"]={1370}}
 data.Item[3465]={["name"]="Exploding Shot",["questRewards"]={1370}}
-data.Item[3466]={["name"]="Strong Flux",["npcDrops"]={3578,9676,11145},["vendors"]={372,790,960,989,1148,1286,1448,1456,1690,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3133,3167,3343,3356,3358,3367,3413,3477,3495,3578,3779,3954,3955,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,242498,243855,251913,252020,252479,254695,257022,259766,260559,260565}}
+data.Item[3466]={["name"]="Strong Flux",["npcDrops"]={3578,9676,11145},["vendors"]={372,790,960,989,1148,1286,1448,1456,1690,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,2844,2847,2999,3002,3133,3167,3343,3356,3358,3367,3413,3477,3495,3578,3779,3954,3955,4229,4256,4257,4259,4453,4561,4587,4597,4599,4775,4877,4897,5100,5135,5163,5175,5411,5512,5514,5519,5817,6298,6300,6301,6730,6777,7947,8145,8161,8176,8363,8678,8679,8934,9179,9544,9636,9676,11185,11186,11189,12022,12028,12245,12941,12957,12958,14337,14624,14637,14737,15176,15179,16376,242498,243855,251913,252020,252479,254695,257022,259766,260559,260565,255701}}
 data.Item[3467]={["name"]="Dull Iron Key",["npcDrops"]={2427}}
 data.Item[3468]={["name"]="Renferrel's Findings"}
 data.Item[3469]={["name"]="Copper Chain Boots"}
@@ -17560,7 +17568,7 @@ data.Item[3643]={["name"]="Spellbinder Bracers",["npcDrops"]={2068}}
 data.Item[3644]={["name"]="Barbaric Cloth Bracers",["npcDrops"]={251676,251707,252664,252665,252666,252762,252763,252765,252767,254626,256092,256492,272096,276198}}
 data.Item[3645]={["name"]="Seer's Cuffs",["npcDrops"]={1972}}
 data.Item[3647]={["name"]="Bright Bracers"}
-data.Item[3649]={["name"]="Tribal Buckler",["npcDrops"]={2968,3227,252664,252762,252763,252764,252765,253195,254588,254626,256092,270201}}
+data.Item[3649]={["name"]="Tribal Buckler",["npcDrops"]={2000,2203,2968,2973,2990,3051,250927,251622,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253511,254588,254596,254626,256092,270196,270201,272034,272044,272096,275666,275708,276415,276416}}
 data.Item[3650]={["name"]="Battle Shield",["npcDrops"]={251622,252664,252665,252666,252763,252765,252820,254588,254626,256092,258443,270201}}
 data.Item[3651]={["name"]="Veteran Shield",["npcDrops"]={1380}}
 data.Item[3652]={["name"]="Hunting Buckler",["npcDrops"]={1529,2061}}
@@ -17633,7 +17641,7 @@ data.Item[3726]={["name"]="Big Bear Steak"}
 data.Item[3727]={["name"]="Hot Lion Chops"}
 data.Item[3728]={["name"]="Tasty Lion Steak",["questRewards"]={564}}
 data.Item[3729]={["name"]="Soothing Turtle Bisque",["questRewards"]={555,7321}}
-data.Item[3730]={["name"]="Big Bear Meat",["npcDrops"]={2351,2354,2356,3809,3810,3811,12037,12678,14280}}
+data.Item[3730]={["name"]="Big Bear Meat",["npcDrops"]={2351,2354,2356,3809,3810,3811,12037,12678,14280,7443,7444,7445,10806,271334}}
 data.Item[3731]={["name"]="Lion Meat",["npcDrops"]={2384,2385,2406,2407,3475,5828,12677}}
 data.Item[3732]={["name"]="Hooded Cowl",["questRewards"]={567}}
 data.Item[3733]={["name"]="Orcish War Chain",["questRewards"]={498}}
@@ -17718,12 +17726,12 @@ data.Item[3821]={["name"]="Goldthorn",["npcDrops"]={92,504,588,597,660,667,669,6
 data.Item[3822]={["name"]="Runic Darkblade",["questRewards"]={550}}
 data.Item[3823]={["name"]="Lesser Invisibility Potion",["relatedQuests"]={715,94257}}
 data.Item[3824]={["name"]="Shadow Oil"}
-data.Item[3825]={["name"]="Elixir of Fortitude",["questRewards"]={1222,1270}}
+data.Item[3825]={["name"]="Elixir of Lesser Fortitude",["questRewards"]={1222,1270}}
 data.Item[3826]={["name"]="Mighty Troll's Blood Potion"}
 data.Item[3827]={["name"]="Mana Potion",["vendors"]={2380,2480,2812,2848,4899,12245,29537},["relatedQuests"]={94262}}
 data.Item[3828]={["name"]="Elixir of Detect Lesser Invisibility"}
 data.Item[3829]={["name"]="Frost Oil",["relatedQuests"]={713,1193}}
-data.Item[3830]={["name"]="Recipe: Elixir of Fortitude",["npcDrops"]={92,205,212,300,314,315,429,522,533,570,587,588,597,604,671,681,682,683,684,685,686,687,689,691,694,697,701,702,736,740,741,755,757,759,767,780,787,856,871,877,879,920,937,938,939,940,941,1018,1019,1023,1034,1035,1044,1051,1052,1053,1054,1057,1069,1082,1084,1085,1096,1110,1114,1144,1151,1270,1418,1487,1561,1717,2240,2241,2242,2248,2249,2250,2251,2252,2253,2254,2255,2256,2269,2272,2287,2319,2337,2344,2345,2346,2348,2358,2359,2369,2371,2375,2376,2377,2406,2407,2408,2503,2552,2554,2555,2556,2557,2559,2560,2561,2562,2563,2565,2566,2569,2570,2571,2572,2574,2578,2580,2582,2584,2585,2586,2587,2588,2589,2590,2591,2592,2618,2619,2628,2649,2701,2721,2727,2729,2731,2732,2735,2739,2740,2742,2743,2760,2761,2829,2850,2852,2893,2906,3715,3755,3765,3767,3770,3801,3804,3825,3919,3932,4027,4028,4031,4095,4097,4100,4101,4109,4118,4119,4130,4131,4133,4139,4140,4142,4143,4147,4150,4151,4154,4158,4280,4281,4282,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4298,4299,4300,4301,4302,4303,4304,4306,4308,4352,4358,4359,4378,4442,4457,4458,4459,4520,4523,4531,4532,4538,4539,4540,4623,4632,4633,4634,4635,4637,4638,4639,4640,4642,4644,4648,4649,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4675,4677,4680,4685,4692,4696,4699,4701,4714,4715,4718,4719,4726,4728,4729,4810,4813,4814,4823,4844,4846,4851,4852,4856,4861,4872,4978,5184,5422,5600,5616,6115,6206,6207,6208,6211,6212,6220,6222,6223,6225,6226,6227,6230,6231,6232,6233,6234,6426,6427,6575,6733,7022,7078,7175,7328,7329,7332,7335,7344,7346,7347,7348,7349,7353,7603,7872,7873,7874,9377,10756,10757,10759,10760,10761,11561,11562,11563,11578,11785}}
+data.Item[3830]={["name"]="Recipe: Elixir of Lesser Fortitude",["npcDrops"]={92,205,212,300,314,315,429,522,533,570,587,588,597,604,671,681,682,683,684,685,686,687,689,691,694,697,701,702,736,740,741,755,757,759,767,780,787,856,871,877,879,920,937,938,939,940,941,1018,1019,1023,1034,1035,1044,1051,1052,1053,1054,1057,1069,1082,1084,1085,1096,1110,1114,1144,1151,1270,1418,1487,1561,1717,2240,2241,2242,2248,2249,2250,2251,2252,2253,2254,2255,2256,2269,2272,2287,2319,2337,2344,2345,2346,2348,2358,2359,2369,2371,2375,2376,2377,2406,2407,2408,2503,2552,2554,2555,2556,2557,2559,2560,2561,2562,2563,2565,2566,2569,2570,2571,2572,2574,2578,2580,2582,2584,2585,2586,2587,2588,2589,2590,2591,2592,2618,2619,2628,2649,2701,2721,2727,2729,2731,2732,2735,2739,2740,2742,2743,2760,2761,2829,2850,2852,2893,2906,3715,3755,3765,3767,3770,3801,3804,3825,3919,3932,4027,4028,4031,4095,4097,4100,4101,4109,4118,4119,4130,4131,4133,4139,4140,4142,4143,4147,4150,4151,4154,4158,4280,4281,4282,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4298,4299,4300,4301,4302,4303,4304,4306,4308,4352,4358,4359,4378,4442,4457,4458,4459,4520,4523,4531,4532,4538,4539,4540,4623,4632,4633,4634,4635,4637,4638,4639,4640,4642,4644,4648,4649,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4675,4677,4680,4685,4692,4696,4699,4701,4714,4715,4718,4719,4726,4728,4729,4810,4813,4814,4823,4844,4846,4851,4852,4856,4861,4872,4978,5184,5422,5600,5616,6115,6206,6207,6208,6211,6212,6220,6222,6223,6225,6226,6227,6230,6231,6232,6233,6234,6426,6427,6575,6733,7022,7078,7175,7328,7329,7332,7335,7344,7346,7347,7348,7349,7353,7603,7872,7873,7874,9377,10756,10757,10759,10760,10761,11561,11562,11563,11578,11785}}
 data.Item[3831]={["name"]="Recipe: Mighty Troll's Blood Potion",["npcDrops"]={92,300,314,597,660,667,669,671,674,677,679,681,684,685,686,687,690,691,694,696,697,701,710,740,741,744,759,760,761,766,767,772,780,781,783,813,858,871,875,879,940,942,978,979,1054,1061,1082,1085,1096,1114,1142,1152,1200,1488,1489,1490,1550,1551,1557,1561,1562,1907,2242,2243,2245,2246,2247,2248,2250,2251,2252,2253,2254,2255,2256,2258,2287,2318,2359,2369,2371,2376,2377,2406,2407,2408,2421,2555,2557,2558,2560,2561,2562,2563,2564,2565,2566,2569,2570,2571,2572,2573,2574,2575,2578,2583,2584,2588,2589,2590,2592,2595,2599,2607,2619,2649,2650,2651,2658,2716,2717,2718,2719,2720,2723,2725,2726,2727,2728,2729,2731,2732,2733,2735,2738,2739,2740,2742,2743,2760,2761,2762,2763,2783,2829,2830,2831,2850,2852,2892,2894,2907,2923,2925,2927,2944,3940,4130,4131,4139,4140,4142,4143,4150,4151,4283,4286,4287,4288,4289,4290,4291,4292,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4308,4343,4344,4345,4352,4360,4362,4379,4396,4397,4458,4465,4505,4506,4540,4632,4637,4639,4647,4652,4655,4656,4657,4663,4674,4677,4679,4680,4682,4684,4689,4692,4695,4699,4719,4727,4728,4844,4845,4846,4848,4850,4851,4852,4855,4856,4861,5229,5232,5234,5237,5240,5243,5247,5268,5286,5292,5293,5300,5304,5305,5331,5333,5335,5336,5419,5420,5422,5423,5425,5426,5428,5429,5616,5617,5618,5643,5645,5646,5647,5648,5649,5650,5844,5850,5856,5857,6069,6170,6212,6232,6234,6426,6427,6733,7011,7022,7030,7078,7175,7246,7247,7269,7286,7328,7329,7332,7333,7334,7335,7337,7340,7342,7346,7347,7348,7351,7352,7353,7396,7397,7584,7725,7727,7789,7855,7856,7857,7872,7873,7874,8095,8311,8667,11559,11561,11562,11686,11785,11786,11787,11788,11791,11792,12218,12220,13019,13141,14123}}
 data.Item[3832]={["name"]="Recipe: Elixir of Detect Lesser Invisibility",["npcDrops"]={92,315,587,588,595,597,660,667,671,672,674,678,681,684,685,686,687,689,690,691,694,696,697,701,709,729,740,741,745,747,750,751,752,759,760,761,762,766,767,769,772,780,783,858,879,920,937,938,939,940,942,1054,1082,1084,1085,1094,1096,1114,1142,1144,1151,1152,1488,1489,1490,1550,1551,1557,1561,1562,1713,1907,2240,2241,2242,2243,2246,2248,2249,2251,2252,2253,2254,2255,2256,2258,2271,2287,2318,2319,2358,2359,2369,2371,2376,2377,2406,2407,2415,2417,2421,2422,2544,2553,2555,2556,2557,2558,2559,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2580,2581,2583,2584,2585,2586,2587,2588,2590,2591,2592,2595,2599,2612,2618,2619,2636,2649,2651,2658,2686,2691,2692,2701,2717,2718,2720,2723,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2739,2740,2742,2743,2760,2761,2762,2765,2783,2829,2830,2831,2850,2852,2892,2893,2906,2923,2927,3715,4130,4132,4133,4139,4140,4147,4150,4151,4154,4284,4286,4287,4288,4289,4290,4291,4292,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4342,4344,4351,4359,4360,4376,4378,4396,4397,4415,4427,4457,4458,4465,4525,4532,4538,4540,4623,4633,4634,4635,4636,4637,4646,4647,4648,4654,4655,4656,4657,4664,4665,4666,4670,4671,4675,4677,4681,4684,4692,4693,4695,4702,4712,4713,4714,4716,4723,4726,4727,4728,4844,4845,4846,4850,4851,4852,4855,4856,4860,4861,4863,4872,5184,5229,5232,5234,5235,5245,5249,5251,5261,5268,5272,5286,5287,5295,5300,5304,5331,5332,5333,5336,5419,5420,5422,5423,5425,5426,5428,5471,5615,5616,5617,5618,5645,5646,5647,5648,5649,5650,5856,6116,6212,6226,6227,6230,6232,6234,6426,6427,6466,6547,6733,7011,7022,7030,7078,7175,7246,7247,7269,7286,7290,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7346,7347,7348,7349,7351,7352,7353,7608,7725,7726,7789,7855,7856,7857,7858,7873,7874,7883,8095,8311,9377,11561,11562,11563,11577,11686,11687,11777,11782,11785,11786,11787,11788,11790,11791,11792,11793,12216,12218,12219,12220,12222,13141,13142,13718,13740,14123}}
 data.Item[3833]={["name"]="Adept's Cloak",["questRewards"]={375}}
@@ -17750,7 +17758,7 @@ data.Item[3853]={["name"]="Moonsteel Broadsword",["relatedQuests"]={94273}}
 data.Item[3854]={["name"]="Frost Tiger Blade"}
 data.Item[3855]={["name"]="Massive Iron Axe"}
 data.Item[3856]={["name"]="Shadow Crescent Axe"}
-data.Item[3857]={["name"]="Coal",["vendors"]={372,790,960,989,1148,1286,1456,1690,2225,2381,2393,2810,2821,2844,2847,2999,3002,3133,3167,3343,3356,3358,3367,3477,3578,3779,3954,3955,4229,4256,4257,4259,4561,4597,4599,4775,4877,4897,5100,5135,5163,5411,5512,5514,5817,6298,6300,6301,7947,8145,8161,8176,8363,8934,9179,9636,11186,11189,12022,12028,12245,12941,12957,12958,14624,14737,15176,15179,16376,242498,243855,251913,252020,252479,254695,257022,259766,260559}}
+data.Item[3857]={["name"]="Coal",["vendors"]={372,790,960,989,1148,1286,1456,1690,2225,2381,2393,2810,2821,2844,2847,2999,3002,3133,3167,3343,3356,3358,3367,3477,3578,3779,3954,3955,4229,4256,4257,4259,4561,4597,4599,4775,4877,4897,5100,5135,5163,5411,5512,5514,5817,6298,6300,6301,7947,8145,8161,8176,8363,8934,9179,9636,11186,11189,12022,12028,12245,12941,12957,12958,14624,14737,15176,15179,16376,242498,243855,251913,252020,252479,254695,257022,259766,260559,255701}}
 data.Item[3858]={["name"]="Mithril Ore",["npcDrops"]={92,193,667,672,674,676,678,679,680,687,710,730,747,750,751,752,756,767,768,780,781,783,784,813,818,858,939,942,950,978,979,1488,1489,1492,1550,1551,1558,1559,1561,1562,1563,1564,1784,1785,1787,1788,1789,1791,1793,1794,1795,1800,1802,1805,1809,1815,1817,1821,1822,1826,1833,1884,1907,2248,2249,2250,2251,2252,2253,2254,2255,2453,2505,2521,2522,2536,2544,2554,2555,2556,2557,2560,2561,2566,2567,2572,2573,2574,2579,2580,2592,2595,2596,2605,2639,2640,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2658,2659,2680,2686,2691,2693,2701,2715,2716,2717,2718,2719,2720,2725,2726,2727,2728,2729,2730,2731,2732,2734,2735,2736,2752,2791,2830,2831,2850,2852,2907,2924,2925,2926,2927,2928,2929,2932,2944,4022,4023,4024,4025,4026,4027,4029,4032,4034,4036,4037,4038,4041,4042,4095,4097,4099,4107,4109,4130,4131,4132,4133,4465,4466,4467,4475,4494,4506,4638,4640,4641,4642,4645,4646,4648,4649,4654,4655,4656,4657,4658,4659,4661,4662,4668,4671,4672,4673,4674,4676,4679,4680,4681,4682,4684,4685,4686,4699,4712,4713,4714,4715,4716,4718,4719,4727,4844,4846,4850,4851,4852,4853,4855,4856,4860,4861,4863,5232,5236,5238,5239,5240,5244,5247,5249,5251,5254,5255,5258,5262,5268,5272,5274,5287,5288,5292,5293,5295,5296,5297,5299,5305,5306,5308,5333,5336,5343,5347,5357,5358,5364,5389,5419,5420,5421,5422,5423,5424,5425,5426,5427,5428,5430,5431,5441,5450,5451,5452,5453,5454,5455,5456,5457,5458,5459,5460,5471,5472,5473,5474,5475,5481,5485,5490,5615,5616,5617,5618,5623,5645,5646,5760,5833,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5857,5858,5860,5861,5862,5881,5975,5976,5977,5978,5982,5983,5984,5985,5988,5990,5991,5992,5993,5996,5997,5998,6004,6005,6006,6007,6009,6068,6116,6117,6118,6125,6126,6127,6129,6130,6131,6135,6136,6137,6143,6146,6148,6167,6184,6185,6186,6188,6194,6195,6196,6198,6199,6200,6201,6202,6348,6350,6351,6352,6371,6377,6378,6379,6380,6499,6500,6505,6506,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6527,6552,6556,6557,6559,7011,7012,7022,7025,7026,7027,7028,7031,7033,7034,7035,7036,7038,7039,7040,7041,7042,7043,7044,7047,7048,7049,7055,7078,7092,7093,7099,7100,7101,7104,7105,7107,7108,7109,7111,7112,7113,7114,7115,7118,7120,7125,7126,7136,7139,7149,7153,7154,7155,7320,7321,7396,7404,7405,7438,7439,7440,7441,7442,7443,7444,7447,7450,7451,7457,7523,7524,7666,7668,7669,7670,7671,7728,7730,7808,7809,7855,7856,7857,7858,7885,7996,8136,8216,8282,8419,8442,8504,8529,8534,8539,8544,8545,8546,8547,8550,8551,8555,8556,8558,8560,8566,8596,8600,8603,8637,8667,8675,8762,8764,8766,8837,8956,8957,8958,8959,8960,8961,8977,9096,9097,9098,9163,9164,9165,9166,9167,9199,9216,9240,9241,9258,9259,9261,9263,9266,9268,9318,9397,9416,9448,9449,9452,9464,9583,9602,9690,9691,9695,9696,9697,9698,9716,9776,9779,9817,9819,9862,9877,9878,9879,10083,10390,10398,10400,10405,10406,10412,10413,10427,10464,10602,10605,10608,10680,10979,11291,11440,11443,11453,11458,11477,11480,11561,11562,11563,11577,11685,11686,11687,11698,11727,11735,11737,11738,11739,11740,11744,11746,11777,11778,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11803,11880,11881,11883,12046,12178,12179,12206,12207,12216,12217,12218,12219,12220,12221,12222,12250,13141,13142,13323,13533,13599,13718,13742,14225,14340,14356,14446,14455,14467,14640,14661},["questRewards"]={5386}}
 data.Item[3859]={["name"]="Steel Bar"}
 data.Item[3860]={["name"]="Mithril Bar"}
@@ -17762,7 +17770,7 @@ data.Item[3867]={["name"]="Plans: Golden Iron Destroyer",["npcDrops"]={205,206,2
 data.Item[3868]={["name"]="Plans: Frost Tiger Blade",["npcDrops"]={92,587,588,595,597,660,667,671,672,674,678,681,682,683,684,685,686,687,689,690,691,694,696,697,701,702,709,710,729,736,741,747,751,759,764,767,769,772,780,781,784,858,871,873,877,879,920,939,940,942,978,1054,1082,1085,1087,1096,1097,1114,1144,1150,1151,1152,1488,1491,1557,1561,1562,1563,1907,2240,2242,2243,2246,2247,2249,2251,2252,2253,2254,2255,2256,2258,2271,2287,2318,2319,2359,2377,2406,2407,2408,2416,2417,2422,2440,2473,2544,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2578,2579,2580,2581,2583,2584,2585,2586,2587,2588,2590,2591,2592,2595,2596,2597,2618,2619,2649,2651,2658,2692,2701,2714,2716,2717,2719,2720,2721,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2739,2740,2742,2743,2754,2760,2761,2762,2783,2791,2829,2830,2831,2850,2852,2892,2893,2894,2906,2923,2924,2928,4133,4140,4142,4143,4144,4147,4150,4151,4260,4283,4285,4286,4287,4288,4289,4290,4291,4292,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4324,4342,4377,4378,4389,4396,4411,4427,4465,4479,4505,4525,4532,4539,4540,4623,4634,4636,4640,4642,4644,4645,4646,4651,4655,4656,4657,4663,4666,4668,4670,4671,4672,4675,4676,4677,4679,4681,4693,4694,4695,4699,4702,4714,4716,4728,4844,4845,4846,4848,4850,4851,4852,4853,4855,4856,4860,4861,4863,4872,5232,5234,5237,5240,5246,5249,5251,5253,5255,5260,5268,5278,5286,5292,5295,5304,5305,5307,5331,5333,5335,5336,5402,5419,5422,5423,5425,5428,5429,5616,5617,5618,5622,5645,5646,5647,5648,5649,5650,5844,5850,5856,5857,5984,6116,6126,6170,6212,6227,6234,6426,6427,6733,7011,7012,7022,7023,7030,7068,7078,7246,7269,7286,7290,7320,7321,7327,7328,7329,7332,7334,7335,7337,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7405,7608,7726,7727,7789,7856,7858,7872,7873,7874,8095,8138,8311,8667,11561,11562,11576,11577,11686,11777,11778,11781,11782,11785,11786,11787,11791,11792,12219,12220,12222,13141,13142,13718,14123}}
 data.Item[3869]={["name"]="Plans: Shadow Crescent Axe",["npcDrops"]={92,412,595,597,660,667,671,672,674,678,681,682,683,684,685,686,687,691,694,696,697,701,702,710,729,730,736,740,741,744,745,750,759,761,764,767,768,772,780,781,854,858,871,875,877,922,937,938,939,942,978,979,1082,1084,1085,1087,1088,1096,1108,1114,1142,1144,1152,1200,1488,1489,1490,1550,1551,1557,1558,1561,1562,1907,2240,2241,2242,2243,2245,2246,2247,2248,2250,2251,2252,2253,2254,2255,2256,2271,2287,2358,2359,2369,2371,2376,2377,2406,2407,2408,2413,2416,2417,2421,2423,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2581,2582,2583,2584,2585,2586,2588,2589,2590,2591,2592,2595,2599,2618,2619,2649,2650,2651,2657,2693,2701,2716,2717,2720,2721,2723,2725,2726,2727,2729,2731,2733,2734,2735,2736,2739,2740,2742,2760,2761,2762,2773,2791,2829,2830,2831,2850,2852,2893,2894,2906,2907,2923,2924,2928,2944,3984,4133,4139,4140,4142,4143,4150,4151,4260,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4334,4344,4355,4358,4360,4376,4378,4396,4397,4465,4506,4525,4538,4539,4540,4623,4634,4635,4638,4640,4641,4647,4648,4654,4655,4656,4657,4662,4664,4665,4666,4668,4671,4672,4675,4676,4680,4681,4684,4685,4693,4694,4695,4696,4713,4714,4716,4719,4727,4728,4729,4834,4844,4845,4846,4848,4849,4850,4851,4852,4853,4855,4856,4860,4861,4863,5229,5232,5234,5237,5238,5240,5243,5245,5249,5251,5254,5260,5261,5268,5272,5278,5286,5287,5292,5295,5331,5333,5335,5336,5337,5419,5420,5422,5423,5425,5426,5600,5601,5615,5616,5617,5618,5623,5645,5646,5647,5648,5649,5650,5843,5844,5856,5862,5984,6116,6212,6227,6232,6234,6426,6427,6733,7011,7012,7022,7030,7078,7246,7247,7269,7272,7320,7321,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7396,7397,7405,7606,7725,7855,7856,7857,7858,7873,7874,7883,8095,8138,8311,8337,10082,11561,11562,11563,11577,11685,11686,11777,11781,11786,11787,11788,11790,11791,11792,12216,12217,12219,12220,12221,13141,13142,13718,13741,13742,14123}}
 data.Item[3870]={["name"]="Plans: Green Iron Shoulders",["npcDrops"]={92,205,206,210,212,314,315,533,570,587,595,597,660,667,677,681,682,683,684,685,686,687,689,690,691,694,697,701,702,736,740,755,759,772,780,785,787,875,877,879,892,898,920,938,939,940,941,948,978,1022,1023,1034,1035,1038,1051,1052,1053,1057,1069,1084,1085,1096,1097,1108,1110,1114,1152,1157,1158,1258,1270,1353,1364,1418,1557,1715,1754,2091,2240,2241,2248,2249,2250,2251,2252,2253,2254,2255,2256,2268,2269,2270,2271,2272,2287,2306,2319,2345,2346,2356,2359,2368,2369,2371,2372,2376,2377,2404,2406,2407,2408,2417,2448,2503,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2579,2581,2582,2583,2584,2586,2587,2588,2589,2590,2591,2592,2618,2619,2649,2727,2728,2729,2731,2733,2734,2735,2739,2740,2742,2760,2761,2762,2829,2831,2850,2852,2906,3414,3715,3752,3754,3759,3763,3767,3770,3771,3801,3810,3825,3834,3984,3985,4027,4038,4041,4056,4061,4093,4101,4104,4109,4110,4111,4118,4124,4126,4130,4133,4139,4140,4143,4147,4150,4151,4154,4158,4249,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4342,4357,4396,4397,4398,4436,4440,4442,4457,4459,4461,4504,4516,4517,4518,4519,4522,4523,4525,4532,4538,4539,4540,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4645,4646,4648,4649,4654,4657,4663,4664,4665,4666,4668,4671,4672,4673,4674,4675,4684,4686,4692,4693,4695,4696,4697,4699,4701,4711,4714,4715,4718,4726,4727,4728,4729,4813,4814,4825,4834,4844,4845,4846,4850,4851,4852,4856,4861,4978,5286,5616,5934,6035,6206,6207,6208,6211,6212,6213,6218,6222,6223,6224,6225,6227,6230,6232,6233,6234,6329,6426,6427,6575,6733,7022,7030,7078,7175,7327,7328,7329,7332,7333,7334,7335,7337,7345,7346,7347,7348,7349,7351,7352,7353,7603,7872,7873,7874,9377,10756,10758,10760,10761,10882,11561,11562,11563,11576,11656,11697,11781,11937,12676,12902,13019}}
-data.Item[3871]={["name"]="Plans: Golden Scale Shoulders",["npcDrops"]={92,334,587,595,660,667,681,682,683,685,686,702,740,767,877,910,920,938,939,940,1051,1082,1085,1094,1114,1142,1715,1716,2242,2246,2249,2250,2251,2252,2254,2256,2358,2359,2376,2555,2556,2559,2563,2565,2572,2574,2580,2584,2589,2590,2619,2760,2850,2852,2894,2906,3378,3762,4093,4130,4133,4150,4151,4158,4283,4285,4286,4287,4288,4290,4291,4294,4295,4296,4298,4299,4300,4301,4302,4304,4306,4308,4442,4490,4520,4538,4540,4623,4633,4635,4663,4664,4666,4674,4677,4696,4697,4711,4844,4846,4850,4851,4852,4861,6207,6208,6212,6218,6220,6232,6233,6234,6426,6575,7078,7329,7332,7335,7341,7347,7349,11563}}
+data.Item[3871]={["name"]="Plans: Golden Scale Shoulders",["npcDrops"]={92,334,587,595,660,667,681,682,683,685,686,702,740,767,877,910,920,938,939,940,1051,1082,1085,1094,1114,1142,1715,1716,2242,2246,2249,2250,2251,2252,2254,2256,2358,2359,2376,2555,2556,2559,2563,2565,2572,2574,2580,2584,2589,2590,2619,2760,2850,2852,2894,2906,3378,3762,4093,4130,4133,4150,4151,4158,4283,4285,4286,4287,4288,4290,4291,4294,4295,4296,4298,4299,4300,4301,4302,4304,4306,4308,4442,4490,4520,4538,4540,4623,4633,4635,4663,4664,4666,4674,4677,4696,4697,4711,4844,4846,4850,4851,4852,4861,6207,6208,6212,6218,6220,6232,6233,6234,6426,6575,7078,7329,7332,7335,7341,7347,7349,11563,4147,4811,246683,260802}}
 data.Item[3872]={["name"]="Plans: Golden Scale Leggings",["npcDrops"]={92,205,206,210,212,429,533,570,587,588,595,597,604,667,671,674,681,682,683,684,685,686,689,690,691,694,696,697,699,701,702,736,740,741,760,766,767,772,787,856,871,877,889,898,905,909,910,920,937,938,939,940,941,977,979,1017,1018,1022,1023,1034,1035,1036,1044,1051,1052,1053,1054,1057,1062,1069,1082,1085,1094,1096,1097,1108,1110,1114,1150,1151,1152,1157,1158,1251,1270,1418,1557,1561,1715,1717,2091,2240,2241,2242,2248,2249,2250,2251,2252,2253,2254,2255,2256,2268,2269,2270,2271,2272,2287,2304,2306,2318,2319,2337,2344,2345,2346,2356,2358,2359,2369,2370,2371,2373,2374,2375,2376,2377,2385,2387,2406,2407,2408,2417,2421,2434,2440,2552,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2571,2572,2573,2574,2577,2579,2582,2586,2587,2588,2589,2590,2591,2592,2596,2618,2619,2628,2649,2721,2727,2729,2732,2735,2739,2742,2743,2760,2761,2762,2829,2831,2850,2852,2892,2893,3392,3715,3767,3770,3771,3784,3789,3799,3801,3806,3807,3810,3815,3825,3984,3985,4027,4052,4093,4097,4100,4101,4107,4114,4119,4120,4124,4130,4133,4139,4140,4142,4143,4144,4147,4150,4151,4248,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4342,4351,4359,4376,4379,4411,4436,4442,4458,4461,4481,4499,4514,4515,4516,4517,4520,4522,4523,4525,4530,4531,4532,4538,4539,4540,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4644,4645,4646,4647,4648,4651,4657,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4676,4677,4689,4692,4695,4696,4697,4701,4711,4713,4714,4715,4726,4728,4810,4811,4814,4825,4844,4846,4850,4851,4852,4856,4861,4863,4872,5249,5286,5616,6035,6068,6073,6115,6206,6207,6208,6211,6212,6213,6220,6222,6223,6224,6225,6226,6227,6230,6232,6233,6234,6329,6426,6427,6523,6575,7022,7078,7175,7327,7328,7329,7332,7333,7335,7337,7341,7344,7345,7346,7347,7348,7349,7352,7353,7603,7872,7873,7874,8138,8518,10720,10756,10757,10758,10759,10760,11561,11562,11563,11576,11697,11781,11785,11787,11937,12347}}
 data.Item[3873]={["name"]="Plans: Golden Scale Cuirass",["npcDrops"]={92,315,587,588,595,597,660,667,671,674,677,681,682,683,684,685,686,687,689,691,694,696,697,699,701,702,709,728,736,741,743,744,751,759,760,761,764,765,767,769,772,780,858,871,879,905,920,938,939,942,978,979,1054,1082,1084,1085,1094,1096,1114,1142,1151,1152,1488,1551,1557,1561,1562,1907,2240,2241,2242,2243,2245,2246,2249,2251,2252,2253,2254,2256,2258,2271,2272,2287,2306,2358,2359,2371,2376,2377,2406,2407,2408,2421,2422,2440,2474,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2574,2579,2580,2583,2584,2585,2586,2587,2588,2590,2592,2595,2596,2597,2649,2650,2651,2652,2686,2691,2716,2721,2725,2726,2727,2729,2731,2732,2735,2740,2742,2743,2760,2761,2762,2764,2791,2829,2830,2831,2850,2852,2892,2893,2894,2906,2907,2923,2924,2927,2928,3715,4140,4142,4143,4150,4151,4154,4158,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4328,4329,4341,4342,4343,4360,4362,4388,4392,4393,4458,4465,4504,4525,4538,4540,4623,4632,4634,4636,4638,4640,4641,4642,4643,4644,4649,4654,4655,4657,4666,4668,4672,4673,4675,4676,4677,4678,4679,4680,4681,4685,4693,4695,4696,4701,4705,4711,4712,4713,4716,4719,4726,4727,4728,4844,4845,4846,4847,4850,4851,4852,4853,4855,4856,4860,4861,4863,5184,5224,5232,5236,5237,5239,5243,5244,5246,5249,5254,5255,5261,5272,5278,5286,5287,5292,5293,5295,5300,5304,5331,5333,5335,5336,5420,5422,5423,5426,5428,5429,5616,5617,5618,5623,5645,5646,5647,5648,5649,5650,5844,5857,5984,6069,6125,6212,6226,6227,6232,6234,6426,6427,6733,7011,7012,7022,7030,7078,7175,7246,7247,7269,7276,7286,7290,7320,7321,7327,7328,7329,7332,7334,7337,7340,7341,7342,7344,7346,7347,7348,7351,7352,7353,7405,7584,7727,7855,7856,7857,7858,7872,7873,7874,8138,11559,11561,11562,11563,11577,11686,11687,11777,11778,11781,11785,11786,11787,11788,11790,11791,11792,11793,11937,12216,12217,12220,12223,12836,12865,13141,13142,13718,14123}}
 data.Item[3874]={["name"]="Plans: Polished Steel Boots",["npcDrops"]={92,412,587,588,595,597,660,667,671,674,680,681,682,683,684,685,686,687,689,690,691,694,696,697,701,702,709,710,740,741,742,745,750,751,759,764,765,767,769,772,780,784,854,871,875,922,939,940,941,942,978,979,1062,1081,1082,1084,1085,1087,1088,1096,1114,1142,1150,1151,1488,1490,1550,1551,1557,1561,1562,1564,1907,2241,2242,2243,2245,2246,2247,2249,2250,2251,2252,2253,2254,2255,2256,2272,2287,2319,2359,2369,2371,2376,2377,2406,2407,2415,2417,2421,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2583,2584,2585,2586,2587,2588,2590,2591,2592,2597,2635,2649,2653,2654,2657,2691,2701,2716,2718,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2740,2742,2743,2755,2760,2761,2762,2763,2764,2765,2773,2791,2793,2829,2831,2850,2852,2892,2893,2894,2923,2924,2925,2928,3660,3715,4139,4140,4142,4143,4147,4150,4151,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4341,4344,4351,4352,4360,4362,4385,4391,4397,4412,4459,4461,4504,4505,4532,4538,4540,4623,4634,4636,4637,4638,4639,4640,4645,4646,4647,4648,4649,4651,4652,4653,4654,4655,4656,4658,4665,4666,4670,4672,4673,4674,4676,4680,4681,4693,4694,4695,4696,4701,4702,4712,4713,4715,4716,4718,4719,4723,4726,4727,4729,4844,4845,4846,4847,4850,4851,4852,4853,4855,4856,4860,4861,4863,4872,5184,5229,5232,5234,5236,5237,5240,5249,5255,5258,5268,5272,5278,5286,5292,5293,5300,5304,5305,5308,5334,5335,5336,5419,5422,5423,5425,5426,5428,5471,5601,5615,5616,5618,5623,5645,5646,5647,5648,5649,5650,5839,5844,5856,5857,5979,5984,6069,6116,6212,6227,6230,6232,6234,6426,6427,6733,7012,7022,7030,7078,7175,7246,7269,7272,7286,7320,7321,7327,7328,7329,7333,7334,7335,7337,7341,7344,7346,7347,7348,7349,7351,7352,7353,7396,7397,7405,7604,7725,7726,7727,7855,7856,7857,7858,7873,7874,8138,8311,8637,11559,11561,11562,11563,11685,11686,11777,11778,11781,11782,11785,11786,11787,11788,11790,11791,11792,12216,12217,12219,12220,12222,13141,13142,13718,14123}}
@@ -17807,7 +17815,7 @@ data.Item[3923]={["name"]="Water Elemental Bracers",["npcDrops"]={691}}
 data.Item[3924]={["name"]="Maury's Clubbed Foot",["npcDrops"]={2535}}
 data.Item[3925]={["name"]="Jon-Jon's Golden Spyglass",["npcDrops"]={2536}}
 data.Item[3926]={["name"]="Chucky's Huge Ring",["npcDrops"]={2537}}
-data.Item[3927]={["name"]="Fine Aged Cheddar",["npcDrops"]={359,674,675,676,677,678,679,710,750,751,752,756,782,783,818,1059,1088,1488,1490,1491,1551,1559,1561,1562,1563,1564,1565,1653,1907,2287,2521,2522,2534,2536,2544,2546,2640,2643,2645,2646,2647,2649,2650,2652,2654,2655,2656,2692,2693,2719,2720,2850,2852,2927,3662,3691,3692,3693,3694,3695,4442,4466,4467,4505,4506,4860,5263,5472,5473,5474,5475,5615,5616,5617,5618,5623,5645,5646,5647,5840,5843,5844,5846,5853,5854,5858,5861,5862,5974,5975,5976,5988,6006,6116,6117,6125,6126,6185,6186,6190,6193,6194,6195,6198,6199,6510,6527,6559,6647,7011,7012,7022,7078,7101,7153,7154,7438,7604,7605,7666,7669,7670,7767,7805,7847,7855,7856,7857,7858,7883,7899,7901,7902,7996,8282,8283,8299,8419,8504,8598,8608,8637,8675,8956,9318,10200,11053,11462,11659,11738,11790,11791,12046,12216,12217,12218,13136,14621,14748,2691,2694,5860,5996,7397,8889,8890,8891,9547,228727},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32631,251955,252080,265730}}
+data.Item[3927]={["name"]="Fine Aged Cheddar",["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32631,251955,252080,265730,255703}}
 data.Item[3928]={["name"]="Superior Healing Potion",["npcDrops"]={232,359,669,670,672,674,675,676,678,679,680,709,710,723,742,743,744,745,746,747,750,751,752,781,782,783,784,818,863,864,865,1047,1059,1060,1061,1081,1488,1489,1490,1491,1492,1493,1494,1551,1559,1561,1562,1563,1564,1565,1653,1783,1784,1785,1787,1789,1791,1793,1794,1795,1796,1802,1804,1808,1826,1831,1833,1834,1835,1836,1845,1884,1907,2433,2522,2530,2534,2536,2537,2541,2546,2547,2548,2549,2550,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2680,2691,2692,2693,2694,2717,2718,2719,2720,2726,2817,2850,2852,2927,2928,2929,2944,2945,3094,4328,4329,4331,4334,4404,4405,4465,4466,4467,4468,4472,4476,4493,4494,4505,4506,4848,4849,4853,4855,4857,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5249,5251,5253,5254,5255,5256,5258,5259,5261,5263,5267,5269,5270,5271,5273,5277,5280,5283,5292,5293,5295,5296,5297,5299,5327,5328,5331,5332,5333,5334,5335,5336,5337,5343,5345,5346,5354,5359,5360,5361,5362,5363,5364,5366,5400,5401,5422,5431,5461,5466,5467,5471,5472,5473,5474,5475,5481,5485,5490,5615,5616,5617,5618,5623,5645,5646,5647,5648,5649,5650,5839,5840,5843,5844,5846,5853,5860,5861,5862,5881,5974,5975,5976,5979,5982,5983,5996,5997,5998,5999,6000,6001,6002,6003,6116,6117,6118,6125,6126,6127,6129,6135,6136,6137,6138,6184,6185,6186,6187,6188,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6371,6508,6517,6557,6650,6651,7011,7012,7025,7026,7027,7028,7029,7033,7034,7035,7040,7041,7042,7043,7046,7055,7076,7077,7078,7086,7091,7092,7105,7106,7109,7112,7113,7114,7115,7118,7120,7149,7153,7154,7155,7246,7247,7269,7272,7274,7276,7286,7290,7309,7320,7321,7396,7397,7438,7439,7440,7441,7442,7447,7450,7523,7524,7584,7604,7605,7606,7608,7666,7669,7725,7726,7727,7767,7789,7795,7796,7797,7805,7808,7809,7847,7848,7855,7856,7857,7858,7864,7883,7885,7886,7899,7901,7902,7995,7996,8075,8095,8136,8179,8199,8200,8201,8203,8210,8214,8216,8217,8218,8219,8282,8283,8296,8299,8318,8319,8337,8384,8391,8419,8442,8447,8477,8497,8504,8524,8526,8528,8529,8532,8539,8541,8542,8543,8544,8545,8546,8547,8548,8550,8551,8553,8555,8556,8558,8560,8561,8562,8566,8578,8598,8607,8636,8637,8764,8877,8910,8917,8956,9045,9096,9097,9098,9176,9197,9201,9240,9257,9258,9259,9260,9261,9263,9264,9266,9268,9269,9416,9447,9448,9449,9451,9452,9583,9692,9696,9716,9817,9819,9916,10080,10081,10082,10083,10381,10382,10384,10385,10387,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10418,10419,10420,10424,10463,10464,10605,10608,10717,10802,10979,10982,11053,11142,11290,11291,11440,11442,11443,11448,11454,11455,11458,11462,11473,11476,11477,11483,11677,11687,11790,11791,11792,11793,11794,12046,12206,12216,12217,12221,12223,12224,12250,12387,13036,13136,13141,13142,13718,13738,13739,13740,13741,13742,14123,14224,14236,14370,14445,14446,14447,14448,14479,14492,14523,14536,14603,14621,14638,14639,14748,15750,15751,15753,15754,15816,15817},["questRewards"]={338,2439,2440,4134,5243},["vendors"]={983,8157,8158,8177,8178,11188,14847}}
 data.Item[3930]={["name"]="Maury's Key",["npcDrops"]={678,679,680,709,710,723}}
 data.Item[3931]={["name"]="Poisoned Spider Fang",["npcDrops"]={505,1185,4005,4006,4007,11921,14266,271898}}
@@ -17880,7 +17888,7 @@ data.Item[4025]={["name"]="Balanced Long Bow"}
 data.Item[4026]={["name"]="Sentinel Musket"}
 data.Item[4027]={["name"]="Catelyn's Blade",["npcDrops"]={2545}}
 data.Item[4028]={["name"]="Bundle of Akiris Reeds"}
-data.Item[4029]={["name"]="Akiris Reed",["npcDrops"]={1907,262397}}
+data.Item[4029]={["name"]="Akiris Reed",["npcDrops"]={1907}}
 data.Item[4034]={["name"]="Stone of the Tides",["npcDrops"]={2624}}
 data.Item[4035]={["name"]="Silver-thread Robe"}
 data.Item[4036]={["name"]="Silver-thread Cuffs"}
@@ -18025,9 +18033,9 @@ data.Item[4263]={["name"]="Standard Issue Shield",["npcDrops"]={1660}}
 data.Item[4264]={["name"]="Barbaric Belt"}
 data.Item[4265]={["name"]="Heavy Armor Kit",["npcDrops"]={6908},["questRewards"]={4767}}
 data.Item[4278]={["name"]="Lesser Bloodstone Ore"}
-data.Item[4289]={["name"]="Salt",["vendors"]={66,777,843,960,989,1148,1250,1286,1456,1465,1692,2118,2225,2381,2393,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3168,3187,3366,3367,3482,3499,3556,3614,3779,3954,3955,3958,4194,4225,4229,4561,4589,4775,4877,4897,5100,5128,5135,5163,5565,5783,5817,5944,6301,6731,7852,7854,7947,8145,8160,8363,8934,9636,11189,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,14846,15179,3605,242498,247227,251993,252020,252376,252449,254360,254695,257003,257024,260559,267324,267327,267330,267333,267336}}
+data.Item[4289]={["name"]="Salt",["vendors"]={66,777,843,960,989,1148,1250,1286,1456,1465,1692,2118,2225,2381,2393,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3168,3187,3366,3367,3482,3499,3556,3614,3779,3954,3955,3958,4194,4225,4229,4561,4589,4775,4877,4897,5100,5128,5135,5163,5565,5783,5817,5944,6301,6731,7852,7854,7947,8145,8160,8363,8934,9636,11189,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,14846,15179,3605,242498,247227,251993,252020,252376,252449,254360,254695,257003,257024,260559,267324,267327,267330,267333,267336,255701}}
 data.Item[4290]={["name"]="Dust Bowl"}
-data.Item[4291]={["name"]="Silken Thread",["vendors"]={960,989,1148,1286,1347,1454,1456,1474,1672,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
+data.Item[4291]={["name"]="Silken Thread",["vendors"]={960,989,1148,1286,1347,1454,1456,1474,1672,2225,2381,2393,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4877,4897,5100,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,9636,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
 data.Item[4292]={["name"]="Pattern: Green Woolen Bag",["npcDrops"]={3,36,48,95,98,114,115,121,122,123,124,125,126,127,154,157,171,199,202,203,213,215,217,391,422,423,424,426,428,429,430,431,432,433,435,436,437,440,441,442,445,446,448,449,450,452,453,454,456,458,481,485,500,501,504,505,513,515,517,531,539,545,547,548,550,565,568,569,578,579,580,589,590,594,598,615,619,622,623,624,625,628,634,636,641,657,712,819,824,830,832,833,834,909,923,930,948,949,1007,1008,1009,1010,1011,1020,1021,1022,1024,1025,1026,1027,1028,1030,1032,1039,1042,1043,1069,1083,1109,1111,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1178,1179,1180,1181,1183,1184,1185,1186,1188,1189,1190,1192,1194,1195,1197,1202,1210,1216,1224,1225,1236,1388,1393,1400,1417,1530,1532,1693,1696,1706,1707,1708,1711,1715,1716,1725,1726,1727,1729,1731,1732,1765,1766,1767,1768,1769,1770,1772,1773,1778,1779,1780,1781,1782,1797,1866,1867,1868,1888,1889,1891,1892,1893,1894,1895,1896,1908,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1953,1954,1955,1956,1957,1958,1971,1973,1974,2034,2053,2054,2061,2069,2071,2089,2102,2103,2156,2157,2160,2163,2164,2165,2167,2168,2169,2170,2171,2176,2177,2178,2179,2180,2181,2182,2183,2185,2187,2190,2201,2202,2203,2205,2206,2207,2232,2233,2234,2235,2236,2237,2244,2260,2261,2265,2266,2267,2268,2321,2323,2324,2336,2338,2339,2349,2350,2351,2354,2356,2360,2384,2427,2449,2529,2850,2852,3131,3198,3203,3225,3234,3239,3240,3241,3242,3244,3245,3246,3247,3248,3249,3250,3251,3252,3255,3256,3258,3260,3261,3263,3265,3266,3267,3268,3271,3272,3273,3274,3275,3276,3277,3278,3280,3282,3283,3284,3285,3286,3374,3375,3376,3377,3379,3380,3381,3382,3384,3385,3386,3393,3396,3397,3415,3416,3424,3425,3426,3445,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3473,3503,3577,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3662,3667,3711,3712,3713,3715,3717,3721,3725,3728,3730,3732,3733,3737,3739,3740,3742,3743,3746,3749,3750,3758,3774,3780,3781,3783,3809,3810,3812,3814,3819,3820,3823,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3917,3921,3922,3925,3928,3947,3987,3988,3989,3991,3993,3999,4003,4005,4006,4007,4008,4009,4011,4012,4013,4020,4022,4023,4024,4025,4026,4028,4032,4034,4036,4040,4042,4054,4057,4061,4064,4065,4067,4094,4117,4127,4128,4129,4263,4316,4409,4416,4417,4418,4435,4437,4462,4463,4464,4511,4514,4520,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4815,4818,4819,4820,4821,4824,4827,5048,5053,5055,5056,5755,5756,5761,5762,5763,5797,5800,5841,5863,5864,6020,6132,6133,6180,6206,6207,6208,6210,6213,6221,6329,6466,6547,6570,8236,8886,9523,9524,10158,10159,10160,10323,10373,10758,11318,11319,11320,11321,11322,11323,11324,11517,11858,11910,11911,11912,11913,11915,11918,12138,12856,12896}}
 data.Item[4293]={["name"]="Pattern: Hillman's Leather Vest",["npcDrops"]={36,48,95,98,114,115,121,122,123,124,126,127,154,157,171,199,202,203,213,215,217,218,391,422,423,424,426,428,429,430,431,432,433,434,435,436,437,441,442,445,446,448,449,450,452,453,454,456,458,481,485,486,500,504,505,513,515,517,518,531,539,545,547,548,565,568,569,578,579,580,589,590,594,598,615,619,622,623,624,625,626,628,634,636,641,657,712,819,824,830,832,833,834,923,930,948,949,1007,1008,1010,1011,1012,1015,1017,1020,1021,1022,1024,1025,1026,1027,1028,1030,1031,1032,1039,1040,1042,1069,1083,1109,1111,1118,1161,1162,1163,1164,1165,1166,1167,1169,1172,1174,1175,1176,1178,1179,1180,1181,1183,1184,1185,1186,1188,1189,1190,1191,1192,1193,1194,1195,1197,1202,1205,1216,1222,1224,1225,1258,1271,1388,1393,1400,1417,1426,1693,1706,1707,1708,1711,1715,1725,1726,1729,1731,1732,1765,1766,1770,1772,1773,1778,1779,1780,1782,1797,1866,1867,1869,1870,1888,1889,1891,1892,1893,1894,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1953,1954,1955,1956,1957,1958,1961,1973,1974,2001,2021,2039,2053,2054,2060,2069,2071,2089,2102,2103,2106,2156,2157,2158,2163,2164,2165,2167,2168,2169,2170,2176,2177,2178,2179,2180,2181,2182,2183,2185,2187,2189,2190,2201,2203,2206,2207,2212,2232,2233,2234,2235,2237,2244,2260,2261,2266,2267,2268,2321,2322,2323,2324,2336,2338,2339,2349,2350,2351,2354,2360,2384,2477,2478,2529,2850,2852,3110,3118,3131,3198,3227,3236,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3249,3250,3251,3252,3254,3255,3256,3257,3258,3260,3261,3263,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3295,3374,3375,3376,3377,3380,3381,3382,3383,3384,3385,3386,3397,3415,3416,3424,3425,3426,3436,3445,3452,3456,3457,3458,3459,3461,3463,3466,3467,3475,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3667,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3742,3743,3749,3762,3772,3774,3780,3782,3809,3810,3812,3814,3817,3819,3820,3823,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3866,3873,3875,3877,3900,3917,3921,3922,3923,3924,3925,3928,3944,3947,3988,3989,3991,3999,4004,4005,4006,4007,4009,4011,4012,4014,4018,4021,4022,4023,4026,4028,4032,4036,4037,4040,4044,4051,4053,4057,4064,4065,4067,4070,4093,4094,4127,4128,4129,4263,4409,4416,4417,4418,4435,4436,4437,4462,4463,4514,4520,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4812,4815,4818,4819,4820,4821,4823,4827,5048,5053,5056,5755,5756,5761,5762,5763,5800,5822,5849,6020,6093,6132,6180,6206,6207,6208,6210,6213,6221,6329,6466,6494,6570,6606,6788,8886,9336,9523,9524,10158,10373,10758,10760,11318,11319,11320,11321,11322,11323,11324,11517,11519,11910,11911,11912,11913,11915,11918,12138,12431,12856,12940,14357}}
 data.Item[4294]={["name"]="Pattern: Hillman's Belt",["npcDrops"]={3,48,122,124,127,202,203,205,206,212,213,215,217,218,422,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,452,458,485,486,505,517,518,531,533,539,547,548,565,568,569,570,578,579,580,594,598,604,615,619,622,623,624,625,628,634,636,641,657,785,819,824,898,923,930,948,949,1007,1008,1009,1010,1011,1012,1015,1016,1018,1020,1021,1022,1023,1024,1025,1026,1027,1028,1030,1031,1032,1034,1039,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1158,1165,1167,1169,1178,1179,1180,1181,1183,1185,1197,1216,1225,1251,1258,1259,1270,1400,1417,1418,1696,1706,1707,1708,1711,1715,1725,1726,1727,1729,1731,1732,1908,1924,1939,1940,1942,1943,1947,1953,1973,2071,2089,2102,2103,2156,2165,2168,2179,2180,2181,2183,2205,2206,2208,2236,2237,2244,2260,2261,2265,2266,2267,2268,2269,2323,2336,2339,2344,2345,2346,2349,2350,2351,2354,2356,2360,2370,2372,2374,2375,2376,2384,2387,2408,2449,2450,2478,2529,2559,2586,2850,2852,3237,3238,3239,3240,3241,3245,3249,3250,3251,3252,3256,3258,3260,3261,3263,3275,3277,3278,3280,3282,3283,3286,3374,3375,3376,3377,3385,3386,3392,3416,3424,3436,3456,3457,3458,3459,3466,3467,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3711,3713,3715,3717,3725,3727,3737,3739,3742,3743,3749,3750,3752,3755,3757,3758,3759,3770,3771,3772,3774,3781,3783,3784,3809,3810,3815,3816,3817,3818,3819,3820,3823,3824,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3873,3875,3877,3917,3921,3922,3923,3924,3925,3928,3944,3947,3988,3989,3993,3999,4005,4006,4007,4012,4013,4014,4017,4018,4020,4022,4023,4024,4025,4026,4027,4029,4036,4040,4042,4044,4050,4051,4052,4053,4054,4057,4061,4064,4065,4067,4093,4094,4095,4097,4100,4101,4107,4114,4124,4126,4127,4128,4129,4142,4147,4154,4248,4249,4281,4282,4284,4416,4417,4418,4435,4436,4437,4442,4462,4463,4464,4511,4512,4514,4515,4516,4518,4519,4523,4530,4531,4623,4627,4663,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,5048,5053,5056,5755,5756,5761,5762,5763,5799,6020,6132,6206,6207,6208,6210,6211,6213,6218,6219,6220,6221,6222,6223,6224,6230,6233,6329,6547,6575,6668,7053,7603,8886,9523,9524,10756,10758,10759,10760,11697,11915,12856,12896,12897,12902}}
@@ -18075,9 +18083,9 @@ data.Item[4336]={["name"]="Black Swashbuckler's Shirt"}
 data.Item[4337]={["name"]="Thick Spider's Silk",["npcDrops"]={769,858,1821,1822,1824,2563,2565,2686,2707,4376,4377,4378,4379,4380,4411,4412,4413,4414,4415,5856,5857,5858,7349,7351,7355,8277,8555,8556,8557,8558,8762,8933,9031,9032,10374,10375,10376,10412,10413,10437,10596,11551,11738,11739,14472}}
 data.Item[4338]={["name"]="Mageweave Cloth",["questRewards"]={5386}}
 data.Item[4339]={["name"]="Bolt of Mageweave",["npcDrops"]={2850,14479}}
-data.Item[4340]={["name"]="Gray Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
-data.Item[4341]={["name"]="Yellow Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
-data.Item[4342]={["name"]="Purple Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
+data.Item[4340]={["name"]="Gray Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
+data.Item[4341]={["name"]="Yellow Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
+data.Item[4342]={["name"]="Purple Dye",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
 data.Item[4343]={["name"]="Brown Linen Pants"}
 data.Item[4344]={["name"]="Brown Linen Shirt"}
 data.Item[4345]={["name"]="Pattern: Red Woolen Boots",["npcDrops"]={3,36,48,95,98,114,115,121,122,123,124,126,127,154,157,171,199,202,203,213,215,217,218,391,422,423,424,426,428,429,430,431,432,433,434,435,436,437,441,442,445,446,448,449,452,453,454,458,485,500,501,504,505,515,517,531,539,544,545,547,548,565,568,569,578,580,589,590,594,598,615,619,622,623,624,625,626,628,634,636,641,657,712,819,824,831,832,834,889,923,930,948,949,1007,1008,1009,1010,1011,1012,1015,1016,1020,1021,1024,1025,1026,1027,1028,1031,1032,1039,1040,1043,1069,1083,1109,1111,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1178,1179,1180,1181,1183,1184,1185,1186,1188,1189,1190,1191,1192,1194,1195,1197,1202,1205,1206,1207,1216,1222,1224,1236,1258,1259,1271,1388,1393,1400,1417,1426,1532,1539,1693,1696,1706,1707,1708,1711,1715,1725,1726,1727,1729,1731,1732,1765,1766,1770,1772,1773,1778,1779,1780,1781,1782,1797,1865,1866,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1947,1953,1954,1955,1956,1957,1958,1971,1973,1974,1983,2001,2054,2069,2070,2071,2102,2103,2106,2156,2157,2163,2164,2165,2168,2169,2170,2171,2176,2177,2178,2179,2180,2181,2182,2185,2189,2190,2203,2205,2206,2207,2208,2212,2233,2235,2236,2237,2244,2260,2261,2265,2266,2268,2321,2322,2323,2324,2336,2338,2339,2349,2350,2351,2354,2356,2360,2384,2387,2403,2427,2449,2477,2529,2850,2852,2965,2974,3058,3110,3118,3131,3198,3236,3238,3239,3240,3241,3242,3243,3244,3245,3246,3247,3248,3249,3250,3251,3254,3255,3256,3257,3258,3260,3261,3263,3265,3266,3267,3268,3269,3271,3272,3273,3274,3275,3276,3277,3278,3279,3280,3283,3284,3285,3286,3374,3376,3377,3380,3381,3382,3384,3385,3386,3393,3396,3397,3415,3416,3424,3425,3426,3434,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3470,3471,3472,3475,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3655,3662,3667,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3743,3748,3749,3772,3782,3809,3812,3816,3817,3819,3820,3823,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3868,3873,3875,3877,3917,3921,3923,3924,3925,3926,3928,3944,3947,3986,3988,3989,3991,3993,3999,4003,4005,4006,4007,4009,4011,4012,4014,4018,4020,4021,4022,4023,4024,4025,4026,4032,4036,4037,4040,4042,4044,4053,4061,4064,4065,4067,4070,4074,4093,4094,4126,4127,4128,4129,4263,4316,4416,4417,4418,4435,4436,4437,4462,4463,4511,4514,4520,4530,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4815,4818,4819,4820,4821,4823,5048,5053,5056,5682,5755,5756,5761,5762,5763,5799,5822,5841,5842,6020,6132,6206,6207,6208,6210,6213,6221,6329,6466,6494,6497,6788,8886,9523,9524,10158,10159,10160,10323,10758,10760,11318,11319,11320,11321,11322,11323,11324,11517,11519,11858,11910,11911,11912,11913,11914,11915,11917,11918,11921,12138,12856,12896,12897,14270}}
@@ -18098,7 +18106,7 @@ data.Item[4359]={["name"]="Handful of Copper Bolts",["npcDrops"]={36,114,115,171
 data.Item[4360]={["name"]="Rough Copper Bomb"}
 data.Item[4361]={["name"]="Copper Tube",["npcDrops"]={36,114,115,127,171,458,480,573,589,590,622,641,657,2520,3283,3286,3471,3947,3992,4070,4417,4418,5836,6250,9676},["vendors"]={4453,260565}}
 data.Item[4362]={["name"]="Rough Boomstick"}
-data.Item[4363]={["name"]="Copper Modulator",["npcDrops"]={36,114,115,458,480,573,589,590,622,641,2520,3283,3286,3374,3375,3376,3377,3378,3392,3471,3947,3992,3993,4070,4073,4074,4416,4417,4418,5836,6206,6207,6211,6215,6222,6225,6226,6227,6230,6231,6232,6233,6234,6250,6329,7603,7849,9336,9676,11684,7800,272173,276061},["vendors"]={4453,260565},["relatedQuests"]={92911}}
+data.Item[4363]={["name"]="Copper Modulator",["npcDrops"]={36,114,115,458,480,573,589,590,622,641,2520,3283,3286,3374,3375,3376,3377,3378,3392,3471,3947,3992,3993,4070,4073,4074,4416,4417,4418,5836,6206,6207,6211,6215,6222,6225,6226,6227,6230,6231,6232,6233,6234,6250,6329,7603,7849,9336,9676,11684},["vendors"]={4453,260565},["relatedQuests"]={92911}}
 data.Item[4364]={["name"]="Coarse Blasting Powder",["npcDrops"]={127,171,458,517,550,589,590,622,641,642,657,1731,2520,3283,3286,3374,3375,3376,3377,3378,3392,3471,3947,3992,3993,4070,4073,4074,4416,4417,4418,5836,5849,6020,6206,6207,6211,6215,6222,6225,6226,6227,6230,6231,6232,6233,6234,6250,6329,6668,7603,7849,9336,9676,11684,272173},["vendors"]={4453,14337,242498,254695,260565}}
 data.Item[4365]={["name"]="Coarse Dynamite"}
 data.Item[4366]={["name"]="Target Dummy"}
@@ -18106,7 +18114,7 @@ data.Item[4367]={["name"]="Small Seaforium Charge"}
 data.Item[4368]={["name"]="Flying Tiger Goggles"}
 data.Item[4369]={["name"]="Deadly Blunderbuss"}
 data.Item[4370]={["name"]="Large Copper Bomb"}
-data.Item[4371]={["name"]="Bronze Tube",["vendors"]={1448,6777,2685,11185,14637,5519,5175,3413,3133,3495,8679,1694,2687,4587,8678,6730,9544,2682,2683,2684,2688,9676,260565},["relatedQuests"]={174,2609}}
+data.Item[4371]={["name"]="Bronze Tube",["npcDrops"]={6229},["vendors"]={1448,6777,2685,11185,14637,5519,5175,3413,3133,3495,8679,1694,2687,4587,8678,6730,9544,2682,2683,2684,2688,9676,260565},["relatedQuests"]={174,2609}}
 data.Item[4372]={["name"]="Lovingly Crafted Boomstick"}
 data.Item[4373]={["name"]="Shadow Goggles"}
 data.Item[4374]={["name"]="Small Bronze Bomb"}
@@ -18134,8 +18142,8 @@ data.Item[4395]={["name"]="Goblin Land Mine",["relatedQuests"]={94283}}
 data.Item[4396]={["name"]="Mechanical Dragonling"}
 data.Item[4397]={["name"]="Gnomish Cloaking Device"}
 data.Item[4398]={["name"]="Large Seaforium Charge"}
-data.Item[4399]={["name"]="Wooden Stock",["npcDrops"]={9676},["vendors"]={960,989,1148,1286,1448,1456,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,3133,3367,3413,3495,3779,3954,3955,4229,4453,4561,4587,4775,4877,4897,5100,5135,5163,5175,5519,5817,6301,6730,6777,7947,8145,8363,8678,8679,8934,9544,9636,9676,11185,11189,12022,12028,12245,12941,12957,12958,14337,14637,15179,242498,252020,254695,260559,260565}}
-data.Item[4400]={["name"]="Heavy Stock",["npcDrops"]={9676},["vendors"]={960,989,1148,1286,1448,1456,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,3133,3367,3413,3495,3779,3954,3955,4229,4453,4561,4587,4775,4877,4897,5100,5135,5163,5175,5519,5817,6301,6730,6777,7947,8145,8363,8678,8679,8934,9544,9636,9676,11185,11189,12022,12028,12245,12941,12957,12958,14337,14637,15179,242498,252020,254695,260559,260565}}
+data.Item[4399]={["name"]="Wooden Stock",["npcDrops"]={9676},["vendors"]={960,989,1148,1286,1448,1456,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,3133,3367,3413,3495,3779,3954,3955,4229,4453,4561,4587,4775,4877,4897,5100,5135,5163,5175,5519,5817,6301,6730,6777,7947,8145,8363,8678,8679,8934,9544,9636,9676,11185,11189,12022,12028,12245,12941,12957,12958,14337,14637,15179,242498,252020,254695,260559,260565,255701}}
+data.Item[4400]={["name"]="Heavy Stock",["vendors"]={960,989,1148,1286,1448,1456,1694,2225,2381,2393,2682,2683,2684,2685,2687,2688,2810,2821,3133,3367,3413,3495,3779,3954,3955,4229,4453,4561,4587,4775,4877,4897,5100,5135,5163,5175,5519,5817,6301,6730,6777,7947,8145,8363,8678,8679,8934,9544,9636,9676,11185,11189,12022,12028,12245,12941,12957,12958,14337,14637,15179,242498,252020,254695,260559,260565,255701}}
 data.Item[4401]={["name"]="Mechanical Squirrel Box"}
 data.Item[4402]={["name"]="Small Flame Sac",["npcDrops"]={335,740,741,1042,1043,1044,1063,1069,2447,2725,2726,3815,4016,4017,4066,4323,4324,4339,5276,5278,7997,14398}}
 data.Item[4403]={["name"]="Portable Bronze Mortar"}
@@ -18197,7 +18205,7 @@ data.Item[4466]={["name"]="Sigil of Trollbane",["npcDrops"]={2607}}
 data.Item[4467]={["name"]="Sigil of Ignaeus"}
 data.Item[4468]={["name"]="Sheathed Trol'kalar"}
 data.Item[4469]={["name"]="Rod of Order",["npcDrops"]={2611}}
-data.Item[4470]={["name"]="Simple Wood",["vendors"]={151,227,491,734,791,1149,1250,1285,1318,1448,1452,1650,1682,1685,1691,2084,2134,2140,2401,2803,2806,2808,2820,2908,3012,3076,3164,3186,3313,3346,3350,3481,3498,3541,3608,3625,3962,4082,4084,4170,4182,4228,4241,4555,4617,4876,4896,5101,5134,5158,5757,5758,7942,8139,8362,11038,11555,12021,12027,12246,12959,12960,14624,15174,15419,2381,2397,2664,3027,3085,3400,4223,4265,4553,5160,5483,8307,12033,14738,43411,242498,244512,248198,251905,252083,252390,254358,254695,255895,255897,256731,257004,257020,258380,259860,259962,260343,267000,270780,272646}}
+data.Item[4470]={["name"]="Simple Wood",["vendors"]={151,227,491,734,791,1149,1250,1285,1318,1448,1452,1650,1682,1685,1691,2084,2134,2140,2401,2803,2806,2808,2820,2908,3012,3076,3164,3186,3313,3346,3350,3481,3498,3541,3608,3625,3962,4082,4084,4170,4182,4228,4241,4555,4617,4876,4896,5101,5134,5158,5757,5758,7942,8139,8362,11038,11555,12021,12027,12246,12959,12960,14624,15174,15419,2381,2397,2664,3027,3085,3400,4223,4265,4553,5160,5483,5695,8307,12033,14738,43411,242498,244512,248198,251905,252083,252390,254358,254695,255895,255897,256731,257004,257006,257020,258380,259860,259962,260343,267000,270780,272646}}
 data.Item[4471]={["name"]="Flint and Tinder",["npcDrops"]={8386},["vendors"]={151,227,491,734,791,1149,1250,1285,1448,1452,1682,1685,1691,2084,2134,2140,2401,2803,2806,2808,2820,2908,3076,3164,3186,3313,3350,3481,3498,3541,3608,3625,3962,4082,4084,4170,4182,4241,4555,4876,4896,5101,5134,7942,8139,8362,11038,11555,12021,12027,12246,12959,12960,14624,15174,2381,2397,2664,3027,3085,3400,4223,4265,4553,5160,5483,8307,12033,14738,43411,242498,244512,248198,251905,252083,252390,254358,254695,255895,255897,256731,258380,259860,259962,260343,267000,270780,272646}}
 data.Item[4472]={["name"]="Scroll of Myzrael"}
 data.Item[4473]={["name"]="Eldritch Shackles",["npcDrops"]={2755}}
@@ -18258,10 +18266,10 @@ data.Item[4532]={["name"]="Trelane's Ember Agate"}
 data.Item[4533]={["name"]="Sealed Letter to Archmage Malin"}
 data.Item[4534]={["name"]="Steel-clasped Bracers",["questRewards"]={1013}}
 data.Item[4535]={["name"]="Ironforge Memorial Ring",["questRewards"]={700}}
-data.Item[4536]={["name"]="Shiny Red Apple",["npcDrops"]={6,38,40,43,46,60,80,94,97,116,257,285,327,448,473,474,475,476,478,732,822,880,881,1115,1117,1120,1121,1122,1123,1124,1135,1196,1201,1211,1388,1397,1501,1505,1506,1507,1513,1522,1523,1529,1532,1534,1537,1662,1688,1916,1917,1918,1919,1934,1936,1986,1988,1989,1993,1994,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2017,2018,2019,2020,2021,2038,2039,2152,2162,2949,2950,2951,2952,2953,2960,2962,2964,2965,2976,2977,2978,2979,2989,2990,3103,3104,3106,3107,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3129,3130,3195,3196,3197,3198,3199,3203,3204,3206,3207,3229,3232,3662,3691,3692,3693,3694,3695,5786,5808,5809,5824,5826,6123,6846,6866,7234,7235,7318,8554,14428,14432},["questRewards"]={16},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,66,1250,1286,1692,2118,2381,2397,2664,3027,3081,3085,3168,3187,3367,3400,3614,4223,4265,4553,4561,4775,5160,5483,5817,8307,8363,8934,12033,14738,29547,242498,248198,251905,252080,252083,254695,256731,257006,259863,259962,265730,267000,268663,270780,272646}}
-data.Item[4537]={["name"]="Tel'Abim Banana",["npcDrops"]={95,98,114,122,123,124,126,127,154,157,171,199,391,422,423,424,426,430,445,446,449,452,456,481,500,504,517,545,547,578,580,589,590,622,623,624,625,634,636,641,657,711,712,824,834,1083,1109,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1183,1197,1202,1206,1207,1216,1236,1393,1424,1426,1726,1727,1729,1766,1767,1769,1770,1772,1773,1778,1782,1865,1867,1869,1889,1892,1893,1912,1913,1914,1915,1920,1939,1940,1942,1943,1944,1948,1958,1973,2156,2157,2158,2160,2167,2168,2169,2170,2171,2176,2177,2178,2179,2180,2181,2182,2183,2184,2186,2189,2190,2202,2203,2206,2208,2212,2231,2232,2234,2235,2236,2324,2336,2337,2338,2339,2520,2676,3258,3260,3261,3263,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3278,3280,3282,3283,3284,3285,3286,3379,3381,3382,3383,3385,3386,3397,3438,3456,3461,3467,3471,3530,3577,3619,3640,3660,3662,3669,3670,3671,3672,3673,3691,3692,3693,3694,3695,3711,3715,3717,3730,3840,3853,3855,3862,3875,3947,3989,3993,3999,4001,4003,4012,4013,4014,4416,5048,5055,5056,5755,5756,5761,5863,6244,6667,6669,7052,7287,10373,10485,10491,11714,11910,11911,11912,11915,11917,11918,14429,14874,1732,1894,2061},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,29547,252080,259863,265730,268663}}
-data.Item[4538]={["name"]="Snapvine Watermelon",["npcDrops"]={202,205,206,212,213,217,232,300,315,335,412,422,429,431,432,433,434,435,436,437,485,486,533,544,545,565,568,569,570,578,604,615,628,703,785,787,819,892,898,909,910,930,1007,1009,1010,1011,1012,1014,1018,1019,1024,1025,1026,1027,1028,1029,1034,1035,1039,1051,1052,1053,1054,1057,1110,1111,1157,1158,1159,1169,1251,1258,1259,1270,1417,1487,1663,1666,1706,1707,1708,1711,1715,1716,2090,2091,2102,2103,2239,2244,2261,2264,2265,2266,2267,2268,2269,2270,2305,2335,2344,2345,2349,2360,2368,2369,2372,2373,2374,2375,2376,2377,2387,2403,2427,2449,2450,2451,2466,2503,2529,2628,2850,2852,3376,3377,3378,3414,3434,3435,3436,3457,3458,3459,3660,3662,3691,3692,3693,3694,3695,3696,3712,3715,3717,3734,3743,3745,3746,3748,3749,3750,3752,3758,3765,3767,3770,3771,3772,3781,3783,3797,3799,3801,3802,3803,3806,3807,3833,3844,3854,3857,3859,3862,3863,3873,3875,3877,3897,3921,3922,3923,3924,3925,3926,3932,3940,3941,3942,3987,3998,3999,4002,4004,4022,4023,4024,4025,4026,4027,4037,4040,4050,4051,4052,4053,4054,4056,4057,4061,4064,4065,4094,4095,4097,4099,4100,4101,4104,4107,4109,4111,4112,4113,4114,4116,4273,4409,4420,4421,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4490,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4623,4798,4799,4805,4807,4809,4810,4811,4812,4820,4827,4842,5414,5418,5797,5798,5799,5859,5864,5915,5916,6035,6132,6168,6206,6211,6224,6226,6227,6233,6329,6523,7052,7056,7360,7603,7849,8518,10427,10559,10639,10640,12856,12860,12896,12897,12902,12918,12921,14357,14427,268624},["vendors"]={734,894,1671,3017,3342,3934,3961,4084,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663}}
-data.Item[4539]={["name"]="Goldenbark Apple",["npcDrops"]={412,422,587,588,595,667,671,686,689,690,694,696,697,701,709,740,741,757,759,761,762,780,814,862,873,875,877,879,937,938,939,940,941,942,943,976,977,978,979,1061,1081,1096,1097,1142,1144,1434,1488,1490,1558,1561,1562,1564,2242,2243,2245,2246,2247,2248,2249,2253,2254,2255,2256,2257,2287,2316,2318,2319,2358,2359,2374,2375,2376,2377,2417,2420,2421,2423,2431,2554,2555,2556,2562,2566,2567,2569,2570,2571,2572,2573,2574,2581,2582,2583,2584,2585,2587,2588,2589,2595,2596,2597,2598,2609,2618,2619,2628,2635,2701,2714,2715,2717,2718,2723,2740,2742,2743,2745,2764,2765,2793,2817,2850,2852,2860,2893,2906,2945,2992,3662,3691,3692,3693,3694,3695,3715,4062,4063,4095,4130,4131,4132,4133,4260,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4306,4308,4459,4461,4481,4540,4636,4637,4640,4644,4645,4652,4654,4655,4656,4657,4663,4665,4666,4674,4675,4711,4713,4716,4850,4852,4853,4855,4860,4966,5600,5601,5622,5643,5644,5846,6426,6427,6547,7011,7012,7022,7030,7078,7175,7290,7320,7321,7327,7328,7329,7332,7335,7337,7342,7344,7346,7347,7351,7352,7353,7354,7356,7405,7872,7873,7874,7895,12347,14356,2240,2271,2586,3974,4303,4844,4846,5616,6487,220072},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663}}
+data.Item[4536]={["name"]="Shiny Red Apple",["questRewards"]={16},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,66,1250,1286,1692,2118,2381,2397,2664,3027,3081,3085,3168,3187,3367,3400,3614,4223,4265,4553,4561,4775,5160,5483,5817,8307,8363,8934,12033,14738,29547,242498,248198,251905,252080,252083,254695,256731,257006,259863,259962,265730,267000,268663,270780,272646,255703}}
+data.Item[4537]={["name"]="Tel'Abim Banana",["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,29547,252080,259863,265730,268663,255703}}
+data.Item[4538]={["name"]="Snapvine Watermelon",["vendors"]={734,894,1671,3017,3342,3934,3961,4084,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663,255703}}
+data.Item[4539]={["name"]="Goldenbark Apple",["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663,255703}}
 data.Item[4540]={["name"]="Tough Hunk of Bread",["npcDrops"]={38,46,60,80,94,97,103,116,285,448,471,472,473,474,475,478,525,708,732,822,880,881,1115,1117,1118,1119,1120,1121,1122,1123,1124,1135,1196,1201,1211,1388,1397,1501,1502,1505,1506,1507,1509,1513,1522,1523,1529,1530,1534,1537,1662,1688,1890,1919,1949,1985,1986,1988,1989,1993,1994,2002,2004,2005,2008,2009,2010,2011,2013,2014,2015,2017,2018,2020,2949,2950,2962,2964,2965,2976,2977,2978,2979,2989,2990,3103,3104,3107,3108,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3125,3126,3129,3130,3131,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3662,3691,3692,3693,3694,3695,5808,5822,5826,6123,6124,6866,6927,7235,7318,8503,13157,14431,251145,251160,251448,251451,252666,256996,257521,257532},["questRewards"]={780,815,1656,2161},["vendors"]={152,233,829,1237,1247,1285,1670,2115,2352,2364,2832,3003,3072,3086,3158,3291,3313,3480,3518,3546,3587,3689,3708,3883,3884,3937,3948,3959,4190,4255,4266,4891,4894,5109,5620,6272,6734,6736,6737,6738,6740,6747,7485,7737,7744,7941,8143,8307,8362,10367,11103,11287,12794,16256,16458,243815,251537,251955,252080,265730,267001}}
 data.Item[4541]={["name"]="Freshly Baked Bread",["npcDrops"]={95,98,114,121,122,123,124,126,127,171,422,423,424,426,428,430,445,446,449,452,453,454,456,458,481,500,504,505,513,517,518,547,548,578,580,589,590,594,619,622,623,624,625,626,634,636,641,646,657,711,712,824,834,1083,1109,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1183,1197,1202,1205,1207,1210,1222,1236,1380,1393,1426,1727,1729,1731,1766,1767,1768,1770,1772,1773,1778,1782,1865,1866,1869,1891,1894,1895,1896,1913,1914,1915,1939,1940,1942,1943,1957,1958,1973,1981,2053,2058,2149,2156,2157,2158,2160,2168,2169,2170,2171,2176,2177,2178,2179,2180,2181,2183,2189,2202,2207,2212,2231,2234,2235,2324,2336,2337,2339,2520,2676,2930,3256,3258,3260,3261,3263,3265,3266,3267,3268,3269,3271,3273,3274,3275,3278,3280,3282,3283,3284,3285,3286,3379,3380,3381,3382,3385,3386,3389,3397,3417,3438,3450,3461,3465,3467,3529,3530,3619,3640,3660,3662,3691,3692,3693,3694,3695,3712,3715,3733,3734,3840,3853,3855,3862,3864,3947,3991,3992,3993,3999,4004,4012,4014,4129,4418,5048,5055,5755,5756,5761,5837,5907,6669,7050,7052,7056,7310,8886,9336,10491,11858,11910,14872,440,485,1732,1763,1867,1912,2103,3384,3727,3988,3989,4417},["questRewards"]={64},["vendors"]={233,1237,1247,1670,2352,2364,2832,3003,3086,3291,3480,3518,3546,3689,3708,3883,3884,3937,3948,3959,4190,4255,4266,4891,4894,5109,5620,6272,6734,6736,6737,6738,6740,6747,7485,7737,7744,7941,8143,8307,10367,11103,11287,12794,16256,16458,243815,251955,252080,265347,265730,267001}}
 data.Item[4542]={["name"]="Moist Cornbread",["npcDrops"]={202,205,206,212,213,217,218,300,315,334,335,412,429,431,432,433,434,435,436,437,485,486,533,539,544,545,548,565,568,569,570,578,579,604,615,628,703,785,787,892,898,909,910,920,923,930,1007,1008,1009,1010,1011,1012,1013,1014,1018,1019,1024,1025,1026,1027,1028,1029,1034,1035,1036,1038,1051,1052,1053,1054,1057,1083,1110,1111,1157,1158,1159,1169,1251,1259,1270,1364,1400,1418,1487,1666,1706,1707,1708,1711,1715,1716,1720,2089,2090,2091,2102,2103,2239,2244,2261,2264,2265,2266,2267,2268,2269,2270,2305,2335,2344,2345,2346,2360,2369,2371,2372,2373,2374,2375,2376,2377,2384,2387,2403,2412,2413,2414,2415,2427,2449,2450,2468,2503,2529,2850,2852,3374,3375,3376,3377,3378,3392,3414,3457,3458,3459,3662,3664,3691,3692,3693,3694,3695,3712,3715,3725,3727,3728,3730,3743,3745,3746,3748,3749,3750,3752,3754,3757,3759,3763,3765,3767,3770,3771,3772,3801,3802,3803,3806,3807,3854,3855,3857,3859,3863,3873,3875,3877,3879,3897,3917,3921,3922,3923,3925,3941,3942,4022,4023,4024,4025,4026,4027,4028,4037,4040,4042,4044,4052,4056,4061,4064,4065,4093,4094,4095,4097,4099,4100,4101,4104,4107,4109,4202,4437,4438,4440,4442,4462,4463,4464,4490,4510,4516,4518,4519,4520,4525,4531,4535,4539,4623,4798,4799,4805,4807,4809,4810,4811,4812,4814,4823,5414,5800,5847,5848,5849,5851,6071,6168,6206,6211,6212,6221,6222,6223,6224,6225,6226,6227,6230,6233,6234,6329,6391,6392,6407,6523,6668,7052,7056,7075,7308,7360,7603,7843,7849,10427,12736,12902,12921,14275,647,2582,3671,4051,4306,4663,4664,10758,10759,10760},["questRewards"]={1025},["vendors"]={233,1237,1247,1670,2352,2364,2832,3003,3086,3291,3480,3518,3546,3689,3708,3883,3884,3937,3948,3959,4190,4255,4266,4891,4894,5109,5620,6272,6734,6736,6737,6738,6740,6747,7485,7737,7744,7941,8143,8307,10367,11103,11287,12794,16256,16458,243815,251955,252080,265347,265730,267001}}
@@ -18286,7 +18294,7 @@ data.Item[4561]={["name"]="Scalping Tomahawk"}
 data.Item[4562]={["name"]="Severing Axe"}
 data.Item[4563]={["name"]="Billy Club"}
 data.Item[4564]={["name"]="Spiked Club"}
-data.Item[4565]={["name"]="Simple Dagger",["npcDrops"]={43,251284,251662,251918,252068,256996,271530}}
+data.Item[4565]={["name"]="Simple Dagger",["npcDrops"]={43,471,248474,251261,251284,251662,251918,252068,255534,256996,271530,275703}}
 data.Item[4566]={["name"]="Sturdy Quarterstaff"}
 data.Item[4567]={["name"]="Merc Sword"}
 data.Item[4568]={["name"]="Grunt Axe",["npcDrops"]={7017}}
@@ -18318,7 +18326,7 @@ data.Item[4598]={["name"]="Goblin Fishing Pole",["questRewards"]={189}}
 data.Item[4599]={["name"]="Cured Ham Steak",["npcDrops"]={232,359,422,669,670,672,674,675,676,677,678,679,680,709,710,723,742,743,744,745,746,750,751,752,769,781,782,783,784,818,863,864,865,922,1046,1059,1060,1061,1088,1488,1489,1490,1491,1551,1559,1561,1562,1563,1564,1653,1907,2521,2522,2530,2534,2541,2547,2548,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2692,2717,2718,2719,2720,2748,2850,2852,2924,2926,2927,2928,2929,2944,2945,2950,3662,3691,3692,3693,3694,3695,4328,4329,4331,4334,4465,4466,4467,4468,4505,4853,4854,4855,4860,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5249,5251,5253,5254,5255,5256,5258,5259,5261,5263,5267,5269,5270,5271,5273,5277,5280,5283,5292,5293,5295,5296,5297,5299,5346,5362,5363,5364,5366,5399,5400,5401,5471,5472,5473,5474,5475,5615,5616,5617,5618,5623,5645,5646,5647,5648,5649,5650,5839,5840,5843,5844,5846,5852,5853,5854,5861,5862,5974,5975,5976,5979,6005,6116,6117,6125,6126,6127,6137,6185,6186,6193,6194,6195,6198,6199,7011,7012,7022,7078,7105,7106,7109,7112,7113,7114,7115,7118,7120,7228,7246,7247,7272,7274,7276,7286,7320,7321,7606,7666,7767,7789,7795,7796,7797,7808,7809,7847,7848,7855,7856,7857,7858,7883,7995,7996,8075,8199,8200,8201,8202,8203,8210,8216,8217,8218,8219,8282,8283,8296,8318,8319,8442,8497,8504,8566,8578,8636,8877,8917,10080,10081,10082,10802,10982,11440,11442,11443,11687,11790,11791,11792,12046,12216,12217,13718,13738,13739,13740,13741,13742,14445,14492,14523},["vendors"]={982,1464,2365,2388,2814,3025,3089,3312,3368,3411,3489,3621,3705,3881,3882,3933,3935,3960,4084,4169,4255,4782,4875,4879,4891,4894,4954,4963,5111,5124,5611,5620,5870,6928,6929,6930,7485,7731,7733,7736,7941,8125,9356,10367,11118,11187,12196,12794,12959,14624,14963,14964,15124,15125,15174,254089,255894,255940,259863}}
 data.Item[4600]={["name"]="Cherry Grog",["vendors"]={2366,2832,4782,5570}}
 data.Item[4601]={["name"]="Soft Banana Bread",["npcDrops"]={359,422,669,672,674,675,677,678,679,680,710,750,751,752,768,769,781,783,1088,1488,1490,1491,1551,1559,1561,1562,1563,1564,1565,1907,2521,2536,2541,2544,2549,2550,2640,2642,2643,2644,2645,2646,2647,2649,2650,2652,2654,2655,2656,2676,2680,2692,2719,2720,2850,2852,2926,2927,2928,3640,3662,3691,3692,3693,3694,3695,4465,4466,4467,4505,4506,4848,4849,5472,5474,5615,5616,5617,5618,5623,5646,5647,5839,5840,5843,5844,5846,5852,5854,5855,5861,5862,5974,5975,5976,5996,5997,5998,5999,6000,6001,6002,6003,6116,6117,6125,6126,6185,6193,6194,6195,6198,6199,7011,7012,7076,7077,7078,7091,7290,7291,7309,7396,7397,7608,7665,7666,7670,7725,7726,7727,7767,7855,7856,7857,7858,8282,8283,8337,8391,8402,8419,8447,8504,8566,8608,8637,9916,10696,11790,11791,12046,12217,14224,14621},["vendors"]={233,1237,1247,1670,2352,2364,2832,3003,3086,3291,3480,3518,3546,3689,3708,3883,3884,3937,3948,3959,4190,4255,4266,4891,4894,5109,5620,6272,6734,6736,6737,6738,6740,6747,7485,7737,7744,7941,8143,8307,10367,11103,11287,12794,16256,16458,243815,251955,252080,265730,267001}}
-data.Item[4602]={["name"]="Moon Harvest Pumpkin",["npcDrops"]={359,675,676,679,680,687,710,747,750,751,752,756,781,782,783,818,1059,1088,1488,1489,1490,1551,1561,1562,1563,1564,1565,1653,1907,2534,2544,2640,2641,2642,2643,2644,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2680,2691,2692,2693,2694,2719,2720,2726,2736,2817,2850,2852,2924,2926,3662,3691,3692,3693,3694,3695,4465,4466,4467,4505,4506,5292,5307,5420,5422,5425,5426,5431,5451,5456,5459,5471,5472,5473,5474,5481,5490,5615,5616,5617,5618,5623,5645,5646,5647,5840,5843,5844,5846,5853,5854,5860,5861,5862,5974,5975,5976,5982,5983,6004,6005,6116,6117,6125,6184,6185,6186,6187,6188,6195,6198,6199,6651,7011,7012,7078,7086,7153,7154,7155,7320,7584,7665,7666,7767,7855,7856,7857,7858,8179,8214,8282,8283,8419,8504,8566,8608,8636,9396,10696,10982,11790,11791,11793,11794,12216,14123,14661,8890,8891},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663}}
+data.Item[4602]={["name"]="Moon Harvest Pumpkin",["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14963,14964,15124,15125,29547,252080,259863,265730,268663,255703}}
 data.Item[4603]={["name"]="Raw Spotted Yellowtail",["npcDrops"]={747,750,751,752,1491,1492,1493,1494,1907,2505,2541,4399,4400,4403,4404,4405,5327,5328,5331,5332,5333,5334,5335,5336,5337,5343,5345,5359,5360,5361,5431,5432,5434,5466,5467,6190,6193,6194,6196,6650,7273,7977,8136,8213,9916,12124,12207,13599,14123,14446,14447,14603,14638,14639}}
 data.Item[4604]={["name"]="Forest Mushroom Cap",["npcDrops"]={43,46,60,94,97,116,285,327,448,473,474,475,478,524,732,822,880,881,1115,1116,1117,1121,1122,1123,1124,1135,1196,1211,1501,1502,1520,1522,1523,1525,1526,1527,1528,1529,1530,1531,1532,1533,1534,1537,1538,1548,1654,1655,1656,1658,1674,1675,1689,1753,1890,1916,1917,1918,1919,1941,1946,2005,2006,2008,2009,2010,2011,2015,2017,2018,2019,2020,2021,2022,2025,2027,2029,2030,2038,2166,2949,2950,2951,2962,2963,2964,2965,2977,2978,2989,2990,3103,3104,3106,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3129,3130,3131,3192,3195,3196,3197,3198,3199,3203,3204,3206,3207,3535,3662,3691,3692,3693,3694,3695,5055,5786,5787,5822,5826,6123,6846,6866,6927,7235,7318,10358,11615,14431,14432,260428,260430,260431,260432,275703,275708,276020,276089},["questRewards"]={8,918},["vendors"]={2803,3138,3329,3544,3547,4554,4571,5688,5886,6739,6741,8150,8152,10367,11038,12384,12794,254089,255940}}
 data.Item[4605]={["name"]="Red-speckled Mushroom",["npcDrops"]={95,98,114,117,121,122,123,124,126,154,199,422,423,424,426,428,430,442,445,446,449,452,456,481,500,504,505,517,518,547,548,572,580,589,590,594,622,623,624,625,626,634,636,641,657,711,712,824,833,834,846,1083,1109,1161,1162,1163,1164,1165,1166,1167,1169,1172,1173,1174,1175,1176,1177,1178,1180,1183,1197,1202,1205,1206,1207,1210,1236,1393,1426,1725,1726,1727,1729,1767,1768,1769,1770,1772,1773,1778,1779,1782,1865,1866,1868,1869,1870,1889,1891,1909,1915,1939,1940,1942,1943,1944,1948,1953,1954,1955,1956,1957,1971,1973,1974,1983,2058,2156,2157,2158,2160,2164,2168,2171,2176,2177,2178,2180,2181,2182,2183,2184,2189,2190,2203,2212,2283,2337,2338,2339,2520,2676,3258,3260,3261,3263,3266,3267,3268,3269,3271,3272,3273,3274,3275,3278,3279,3280,3283,3284,3285,3286,3380,3381,3382,3385,3386,3397,3438,3450,3454,3455,3467,3470,3528,3640,3660,3667,3713,3715,3717,3730,3732,3734,3840,3853,3855,3862,3875,3947,3988,3989,3993,3999,4004,4014,4417,5048,5055,5056,5755,5756,5761,5775,5780,6133,6497,6570,7017,9336,10495,11520,11858,11910,11911},["questRewards"]={947},["vendors"]={2803,3138,3329,3544,3547,4554,4571,5688,5886,6739,6741,8150,8152,10367,11038,12384,12794,254089,255940}}
@@ -18392,7 +18400,7 @@ data.Item[4686]={["name"]="Barbaric Cloth Cloak",["npcDrops"]={3110,3127,3197,32
 data.Item[4687]={["name"]="Barbaric Cloth Belt",["npcDrops"]={3470,5824,251676,252664,256092}}
 data.Item[4689]={["name"]="Hunting Cloak",["npcDrops"]={267006}}
 data.Item[4690]={["name"]="Hunting Belt",["npcDrops"]={260157,275437}}
-data.Item[4692]={["name"]="Ceremonial Cloak",["npcDrops"]={3051,251676,251707,252664,252762,252765,252820,253282,253511,254588,254626,256092}}
+data.Item[4692]={["name"]="Ceremonial Cloak",["npcDrops"]={2968,2974,3227,5865,14430,250927,251622,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253282,253511,254588,254596,254626,256092,270196,270201,272044,272046,272096,275666,275767,276109,276416}}
 data.Item[4693]={["name"]="Ceremonial Leather Belt",["npcDrops"]={2034,252664,252764,256092,259385}}
 data.Item[4694]={["name"]="Burnished Pauldrons",["npcDrops"]={1973}}
 data.Item[4695]={["name"]="Burnished Cloak"}
@@ -18942,7 +18950,7 @@ data.Item[5368]={["name"]="Empty Wallet",["npcDrops"]={121,122,449,504,589}}
 data.Item[5369]={["name"]="Gnawed Bone",["npcDrops"]={4625}}
 data.Item[5370]={["name"]="Bent Spoon"}
 data.Item[5371]={["name"]="Piece of Coral"}
-data.Item[5373]={["name"]="Lucky Charm",["npcDrops"]={7307}}
+data.Item[5373]={["name"]="Lucky Charm",["npcDrops"]={7307,646,1035,4832,11858,267307,271346,271348,271351,275046}}
 data.Item[5374]={["name"]="Small Pocket Watch",["npcDrops"]={48,429,433,436,531,568,570,889,923,948,1007,1008,1028,1036,1052,1277,1663,1706,1708,2260,2261,2266,2268,2269,2270,2369,2371,2372,2373,2374,2376,2377,2387,2427,2582,2783,3238,3374,3377,3457,3750,3755,3922,3924,4051,4097,4107,4282,4285,4290,4300,4306,4436,4442,4523,4632,4805,4810,4819,4820,5931,6035,6221,6329,7052,7056,7307,10882,11561,11680,12736,12856,1711,12902}}
 data.Item[5375]={["name"]="Scratching Stick",["npcDrops"]={431,7310}}
 data.Item[5376]={["name"]="Broken Mirror",["npcDrops"]={7050,7067}}
@@ -19193,7 +19201,7 @@ data.Item[5735]={["name"]="Sealed Envelope"}
 data.Item[5736]={["name"]="Gerenzo's Mechanical Arm",["npcDrops"]={4202}}
 data.Item[5737]={["name"]="Covert Ops Plans: Alpha & Beta"}
 data.Item[5738]={["name"]="Covert Ops Pack"}
-data.Item[5739]={["name"]="Barbaric Harness"}
+data.Item[5739]={["name"]="Barbaric Harness",["relatedQuests"]={92817}}
 data.Item[5740]={["name"]="Red Fireworks Rocket",["npcDrops"]={4289,4290,4292,4295,4298,6206,6207,6215,6575},["vendors"]={1304,2838,3180,5569,8116,8117,8118,8121,8122}}
 data.Item[5741]={["name"]="Rock Chip",["npcDrops"]={2359,4034,4035,4120,4499,6073,11321,14273}}
 data.Item[5744]={["name"]="Pale Skinner"}
@@ -19252,9 +19260,9 @@ data.Item[5799]={["name"]="Kravel's Parts Order"}
 data.Item[5800]={["name"]="Kravel's Parts"}
 data.Item[5801]={["name"]="Kraul Guano",["npcDrops"]={4538,4539,4425}}
 data.Item[5802]={["name"]="Delicate Car Parts"}
-data.Item[5803]={["name"]="Speck of Dream Dust",["npcDrops"]={740,741,742,743,744,745,746,14445}}
+data.Item[5803]={["name"]="Speck of Dream Dust",["npcDrops"]={740,741,742,744,745,746,14445}}
 data.Item[5804]={["name"]="Goblin Rumors",["relatedQuests"]={1117}}
-data.Item[5805]={["name"]="Heart of Zeal",["npcDrops"]={3974,3975,3976,3977,3983,4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,6487,208843,241768,241769,241770,245507}}
+data.Item[5805]={["name"]="Heart of Zeal",["npcDrops"]={3974,3975,3976,3977,3983,4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,6487,208843,241768,241769,241770}}
 data.Item[5806]={["name"]="Fool's Stout",["questRewards"]={1127}}
 data.Item[5807]={["name"]="Fool's Stout Report"}
 data.Item[5808]={["name"]="Pridewing Venom Sac",["npcDrops"]={4011,4012,4013,4014,4015,5928,210887,216854}}
@@ -19507,7 +19515,7 @@ data.Item[6211]={["name"]="Recipe: Elixir of Ogre's Strength",["npcDrops"]={3,48
 data.Item[6212]={["name"]="Head of Jammal'an",["npcDrops"]={5710}}
 data.Item[6214]={["name"]="Heavy Copper Maul"}
 data.Item[6215]={["name"]="Balanced Fighting Stick",["questRewards"]={176}}
-data.Item[6217]={["name"]="Copper Rod",["vendors"]={66,777,843,960,989,1148,1250,1286,1318,1456,1465,1692,2118,2225,2381,2393,2810,2821,3012,3081,3168,3187,3346,3367,3482,3499,3556,3614,3779,3954,3955,4194,4216,4228,4229,4561,4617,4775,4877,4897,5100,5135,5138,5158,5163,5757,5758,5817,6301,7947,8145,8363,8934,9636,11189,12022,12028,12043,12245,12941,12957,12958,15179,15419,252020,252449,254360,257004,257020,260559}}
+data.Item[6217]={["name"]="Copper Rod",["vendors"]={66,777,843,960,989,1148,1250,1286,1318,1456,1465,1692,2118,2225,2381,2393,2810,2821,3012,3081,3168,3187,3346,3367,3482,3499,3556,3614,3779,3954,3955,4194,4216,4228,4229,4561,4617,4775,4877,4897,5100,5135,5138,5158,5163,5757,5758,5817,6301,7947,8145,8363,8934,9636,11189,12022,12028,12043,12245,12941,12957,12958,15179,15419,252020,252449,254360,257004,257020,260559,255701}}
 data.Item[6218]={["name"]="Runed Copper Rod"}
 data.Item[6219]={["name"]="Arclight Spanner"}
 data.Item[6220]={["name"]="Meteor Shard",["npcDrops"]={4275}}
@@ -19543,7 +19551,7 @@ data.Item[6251]={["name"]="Nether Wing",["npcDrops"]={4679,4682,4684}}
 data.Item[6252]={["name"]="Doomwarder Blood",["npcDrops"]={4680,5760,14226,4683}}
 data.Item[6253]={["name"]="Leftwitch's Package"}
 data.Item[6254]={["name"]="Monster - Shield, Ironforge"}
-data.Item[6256]={["name"]="Fishing Pole",["vendors"]={66,777,843,989,1148,1250,1286,1465,1678,1684,1692,2118,2225,2383,2626,2810,2821,3029,3081,3168,3178,3187,3333,3367,3482,3497,3499,3550,3556,3572,3614,3779,3954,3955,4194,4222,4229,4561,4574,4775,4897,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,10118,10216,11189,12022,12028,12031,12043,12245,12941,12957,12958,12962,14740,15179,242498,251992,252020,252449,254360,254695,257008,260487,260559,270545}}
+data.Item[6256]={["name"]="Fishing Pole",["vendors"]={66,777,843,989,1148,1250,1286,1465,1678,1684,1692,2118,2225,2383,2626,2810,2821,3029,3081,3168,3178,3187,3333,3367,3482,3497,3499,3550,3556,3572,3614,3779,3954,3955,4194,4222,4229,4561,4574,4775,4897,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,10118,10216,11189,12022,12028,12031,12043,12245,12941,12957,12958,12962,14740,15179,242498,251992,252020,252449,254360,254695,257008,260487,260559,270545,255701}}
 data.Item[6257]={["name"]="Roc Gizzard",["npcDrops"]={5428,5429,5430}}
 data.Item[6258]={["name"]="Ironfur Liver",["npcDrops"]={5268,5272,5274}}
 data.Item[6259]={["name"]="Groddoc Liver",["npcDrops"]={5260,5262,5264}}
@@ -19605,7 +19613,7 @@ data.Item[6321]={["name"]="Silverlaine's Family Seal",["npcDrops"]={3887}}
 data.Item[6322]={["name"]="Monster - Staff, Arugal"}
 data.Item[6323]={["name"]="Baron's Scepter",["npcDrops"]={3887}}
 data.Item[6324]={["name"]="Robes of Arugal",["npcDrops"]={4275}}
-data.Item[6325]={["name"]="Recipe: Brilliant Smallfish",["vendors"]={66,1684,3029,3550,4265,4574,5494,5940,8508,257006}}
+data.Item[6325]={["name"]="Recipe: Brilliant Smallfish",["vendors"]={66,1684,3029,3550,4265,4574,5494,5940,8508}}
 data.Item[6326]={["name"]="Recipe: Slitherskin Mackerel",["vendors"]={3550,4305,5162,5942,10118,257006}}
 data.Item[6327]={["name"]="The Pacifier"}
 data.Item[6328]={["name"]="Recipe: Longjaw Mud Snapper",["vendors"]={66,1684,3027,4265,4574,5162,5748,5940,257006}}
@@ -19785,12 +19793,12 @@ data.Item[6523]={["name"]="Buckled Harness",["vendors"]={3023,3359}}
 data.Item[6524]={["name"]="Studded Leather Harness",["vendors"]={3023,3359}}
 data.Item[6525]={["name"]="Grunt's Harness",["vendors"]={3023,3359}}
 data.Item[6526]={["name"]="Battle Harness",["vendors"]={3023,3359}}
-data.Item[6527]={["name"]="Ancestral Robe",["npcDrops"]={12320,252664,256092}}
+data.Item[6527]={["name"]="Ancestral Robe",["npcDrops"]={3384,5822,250927,251676,252664,252762,252763,252764,252765,252767,253622,254626,256092,266852,270201,272096}}
 data.Item[6528]={["name"]="Spellbinder Robe",["npcDrops"]={6033}}
 data.Item[6529]={["name"]="Shiny Bauble",["vendors"]={66,777,843,1250,1465,1678,1684,1692,2118,2225,2383,2626,3029,3081,3168,3178,3187,3333,3482,3497,3499,3550,3556,3572,3614,4194,4222,4574,5135,5162,5494,5817,5940,5942,6301,7945,8508,8934,10118,10216,12028,12031,12043,12962,14740,242498,252449,254360,254695,257008,260487,270545}}
-data.Item[6530]={["name"]="Nightcrawlers",["vendors"]={777,843,960,989,1148,1286,1456,1465,1678,1684,2225,2381,2383,2393,2626,2810,2821,3029,3178,3333,3367,3482,3497,3499,3550,3556,3572,3779,3954,3955,4194,4222,4229,4561,4574,4775,4877,4897,5100,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,9636,10118,11189,12022,12028,12031,12043,12245,12941,12957,12958,12962,14740,15179,242498,252020,252449,254360,254695,257008,260487,260559,270545}}
+data.Item[6530]={["name"]="Nightcrawlers",["vendors"]={777,843,960,989,1148,1286,1456,1465,1678,1684,2225,2381,2383,2393,2626,2810,2821,3029,3178,3333,3367,3482,3497,3499,3550,3556,3572,3779,3954,3955,4194,4222,4229,4561,4574,4775,4877,4897,5100,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,9636,10118,11189,12022,12028,12031,12043,12245,12941,12957,12958,12962,14740,15179,242498,252020,252449,254360,254695,257008,260487,260559,270545,255701}}
 data.Item[6531]={["name"]="Barbaric Cloth Robe",["npcDrops"]={268624}}
-data.Item[6532]={["name"]="Bright Baubles",["vendors"]={960,989,1148,1286,1456,1678,1684,2225,2381,2383,2393,2626,2810,2821,3029,3178,3333,3367,3497,3550,3572,3779,3954,3955,4222,4229,4561,4574,4775,4877,4897,5100,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,9636,10118,11189,12022,12028,12031,12245,12941,12957,12958,12962,14740,15179,242498,252020,254695,257008,260487,260559,270545}}
+data.Item[6532]={["name"]="Bright Baubles",["vendors"]={960,989,1148,1286,1456,1678,1684,2225,2381,2383,2393,2626,2810,2821,3029,3178,3333,3367,3497,3550,3572,3779,3954,3955,4222,4229,4561,4574,4775,4877,4897,5100,5135,5162,5163,5494,5817,5940,5942,6301,7945,7947,8145,8363,8508,8934,9636,10118,11189,12022,12028,12031,12245,12941,12957,12958,12962,14740,15179,242498,252020,254695,257008,260487,260559,270545,255701}}
 data.Item[6533]={["name"]="Aquadynamic Fish Attractor",["vendors"]={1678,1684,2383,3178,3333,3497,3572,4222,4574,5162,5494,5940,7945,8508,10118,12031,12962,14740,257008,260487,270545}}
 data.Item[6534]={["name"]="Forged Steel Bars"}
 data.Item[6535]={["name"]="Tablet of Verga"}
@@ -19813,7 +19821,7 @@ data.Item[6552]={["name"]="Bard's Tunic"}
 data.Item[6553]={["name"]="Bard's Trousers"}
 data.Item[6554]={["name"]="Bard's Gloves",["npcDrops"]={2172}}
 data.Item[6555]={["name"]="Bard's Cloak"}
-data.Item[6556]={["name"]="Bard's Bracers",["npcDrops"]={2172,3528}}
+data.Item[6556]={["name"]="Bard's Bracers",["npcDrops"]={2172,472,1118,1202,1957,2060,2062,2067,3270,3470,3528,3532,250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250735,255109,255964,256040,259388,260430,260431,263389,263390,263396,263397,263438,263466,263470,267006,270693,275437}}
 data.Item[6557]={["name"]="Bard's Boots",["npcDrops"]={2172,846}}
 data.Item[6558]={["name"]="Bard's Belt",["npcDrops"]={2172,1768}}
 data.Item[6559]={["name"]="Bard's Buckler"}
@@ -19892,7 +19900,7 @@ data.Item[6637]={["name"]="Water Sapta",["questRewards"]={220,972,94501,94616},[
 data.Item[6638]={["name"]="Air Sapta"}
 data.Item[6640]={["name"]="Felstalker Hoof",["npcDrops"]={3102}}
 data.Item[6641]={["name"]="Haunting Blade",["npcDrops"]={3872,255699}}
-data.Item[6642]={["name"]="Phantom Armor",["npcDrops"]={3872}}
+data.Item[6642]={["name"]="Phantom Armor",["npcDrops"]={3872,255699}}
 data.Item[6643]={["name"]="Bloated Smallfish"}
 data.Item[6644]={["name"]="Bloated Mackerel"}
 data.Item[6645]={["name"]="Bloated Mud Snapper"}
@@ -20126,7 +20134,7 @@ data.Item[7001]={["name"]="Gravestone Scepter",["questRewards"]={1200,6561}}
 data.Item[7002]={["name"]="Arctic Buckler",["questRewards"]={1200,6561}}
 data.Item[7003]={["name"]="Beetle Clasps",["questRewards"]={1275}}
 data.Item[7004]={["name"]="Prelacy Cape",["questRewards"]={1275}}
-data.Item[7005]={["name"]="Skinning Knife",["vendors"]={66,777,843,989,1148,1250,1286,1465,1692,2118,2225,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3168,3187,3366,3367,3482,3499,3556,3614,3779,3954,3955,3958,4194,4225,4229,4561,4589,4775,4897,5128,5135,5163,5565,5783,5817,5944,6301,6731,7852,7854,7947,8145,8160,8363,8934,11189,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15179,152,829,1285,2115,3072,3158,3313,3587,3605,8362,242498,247227,251537,251993,252020,252376,252449,254360,254695,257003,257024,260559,267324,267327,267330,267333,267336}}
+data.Item[7005]={["name"]="Skinning Knife",["vendors"]={66,777,843,989,1148,1250,1286,1465,1692,2118,2225,2697,2698,2699,2810,2816,2819,2821,2846,3005,3081,3168,3187,3366,3367,3482,3499,3556,3614,3779,3954,3955,3958,4194,4225,4229,4561,4589,4775,4897,5128,5135,5163,5565,5783,5817,5944,6301,6731,7852,7854,7947,8145,8160,8363,8934,11189,11874,12022,12028,12043,12245,12941,12942,12943,12956,12957,12958,15179,152,829,1285,2115,3072,3158,3313,3587,3605,8362,242498,247227,251537,251993,252020,252376,252449,254360,254695,257003,257024,260559,267324,267327,267330,267333,267336,255701}}
 data.Item[7006]={["name"]="Reconstructed Tome"}
 data.Item[7026]={["name"]="Linen Belt"}
 data.Item[7027]={["name"]="Boots of Darkness"}
@@ -20166,7 +20174,7 @@ data.Item[7078]={["name"]="Essence of Fire",["npcDrops"]={6520,6521,8909,8910,89
 data.Item[7079]={["name"]="Globe of Water",["npcDrops"]={5461,5462,7132,8519,8520,8521,8522,8837,11881,13160,13279,13280,13456,13696,14457,14458,15207,15211,15305}}
 data.Item[7080]={["name"]="Essence of Water",["npcDrops"]={7132,8519,8520,8521,8522,13279,13280,14457,14458,15207,15211,15305}}
 data.Item[7081]={["name"]="Breath of Wind",["npcDrops"]={6239,8667,9397,11739,11744,11745,11804,14454,14455,14478,15204,15212,15220}}
-data.Item[7082]={["name"]="Essence of Air",["npcDrops"]={11744,11745,14454,14455,14478,15204,15212,15220}}
+data.Item[7082]={["name"]="Essence of Air",["npcDrops"]={11744,11745,14454,14455,14478,15204,15212,15220,269756}}
 data.Item[7083]={["name"]="Purified Kor Gem",["npcDrops"]={3649},["questRewards"]={1442},["relatedQuests"]={1442,1654}}
 data.Item[7084]={["name"]="Pattern: Crimson Silk Shoulders",["npcDrops"]={92,314,587,588,595,597,660,667,671,678,682,684,686,687,689,690,691,694,696,697,701,702,709,710,736,741,745,750,751,755,757,760,762,764,767,769,772,780,783,813,858,871,873,877,879,937,938,939,942,978,1054,1062,1082,1084,1085,1087,1096,1097,1108,1114,1142,1144,1151,1152,1490,1491,1550,1551,1557,1561,1562,1563,1564,1565,1907,2240,2241,2242,2243,2248,2250,2251,2252,2253,2254,2255,2256,2287,2318,2319,2358,2359,2371,2377,2406,2408,2413,2414,2417,2421,2422,2544,2554,2555,2556,2557,2558,2559,2560,2561,2562,2565,2566,2567,2569,2570,2571,2572,2573,2574,2580,2581,2582,2583,2584,2585,2586,2587,2588,2590,2591,2592,2595,2639,2649,2650,2651,2652,2657,2717,2718,2719,2720,2723,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2740,2742,2743,2760,2761,2762,2783,2791,2829,2830,2831,2850,2852,2892,2893,2906,2907,2923,2924,2925,2927,2932,3715,4130,4133,4140,4143,4144,4147,4150,4154,4158,4283,4286,4287,4288,4289,4290,4291,4292,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4343,4352,4357,4360,4362,4388,4400,4411,4458,4465,4504,4505,4540,4623,4635,4636,4637,4640,4641,4642,4649,4651,4654,4655,4656,4657,4662,4664,4665,4666,4668,4672,4675,4676,4677,4679,4681,4684,4685,4690,4692,4693,4694,4695,4699,4712,4715,4718,4719,4723,4727,4728,4729,4844,4845,4846,4847,4848,4850,4851,4852,4855,4856,4860,4861,4863,5057,5224,5229,5232,5246,5249,5253,5254,5255,5260,5268,5272,5278,5286,5292,5295,5300,5305,5308,5331,5333,5334,5335,5337,5419,5420,5422,5423,5425,5429,5615,5616,5617,5618,5623,5645,5647,5648,5649,5650,5760,5844,5856,6212,6226,6232,6234,6426,6427,6733,7011,7012,7022,7030,7075,7078,7175,7246,7247,7268,7269,7286,7290,7320,7321,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7396,7397,7405,7608,7725,7855,7856,7857,7858,7873,7874,8138,8759,11559,11561,11562,11563,11577,11687,11777,11778,11781,11782,11785,11786,11787,11790,11791,11792,12217,12219,12220,12222,13141,13142,13718,14123}}
 data.Item[7085]={["name"]="Pattern: Azure Shoulders",["npcDrops"]={92,587,588,597,660,667,669,671,672,674,682,683,684,685,686,687,690,691,694,696,697,702,710,736,740,741,750,751,752,757,759,760,762,764,765,766,767,772,780,783,854,871,873,875,879,937,939,940,942,979,1082,1085,1088,1095,1096,1114,1142,1144,1150,1151,1152,1200,1488,1490,1550,1557,1561,1562,1563,1564,1713,1907,2091,2240,2241,2242,2245,2246,2247,2248,2249,2251,2252,2253,2254,2255,2256,2257,2287,2318,2319,2358,2359,2369,2371,2376,2377,2406,2411,2415,2417,2434,2552,2554,2555,2556,2558,2559,2560,2561,2562,2563,2565,2566,2567,2569,2570,2571,2572,2573,2574,2581,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2599,2618,2628,2649,2650,2651,2652,2657,2691,2692,2715,2716,2717,2720,2725,2726,2727,2728,2729,2730,2731,2732,2734,2735,2736,2738,2739,2740,2742,2743,2755,2760,2761,2762,2763,2773,2791,2829,2831,2850,2852,2892,2893,2906,2907,2923,2924,2927,3715,4140,4142,4143,4147,4150,4151,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4308,4328,4331,4341,4342,4343,4345,4352,4361,4363,4378,4415,4457,4458,4461,4465,4532,4539,4540,4623,4633,4634,4635,4638,4639,4640,4641,4644,4645,4648,4649,4655,4656,4657,4659,4672,4673,4674,4675,4676,4677,4679,4680,4684,4685,4686,4692,4695,4696,4701,4711,4714,4716,4719,4727,4728,4844,4845,4846,4849,4850,4851,4852,4853,4855,4856,4860,4861,4863,5057,5229,5232,5234,5243,5245,5249,5251,5260,5268,5272,5278,5286,5287,5292,5295,5304,5305,5308,5331,5333,5334,5336,5402,5419,5422,5423,5425,5426,5429,5471,5601,5615,5616,5617,5618,5623,5645,5647,5648,5649,5650,5760,5844,5850,5856,5984,6070,6116,6170,6212,6226,6227,6232,6234,6426,6427,6733,7011,7012,7022,7030,7078,7175,7246,7247,7268,7269,7286,7290,7320,7327,7328,7329,7332,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7396,7405,7604,7605,7606,7855,7856,7857,7858,7872,7873,7874,7883,8095,8138,8637,9396,11561,11578,11686,11687,11777,11778,11781,11785,11786,11787,11790,11791,11792,11793,11937,12216,12219,12220,12223,13141,13142,13718,14123}}
@@ -20769,7 +20777,7 @@ data.Item[8161]={["name"]="Jouster's Visor"}
 data.Item[8162]={["name"]="Jouster's Legplates"}
 data.Item[8163]={["name"]="Jouster's Pauldrons"}
 data.Item[8164]={["name"]="Test Stationery"}
-data.Item[8165]={["name"]="Worn Dragonscale",["npcDrops"]={5317,12477,12478,12498,744,1046,1047,1050,1756,2725,4324,4331,5278,5283,6131,7047,8319,8497,10363,10661,10678,10683,12476,12479,221367,224253,224254,224255,224256}}
+data.Item[8165]={["name"]="Worn Dragonscale",["npcDrops"]={5317,12477,12478,12498,743,744,746,1756,4324,4331,5278,5283,7047,8319,8497,10264,10678,262473,262477}}
 data.Item[8167]={["name"]="Turtle Scale",["npcDrops"]={2505,5431,5432,6352,6369,7977,8213,13599,13896,14123,14223}}
 data.Item[8168]={["name"]="Jet Black Feather",["npcDrops"]={5982,5983,8299}}
 data.Item[8169]={["name"]="Thick Hide"}
@@ -20902,7 +20910,7 @@ data.Item[8317]={["name"]="Alabaster Plate Helmet"}
 data.Item[8318]={["name"]="Alabaster Plate Leggings"}
 data.Item[8319]={["name"]="Alabaster Plate Pauldrons"}
 data.Item[8320]={["name"]="Alabaster Shield"}
-data.Item[8343]={["name"]="Heavy Silken Thread",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570}}
+data.Item[8343]={["name"]="Heavy Silken Thread",["vendors"]={989,1148,1286,1347,1454,1474,1672,2225,2394,2668,2669,2670,2672,2697,2698,2699,2810,2816,2819,2821,2846,3005,3091,3096,3364,3366,3367,3485,3779,3954,3955,3958,4168,4189,4225,4229,4561,4577,4589,4775,4897,5128,5135,5154,5163,5565,5783,5817,5944,6301,6567,6568,6574,6576,6731,7852,7854,7940,7947,8145,8160,8363,8681,8934,11189,11557,11874,12022,12028,12245,12941,12942,12943,12956,12957,12958,15165,15179,242498,251973,251991,251993,252020,252380,254695,260559,260570,255701}}
 data.Item[8344]={["name"]="Silvery Spinnerets",["npcDrops"]={7319}}
 data.Item[8345]={["name"]="Wolfshead Helm"}
 data.Item[8346]={["name"]="Gauntlets of the Sea"}
@@ -21038,7 +21046,7 @@ data.Item[8752]={["name"]="Laminated Scale Circlet"}
 data.Item[8753]={["name"]="Smooth Leather Helmet"}
 data.Item[8754]={["name"]="Twill Cover",["npcDrops"]={68}}
 data.Item[8755]={["name"]="Light Plate Helmet"}
-data.Item[8766]={["name"]="Morning Glory Dew",["npcDrops"]={193,379,603,743,950,1045,1046,1047,1048,1049,1050,1783,1784,1785,1787,1788,1789,1791,1793,1794,1795,1796,1800,1801,1802,1804,1805,1812,1813,1826,1827,1831,1832,1833,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1847,1848,1850,1851,1852,1883,1884,1885,2287,2643,2852,3577,4140,4364,4366,4368,4370,4371,4472,4474,4475,4476,4493,4494,4851,5317,5319,5320,5481,5977,5978,5981,5988,6004,6005,6006,6007,6008,6009,6011,6129,6130,6131,6135,6136,6137,6138,6143,6144,6188,6189,6195,6196,6198,6199,6200,6201,6202,6350,6351,6370,6371,6372,6507,6510,6511,6512,6516,6518,6519,6520,6521,6527,6647,6649,6652,7025,7026,7027,7028,7029,7033,7034,7035,7036,7037,7038,7040,7041,7042,7043,7044,7045,7047,7055,7068,7069,7070,7071,7072,7075,7100,7101,7104,7105,7107,7108,7110,7111,7112,7114,7115,7118,7120,7138,7139,7149,7153,7155,7156,7157,7158,7369,7370,7371,7372,7379,7428,7429,7435,7436,7437,7438,7439,7440,7441,7442,7447,7449,7450,7451,7452,7453,7454,7457,7458,7459,7460,7523,7524,7664,7665,7666,7667,7668,7669,7670,7671,7728,7734,7735,7851,7885,7886,8297,8298,8304,8408,8409,8477,8523,8524,8525,8526,8527,8528,8529,8530,8531,8532,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8550,8551,8553,8555,8556,8558,8560,8561,8562,8563,8564,8565,8716,8717,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8912,8913,8914,8915,8916,8920,8924,8956,8977,8978,8979,8980,9043,9044,9045,9046,9096,9097,9098,9118,9166,9176,9197,9198,9199,9200,9201,9216,9239,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9267,9268,9269,9398,9416,9437,9438,9439,9441,9442,9443,9445,9447,9448,9449,9450,9451,9452,9454,9462,9464,9476,9517,9518,9520,9522,9541,9545,9547,9554,9583,9601,9602,9604,9605,9677,9678,9680,9681,9683,9684,9692,9693,9696,9716,9717,9776,9777,9778,9779,9817,9818,9819,9877,9956,10043,10078,10083,10177,10196,10197,10198,10199,10201,10258,10316,10317,10318,10319,10366,10371,10372,10381,10382,10384,10385,10387,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10418,10419,10420,10421,10422,10423,10424,10425,10426,10447,10463,10464,10469,10470,10471,10472,10476,10477,10478,10479,10480,10481,10485,10486,10487,10488,10489,10491,10495,10497,10498,10499,10500,10502,10503,10504,10505,10507,10508,10580,10601,10602,10605,10608,10648,10680,10681,10683,10738,10742,10762,10801,10814,10816,10817,10821,10822,10823,10824,10826,10827,10828,10901,10916,10919,10943,10946,10979,10983,10984,10986,10987,10991,10996,11032,11043,11142,11196,11257,11261,11284,11290,11291,11338,11339,11340,11346,11350,11351,11352,11353,11355,11356,11383,11387,11388,11391,11440,11441,11442,11443,11444,11445,11448,11450,11451,11453,11454,11455,11457,11458,11459,11461,11462,11464,11465,11469,11470,11471,11472,11473,11475,11476,11477,11480,11483,11516,11552,11553,11582,11598,11600,11602,11603,11604,11605,11611,11613,11622,11661,11662,11663,11664,11675,11677,11678,11679,11721,11735,11736,11738,11739,11741,11804,11830,11831,11837,11838,11839,11840,11873,11878,11880,11881,11882,11883,11887,11898,11947,11949,12047,12048,12050,12051,12052,12053,12119,12127,12128,12129,12156,12157,12158,12159,12178,12179,12199,12248,12250,12261,12262,12263,12322,12337,12339,12377,12378,12379,12380,12396,12457,12459,12460,12461,12463,12464,12465,12467,12468,12474,12475,12476,12477,12478,12479,13021,13022,13078,13079,13080,13081,13086,13087,13088,13089,13096,13098,13099,13137,13138,13139,13140,13143,13144,13145,13146,13147,13150,13152,13153,13154,13155,13176,13179,13180,13181,13218,13236,13257,13276,13284,13296,13297,13298,13299,13300,13316,13317,13318,13319,13320,13324,13325,13326,13327,13328,13329,13330,13331,13332,13333,13334,13335,13336,13337,13356,13357,13358,13359,13377,13396,13397,13419,13421,13422,13424,13425,13426,13427,13428,13437,13438,13439,13440,13441,13442,13443,13446,13447,13448,13449,13524,13525,13526,13527,13528,13529,13530,13531,13535,13536,13538,13539,13540,13541,13542,13543,13544,13545,13546,13547,13548,13549,13551,13554,13556,13557,13576,13577,13597,13598,13617,13797,13798,13956,13957,13958,13959,13996,14185,14186,14187,14188,14284,14285,14303,14340,14342,14351,14370,14479,14518,14519,14520,14521,14564,14684,14690,14695,14750,14825,14861,14882,14883,15111,15201,15202,15206,15208,15213,15215,15220,15320,15389,15541,15542,15591,15620},["vendors"]={258,274,295,465,734,955,982,1237,1247,1328,1464,1697,2303,2352,2364,2366,2388,2803,2832,3086,3298,3411,3546,3577,3621,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4181,4190,4191,4192,4195,4255,4266,4554,4555,4571,4782,4875,4879,4893,4963,4981,5111,5112,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7943,8125,8137,8143,8150,8152,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,12019,12026,12196,12794,12959,14371,14624,14731,14961,14962,14963,14964,15124,15125,15174,16256,16458,29049,32631,243815,252080,254089,255894,255940,256675,257595,259863,265730,271005}}
+data.Item[8766]={["name"]="Morning Glory Dew",["vendors"]={258,274,295,465,734,955,982,1237,1247,1328,1464,1697,2303,2352,2364,2366,2388,2803,2832,3086,3298,3411,3546,3577,3621,3689,3708,3881,3882,3883,3884,3934,3937,3959,3961,4167,4169,4181,4190,4191,4192,4195,4255,4266,4554,4555,4571,4782,4875,4879,4893,4963,4981,5111,5112,5140,5611,5620,5688,5814,5871,6091,6272,6495,6727,6734,6735,6736,6737,6738,6739,6740,6741,6746,6747,6790,6791,6807,6928,6929,6930,7485,7714,7731,7733,7736,7737,7744,7941,7943,8125,8137,8143,8150,8152,8931,9356,9501,10367,11038,11103,11106,11116,11118,11187,11287,12019,12026,12196,12794,12959,14371,14624,14731,14961,14962,14963,14964,15124,15125,15174,16256,16458,29049,32631,243815,252080,254089,255894,255940,256675,257595,259863,265730,271005,255704}}
 data.Item[8827]={["name"]="Elixir of Water Walking"}
 data.Item[8831]={["name"]="Purple Lotus",["npcDrops"]={12258}}
 data.Item[8836]={["name"]="Arthas' Tears"}
@@ -21048,17 +21056,17 @@ data.Item[8845]={["name"]="Ghost Mushroom",["npcDrops"]={1812,1813,2644,2645,264
 data.Item[8846]={["name"]="Gromsblood",["npcDrops"]={12258},["vendors"]={16015}}
 data.Item[8923]={["name"]="Essence of Agony",["vendors"]={1325,1326,1457,2622,3090,3135,3334,3490,3542,3551,3561,3969,4585,5169,6779,15175,255897,260560}}
 data.Item[8924]={["name"]="Dust of Deterioration",["vendors"]={1325,1326,1457,2622,3090,3135,3334,3490,3542,3551,3561,3969,4585,5169,6779,15175,255897,260560}}
-data.Item[8925]={["name"]="Crystal Vial",["vendors"]={844,958,983,989,1148,1257,1286,1313,1325,1326,1453,1457,2225,2380,2480,2481,2622,2810,2812,2821,2848,3010,3014,3090,3135,3334,3348,3367,3405,3490,3542,3548,3551,3561,3779,3954,3955,3956,3969,4216,4226,4229,4561,4585,4610,4615,4775,4897,4899,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,10364,11188,11189,12022,12028,12245,12941,12957,12958,14847,15175,15179,2805,252020,253004,255897,257005,257019,260559,260560}}
+data.Item[8925]={["name"]="Crystal Vial",["vendors"]={844,958,983,989,1148,1257,1286,1313,1325,1326,1453,1457,2225,2380,2480,2481,2622,2810,2812,2821,2848,3010,3014,3090,3135,3334,3348,3367,3405,3490,3542,3548,3551,3561,3779,3954,3955,3956,3969,4216,4226,4229,4561,4585,4610,4615,4775,4897,4899,5135,5138,5139,5163,5169,5178,5503,5594,5817,6301,6779,7947,8145,8157,8158,8177,8178,8305,8363,8934,10364,11188,11189,12022,12028,12245,12941,12957,12958,14847,15175,15179,2805,252020,253004,255897,257005,257019,260559,260560,255701}}
 data.Item[8926]={["name"]="Instant Poison IV",["vendors"]={5139,10364}}
 data.Item[8927]={["name"]="Instant Poison V",["vendors"]={5139,10364}}
 data.Item[8928]={["name"]="Instant Poison VI",["vendors"]={5139,10364}}
-data.Item[8932]={["name"]="Alterac Swiss",["npcDrops"]={466,1559,1784,1785,1787,1788,1789,1793,1794,1795,1796,1801,1802,1804,1826,1827,1831,1832,1833,1834,1835,1836,1837,1838,1839,1840,1841,1842,1843,1844,1845,1846,1848,1883,1884,1885,2852,3662,3691,3692,3693,3694,3695,4140,4472,4474,4475,4476,4493,4494,4851,4979,5262,5263,5988,5991,6129,6135,6137,6138,6187,6189,6196,6198,6199,6200,6201,6202,6350,6510,6511,6516,6519,6520,6521,6555,6559,7025,7026,7027,7028,7033,7034,7035,7040,7041,7042,7043,7055,7068,7069,7070,7071,7072,7075,7105,7154,7438,7439,7440,7441,7442,7443,7447,7450,7457,7523,7524,7666,7851,7885,7886,8299,8477,8524,8526,8528,8529,8530,8532,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8550,8551,8553,8555,8556,8558,8560,8561,8562,8598,8916,8921,8956,9045,9096,9097,9098,9118,9166,9176,9197,9199,9200,9216,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9268,9269,9318,9398,9416,9447,9448,9449,9450,9451,9452,9583,9678,9692,9693,9696,9716,9717,9817,9818,9819,10083,10317,10381,10382,10384,10385,10387,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10418,10419,10420,10421,10422,10423,10424,10425,10426,10463,10464,10504,10505,10601,10602,10605,10608,10681,10717,10827,10828,10979,11032,11043,11142,11261,11290,11291,11441,11448,11450,11451,11452,11454,11457,11458,11462,11473,11476,11477,11483,11611,11613,11721,11735,11736,11738,11739,11741,11804,11880,11881,11898,11949,12128,12250,12337,12339,13022,13036,13136,13138,13149,13150,13296,13300,13320,13396,13437,13617,13797,14187,14188,14370,15201,15206,15208,15215,15220,15320,15620},["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32631,251955,252080,265730}}
+data.Item[8932]={["name"]="Alterac Swiss",["vendors"]={295,465,483,1237,2352,2364,3298,3546,4255,4782,4891,4894,4981,5620,6746,6790,6930,9501,10367,11106,11116,32631,251955,252080,265730,255703}}
 data.Item[8948]={["name"]="Dried King Bolete",["npcDrops"]={1783,1784,1785,1787,1788,1789,1791,1793,1794,1795,1796,1800,1801,1802,1804,1805,1812,1813,1826,1831,1832,1833,1834,1835,1836,1845,1847,1850,1851,1852,1884,2852,4472,4474,4475,4476,4493,4494,6011,6129,6130,6135,6137,6138,6187,6188,6189,6196,6199,6200,6201,6202,6518,6519,6527,7025,7026,7027,7028,7029,7033,7034,7035,7040,7041,7042,7043,7045,7046,7055,7100,7101,7104,7138,7139,7149,7370,7438,7439,7440,7441,7447,7450,7457,7461,7463,7523,7524,7664,7728,7734,7735,7885,7886,8523,8524,8525,8526,8527,8528,8529,8530,8531,8532,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8550,8553,8555,8556,8558,8560,8562,8716,8717,9045,9096,9097,9098,9197,9199,9216,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9268,9269,9416,9447,9448,9449,9451,9452,9516,9518,9520,9583,9601,9692,9693,9696,9701,9716,9717,9817,9818,9819,9860,9861,9862,10083,10201,10263,10317,10381,10382,10384,10385,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10463,10464,10478,10479,10480,10481,10485,10486,10487,10488,10489,10491,10495,10497,10498,10499,10500,10502,10503,10507,10508,10580,10602,10605,10608,10717,10801,10816,10826,10827,10901,10940,10943,10946,10996,11290,11291,11444,11448,11450,11451,11452,11453,11454,11455,11456,11457,11458,11459,11461,11462,11464,11465,11469,11470,11471,11472,11473,11475,11476,11477,11490,11492,11598,11622,11873,11878,12128,12250,12262,12263,12377,12378,12379,12380,12396,13021,13022,13145,13146,13147,13154,13155,13180,13196,13197,13285,14303,14327,14349,14354,14370,14518,14519,14520,14521,14564,14684,14690,14695,14825,14861,15111},["vendors"]={2803,3138,3329,3544,3547,4554,4571,5688,5886,6739,6741,8150,8152,10367,11038,12384,12794,14961,14962,14963,14964,15124,15125,254089,255940}}
 data.Item[8949]={["name"]="Elixir of Agility"}
 data.Item[8950]={["name"]="Homemade Cherry Pie",["npcDrops"]={1784,1785,1787,1789,1791,1793,1794,1795,1796,1802,1804,1816,1826,1831,1832,1834,1836,1842,1845,1884,2852,3662,3691,3692,3693,3694,3695,4140,4472,4474,4475,4493,4494,5427,5481,5991,6129,6130,6187,6198,6199,6200,6201,6202,6507,6514,6527,7025,7026,7027,7028,7033,7034,7035,7036,7037,7038,7040,7041,7042,7043,7044,7055,7438,7439,7440,7441,7442,7447,7523,7524,7855,7885,7886,8526,8528,8529,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8550,8551,8553,8555,8556,8558,8560,8562,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8913,8920,8978,9096,9097,9098,9118,9119,9163,9167,9197,9199,9216,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9268,9269,9416,9437,9438,9439,9441,9442,9443,9445,9447,9449,9451,9476,9541,9545,9547,9554,9583,9680,9683,9693,9696,9701,9716,9717,9817,9818,9819,9956,10043,10083,10317,10381,10382,10384,10390,10391,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10463,10464,10469,10470,10471,10472,10476,10477,10580,10601,10602,10608,10681,10817,10827,10979,11142,11257,11284,11290,11291,11448,11450,11455,11457,11458,11473,11476,11477,11480,11483,11582,11887,12047,12050,12127,12250,13078,13080,13086,13087,13096,13098,13143,13153,13196,13236,13257,13297,13298,13317,13318,13319,13324,13325,13326,13331,13333,13335,13397,13422,13424,13426,13438,13446,13447,13524,13525,13526,13527,13546,13547,13548,13549,13550,13551,13552,13553,13554,13556,13557,13576,13577,13598,13776,13798,14185,14186,14303,14370,14883},["vendors"]={233,1237,1247,1670,2352,2364,2832,3003,3086,3291,3480,3518,3546,3689,3708,3883,3884,3937,3948,3959,4190,4255,4266,4891,4894,5109,5620,6272,6734,6736,6737,6738,6740,6747,7485,7737,7744,7941,8143,8307,9099,10367,11103,11287,12794,16256,16458,243815,251955,252080,265730,267001}}
 data.Item[8951]={["name"]="Elixir of Greater Defense"}
 data.Item[8952]={["name"]="Roasted Quail",["npcDrops"]={193,603,868,1045,1046,1047,1048,1049,1050,1559,1783,1784,1785,1787,1789,1791,1794,1795,1802,1804,1826,1831,1832,1833,1834,1835,1836,1837,1845,1884,2852,3662,3691,3692,3693,3694,3695,4474,4475,4493,4494,5317,5319,5320,5481,5977,5978,5981,5988,5991,6004,6005,6006,6007,6008,6009,6129,6130,6131,6136,6138,6187,6189,6195,6196,6198,6199,6200,6201,6202,6350,6511,6516,6518,6520,6521,6652,7025,7026,7027,7028,7029,7033,7034,7035,7040,7041,7042,7043,7044,7045,7055,7100,7107,7108,7110,7111,7112,7114,7115,7118,7120,7369,7371,7372,7379,7428,7429,7435,7436,7437,7438,7439,7440,7441,7442,7447,7450,7451,7452,7453,7454,7457,7458,7459,7460,7523,7524,7665,7667,7668,7669,7670,7671,7885,7886,8095,8297,8298,8304,8526,8528,8529,8532,8539,8542,8544,8545,8546,8548,8550,8551,8553,8556,8558,8560,8561,8562,8912,8914,8915,8921,8924,8977,8979,8980,9043,9044,9045,9046,9096,9097,9098,9118,9176,9197,9198,9199,9200,9201,9216,9239,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9267,9268,9269,9416,9447,9448,9449,9450,9452,9454,9517,9520,9522,9583,9602,9604,9605,9677,9681,9683,9692,9693,9696,9701,9716,9717,9776,9777,9778,9779,9817,9818,9819,9877,10078,10083,10196,10197,10198,10258,10316,10317,10318,10319,10366,10371,10372,10381,10382,10385,10390,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10447,10463,10464,10601,10602,10605,10608,10648,10680,10681,10683,10717,10742,10762,10814,10821,10822,10823,10828,10919,10943,10979,10983,10984,10986,10987,10991,11196,11290,11291,11338,11339,11340,11346,11350,11351,11352,11353,11355,11356,11383,11387,11388,11391,11440,11441,11442,11443,11444,11445,11448,11450,11452,11455,11457,11458,11459,11473,11476,11477,11480,11483,11600,11602,11661,11662,11663,11664,11675,11678,11679,11830,11831,11837,11838,11839,11840,11880,11881,11882,11883,11947,12051,12052,12053,12119,12129,12156,12157,12158,12159,12248,12250,12261,12457,12459,12460,12461,12463,12464,12465,12467,12468,12474,12475,12476,12477,12478,12479,13022,13079,13081,13088,13089,13097,13099,13137,13140,13144,13152,13176,13179,13181,13218,13276,13284,13316,13328,13329,13330,13332,13334,13337,13357,13359,13377,13397,13421,13425,13428,13440,13441,13448,13449,13528,13529,13530,13531,13534,13535,13536,13537,13538,13539,13540,13541,13542,13543,13544,13545,13597,13956,13957,13958,13959,13996,14285,14303,14340,14351,14370,14479,14750,14882,15201,15202,15213,15389,15541,15542,15591},["vendors"]={982,1464,2365,2388,2814,3025,3089,3312,3368,3411,3489,3621,3705,3881,3882,3933,3935,3960,4084,4169,4255,4782,4875,4879,4891,4894,4954,4963,5111,5124,5611,5620,5870,6928,6929,6930,7485,7731,7733,7736,7941,8125,9356,10367,11118,11187,12196,12794,12959,14624,14961,14962,14963,14964,15124,15125,15174,254089,255894,255940,259863}}
-data.Item[8953]={["name"]="Deep Fried Plantains",["npcDrops"]={743,1559,1784,1787,1789,1791,1793,1794,1795,1796,1801,1802,1804,1826,1827,1831,1832,1833,1834,1835,1883,1884,2852,3662,3691,3692,3693,3694,3695,4140,4475,4493,4494,4979,5262,5427,5481,6129,6135,6136,6137,6188,6189,6195,6196,6198,6199,6201,6202,6516,6519,6647,7025,7026,7027,7028,7033,7034,7035,7040,7041,7042,7043,7045,7055,7100,7156,7157,7158,7438,7439,7440,7441,7442,7444,7447,7523,7524,7885,7886,7999,8095,8525,8526,8528,8529,8532,8539,8540,8541,8542,8543,8544,8545,8546,8548,8550,8551,8555,8558,8560,8562,8563,8564,8565,8921,8977,9096,9097,9098,9119,9166,9197,9199,9201,9216,9240,9241,9257,9258,9259,9260,9261,9262,9263,9264,9265,9266,9268,9269,9416,9447,9449,9450,9451,9452,9462,9464,9583,9683,9693,9696,9701,9817,9818,9819,10083,10199,10317,10381,10382,10385,10390,10391,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10463,10464,10605,10608,10681,10717,10738,10824,10827,10916,10943,10979,11142,11290,11291,11441,11448,11450,11451,11452,11454,11455,11457,11458,11473,11476,11477,11480,11483,11516,11552,11553,11603,11604,11605,11677,12048,12128,12178,12179,12199,12250,12322,13022,13139,13299,13327,13336,13358,13419,13427,13439,13442,13443,14303,14342,14370,8894,8895,9041},["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14961,14962,14963,14964,15124,15125,29547,252080,259863,265730,268663}}
+data.Item[8953]={["name"]="Deep Fried Plantains",["vendors"]={734,894,1671,3017,3342,3934,3961,4191,4195,4255,4891,5814,6735,7714,7736,7978,12794,14961,14962,14963,14964,15124,15125,29547,252080,259863,265730,268663,255703}}
 data.Item[8956]={["name"]="Oil of Immolation",["npcDrops"]={6510,7108,7856,8598,11659,11738}}
 data.Item[8957]={["name"]="Spinefin Halibut",["npcDrops"]={379,1787,1794,1800,1801,1827,1835,1884,3662,3691,3692,3693,3694,3695,4493,10717},["vendors"]={1678,1684,2834,2842,3086,3178,3497,3540,4200,4221,4255,4305,4307,5814,6727,6738,6791,6807,7943,8137,8931,10367,11187,12962,14731}}
 data.Item[8959]={["name"]="Raw Spinefin Halibut",["npcDrops"]={950,4364,4366,4368,4370,4371,4374,6135,6136,6137,6138,6140,6143,6144,6195,6347,6348,6349,6350,6351,6352,6369,6370,6371,6372,6649,7885,7886,8408,8409,12125,13896}}
@@ -21121,7 +21129,7 @@ data.Item[9264]={["name"]="Elixir of Shadow Power"}
 data.Item[9265]={["name"]="Cuergo's Hidden Treasure",["questRewards"]={2882}}
 data.Item[9266]={["name"]="Woodpaw Battle Plans"}
 data.Item[9275]={["name"]="Cuergo's Key",["npcDrops"]={7899,7901,7902}}
-data.Item[9276]={["name"]="Pirate's Footlocker",["npcDrops"]={7855,7856,7857,7858}}
+data.Item[9276]={["name"]="Pirate's Footlocker",["npcDrops"]={7855,7856,7857,7858,8203}}
 data.Item[9277]={["name"]="Techbot's Memory Core",["npcDrops"]={6231}}
 data.Item[9278]={["name"]="Essential Artificial"}
 data.Item[9279]={["name"]="White Punch Card",["npcDrops"]={6208,6209,6210,6213,6221}}
@@ -21144,7 +21152,7 @@ data.Item[9295]={["name"]="Recipe: Invisibility Potion",["npcDrops"]={193,670,67
 data.Item[9296]={["name"]="Recipe: Gift of Arthas",["npcDrops"]={1783,1791}}
 data.Item[9297]={["name"]="Recipe: Elixir of Dream Vision",["npcDrops"]={1489,1491,1783,1789,1791,2505,2643,2647,2655,2720,2852,2926,4465,4474,5224,5244,5259,5270,5474,5647,5648,5649,5650,5839,5853,5858,5862,6127,6131,6193,6194,6199,6202,6350,6370,6372,6505,6509,6514,7100,7105,7126,7154,7246,7269,7440,7442,7855,8095,8120,8318,8319,8525,8761,8892,8893,8899,8909,8910,8912,8913,8921,8961,9097,9163,9447,9690,10382,11783,12206,12207,12219,13022,13323}}
 data.Item[9298]={["name"]="Recipe: Elixir of Giants",["npcDrops"]={193,672,679,680,709,710,744,747,750,752,766,784,950,1088,1491,1492,1550,1557,1561,1562,1563,1564,1783,1784,1785,1787,1789,1791,1793,1794,1795,1796,1806,1809,1812,1815,1816,1817,1821,1822,1824,1827,1831,1833,1834,1883,1884,1907,2505,2521,2522,2548,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2651,2652,2655,2656,2659,2680,2681,2686,2694,2717,2719,2720,2725,2726,2736,2757,2759,2791,2852,2923,2924,2925,2926,2927,2929,3094,4323,4328,4465,4466,4467,4468,4474,4475,4476,4505,4506,4853,4855,4857,4860,5224,5225,5226,5228,5229,5232,5234,5235,5238,5240,5243,5247,5251,5254,5255,5256,5259,5260,5261,5262,5263,5267,5268,5269,5270,5271,5273,5274,5277,5278,5280,5283,5286,5287,5291,5292,5293,5295,5296,5299,5300,5304,5305,5331,5332,5333,5335,5336,5337,5361,5363,5364,5366,5419,5420,5421,5423,5424,5425,5426,5427,5428,5429,5431,5432,5450,5452,5453,5455,5456,5458,5459,5461,5462,5465,5469,5471,5472,5473,5474,5475,5481,5485,5490,5615,5616,5617,5618,5645,5646,5647,5648,5649,5650,5708,5833,5840,5843,5844,5846,5850,5852,5854,5855,5856,5857,5858,5860,5861,5862,5974,5976,5977,5982,5983,5984,5988,5990,5992,5993,5996,5997,5998,5999,6004,6005,6006,6009,6011,6116,6117,6127,6130,6131,6135,6136,6137,6138,6184,6185,6187,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6348,6351,6371,6375,6377,6378,6498,6505,6506,6507,6508,6509,6510,6511,6513,6514,6516,6518,6519,6520,6521,6527,6551,6553,6556,6557,6559,7011,7012,7023,7030,7033,7034,7035,7037,7038,7040,7041,7044,7045,7047,7055,7078,7086,7092,7093,7097,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7136,7139,7149,7153,7154,7155,7156,7157,7158,7246,7247,7268,7269,7272,7274,7276,7286,7290,7320,7321,7376,7396,7435,7440,7441,7442,7443,7447,7448,7450,7451,7457,7458,7523,7584,7606,7671,7725,7726,7789,7795,7796,7803,7809,7855,7856,7857,7858,7864,7886,7899,7996,8075,8095,8120,8196,8198,8311,8318,8319,8336,8384,8419,8438,8442,8497,8504,8519,8520,8523,8525,8530,8534,8540,8566,8596,8597,8600,8601,8603,8636,8637,8675,8759,8762,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8917,8920,8921,8922,8926,8932,8956,8957,8958,8959,8960,8961,9026,9043,9044,9045,9097,9098,9162,9163,9164,9165,9166,9167,9198,9199,9200,9201,9239,9240,9257,9258,9267,9318,9416,9439,9445,9447,9450,9451,9452,9464,9545,9547,9554,9690,9691,9697,9878,9879,10040,10043,10221,10375,10382,10384,10390,10409,10605,10608,10717,10802,10816,10981,10987,10990,11290,11440,11442,11443,11462,11464,11516,11603,11675,11687,11735,11738,11740,11744,11782,11783,11784,11786,11787,11789,11790,11791,11792,11793,11794,12046,12047,12052,12178,12206,12207,12217,12218,12219,12220,12221,12222,12223,12224,12418,13022,13136,13141,13142,13196,13323,13599,13696,13718,13738,13739,13742,14123,14638,14639,15333}}
-data.Item[9299]={["name"]="Thermaplugg's Safe Combination",["npcDrops"]={7800,218969,218971,218973,218975}}
+data.Item[9299]={["name"]="Thermaplugg's Safe Combination",["npcDrops"]={7800}}
 data.Item[9300]={["name"]="Recipe: Elixir of Demonslaying",["vendors"]={8177,8178}}
 data.Item[9301]={["name"]="Recipe: Elixir of Shadow Power",["vendors"]={1313,4610}}
 data.Item[9302]={["name"]="Recipe: Ghost Dye",["vendors"]={8157,8158}}
@@ -21382,7 +21390,7 @@ data.Item[9581]={["name"]="Verdant Note"}
 data.Item[9587]={["name"]="Thawpelt Sack",["questRewards"]={2439,2440}}
 data.Item[9588]={["name"]="Nogg's Gold Ring",["questRewards"]={2950}}
 data.Item[9589]={["name"]="Encrusted Minerals",["npcDrops"]={5276,5278,5357,5358,7997,14604,14640}}
-data.Item[9590]={["name"]="Splintered Log",["npcDrops"]={7584,261689}}
+data.Item[9590]={["name"]="Splintered Log",["npcDrops"]={7584}}
 data.Item[9591]={["name"]="Resilient Sinew",["npcDrops"]={2927,2928,2929,5300,5304,5305,5306,5347,7808}}
 data.Item[9592]={["name"]="Metallic Fragments",["npcDrops"]={2927,2928,2929,5300,5304,5305,5306,5347,5357,5358,7584,7808,14604,14640,222789,261689}}
 data.Item[9593]={["name"]="Treant Muisek",["npcDrops"]={7584},["relatedQuests"]={3126}}
@@ -21478,7 +21486,7 @@ data.Item[9741]={["name"]="Gem of Serpentis",["npcDrops"]={3673}}
 data.Item[9742]={["name"]="Simple Cord",["npcDrops"]={1260,259388,260157,260428,267006}}
 data.Item[9743]={["name"]="Simple Shoes",["npcDrops"]={6123,260157,260430,271080}}
 data.Item[9744]={["name"]="Simple Bands",["npcDrops"]={250283}}
-data.Item[9745]={["name"]="Simple Cape",["npcDrops"]={256492,267006}}
+data.Item[9745]={["name"]="Simple Cape",["npcDrops"]={99,1132,1137,1193,250282,250283,256492,259394,259398,259433,259434,260157,260428,260430,260431,260432,267006,271587,275437,276089,276180,276189}}
 data.Item[9746]={["name"]="Simple Gloves",["npcDrops"]={6123,260428,267006,271080,275437}}
 data.Item[9747]={["name"]="Simple Britches",["npcDrops"]={2172,259385,259388}}
 data.Item[9748]={["name"]="Simple Robe",["npcDrops"]={2172}}
@@ -21488,7 +21496,7 @@ data.Item[9751]={["name"]="Gypsy Sandals",["npcDrops"]={248278,267006}}
 data.Item[9752]={["name"]="Gypsy Bands",["npcDrops"]={6123,250283,259385,260428}}
 data.Item[9753]={["name"]="Gypsy Buckler",["npcDrops"]={260157,260430,267006,276020}}
 data.Item[9754]={["name"]="Gypsy Cloak",["npcDrops"]={1533,250282,260157,267006}}
-data.Item[9755]={["name"]="Gypsy Gloves",["npcDrops"]={99,1869,260428,260430,267006}}
+data.Item[9755]={["name"]="Gypsy Gloves",["npcDrops"]={550,1065,1545,1665,1869,2065,6123,250282,250283,250625,250654,259385,259388,259433,259434,260157,260428,260430,260431,260432,263389,263390,263396,263397,263438,263466,263470,267006,275437,276089}}
 data.Item[9756]={["name"]="Gypsy Trousers",["npcDrops"]={2172,6123}}
 data.Item[9757]={["name"]="Gypsy Tunic",["npcDrops"]={2172}}
 data.Item[9758]={["name"]="Cadet Belt",["npcDrops"]={330,1662,1981,259385,260157,260428}}
@@ -22083,7 +22091,7 @@ data.Item[10444]={["name"]="Standard Issue Flare Gun",["npcDrops"]={8517},["ques
 data.Item[10445]={["name"]="Drawing Kit"}
 data.Item[10446]={["name"]="Heart of Obsidion",["npcDrops"]={8400}}
 data.Item[10447]={["name"]="Head of Lathoric the Black",["npcDrops"]={8391}}
-data.Item[10450]={["name"]="Undamaged Hippogryph Feather",["npcDrops"]={6375,6377,6378,6379,6380}}
+data.Item[10450]={["name"]="Undamaged Hippogryph Feather",["npcDrops"]={6375,6377,6378,6379,6380,249491,249974,263935}}
 data.Item[10454]={["name"]="Essence of Eranikus",["npcDrops"]={5709},["startQuest"]=3373}
 data.Item[10455]={["name"]="Chained Essence of Eranikus",["questRewards"]={3373}}
 data.Item[10456]={["name"]="A Bulging Coin Purse",["questRewards"]={116}}
@@ -22534,7 +22542,7 @@ data.Item[11265]={["name"]="Cragwood Maul",["questRewards"]={1383}}
 data.Item[11266]={["name"]="Fractured Elemental Shard",["npcDrops"]={7032,7039,8981,228973,229549}}
 data.Item[11267]={["name"]="Elemental Shard Sample"}
 data.Item[11268]={["name"]="Head of Argelmach",["npcDrops"]={8983}}
-data.Item[11269]={["name"]="Intact Elemental Core",["npcDrops"]={8905,8906,8907,8908}}
+data.Item[11269]={["name"]="Intact Elemental Core",["npcDrops"]={8905,8906,8907,8908,278644}}
 data.Item[11270]={["name"]="Nixx's Signed Pledge"}
 data.Item[11282]={["name"]="Oglethorpe's Signed Pledge"}
 data.Item[11283]={["name"]="Overspark's Signed Pledge"}
@@ -23027,7 +23035,7 @@ data.Item[12163]={["name"]="Plans: Moonsteel Broadsword",["vendors"]={2482}}
 data.Item[12164]={["name"]="Plans: Massive Iron Axe",["vendors"]={1146,2483}}
 data.Item[12182]={["name"]="Monster - Staff of Jordan"}
 data.Item[12183]={["name"]="Monster - Mace, Thrall's Hammer"}
-data.Item[12184]={["name"]="Raptor Flesh",["npcDrops"]={685,686,687,730,854,855,856,1140,2559,2560,2561,4351,4352,4355,4356,4357,6505,6506,6507,6508,6581,9683,9684,14232}}
+data.Item[12184]={["name"]="Raptor Flesh",["npcDrops"]={685,686,687,730,854,855,856,1140,2559,2560,2561,4351,4352,4355,4356,4357,6505,6506,6507,6508,6581,9683,9684,14232,253214,261786,261898,261934}}
 data.Item[12185]={["name"]="Bloodsail Admiral's Hat",["questRewards"]={4621}}
 data.Item[12190]={["name"]="Dreamless Sleep Potion"}
 data.Item[12191]={["name"]="Silver Dawning's Lockbox"}
@@ -23036,7 +23044,7 @@ data.Item[12202]={["name"]="Tiger Meat",["npcDrops"]={681,682,698,728,729,731,77
 data.Item[12203]={["name"]="Red Wolf Meat",["npcDrops"]={1817,2680,2681,2727,2728,2729,2730,2753,2923,2924,2925,2926,4304,4548,4660,4662,4688,4689,4690,4950,5286,5287,5288,5356,5425,5426,5427,5984,5985,7055,8208,8211,8300,8596,8597,8598,8921,8922,8959,8960,8961,9042,9416,9690,9694,9696,9697,10077,10220,10221,10268,10981,11885,12121,12122,12418,13618,14228,14282,14339}}
 data.Item[12204]={["name"]="Heavy Kodo Meat",["npcDrops"]={4700,4701,4702}}
 data.Item[12205]={["name"]="White Spider Meat",["npcDrops"]={769,858,1821,1822,1824,2686,2707,4376,4377,4378,4379,4380,4411,4412,4413,4414,4415,5856,5857,5858,8277,8762,8933,9032,10374,10375,10376,10596,11738,11739,14472}}
-data.Item[12206]={["name"]="Tender Crab Meat",["npcDrops"]={922,1088,2544}}
+data.Item[12206]={["name"]="Tender Crab Meat",["npcDrops"]={922,1088,2544,255901,256807,260235}}
 data.Item[12207]={["name"]="Giant Egg",["npcDrops"]={1809,2927,2928,2929,2931,5428,5429,5430,5982,5983,7097,7098,7099,7376,7450,7451,7452,7453,7454,7455,7456,7808,8207,8210,8299,14283,14343,272389}}
 data.Item[12208]={["name"]="Tender Wolf Meat",["npcDrops"]={1817,2680,2681,2730,2753,2923,2924,2925,2926,5286,5287,5288,5356,5425,5426,5427,5984,5985,7055,8208,8211,8300,8596,8597,8598,8921,8922,8959,8960,8961,9042,9416,9690,9694,9696,9697,10077,10220,10221,10268,10981,11885,12121,12122,12418,13618,14282,14339}}
 data.Item[12209]={["name"]="Lean Wolf Steak"}
@@ -23319,7 +23327,7 @@ data.Item[12652]={["name"]="Bijou's Reconnaissance Report"}
 data.Item[12653]={["name"]="Riphook",["npcDrops"]={9236}}
 data.Item[12654]={["name"]="Doomshot",["npcDrops"]={9236}}
 data.Item[12655]={["name"]="Enchanted Thorium Bar"}
-data.Item[12662]={["name"]="Demonic Rune",["npcDrops"]={6011,6200,6201,6202,6652,7105,7106,7107,7108,7109,7110,7111,7135,7136,7137,7461,7463,7664,7735,8716,8717,9454,9516,9518,9860,9861,9862,9877,10078,10201,10263,10648,10813,11451,11452,11453,11454,11455,11456,11457,12396,13276,14340,14502,14506,15111}}
+data.Item[12662]={["name"]="Demonic Rune",["npcDrops"]={6011,6200,6201,6202,6652,7105,7106,7107,7108,7109,7110,7111,7135,7136,7137,7461,7463,7664,7735,8716,8717,9454,9516,9518,9860,9861,9862,9877,10078,10201,10263,10648,10813,11451,11452,11453,11454,11455,11456,11457,12396,13276,14340,14502,14506,15111,236496,236867,236874,236876,249229,249230,249236,249238,252457,263394}}
 data.Item[12663]={["name"]="Glyphed Oaken Branch"}
 data.Item[12682]={["name"]="Plans: Thorium Armor",["npcDrops"]={193,1045,1046,1493,1783,1784,1787,1789,1791,1793,1794,1795,1796,1800,1801,1802,1804,1805,1806,1812,1815,1816,1821,1822,1824,1827,1831,1834,1835,1883,1884,2505,2639,2640,2643,2644,2645,2646,2647,2648,2655,2656,2681,2757,2852,2926,2929,3094,4468,4472,4474,4475,4493,4494,4857,5224,5225,5226,5228,5239,5256,5259,5262,5263,5270,5271,5273,5277,5280,5283,5306,5366,5424,5431,5457,5458,5462,5472,5473,5474,5475,5481,5708,5843,5844,5854,5855,5858,5860,5861,5862,5977,5978,5981,5982,5983,5988,5990,5991,5992,5993,6004,6005,6006,6007,6008,6010,6011,6116,6117,6129,6130,6131,6135,6136,6137,6138,6146,6188,6194,6195,6196,6198,6199,6200,6201,6202,6350,6370,6375,6378,6498,6499,6500,6501,6506,6508,6509,6510,6511,6512,6514,6516,6518,6519,6520,6521,6527,6552,6553,6554,6555,6556,6557,6559,6560,7025,7026,7027,7028,7032,7033,7034,7035,7036,7037,7038,7040,7041,7042,7043,7045,7047,7048,7086,7092,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7135,7136,7138,7139,7153,7155,7156,7157,7158,7246,7274,7369,7371,7372,7376,7379,7428,7432,7433,7435,7436,7437,7438,7439,7440,7441,7442,7443,7444,7445,7447,7448,7450,7452,7453,7454,7457,7458,7459,7460,7461,7463,7523,7524,7669,7728,7795,7808,7847,7864,7885,7886,7995,8095,8120,8311,8318,8319,8384,8438,8519,8520,8522,8523,8524,8525,8526,8527,8528,8529,8530,8531,8532,8534,8538,8539,8540,8541,8542,8543,8544,8546,8548,8555,8556,8557,8558,8564,8566,8596,8597,8598,8600,8601,8603,8607,8636,8675,8761,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8916,8917,8920,8921,8922,8957,8960,8961,9026,9043,9044,9045,9096,9097,9098,9162,9163,9164,9165,9166,9167,9176,9197,9198,9199,9200,9201,9216,9239,9240,9241,9257,9258,9259,9260,9261,9262,9266,9267,9268,9269,9318,9416,9438,9441,9443,9445,9447,9448,9449,9450,9451,9452,9464,9516,9541,9545,9554,9583,9677,9683,9691,9692,9693,9694,9695,9696,9701,9716,9817,9818,9819,9862,9878,9879,10078,10083,10177,10221,10258,10317,10318,10319,10366,10372,10374,10375,10381,10382,10384,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10418,10419,10420,10421,10422,10423,10424,10425,10426,10442,10447,10463,10464,10469,10470,10471,10476,10477,10478,10480,10485,10486,10487,10488,10489,10491,10495,10498,10499,10500,10580,10605,10608,10678,10681,10717,10738,10742,10802,10981,10986,10987,10991,11032,11043,11257,11290,11291,11350,11351,11353,11355,11357,11361,11365,11368,11371,11372,11440,11441,11442,11443,11444,11445,11448,11450,11451,11454,11455,11456,11457,11462,11471,11472,11473,11475,11476,11480,11483,11551,11582,11598,11600,11603,11675,11678,11721,11722,11723,11724,11725,11727,11728,11729,11730,11733,11735,11736,11737,11738,11739,11740,11741,11744,11746,11783,11789,11794,11830,11831,11840,11880,11881,11882,11883,11887,12047,12048,12050,12052,12053,12127,12129,12178,12179,12206,12218,12220,12221,12223,12250,12378,12379,12380,12418,13021,13022,13036,13136,13147,13160,13196,13276,13285,13316,13323,13359,13529,13576,13696,13996,14282,14460,14532,14821,14825,14880,15043,15201,15209,15212,15262,15307,15333}}
 data.Item[12683]={["name"]="Plans: Thorium Belt",["npcDrops"]={193,1783,1784,1785,1787,1788,1789,1791,1793,1794,1795,1796,1800,1802,1804,1805,1812,1815,1821,1824,1827,1832,1833,1834,1835,1841,1883,1884,2505,2642,2643,2644,2645,2646,2647,2648,2655,2656,2681,2694,2852,2925,4465,4466,4468,4472,4474,4475,4493,4494,5224,5225,5226,5235,5239,5241,5244,5256,5259,5261,5263,5267,5269,5270,5271,5277,5280,5299,5305,5362,5363,5364,5424,5455,5462,5465,5471,5472,5473,5474,5475,5481,5708,5833,5843,5844,5846,5854,5855,5860,5861,5862,5974,5975,5977,5978,5982,5983,5988,5990,5991,5992,5993,5997,5999,6004,6005,6006,6007,6008,6009,6010,6117,6118,6125,6129,6130,6131,6135,6136,6138,6144,6147,6148,6185,6189,6194,6195,6196,6198,6199,6200,6201,6202,6347,6349,6350,6351,6352,6370,6375,6378,6380,6498,6499,6500,6502,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6553,6554,6556,6557,6560,6585,7025,7026,7027,7028,7029,7031,7032,7033,7034,7035,7036,7037,7038,7039,7040,7041,7043,7044,7045,7047,7048,7049,7055,7092,7093,7098,7099,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7135,7138,7139,7153,7155,7156,7157,7158,7246,7247,7269,7272,7369,7376,7379,7429,7432,7433,7434,7435,7436,7437,7438,7440,7441,7442,7443,7445,7447,7449,7450,7451,7452,7453,7454,7457,7458,7459,7460,7461,7463,7523,7524,7669,7795,7885,7886,7977,7995,8095,8120,8196,8198,8318,8319,8384,8419,8497,8504,8519,8522,8523,8524,8525,8527,8528,8529,8530,8532,8534,8539,8540,8541,8542,8543,8545,8546,8550,8555,8556,8558,8562,8563,8564,8565,8578,8596,8598,8600,8601,8602,8603,8605,8675,8761,8762,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8916,8920,8921,8922,8925,8956,8957,8958,8959,8960,8961,9026,9043,9044,9045,9096,9097,9098,9163,9165,9166,9167,9197,9198,9199,9200,9201,9216,9239,9240,9241,9257,9258,9259,9260,9261,9262,9265,9266,9267,9268,9318,9416,9439,9441,9445,9447,9448,9449,9450,9451,9452,9462,9464,9516,9522,9541,9545,9583,9622,9677,9681,9690,9691,9692,9693,9694,9695,9696,9698,9701,9716,9717,9817,9818,9819,9861,9862,9878,9879,10040,10043,10083,10177,10221,10258,10316,10317,10318,10319,10366,10372,10374,10375,10381,10382,10384,10390,10391,10394,10398,10399,10400,10405,10406,10407,10408,10409,10411,10412,10413,10414,10416,10417,10418,10419,10420,10421,10422,10423,10424,10425,10426,10442,10447,10463,10464,10469,10470,10471,10476,10477,10478,10480,10481,10485,10486,10487,10488,10489,10491,10495,10498,10499,10580,10605,10608,10648,10659,10660,10678,10680,10681,10683,10717,10742,10802,10806,10814,10916,10981,10986,10987,10990,10991,11043,11257,11284,11290,11291,11350,11351,11353,11355,11357,11360,11361,11365,11371,11372,11440,11441,11442,11443,11444,11448,11450,11451,11452,11453,11454,11455,11456,11457,11458,11461,11462,11464,11469,11471,11472,11473,11475,11476,11480,11483,11551,11552,11582,11600,11602,11605,11611,11675,11698,11721,11722,11723,11724,11725,11726,11727,11728,11729,11730,11731,11734,11735,11737,11738,11739,11740,11741,11744,11746,11783,11784,11789,11830,11831,11873,11880,11881,11882,11883,11887,12047,12048,12050,12051,12052,12053,12127,12178,12206,12207,12220,12221,12224,12378,12379,12380,12418,12800,13022,13036,13136,13147,13160,13196,13197,13276,13323,13327,13328,13331,13425,13439,13447,13739,13996,14283,14398,14399,14400,14455,14532,14639,14821,14825,14880,14883,15043,15211,15212,15213,15236,15262,15307,15333,15461,15462}}
@@ -23574,7 +23582,7 @@ data.Item[12985]={["name"]="Ring of Defense"}
 data.Item[12987]={["name"]="Darkweave Breeches"}
 data.Item[12988]={["name"]="Starsight Tunic",["npcDrops"]={4128}}
 data.Item[12989]={["name"]="Gargoyle's Bite",["npcDrops"]={5762}}
-data.Item[12990]={["name"]="Razor's Edge"}
+data.Item[12990]={["name"]="Razor's Edge",["npcDrops"]={217,435,521,568,639,645,909,949,1012,1069,3253,3457,3712,3746,3814,3824,3928,3999,4012,4025,4044,4128,4798,5761,5763,6329,12856}}
 data.Item[12991]={["name"]="Monster - Dagger, Curvey Green Blade"}
 data.Item[12992]={["name"]="Searing Blade",["npcDrops"]={3671}}
 data.Item[12993]={["name"]="Monster - Sword, Green Gold Scimitar"}
@@ -23602,9 +23610,9 @@ data.Item[13014]={["name"]="Axe of Rin'ji"}
 data.Item[13015]={["name"]="Serathil"}
 data.Item[13016]={["name"]="Killmaim"}
 data.Item[13017]={["name"]="Hellslayer Battle Axe"}
-data.Item[13018]={["name"]="Executioner's Cleaver"}
+data.Item[13018]={["name"]="Executioner's Cleaver",["npcDrops"]={5358,8566,9162,11793,12220,12222,255262,255276,255309,255377}}
 data.Item[13019]={["name"]="Harpyclaw Short Bow"}
-data.Item[13020]={["name"]="Skystriker Bow"}
+data.Item[13020]={["name"]="Skystriker Bow",["npcDrops"]={671,759,2258,2453,2598,4458,7337,11561,11777,254560,255772,256952,257926,258687,258797,258799,258897,259046,259267,260353,260968,262397,263196,268321}}
 data.Item[13021]={["name"]="Needle Threader"}
 data.Item[13022]={["name"]="Gryphonwing Long Bow"}
 data.Item[13023]={["name"]="Eaglehorn Long Bow"}
@@ -23619,7 +23627,7 @@ data.Item[13031]={["name"]="Orb of Mistmantle"}
 data.Item[13032]={["name"]="Sword of Corruption"}
 data.Item[13033]={["name"]="Zealot Blade"}
 data.Item[13034]={["name"]="Speedsteel Rapier"}
-data.Item[13035]={["name"]="Serpent Slicer"}
+data.Item[13035]={["name"]="Serpent Slicer",["npcDrops"]={818}}
 data.Item[13036]={["name"]="Assassination Blade"}
 data.Item[13037]={["name"]="Crystalpine Stinger"}
 data.Item[13038]={["name"]="Swiftwind"}
@@ -23638,10 +23646,10 @@ data.Item[13050]={["name"]="Monster - Staff, Ornate Jeweled Staff - Red"}
 data.Item[13051]={["name"]="Witchfury"}
 data.Item[13052]={["name"]="Warmonger"}
 data.Item[13053]={["name"]="Doombringer"}
-data.Item[13054]={["name"]="Grim Reaper"}
+data.Item[13054]={["name"]="Grim Reaper",["npcDrops"]={813,2574,2597,2717,5251,7011,11786,12216,254560,255769,256801,256952,257901,257926,258040,258042,258104,258588,258687,258792,258797,258804,259979,261497,262169,263196}}
 data.Item[13055]={["name"]="Bonechewer"}
 data.Item[13056]={["name"]="Frenzied Striker"}
-data.Item[13057]={["name"]="Bloodpike"}
+data.Item[13057]={["name"]="Bloodpike",["npcDrops"]={1012,1018,1019,1034,1036,1038,1353,2449,3752,3825,4093,4096,4142,4154,4273,5930,6207,6213,10756,246664,247003,247016,255065,255066,255070,260797,260800,260801,260802,260804,269134}}
 data.Item[13058]={["name"]="Khoo's Point"}
 data.Item[13059]={["name"]="Stoneraven"}
 data.Item[13060]={["name"]="The Needler"}
@@ -23667,7 +23675,7 @@ data.Item[13079]={["name"]="Shield of Thorsen"}
 data.Item[13081]={["name"]="Skullance Shield"}
 data.Item[13082]={["name"]="Mountainside Buckler"}
 data.Item[13083]={["name"]="Garrett Family Crest"}
-data.Item[13084]={["name"]="Kaleidoscope Chain"}
+data.Item[13084]={["name"]="Kaleidoscope Chain",["npcDrops"]={697,940,4396,4649,4728,7333,7344,7873,250187,258573,258792,258799,258897,263196}}
 data.Item[13085]={["name"]="Horizon Choker"}
 data.Item[13086]={["name"]="Reins of the Winterspring Frostsaber",["vendors"]={10618}}
 data.Item[13087]={["name"]="River Pride Choker"}
@@ -23718,7 +23726,7 @@ data.Item[13133]={["name"]="Drakesfire Epaulets"}
 data.Item[13134]={["name"]="Belt of the Gladiator"}
 data.Item[13135]={["name"]="Lordly Armguards"}
 data.Item[13136]={["name"]="Lil Timmy's Peashooter"}
-data.Item[13137]={["name"]="Ironweaver"}
+data.Item[13137]={["name"]="Ironweaver",["npcDrops"]={920,942,2248,2407,2587,4714}}
 data.Item[13138]={["name"]="The Silencer"}
 data.Item[13139]={["name"]="Guttbuster"}
 data.Item[13140]={["name"]="Blood Red Key",["npcDrops"]={7114,7118,7120,9862,14523},["startQuest"]=5202}
@@ -24027,7 +24035,7 @@ data.Item[13538]={["name"]="Windshrieker Pauldrons",["npcDrops"]={10436}}
 data.Item[13539]={["name"]="Banshee's Touch",["npcDrops"]={10436}}
 data.Item[13542]={["name"]="Demon Box",["npcDrops"]={11876}}
 data.Item[13544]={["name"]="Spectral Essence",["questRewards"]={5384}}
-data.Item[13545]={["name"]="Shellfish",["npcDrops"]={11562,11563}}
+data.Item[13545]={["name"]="Shellfish"}
 data.Item[13546]={["name"]="Bloodbelly Fish",["npcDrops"]={11317},["questRewards"]={5421},["relatedQuests"]={5386}}
 data.Item[13562]={["name"]="Remains of Trey Lightforge",["questRewards"]={5204}}
 data.Item[13582]={["name"]="Zergling Leash",["questRewards"]={5805,5841,5842,5843,5844,5847}}
@@ -24224,7 +24232,7 @@ data.Item[14002]={["name"]="Darrowshire Strongguard",["questRewards"]={5466}}
 data.Item[14022]={["name"]="Barov Peasant Caller",["questRewards"]={5342}}
 data.Item[14023]={["name"]="Barov Peasant Caller",["questRewards"]={5344}}
 data.Item[14024]={["name"]="Frightalon",["npcDrops"]={10506}}
-data.Item[14025]={["name"]="Mystic's Belt",["npcDrops"]={3384}}
+data.Item[14025]={["name"]="Mystic's Belt",["npcDrops"]={2158,3270,3470,4009,5838,261368,267314,268624}}
 data.Item[14042]={["name"]="Cindercloth Vest"}
 data.Item[14043]={["name"]="Cindercloth Gloves"}
 data.Item[14044]={["name"]="Cindercloth Cloak"}
@@ -24247,11 +24255,11 @@ data.Item[14094]={["name"]="Beaded Wraps",["npcDrops"]={250927,251707,252664,252
 data.Item[14095]={["name"]="Native Bands",["npcDrops"]={2967,2968,3056,5823,250927,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253511,253622,254588,254596,254626,256092,270201,272034,272044,272096,272173,275666,275767,276194,276415}}
 data.Item[14096]={["name"]="Native Vest",["npcDrops"]={261368}}
 data.Item[14097]={["name"]="Native Pants",["npcDrops"]={251676,252764,256092}}
-data.Item[14098]={["name"]="Native Cloak",["npcDrops"]={2973,251622,251676,251707,252664,252665,252763,252765,253622,254588,254596,254626,256092,270201,272096}}
+data.Item[14098]={["name"]="Native Cloak",["npcDrops"]={2967,250927,251622,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253511,253622,254588,254596,254626,256092,256492,257196,258443,259398,268530,270201,272096,275708,276415,276416}}
 data.Item[14099]={["name"]="Native Sash",["npcDrops"]={2968,251676,252664,252666,252762,252764,256092}}
 data.Item[14100]={["name"]="Brightcloth Robe"}
 data.Item[14101]={["name"]="Brightcloth Gloves"}
-data.Item[14102]={["name"]="Native Handwraps",["npcDrops"]={251676,252664,252762,252765,252767,256092}}
+data.Item[14102]={["name"]="Native Handwraps",["npcDrops"]={1993,2174,5787,5824,12138,250936,251676,252664,252665,252762,252763,252764,252767,253622,254626,256092,270201,272034,272044,272046,272096,275708}}
 data.Item[14103]={["name"]="Brightcloth Cloak"}
 data.Item[14104]={["name"]="Brightcloth Pants"}
 data.Item[14105]={["name"]="Monster - Bow, C01/B02 White"}
@@ -24265,7 +24273,7 @@ data.Item[14112]={["name"]="Felcloth Shoulders"}
 data.Item[14113]={["name"]="Aboriginal Sash"}
 data.Item[14114]={["name"]="Aboriginal Footwraps"}
 data.Item[14115]={["name"]="Aboriginal Bands",["npcDrops"]={251676}}
-data.Item[14116]={["name"]="Aboriginal Cape",["npcDrops"]={251676,252764}}
+data.Item[14116]={["name"]="Aboriginal Cape",["npcDrops"]={2001,2030,3243,12321,251676,252664,252665,252762,252764,252767,256092,272046,272096,272116,275767}}
 data.Item[14117]={["name"]="Aboriginal Gloves",["npcDrops"]={261368}}
 data.Item[14118]={["name"]="Monster - Bow, C02/B02 Black"}
 data.Item[14119]={["name"]="Aboriginal Loincloth"}
@@ -24411,7 +24419,7 @@ data.Item[14259]={["name"]="Bloodwoven Boots"}
 data.Item[14260]={["name"]="Bloodwoven Bracers"}
 data.Item[14261]={["name"]="Bloodwoven Cloak"}
 data.Item[14262]={["name"]="Bloodwoven Mitts"}
-data.Item[14263]={["name"]="Bloodwoven Mask",["npcDrops"]={7267}}
+data.Item[14263]={["name"]="Bloodwoven Mask",["npcDrops"]={6117,7247,7268,12258,13282,255262,255267,255271,255309,255377,255995,271784}}
 data.Item[14264]={["name"]="Bloodwoven Pants"}
 data.Item[14265]={["name"]="Bloodwoven Wraps"}
 data.Item[14266]={["name"]="Bloodwoven Pads"}
@@ -25036,7 +25044,7 @@ data.Item[15004]={["name"]="Primal Boots",["npcDrops"]={2967,2968,5826,251622,25
 data.Item[15005]={["name"]="Primal Bands",["npcDrops"]={2968,6128,250927,251622,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254596,254626,256092,257196,268530,270201,272034,272044,272096,275708,276198,276415,276416}}
 data.Item[15006]={["name"]="Primal Buckler",["npcDrops"]={2968,251676,251707,252664,252802,252820,254596,254626,270201}}
 data.Item[15007]={["name"]="Primal Cape",["npcDrops"]={6911,251622,251707,252802,252820,253195,253282,253283,253511,254588,254596,254626,259394,268530,270201,275708,276198,276415,276416}}
-data.Item[15008]={["name"]="Primal Mitts",["npcDrops"]={251676,252664,252665,252762,252763,252764,252765,253195,253282,254588,254596,256092,257196,270201,272034,272096}}
+data.Item[15008]={["name"]="Primal Mitts",["npcDrops"]={6911,251622,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253282,253622,254588,254596,254626,256092,270201,272044,272096,276109,276415,276416}}
 data.Item[15009]={["name"]="Primal Leggings",["npcDrops"]={2974,250927,251676,252664,252763,252764,252765,253282,254626,256092,270201,272096,276198}}
 data.Item[15010]={["name"]="Primal Wraps",["npcDrops"]={251676,252664,252665,252762,252763,252765,254588,254596,254626,256092,256492,270201}}
 data.Item[15011]={["name"]="Lupine Cord"}
@@ -25307,8 +25315,8 @@ data.Item[15305]={["name"]="Feral Shoes"}
 data.Item[15306]={["name"]="Feral Bindings"}
 data.Item[15307]={["name"]="Feral Buckler",["npcDrops"]={3673}}
 data.Item[15308]={["name"]="Feral Cord"}
-data.Item[15309]={["name"]="Feral Cloak",["npcDrops"]={3051,272116}}
-data.Item[15310]={["name"]="Feral Gloves"}
+data.Item[15309]={["name"]="Feral Cloak",["npcDrops"]={2174,4008,10157}}
+data.Item[15310]={["name"]="Feral Gloves",["npcDrops"]={2182,2187,2322,3383,4008,5835,5837,5841,261368,267308,267314,268624}}
 data.Item[15311]={["name"]="Feral Harness"}
 data.Item[15312]={["name"]="Feral Leggings",["npcDrops"]={5831}}
 data.Item[15313]={["name"]="Feral Shoulder Pads"}
@@ -25468,7 +25476,7 @@ data.Item[15474]={["name"]="Charger's Bindings",["npcDrops"]={251622,251707,2528
 data.Item[15475]={["name"]="Charger's Cloak",["npcDrops"]={251622,251707,252802,253511,254588,254596}}
 data.Item[15476]={["name"]="Charger's Handwraps",["npcDrops"]={1997,2967,2968,2974,3225,250927,251622,251676,251707,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254588,254596,254626,256092,270201,272034,272044,272096,275708,276415,276416}}
 data.Item[15477]={["name"]="Charger's Pants",["npcDrops"]={1997,2967,5823,6133,14430,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253282,253283,253622,254588,254596,254626,256092,270201,272096,275666,276416}}
-data.Item[15478]={["name"]="Charger's Shield",["npcDrops"]={251676,251707,252762,253195,253511,253622,254588,254596,254626,270201}}
+data.Item[15478]={["name"]="Charger's Shield",["npcDrops"]={2967,2968,5809,7318,251622,251676,251707,252664,252665,252666,252762,252763,252765,252767,252820,253282,253622,254588,254596,254626,256092,259394,270201,272044,275708,276415}}
 data.Item[15479]={["name"]="Charger's Armor",["npcDrops"]={2968,2974,2990,3228,12138,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253282,253511,254588,254596,254626,256092,258443,266852,268530,270201,272046,272096,272116,275666,276416}}
 data.Item[15480]={["name"]="War Torn Girdle",["npcDrops"]={3199,6789,12319,251676,252664,252665,252762,252763,252764,252765,253622,254596,256092,270196,270201,272096,275666}}
 data.Item[15481]={["name"]="War Torn Greaves",["npcDrops"]={1132,2013,5785,6909,251676,252664,252665,252762,252763,252764,252765,252767,254626,256092,270201,272046,272096,276109,276416}}
@@ -25483,7 +25491,7 @@ data.Item[15489]={["name"]="Bloodspattered Sabatons"}
 data.Item[15490]={["name"]="Bloodspattered Cloak",["npcDrops"]={3131}}
 data.Item[15491]={["name"]="Bloodspattered Gloves",["npcDrops"]={2172}}
 data.Item[15492]={["name"]="Bloodspattered Sash"}
-data.Item[15493]={["name"]="Bloodspattered Loincloth"}
+data.Item[15493]={["name"]="Bloodspattered Loincloth",["npcDrops"]={2071,3241,3383,3396,3730,5829,5836,5838,5841,11714,261368,267308,267314,268624}}
 data.Item[15494]={["name"]="Bloodspattered Shield",["npcDrops"]={3438,267314}}
 data.Item[15495]={["name"]="Bloodspattered Wristbands"}
 data.Item[15496]={["name"]="Bloodspattered Shoulder Pads"}
@@ -25499,7 +25507,7 @@ data.Item[15505]={["name"]="Outrunner's Pauldrons"}
 data.Item[15506]={["name"]="Grunt's AnkleWraps"}
 data.Item[15507]={["name"]="Grunt's Bracers"}
 data.Item[15508]={["name"]="Grunt's Cape"}
-data.Item[15509]={["name"]="Grunt's Handwraps"}
+data.Item[15509]={["name"]="Grunt's Handwraps",["npcDrops"]={2183,3396,3739,3774,3812,3823,4009,4129,5932,267307,267314}}
 data.Item[15510]={["name"]="Grunt's Belt",["npcDrops"]={267307}}
 data.Item[15511]={["name"]="Grunt's Legguards",["npcDrops"]={3473}}
 data.Item[15512]={["name"]="Grunt's Shield"}
@@ -25890,7 +25898,7 @@ data.Item[15941]={["name"]="High Councillor's Scepter"}
 data.Item[15942]={["name"]="Master's Rod"}
 data.Item[15943]={["name"]="Imbued Shield"}
 data.Item[15944]={["name"]="Ancestral Orb",["npcDrops"]={2015,2968,3068,5822,6909,251676,251707,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253283,253511,253622,254588,254596,254626,256092,268530,270201,272034,272096,276415,276416}}
-data.Item[15945]={["name"]="Runic Stave",["npcDrops"]={2175}}
+data.Item[15945]={["name"]="Runic Stave",["npcDrops"]={2175,2158,2187,3266,3471,3662,4008,261368,262119,267308,267314,268624}}
 data.Item[15946]={["name"]="Mystic's Sphere"}
 data.Item[15947]={["name"]="Sanguine Star"}
 data.Item[15962]={["name"]="Satyr's Rod"}
@@ -26587,7 +26595,7 @@ data.Item[17003]={["name"]="Skullstone Hammer",["questRewards"]={6136}}
 data.Item[17004]={["name"]="Sarah's Guide",["questRewards"]={6136}}
 data.Item[17005]={["name"]="Boorguard Tunic",["questRewards"]={6621}}
 data.Item[17006]={["name"]="Cobalt Legguards",["questRewards"]={6621}}
-data.Item[17007]={["name"]="Stonerender Gauntlets"}
+data.Item[17007]={["name"]="Stonerender Gauntlets",["npcDrops"]={7126,8580}}
 data.Item[17008]={["name"]="Small Scroll",["npcDrops"]={4421},["startQuest"]=6522}
 data.Item[17009]={["name"]="Ambassador Malcin's Head",["npcDrops"]={12865}}
 data.Item[17010]={["name"]="Fiery Core",["npcDrops"]={11659,11666,11667,11668,12056}}
@@ -26633,7 +26641,7 @@ data.Item[17053]={["name"]="Plans: Fiery Chain Shoulders",["vendors"]={12944}}
 data.Item[17054]={["name"]="Joonho's Mercy"}
 data.Item[17055]={["name"]="Changuk Smasher"}
 data.Item[17056]={["name"]="Light Feather",["npcDrops"]={154,199,428,462,1109,1194,2021,2172,2321,2322,2323,2965,3118,3244,3245,3246,3247,3249,3276,3277,3278,3279,3280,3424,3452,3472,3630,3631,4022,4023,4024,4025,4026,4027,4100,4101,4104,4117,4118,4119,4154,5056,5756,5785,5830,5834,5930,10157,10158,10159,10160,10882,12138,12579,14268,250927,250928,250936,258443,259388,270196,270298,272046,276194}}
-data.Item[17057]={["name"]="Shiny Fish Scales",["npcDrops"]={391,544,645,871,873,875,877,879,905,922,1024,1025,1026,1027,1028,1029,1193,1259,1418,2173,2174,2183,2188,2236,2368,2369,2370,2371,2374,2375,2376,2377,2544,2595,2596,3398,3476,3654,3711,3722,3740,3742,3814,3943,3944,4358,4359,4360,4361,4362,4363,4401,4402,4457,4458,4459,4460,4461,4686,4687,4711,4712,4713,4714,4715,4716,4718,4719,4802,4803,4805,4807,4815,4818,4819,4820,4821,4822,4823,4827,4829,4830,4831,6033,6243,8236,10559,10643,11562,11563,12347,12940,14229,14230,14276,14277,14357,14487,14490,15114}}
+data.Item[17057]={["name"]="Shiny Fish Scales",["npcDrops"]={391,544,645,871,873,875,877,879,905,922,1024,1025,1026,1027,1028,1029,1193,1259,1418,2173,2174,2183,2188,2236,2368,2369,2370,2371,2374,2375,2376,2377,2544,2595,2596,3398,3476,3654,3711,3722,3740,3742,3814,3943,3944,4358,4359,4360,4361,4362,4363,4401,4402,4457,4458,4459,4460,4461,4686,4687,4711,4712,4713,4714,4715,4716,4718,4719,4802,4803,4805,4807,4815,4818,4819,4820,4821,4822,4823,4827,4829,4830,4831,6033,6243,8236,10559,10643,11562,11563,12347,12940,14229,14230,14276,14277,14357,14487,14490,15114,12369,255901,256807,260235,271903}}
 data.Item[17058]={["name"]="Fish Oil",["npcDrops"]={747,750,751,752,871,873,875,877,879,1029,1418,1491,1907,2368,2369,2370,2371,2374,2375,2376,2377,2595,2596,2779,4358,4359,4360,4361,4362,4363,4457,4458,4459,4460,4461,4686,4687,4711,4712,4713,4714,4715,4716,4718,4719,4819,4820,4831,5331,5332,5333,5334,5335,5336,5337,6243,14229,14230,14276,14277,14446,14447,14487,15114}}
 data.Item[17059]={["name"]="Plans: Dark Iron Reaver",["vendors"]={12944}}
 data.Item[17060]={["name"]="Plans: Dark Iron Destroyer",["vendors"]={12944}}
@@ -26950,7 +26958,7 @@ data.Item[18046]={["name"]="Recipe: Tender Wolf Steak",["vendors"]={4782,7733,81
 data.Item[18047]={["name"]="Flame Walkers",["npcDrops"]={10899}}
 data.Item[18048]={["name"]="Mastersmith's Hammer",["npcDrops"]={10899}}
 data.Item[18062]={["name"]="Monster - Mace2H, Horde Hammer A03/C01Black"}
-data.Item[18082]={["name"]="Zum'rah's Vexing Cane",["npcDrops"]={7271}}
+data.Item[18082]={["name"]="Zum'rah's Vexing Cane",["npcDrops"]={7271,220076}}
 data.Item[18083]={["name"]="Jumanza Grips",["npcDrops"]={7271}}
 data.Item[18102]={["name"]="Dragonrider Boots",["npcDrops"]={10429}}
 data.Item[18103]={["name"]="Band of Rumination",["npcDrops"]={10429}}
@@ -30908,8 +30916,8 @@ data.Item[210178]={["name"]="Schematic: Shredder Autosalvage Unit",["npcDrops"]=
 data.Item[210179]={["name"]="Spell Notes: ILMEGAI SARRBES"}
 data.Item[210183]={["name"]="Horn of Xelthos",["relatedQuests"]={78261}}
 data.Item[210186]={["name"]="Breaching Charge",["questRewards"]={78270}}
-data.Item[210187]={["name"]="Venture Co. Work Order",["npcDrops"]={3991,3988,3989,3993,5931},["relatedQuests"]={78270}}
-data.Item[210188]={["name"]="Shredded Work Order",["npcDrops"]={3988,3992,3989,3993,4070,4202,5931,5932}}
+data.Item[210187]={["name"]="Venture Co. Work Order",["npcDrops"]={3991,3988,3989,3992,3993,5931},["relatedQuests"]={78270}}
+data.Item[210188]={["name"]="Shredded Work Order",["npcDrops"]={3988,3989,3993,4202,5932,3992,4070,5931}}
 data.Item[210195]={["name"]="Unbalanced Idol",["npcDrops"]={1769,1770,1924}}
 data.Item[210209]={["name"]="Twin Key"}
 data.Item[210210]={["name"]="Grizzwerks Defense Industries Founder's Certificate"}
@@ -30969,16 +30977,16 @@ data.Item[210979]={["name"]="Rune of Shadowstep",["vendors"]={233335,233428}}
 data.Item[210980]={["name"]="Rune of Metamorphosis",["vendors"]={233335,233428}}
 data.Item[211205]={["name"]="Rune of Cobra Slayer",["npcDrops"]={211965},["vendors"]={233335,233428}}
 data.Item[211247]={["name"]="Pattern: Phoenix Bindings",["npcDrops"]={4663},["vendors"]={213077,214070,214096,214098,214099,214101}}
-data.Item[211269]={["name"]="Primitive Drawing",["npcDrops"]={2701,2715,2716,2717,2718,2720,2892,2893,2894,2906,2907,2719,6733}}
+data.Item[211269]={["name"]="Primitive Drawing",["npcDrops"]={2701,2715,2716,2717,2718,2719,2720,2892,2893,2894,2906,2907,6733},["startQuest"]=78823,["relatedQuests"]={78823}}
 data.Item[211272]={["name"]="Empty Bait Cage"}
 data.Item[211273]={["name"]="Trapped Critter"}
 data.Item[211293]={["name"]="Crimson Trophy Quill",["npcDrops"]={213795},["relatedQuests"]={78830}}
 data.Item[211301]={["name"]="Rune of Expose Weakness"}
 data.Item[211315]={["name"]="Waylaid Supplies: Light Leather"}
-data.Item[211316]={["name"]="Waylaid Supplies: Peacebloom"}
+data.Item[211316]={["name"]="Waylaid Supplies: Peacebloom",["npcDrops"]={3383}}
 data.Item[211317]={["name"]="Waylaid Supplies: Silverleaf"}
 data.Item[211318]={["name"]="Waylaid Supplies: Minor Healing Potions"}
-data.Item[211319]={["name"]="Waylaid Supplies: Copper Shortswords"}
+data.Item[211319]={["name"]="Waylaid Supplies: Copper Shortswords",["npcDrops"]={11913}}
 data.Item[211320]={["name"]="Waylaid Supplies: Runed Copper Pants"}
 data.Item[211321]={["name"]="Waylaid Supplies: Lesser Magic Wands"}
 data.Item[211322]={["name"]="Waylaid Supplies: Minor Wizard Oil",["npcDrops"]={40,43,46,95,97,114,116,118,119,126,157,199,285,330,423,442,454,456,478,480,504,524,550,589,590,712,732,735,822,833,834,1109,1115,1117,1124,1127,1135,1161,1162,1163,1166,1172,1174,1175,1177,1186,1188,1190,1195,1196,1197,1201,1202,1211,1236,1426,1522,1523,1526,1529,1534,1535,1536,1537,1538,1540,1544,1548,1553,1554,1674,1693,1765,1766,1772,1779,1780,1782,1912,1941,1997,2001,2008,2010,2018,2019,2025,2069,2070,2152,2163,2164,2167,2177,2178,2185,2189,2190,2212,2231,2234,2321,2324,2950,2956,2959,2960,2962,2964,2965,2976,2978,3035,3099,3103,3107,3110,3111,3113,3114,3115,3117,3118,3119,3122,3126,3127,3129,3196,3197,3198,3203,3205,3207,3226,3232,3242,3244,3246,3255,3265,3267,3268,3269,3271,3272,3273,3274,3275,3276,3277,3282,3284,3380,3381,3382,3385,3397,3425,4316,6123,10159}}
@@ -30986,7 +30994,7 @@ data.Item[211323]={["name"]="Waylaid Supplies: Rough Copper Bombs"}
 data.Item[211324]={["name"]="Waylaid Supplies: Rough Boomsticks"}
 data.Item[211325]={["name"]="Waylaid Supplies: Handstitched Leather Belts"}
 data.Item[211326]={["name"]="Waylaid Supplies: Embossed Leather Vests"}
-data.Item[211327]={["name"]="Waylaid Supplies: Brown Linen Pants"}
+data.Item[211327]={["name"]="Waylaid Supplies: Brown Linen Pants",["npcDrops"]={3384}}
 data.Item[211328]={["name"]="Waylaid Supplies: Brown Linen Robes"}
 data.Item[211329]={["name"]="Waylaid Supplies: Herb Baked Eggs"}
 data.Item[211330]={["name"]="Waylaid Supplies: Spiced Wolf Meat"}
@@ -31026,11 +31034,11 @@ data.Item[211534]={["name"]="Primal Insight",["npcDrops"]={3748,3750,3922,3924}}
 data.Item[211691]={["name"]="Spell Notes: Arcane Blast",["vendors"]={233335,233428}}
 data.Item[211777]={["name"]="Naga Manuscript",["npcDrops"]={3715,3717}}
 data.Item[211779]={["name"]="Comprehension Charm",["questRewards"]={78124,78127,78142,78143,78145,78146,78147,78148,78149,79091,79092,79093,79094,79095,79097,79535,79947,79948,79949,79950,79951,79952,81947,81949,81952,81953,81954,81955,81956,84395,84396,84397,84398,84399,84400,84401,84402},["vendors"]={958,983,1257,1275,1307,1308,1351,1463,1673,2805,3323,3335,3351,3490,3500,3542,3562,3700,3970,4083,4220,4562,4575,4878,5110,5139,5151,8361,10364,12096,12097,12784,12795,13476,14739,15175,16015}}
-data.Item[211780]={["name"]="Scroll: KWYJIBO",["npcDrops"]={36,40,43,46,60,61,79,95,97,100,114,116,117,118,119,121,123,124,126,157,171,199,285,327,330,390,423,442,448,454,456,471,472,473,474,476,478,480,481,500,501,502,504,513,515,524,550,583,589,590,594,619,712,732,735,822,824,830,831,833,834,846,880,881,1109,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1126,1127,1130,1131,1132,1133,1135,1138,1161,1162,1163,1164,1166,1172,1173,1174,1175,1176,1177,1184,1186,1188,1190,1191,1193,1194,1195,1196,1197,1201,1202,1211,1236,1260,1271,1380,1388,1397,1424,1425,1426,1520,1522,1523,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1543,1544,1545,1548,1549,1553,1554,1555,1654,1655,1656,1657,1658,1660,1662,1664,1665,1674,1675,1689,1693,1753,1765,1766,1767,1768,1769,1770,1772,1773,1778,1779,1780,1781,1782,1797,1865,1866,1867,1868,1869,1870,1891,1892,1893,1894,1895,1896,1910,1912,1914,1922,1924,1934,1936,1941,1953,1961,1971,1972,1983,1993,1996,1997,1999,2000,2001,2004,2005,2008,2009,2010,2011,2012,2013,2014,2015,2017,2018,2019,2020,2021,2025,2027,2029,2030,2033,2034,2038,2039,2043,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2149,2152,2162,2163,2164,2166,2167,2173,2176,2177,2178,2179,2185,2189,2190,2191,2201,2202,2203,2204,2205,2212,2231,2232,2234,2235,2321,2322,2324,2950,2951,2956,2957,2959,2960,2962,2963,2964,2965,2967,2968,2970,2971,2972,2973,2974,2976,2977,2978,2979,2989,2990,3035,3051,3056,3058,3099,3100,3103,3104,3105,3107,3108,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3126,3127,3129,3130,3131,3141,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3225,3226,3227,3228,3231,3232,3234,3241,3242,3243,3244,3246,3248,3254,3255,3265,3266,3267,3268,3269,3271,3272,3273,3274,3275,3276,3277,3282,3284,3285,3379,3380,3381,3382,3383,3384,3385,3397,3415,3425,3438,3461,3470,3528,3530,3532,3533,3535,3566,3577,3630,3632,3634,4008,4127,4263,4316,5807,5808,5822,5824,5837,5865,6033,6093,6123,6124,6128,6133,6466,6494,6497,6789,6846,6866,6909,6911,6927,7234,7235,7318,7319,8503,9523,10157,10158,10159,10160,10356,10358,11318,11319,11320,11321,11322,11323,11324,11910,11911,11912,11913,12320,12321,12431,12432,12433,14428,14431,210107,248278,248299,248464,248474,250282,250283,250484,250618,250619,250622,250623,250625,250626,250651,250654,250927,250928,251245,251261,251284,251291,251622,251661,251662,251676,251707,251918,251966,252068,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254589,254596,254626,255109,255534,255964,256040,256092,256966,256996,257196,257521,257532,258443,259433,259434,260157,260428,260430,260431,260432,263389,263390,263396,263397,263438,263466,263470,266851,266852,267006,268530,269075,270196,270201,270298,270693,271080,271486,271530,271587,271712,272034,272044,272046,272096,272116,272173,275437,275703,275708,275767,276020,276061,276089,276099,276105,276108,276111,276180,276189,276194,276198,276415,276416,277730}}
-data.Item[211784]={["name"]="Scroll: WUBBA WUBBA",["npcDrops"]={3,48,98,115,121,122,124,127,154,171,202,203,205,206,210,212,213,215,217,218,232,300,334,335,345,391,397,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,458,485,486,505,506,511,517,518,521,531,533,539,544,545,547,548,565,568,569,570,573,574,578,579,580,584,594,596,598,599,604,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,681,683,703,711,785,787,819,824,831,832,855,889,891,892,898,909,910,920,923,930,948,949,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1158,1159,1160,1164,1165,1167,1169,1178,1179,1180,1181,1183,1185,1189,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1251,1258,1259,1270,1353,1393,1399,1400,1417,1418,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1725,1726,1727,1729,1731,1732,1755,1763,1870,1888,1889,1908,1909,1913,1914,1915,1920,1923,1924,1939,1940,1942,1943,1944,1947,1948,1953,1954,1955,1956,1957,1958,1973,1974,2053,2054,2071,2089,2102,2103,2106,2108,2120,2156,2157,2158,2159,2160,2165,2168,2169,2170,2171,2172,2179,2180,2181,2182,2183,2184,2187,2205,2206,2207,2208,2233,2235,2236,2237,2244,2248,2260,2261,2264,2265,2266,2267,2268,2269,2270,2305,2322,2323,2332,2335,2336,2337,2338,2339,2344,2345,2346,2348,2349,2350,2351,2354,2356,2360,2368,2369,2370,2372,2373,2374,2375,2376,2384,2385,2387,2403,2404,2408,2427,2428,2448,2449,2450,2451,2503,2529,2552,2559,2582,2586,3235,3236,3237,3238,3239,3240,3241,3245,3247,3248,3249,3250,3251,3252,3253,3256,3257,3258,3260,3261,3263,3275,3277,3278,3279,3280,3282,3283,3286,3295,3374,3375,3376,3377,3378,3385,3386,3392,3393,3394,3395,3396,3398,3414,3416,3424,3426,3434,3435,3436,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3472,3473,3474,3475,3476,3503,3577,3578,3586,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3664,3667,3669,3670,3671,3673,3674,3696,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3812,3814,3816,3817,3818,3819,3820,3821,3823,3824,3825,3833,3834,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3898,3900,3914,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3932,3943,3944,3947,3987,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4113,4114,4116,4117,4118,4119,4120,4124,4126,4127,4128,4129,4142,4147,4154,4202,4248,4249,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4284,4293,4306,4409,4416,4417,4418,4424,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4541,4548,4623,4627,4632,4633,4663,4664,4689,4696,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5797,5798,5799,5800,5830,5831,5832,5834,5836,5838,5841,5847,5848,5859,5863,5864,5928,5931,6020,6035,6071,6073,6115,6132,6167,6168,6180,6206,6207,6208,6210,6211,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6230,6231,6233,6243,6329,6391,6392,6407,6523,6547,6570,6575,6606,6668,6788,7015,7079,7404,7603,8518,8886,9336,9456,9523,9524,10323,10373,10617,10639,10756,10757,10758,10759,10760,10761,10882,10896,10992,11517,11518,11519,11520,11656,11680,11681,11682,11683,11697,11714,11858,11912,11913,11915,11917,11918,11921,12347,12579,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,14266,14268,14269,14270,14271,14272,14275,14276,14278,14279,14280,14357,14425,203139,209797,214456,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,250484,250488,250618,250619,250620,250622,250623,250624,250627,250629,250630,250650,250656,250689,250735,255066,255068,255069,255070,255072,255109,255699,255964,256040,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,261368,262119,263396,264081,264082,264083,266216,267307,267308,267314,268622,268623,268624,269134,270094,271334,271336,271346,271348,271351,271732,271750,271898,271903,274715,275044,275045,275046,277645,277881}}
-data.Item[211785]={["name"]="Scroll: CWAL",["npcDrops"]={36,40,43,46,60,79,95,97,100,114,116,117,118,119,121,123,124,126,157,171,199,285,327,330,390,423,442,448,454,456,471,473,474,476,478,480,481,500,501,502,504,513,515,524,550,589,590,594,619,712,732,735,822,824,830,831,833,834,846,880,881,1065,1109,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1126,1127,1130,1131,1133,1135,1137,1138,1161,1162,1163,1164,1166,1172,1173,1174,1175,1176,1177,1184,1186,1188,1190,1191,1194,1195,1196,1197,1201,1202,1211,1236,1260,1271,1380,1388,1397,1424,1426,1520,1522,1523,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1543,1544,1545,1548,1549,1553,1554,1555,1654,1655,1656,1657,1658,1660,1662,1664,1665,1674,1675,1689,1693,1753,1765,1766,1767,1768,1769,1770,1772,1773,1778,1779,1780,1781,1782,1797,1865,1866,1867,1868,1869,1870,1891,1892,1893,1894,1895,1896,1910,1912,1914,1922,1924,1934,1941,1953,1961,1971,1972,1983,1993,1996,1997,1999,2000,2001,2004,2005,2008,2009,2010,2011,2012,2013,2015,2017,2018,2019,2020,2021,2025,2027,2029,2030,2033,2034,2038,2039,2043,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2149,2152,2162,2163,2164,2166,2167,2173,2174,2176,2177,2178,2179,2185,2189,2190,2191,2201,2202,2203,2204,2205,2212,2231,2232,2234,2235,2321,2322,2324,2950,2951,2956,2957,2959,2960,2962,2963,2964,2965,2967,2968,2970,2971,2972,2973,2974,2976,2977,2978,2979,2989,2990,3035,3051,3058,3068,3099,3100,3103,3104,3107,3108,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3126,3127,3129,3130,3131,3141,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3225,3226,3227,3228,3231,3232,3234,3241,3242,3243,3244,3246,3248,3254,3255,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3282,3284,3285,3379,3380,3381,3382,3383,3384,3385,3397,3415,3425,3438,3461,3470,3528,3529,3530,3531,3532,3535,3566,3630,3632,3634,4008,4127,4263,4316,5808,5809,5826,5837,5865,6093,6123,6124,6128,6466,6494,6789,6846,6866,6909,6911,6927,7234,7235,7318,7319,8503,9523,10157,10158,10159,10160,10356,10358,11318,11319,11320,11321,11322,11323,11324,11910,11911,11912,11913,12138,12319,12320,12431,12432,14428,14431,14432,210107,248278,248299,248464,248474,250282,250283,250484,250618,250619,250622,250623,250625,250626,250651,250652,250654,250927,250928,250936,251245,251261,251284,251291,251622,251661,251662,251676,251707,251918,251966,252068,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254589,254596,254626,255109,255534,255964,256040,256092,256966,256996,257521,257532,258443,259385,259433,259434,260157,260428,260430,260431,260432,263389,263390,263396,263397,263438,263466,263470,266851,266852,267006,268530,269075,270196,270201,270298,270693,271080,271486,271530,271587,271712,272034,272044,272046,272096,272116,275437,275703,275708,275767,276020,276061,276089,276099,276111,276180,276189,276194,276198,276415,276416,277730}}
-data.Item[211786]={["name"]="Scroll: CHAP BALK WELLES",["npcDrops"]={36,40,43,46,60,61,79,95,97,99,100,114,116,117,118,119,121,123,124,126,157,171,199,285,327,330,390,423,442,448,454,456,471,473,474,476,478,480,481,500,501,502,504,513,515,524,550,589,590,594,619,712,732,735,822,824,830,831,833,834,846,880,881,1109,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1126,1127,1131,1132,1133,1135,1137,1138,1161,1162,1163,1164,1166,1172,1173,1174,1175,1176,1177,1184,1186,1188,1190,1191,1193,1194,1195,1196,1197,1201,1202,1211,1236,1271,1380,1388,1397,1424,1425,1426,1520,1522,1523,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1543,1544,1545,1548,1549,1553,1554,1555,1654,1655,1656,1657,1658,1660,1662,1664,1665,1674,1675,1689,1693,1753,1765,1766,1767,1768,1769,1770,1772,1773,1778,1779,1780,1781,1782,1797,1865,1866,1867,1868,1869,1870,1891,1892,1893,1894,1895,1896,1912,1914,1922,1924,1934,1936,1941,1953,1961,1971,1972,1983,1993,1996,1997,1999,2000,2001,2004,2005,2008,2009,2010,2011,2012,2013,2015,2017,2018,2019,2020,2021,2025,2027,2029,2030,2033,2034,2038,2039,2043,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2149,2152,2162,2163,2164,2166,2167,2173,2174,2176,2177,2178,2179,2185,2189,2190,2191,2201,2202,2203,2204,2205,2212,2231,2232,2234,2235,2321,2322,2324,2950,2951,2956,2957,2959,2960,2962,2963,2964,2965,2967,2968,2970,2971,2972,2973,2974,2976,2977,2978,2979,2989,2990,3035,3051,3058,3099,3100,3103,3104,3105,3107,3108,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3126,3127,3129,3130,3131,3141,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3225,3226,3227,3228,3231,3232,3234,3241,3242,3243,3244,3246,3248,3254,3255,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3282,3284,3285,3379,3380,3381,3382,3383,3384,3385,3397,3415,3425,3438,3461,3470,3528,3529,3530,3532,3533,3535,3566,3577,3578,3630,3632,3634,4008,4127,4263,4316,5787,5809,5822,5826,5837,5865,6093,6113,6123,6124,6128,6466,6494,6497,6789,6846,6866,6909,6911,6927,7234,7235,7318,7319,8503,9523,10158,10159,10160,10356,10357,10358,10359,11318,11319,11320,11321,11322,11323,11324,11910,11911,11912,11913,12138,12319,12320,12321,12431,12432,12433,14429,14432,248278,248299,248464,248474,250282,250283,250484,250618,250619,250622,250623,250625,250626,250652,250654,250927,250928,251245,251261,251284,251291,251622,251661,251662,251676,251707,251918,251966,252068,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254589,254596,254626,255109,255534,255964,256040,256092,256966,256996,257196,257521,257532,258443,259433,259434,260157,260428,260430,260431,260432,263389,263390,263396,263397,263438,263466,263470,266851,266852,267006,268530,269075,270196,270201,270298,270693,271080,271486,271530,271587,271712,272034,272044,272046,272096,272116,274300,275437,275703,275708,275767,276020,276061,276089,276099,276180,276189,276194,276198,276415,276416,277730}}
-data.Item[211787]={["name"]="Scroll: LOWER PING WHOMEVER",["npcDrops"]={36,40,43,46,79,95,97,99,100,114,116,117,118,119,121,123,124,126,157,171,199,285,327,330,390,423,442,448,454,456,471,472,473,474,476,478,480,481,500,501,502,504,513,515,519,524,550,583,589,590,594,619,712,732,735,822,824,830,831,833,834,846,880,881,1065,1109,1115,1116,1117,1118,1119,1120,1121,1122,1123,1124,1126,1127,1131,1132,1133,1135,1137,1138,1161,1162,1163,1164,1166,1172,1173,1174,1175,1176,1177,1184,1186,1188,1190,1191,1193,1194,1195,1196,1197,1201,1202,1211,1236,1260,1271,1380,1388,1397,1424,1425,1426,1520,1522,1523,1526,1527,1528,1529,1530,1531,1532,1533,1534,1535,1536,1537,1538,1539,1540,1543,1544,1545,1548,1549,1553,1554,1555,1654,1655,1656,1657,1658,1660,1662,1664,1665,1674,1675,1689,1693,1753,1765,1766,1767,1768,1769,1770,1772,1773,1778,1779,1780,1781,1782,1797,1865,1866,1867,1868,1869,1870,1891,1892,1893,1894,1895,1896,1910,1911,1912,1914,1922,1924,1934,1936,1941,1953,1961,1971,1972,1983,1993,1996,1997,1999,2000,2001,2004,2005,2008,2009,2010,2011,2012,2013,2014,2015,2017,2018,2019,2020,2021,2025,2027,2029,2030,2033,2034,2038,2039,2043,2060,2061,2062,2063,2064,2065,2066,2067,2068,2069,2070,2149,2152,2162,2163,2164,2166,2167,2173,2174,2175,2176,2177,2178,2179,2185,2189,2190,2201,2202,2203,2204,2205,2212,2231,2232,2234,2235,2321,2322,2324,2950,2951,2956,2957,2959,2960,2962,2963,2964,2965,2967,2968,2970,2971,2972,2973,2974,2976,2977,2978,2979,2989,2990,3035,3051,3056,3058,3099,3100,3103,3104,3107,3108,3110,3111,3112,3113,3114,3115,3116,3117,3118,3119,3120,3121,3122,3123,3126,3127,3129,3130,3131,3192,3195,3196,3197,3198,3199,3203,3204,3205,3206,3207,3225,3226,3227,3228,3231,3232,3234,3241,3242,3243,3244,3246,3248,3254,3255,3265,3266,3267,3268,3269,3270,3271,3272,3273,3274,3275,3276,3277,3282,3284,3285,3379,3380,3381,3382,3383,3384,3385,3397,3415,3425,3438,3461,3470,3528,3529,3530,3531,3532,3533,3535,3566,3630,3632,3634,4008,4127,4263,4316,5785,5787,5808,5822,5824,5826,5837,5865,6093,6113,6123,6124,6466,6494,6497,6789,6846,6866,6909,6911,6927,7234,7235,7318,7319,8503,9523,10157,10158,10159,10160,10357,10358,11318,11319,11320,11321,11322,11323,11324,11910,11911,11912,11913,12138,12320,12321,12432,12433,14429,14432,248278,248299,248464,248474,250282,250283,250484,250618,250619,250622,250623,250625,250626,250651,250654,250927,250928,250936,251245,251261,251284,251291,251622,251661,251662,251676,251707,251918,251966,252068,252664,252665,252666,252762,252763,252764,252765,252767,252802,252820,253195,253282,253283,253511,253622,254588,254589,254596,254626,255109,255534,255964,256040,256092,256966,256996,257521,257532,258443,259398,259433,259434,260157,260428,260430,260431,260432,263389,263390,263396,263397,263438,263466,263470,266851,266852,267006,268530,269075,270196,270201,270298,270693,271080,271486,271530,271587,271707,271712,272034,272044,272046,272096,272116,272173,275437,275703,275708,275767,276020,276061,276089,276099,276105,276108,276109,276111,276180,276189,276194,276198,276415,276416,277730}}
+data.Item[211780]={["name"]="Scroll: KWYJIBO"}
+data.Item[211784]={["name"]="Scroll: WUBBA WUBBA"}
+data.Item[211785]={["name"]="Scroll: CWAL"}
+data.Item[211786]={["name"]="Scroll: CHAP BALK WELLES"}
+data.Item[211787]={["name"]="Scroll: LOWER PING WHOMEVER"}
 data.Item[211799]={["name"]="Sack of Stolen Goods"}
 data.Item[211800]={["name"]="Scroll of Reintegration"}
 data.Item[211809]={["name"]="Comprehension Primer"}
@@ -31039,13 +31047,13 @@ data.Item[211814]={["name"]="Warsong Outrider Mark",["npcDrops"]={212727,212728,
 data.Item[211815]={["name"]="Silverwing Battle Hymn",["questRewards"]={79090}}
 data.Item[211816]={["name"]="Warsong Battle Drum"}
 data.Item[211819]={["name"]="Waylaid Supplies: Bronze Bars"}
-data.Item[211820]={["name"]="Waylaid Supplies: Silver Bars"}
+data.Item[211820]={["name"]="Waylaid Supplies: Silver Bars",["npcDrops"]={4264}}
 data.Item[211821]={["name"]="Waylaid Supplies: Medium Leather"}
 data.Item[211822]={["name"]="Waylaid Supplies: Bruiseweed"}
-data.Item[211823]={["name"]="Waylaid Supplies: Swiftthistle"}
-data.Item[211824]={["name"]="Waylaid Supplies: Lesser Mana Potions"}
+data.Item[211823]={["name"]="Waylaid Supplies: Swiftthistle",["npcDrops"]={4264}}
+data.Item[211824]={["name"]="Waylaid Supplies: Lesser Mana Potions",["npcDrops"]={11912}}
 data.Item[211825]={["name"]="Waylaid Supplies: Rough Bronze Boots"}
-data.Item[211826]={["name"]="Waylaid Supplies: Silver Skeleton Keys"}
+data.Item[211826]={["name"]="Waylaid Supplies: Silver Skeleton Keys",["npcDrops"]={5863}}
 data.Item[211827]={["name"]="Waylaid Supplies: Runed Silver Rods",["npcDrops"]={48,98,122,202,213,422,423,424,428,430,432,435,441,446,485,547,565,598,615,909,930,1007,1020,1021,1024,1025,1040,1083,1164,1165,1167,1197,1727,1942,1974,2180,2181,2182,2244,2260,2261,2266,2322,2323,2336,2338,2339,2351,3239,3245,3249,3256,3258,3260,3263,3277,3278,3279,3280,3282,3283,3286,3374,3376,3457,3458,3459,3743,3774,3781,3921,3928,3989,4005,4007,4012,4014,4416,4627,5053,8886,9523,11912,214129}}
 data.Item[211828]={["name"]="Waylaid Supplies: Minor Mana Oil",["npcDrops"]={122,171,213,422,424,426,428,429,430,431,432,435,437,440,441,449,485,531,547,548,565,598,1007,1021,1024,1028,1083,1164,1165,1189,1192,1194,1400,1417,1939,2157,2165,2168,2170,2179,2180,2261,2266,2267,2336,2338,2339,2349,2360,2384,3239,3240,3258,3260,3261,3263,3278,3282,3283,3286,3385,3457,3459,3461,3467,3711,3713,3717,3743,3823,3989,3999,4003,4007,4416,4627,5053,6180,8886,9523,11913,11918,12856}}
 data.Item[211829]={["name"]="Waylaid Supplies: Small Bronze Bombs"}
@@ -31062,9 +31070,9 @@ data.Item[211839]={["name"]="Supply Shipment"}
 data.Item[211840]={["name"]="Supply Shipment"}
 data.Item[211841]={["name"]="Supply Shipment"}
 data.Item[211845]={["name"]="Blackfathom Sharpening Stone"}
-data.Item[211853]={["name"]="Scroll: VOCE WELL",["npcDrops"]={3,48,98,115,121,122,124,125,127,154,171,202,203,205,206,210,212,213,215,217,218,232,300,334,335,345,391,397,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,458,485,486,505,511,517,518,520,531,533,539,544,545,547,548,565,568,569,570,573,578,579,580,594,598,599,604,615,616,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,681,683,703,711,785,787,819,824,831,832,855,889,891,892,898,909,910,920,923,930,948,949,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1038,1039,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1158,1159,1160,1164,1165,1167,1169,1178,1179,1180,1181,1183,1185,1189,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1251,1258,1259,1270,1353,1393,1400,1417,1418,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1725,1726,1727,1729,1731,1732,1755,1763,1870,1888,1889,1908,1909,1913,1914,1915,1923,1924,1939,1940,1942,1943,1947,1953,1954,1955,1956,1957,1958,1973,1974,2053,2054,2071,2089,2102,2103,2106,2108,2120,2156,2157,2158,2159,2160,2165,2168,2169,2170,2171,2172,2179,2180,2181,2182,2183,2187,2192,2205,2206,2207,2208,2233,2235,2236,2237,2244,2248,2260,2261,2264,2265,2266,2267,2268,2269,2270,2283,2305,2322,2323,2332,2335,2336,2337,2338,2339,2344,2345,2346,2348,2349,2350,2351,2354,2356,2360,2368,2369,2370,2372,2373,2374,2375,2376,2384,2385,2387,2403,2404,2408,2427,2428,2448,2449,2450,2451,2503,2529,2552,2559,2582,2586,3235,3236,3237,3238,3239,3240,3241,3245,3247,3248,3249,3250,3251,3252,3256,3257,3258,3260,3261,3263,3275,3277,3278,3279,3280,3282,3283,3286,3295,3374,3375,3376,3377,3378,3385,3386,3392,3393,3394,3395,3396,3414,3416,3424,3426,3434,3435,3436,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3472,3473,3474,3475,3476,3503,3577,3586,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3664,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3812,3814,3815,3816,3817,3818,3819,3820,3821,3823,3824,3825,3833,3834,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3900,3914,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3943,3944,3947,3987,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4127,4128,4129,4142,4147,4154,4202,4248,4249,4250,4264,4273,4274,4275,4278,4279,4281,4282,4283,4284,4285,4293,4306,4409,4416,4417,4418,4424,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4541,4548,4623,4627,4632,4633,4663,4664,4696,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5797,5798,5828,5829,5830,5831,5834,5835,5836,5838,5841,5848,5851,5863,5864,5912,5932,6020,6033,6035,6073,6115,6132,6167,6168,6180,6206,6207,6208,6210,6211,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6230,6231,6233,6243,6329,6391,6407,6523,6547,6570,6575,6606,6668,6788,7016,7079,7404,7603,8518,8886,9336,9456,9523,9524,10323,10373,10617,10639,10756,10757,10758,10759,10760,10761,10882,10896,10992,11318,11517,11518,11519,11520,11656,11680,11681,11682,11683,11697,11714,11858,11912,11913,11915,11917,11918,11921,12347,12579,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,14268,14271,14272,14273,14280,14357,14424,185334,203139,209797,214456,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,250484,250488,250618,250619,250620,250622,250623,250624,250627,250629,250630,250650,250656,250689,250735,255066,255068,255069,255070,255072,255109,255964,256040,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,261368,262119,263438,263466,264081,264082,264083,266216,267307,267308,267314,268622,268623,268624,269134,270094,271334,271336,271346,271348,271351,271732,271749,271750,271898,274715,275044,275045,275046,277645}}
-data.Item[211854]={["name"]="Scroll: OMIT KESA",["npcDrops"]={3,48,98,115,121,122,124,127,154,171,202,203,205,206,210,212,213,215,217,218,232,300,334,335,345,391,397,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,458,485,486,505,511,517,518,521,531,533,539,544,545,547,548,565,568,569,570,572,573,578,579,580,594,598,599,604,615,616,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,681,683,703,711,785,787,819,824,831,832,855,889,891,892,898,909,910,920,923,930,947,948,949,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1158,1159,1160,1164,1165,1167,1169,1178,1179,1180,1181,1183,1185,1189,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1251,1258,1259,1270,1353,1393,1400,1417,1418,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1725,1726,1727,1729,1731,1732,1755,1763,1870,1888,1889,1908,1909,1913,1914,1915,1920,1923,1924,1939,1940,1942,1943,1947,1953,1954,1955,1956,1957,1958,1973,1974,2053,2054,2071,2089,2102,2103,2106,2108,2120,2156,2157,2158,2159,2160,2165,2168,2169,2170,2171,2174,2179,2180,2181,2182,2183,2187,2205,2206,2207,2208,2233,2235,2236,2237,2244,2248,2260,2261,2264,2265,2266,2267,2268,2269,2270,2283,2305,2322,2323,2332,2335,2336,2337,2338,2339,2344,2345,2346,2348,2349,2350,2351,2354,2356,2360,2368,2369,2370,2372,2373,2374,2375,2376,2384,2385,2387,2403,2404,2408,2427,2428,2448,2449,2450,2451,2476,2503,2529,2552,2559,2582,2586,3235,3236,3237,3238,3239,3240,3241,3245,3247,3248,3249,3250,3251,3252,3256,3257,3258,3260,3261,3263,3275,3277,3278,3279,3280,3282,3283,3286,3374,3375,3376,3377,3378,3385,3386,3392,3393,3394,3395,3396,3398,3414,3416,3424,3426,3434,3435,3436,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3472,3473,3474,3475,3476,3503,3577,3578,3586,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3664,3667,3669,3670,3671,3673,3674,3696,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3812,3814,3815,3816,3817,3818,3819,3820,3821,3823,3824,3825,3833,3834,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3898,3899,3900,3914,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3943,3944,3947,3987,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4127,4128,4129,4142,4147,4154,4202,4248,4249,4250,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4293,4306,4409,4416,4417,4418,4424,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4541,4548,4623,4627,4632,4633,4663,4664,4696,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5797,5798,5800,5827,5829,5830,5831,5832,5834,5835,5836,5838,5841,5848,5849,5851,5859,5863,5928,5931,6020,6035,6073,6115,6132,6167,6168,6180,6206,6207,6208,6210,6211,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6230,6231,6233,6243,6329,6391,6392,6407,6523,6547,6570,6575,6606,6668,6788,7016,7017,7079,7404,7603,8518,8886,9336,9456,9523,9524,10323,10373,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11517,11518,11519,11520,11656,11680,11681,11682,11683,11684,11697,11714,11858,11912,11913,11915,11917,11918,11921,12347,12579,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,14266,14268,14269,14270,14272,14275,14280,14357,14424,185333,185334,203139,209797,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,250484,250488,250618,250619,250620,250622,250623,250624,250627,250629,250630,250650,250656,250689,250735,255066,255068,255069,255070,255072,255109,255964,256040,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,261368,262119,263396,264081,264082,264083,266216,267307,267308,267314,268622,268623,268624,269134,270094,271334,271336,271346,271348,271351,271732,271749,271898,271903,274715,275044,275045,275046,277645}}
-data.Item[211855]={["name"]="Scroll: STHENIC LUNATE",["npcDrops"]={3,48,98,115,121,122,124,127,154,171,202,203,205,206,210,212,213,215,217,218,232,300,334,335,345,391,397,422,423,424,426,428,429,430,431,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,458,485,486,505,511,517,518,531,533,539,544,545,547,548,565,568,569,570,573,578,579,580,594,598,599,604,615,616,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,681,683,703,711,785,787,819,824,831,832,855,889,891,892,898,909,910,920,923,930,948,949,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1083,1110,1111,1150,1157,1158,1159,1160,1164,1165,1167,1169,1178,1179,1180,1181,1183,1185,1189,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1251,1258,1259,1270,1353,1393,1400,1417,1418,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1725,1726,1727,1729,1731,1732,1755,1763,1870,1888,1889,1908,1909,1913,1914,1915,1920,1923,1924,1939,1940,1942,1943,1947,1948,1953,1954,1955,1956,1957,1958,1973,1974,2053,2054,2071,2089,2090,2102,2103,2106,2120,2156,2157,2158,2160,2165,2168,2169,2170,2171,2174,2179,2180,2181,2182,2183,2187,2205,2206,2207,2208,2233,2235,2236,2237,2244,2248,2260,2261,2264,2265,2266,2267,2268,2269,2270,2305,2322,2323,2332,2335,2336,2337,2338,2339,2344,2345,2346,2348,2349,2350,2351,2354,2356,2360,2368,2369,2370,2372,2373,2374,2375,2376,2384,2385,2387,2403,2404,2408,2427,2428,2448,2449,2450,2451,2477,2503,2529,2559,2582,2586,3235,3236,3238,3239,3240,3241,3245,3247,3248,3249,3250,3251,3252,3256,3257,3258,3260,3261,3263,3275,3277,3278,3279,3280,3282,3283,3286,3295,3374,3375,3376,3377,3378,3385,3386,3392,3393,3394,3395,3396,3414,3416,3424,3426,3434,3435,3436,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3472,3473,3474,3475,3476,3503,3577,3586,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3664,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3812,3814,3815,3816,3817,3818,3819,3820,3821,3823,3824,3825,3833,3834,3840,3849,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3899,3900,3914,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3943,3944,3947,3987,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4066,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4127,4128,4129,4142,4147,4154,4202,4248,4249,4250,4264,4273,4274,4275,4278,4279,4280,4281,4283,4284,4285,4293,4306,4409,4416,4417,4418,4424,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4541,4548,4623,4627,4632,4633,4663,4664,4689,4696,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5797,5799,5800,5829,5830,5832,5834,5835,5836,5838,5841,5849,5859,5863,5912,5915,5930,6020,6035,6073,6115,6132,6167,6168,6180,6206,6207,6208,6210,6211,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6230,6231,6233,6243,6329,6391,6392,6523,6547,6570,6575,6606,6668,6788,7079,7170,7404,7603,8518,8886,9336,9456,9523,9524,10323,10373,10559,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11322,11324,11517,11518,11519,11520,11656,11680,11681,11682,11683,11697,11714,11858,11912,11913,11914,11915,11917,11918,11921,12347,12579,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,14266,14268,14270,14278,14425,14426,14433,203139,209797,214456,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,250484,250488,250618,250620,250622,250623,250624,250627,250629,250630,250650,250656,250689,250735,255066,255068,255069,255070,255072,255109,255964,256040,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,261368,262119,263397,263470,264081,264082,264083,266216,267307,267308,267314,268622,268623,268624,269134,270094,271334,271336,271346,271348,271351,271732,271749,271898,271903,274715,275044,275045,275046,277645}}
+data.Item[211853]={["name"]="Scroll: VOCE WELL"}
+data.Item[211854]={["name"]="Scroll: OMIT KESA"}
+data.Item[211855]={["name"]="Scroll: STHENIC LUNATE"}
 data.Item[211856]={["name"]="Resilient Mail Coif",["vendors"]={14753,14754}}
 data.Item[211857]={["name"]="Resilient Leather Mask",["vendors"]={14753,14754}}
 data.Item[211933]={["name"]="Waylaid Supplies: Rough Stone"}
@@ -31130,7 +31138,7 @@ data.Item[213123]={["name"]="Rune of Exposure",["vendors"]={233335,233428}}
 data.Item[213124]={["name"]="Rune of Close Combat",["vendors"]={233335,233428}}
 data.Item[213125]={["name"]="Rune of Invigoration",["vendors"]={233335,233428}}
 data.Item[213126]={["name"]="Rune of the Scrapper",["npcDrops"]={217783},["vendors"]={233335,233428}}
-data.Item[213127]={["name"]="Partial Mystical Notes",["npcDrops"]={780}}
+data.Item[213127]={["name"]="Partial Mystical Notes",["npcDrops"]={780},["startQuest"]=95384}
 data.Item[213128]={["name"]="Rune of Piety",["vendors"]={233335}}
 data.Item[213129]={["name"]="Rune of Light's Embrace",["vendors"]={233335}}
 data.Item[213130]={["name"]="Rune of Infusions",["vendors"]={233335}}
@@ -31168,11 +31176,11 @@ data.Item[213526]={["name"]="Hybrid Haunch",["npcDrops"]={2347,2473,2474}}
 data.Item[213527]={["name"]="Smuggler's Spice Blend",["relatedQuests"]={79677}}
 data.Item[213528]={["name"]="Balmy Brew"}
 data.Item[213529]={["name"]="Viscous Venom",["npcDrops"]={769}}
-data.Item[213543]={["name"]="Scroll: UPDOG",["npcDrops"]={92,314,315,412,503,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,744,745,746,747,750,751,752,755,757,759,760,762,764,765,766,767,768,771,772,775,780,781,782,783,784,854,855,856,858,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,943,976,977,978,979,1054,1061,1062,1081,1082,1084,1085,1087,1088,1094,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1364,1421,1488,1489,1490,1491,1492,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1783,1791,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2258,2271,2272,2287,2304,2306,2318,2319,2320,2347,2358,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2416,2417,2421,2423,2431,2440,2505,2522,2530,2534,2535,2536,2537,2541,2545,2547,2548,2549,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2599,2603,2611,2612,2618,2619,2628,2635,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2659,2680,2681,2686,2691,2692,2693,2694,2701,2715,2716,2717,2718,2721,2723,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2745,2748,2749,2760,2761,2762,2765,2773,2791,2793,2829,2830,2831,2893,2894,2906,2907,2919,2923,2925,2926,2927,2928,2929,2932,2945,3660,3941,3942,3974,3975,3976,3977,3983,3984,3985,4062,4063,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4386,4388,4391,4392,4393,4396,4397,4398,4400,4401,4402,4404,4405,4411,4412,4413,4414,4415,4420,4421,4422,4427,4457,4458,4461,4465,4466,4467,4468,4479,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4654,4655,4656,4657,4659,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4686,4689,4692,4693,4694,4695,4696,4697,4699,4700,4701,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5046,5184,5226,5228,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5259,5260,5262,5267,5268,5271,5272,5274,5278,5280,5283,5286,5288,5291,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5357,5358,5359,5360,5361,5362,5363,5364,5366,5419,5420,5422,5423,5424,5425,5426,5427,5428,5429,5431,5441,5450,5452,5453,5454,5455,5456,5457,5458,5459,5460,5461,5462,5465,5471,5472,5473,5474,5475,5477,5481,5485,5490,5600,5601,5615,5616,5617,5618,5623,5646,5648,5649,5650,5771,5839,5840,5843,5844,5846,5852,5853,5854,5855,5856,5858,5860,5861,5862,5934,5935,5979,5982,5984,5988,5990,5992,6068,6069,6116,6117,6125,6126,6127,6170,6190,6193,6194,6196,6212,6226,6227,6229,6230,6232,6234,6235,6238,6239,6375,6426,6427,6487,6488,6505,6506,6509,6511,6514,6517,6556,6557,6733,6910,7011,7012,7022,7023,7030,7033,7078,7086,7091,7105,7106,7113,7125,7153,7154,7155,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7286,7290,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7354,7356,7357,7358,7361,7396,7397,7405,7584,7604,7608,7725,7726,7727,7795,7796,7797,7800,7803,7805,7808,7809,7847,7848,7855,7856,7857,7858,7864,7872,7873,7874,7883,7977,7996,8095,8120,8127,8136,8311,8318,8319,8336,8337,8384,8419,8438,8442,8497,8504,8566,8567,8636,8637,8675,8759,8889,8890,8891,8912,8921,8956,8958,8959,8960,9162,9165,9166,9318,9377,9683,10081,11559,11561,11562,11563,11576,11577,11578,11685,11686,11687,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12046,12203,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12225,12236,12239,12240,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13596,13601,13696,13718,14123,14222,14235,14277,14661,203138,213795,217305,217836,218029,222233,222286,236028,250187,252711,253272,253275,253524,253525,253526,254283,254284,254560,255174,255207,255238,255262,255267,255271,255276,255309,255364,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257079,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263141,263196,263307,263343,263348,263380,263681,263749,263899,266357,266862,267065,268321,268831,269175,269254,270310,270589,270664,270667,270892,271338,271373,271458,271462,271780,271784,272228,272313,272315,272389,276401}}
-data.Item[213544]={["name"]="Scroll: TOPAZ YORAK",["npcDrops"]={92,314,315,507,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,729,730,731,736,740,741,742,743,744,745,746,747,750,751,752,755,757,759,760,762,764,765,766,767,768,769,772,775,780,781,782,783,784,815,854,855,856,858,871,873,875,877,879,920,921,922,937,938,939,940,941,942,976,978,979,1054,1060,1061,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1364,1421,1487,1488,1489,1490,1491,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1783,1791,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2271,2272,2287,2304,2306,2318,2319,2320,2347,2358,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2420,2421,2423,2431,2473,2474,2505,2521,2522,2534,2535,2537,2545,2546,2547,2548,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2599,2611,2618,2619,2628,2635,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2680,2681,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2719,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2739,2740,2742,2743,2745,2748,2760,2761,2762,2763,2764,2765,2773,2783,2791,2829,2830,2831,2893,2894,2906,2907,2923,2924,2925,2926,2927,2928,2929,2944,2945,3660,3940,3942,3974,3975,3976,3977,3983,3984,3985,4062,4110,4130,4131,4132,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4341,4342,4343,4344,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4386,4388,4389,4392,4393,4396,4397,4400,4401,4402,4404,4405,4411,4413,4414,4415,4420,4421,4422,4427,4457,4458,4461,4465,4466,4467,4469,4479,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4653,4654,4655,4656,4657,4658,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4689,4692,4693,4695,4696,4697,4699,4700,4701,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4841,4842,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5046,5184,5226,5228,5229,5232,5234,5235,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5259,5260,5261,5262,5263,5267,5268,5270,5271,5272,5274,5277,5278,5280,5283,5286,5288,5291,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5328,5331,5332,5333,5334,5335,5336,5337,5357,5358,5359,5360,5361,5362,5363,5364,5366,5419,5420,5421,5422,5423,5424,5425,5426,5428,5429,5430,5431,5441,5451,5452,5453,5454,5455,5456,5457,5459,5460,5461,5462,5471,5472,5473,5474,5475,5477,5481,5485,5490,5600,5601,5615,5616,5617,5618,5622,5623,5643,5648,5649,5650,5760,5771,5833,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5861,5862,5974,5982,5984,5988,5990,5992,6068,6069,6116,6117,6125,6126,6127,6170,6190,6193,6194,6196,6212,6226,6227,6229,6230,6232,6234,6235,6238,6239,6375,6377,6426,6427,6487,6488,6505,6506,6507,6508,6509,6511,6517,6556,6557,6910,7011,7012,7022,7030,7078,7086,7091,7097,7105,7106,7109,7113,7125,7153,7154,7155,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7286,7290,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7584,7608,7725,7726,7727,7795,7796,7797,7800,7803,7808,7809,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,7996,7997,8095,8120,8127,8207,8311,8318,8319,8337,8384,8438,8442,8497,8504,8566,8567,8636,8667,8759,8762,8889,8890,8891,8909,8921,8956,8958,8959,8960,9162,9165,9166,9318,9377,9396,9547,9683,10082,11559,11561,11562,11563,11576,11577,11578,11685,11686,11687,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12046,12203,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12225,12236,12237,12239,12241,12243,12258,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13696,13718,14123,14221,14225,14228,14235,14236,14661,203138,213795,217305,218029,222286,236028,247470,250187,252711,253272,253524,253525,253526,254283,254284,254560,255174,255262,255267,255271,255276,255309,255364,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256410,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259758,259801,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,266357,266862,267065,268321,268423,268462,268831,269175,270589,270664,270667,270892,271338,271458,271460,271462,271784,272228,272313,272315,272389}}
-data.Item[213545]={["name"]="Scroll: PEATCHY ATTAX",["npcDrops"]={92,314,315,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,729,730,731,736,740,741,742,743,744,745,746,747,750,751,752,755,757,759,760,761,762,764,765,766,767,769,772,775,780,781,782,783,784,814,818,854,855,856,858,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,976,977,978,979,1054,1061,1062,1081,1082,1084,1085,1087,1088,1094,1096,1097,1108,1114,1140,1142,1144,1150,1151,1152,1200,1364,1487,1488,1489,1490,1491,1492,1493,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1783,1791,1822,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2271,2272,2287,2304,2306,2318,2319,2320,2347,2358,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2416,2417,2420,2422,2423,2431,2440,2505,2522,2534,2535,2536,2537,2544,2545,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2599,2603,2611,2618,2619,2628,2635,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2658,2659,2680,2681,2686,2691,2692,2693,2694,2701,2715,2716,2717,2718,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2739,2740,2742,2743,2748,2749,2760,2761,2762,2763,2764,2783,2791,2793,2829,2830,2831,2892,2893,2894,2906,2907,2919,2923,2924,2925,2926,2927,2928,2929,2945,3940,3974,3975,3976,3977,3983,3984,4062,4063,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4374,4376,4377,4378,4379,4386,4387,4390,4391,4392,4393,4396,4397,4398,4400,4401,4402,4404,4405,4411,4412,4413,4414,4415,4420,4421,4422,4425,4427,4457,4458,4461,4465,4466,4467,4468,4469,4479,4480,4481,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4654,4655,4656,4657,4658,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4679,4680,4681,4682,4684,4685,4689,4692,4693,4695,4696,4697,4699,4700,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4728,4729,4834,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5046,5057,5184,5225,5226,5229,5232,5234,5236,5237,5238,5239,5240,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5259,5260,5261,5262,5263,5267,5268,5269,5270,5271,5277,5278,5280,5283,5286,5287,5291,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5335,5336,5337,5347,5357,5358,5359,5360,5361,5363,5364,5366,5402,5419,5420,5421,5422,5423,5424,5425,5426,5427,5428,5429,5431,5451,5452,5453,5454,5455,5456,5457,5458,5459,5460,5461,5462,5471,5472,5473,5474,5475,5481,5485,5490,5602,5615,5616,5617,5618,5623,5643,5646,5648,5649,5650,5760,5771,5833,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5861,5862,5935,5979,5982,5984,5988,5990,6068,6070,6116,6117,6125,6126,6127,6170,6190,6193,6194,6196,6212,6226,6227,6228,6229,6230,6232,6234,6235,6238,6239,6377,6426,6427,6487,6505,6506,6507,6508,6509,6511,6514,6517,6556,6910,7011,7012,7022,7023,7030,7033,7044,7078,7086,7091,7097,7105,7106,7109,7113,7125,7153,7154,7155,7175,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7357,7358,7361,7396,7397,7405,7584,7605,7606,7608,7725,7726,7727,7795,7796,7800,7803,7805,7808,7809,7847,7848,7855,7856,7857,7858,7864,7872,7873,7874,7883,7977,7996,8075,8095,8120,8127,8136,8311,8318,8319,8337,8384,8438,8497,8504,8566,8567,8636,8637,8759,8889,8890,8891,8912,8917,8921,8932,8956,8958,8959,8960,9162,9165,9166,9318,9377,9477,9545,9683,10082,11559,11561,11562,11563,11576,11577,11685,11686,11687,11777,11778,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12046,12203,12206,12216,12217,12218,12219,12220,12221,12222,12223,12225,12239,12240,12241,12242,12243,12258,12347,12369,12676,12865,12977,13019,13141,13142,13282,13323,13596,13696,13718,14123,14281,14447,14448,14661,213795,217305,217836,218029,222286,236028,247470,250187,252711,253272,253524,253525,253526,254284,254560,255174,255238,255262,255267,255271,255276,255309,255364,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259801,259979,259981,259987,260211,260225,260235,260353,260419,260429,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,266357,266862,268321,268423,268831,269175,269254,270310,270664,270667,270892,271338,271373,271458,271460,271462,271780,271784,272228,272313,272315,272389}}
-data.Item[213546]={["name"]="Scroll: SHOOBEEDOOP",["npcDrops"]={92,314,315,507,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,743,744,745,746,747,750,751,752,755,757,759,760,761,762,764,765,766,767,768,769,771,772,780,781,782,783,784,813,854,855,856,858,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,943,950,976,977,978,979,1054,1061,1062,1081,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1140,1142,1144,1150,1151,1152,1200,1364,1487,1488,1489,1490,1491,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1783,1791,1822,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2258,2271,2272,2287,2304,2306,2318,2319,2320,2347,2358,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2416,2417,2423,2431,2440,2505,2521,2530,2535,2536,2537,2545,2546,2547,2548,2550,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2599,2611,2615,2618,2619,2628,2635,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2659,2680,2681,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2719,2720,2721,2725,2726,2727,2728,2729,2732,2733,2735,2736,2739,2740,2742,2743,2748,2754,2760,2761,2762,2765,2773,2783,2791,2829,2830,2831,2893,2894,2906,2907,2923,2924,2925,2926,2927,2928,2929,2932,2945,3940,3974,3975,3976,3977,3983,3984,3985,4062,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4374,4376,4377,4378,4379,4382,4386,4390,4391,4392,4393,4396,4397,4398,4401,4405,4411,4412,4413,4414,4415,4421,4422,4425,4427,4457,4458,4460,4461,4465,4466,4467,4468,4479,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4653,4654,4655,4656,4657,4658,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4680,4681,4682,4684,4685,4687,4689,4690,4692,4693,4695,4696,4697,4699,4700,4701,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4726,4727,4728,4729,4834,4841,4844,4845,4846,4847,4848,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,5044,5045,5046,5184,5226,5228,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5259,5260,5261,5262,5263,5267,5268,5270,5271,5272,5274,5276,5277,5278,5280,5283,5286,5287,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5356,5357,5359,5360,5361,5362,5363,5364,5366,5401,5419,5420,5421,5422,5423,5424,5425,5426,5428,5429,5441,5450,5451,5452,5453,5455,5456,5457,5458,5459,5461,5462,5471,5472,5473,5474,5475,5477,5481,5485,5490,5600,5601,5615,5616,5617,5618,5623,5647,5648,5649,5650,5760,5771,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5861,5862,5881,5976,5982,5984,5988,5990,5992,6068,6070,6116,6117,6125,6126,6127,6170,6190,6193,6194,6196,6212,6226,6227,6228,6229,6230,6232,6234,6235,6375,6426,6427,6487,6505,6506,6508,6509,6511,6514,6517,6556,6733,7011,7012,7022,7023,7030,7033,7078,7086,7091,7097,7105,7106,7109,7113,7153,7154,7155,7175,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7396,7397,7405,7584,7604,7605,7606,7725,7726,7727,7795,7796,7797,7800,7808,7809,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,7977,8095,8120,8127,8136,8207,8210,8311,8318,8319,8336,8337,8384,8419,8438,8504,8566,8567,8636,8667,8759,8889,8890,8891,8909,8912,8921,8927,8956,8958,8959,8960,9162,9165,9166,9318,9377,9683,10082,11559,11561,11562,11563,11576,11577,11578,11686,11687,11688,11777,11778,11781,11782,11783,11784,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12046,12203,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12224,12225,12240,12241,12242,12243,12347,12369,12676,12976,12977,13019,13141,13142,13323,13596,13718,14123,14228,14277,14661,213795,217305,218032,236028,246992,247470,250187,252711,253272,253524,253525,253526,254283,254284,254560,255174,255238,255262,255267,255271,255276,255309,255364,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256410,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260801,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,266357,266862,267065,268321,268423,268831,269175,269254,270664,270667,271338,271373,271458,271460,271462,271784,272228,272313,272315,272389,276401}}
-data.Item[213547]={["name"]="Scroll: THAW WORDS",["npcDrops"]={92,314,315,503,507,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,723,728,729,730,731,736,740,741,742,743,744,745,746,747,750,751,752,755,757,759,760,762,764,765,766,767,768,771,772,780,781,782,783,784,813,855,856,858,862,871,873,877,879,905,920,921,922,937,938,939,940,941,942,943,950,976,978,979,1054,1059,1061,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1364,1487,1488,1489,1490,1491,1493,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1706,1713,1754,1783,1791,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2258,2271,2272,2287,2304,2318,2319,2320,2358,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2416,2417,2420,2421,2423,2431,2440,2474,2505,2521,2530,2534,2535,2536,2544,2545,2546,2547,2549,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2577,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2599,2611,2618,2619,2624,2628,2635,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2649,2650,2651,2652,2653,2655,2656,2657,2658,2659,2680,2681,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2721,2723,2725,2726,2727,2728,2729,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2748,2749,2760,2761,2762,2763,2791,2793,2829,2830,2831,2893,2894,2906,2907,2923,2924,2925,2926,2927,2928,2929,2932,2945,3940,3941,3942,3974,3975,3976,3977,3983,3984,3985,4062,4063,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4374,4376,4377,4378,4385,4386,4387,4391,4392,4393,4396,4397,4398,4401,4404,4405,4411,4412,4413,4414,4415,4420,4421,4427,4457,4458,4460,4461,4465,4466,4467,4479,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4543,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4653,4654,4655,4656,4657,4658,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4687,4689,4692,4695,4696,4697,4699,4700,4701,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4844,4845,4846,4847,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5225,5226,5228,5229,5232,5234,5235,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5259,5260,5261,5262,5267,5268,5269,5270,5271,5272,5274,5277,5278,5280,5283,5286,5287,5288,5291,5292,5293,5295,5296,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5335,5336,5337,5349,5356,5357,5358,5360,5361,5362,5363,5364,5366,5401,5419,5420,5422,5423,5424,5425,5426,5427,5428,5429,5430,5441,5451,5452,5453,5455,5456,5457,5458,5459,5460,5461,5462,5471,5472,5473,5474,5475,5481,5485,5490,5600,5601,5615,5616,5617,5618,5623,5643,5648,5649,5650,5771,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5861,5862,5933,5935,5979,5982,5984,5985,5988,5990,5992,6068,6069,6070,6116,6117,6125,6126,6127,6170,6190,6193,6194,6196,6212,6226,6227,6228,6229,6230,6232,6234,6235,6238,6239,6375,6426,6427,6487,6489,6505,6506,6507,6508,6509,6511,6514,6517,6556,6557,6733,6910,7011,7012,7030,7033,7078,7086,7105,7106,7109,7113,7125,7153,7154,7155,7175,7228,7246,7247,7267,7268,7269,7271,7273,7274,7275,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7584,7604,7606,7608,7725,7726,7727,7795,7797,7800,7803,7805,7808,7809,7847,7855,7856,7857,7858,7864,7872,7873,7874,7883,7977,8095,8120,8136,8311,8318,8319,8337,8384,8438,8497,8504,8566,8567,8580,8636,8637,8759,8889,8890,8891,8909,8912,8921,8956,8958,8959,8960,9162,9165,9166,9318,9377,9396,9545,9683,10080,10082,11559,11561,11562,11563,11576,11577,11578,11685,11686,11687,11777,11778,11781,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11794,11937,12046,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12224,12225,12236,12237,12243,12258,12347,12369,12676,12865,12976,13019,13141,13142,13323,13599,13696,13718,14123,14221,14231,14235,14277,213795,217305,217836,218029,218032,222233,236028,247470,250187,252711,253272,253524,253525,253526,254283,254284,254560,255174,255207,255238,255262,255267,255271,255276,255309,255364,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256892,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259056,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263681,263749,263899,266862,267065,268321,268423,268831,269175,269254,270310,270589,270664,270667,270892,271338,271373,271458,271460,271462,271784,272228,272313,272315,272389,276401}}
+data.Item[213543]={["name"]="Scroll: UPDOG"}
+data.Item[213544]={["name"]="Scroll: TOPAZ YORAK"}
+data.Item[213545]={["name"]="Scroll: PEATCHY ATTAX"}
+data.Item[213546]={["name"]="Scroll: SHOOBEEDOOP"}
+data.Item[213547]={["name"]="Scroll: THAW WORDS"}
 data.Item[213548]={["name"]="Scroll of Liminal Passage"}
 data.Item[213549]={["name"]="Scroll of Arcane Angling"}
 data.Item[213550]={["name"]="Scroll of Polymorph: Odd Melon"}
@@ -31185,7 +31193,7 @@ data.Item[213562]={["name"]="Bug Catching Net"}
 data.Item[213563]={["name"]="Field Guide"}
 data.Item[213564]={["name"]="Scroll of Minor Evocation"}
 data.Item[213565]={["name"]="Entomology Starter Kit",["vendors"]={217412}}
-data.Item[213566]={["name"]="Arbor Tarantula Specimen",["npcDrops"]={217588}}
+data.Item[213566]={["name"]="Arbor Tarantula Specimen",["npcDrops"]={217588},["relatedQuests"]={93176}}
 data.Item[213567]={["name"]="Flesh Picker Specimen",["npcDrops"]={217590}}
 data.Item[213568]={["name"]="Hay Weevil Specimen",["npcDrops"]={217589}}
 data.Item[213583]={["name"]="Brimstone Carving"}
@@ -31217,10 +31225,10 @@ data.Item[215367]={["name"]="Pattern: Faintly Glowing Leather",["vendors"]={2176
 data.Item[215368]={["name"]="Pattern: Hyperconductive Arcano-Filament",["vendors"]={217689}}
 data.Item[215369]={["name"]="Pattern: Invoker's Cord",["npcDrops"]={531},["vendors"]={3364,4168}}
 data.Item[215370]={["name"]="Pattern: Invoker's Mantle",["npcDrops"]={429},["vendors"]={3364,4168}}
-data.Item[215373]={["name"]="Silver Hand Training Hammer",["npcDrops"]={4283,4286,4287,4288,4290,4292,4296,4298,4299,4306,4540,4280,4281,4282,4285,4289,4291,4293,4294,4295,4297,4300,4301,4302,4303}}
-data.Item[215374]={["name"]="Ancestral Sword",["npcDrops"]={4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,4280,4281,4282,4285}}
-data.Item[215375]={["name"]="Tactician's Staff",["npcDrops"]={4283,4285,4287,4288,4293,4298,4299,4306,4280,4281,4282,4284,4286,4289,4290,4291,4292,4294,4295,4296,4297,4300,4301,4302,4303,4540}}
-data.Item[215376]={["name"]="Crusader's Mace",["npcDrops"]={4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,4280}}
+data.Item[215373]={["name"]="Silver Hand Training Hammer",["npcDrops"]={4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,4280}}
+data.Item[215374]={["name"]="Ancestral Sword",["npcDrops"]={4282,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,4280,4281,4284}}
+data.Item[215375]={["name"]="Tactician's Staff",["npcDrops"]={4280,4281,4282,4283,4284,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540}}
+data.Item[215376]={["name"]="Crusader's Mace",["npcDrops"]={4280,4281,4282,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4306,4540,4284}}
 data.Item[215383]={["name"]="Plans: Reflective Truesilver Braincage",["vendors"]={217689}}
 data.Item[215384]={["name"]="Plans: Low-Background Truesilver Plates",["vendors"]={217689}}
 data.Item[215385]={["name"]="Waylaid Supplies: Gold Bars",["npcDrops"]={92,587,588,595,667,682,683,684,685,686,689,691,696,697,699,701,736,740,741,755,757,764,765,772,780,858,920,937,940,941,942,1082,1085,1096,1150,1151,1557,1562,2240,2241,2242,2245,2246,2248,2249,2251,2252,2253,2271,2272,2319,2358,2359,2369,2371,2376,2377,2406,2407,2408,2554,2555,2556,2559,2562,2564,2572,2574,2575,2586,2589,2618,2619,2628,2727,2729,2731,2739,2743,4130,4133,4139,4140,4142,4147,4150,4151,4154,4308,4329,4357,4359,4361,4376,4396,4411,4479,4490,4633,4634,4635,4636,4637,4638,4640,4641,4642,4644,4648,4666,4670,4673,4696,4702,4711,4712,4714,4728,4729,5229,5232,5253,5335,5616,6222,6224,7078,7175,7333,7344,7346,7603,11561,11562,11563,221282,221283}}
@@ -31290,13 +31298,13 @@ data.Item[215824]={["name"]="A Luddite's Guide to Caring for Your Demonic Pet"}
 data.Item[216483]={["name"]="Witherbark Mallet",["npcDrops"]={2552,2553,2554,2555,2556,2557}}
 data.Item[216491]={["name"]="Shipment of Stranglethorn Lumber",["vendors"]={218115,222413}}
 data.Item[216492]={["name"]="Whistle of the Mottled Raptor",["vendors"]={218115,222413}}
-data.Item[216523]={["name"]="Rusted Cage Key",["npcDrops"]={759,762}}
+data.Item[216523]={["name"]="Rusted Cage Key"}
 data.Item[216606]={["name"]="Rune of Two-Handed Mastery",["vendors"]={233428}}
-data.Item[216610]={["name"]="Orders from the Grand Crusader"}
+data.Item[216610]={["name"]="Orders from the Grand Crusader",["relatedQuests"]={79945}}
 data.Item[216616]={["name"]="Compound Cage Key",["npcDrops"]={813,939,978}}
 data.Item[216617]={["name"]="Kurzen Fighter's Uniform"}
 data.Item[216618]={["name"]="Captain Aransas' Reward"}
-data.Item[216619]={["name"]="Student Fodder",["questRewards"]={79976,79980}}
+data.Item[216619]={["name"]="Student Fodder",["questRewards"]={79976,79980,82062}}
 data.Item[216633]={["name"]="Hydraulic Truesilver Strut"}
 data.Item[216634]={["name"]="GG12-082 Cartridge Fuse",["npcDrops"]={6224,6225,6226,6227,6229,6230,6232,6233,6234,6235,215728,218242,220072}}
 data.Item[216635]={["name"]="Spent Voidcore",["npcDrops"]={2596,5335,5336,5337}}
@@ -31314,10 +31322,10 @@ data.Item[216948]={["name"]="Odd Dalaran Relic",["npcDrops"]={218931}}
 data.Item[216949]={["name"]="Heavy Dalaran Relic",["npcDrops"]={218931}}
 data.Item[216950]={["name"]="Creepy Dalaran Relic",["npcDrops"]={218931}}
 data.Item[216951]={["name"]="Slippery Dalaran Relic",["npcDrops"]={218931}}
-data.Item[216956]={["name"]="Torn Letter",["npcDrops"]={4668,4705,217392}}
+data.Item[216956]={["name"]="Torn Letter",["npcDrops"]={4668,4705,217392},["relatedQuests"]={79939}}
 data.Item[217014]={["name"]="Supply Bag"}
 data.Item[217017]={["name"]="Fishing Tournament!"}
-data.Item[217161]={["name"]="Torn Mystical Scroll",["npcDrops"]={780,1564}}
+data.Item[217161]={["name"]="Torn Mystical Scroll",["npcDrops"]={780,1564},["startQuest"]=95385}
 data.Item[217244]={["name"]="Pattern: Crimson Silk Robe",["vendors"]={6568}}
 data.Item[217249]={["name"]="Pattern: Earthen Silk Belt",["npcDrops"]={92,587,684,690,697,766,780,1096,2242,2254,2287,2566,2570,2588,2726,2729,2731,4286,4287,4289,4290,4291,4292,4294,4295,4296,4298,4299,4300,4301,4302,4303,4304,4308,4329,4540,5251,5253,5336,5649,6206,6212,6233,6329,6426,6427,6487,7246,7286,7347,7352,7353,7603,14123,216669,221261,221283}}
 data.Item[217251]={["name"]="Pattern: Crimson Silk Shoulders",["npcDrops"]={978,1152,1557,2246,2253,2256,2287,2588,2735,2740,2742,3983,4286,4287,4288,4290,4291,4292,4294,4295,4298,4299,4300,4301,4302,4303,4304,4308,4359,4377,4540,4674,4699,4712,4851,4852,4856,5649,5650,6206,6212,6223,6233,6329,7269,7286,7328,7337,7346,7347,7348,7603,8759,11561,215728,216669,221259}}
@@ -31365,7 +31373,8 @@ data.Item[217727]={["name"]="Ward of the Dead"}
 data.Item[217736]={["name"]="Rune of the Coterie",["vendors"]={233335,233428}}
 data.Item[217737]={["name"]="Modified Talisman"}
 data.Item[219147]={["name"]="Rune of Grace",["vendors"]={214954,233335}}
-data.Item[219345]={["name"]="Infernal Lasso"}
+data.Item[219343]={["name"]="Filcher's Cowl",["questRewards"]={80455}}
+data.Item[219345]={["name"]="Infernal Lasso",["questRewards"]={81919}}
 data.Item[219399]={["name"]="Nightmare Moss"}
 data.Item[219401]={["name"]="Cold Iron Ore"}
 data.Item[219402]={["name"]="Dream-Touched Dragonscale",["npcDrops"]={221176,221200,221204}}
@@ -31562,8 +31571,8 @@ data.Item[220105]={["name"]="Deputization Authorization: Feralas Mission XVII"}
 data.Item[220106]={["name"]="Deputization Authorization: Feralas Mission XVIII"}
 data.Item[220164]={["name"]="Rune of the Gladiator",["vendors"]={233335,233428}}
 data.Item[220165]={["name"]="Rune of Wrath",["npcDrops"]={221828},["vendors"]={233335}}
-data.Item[220166]={["name"]="Fiery Infernal Core",["npcDrops"]={7135,7136,9878,9879}}
-data.Item[220167]={["name"]="Shimmering Grave Dust"}
+data.Item[220166]={["name"]="Fiery Infernal Core",["npcDrops"]={7135,7136},["relatedQuests"]={81790}}
+data.Item[220167]={["name"]="Shimmering Grave Dust",["relatedQuests"]={81790}}
 data.Item[220168]={["name"]="Triple-Brewed Molten Lager",["vendors"]={9499}}
 data.Item[220169]={["name"]="Symbol of Faith"}
 data.Item[220170]={["name"]="Note from Gregory"}
@@ -31585,7 +31594,7 @@ data.Item[220375]={["name"]="Fragment of Air"}
 data.Item[220446]={["name"]="Otherworldly Treasure"}
 data.Item[220510]={["name"]="Elemental Essence",["npcDrops"]={5461,5462}}
 data.Item[220525]={["name"]="Glowing Fragment of Air"}
-data.Item[220606]={["name"]="Idol of the Dream",["npcDrops"]={221943}}
+data.Item[220606]={["name"]="Idol of the Dream"}
 data.Item[220610]={["name"]="Rune of Mental Dexterity",["npcDrops"]={222897},["vendors"]={233428}}
 data.Item[220612]={["name"]="Rune of Tidal Waves",["vendors"]={233428}}
 data.Item[220613]={["name"]="Rune of Rolling Thunder",["vendors"]={233428}}
@@ -31798,7 +31807,7 @@ data.Item[221305]={["name"]="Seven of Nightmares",["npcDrops"]={1783,2643,4465,4
 data.Item[221306]={["name"]="Eight of Nightmares",["npcDrops"]={1783,1795,1883,2644,2647,2648,4465,4855,5648,5650,5843,7011,7035,7038,7110,7155,7156,7246,7286,7320,7440,8889,8890,8891,8892,8893,8894,8898,8899,8912,8914,8915,9033,9043,9045,9097,9098,9200,9240,9257,9267,9462,9545,9547,10411,11442,11443,11451,203138,224259,224260,224262,224263,228918,228919,240782,240786,240788,240793,240798,241120,241665,242106,242109,242112}}
 data.Item[221314]={["name"]="Wanted Notice",["npcDrops"]={222525}}
 data.Item[221315]={["name"]="Traveler's Symbols",["vendors"]={214954}}
-data.Item[221316]={["name"]="Premo's Poise-Demanding Uniform",["vendors"]={214954}}
+data.Item[221316]={["name"]="Premo's Poise-Demanding Uniform",["questRewards"]={82062},["vendors"]={214954}}
 data.Item[221317]={["name"]="Feralas Leycryst",["npcDrops"]={222407}}
 data.Item[221318]={["name"]="Azshara Leycryst",["npcDrops"]={222407}}
 data.Item[221319]={["name"]="Blackrock Leycryst",["npcDrops"]={222407}}
@@ -31969,6 +31978,7 @@ data.Item[226678]={["name"]="Premonition and Combat Foresight",["vendors"]={2333
 data.Item[226679]={["name"]="Timeless Wanderer's Insights",["vendors"]={233335,233428}}
 data.Item[226680]={["name"]="Rune of the First Warrior",["vendors"]={233335,233428}}
 data.Item[226694]={["name"]="Rune of Defense Specialization",["vendors"]={233335,233428}}
+data.Item[226697]={["name"]="Red Bag",["questRewards"]={84146}}
 data.Item[226698]={["name"]="Vertically Composited Patch Hampler",["npcDrops"]={228230,228231,228232,228233,228609,228610,261023,261027,261028,261365,261531}}
 data.Item[226699]={["name"]="Brass-fitted Flam-Tamp Flange",["npcDrops"]={228230,228231,228232,228233,228609,228610,261023,261027,261028,261365,261531}}
 data.Item[226772]={["name"]="Feralheart Sash",["vendors"]={230317,230319,230565,230566}}
@@ -32003,6 +32013,14 @@ data.Item[226801]={["name"]="Feralheart Faceguard",["vendors"]={230317,230319,23
 data.Item[226802]={["name"]="Feralheart Grips",["vendors"]={230317,230319,230565,230566}}
 data.Item[226803]={["name"]="Feralheart Treads",["vendors"]={230317,230319,230565,230566}}
 data.Item[226804]={["name"]="Feralheart Armor",["vendors"]={230317,230319,230565,230566}}
+data.Item[226815]={["name"]="Feralheart Wrists"}
+data.Item[226816]={["name"]="Feralheart Waist"}
+data.Item[226817]={["name"]="Feralheart Shoulders"}
+data.Item[226818]={["name"]="Feralheart Legs"}
+data.Item[226819]={["name"]="Feralheart Helm"}
+data.Item[226820]={["name"]="Feralheart Gloves"}
+data.Item[226821]={["name"]="Feralheart Boots"}
+data.Item[226822]={["name"]="Feralheart Chest"}
 data.Item[226825]={["name"]="Darkmantle Tunic",["vendors"]={230317,230319,230565,230566}}
 data.Item[226826]={["name"]="Darkmantle Spaulders",["vendors"]={230317,230319,230565,230566}}
 data.Item[226827]={["name"]="Darkmantle Pants",["vendors"]={230317,230319,230565,230566}}
@@ -32011,7 +32029,15 @@ data.Item[226829]={["name"]="Darkmantle Cap",["vendors"]={230317,230319,230565,2
 data.Item[226830]={["name"]="Darkmantle Bracers",["vendors"]={230317,230319,230565,230566}}
 data.Item[226831]={["name"]="Darkmantle Footpads",["vendors"]={230317,230319,230565,230566}}
 data.Item[226832]={["name"]="Darkmantle Belt",["vendors"]={230317,230319,230565,230566}}
-data.Item[226856]={["name"]="Guided Buoyancy Accelerant",["vendors"]={214954}}
+data.Item[226845]={["name"]="Darkmantle Wrists"}
+data.Item[226846]={["name"]="Darkmantle Waist"}
+data.Item[226847]={["name"]="Darkmantle Shoulders"}
+data.Item[226848]={["name"]="Darkmantle Legs"}
+data.Item[226849]={["name"]="Darkmantle Helm"}
+data.Item[226850]={["name"]="Darkmantle Gloves"}
+data.Item[226851]={["name"]="Darkmantle Boots"}
+data.Item[226852]={["name"]="Darkmantle Chest"}
+data.Item[226856]={["name"]="Guided Buoyancy Accelerant",["questRewards"]={84135},["vendors"]={214954}}
 data.Item[226857]={["name"]="Battleboots of Heroism",["vendors"]={230317,230319,230565,230566}}
 data.Item[226858]={["name"]="Spaulders of Heroism",["vendors"]={230317,230319,230565,230566}}
 data.Item[226859]={["name"]="Legplates of Heroism",["vendors"]={230317,230319,230565,230566}}
@@ -32028,6 +32054,14 @@ data.Item[226869]={["name"]="Faceguard of Heroism",["vendors"]={230317,230319,23
 data.Item[226870]={["name"]="Handguards of Heroism",["vendors"]={230317,230319,230565,230566}}
 data.Item[226871]={["name"]="Sabatons of Heroism",["vendors"]={230317,230319,230565,230566}}
 data.Item[226872]={["name"]="Chestguard of Heroism",["vendors"]={230317,230319,230565,230566}}
+data.Item[226873]={["name"]="Wrists of Heroism"}
+data.Item[226874]={["name"]="Waist of Heroism"}
+data.Item[226875]={["name"]="Shoulders of Heroism"}
+data.Item[226876]={["name"]="Legs of Heroism"}
+data.Item[226877]={["name"]="Helm of Heroism"}
+data.Item[226878]={["name"]="Gloves of Heroism"}
+data.Item[226879]={["name"]="Boots of Heroism"}
+data.Item[226880]={["name"]="Chest of Heroism"}
 data.Item[226881]={["name"]="Beastmaster's Treads",["vendors"]={230317,230319,230565,230566}}
 data.Item[226882]={["name"]="Beastmaster's Pants",["vendors"]={230317,230319,230565,230566}}
 data.Item[226883]={["name"]="Beastmaster's Gauntlets",["vendors"]={230317,230319,230565,230566}}
@@ -32036,6 +32070,14 @@ data.Item[226885]={["name"]="Beastmaster's Bindings",["vendors"]={230317,230319,
 data.Item[226886]={["name"]="Beastmaster's Tunic",["vendors"]={230317,230319,230565,230566}}
 data.Item[226887]={["name"]="Beastmaster's Cap",["vendors"]={230317,230319,230565,230566}}
 data.Item[226888]={["name"]="Beastmaster's Belt",["vendors"]={230317,230319,230565,230566}}
+data.Item[226897]={["name"]="Beastmaster's Wrists"}
+data.Item[226898]={["name"]="Beastmaster's Waist"}
+data.Item[226899]={["name"]="Beastmaster's Shoulders"}
+data.Item[226900]={["name"]="Beastmaster's Legs"}
+data.Item[226901]={["name"]="Beastmaster's Helm"}
+data.Item[226902]={["name"]="Beastmaster's Gloves"}
+data.Item[226903]={["name"]="Beastmaster's Boots"}
+data.Item[226904]={["name"]="Beastmaster's Chest"}
 data.Item[226905]={["name"]="Deathmist Belt",["vendors"]={230317,230319,230565,230566}}
 data.Item[226906]={["name"]="Deathmist Robe",["vendors"]={230317,230319,230565,230566}}
 data.Item[226907]={["name"]="Deathmist Bracers",["vendors"]={230317,230319,230565,230566}}
@@ -32044,6 +32086,14 @@ data.Item[226909]={["name"]="Deathmist Mask",["vendors"]={230317,230319,230565,2
 data.Item[226910]={["name"]="Deathmist Leggings",["vendors"]={230317,230319,230565,230566}}
 data.Item[226911]={["name"]="Deathmist Wraps",["vendors"]={230317,230319,230565,230566}}
 data.Item[226912]={["name"]="Deathmist Mantle",["vendors"]={230317,230319,230565,230566}}
+data.Item[226921]={["name"]="Deathmist Wrists"}
+data.Item[226922]={["name"]="Deathmist Waist"}
+data.Item[226923]={["name"]="Deathmist Shoulders"}
+data.Item[226924]={["name"]="Deathmist Legs"}
+data.Item[226925]={["name"]="Deathmist Helm"}
+data.Item[226926]={["name"]="Deathmist Gloves"}
+data.Item[226927]={["name"]="Deathmist Boots"}
+data.Item[226928]={["name"]="Deathmist Chest"}
 data.Item[226929]={["name"]="Sorcerer's Bindings",["vendors"]={230317,230319,230565,230566}}
 data.Item[226930]={["name"]="Sorcerer's Gauntlets",["vendors"]={230317,230319,230565,230566}}
 data.Item[226931]={["name"]="Sorcerer's Sandals",["vendors"]={230317,230319,230565,230566}}
@@ -32052,6 +32102,14 @@ data.Item[226933]={["name"]="Sorcerer's Leggings",["vendors"]={230317,230319,230
 data.Item[226934]={["name"]="Sorcerer's Belt",["vendors"]={230317,230319,230565,230566}}
 data.Item[226935]={["name"]="Sorcerer's Crown",["vendors"]={230317,230319,230565,230566}}
 data.Item[226936]={["name"]="Sorcerer's Mantle",["vendors"]={230317,230319,230565,230566}}
+data.Item[226937]={["name"]="Sorcerer's Wrists"}
+data.Item[226938]={["name"]="Sorcerer's Waist"}
+data.Item[226939]={["name"]="Sorcerer's Shoulders"}
+data.Item[226940]={["name"]="Sorcerer's Legs"}
+data.Item[226941]={["name"]="Sorcerer's Helm"}
+data.Item[226942]={["name"]="Sorcerer's Gloves"}
+data.Item[226943]={["name"]="Sorcerer's Boots"}
+data.Item[226944]={["name"]="Sorcerer's Chest"}
 data.Item[226945]={["name"]="Virtuous Robe",["vendors"]={230317,230319,230565,230566}}
 data.Item[226946]={["name"]="Virtuous Skirt",["vendors"]={230317,230319,230565,230566}}
 data.Item[226947]={["name"]="Virtuous Crown",["vendors"]={230317,230319,230565,230566}}
@@ -32068,6 +32126,14 @@ data.Item[226957]={["name"]="Virtuous Cowl",["vendors"]={230317,230319,230565,23
 data.Item[226958]={["name"]="Virtuous Hands",["vendors"]={230317,230319,230565,230566}}
 data.Item[226959]={["name"]="Virtuous Slippers",["vendors"]={230317,230319,230565,230566}}
 data.Item[226960]={["name"]="Virtuous Gown",["vendors"]={230317,230319,230565,230566}}
+data.Item[226961]={["name"]="Virtuous Wrists"}
+data.Item[226962]={["name"]="Virtuous Waist"}
+data.Item[226963]={["name"]="Virtuous Shoulders"}
+data.Item[226964]={["name"]="Virtuous Legs"}
+data.Item[226965]={["name"]="Virtuous Helm"}
+data.Item[226966]={["name"]="Virtuous Gloves"}
+data.Item[226967]={["name"]="Virtuous Boots"}
+data.Item[226968]={["name"]="Virtuous Chest"}
 data.Item[226969]={["name"]="Soulforge Spaulders",["vendors"]={230317,230319,230565,230566}}
 data.Item[226970]={["name"]="Soulforge Bracers",["vendors"]={230317,230319,230565,230566}}
 data.Item[226971]={["name"]="Soulforge Belt",["vendors"]={230317,230319,230565,230566}}
@@ -32092,6 +32158,14 @@ data.Item[226989]={["name"]="Soulforge Faceguard",["vendors"]={230317,230319,230
 data.Item[226990]={["name"]="Soulforge Handguards",["vendors"]={230317,230319,230565,230566}}
 data.Item[226991]={["name"]="Soulforge Sabatons",["vendors"]={230317,230319,230565,230566}}
 data.Item[226992]={["name"]="Soulforge Chestguards",["vendors"]={230317,230319,230565,230566}}
+data.Item[226993]={["name"]="Soulforge Wrists"}
+data.Item[226994]={["name"]="Soulforge Waist"}
+data.Item[226995]={["name"]="Soulforge Shoulders"}
+data.Item[226996]={["name"]="Soulforge Legs"}
+data.Item[226997]={["name"]="Soulforge Helm"}
+data.Item[226998]={["name"]="Soulforge Gloves"}
+data.Item[226999]={["name"]="Soulforge Boots"}
+data.Item[227000]={["name"]="Soulforge Chest"}
 data.Item[227001]={["name"]="Bindings of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
 data.Item[227002]={["name"]="Coif of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
 data.Item[227003]={["name"]="Pauldrons of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
@@ -32116,6 +32190,14 @@ data.Item[227021]={["name"]="Face of The Five Thunders",["vendors"]={230317,2303
 data.Item[227022]={["name"]="Fists of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
 data.Item[227023]={["name"]="Treads of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
 data.Item[227024]={["name"]="Chain of The Five Thunders",["vendors"]={230317,230319,230565,230566}}
+data.Item[227033]={["name"]="Wrists of The Five Thunders"}
+data.Item[227034]={["name"]="Waist of The Five Thunders"}
+data.Item[227035]={["name"]="Shoulders of The Five Thunders"}
+data.Item[227036]={["name"]="Legs of The Five Thunders"}
+data.Item[227037]={["name"]="Helm of The Five Thunders"}
+data.Item[227038]={["name"]="Gloves of The Five Thunders"}
+data.Item[227039]={["name"]="Boots of The Five Thunders"}
+data.Item[227040]={["name"]="Chest of The Five Thunders"}
 data.Item[227041]={["name"]="Scourge Shadow Scalpel",["npcDrops"]={8528,8550}}
 data.Item[227042]={["name"]="Champion's Plate Shoulders",["vendors"]={12792}}
 data.Item[227043]={["name"]="Champion's Plate Helm",["vendors"]={12792}}
@@ -32342,7 +32424,7 @@ data.Item[227552]={["name"]="Shredded Parchment",["npcDrops"]={7439,7440}}
 data.Item[227658]={["name"]="Shadowsworn Note",["npcDrops"]={6004,6005,6006,6007,6008,6009}}
 data.Item[227685]={["name"]="Modified Shadow Scalpel"}
 data.Item[227686]={["name"]="Ornate Warhammer"}
-data.Item[227687]={["name"]="Orthas' Favorite Gold Tooth",["vendors"]={214954}}
+data.Item[227687]={["name"]="Orthas' Favorite Gold Tooth",["npcDrops"]={228620},["vendors"]={214954}}
 data.Item[227689]={["name"]="Partially-Digested Plate Armor",["npcDrops"]={8543,8545}}
 data.Item[227690]={["name"]="Necrotic Runestone",["npcDrops"]={10438}}
 data.Item[227727]={["name"]="Plans: Sulfuron Hammer"}
@@ -32918,14 +33000,14 @@ data.Item[238327]={["name"]="Plans: Scarlet Soldier's Waistguard",["npcDrops"]={
 data.Item[238328]={["name"]="Plans: Scarlet Soldier's Legplates",["npcDrops"]={240781,240783,240785,240789,240793,240798,240799,240801,240802,241119,241120,241121,241122,241123,241406,241407,241409,241778,242106,242111,243737,244007,244014,244018,244020,244022,244024,244064,244067,244068,244134}}
 data.Item[238329]={["name"]="Plans: Scarlet Soldier's Stompers",["npcDrops"]={9447,240781,240785,240786,240789,240793,240797,240798,240801,240802,241119,241120,241121,241122,241123,241407,241411,241778,242106,242224,243737,244005,244007,244010,244016,244021,244022,244024,244064,244069,244103,244106,244131,244132,244133}}
 data.Item[238345]={["name"]="Lady Sesspira's Key",["npcDrops"]={239942}}
-data.Item[238347]={["name"]="Staff of Archmage Selwyn"}
+data.Item[238347]={["name"]="Staff of Archmage Selwyn",["relatedQuests"]={88917}}
 data.Item[238385]={["name"]="Memory Crystal",["npcDrops"]={239971}}
 data.Item[238449]={["name"]="Nullifying Ward"}
 data.Item[238463]={["name"]="Mosshoof Hide",["npcDrops"]={8759,8760,8761}}
 data.Item[238464]={["name"]="Astringent Spider Venom"}
 data.Item[238497]={["name"]="Air Elemental Core",["npcDrops"]={240527}}
 data.Item[238501]={["name"]="Pellet Gun"}
-data.Item[238503]={["name"]="Wild Honey",["npcDrops"]={236028}}
+data.Item[238503]={["name"]="Wild Honey",["npcDrops"]={236028},["relatedQuests"]={89013,91608}}
 data.Item[238507]={["name"]="Mammoth Shark Steak",["npcDrops"]={12125,267072}}
 data.Item[238517]={["name"]="Mark of the Queen"}
 data.Item[238637]={["name"]="Prowler Steak"}
@@ -33285,8 +33367,8 @@ data.Item[247963]={["name"]="Herbal Soil Poultice"}
 data.Item[247970]={["name"]="Kobold Tracking Kit",["relatedQuests"]={91772}}
 data.Item[248001]={["name"]="Lost Book",["npcDrops"]={40,475},["relatedQuests"]={91775}}
 data.Item[248002]={["name"]="Picture Book: Fun with Elementals",["npcDrops"]={248464},["relatedQuests"]={91775}}
-data.Item[248003]={["name"]="Geomancy for Curious Young Wizards",["npcDrops"]={248474,476},["relatedQuests"]={91777}}
-data.Item[248004]={["name"]="Arcane Explainer: Magical Stuff in Simple Words",["npcDrops"]={471,476},["relatedQuests"]={91777}}
+data.Item[248003]={["name"]="Geomancy for Curious Young Wizards",["npcDrops"]={248474},["relatedQuests"]={91777}}
+data.Item[248004]={["name"]="Arcane Explainer: Magical Stuff in Simple Words",["npcDrops"]={471},["relatedQuests"]={91777}}
 data.Item[248005]={["name"]="Northshire Hammer",["questRewards"]={91777}}
 data.Item[248006]={["name"]="Militia Sword",["questRewards"]={91777}}
 data.Item[248007]={["name"]="Militia Shortblade",["questRewards"]={91777}}
@@ -33295,36 +33377,36 @@ data.Item[248206]={["name"]="Sealed Craftsman's Writ"}
 data.Item[248549]={["name"]="Waylaid Crate"}
 data.Item[248584]={["name"]="Monster - Sword, 2h - Kirin Tor"}
 data.Item[248613]={["name"]="Lightning in a Bottle",["vendors"]={248809}}
-data.Item[248682]={["name"]="Waylaid Crate: Apprentice Herbs",["npcDrops"]={3,48,98,114,115,121,122,123,124,127,154,157,171,202,203,213,215,217,218,232,335,345,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,456,458,485,501,502,505,513,517,520,531,539,544,545,547,548,550,565,568,569,573,578,579,580,589,590,594,598,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,819,824,830,831,832,923,930,1007,1008,1009,1010,1011,1012,1015,1020,1021,1024,1025,1026,1028,1030,1031,1032,1039,1040,1042,1043,1083,1109,1111,1163,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1259,1393,1400,1417,1425,1426,1693,1696,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1948,1953,1954,1955,1956,1957,1958,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2159,2160,2164,2165,2168,2169,2170,2171,2179,2180,2181,2182,2183,2185,2187,2203,2204,2205,2206,2207,2208,2232,2233,2235,2236,2237,2244,2260,2261,2266,2267,2322,2323,2324,2332,2336,2338,2339,2349,2350,2351,2354,2360,2384,2403,2427,2428,2529,3204,3234,3236,3238,3239,3240,3241,3242,3245,3247,3248,3249,3250,3251,3252,3255,3256,3257,3258,3260,3261,3263,3270,3271,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3295,3374,3375,3376,3377,3382,3383,3384,3385,3386,3392,3393,3394,3395,3396,3397,3398,3416,3424,3425,3426,3434,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3473,3474,3475,3503,3528,3529,3530,3531,3577,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3750,3772,3774,3780,3781,3783,3809,3812,3814,3816,3817,3819,3820,3823,3824,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3879,3886,3887,3893,3900,3914,3917,3921,3922,3923,3924,3925,3926,3928,3943,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4018,4019,4020,4021,4022,4025,4026,4032,4036,4037,4040,4044,4051,4053,4054,4057,4064,4065,4067,4070,4073,4074,4094,4096,4127,4128,4129,4263,4264,4279,4416,4417,4418,4462,4463,4464,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4822,4824,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5829,5830,5835,5836,5838,5841,5863,5912,6020,6033,6132,6180,6210,6213,6570,6606,6668,6788,7017,8886,9336,9456,9523,9524,10160,10323,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11714,11858,11910,11911,11912,11913,11915,11917,11918,11921,12321,12432,12433,12856,12896,12897,12940,14266,14267,14268,14269,14271,14272,209797,210107,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,267307,267308,267314,268622,268623,268624,270693,271898,271903,277645}}
-data.Item[248683]={["name"]="Waylaid Crate: Apprentice Ore",["npcDrops"]={3,48,98,114,115,121,122,123,124,125,127,154,157,171,202,203,213,215,217,218,232,345,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,456,458,485,501,502,505,506,513,517,531,539,544,545,547,548,550,565,568,569,573,578,579,580,589,590,594,598,615,616,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,819,824,830,831,832,923,930,1007,1008,1009,1010,1011,1012,1015,1020,1021,1024,1025,1026,1028,1030,1032,1039,1040,1042,1043,1083,1109,1111,1163,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1259,1393,1399,1400,1417,1424,1425,1426,1693,1696,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1947,1953,1954,1955,1956,1957,1958,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2159,2160,2164,2165,2168,2169,2170,2171,2172,2174,2179,2180,2181,2182,2183,2185,2187,2191,2203,2204,2205,2206,2207,2208,2232,2233,2235,2236,2237,2244,2260,2261,2264,2265,2266,2267,2322,2323,2324,2332,2336,2338,2339,2349,2350,2351,2354,2360,2384,2427,2428,2477,2529,3204,3234,3235,3236,3238,3239,3240,3241,3242,3245,3247,3248,3249,3250,3251,3252,3255,3256,3257,3258,3260,3261,3263,3271,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3295,3374,3375,3376,3377,3382,3383,3384,3385,3386,3392,3393,3394,3395,3396,3397,3398,3416,3424,3425,3426,3434,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3470,3471,3473,3474,3475,3503,3528,3530,3531,3532,3533,3577,3586,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3664,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3749,3750,3772,3774,3780,3783,3809,3812,3814,3816,3817,3819,3820,3823,3824,3840,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3868,3873,3875,3877,3879,3886,3887,3893,3898,3914,3917,3921,3922,3923,3924,3925,3926,3928,3943,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4018,4020,4021,4022,4025,4026,4032,4034,4036,4037,4040,4044,4051,4053,4054,4057,4064,4065,4067,4070,4073,4074,4094,4096,4127,4128,4129,4263,4264,4278,4279,4416,4417,4418,4435,4462,4463,4464,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4822,4824,5048,5053,5056,5682,5683,5755,5756,5761,5762,5763,5775,5829,5830,5835,5836,5837,5838,5841,5847,5863,5912,6020,6033,6132,6180,6210,6213,6221,6570,6606,6668,6788,8886,9336,9456,9523,9524,10157,10160,10323,10373,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11714,11858,11910,11911,11912,11913,11914,11915,11917,11918,11921,12321,12432,12856,12896,12897,12940,14267,14269,14270,14271,14272,185334,203139,209797,210107,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250652,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,266216,267307,267308,267314,268622,268623,268624,270693,271898,271903,277645}}
-data.Item[248684]={["name"]="Waylaid Crate: Apprentice Textiles",["npcDrops"]={3,48,98,114,115,121,122,123,124,127,154,157,171,202,203,213,215,217,218,232,335,345,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,456,458,485,486,501,502,505,506,513,517,519,531,539,544,545,547,548,550,565,568,569,573,578,579,580,589,590,594,598,599,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,819,824,830,831,832,923,930,1007,1008,1009,1010,1011,1012,1015,1016,1020,1021,1024,1025,1026,1027,1028,1030,1032,1039,1040,1042,1043,1083,1109,1111,1163,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1197,1205,1206,1207,1210,1216,1222,1225,1259,1393,1400,1417,1424,1425,1426,1693,1696,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1947,1953,1954,1955,1956,1957,1958,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2159,2160,2164,2165,2168,2169,2170,2171,2172,2174,2179,2180,2181,2182,2183,2185,2187,2191,2203,2204,2205,2206,2207,2208,2233,2235,2236,2237,2244,2260,2261,2265,2266,2267,2322,2323,2324,2332,2336,2338,2339,2349,2350,2351,2354,2360,2384,2403,2428,2476,2529,3204,3234,3236,3238,3239,3240,3241,3242,3245,3247,3248,3249,3250,3251,3252,3255,3256,3257,3258,3260,3261,3263,3270,3271,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3295,3374,3375,3376,3377,3382,3383,3384,3385,3386,3392,3393,3394,3395,3396,3397,3398,3416,3424,3425,3426,3434,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3470,3471,3473,3474,3475,3503,3528,3530,3531,3532,3533,3577,3586,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3749,3750,3772,3774,3780,3781,3783,3809,3812,3814,3816,3817,3819,3820,3823,3824,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3873,3875,3877,3879,3886,3887,3893,3914,3917,3921,3922,3923,3924,3925,3926,3928,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4018,4020,4021,4022,4025,4032,4036,4037,4040,4044,4051,4053,4054,4064,4065,4067,4070,4073,4074,4094,4096,4127,4128,4129,4263,4264,4278,4279,4416,4417,4418,4435,4462,4463,4464,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4824,4827,5048,5053,5056,5682,5755,5756,5761,5762,5763,5775,5800,5830,5832,5835,5837,5838,5841,5864,6020,6033,6132,6180,6210,6213,6221,6570,6606,6668,6788,7017,7170,8886,9336,9456,9523,9524,10157,10160,10323,10373,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11714,11858,11910,11911,11912,11913,11914,11915,11917,11918,11921,12319,12856,12860,12896,12897,12940,14266,14268,14269,14270,14271,14272,203139,209797,210107,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,266216,267307,267308,267314,268622,268623,268624,270693,271898,271903,277645}}
-data.Item[248685]={["name"]="Waylaid Crate: Apprentice Curiosities",["npcDrops"]={3,48,98,114,115,121,122,123,124,127,154,157,171,202,203,213,215,217,218,232,335,345,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,453,456,458,485,486,501,502,505,513,517,519,531,539,544,545,547,548,550,565,568,569,578,579,580,589,590,594,598,599,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,824,830,831,832,923,930,1007,1008,1009,1010,1011,1012,1015,1020,1021,1024,1025,1026,1027,1028,1030,1032,1039,1040,1042,1043,1083,1109,1111,1163,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1197,1205,1206,1207,1210,1216,1222,1224,1225,1259,1393,1400,1417,1424,1425,1426,1693,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1923,1924,1939,1940,1942,1943,1953,1954,1955,1956,1957,1958,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2159,2160,2164,2165,2168,2169,2170,2171,2173,2174,2179,2180,2181,2182,2183,2185,2187,2192,2203,2204,2205,2206,2207,2208,2232,2233,2235,2236,2237,2244,2260,2261,2265,2266,2267,2322,2323,2324,2332,2336,2338,2339,2349,2350,2351,2354,2360,2384,2403,2427,2428,2476,2477,2529,3204,3234,3236,3238,3239,3240,3241,3242,3245,3247,3248,3249,3250,3251,3252,3255,3256,3257,3258,3260,3261,3263,3270,3271,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3374,3375,3376,3377,3382,3383,3384,3385,3386,3392,3393,3394,3395,3396,3397,3398,3416,3424,3425,3426,3434,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3470,3471,3473,3474,3475,3503,3528,3529,3530,3531,3532,3577,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3662,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3749,3750,3772,3774,3780,3781,3783,3809,3812,3814,3816,3817,3819,3820,3823,3824,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3879,3886,3893,3900,3914,3917,3921,3922,3923,3924,3925,3926,3928,3943,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4018,4020,4022,4025,4026,4036,4037,4040,4044,4051,4053,4054,4057,4064,4065,4067,4070,4073,4074,4094,4096,4127,4128,4129,4263,4264,4275,4278,4279,4416,4417,4418,4462,4463,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4824,5048,5053,5056,5682,5683,5755,5756,5761,5762,5763,5800,5829,5830,5831,5835,5836,5837,5841,5863,5864,5912,6020,6033,6132,6180,6210,6213,6221,6570,6606,6668,6788,8886,9336,9456,9523,9524,10157,10160,10323,10373,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11714,11858,11910,11911,11912,11913,11915,11917,11918,11921,12319,12321,12432,12856,12860,12896,12897,12940,14268,185334,203139,209797,210107,214456,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,266216,267307,267308,267314,268622,268623,268624,270693,271898,271903,277645}}
-data.Item[248686]={["name"]="Waylaid Crate: Journeyman Herbs",["npcDrops"]={3,48,202,203,205,206,210,212,215,218,232,300,314,315,334,335,345,397,429,431,432,433,434,435,436,437,445,485,486,511,518,531,533,544,565,568,569,570,579,580,587,588,595,604,615,628,639,681,682,683,685,688,689,694,697,699,701,702,703,711,736,775,785,787,819,855,856,889,891,892,898,905,909,910,920,923,930,937,938,940,941,948,949,976,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1031,1032,1033,1034,1035,1036,1038,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1097,1110,1111,1140,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1400,1417,1418,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1754,1755,1944,1947,1973,2089,2090,2102,2108,2120,2183,2236,2240,2241,2244,2248,2249,2250,2251,2252,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2304,2305,2319,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2415,2427,2428,2448,2449,2450,2451,2503,2529,2552,2553,2554,2555,2556,2559,2560,2562,2563,2564,2578,2581,2582,2586,2587,2589,2618,2619,2628,3235,3237,3238,3239,3249,3250,3252,3253,3374,3375,3376,3377,3378,3392,3414,3424,3434,3435,3456,3457,3458,3459,3472,3473,3474,3476,3640,3654,3664,3670,3674,3696,3711,3727,3736,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3792,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3815,3817,3818,3819,3820,3821,3824,3825,3833,3834,3855,3857,3859,3863,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3898,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3932,3941,3943,3944,3974,3983,3984,3987,3992,3999,4003,4004,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4284,4287,4288,4291,4293,4296,4299,4304,4306,4308,4409,4420,4421,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4479,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4619,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4646,4647,4648,4649,4651,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4689,4692,4696,4711,4712,4713,4714,4718,4726,4728,4788,4789,4798,4799,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5756,5762,5763,5775,5798,5799,5800,5832,5847,5851,5864,5928,5931,5933,6035,6073,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6229,6230,6231,6232,6233,6234,6238,6243,6329,6391,6392,6407,6426,6427,6523,6575,6668,7079,7327,7332,7333,7361,7404,7603,7872,7873,7874,8518,10617,10639,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11563,11576,11578,11656,11680,11681,11682,11683,11697,11921,12347,12579,12676,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,13019,14278,14357,14424,14427,185334,203139,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,250626,255066,255068,255069,255070,255072,256433,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271458,271460,271462,271749,274715,275044,275045,275046,277645,277881}}
-data.Item[248687]={["name"]="Waylaid Crate: Journeyman Ore",["npcDrops"]={3,48,202,203,205,206,210,212,215,218,232,300,314,315,334,335,345,397,429,431,432,433,434,435,436,437,445,485,486,511,518,531,533,565,568,569,570,579,580,587,588,595,604,615,628,639,681,682,683,685,688,689,694,697,699,701,702,703,711,736,740,755,775,785,787,819,855,856,889,891,892,898,905,909,910,920,923,930,937,940,941,947,948,949,976,977,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1030,1031,1032,1033,1034,1035,1036,1038,1039,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1097,1108,1110,1111,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1399,1400,1417,1418,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1725,1754,1755,1947,1973,2089,2091,2102,2120,2183,2236,2240,2241,2244,2248,2249,2250,2251,2252,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2304,2305,2319,2332,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2414,2415,2427,2428,2440,2448,2449,2450,2451,2503,2529,2552,2553,2554,2555,2556,2559,2560,2562,2563,2564,2575,2578,2579,2581,2582,2586,2587,2589,2618,2619,2628,3238,3239,3249,3250,3252,3253,3374,3375,3376,3377,3378,3392,3414,3424,3434,3435,3436,3456,3457,3458,3459,3472,3473,3474,3476,3654,3664,3670,3673,3674,3711,3727,3740,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3814,3817,3818,3819,3820,3821,3824,3825,3833,3834,3855,3857,3859,3863,3865,3866,3868,3872,3873,3875,3877,3879,3887,3893,3898,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3940,3941,3942,3943,3974,3983,3984,3986,3987,3992,3993,3999,4003,4004,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4287,4288,4291,4293,4296,4299,4304,4306,4308,4409,4420,4421,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4479,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4548,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4646,4647,4648,4649,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4689,4692,4696,4697,4711,4712,4713,4714,4726,4728,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5683,5756,5761,5762,5763,5797,5799,5800,5831,5848,5849,5851,5928,5931,6035,6073,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6228,6229,6230,6231,6232,6233,6234,6235,6243,6329,6391,6392,6426,6427,6523,6575,6668,7053,7079,7332,7333,7361,7404,7603,7872,7873,7874,8518,9377,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11563,11576,11578,11656,11680,11681,11682,11683,11697,11921,12347,12579,12676,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,14273,14275,14278,14425,14426,203139,214456,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271460,271462,274715,275044,275045,275046,277645}}
-data.Item[248688]={["name"]="Waylaid Crate: Journeyman Textiles",["npcDrops"]={3,48,202,203,205,206,210,212,215,218,232,300,314,315,334,335,345,429,431,432,433,434,435,436,437,445,485,486,503,511,518,521,531,533,544,565,568,569,570,579,580,584,587,588,595,604,615,628,639,681,682,683,685,688,689,694,697,699,701,702,703,711,736,740,755,785,787,819,855,856,889,891,892,898,905,909,910,920,923,930,937,938,940,948,949,977,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1038,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1094,1108,1110,1111,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1400,1417,1418,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1720,1754,1755,1947,1948,1973,2089,2091,2102,2120,2160,2183,2236,2240,2241,2244,2248,2249,2250,2251,2252,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2304,2305,2332,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2414,2415,2427,2428,2448,2449,2450,2451,2503,2529,2553,2554,2555,2556,2559,2560,2562,2563,2564,2577,2578,2581,2582,2586,2587,2589,2619,3235,3237,3238,3239,3249,3250,3252,3253,3374,3375,3376,3377,3378,3392,3414,3424,3434,3435,3436,3456,3457,3458,3459,3466,3472,3473,3474,3476,3654,3664,3670,3673,3674,3711,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3817,3818,3819,3820,3821,3824,3825,3833,3834,3855,3857,3859,3863,3866,3868,3873,3875,3877,3886,3887,3893,3898,3899,3900,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3943,3944,3983,3984,3985,3986,3987,3992,3993,3999,4004,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4250,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4284,4285,4287,4291,4293,4296,4299,4304,4306,4308,4409,4421,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4479,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4619,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4646,4647,4648,4649,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4692,4696,4711,4712,4713,4714,4726,4728,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5756,5762,5763,5775,5798,5799,5800,5859,5930,6035,6073,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6229,6230,6231,6232,6233,6234,6235,6238,6243,6329,6391,6392,6407,6426,6427,6523,6547,6575,6668,7079,7332,7333,7361,7404,7603,7872,7873,7874,8518,9377,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11576,11578,11656,11680,11681,11682,11683,11921,12347,12579,12676,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,12976,14273,14275,14279,14280,14424,14426,14427,203139,214456,214519,217305,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271458,271460,271462,271732,271749,272389,274715,275044,275045,275046,277645}}
-data.Item[248689]={["name"]="Waylaid Crate: Journeyman Curiosities",["npcDrops"]={3,48,202,203,205,206,210,212,215,218,232,300,314,315,334,335,345,397,429,431,432,433,434,435,436,437,445,485,486,511,518,531,533,544,565,568,569,570,579,580,584,587,588,595,604,615,616,628,639,681,682,683,685,688,689,694,697,699,701,702,703,711,736,740,755,771,785,787,819,855,889,891,892,898,909,910,920,923,930,937,938,940,948,949,977,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1038,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1094,1097,1110,1111,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1400,1417,1418,1421,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1755,1947,1973,2089,2090,2091,2102,2108,2183,2236,2240,2241,2244,2248,2249,2250,2251,2252,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2283,2304,2305,2319,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2414,2415,2427,2428,2448,2449,2450,2451,2503,2529,2552,2553,2554,2555,2556,2559,2560,2562,2563,2564,2575,2577,2578,2579,2581,2582,2586,2587,2589,2618,2619,2628,3235,3237,3238,3239,3249,3250,3252,3253,3374,3375,3376,3377,3378,3392,3414,3424,3434,3435,3436,3456,3457,3458,3459,3466,3472,3473,3474,3476,3633,3636,3654,3664,3673,3674,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3781,3782,3783,3784,3789,3791,3792,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3811,3814,3815,3817,3818,3819,3820,3821,3824,3825,3833,3834,3855,3857,3859,3863,3865,3868,3873,3875,3877,3879,3886,3887,3893,3899,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3931,3932,3941,3944,3983,3986,3987,3992,3993,3999,4003,4004,4012,4013,4014,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4264,4274,4275,4278,4279,4280,4281,4282,4283,4284,4285,4287,4288,4291,4293,4296,4299,4304,4306,4308,4409,4420,4421,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4619,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4646,4647,4648,4649,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4689,4692,4696,4711,4712,4713,4714,4726,4728,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5756,5762,5763,5775,5797,5798,5799,5800,5834,5848,5849,5851,5915,5928,5930,5933,6035,6073,6115,6132,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6229,6230,6231,6232,6233,6234,6235,6238,6243,6329,6391,6407,6426,6427,6488,6523,6547,6575,6668,7079,7327,7332,7333,7361,7404,7603,7800,7843,7872,7873,7874,8518,9377,10617,10643,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11563,11576,11578,11680,11681,11682,11683,11697,11921,12347,12579,12676,12677,12678,12759,12856,12876,12896,12897,12902,12918,13019,14275,14278,14279,14280,14424,14425,214519,217305,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271458,271460,271462,271732,271749,274715,275044,275045,275046,277645,277881}}
-data.Item[248690]={["name"]="Waylaid Crate: Earthly Expert Herbs",["npcDrops"]={736,741,762,1160,2358,2375,2414,4308,4639,4642,4651,4728,11561,271338,92,206,212,315,412,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,740,742,743,744,745,747,750,751,755,757,759,760,761,764,765,766,767,768,772,780,781,782,783,784,813,854,856,858,861,871,873,875,877,879,920,921,922,937,938,939,940,941,942,943,976,978,979,1053,1054,1061,1062,1081,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1270,1364,1487,1488,1489,1490,1491,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2271,2272,2287,2304,2306,2318,2319,2320,2335,2345,2346,2347,2359,2369,2371,2376,2377,2406,2407,2408,2411,2412,2413,2415,2416,2417,2420,2421,2422,2431,2440,2453,2530,2536,2537,2544,2545,2547,2549,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2611,2615,2618,2619,2628,2635,2639,2641,2643,2645,2649,2650,2651,2652,2653,2654,2655,2656,2657,2680,2686,2691,2692,2693,2694,2701,2715,2716,2717,2718,2719,2720,2721,2723,2725,2726,2727,2728,2729,2730,2731,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2745,2754,2760,2761,2762,2763,2764,2765,2773,2791,2829,2830,2831,2892,2893,2894,2906,2907,2923,2924,2925,2926,2927,2928,2929,2932,2937,2944,2945,3660,3752,3802,3806,3940,3941,3975,3976,3977,3983,3985,4062,4063,4101,4104,4110,4116,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4283,4284,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4382,4385,4386,4391,4392,4393,4396,4397,4398,4401,4402,4404,4405,4411,4412,4413,4414,4415,4420,4421,4422,4427,4428,4457,4458,4461,4466,4467,4479,4480,4481,4490,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4640,4641,4643,4644,4645,4646,4647,4648,4649,4652,4653,4654,4655,4657,4658,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4687,4692,4693,4695,4696,4697,4699,4700,4701,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4729,4834,4841,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5046,5057,5184,5226,5228,5229,5232,5234,5235,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5260,5263,5267,5268,5269,5272,5278,5286,5287,5292,5293,5295,5296,5297,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5357,5360,5361,5419,5420,5422,5423,5424,5425,5426,5427,5428,5429,5452,5455,5456,5459,5461,5462,5471,5472,5473,5474,5477,5481,5490,5600,5602,5615,5616,5617,5618,5623,5643,5646,5648,5649,5650,5760,5771,5839,5840,5843,5844,5846,5853,5854,5855,5856,5858,5860,5976,5982,5984,6068,6069,6116,6117,6125,6126,6127,6170,6190,6194,6212,6222,6223,6224,6226,6227,6229,6230,6232,6234,6239,6375,6391,6426,6427,6487,6575,6733,6910,7011,7012,7022,7023,7030,7078,7091,7153,7175,7206,7228,7246,7247,7268,7269,7271,7272,7273,7275,7286,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7584,7604,7605,7606,7725,7726,7727,7796,7797,7800,7803,7808,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,8095,8136,8210,8311,8318,8337,8384,8566,8567,8637,8667,8759,8837,8956,8959,9165,9916,10992,11559,11562,11563,11576,11577,11578,11687,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12207,12216,12217,12218,12219,12220,12221,12222,12223,12240,12241,12242,12347,12369,12865,12977,13019,13141,13142,13323,13696,13718,14123,14222,14230,14276,203138,213795,217305,222286,236028,246600,246664,250187,252711,253272,253524,253526,254283,254284,254560,255174,255207,255238,255267,255271,255309,255373,255377,255560,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256892,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263681,263742,263749,263899,266357,266862,267065,268321,268423,268831,269175,269254,269756,270094,270664,270667,271346,271348,271351,271373,271458,271460,271462,272228,272313,272315,272389,276401}}
-data.Item[248691]={["name"]="Waylaid Crate: Flowering Expert Herbs",["npcDrops"]={92,206,212,314,412,522,534,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,744,745,746,747,750,751,752,755,757,759,760,761,762,764,765,766,767,768,772,775,780,781,782,783,784,813,814,818,854,855,858,862,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,978,979,1053,1054,1060,1061,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1270,1364,1488,1489,1490,1491,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1755,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2258,2271,2272,2287,2304,2305,2306,2318,2319,2320,2335,2345,2347,2358,2359,2369,2371,2375,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2417,2420,2421,2422,2423,2431,2474,2530,2535,2536,2537,2545,2549,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2599,2611,2612,2618,2619,2624,2628,2635,2639,2640,2641,2643,2644,2645,2649,2650,2651,2652,2653,2655,2656,2657,2658,2686,2691,2692,2693,2694,2701,2715,2716,2717,2718,2719,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2738,2739,2740,2742,2743,2745,2748,2760,2761,2762,2763,2764,2765,2783,2791,2829,2830,2831,2893,2894,2906,2907,2919,2923,2924,2925,2926,2927,2928,2929,2932,2937,2944,2945,3414,3752,3757,3791,3802,3940,3942,3974,3975,3976,3977,3983,3984,4101,4104,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4280,4281,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4387,4392,4393,4396,4397,4398,4399,4400,4401,4402,4404,4405,4411,4412,4413,4414,4415,4420,4421,4427,4457,4458,4459,4461,4465,4466,4467,4468,4469,4479,4480,4481,4499,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4654,4655,4656,4657,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4679,4680,4681,4682,4684,4685,4690,4692,4693,4694,4695,4696,4697,4699,4700,4701,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5046,5224,5225,5226,5228,5229,5232,5234,5236,5237,5238,5239,5240,5241,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5258,5260,5261,5268,5272,5278,5286,5287,5292,5293,5295,5296,5299,5300,5304,5305,5306,5307,5308,5331,5333,5334,5335,5336,5337,5343,5361,5363,5419,5420,5422,5423,5424,5425,5426,5428,5429,5430,5441,5452,5455,5458,5459,5461,5462,5465,5471,5472,5473,5474,5477,5481,5490,5600,5615,5616,5617,5618,5623,5643,5645,5648,5649,5650,5760,5839,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5881,5934,5982,5984,6068,6069,6116,6117,6125,6126,6127,6170,6190,6193,6212,6224,6225,6226,6227,6229,6230,6232,6234,6235,6239,6375,6426,6427,6487,6489,6505,6509,6575,6733,6910,7011,7012,7022,7030,7078,7097,7153,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7606,7608,7725,7726,7727,7797,7800,7803,7808,7848,7855,7856,7857,7858,7872,7873,7874,7883,7977,7997,8095,8120,8127,8136,8311,8318,8337,8384,8504,8566,8567,8637,8759,8956,8959,9318,9396,10043,11559,11561,11562,11563,11576,11577,11685,11686,11687,11777,11778,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11937,12207,12216,12217,12218,12219,12220,12221,12222,12223,12236,12239,12240,12241,12242,12243,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13696,13718,14123,14221,14277,217305,222286,236028,246664,247001,250187,252711,253272,253524,253525,253526,254283,254284,254560,255174,255207,255238,255267,255276,255309,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256410,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263141,263196,263307,263343,263348,263380,263615,263681,263899,266357,268321,268423,268831,269175,269756,270094,270310,270664,270667,270892,271336,271338,271346,271348,271351,271373,271458,271460,271462,272228,272313,272315,272389,276401}}
-data.Item[248692]={["name"]="Waylaid Crate: Expert Ore",["npcDrops"]={1150,2248,2358,2566,2893,4154,4640,4664,92,206,212,300,314,315,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,744,745,746,747,750,751,752,755,757,759,760,761,762,764,765,766,767,768,772,775,780,781,782,783,784,818,854,856,858,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,943,976,977,978,979,1053,1054,1059,1060,1061,1062,1081,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1151,1152,1200,1270,1364,1488,1489,1490,1491,1550,1551,1552,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1907,2091,2240,2241,2242,2243,2245,2246,2247,2249,2250,2251,2252,2253,2254,2255,2256,2258,2271,2272,2287,2305,2306,2318,2319,2320,2345,2346,2347,2359,2369,2370,2371,2375,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2417,2421,2423,2431,2434,2440,2535,2536,2537,2544,2550,2551,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2567,2569,2570,2571,2572,2573,2574,2577,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2599,2611,2615,2618,2619,2624,2628,2635,2639,2642,2643,2644,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2680,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2720,2721,2723,2725,2726,2727,2728,2729,2730,2731,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2745,2760,2761,2762,2765,2782,2783,2791,2829,2830,2831,2894,2906,2907,2919,2923,2924,2925,2926,2927,2928,2929,2932,2945,3414,3752,3807,3931,3940,3974,3975,3977,3984,3985,4062,4101,4104,4110,4116,4130,4131,4132,4133,4139,4140,4142,4143,4144,4147,4150,4151,4158,4260,4280,4281,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4339,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4382,4386,4387,4388,4391,4392,4393,4396,4397,4399,4402,4404,4405,4411,4412,4413,4414,4421,4422,4427,4438,4457,4458,4461,4465,4466,4467,4468,4479,4480,4481,4490,4499,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4639,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4653,4654,4655,4656,4657,4658,4659,4660,4662,4663,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4679,4680,4681,4682,4684,4685,4692,4693,4694,4695,4696,4697,4699,4700,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4841,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4855,4856,4857,4860,4861,4863,4872,5044,5184,5225,5226,5228,5229,5232,5234,5236,5237,5238,5239,5240,5241,5245,5246,5247,5249,5251,5253,5254,5255,5258,5260,5261,5263,5267,5268,5269,5272,5278,5286,5288,5292,5293,5295,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5360,5361,5402,5419,5420,5422,5423,5424,5425,5426,5428,5429,5441,5452,5453,5455,5461,5462,5471,5472,5473,5474,5475,5481,5490,5600,5615,5616,5617,5618,5622,5623,5643,5646,5648,5649,5650,5760,5833,5839,5840,5843,5844,5846,5850,5854,5855,5856,5858,5860,5861,5979,5982,5984,6068,6116,6117,6125,6126,6127,6170,6190,6193,6194,6206,6208,6212,6215,6222,6223,6225,6226,6227,6229,6230,6232,6234,6235,6238,6391,6426,6427,6487,6490,6575,6733,6910,7011,7012,7022,7023,7030,7078,7079,7091,7154,7175,7206,7228,7246,7247,7268,7269,7271,7273,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7584,7604,7605,7606,7608,7725,7726,7727,7795,7796,7797,7800,7803,7805,7808,7809,7847,7848,7855,7856,7857,7858,7864,7872,7873,7874,7883,8095,8120,8210,8311,8318,8337,8384,8504,8566,8567,8637,8759,8956,8959,9165,9318,9377,10082,10992,11559,11561,11562,11563,11576,11577,11578,11685,11686,11687,11688,11777,11778,11781,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12206,12216,12217,12218,12219,12220,12221,12222,12223,12224,12240,12243,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13696,13718,14123,14222,14276,14661,217305,217836,218029,218032,222233,222243,222286,236028,246600,246664,246993,247001,250187,252711,253272,253524,253525,253526,254283,254560,255003,255174,255207,255238,255267,255271,255276,255364,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257885,257888,257900,257901,257910,257915,257916,257926,258032,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259258,259263,259267,259269,259801,259979,259981,259987,260211,260235,260244,260353,260429,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,264082,266357,266862,268321,268831,269175,270094,270310,270589,270664,270667,270892,271336,271338,271346,271348,271351,271373,271458,271460,271784,272228,272313,272315,272389,276401}}
-data.Item[248693]={["name"]="Waylaid Crate: Expert Textiles",["npcDrops"]={697,736,1270,2240,2251,2359,2893,4140,4378,92,206,212,300,314,315,412,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,688,689,690,691,694,696,699,701,702,709,710,728,729,730,731,740,741,742,743,744,745,746,747,750,751,755,759,760,761,762,764,765,766,767,768,772,775,780,781,782,783,784,855,856,858,861,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,943,977,978,979,1053,1054,1059,1060,1061,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1364,1488,1489,1490,1491,1492,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1754,1907,2241,2242,2243,2245,2246,2247,2248,2249,2250,2252,2253,2254,2255,2256,2271,2272,2287,2304,2305,2306,2318,2319,2320,2335,2345,2346,2347,2358,2369,2371,2375,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2417,2420,2421,2422,2431,2434,2440,2534,2536,2537,2544,2545,2547,2549,2550,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2611,2612,2618,2619,2624,2628,2635,2639,2640,2641,2642,2643,2644,2645,2649,2650,2651,2652,2653,2655,2656,2657,2659,2680,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2720,2721,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2739,2740,2742,2743,2745,2748,2755,2760,2761,2762,2763,2765,2773,2781,2783,2791,2793,2829,2830,2831,2892,2894,2906,2907,2919,2923,2924,2925,2926,2927,2928,2929,2932,2945,3752,3806,3974,3975,3976,3977,3983,3984,4063,4101,4104,4110,4130,4131,4133,4139,4142,4143,4144,4147,4150,4151,4154,4158,4260,4281,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4379,4391,4392,4393,4396,4397,4400,4401,4402,4404,4405,4411,4412,4413,4414,4415,4420,4421,4422,4424,4427,4428,4438,4458,4459,4460,4461,4465,4466,4467,4469,4479,4480,4481,4490,4499,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4548,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4653,4654,4655,4656,4657,4659,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4690,4692,4693,4694,4695,4696,4697,4699,4700,4701,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4724,4725,4726,4727,4728,4729,4834,4841,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5046,5057,5226,5228,5229,5232,5234,5235,5236,5237,5238,5240,5241,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5260,5263,5268,5272,5274,5278,5286,5287,5292,5293,5295,5296,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5360,5361,5419,5420,5422,5423,5424,5425,5426,5427,5428,5429,5431,5452,5455,5456,5458,5461,5462,5472,5473,5474,5477,5481,5490,5600,5601,5615,5616,5617,5618,5622,5623,5645,5646,5648,5649,5650,5760,5833,5839,5840,5843,5844,5846,5850,5853,5854,5855,5856,5858,5860,5861,5934,5974,5982,5984,5990,5992,6068,6070,6116,6117,6125,6126,6127,6168,6170,6193,6194,6212,6222,6224,6227,6229,6230,6232,6234,6235,6239,6426,6427,6487,6490,6505,6509,6575,6733,6910,7011,7012,7022,7023,7030,7078,7079,7091,7175,7206,7246,7247,7267,7268,7269,7272,7273,7274,7275,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7361,7396,7397,7405,7584,7604,7605,7606,7608,7725,7726,7727,7795,7797,7800,7803,7805,7808,7809,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,7895,8095,8120,8127,8311,8318,8337,8384,8447,8504,8566,8567,8637,8759,8762,8956,8959,9377,10992,11559,11561,11562,11563,11576,11577,11682,11685,11686,11687,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11794,11937,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12240,12241,12243,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13696,13718,14123,14221,14222,213795,217305,218029,218032,222233,222286,236028,246600,246664,246993,247001,250187,252711,253272,253274,253524,253525,253526,254283,254284,254560,255174,255207,255262,255267,255276,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256892,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258032,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260244,260353,260419,260429,260800,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263141,263196,263307,263343,263348,263380,263615,263681,263899,266357,266862,268321,268423,268462,268831,269175,269756,270094,270589,270664,270667,270892,271338,271346,271348,271351,271373,271458,271460,271462,272228,272313,272315,272389,276401}}
-data.Item[248694]={["name"]="Waylaid Crate: Expert Curiosities",["npcDrops"]={2271,2369,2377,2411,2587,4308,4656,92,206,212,300,315,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,743,744,745,747,750,751,752,755,757,759,760,761,762,764,765,766,767,768,771,772,780,781,782,783,784,813,815,854,855,856,858,861,871,873,875,877,879,920,921,922,937,938,939,940,941,942,976,977,978,979,1053,1054,1059,1060,1061,1062,1081,1082,1084,1085,1087,1088,1094,1096,1097,1108,1114,1142,1144,1150,1151,1152,1160,1200,1270,1364,1488,1489,1490,1491,1492,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2272,2287,2304,2305,2318,2319,2335,2345,2346,2347,2358,2359,2371,2375,2376,2406,2407,2408,2412,2413,2414,2415,2416,2417,2421,2422,2423,2431,2440,2453,2530,2534,2535,2536,2537,2544,2545,2549,2551,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2578,2579,2580,2581,2582,2583,2584,2585,2586,2588,2589,2590,2591,2592,2595,2596,2597,2599,2615,2618,2619,2624,2635,2639,2640,2641,2642,2643,2644,2645,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2680,2686,2691,2692,2693,2694,2701,2714,2715,2716,2717,2718,2719,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2745,2760,2761,2762,2764,2773,2782,2783,2791,2793,2829,2830,2831,2893,2894,2906,2907,2919,2923,2924,2925,2926,2927,2928,2929,2932,2944,2945,3414,3791,3806,3974,3975,3976,3977,3983,3984,3985,4062,4063,4101,4104,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4280,4281,4283,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4382,4387,4392,4393,4396,4397,4398,4399,4400,4401,4402,4405,4411,4412,4413,4414,4415,4420,4421,4422,4427,4428,4457,4458,4461,4465,4466,4467,4469,4479,4480,4481,4490,4499,4504,4505,4506,4516,4525,4532,4538,4539,4540,4542,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4653,4654,4655,4657,4659,4660,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4679,4680,4681,4682,4684,4685,4690,4692,4693,4694,4695,4696,4697,4699,4700,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4841,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5057,5224,5226,5228,5229,5232,5234,5235,5236,5237,5238,5239,5240,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5258,5260,5261,5263,5267,5268,5272,5278,5286,5287,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5331,5332,5333,5334,5335,5336,5337,5402,5419,5420,5422,5423,5424,5425,5426,5428,5429,5431,5452,5455,5459,5462,5471,5472,5473,5474,5475,5477,5481,5490,5600,5601,5615,5616,5617,5618,5622,5623,5643,5646,5648,5649,5650,5760,5839,5840,5843,5844,5846,5850,5853,5854,5855,5856,5858,5860,5861,5934,5974,5982,5984,5990,5992,6068,6069,6116,6117,6125,6126,6127,6170,6190,6193,6194,6212,6215,6222,6223,6224,6225,6226,6227,6230,6232,6233,6234,6235,6426,6427,6487,6489,6509,6575,6733,6910,7011,7012,7022,7023,7030,7078,7079,7154,7175,7206,7228,7246,7247,7268,7269,7271,7272,7273,7275,7286,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7396,7397,7405,7584,7604,7605,7606,7608,7725,7726,7727,7795,7796,7797,7800,7805,7808,7847,7855,7856,7857,7858,7872,7873,7874,7883,7997,8095,8120,8127,8203,8311,8318,8337,8384,8504,8566,8567,8637,8759,8956,8959,9377,10081,10082,10992,11559,11561,11562,11563,11576,11577,11578,11685,11686,11687,11777,11778,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12239,12241,12242,12243,12347,12369,12676,12865,12976,12977,13019,13141,13142,13282,13323,13696,13718,14123,14222,14230,14448,14492,218029,218032,222233,222286,246600,246664,246993,247001,250187,252711,253272,253394,253524,253525,253526,254283,254284,254560,255003,255174,255207,255238,255262,255267,255364,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256892,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,266357,268321,268462,268831,269175,269756,270094,270310,270664,270667,270892,271336,271338,271346,271348,271351,271373,271458,271462,271780,272228,272313,272315,272389,276401}}
-data.Item[248695]={["name"]="Waylaid Crate: Earthly Artisan Herbs",["npcDrops"]={746,752,1783,1784,1785,1787,1788,1789,1791,1794,1795,1796,1809,1815,1816,1817,1821,1822,1824,1827,1835,1883,1884,2505,2521,2522,2546,2639,2641,2643,2644,2645,2646,2647,2648,2655,2656,2659,2680,2681,2693,2694,2707,2748,2925,2926,2928,2929,4374,4466,4467,4468,4469,4474,4475,4494,4857,5225,5226,5228,5238,5239,5243,5245,5246,5247,5256,5259,5262,5263,5267,5270,5271,5273,5274,5277,5278,5280,5283,5288,5291,5293,5295,5296,5297,5299,5304,5305,5306,5308,5333,5358,5359,5360,5362,5363,5364,5366,5420,5424,5427,5429,5430,5441,5450,5451,5452,5453,5454,5455,5456,5457,5459,5461,5462,5469,5472,5473,5474,5475,5481,5485,5490,5623,5649,5650,5708,5709,5711,5713,5717,5833,5840,5843,5844,5846,5852,5853,5854,5855,5858,5860,5861,5862,5982,5984,5985,5988,5991,5992,5993,6004,6005,6006,6011,6116,6117,6125,6126,6127,6147,6148,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6375,6378,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6556,6557,6559,7027,7028,7032,7033,7034,7035,7036,7037,7039,7040,7041,7043,7044,7047,7048,7086,7092,7099,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7115,7118,7120,7125,7126,7132,7139,7149,7153,7154,7155,7156,7157,7158,7246,7268,7269,7271,7272,7320,7321,7396,7428,7434,7438,7439,7440,7441,7442,7443,7447,7448,7449,7450,7451,7452,7453,7454,7457,7458,7459,7523,7524,7604,7805,7808,7809,7855,7856,7857,7858,7864,7883,7886,7977,7995,7996,8075,8095,8127,8136,8205,8311,8318,8319,8384,8408,8419,8438,8447,8497,8504,8523,8530,8532,8543,8561,8563,8565,8566,8578,8581,8596,8598,8600,8601,8603,8605,8675,8759,8761,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8920,8921,8956,8957,8958,8959,8960,8961,8977,9016,9025,9041,9042,9045,9097,9098,9162,9163,9164,9165,9166,9167,9198,9199,9239,9240,9257,9259,9261,9265,9266,9318,9319,9416,9445,9454,9462,9517,9541,9545,9583,9622,9678,9683,9684,9690,9692,9693,9717,9817,9819,9862,9878,9879,9956,10040,10043,10316,10318,10366,10372,10374,10375,10381,10382,10390,10391,10400,10405,10406,10408,10417,10418,10424,10425,10426,10447,10463,10470,10480,10485,10487,10491,10678,10717,10737,10738,10742,10802,10812,10816,11043,11257,11290,11291,11441,11445,11454,11455,11462,11465,11477,11480,11483,11551,11582,11611,11698,11738,11741,11746,11783,11784,11789,11791,11794,11881,12046,12201,12203,12206,12207,12218,12220,12221,12222,12223,12258,13021,13036,13196,13282,13323,14327,14399,14661,203138,222525,236028,236874,237736,239939,243509,246920,246991,247006,247235,247237,247248,247470,248041,248395,249053,249220,249221,249222,249228,249229,249230,249237,249247,249474,249490,249491,249493,250023,250027,253214,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255394,255995,256800,256809,257861,257915,258329,262689,269254,271780,278644}}
-data.Item[248696]={["name"]="Waylaid Crate: Flowering Artisan Herbs",["npcDrops"]={818,950,1492,1493,1565,1653,1783,1784,1787,1789,1791,1794,1795,1811,1815,1816,1817,1821,1822,1826,1833,1835,2505,2522,2534,2548,2639,2641,2642,2643,2644,2645,2646,2647,2648,2654,2655,2656,2659,2680,2681,2686,2692,2693,2694,2748,2925,2926,2928,2929,4374,4465,4466,4467,4468,4472,4474,4475,4841,4857,5226,5228,5235,5236,5239,5241,5244,5247,5256,5259,5261,5263,5267,5270,5271,5273,5274,5277,5278,5280,5283,5291,5293,5295,5296,5297,5299,5304,5305,5306,5308,5333,5357,5359,5360,5361,5362,5363,5364,5366,5420,5421,5424,5426,5427,5431,5441,5450,5451,5452,5453,5455,5456,5457,5458,5459,5460,5461,5462,5465,5472,5473,5474,5475,5481,5485,5490,5623,5649,5650,5713,5720,5721,5840,5843,5844,5846,5852,5853,5854,5855,5858,5860,5861,5862,5982,5984,5988,5990,5991,5993,6004,6005,6006,6009,6116,6117,6126,6127,6135,6137,6144,6148,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6347,6375,6377,6378,6498,6499,6500,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6556,6557,6559,7025,7027,7032,7033,7034,7035,7039,7040,7041,7047,7048,7086,7092,7097,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7139,7153,7154,7155,7156,7157,7158,7246,7247,7268,7269,7271,7272,7274,7275,7276,7291,7320,7321,7397,7438,7440,7441,7442,7443,7445,7447,7449,7450,7451,7453,7454,7455,7456,7457,7458,7459,7460,7523,7668,7669,7796,7803,7809,7847,7848,7855,7856,7857,7858,7864,7885,7886,7977,7995,7996,8095,8120,8127,8311,8318,8319,8336,8384,8419,8447,8504,8524,8534,8562,8566,8580,8581,8596,8597,8600,8603,8605,8636,8675,8759,8761,8766,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8903,8904,8905,8907,8908,8909,8910,8911,8912,8913,8914,8915,8920,8921,8956,8957,8958,8959,8960,8961,9025,9097,9098,9156,9162,9163,9164,9165,9166,9167,9197,9198,9199,9201,9239,9240,9241,9257,9258,9259,9261,9262,9267,9268,9269,9318,9319,9416,9445,9518,9537,9583,9622,9683,9684,9690,9691,9693,9696,9716,9717,9817,9818,9819,9862,9878,9879,10040,10177,10221,10375,10381,10382,10390,10391,10394,10398,10399,10400,10405,10406,10407,10409,10412,10417,10418,10420,10422,10424,10442,10464,10469,10476,10477,10481,10485,10489,10491,10495,10508,10605,10648,10678,10717,10801,10899,10916,11290,11291,11441,11448,11450,11462,11473,11516,11582,11611,11735,11736,11740,11741,11744,11746,11783,11784,11789,11791,11794,11880,12046,12179,12201,12203,12206,12207,12218,12220,12221,12222,12223,12236,12258,12322,13021,13022,13197,13276,13323,14564,203138,236028,239939,239966,243509,244525,246920,246991,247006,247013,247470,247972,248041,248042,248395,249053,249222,249228,249229,249230,249247,249474,249490,249491,249493,250023,250027,251199,253394,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255995,256800,256809,257861,257915,258032,258264,258329,258508,258516,258668,260148,261779,268834,269254,271780,271784,277474,278644}}
-data.Item[248697]={["name"]="Waylaid Crate: Artisan Ore",["npcDrops"]={746,1492,1559,1565,1653,1783,1784,1785,1787,1789,1791,1794,1795,1796,1802,1815,1816,1817,1821,1822,1824,1831,1853,2505,2522,2534,2639,2641,2642,2643,2644,2645,2646,2647,2648,2655,2656,2659,2680,2681,2693,2694,2748,2925,2926,2929,4374,4466,4467,4468,4474,4475,4854,4857,5224,5226,5228,5236,5239,5244,5246,5247,5256,5259,5262,5263,5267,5270,5271,5274,5277,5280,5283,5291,5293,5296,5297,5299,5304,5305,5306,5308,5358,5359,5360,5361,5362,5363,5364,5366,5420,5421,5424,5426,5427,5430,5431,5451,5452,5453,5454,5455,5456,5457,5458,5459,5461,5462,5466,5471,5472,5473,5474,5475,5481,5485,5490,5649,5650,5708,5710,5712,5713,5714,5716,5717,5719,5720,5722,5833,5840,5843,5844,5846,5850,5852,5853,5854,5855,5856,5858,5860,5861,5862,5982,5985,5988,5990,5991,5992,5993,6004,6005,6006,6007,6008,6011,6117,6125,6127,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6351,6371,6377,6378,6498,6499,6500,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6552,6553,6554,6555,6556,6557,6559,7026,7027,7028,7029,7033,7034,7035,7037,7038,7039,7040,7041,7047,7048,7055,7086,7092,7099,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7138,7139,7149,7153,7154,7155,7156,7157,7158,7246,7247,7267,7268,7269,7272,7320,7428,7434,7438,7439,7440,7442,7445,7447,7448,7449,7450,7451,7453,7454,7455,7456,7457,7458,7459,7584,7670,7795,7797,7803,7808,7809,7848,7855,7856,7857,7858,7864,7885,7977,7995,7996,8095,8120,8199,8311,8318,8319,8336,8384,8419,8497,8504,8530,8532,8534,8542,8561,8563,8566,8578,8580,8581,8596,8597,8598,8600,8601,8602,8603,8605,8675,8759,8761,8766,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8903,8904,8905,8906,8907,8909,8910,8911,8912,8913,8914,8915,8920,8921,8922,8956,8957,8958,8959,8960,8961,8983,9017,9019,9025,9045,9097,9162,9163,9164,9165,9166,9167,9197,9198,9201,9239,9240,9241,9258,9259,9260,9264,9266,9269,9319,9416,9462,9464,9476,9477,9541,9545,9583,9683,9690,9693,9696,9701,9716,9717,9817,9819,9860,9861,9862,9878,9879,9916,10040,10041,10043,10082,10319,10366,10372,10375,10381,10390,10391,10398,10405,10406,10412,10418,10419,10420,10423,10424,10469,10471,10476,10477,10480,10488,10499,10502,10605,10648,10678,10717,10802,10916,11043,11291,11441,11443,11459,11462,11473,11475,11476,11480,11551,11613,11728,11735,11739,11746,11783,11784,11789,11791,11793,11794,12046,12201,12203,12206,12207,12218,12220,12221,12222,12223,12236,12242,12258,13022,13036,13136,13282,13323,13601,13696,14342,14354,14455,14564,14661,203138,221740,222580,236028,243509,244525,247235,248041,248395,249053,249221,249222,249228,249229,249230,249236,249237,249247,249474,249490,249491,250023,250027,255262,255267,255271,255276,255309,255347,255364,255373,255377,255394,255995,256809,257915,258264,258329,260822,261914,262689,268864,269213,271780,271784,277474}}
-data.Item[248698]={["name"]="Waylaid Crate: Artisan Textiles",["npcDrops"]={818,950,1492,1493,1565,1783,1784,1785,1787,1789,1791,1796,1804,1809,1815,1817,1821,1822,1824,1826,1833,1835,2505,2522,2534,2546,2548,2639,2641,2642,2643,2644,2645,2646,2647,2648,2653,2655,2656,2680,2681,2692,2693,2694,2748,2925,2926,2928,2929,4465,4466,4467,4468,4474,4475,4493,4494,4857,5226,5228,5238,5239,5244,5245,5247,5256,5259,5262,5263,5267,5269,5270,5271,5274,5277,5280,5283,5291,5293,5295,5296,5297,5299,5304,5305,5306,5308,5358,5359,5360,5361,5362,5363,5364,5366,5401,5420,5424,5426,5427,5429,5430,5431,5441,5450,5451,5452,5453,5454,5455,5456,5457,5458,5459,5461,5462,5471,5472,5473,5474,5475,5481,5485,5490,5623,5649,5650,5709,5719,5720,5833,5840,5843,5844,5846,5852,5853,5854,5855,5856,5858,5860,5861,5862,5982,5988,5990,5991,5992,5993,6004,6005,6006,6116,6117,6125,6126,6127,6131,6136,6147,6148,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6347,6348,6350,6377,6378,6380,6498,6499,6500,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6556,6557,6559,7025,7026,7027,7033,7034,7035,7039,7040,7041,7044,7047,7048,7055,7086,7092,7093,7097,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7139,7153,7154,7155,7156,7157,7158,7246,7247,7267,7269,7272,7275,7320,7321,7396,7435,7437,7438,7439,7440,7441,7442,7445,7447,7448,7449,7450,7451,7452,7453,7454,7455,7457,7458,7459,7460,7523,7796,7797,7803,7805,7808,7809,7848,7855,7856,7857,7858,7864,7883,7885,7977,7996,8075,8095,8120,8127,8311,8318,8319,8384,8438,8442,8447,8497,8504,8525,8532,8543,8564,8565,8566,8578,8581,8596,8597,8598,8600,8601,8603,8605,8637,8759,8761,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8902,8903,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8915,8920,8921,8922,8932,8956,8957,8958,8959,8960,8961,9026,9027,9033,9096,9097,9162,9163,9164,9165,9166,9167,9176,9197,9201,9239,9240,9257,9258,9259,9265,9267,9268,9269,9318,9319,9376,9416,9439,9445,9454,9464,9476,9522,9541,9683,9684,9692,9694,9696,9716,9879,9956,10040,10043,10220,10318,10363,10371,10374,10375,10381,10390,10391,10398,10400,10405,10406,10407,10412,10419,10423,10425,10432,10463,10464,10469,10470,10478,10481,10487,10489,10498,10503,10648,10717,10801,10826,10916,11043,11257,11290,11291,11450,11454,11456,11462,11483,11733,11736,11738,11740,11783,11784,11789,11793,11794,12046,12178,12201,12203,12206,12218,12220,12221,12222,12223,12225,12258,12380,13022,13036,13136,13197,13301,13323,13596,13601,14564,14661,236028,236874,236876,237736,239939,243509,244525,246920,247235,247237,247470,248041,248395,249053,249220,249221,249222,249224,249228,249229,249230,249236,249237,249247,249490,249491,249493,250023,250027,253214,253215,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255995,257861,257915,258032,259758,260823,260826,261779,261898,261914,261934,262300,263394,271780,271784,277474,278644}}
-data.Item[248699]={["name"]="Waylaid Crate: Artisan Curiosities",["npcDrops"]={752,1059,1492,1559,1653,1783,1784,1785,1787,1789,1791,1793,1794,1795,1796,1809,1815,1816,1821,1822,1824,1827,1833,1835,1884,2505,2521,2522,2546,2639,2640,2641,2642,2643,2644,2645,2646,2647,2648,2655,2656,2659,2680,2681,2694,2707,2925,2926,2929,4374,4465,4466,4467,4468,4469,4472,4474,4475,4857,5226,5228,5236,5238,5239,5241,5244,5247,5256,5259,5262,5267,5269,5270,5271,5273,5274,5277,5280,5283,5291,5293,5295,5296,5297,5299,5305,5306,5357,5358,5359,5360,5361,5362,5363,5364,5366,5420,5424,5426,5427,5431,5441,5450,5451,5452,5453,5455,5456,5457,5458,5459,5461,5462,5471,5472,5473,5474,5481,5485,5490,5623,5649,5650,5708,5711,5713,5714,5720,5721,5722,5833,5840,5843,5844,5846,5850,5852,5853,5854,5855,5858,5860,5861,5862,5976,5982,5984,5988,5990,5991,5992,5993,6004,6005,6006,6007,6009,6116,6117,6125,6126,6127,6148,6190,6193,6194,6195,6196,6198,6199,6200,6202,6348,6349,6370,6371,6375,6378,6380,6498,6499,6500,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6556,6557,6559,6583,7025,7028,7033,7034,7035,7037,7038,7039,7040,7041,7047,7086,7092,7093,7100,7101,7105,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7136,7139,7153,7154,7155,7156,7157,7158,7246,7268,7269,7271,7272,7273,7320,7438,7439,7440,7441,7442,7443,7444,7445,7447,7448,7449,7450,7451,7453,7454,7455,7456,7457,7458,7459,7460,7524,7604,7795,7803,7808,7848,7855,7856,7857,7858,7864,7885,7886,7977,7995,7996,8095,8120,8203,8311,8318,8319,8336,8384,8391,8419,8438,8440,8442,8497,8523,8530,8531,8540,8543,8566,8578,8580,8581,8596,8598,8600,8601,8603,8636,8637,8675,8759,8761,8762,8764,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8900,8903,8904,8905,8906,8908,8909,8910,8911,8912,8913,8915,8920,8921,8922,8927,8928,8933,8956,8957,8958,8959,8960,8983,9017,9018,9045,9096,9097,9098,9162,9163,9164,9165,9166,9167,9176,9197,9200,9201,9216,9240,9241,9257,9258,9259,9261,9262,9263,9264,9318,9439,9445,9449,9477,9545,9622,9677,9683,9684,9692,9693,9694,9701,9716,9862,9878,9879,9956,10040,10177,10268,10317,10318,10319,10374,10375,10381,10382,10390,10400,10405,10411,10418,10419,10421,10424,10425,10426,10447,10463,10469,10470,10472,10480,10485,10486,10489,10495,10499,10507,10516,10605,10648,10678,10717,10802,10806,10807,10814,10916,10997,11257,11290,11291,11451,11461,11472,11473,11480,11483,11490,11492,11501,11553,11611,11735,11736,11737,11739,11740,11741,11744,11783,11784,11789,11791,12046,12125,12178,12201,12203,12206,12207,12218,12219,12220,12221,12222,12223,12225,13021,13022,13036,13280,13282,13285,13323,13596,13696,14327,236028,236874,236876,243509,244525,246920,247013,247248,248041,248395,249053,249220,249221,249223,249228,249229,249230,249247,249474,249490,249491,249493,250023,250027,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255995,256800,256809,257861,257915,258042,258264,258508,261914,262696,271784,272307,277474}}
-data.Item[248702]={["name"]="Waylaid Crate: Apprentice Fabrics",["npcDrops"]={46,114,118,124,157,474,478,505,539,569,589,590,732,824,1030,1115,1117,1163,1190,1197,1538,1544,1549,1689,1768,1769,1778,1867,1940,1942,1943,1958,2012,2164,2208,2324,2965,2979,2990,3114,3130,3238,3244,3245,3252,3255,3256,3260,3268,3273,3278,3279,3283,3285,3385,3386,3395,3397,3415,3425,3461,3566,4127,6123,6124,209797,260157,267006,267308,268624,3,48,98,115,121,122,123,127,154,171,202,203,213,217,232,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,456,458,485,501,502,513,517,531,545,547,548,550,565,568,573,578,579,580,594,598,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,831,832,923,930,1007,1008,1009,1010,1011,1012,1020,1021,1024,1025,1028,1032,1040,1042,1043,1083,1109,1111,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1205,1206,1207,1210,1216,1222,1224,1225,1259,1393,1400,1417,1424,1426,1693,1696,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1781,1782,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1909,1912,1913,1914,1915,1923,1924,1939,1944,1948,1953,1954,1955,1956,1957,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2165,2168,2169,2170,2171,2179,2180,2181,2182,2183,2185,2187,2203,2204,2205,2206,2207,2232,2233,2235,2236,2237,2244,2260,2261,2265,2266,2267,2322,2323,2332,2336,2338,2339,2349,2350,2351,2354,2360,2384,2427,2529,3204,3234,3236,3239,3240,3241,3242,3247,3248,3249,3250,3251,3257,3258,3261,3263,3271,3274,3275,3276,3277,3280,3282,3284,3286,3295,3374,3375,3376,3377,3382,3383,3384,3392,3393,3394,3396,3398,3416,3424,3426,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3463,3466,3467,3470,3471,3474,3475,3503,3528,3530,3532,3533,3577,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3667,3669,3670,3671,3673,3711,3712,3713,3715,3717,3721,3725,3727,3728,3730,3732,3737,3739,3740,3742,3743,3745,3748,3750,3774,3780,3781,3783,3809,3814,3816,3817,3819,3820,3823,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3879,3886,3887,3893,3898,3914,3917,3921,3922,3924,3925,3926,3928,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4012,4013,4014,4018,4020,4022,4025,4026,4032,4034,4036,4040,4044,4053,4054,4064,4065,4067,4070,4073,4074,4094,4096,4128,4129,4263,4264,4275,4416,4417,4418,4435,4462,4463,4464,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4822,4824,5048,5053,5056,5755,5756,5761,5762,5763,5775,5836,5838,5841,5864,5912,6020,6132,6180,6213,6221,6606,6668,6788,8886,9336,9456,9523,9524,10160,10323,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11858,11910,11911,11912,11913,11915,11917,11918,11921,12319,12856,12896,12897,14269,214456,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,267307,267314,268622,268623,270693,271898}}
-data.Item[248703]={["name"]="Waylaid Crate: Apprentice Ingots",["npcDrops"]={46,98,114,121,124,157,171,199,440,485,505,513,539,547,589,590,822,830,834,1008,1011,1109,1123,1163,1165,1173,1184,1397,1426,1528,1534,1537,1544,1554,1654,1658,1689,1693,1753,1766,1866,1889,1909,1912,1940,1974,2030,2164,2181,2185,2204,2206,2231,2336,2960,2967,2978,3110,3127,3198,3206,3234,3240,3241,3242,3251,3255,3256,3258,3276,3277,3278,3283,3381,3382,3385,3386,3397,3438,3445,3461,3467,3715,3823,4127,4129,4316,6123,9524,250282,259433,260428,267308,272096,275767,3,48,115,122,123,127,154,202,203,213,217,335,345,391,422,423,424,426,428,430,432,433,434,435,436,437,441,442,445,446,449,452,453,456,458,486,501,502,517,531,545,548,550,565,568,569,573,578,579,580,594,598,615,619,622,623,624,625,626,628,634,636,639,641,642,643,644,645,646,647,657,712,819,824,831,832,923,930,1007,1009,1010,1012,1015,1020,1021,1024,1025,1026,1030,1032,1039,1040,1042,1043,1083,1111,1164,1166,1167,1169,1177,1178,1179,1180,1181,1183,1185,1188,1189,1191,1192,1194,1197,1205,1206,1207,1210,1216,1393,1400,1417,1424,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1870,1888,1891,1892,1893,1894,1895,1896,1908,1913,1914,1915,1923,1924,1939,1942,1943,1947,1953,1954,1955,1956,1957,1958,1973,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2149,2156,2157,2158,2165,2168,2169,2170,2171,2174,2179,2180,2182,2183,2187,2203,2205,2207,2208,2233,2235,2236,2237,2244,2260,2261,2266,2267,2322,2323,2324,2332,2338,2339,2349,2350,2351,2354,2360,2384,2403,2529,3204,3238,3239,3245,3247,3248,3249,3250,3252,3257,3260,3261,3263,3271,3273,3274,3275,3279,3280,3282,3284,3285,3286,3295,3374,3375,3376,3377,3383,3384,3393,3394,3395,3396,3416,3424,3425,3426,3434,3436,3452,3454,3455,3456,3457,3458,3459,3466,3471,3473,3474,3475,3503,3528,3531,3532,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3667,3669,3670,3671,3673,3674,3711,3712,3713,3717,3721,3725,3727,3728,3730,3733,3734,3737,3739,3740,3742,3743,3749,3750,3774,3780,3781,3783,3809,3812,3814,3816,3817,3819,3820,3824,3840,3849,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3886,3914,3917,3921,3922,3923,3924,3925,3926,3928,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4016,4018,4020,4021,4022,4025,4026,4036,4040,4044,4051,4053,4064,4065,4067,4070,4074,4094,4096,4128,4263,4264,4275,4279,4416,4417,4418,4462,4463,4511,4627,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4824,4827,5048,5053,5056,5755,5756,5761,5762,5763,5775,5799,5864,5912,6020,6033,6132,6180,6210,6213,6221,6606,6788,8886,9336,9456,9523,10157,10160,10323,10373,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11714,11858,11910,11911,11912,11913,11915,11917,11918,11921,12321,12856,12896,12897,12940,14267,14268,14271,209797,214456,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,266216,267307,267314,268622,268623,268624,270693,271898,271903}}
-data.Item[248704]={["name"]="Waylaid Crate: Apprentice Parts",["npcDrops"]={3,48,98,114,115,121,122,123,124,127,154,157,171,202,203,213,217,345,391,422,423,424,426,428,430,432,433,434,435,436,437,440,441,442,445,446,449,450,452,456,458,485,486,501,502,505,506,513,517,520,531,539,544,545,547,548,550,565,568,569,573,578,579,580,589,590,594,598,599,615,619,622,623,624,625,626,634,636,639,641,642,643,644,645,646,647,657,712,819,824,830,832,923,930,1007,1008,1009,1010,1011,1020,1021,1024,1025,1030,1032,1040,1042,1043,1083,1109,1111,1112,1163,1164,1165,1166,1167,1169,1177,1178,1179,1180,1181,1183,1184,1185,1188,1189,1191,1192,1194,1197,1205,1206,1210,1216,1222,1225,1393,1399,1400,1417,1426,1693,1706,1707,1708,1711,1725,1726,1727,1729,1731,1732,1763,1768,1781,1782,1867,1868,1869,1870,1888,1889,1891,1892,1893,1894,1895,1896,1908,1909,1912,1913,1914,1915,1920,1923,1924,1939,1940,1942,1943,1953,1954,1955,1956,1957,1958,1972,1973,1974,1983,2053,2054,2068,2069,2071,2102,2103,2106,2120,2156,2157,2158,2159,2164,2165,2168,2169,2170,2171,2174,2179,2180,2181,2182,2183,2185,2187,2203,2204,2205,2206,2207,2208,2233,2235,2236,2237,2244,2260,2261,2265,2266,2267,2322,2323,2324,2336,2338,2339,2349,2350,2351,2354,2360,2384,2427,2428,2529,3234,3236,3238,3239,3240,3241,3242,3245,3247,3248,3249,3250,3251,3252,3255,3256,3257,3258,3260,3261,3263,3270,3271,3273,3274,3275,3276,3277,3278,3279,3280,3282,3283,3284,3285,3286,3374,3375,3376,3377,3382,3383,3384,3385,3386,3393,3394,3395,3396,3397,3416,3424,3425,3426,3436,3438,3445,3452,3454,3455,3456,3457,3458,3459,3461,3463,3466,3467,3471,3473,3474,3475,3503,3528,3529,3532,3577,3586,3619,3630,3631,3632,3633,3634,3636,3637,3638,3640,3641,3653,3654,3655,3667,3669,3670,3671,3673,3674,3711,3712,3713,3715,3717,3721,3725,3727,3728,3732,3733,3734,3737,3739,3740,3742,3743,3745,3746,3750,3774,3780,3781,3783,3809,3812,3814,3816,3817,3819,3823,3824,3840,3850,3851,3853,3854,3855,3857,3859,3861,3862,3863,3864,3865,3866,3868,3873,3875,3877,3879,3886,3887,3893,3914,3917,3921,3922,3923,3924,3925,3928,3943,3944,3947,3988,3989,3991,3992,3993,3999,4003,4004,4005,4006,4007,4008,4009,4011,4012,4013,4014,4016,4018,4020,4022,4025,4026,4032,4036,4037,4040,4044,4053,4054,4064,4065,4067,4070,4074,4094,4096,4127,4128,4129,4263,4275,4278,4279,4416,4417,4418,4462,4463,4464,4511,4788,4789,4798,4799,4802,4803,4805,4807,4809,4812,4815,4818,4821,4824,4827,5048,5053,5056,5755,5756,5761,5762,5763,5775,5829,5830,5831,5838,5841,5912,6020,6180,6221,6606,6668,6788,7053,8886,9456,9523,9524,10157,10160,10323,11318,11319,11320,11321,11322,11323,11324,11517,11518,11519,11520,11858,11910,11911,11912,11913,11914,11915,11917,11918,11921,12856,12896,12897,14269,14270,14271,14272,209797,214456,214519,250484,250488,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250689,250735,255109,255964,256040,261368,262119,263389,263390,263396,263397,263438,263466,263470,267307,267308,267314,268623,268624,270693,271898,277645}}
-data.Item[248705]={["name"]="Waylaid Crate: Journeyman Fabrics",["npcDrops"]={121,122,157,202,205,210,431,434,435,504,579,589,615,711,930,1010,1012,1018,1020,1022,1034,1036,1110,1167,1175,1202,1417,1418,1663,1797,1924,1939,2062,2164,2244,2261,2266,2268,2269,2271,2321,2322,2349,2354,2356,2360,2370,2375,2384,2451,3238,3239,3242,3273,3276,3277,3278,3283,3376,3377,3456,3743,3759,3763,3767,3809,3820,3917,3921,3922,3924,3925,3988,4028,4029,4037,4040,4093,4101,4112,4124,4127,4316,4627,6219,6222,7603,10758,10761,261368,264081,264083,267308,267314,3,48,203,206,212,215,232,300,314,334,335,345,429,432,433,436,437,445,485,486,511,518,531,533,565,568,569,570,580,584,587,588,595,604,616,628,639,681,682,683,685,688,694,697,699,701,702,703,736,740,755,785,787,819,855,889,891,892,898,905,909,910,920,923,937,938,940,941,943,948,949,1007,1008,1009,1011,1013,1015,1016,1017,1019,1021,1023,1024,1025,1027,1028,1031,1032,1033,1035,1038,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1111,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1364,1400,1487,1666,1696,1706,1707,1708,1711,1715,1716,1717,1754,1947,1973,2089,2102,2108,2236,2240,2241,2248,2249,2250,2251,2252,2260,2264,2265,2267,2270,2272,2305,2319,2335,2337,2344,2345,2346,2348,2350,2351,2358,2359,2368,2369,2371,2372,2373,2374,2376,2377,2385,2387,2403,2406,2407,2408,2411,2414,2415,2427,2428,2448,2449,2450,2503,2529,2554,2555,2556,2559,2560,2562,2563,2564,2582,2586,2587,2589,3235,3249,3250,3252,3374,3375,3378,3392,3414,3434,3435,3436,3457,3458,3459,3472,3473,3474,3476,3654,3664,3670,3673,3674,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3762,3765,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3810,3811,3817,3818,3819,3821,3824,3825,3834,3855,3857,3859,3863,3865,3866,3868,3873,3875,3877,3887,3919,3923,3926,3927,3928,3931,3932,3974,3984,3986,3987,3992,3999,4003,4012,4013,4014,4015,4016,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4031,4032,4034,4036,4038,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4073,4074,4094,4095,4096,4097,4099,4100,4104,4107,4109,4110,4111,4113,4114,4117,4118,4119,4120,4126,4128,4130,4133,4139,4140,4142,4143,4144,4147,4151,4154,4202,4248,4249,4264,4274,4275,4278,4279,4280,4283,4285,4287,4291,4293,4296,4299,4304,4306,4308,4409,4420,4421,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4481,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4646,4647,4648,4649,4663,4664,4665,4666,4670,4671,4672,4673,4674,4675,4692,4696,4711,4712,4714,4726,4728,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4842,4887,4969,4978,5056,5756,5762,5763,5775,5797,5800,5834,5851,5859,5928,5930,6035,6073,6115,6132,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6220,6221,6223,6224,6225,6226,6227,6230,6231,6232,6233,6234,6235,6238,6243,6329,6391,6407,6426,6427,6523,6575,6668,7079,7327,7332,7333,7361,7404,7800,7872,7873,7874,8518,10617,10756,10757,10759,10760,10882,10896,10992,11562,11563,11576,11656,11680,11681,11682,11683,11921,12347,12579,12676,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,12977,13019,14275,14279,14425,203139,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,259897,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264082,268622,268623,269134,270094,271334,271336,271338,271346,271348,271351,271373,271458,271460,271462,271732,271749,271750,274715,275044,275045,275046}}
-data.Item[248706]={["name"]="Waylaid Crate: Journeyman Ingots",["npcDrops"]={95,202,205,210,423,428,430,432,433,435,441,533,550,568,570,580,615,891,923,1018,1019,1021,1034,1110,1118,1157,1158,1400,1417,1418,1663,1797,1939,2089,2149,2156,2183,2233,2260,2266,2269,2349,2350,2354,2368,2384,3256,3260,3266,3273,3280,3375,3376,3377,3455,3458,3459,3762,3763,3765,3767,3922,3925,4005,4012,4023,4024,4026,4030,4038,4111,4140,4147,4308,4627,6221,6224,6494,7603,10758,10759,10896,264079,264083,267314,3,48,203,206,212,215,218,232,300,314,315,334,335,345,397,429,431,434,436,437,445,485,486,511,518,521,531,565,569,579,584,587,588,595,604,628,639,681,682,683,685,688,694,697,701,702,703,736,785,787,819,855,889,892,898,909,910,920,930,937,938,940,943,948,949,1007,1008,1009,1010,1011,1012,1013,1015,1016,1017,1020,1022,1023,1024,1025,1026,1027,1028,1031,1032,1033,1035,1036,1038,1039,1040,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1111,1150,1159,1160,1251,1258,1259,1270,1353,1487,1666,1696,1706,1707,1708,1711,1715,1716,1717,1754,1755,1920,1947,1973,2091,2102,2120,2240,2241,2244,2248,2249,2250,2251,2252,2261,2264,2265,2267,2268,2270,2271,2272,2304,2305,2335,2337,2344,2345,2346,2348,2351,2356,2358,2359,2360,2369,2370,2371,2372,2373,2374,2375,2376,2377,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2414,2415,2427,2428,2448,2449,2450,2451,2503,2529,2554,2555,2556,2559,2560,2562,2563,2564,2575,2578,2581,2582,2586,2587,2589,2628,3238,3239,3249,3252,3374,3378,3392,3414,3434,3436,3456,3457,3476,3654,3664,3670,3673,3674,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3770,3771,3772,3780,3781,3782,3784,3791,3797,3799,3801,3803,3804,3806,3807,3808,3809,3810,3815,3817,3818,3819,3820,3821,3824,3825,3833,3834,3855,3857,3859,3863,3866,3868,3873,3875,3877,3887,3900,3917,3919,3921,3923,3924,3926,3927,3928,3932,3943,3983,3987,3999,4004,4013,4014,4015,4016,4018,4019,4020,4021,4022,4025,4027,4028,4031,4032,4034,4035,4036,4037,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4133,4142,4143,4144,4151,4154,4202,4248,4249,4264,4273,4274,4275,4278,4279,4280,4281,4282,4283,4284,4287,4288,4291,4293,4296,4299,4304,4306,4420,4421,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4481,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4619,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4647,4648,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4692,4696,4697,4711,4712,4714,4728,4789,4798,4799,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5756,5762,5763,5775,5797,5799,5800,5832,5834,5849,5930,6035,6073,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6222,6223,6225,6226,6227,6229,6230,6231,6232,6233,6234,6235,6243,6329,6391,6392,6407,6426,6427,6523,6575,6668,7016,7079,7327,7332,7333,7361,7404,7800,7872,7873,7874,8518,9377,10617,10756,10757,10760,10761,10882,10992,11562,11656,11680,11681,11682,11683,11697,11921,12347,12579,12677,12759,12856,12860,12876,12896,12902,13019,14357,203139,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,266216,268623,269134,270094,270892,271334,271336,271338,271346,271348,271351,271458,271460,271462,271732,271749,271750,272389,274715,275044,275045,275046,277645}}
-data.Item[248707]={["name"]="Waylaid Crate: Journeyman Parts",["npcDrops"]={114,171,202,203,205,210,432,433,435,454,504,511,513,517,533,578,580,590,604,785,787,930,949,1009,1015,1017,1018,1020,1021,1023,1025,1032,1034,1035,1040,1042,1043,1044,1110,1111,1157,1158,1418,1665,1768,1867,2103,2188,2235,2260,2266,2268,2349,2354,2360,2408,2428,3238,3245,3249,3277,3377,3385,3434,3454,3455,3459,3476,3755,3759,3774,3818,3917,3923,4014,4022,4023,4026,4028,4029,4053,4057,4097,4127,4308,4463,4541,4627,6221,7603,264079,275044,275046,3,48,206,212,215,218,232,300,314,334,335,345,429,431,434,436,437,445,485,486,518,531,568,569,570,579,587,615,628,639,681,682,683,685,688,689,694,697,703,736,819,856,889,892,898,909,910,920,923,937,938,940,941,948,976,1008,1010,1011,1012,1013,1014,1016,1019,1022,1024,1026,1027,1029,1030,1031,1033,1036,1038,1041,1051,1052,1053,1054,1057,1069,1085,1150,1160,1210,1251,1258,1259,1270,1353,1400,1417,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1754,1755,1973,2089,2091,2102,2120,2160,2240,2241,2244,2248,2249,2250,2251,2252,2261,2264,2265,2267,2269,2270,2271,2272,2304,2305,2319,2335,2337,2344,2345,2346,2348,2350,2351,2356,2358,2359,2368,2369,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2411,2415,2427,2440,2448,2449,2450,2451,2503,2529,2552,2553,2554,2555,2556,2559,2560,2562,2563,2564,2581,2582,2586,2587,2589,2628,3235,3237,3239,3250,3252,3374,3375,3376,3378,3392,3414,3435,3436,3456,3457,3458,3472,3473,3474,3654,3660,3670,3673,3674,3727,3743,3745,3746,3748,3749,3750,3752,3754,3757,3758,3762,3763,3765,3767,3770,3771,3772,3781,3782,3783,3784,3791,3797,3799,3801,3802,3803,3804,3806,3808,3809,3810,3815,3817,3819,3820,3824,3825,3854,3855,3857,3859,3861,3863,3866,3868,3873,3875,3877,3886,3887,3893,3898,3919,3921,3922,3924,3925,3926,3927,3928,3932,3943,3944,3974,3983,3984,3985,3986,3987,3992,3999,4004,4012,4013,4015,4016,4017,4018,4019,4020,4021,4024,4025,4027,4032,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4054,4056,4061,4062,4065,4067,4073,4074,4093,4094,4095,4096,4099,4100,4101,4104,4107,4109,4113,4116,4117,4118,4119,4120,4124,4126,4128,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4264,4273,4274,4275,4278,4279,4281,4282,4283,4284,4285,4287,4288,4291,4293,4296,4299,4304,4306,4409,4420,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4464,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4646,4647,4649,4663,4664,4665,4666,4670,4671,4672,4673,4674,4675,4689,4692,4696,4711,4712,4713,4728,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4887,4969,4978,5056,5756,5762,5763,5797,5799,5800,5834,6035,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6222,6223,6224,6225,6226,6227,6229,6230,6231,6232,6233,6234,6235,6243,6329,6391,6392,6407,6426,6427,6523,6547,6575,6668,7079,7327,7332,7333,7361,7800,7872,7873,7874,8518,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11656,11680,11682,11683,11684,11697,12347,12579,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,14278,14427,214519,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,259897,260796,260797,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271460,271462,271732,271749,271750,274715,275045,277881}}
-data.Item[248708]={["name"]="Waylaid Crate: Expert Fabrics",["npcDrops"]={92,206,212,314,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,681,682,683,684,685,686,687,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,744,745,747,750,751,752,755,757,759,760,762,764,765,766,767,772,780,781,782,783,784,813,814,818,858,871,873,875,877,879,920,922,937,938,939,940,941,942,976,978,979,1053,1054,1060,1061,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1114,1142,1144,1150,1151,1152,1200,1364,1487,1488,1489,1490,1491,1492,1550,1551,1557,1561,1562,1563,1564,1565,1653,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2271,2272,2287,2304,2318,2319,2320,2335,2345,2358,2359,2369,2370,2371,2375,2376,2377,2406,2407,2408,2412,2413,2415,2417,2421,2422,2431,2440,2534,2535,2544,2549,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2578,2579,2583,2584,2585,2586,2587,2588,2589,2590,2591,2595,2596,2597,2599,2611,2612,2618,2619,2640,2641,2642,2643,2645,2649,2650,2651,2652,2653,2655,2656,2657,2658,2686,2691,2692,2693,2701,2715,2716,2717,2718,2720,2721,2725,2726,2727,2728,2729,2731,2735,2736,2739,2740,2742,2743,2748,2760,2761,2762,2773,2781,2791,2829,2830,2831,2892,2893,2906,2907,2919,2926,2927,2928,2929,2932,2937,2944,2945,3414,3757,3940,3974,3975,3976,3977,3983,4062,4101,4104,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4281,4283,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4351,4352,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4387,4391,4392,4396,4397,4401,4402,4404,4405,4411,4413,4414,4415,4420,4421,4422,4424,4427,4438,4457,4465,4466,4467,4479,4480,4490,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4619,4623,4632,4634,4635,4636,4637,4638,4639,4640,4641,4642,4644,4645,4646,4647,4648,4649,4652,4654,4655,4656,4657,4660,4662,4663,4664,4665,4666,4668,4670,4671,4672,4673,4674,4675,4676,4677,4679,4680,4681,4684,4685,4689,4692,4693,4695,4696,4697,4700,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4834,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4855,4856,4857,4860,4861,4863,4872,5044,5045,5184,5226,5228,5229,5232,5234,5236,5237,5238,5240,5244,5245,5246,5249,5251,5253,5254,5255,5260,5261,5263,5268,5269,5278,5286,5292,5293,5295,5296,5297,5300,5304,5305,5306,5307,5308,5331,5332,5333,5335,5336,5337,5361,5419,5420,5422,5423,5425,5426,5428,5429,5455,5461,5472,5473,5474,5475,5477,5481,5600,5615,5616,5617,5618,5623,5648,5649,5650,5771,5839,5844,5846,5853,5854,5856,5858,5860,5861,5982,5984,6068,6069,6116,6125,6126,6127,6190,6212,6215,6222,6223,6225,6226,6227,6228,6229,6230,6232,6234,6235,6426,6427,6487,6490,6575,6910,7011,7012,7022,7030,7078,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7404,7405,7605,7606,7608,7725,7726,7727,7795,7796,7800,7848,7855,7856,7857,7858,7872,7873,7874,7883,7997,8095,8120,8127,8311,8318,8337,8384,8504,8566,8637,8667,8759,8959,9377,11559,11561,11562,11563,11576,11577,11685,11686,11688,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12224,12239,12240,12241,12369,12865,12977,13019,13141,13142,13282,13323,13599,13696,13718,14123,14221,222233,222286,246600,246664,246993,247001,250187,252711,253272,253524,253525,253526,254560,255262,255267,255271,255276,255309,255373,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258573,258574,258687,258792,258797,258799,258804,258818,258897,258963,259046,259052,259054,259055,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263141,263196,263307,263343,263348,263380,263681,263749,263899,264082,268321,268462,268831,269175,270094,270310,270589,270664,270667,270892,271336,271351,271373,271458,271460,271462,271784,272228,272313,272315,272389}}
-data.Item[248709]={["name"]="Waylaid Crate: Expert Ingots",["npcDrops"]={2376,2893,92,206,300,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,743,744,750,751,752,755,757,759,760,761,762,764,766,767,772,780,782,783,818,854,856,858,871,873,877,879,920,921,937,938,939,940,941,942,978,979,1053,1054,1060,1062,1082,1084,1085,1087,1088,1094,1095,1096,1097,1142,1144,1150,1151,1152,1200,1270,1364,1488,1489,1490,1491,1492,1550,1551,1557,1561,1562,1563,1564,1565,1653,1713,1907,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2271,2272,2287,2304,2318,2319,2335,2345,2346,2358,2359,2369,2371,2375,2377,2406,2407,2408,2411,2412,2413,2416,2417,2420,2421,2422,2534,2535,2545,2552,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2579,2580,2581,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2611,2612,2618,2619,2628,2635,2640,2641,2643,2649,2650,2651,2652,2653,2656,2659,2686,2691,2692,2693,2694,2701,2715,2717,2718,2720,2721,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2738,2739,2740,2742,2743,2760,2761,2762,2783,2791,2793,2829,2830,2831,2894,2906,2907,2923,2925,2926,2927,2928,2929,2932,2944,2945,3752,3757,3803,3807,3940,3942,3974,3975,3976,3977,3984,4062,4101,4116,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4285,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4386,4390,4391,4392,4396,4397,4405,4411,4413,4414,4420,4421,4422,4427,4428,4457,4465,4466,4467,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4623,4632,4634,4635,4636,4638,4639,4640,4641,4642,4644,4645,4646,4647,4648,4649,4651,4653,4654,4655,4656,4657,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4675,4676,4678,4680,4681,4682,4684,4692,4693,4695,4696,4697,4699,4700,4701,4711,4712,4713,4714,4715,4716,4718,4719,4724,4727,4728,4834,4842,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5184,5225,5226,5228,5229,5232,5234,5236,5237,5238,5239,5240,5243,5244,5245,5246,5247,5249,5253,5254,5255,5256,5258,5260,5261,5263,5268,5269,5278,5286,5292,5293,5295,5300,5304,5305,5306,5307,5308,5331,5332,5333,5335,5336,5337,5402,5419,5420,5422,5423,5424,5425,5426,5428,5429,5455,5461,5462,5471,5472,5473,5474,5481,5601,5615,5616,5617,5618,5623,5643,5645,5647,5648,5649,5650,5839,5840,5843,5844,5850,5854,5855,5856,5858,5860,5861,5984,5990,6068,6070,6116,6117,6125,6126,6127,6132,6170,6193,6194,6212,6222,6223,6224,6225,6226,6227,6229,6232,6234,6235,6375,6391,6426,6427,6487,6505,6575,6910,7011,7012,7022,7023,7030,7078,7079,7091,7153,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7275,7276,7286,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7404,7405,7604,7605,7606,7608,7725,7726,7727,7796,7797,7800,7803,7808,7847,7855,7856,7857,7858,7872,7873,7874,7883,8095,8120,8127,8311,8318,8384,8566,8567,8637,8759,8956,8959,9377,10992,11559,11561,11563,11577,11685,11686,11687,11777,11778,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12207,12216,12217,12218,12219,12220,12221,12222,12223,12236,12239,12240,12347,12369,12676,12865,12976,13019,13141,13142,13323,13696,14123,14221,14222,14661,217305,218032,222286,246600,246664,246993,250187,252711,253272,253526,254283,254284,254560,255003,255262,255267,255309,255364,255373,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258573,258574,258687,258792,258797,258799,258804,258818,258897,259046,259052,259054,259055,259258,259263,259267,259269,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260800,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,266862,268321,268423,268462,268831,269175,269254,270094,270667,270892,271338,271346,271348,271351,271373,271458,271460,271784,272228,272313,272389}}
-data.Item[248710]={["name"]="Waylaid Crate: Expert Parts",["npcDrops"]={92,314,412,522,587,588,595,597,660,667,669,670,671,672,674,675,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,743,747,750,751,752,755,757,759,760,765,766,767,768,772,780,781,782,783,784,813,854,856,858,871,873,875,877,879,905,920,921,937,938,939,940,941,942,943,978,979,1053,1054,1059,1061,1082,1084,1085,1087,1094,1096,1097,1114,1142,1144,1150,1151,1152,1270,1364,1487,1488,1489,1490,1491,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2271,2272,2287,2304,2318,2319,2346,2358,2359,2369,2371,2375,2376,2377,2406,2407,2408,2411,2412,2413,2415,2417,2421,2423,2534,2536,2537,2550,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2611,2618,2619,2639,2640,2641,2642,2643,2645,2649,2650,2651,2652,2655,2656,2658,2680,2686,2691,2692,2693,2701,2714,2715,2716,2717,2718,2719,2721,2725,2726,2727,2728,2729,2731,2732,2734,2735,2736,2739,2740,2742,2743,2760,2761,2762,2773,2783,2791,2829,2831,2893,2894,2906,2924,2925,2926,2927,2928,2929,2932,3791,3974,3975,3976,3983,3984,4101,4104,4116,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4282,4283,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4343,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4376,4377,4378,4379,4386,4392,4396,4397,4399,4402,4411,4414,4420,4421,4422,4424,4427,4428,4438,4458,4461,4465,4466,4467,4468,4479,4480,4481,4490,4504,4505,4506,4518,4525,4532,4538,4539,4540,4542,4543,4548,4623,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4654,4655,4656,4657,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4682,4686,4689,4692,4693,4694,4695,4696,4697,4700,4701,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4728,4729,4834,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5045,5184,5224,5225,5226,5228,5229,5232,5234,5236,5237,5239,5240,5243,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5260,5278,5286,5292,5293,5295,5296,5299,5304,5305,5306,5308,5331,5333,5334,5335,5336,5337,5419,5420,5422,5423,5425,5426,5428,5429,5452,5455,5456,5459,5462,5472,5473,5474,5481,5600,5602,5615,5616,5617,5618,5623,5643,5648,5649,5650,5760,5840,5843,5844,5846,5852,5854,5856,5858,5861,5935,5982,5984,6068,6116,6117,6125,6126,6127,6168,6208,6212,6222,6223,6224,6226,6227,6229,6230,6232,6234,6235,6239,6426,6427,6487,6575,6733,6910,7011,7012,7022,7023,7030,7078,7091,7175,7228,7246,7247,7268,7269,7271,7272,7275,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7358,7361,7396,7397,7405,7584,7604,7605,7606,7725,7726,7727,7795,7797,7800,7803,7808,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,8095,8311,8318,8384,8566,8637,8759,8762,8956,8959,9318,9377,9396,11559,11561,11562,11563,11578,11687,11777,11778,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12206,12207,12216,12217,12218,12219,12220,12221,12222,12240,12347,12369,12676,12865,12977,13141,13142,13323,13696,13718,14123,218032,222233,222286,236028,246600,246664,246993,247001,250187,252711,253272,253526,254283,254284,254560,255174,255207,255238,255267,255373,255377,255560,255769,255770,255772,255774,255850,255851,255898,255901,255906,255995,256383,256410,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257034,257861,257885,257888,257900,257901,257910,257915,257916,257926,258038,258040,258042,258100,258102,258104,258331,258573,258574,258687,258792,258797,258799,258804,258818,258897,259046,259052,259054,259055,259258,259263,259267,259269,259801,259979,259981,259987,260211,260235,260244,260353,260419,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263749,263899,266357,266862,267065,268321,268462,268831,269175,270094,270664,270667,270892,271346,271348,271351,271373,271458,271460,271462,271784,272228,272315,276401}}
-data.Item[248711]={["name"]="Waylaid Crate: Artisan Fabrics",["npcDrops"]={1559,1783,1787,1791,1794,1795,1816,1822,1824,1831,2505,2546,2641,2642,2643,2644,2645,2646,2647,2648,2653,2654,2655,2656,2659,2681,2686,2694,2925,2926,2929,4465,4466,4467,4468,4475,4854,5226,5228,5238,5239,5241,5243,5247,5256,5259,5263,5267,5269,5270,5271,5277,5278,5280,5283,5291,5293,5296,5297,5299,5357,5359,5360,5361,5362,5364,5420,5427,5429,5453,5454,5455,5456,5457,5459,5460,5461,5462,5471,5472,5474,5475,5481,5485,5490,5649,5650,5708,5710,5712,5714,5715,5717,5719,5722,5840,5843,5844,5846,5850,5852,5854,5858,5860,5861,5862,5988,5990,5991,5992,6004,6005,6006,6116,6117,6148,6193,6195,6196,6198,6199,6201,6202,6347,6371,6375,6377,6378,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6518,6519,6520,6551,6553,6554,6556,6557,7027,7034,7035,7039,7040,7041,7046,7047,7048,7092,7100,7101,7106,7107,7108,7109,7110,7112,7113,7115,7120,7125,7126,7132,7139,7153,7154,7155,7156,7157,7158,7246,7247,7267,7268,7269,7271,7272,7273,7274,7276,7291,7321,7397,7430,7432,7438,7440,7441,7442,7444,7447,7450,7451,7455,7457,7458,7460,7523,7604,7795,7796,7856,7857,7858,7864,7883,7885,7977,7995,7996,8095,8120,8311,8318,8319,8384,8438,8497,8504,8529,8531,8556,8566,8580,8581,8596,8600,8602,8603,8636,8759,8889,8890,8891,8892,8893,8894,8895,8896,8897,8899,8900,8904,8905,8907,8908,8909,8910,8911,8912,8913,8914,8915,8921,8922,8956,8958,8959,8960,8961,9017,9025,9033,9041,9042,9096,9097,9098,9162,9163,9164,9165,9166,9167,9197,9201,9216,9237,9239,9241,9258,9259,9261,9262,9263,9268,9269,9398,9416,9517,9541,9568,9583,9692,9696,9701,9862,9956,10040,10177,10220,10221,10317,10318,10375,10381,10382,10390,10398,10399,10406,10408,10409,10412,10413,10418,10420,10423,10424,10430,10438,10447,10464,10471,10472,10476,10477,10478,10480,10489,10495,10499,10678,10717,10742,10802,10806,10807,10916,11043,11444,11451,11462,11480,11487,11516,11734,11783,11784,11789,11791,11793,12203,12206,12207,12218,12220,12221,12222,12223,12224,12236,12242,13021,13022,13036,13197,13276,13282,13323,13596,13696,14351,222525,236874,236876,243509,247235,247237,247248,247470,248041,248395,249053,249220,249221,249228,249230,249237,249238,250023,250027,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255995,257915,258152,258329,260148,262301,262689,263394,268864,271780,271784,277474}}
-data.Item[248712]={["name"]="Waylaid Crate: Artisan Ingots",["npcDrops"]={818,1492,1559,1565,1783,1784,1787,1788,1791,1793,1794,1812,1816,1817,1821,1822,1824,1831,1833,1883,2505,2522,2546,2550,2641,2642,2643,2644,2645,2646,2647,2648,2655,2656,2658,2680,2681,2694,2707,2925,2926,2928,2929,4465,4466,4467,4468,4469,4474,4493,4857,5225,5226,5228,5235,5236,5243,5247,5259,5261,5263,5267,5270,5271,5272,5273,5277,5278,5280,5283,5291,5293,5295,5296,5299,5304,5305,5308,5333,5357,5360,5362,5364,5424,5426,5452,5453,5455,5456,5457,5458,5459,5460,5461,5462,5472,5473,5474,5475,5481,5485,5490,5647,5649,5650,5708,5709,5710,5713,5714,5716,5717,5719,5720,5844,5846,5852,5854,5855,5858,5861,5862,5977,5982,5988,5990,5991,5993,6004,6005,6006,6116,6117,6126,6190,6193,6194,6195,6196,6198,6199,6200,6201,6375,6378,6506,6507,6509,6510,6511,6512,6513,6514,6516,6517,6519,6520,6521,6527,6551,6553,6554,6555,6557,6559,7026,7033,7034,7035,7037,7038,7039,7040,7041,7047,7055,7086,7092,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7115,7118,7125,7126,7132,7139,7153,7154,7155,7156,7157,7158,7246,7247,7267,7268,7269,7271,7273,7276,7321,7396,7397,7428,7438,7439,7440,7442,7447,7451,7453,7455,7456,7458,7459,7460,7524,7796,7797,7808,7809,7855,7856,7857,7864,7886,7977,7995,8095,8120,8127,8318,8319,8336,8384,8497,8504,8524,8530,8531,8556,8566,8580,8600,8601,8603,8605,8636,8675,8761,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8905,8906,8907,8909,8910,8911,8912,8913,8914,8920,8921,8956,8957,8958,8960,8961,9027,9045,9056,9097,9098,9162,9163,9166,9167,9198,9200,9201,9216,9236,9241,9257,9259,9261,9262,9268,9269,9318,9416,9445,9462,9554,9583,9683,9691,9693,9716,9717,9817,9818,9819,9956,10043,10319,10363,10375,10381,10382,10390,10400,10413,10416,10419,10424,10425,10426,10429,10436,10440,10442,10464,10472,10476,10477,10478,10480,10485,10486,10489,10495,10498,10717,10801,10802,10916,11043,11444,11448,11450,11452,11453,11455,11459,11462,11472,11473,11475,11480,11483,11489,11738,11741,11783,11784,11789,11794,12203,12206,12207,12218,12219,12220,12221,12222,12223,12236,12242,12258,12337,13022,13036,13142,13197,13276,13282,13323,13596,13601,14349,14399,14400,14861,236028,236876,243509,244525,244530,246920,247237,247248,247470,248041,248395,249053,249220,249223,249228,249229,249230,249474,249490,249493,249974,250023,250027,253215,255262,255267,255271,255276,255309,255347,255364,255373,255377,255995,256809,257915,258152,258508,261783,261914,261934,262197,262299,262684,271780,272318,277474,278644}}
-data.Item[248713]={["name"]="Waylaid Crate: Artisan Parts",["npcDrops"]={680,1492,1653,1783,1787,1789,1791,1793,1795,1816,1817,1821,1824,2505,2521,2641,2642,2643,2644,2645,2646,2647,2648,2655,2656,2681,2692,2694,2719,2748,2925,2926,4374,4465,4466,4467,4468,4469,4475,4846,4857,5226,5228,5236,5243,5256,5259,5263,5267,5270,5271,5277,5280,5283,5291,5293,5295,5296,5297,5299,5305,5306,5360,5362,5363,5364,5366,5420,5424,5426,5430,5431,5454,5456,5457,5458,5459,5461,5462,5472,5474,5475,5481,5485,5490,5623,5649,5650,5708,5709,5710,5713,5716,5719,5721,5722,5833,5840,5843,5844,5846,5854,5855,5858,5860,5861,5862,5982,5988,5990,5992,6004,6006,6127,6147,6193,6194,6195,6196,6198,6199,6200,6202,6375,6498,6505,6506,6507,6508,6509,6510,6511,6512,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6554,7028,7035,7039,7040,7041,7047,7086,7092,7093,7101,7105,7107,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7132,7153,7154,7155,7156,7157,7158,7246,7247,7268,7269,7271,7272,7273,7274,7320,7397,7429,7438,7440,7443,7447,7448,7449,7450,7451,7452,7453,7457,7458,7459,7460,7796,7803,7809,7848,7856,7858,7886,7977,7995,7996,8095,8120,8127,8296,8311,8318,8319,8337,8384,8438,8440,8497,8504,8524,8528,8529,8540,8555,8565,8566,8580,8581,8596,8600,8603,8605,8606,8759,8761,8889,8890,8891,8892,8893,8894,8895,8896,8897,8899,8900,8904,8905,8907,8908,8909,8910,8911,8912,8913,8915,8916,8920,8921,8927,8956,8957,8958,8959,8960,8961,8983,9017,9019,9056,9096,9097,9098,9162,9163,9164,9166,9167,9196,9199,9216,9259,9261,9264,9265,9267,9318,9376,9464,9476,9517,9583,9690,9693,9696,9817,9819,9862,9878,9879,9938,10040,10083,10177,10318,10319,10371,10374,10375,10381,10391,10398,10400,10405,10406,10409,10411,10412,10414,10418,10420,10438,10442,10447,10469,10476,10480,10481,10485,10488,10489,10648,10717,10762,10802,10816,11450,11455,11456,11459,11462,11469,11473,11477,11480,11483,11740,11783,11784,11789,11791,11793,12178,12201,12203,12206,12207,12218,12219,12220,12221,12222,12223,12242,12243,13021,13022,13142,13160,13276,13323,13601,14661,236028,246920,247235,247237,247248,248041,248395,249053,249220,249223,249228,249229,249230,249474,249491,250023,250027,252457,253214,255247,255262,255267,255271,255276,255309,255364,255373,255377,255394,255995,256809,257915,258264,262117,262299,271780,271784,272307,278644}}
+data.Item[248682]={["name"]="Waylaid Crate: Apprentice Herbs"}
+data.Item[248683]={["name"]="Waylaid Crate: Apprentice Ore"}
+data.Item[248684]={["name"]="Waylaid Crate: Apprentice Textiles"}
+data.Item[248685]={["name"]="Waylaid Crate: Apprentice Curiosities"}
+data.Item[248686]={["name"]="Waylaid Crate: Journeyman Herbs"}
+data.Item[248687]={["name"]="Waylaid Crate: Journeyman Ore"}
+data.Item[248688]={["name"]="Waylaid Crate: Journeyman Textiles"}
+data.Item[248689]={["name"]="Waylaid Crate: Journeyman Curiosities"}
+data.Item[248690]={["name"]="Waylaid Crate: Earthly Expert Herbs",["npcDrops"]={736,741,762,1160,2358,2375,2414,4308,4639,4642,4651,4728,11561,271338}}
+data.Item[248691]={["name"]="Waylaid Crate: Flowering Expert Herbs"}
+data.Item[248692]={["name"]="Waylaid Crate: Expert Ore",["npcDrops"]={1150,2248,2358,2566,2893,4154,4640,4664}}
+data.Item[248693]={["name"]="Waylaid Crate: Expert Textiles",["npcDrops"]={697,736,1270,2240,2251,2359,2893,4140,4378}}
+data.Item[248694]={["name"]="Waylaid Crate: Expert Curiosities",["npcDrops"]={2271,2369,2377,2411,2587,4308,4656}}
+data.Item[248695]={["name"]="Waylaid Crate: Earthly Artisan Herbs"}
+data.Item[248696]={["name"]="Waylaid Crate: Flowering Artisan Herbs"}
+data.Item[248697]={["name"]="Waylaid Crate: Artisan Ore"}
+data.Item[248698]={["name"]="Waylaid Crate: Artisan Textiles"}
+data.Item[248699]={["name"]="Waylaid Crate: Artisan Curiosities"}
+data.Item[248702]={["name"]="Waylaid Crate: Apprentice Fabrics",["npcDrops"]={46,114,118,124,157,474,478,505,539,569,589,590,732,824,1030,1115,1117,1163,1190,1197,1538,1544,1549,1689,1768,1769,1778,1867,1940,1942,1943,1958,2012,2164,2208,2324,2965,2979,2990,3114,3130,3238,3244,3245,3252,3255,3256,3260,3268,3273,3278,3279,3283,3285,3385,3386,3395,3397,3415,3425,3461,3566,4127,6123,6124,209797,260157,267006,267308,268624}}
+data.Item[248703]={["name"]="Waylaid Crate: Apprentice Ingots",["npcDrops"]={46,98,114,121,124,157,171,199,440,485,505,513,539,547,589,590,822,830,834,1008,1011,1109,1123,1163,1165,1173,1184,1397,1426,1528,1534,1537,1544,1554,1654,1658,1689,1693,1753,1766,1866,1889,1909,1912,1940,1974,2030,2164,2181,2185,2204,2206,2231,2336,2960,2967,2978,3110,3127,3198,3206,3234,3240,3241,3242,3251,3255,3256,3258,3276,3277,3278,3283,3381,3382,3385,3386,3397,3438,3445,3461,3467,3715,3823,4127,4129,4316,6123,9524,250282,259433,260428,267308,272096,275767}}
+data.Item[248704]={["name"]="Waylaid Crate: Apprentice Parts"}
+data.Item[248705]={["name"]="Waylaid Crate: Journeyman Fabrics"}
+data.Item[248706]={["name"]="Waylaid Crate: Journeyman Ingots",["npcDrops"]={95,202,205,210,423,428,430,432,433,435,441,533,550,568,570,580,615,891,923,1018,1019,1021,1034,1110,1118,1157,1158,1400,1417,1418,1663,1797,1939,2089,2149,2156,2183,2233,2260,2266,2269,2349,2350,2354,2368,2384,3256,3260,3266,3273,3280,3375,3376,3377,3455,3458,3459,3762,3763,3765,3767,3922,3925,4005,4012,4023,4024,4026,4030,4038,4111,4140,4147,4308,4627,6221,6224,6494,7603,10758,10759,10896,264079,264083,267314}}
+data.Item[248707]={["name"]="Waylaid Crate: Journeyman Parts",["npcDrops"]={114,171,202,203,205,210,432,433,435,454,504,511,513,517,533,578,580,590,604,785,787,930,949,1009,1015,1017,1018,1020,1021,1023,1025,1032,1034,1035,1040,1042,1043,1044,1110,1111,1157,1158,1418,1665,1768,1867,2103,2188,2235,2260,2266,2268,2349,2354,2360,2408,2428,3238,3245,3249,3277,3377,3385,3434,3454,3455,3459,3476,3755,3759,3774,3818,3917,3923,4014,4022,4023,4026,4028,4029,4053,4057,4097,4127,4308,4463,4541,4627,6221,7603,264079,275044,275046}}
+data.Item[248708]={["name"]="Waylaid Crate: Expert Fabrics"}
+data.Item[248709]={["name"]="Waylaid Crate: Expert Ingots",["npcDrops"]={2376,2893}}
+data.Item[248710]={["name"]="Waylaid Crate: Expert Parts"}
+data.Item[248711]={["name"]="Waylaid Crate: Artisan Fabrics"}
+data.Item[248712]={["name"]="Waylaid Crate: Artisan Ingots"}
+data.Item[248713]={["name"]="Waylaid Crate: Artisan Parts"}
 data.Item[248765]={["name"]="Sealed Apprentice Crate",["relatedQuests"]={91899}}
 data.Item[248766]={["name"]="Sealed Journeyman Crate",["relatedQuests"]={91900}}
 data.Item[248767]={["name"]="Sealed Expert Crate"}
@@ -33344,10 +33426,10 @@ data.Item[248815]={["name"]="Heavy Thorium Ore"}
 data.Item[248819]={["name"]="Fel Crystal"}
 data.Item[248820]={["name"]="Torbernite",["vendors"]={263384}}
 data.Item[248821]={["name"]="Demonsage"}
-data.Item[248822]={["name"]="Death Lotus"}
+data.Item[248822]={["name"]="Death Lotus",["vendors"]={263384}}
 data.Item[248823]={["name"]="Marefoil"}
-data.Item[248824]={["name"]="Fel Hide",["npcDrops"]={244525,244530,248041,248042,249474,249490,249491,249493,249974,251199,256809}}
-data.Item[248825]={["name"]="Fel Leather",["npcDrops"]={244525,244530,248041,248042,249224,249225,249474,249490,249491,249493,249974,251199,256809,256830}}
+data.Item[248824]={["name"]="Fel Hide",["npcDrops"]={249490,244525,244530,248041,248042,249224,249225,249474,249491,249493,249974,251199,256809}}
+data.Item[248825]={["name"]="Fel Leather",["npcDrops"]={244525,244530,248041,248042,249224,249225,249474,249490,249491,249493,249974,251199,256809,256830,268231}}
 data.Item[248930]={["name"]="Quinn's Potion",["relatedQuests"]={91921}}
 data.Item[248975]={["name"]="Seed of the Ancients"}
 data.Item[249144]={["name"]="Twisted Nether Wand"}
@@ -33371,9 +33453,9 @@ data.Item[249410]={["name"]="Sulfuric Acid"}
 data.Item[249424]={["name"]="Rosecap"}
 data.Item[249425]={["name"]="Bauxite"}
 data.Item[249426]={["name"]="Pitchblende"}
-data.Item[249427]={["name"]="Pristine Leather",["npcDrops"]={157,213,441,454,547,565,819,833,923,1020,1186,1191,1192,1400,1417,1693,1766,1769,1770,1778,1779,1797,1893,1923,1924,2069,2163,2164,2165,2185,2237,2321,2322,2323,2351,2354,2384,2529,3234,3238,3239,3240,3242,3244,3245,3246,3248,3249,3255,3256,3415,3416,3424,3425,3426,3461,3473,3630,3631,3632,3633,3634,3636,3637,3641,3809,3816,3823,3851,3853,3855,3857,3859,3861,3862,3864,3865,3866,3868,4008,4012,4013,4018,4042,4067,4127,4128,4129,4316,4511,4887,5048,5053,5056,5755,5756,5762,8886,203139,263470,270693,335,345,628,1015,1016,1017,1021,1022,1042,1043,1069,1188,1189,1224,1225,1258,1782,1892,1894,1896,1972,2071,2089,2175,2187,2356,2476,2974,3056,3058,3231,3235,3236,3237,3241,3243,3247,3252,3254,3257,3398,3463,3466,3472,3474,3475,3529,3533,3619,3653,3674,3721,3774,3810,3817,3824,3854,3886,3914,4009,4011,4014,4015,4016,4019,4031,4032,4044,4117,4126,4279,4514,4824,4827,5829,5831,5832,5834,5865,5912,6788,10357,12431,12432,12678,12940,14272,14357,210107,259388,277645},["vendors"]={263384}}
-data.Item[249428]={["name"]="Pristine Hide",["npcDrops"]={920,4538,4539,4825,205,206,507,533,534,681,682,683,684,685,686,687,688,689,690,728,729,730,731,736,740,741,742,743,744,745,746,767,768,772,854,855,856,898,976,977,1018,1019,1023,1044,1082,1084,1085,1087,1108,1114,1140,1150,1151,1152,1353,1511,1514,1550,1551,1557,1558,1559,1713,1815,1816,1817,2248,2249,2250,2251,2347,2385,2406,2407,2408,2474,2505,2521,2522,2559,2560,2561,2635,2657,2658,2659,2680,2681,2725,2726,2727,2728,2729,2731,2732,2734,2753,2759,2923,2924,2925,2926,3476,3789,3791,3811,3815,3818,3825,3927,4017,4041,4066,4107,4109,4110,4118,4119,4124,4139,4140,4142,4143,4144,4147,4150,4151,4248,4249,4274,4304,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4374,4388,4389,4390,4396,4397,4398,4400,4422,4504,4512,4548,4660,4662,4678,4681,4685,4688,4689,4696,4697,4699,4700,4701,4702,4724,4725,4726,4727,4728,4729,4829,4830,4841,4861,4863,5224,5225,5226,5260,5262,5268,5272,5274,5278,5286,5287,5288,5291,5292,5293,5295,5296,5297,5299,5300,5304,5305,5306,5307,5308,5346,5419,5420,5421,5422,5423,5425,5426,5427,5431,5708,5827,5833,5928,5934,5984,5985,5990,5991,5992,5993,6010,6167,6170,6215,6347,6348,6349,6375,6377,6378,6379,6380,6505,6506,6507,6508,6513,6514,6516,6585,7022,7055,7078,7125,7126,7268,7273,7333,7334,7405,7430,7432,7433,7434,7443,7444,7445,7457,7458,7459,7460,7848,7977,7997,8095,8120,8211,8336,8438,8596,8597,8598,8600,8601,8602,8675,8759,8760,8761,8921,8922,8928,8956,8957,8958,8959,8960,8961,9042,9162,9163,9164,9165,9166,9167,9318,9416,9622,9683,9684,9690,9694,9696,10197,10221,10268,10806,10882,10990,10992,11785,11786,12207,12676,12677,13036,13323,13596,13599,14123,14280,14308,244525,244530,248041,249224,249225,249230,249474,249490,249491,249493,251199,253215,255174,255267,255851,255901,256807,256809,257017,258264,258329,258331,258522,259046,259054,259055,259263,259267,259269,259897,260235,260244,260322,260325,260796,260797,260798,260799,260800,260801,260802,260809,260810,261783,261786,261898,262037,262065,262117,262300,262473,262477,262696,263141,263307,263315,263343,263348,263380,263615,263681,266862,268831,268865,269057,269254,269275,270094,270310,271334,271336,271732,274715,279811}}
-data.Item[249429]={["name"]="Pristine Scale",["npcDrops"]={1756,2505,5276,5277,5280,5283,5424,5431,5719,5720,5721,5722,5988,6498,6499,6500,7040,7041,7043,7044,7047,7048,7447,7448,7449,7803,7977,8319,8497,8764,9096,9461,9691,9698,9701,10442,10678,10807,11735,11736,13136,13599,221651,247972}}
+data.Item[249427]={["name"]="Pristine Leather",["npcDrops"]={157,213,441,454,547,565,923,1020,1021,1022,1043,1069,1186,1400,1766,1769,1779,1782,1923,2069,2164,2185,2323,2354,2356,2529,3238,3240,3241,3242,3244,3245,3246,3249,3255,3256,3415,3425,3461,3630,3632,3633,3634,3636,3637,3809,3851,3853,3854,3855,3857,3859,3861,3862,3864,3865,3868,4013,4014,4018,4067,4127,4128,4511,4514,4824,4827,4887,5048,5053,5056,5755,5756,5762,5829,8886,263470},["vendors"]={263384}}
+data.Item[249428]={["name"]="Pristine Hide",["npcDrops"]={920,4538,4539,4825}}
+data.Item[249429]={["name"]="Pristine Scale",["npcDrops"]={193,1047,1756,2505,5276,5277,5280,5283,5424,5431,5709,5719,5720,5721,5722,5988,6131,6352,6498,6499,6500,7040,7041,7042,7043,7044,7046,7047,7048,7049,7435,7436,7437,7447,7448,7449,7803,7977,8196,8319,8497,8763,8764,8926,9096,9461,9568,9691,9695,9698,9701,10083,10258,10366,10372,10442,10447,10659,10660,10661,10678,10683,10807,10814,11698,11722,11724,11728,11730,11732,11733,11734,11735,11736,11737,13136,13599,14398,221651,247972}}
 data.Item[249430]={["name"]="Magenta Dye"}
 data.Item[249431]={["name"]="Viridian Dye"}
 data.Item[249432]={["name"]="Sandpaper"}
@@ -33422,7 +33504,7 @@ data.Item[249513]={["name"]="Formula: Enchant 2H Weapon - Lesser Strength",["npc
 data.Item[249514]={["name"]="Formula: Enchant Bracer - Greater Agility",["npcDrops"]={7154}}
 data.Item[249515]={["name"]="Formula: Lesser Eternal Wand",["npcDrops"]={6556}}
 data.Item[249516]={["name"]="Formula: Enchant Gloves - Advanced Skinning",["npcDrops"]={6196}}
-data.Item[249519]={["name"]="Formula: Frozen Heart of the Mountain"}
+data.Item[249519]={["name"]="Formula: Frozen Heart of the Mountain",["npcDrops"]={16080}}
 data.Item[249520]={["name"]="Formula: Molten Heart of the Mountain",["npcDrops"]={9816}}
 data.Item[249521]={["name"]="Formula: Dormant Heart of the Mountain",["npcDrops"]={10596}}
 data.Item[249522]={["name"]="Formula: Greater Eternal Wand",["npcDrops"]={9778}}
@@ -33440,12 +33522,12 @@ data.Item[249537]={["name"]="Formula: Brilliant Wand",["vendors"]={248199,256732
 data.Item[249538]={["name"]="Formula: Enchant Bracer - Superior Intellect",["vendors"]={248199,256732}}
 data.Item[249539]={["name"]="Formula: Enchant Bracer - Superior Deflection",["vendors"]={248199,256732}}
 data.Item[249692]={["name"]="Head of Varrox Bleakhoof",["npcDrops"]={247234}}
-data.Item[249693]={["name"]="Totem of Ursol"}
-data.Item[249694]={["name"]="Totem of Ursoc"}
-data.Item[249695]={["name"]="Fel-Tainted Flesh",["npcDrops"]={247235,247237,247248,247249,250023,250027,250187,255247,255347,255394,258152,258264,258329,258508,258516,258668,268462,268834,268864,272307,277474}}
+data.Item[249693]={["name"]="Totem of Ursol",["relatedQuests"]={92066}}
+data.Item[249694]={["name"]="Totem of Ursoc",["relatedQuests"]={92066}}
+data.Item[249695]={["name"]="Fel-Tainted Flesh",["npcDrops"]={247235,247237,247248,247249,250023,250027,250187,255247,255347,255394,258152,258264,258329,258508,258516,258668,268462,268834,268864,272307,277474,280422,280423,280424,280425,280426,280427}}
 data.Item[249696]={["name"]="Tusks of the Unbroken",["npcDrops"]={247198}}
 data.Item[249697]={["name"]="Claws of the Great Bear",["npcDrops"]={247195}}
-data.Item[249698]={["name"]="Feathered Charm Necklace",["npcDrops"]={247206,247234,247235,247248,247249,255247,255347,272307}}
+data.Item[249698]={["name"]="Feathered Charm Necklace",["npcDrops"]={247206,247235,247248,247249,255247,255347,258668,268864,272307,247234,280426,280427},["startQuest"]=92070,["relatedQuests"]={92070}}
 data.Item[249726]={["name"]="Azerothium Bar"}
 data.Item[249791]={["name"]="Shiny Green Apple"}
 data.Item[249792]={["name"]="Sweetsour Grapes"}
@@ -33472,7 +33554,7 @@ data.Item[249880]={["name"]="Recipe: Royal Tea",["npcDrops"]={4003}}
 data.Item[249881]={["name"]="Recipe: Root Tea",["npcDrops"]={2376}}
 data.Item[249882]={["name"]="Recipe: Triage Tea",["npcDrops"]={5254}}
 data.Item[249883]={["name"]="Recipe: Sunny Tea",["npcDrops"]={752}}
-data.Item[249884]={["name"]="Recipe: Sage's Tea"}
+data.Item[249884]={["name"]="Recipe: Sage's Tea",["npcDrops"]={7379}}
 data.Item[249885]={["name"]="Recipe: Venomous Smoothie",["vendors"]={248198,256731}}
 data.Item[249886]={["name"]="Recipe: Slimy Smoothie",["vendors"]={248198,256731}}
 data.Item[249887]={["name"]="Recipe: Mrrggl Smrrthle",["vendors"]={248198,256731}}
@@ -33513,7 +33595,7 @@ data.Item[250179]={["name"]="Recipe: Steaming Stag Steak"}
 data.Item[250180]={["name"]="Recipe: Swiftstrike Steak",["npcDrops"]={7434}}
 data.Item[250181]={["name"]="Recipe: Raging Raptor Ribs",["npcDrops"]={6508}}
 data.Item[250182]={["name"]="Recipe: Bear Brisket",["npcDrops"]={3809}}
-data.Item[250183]={["name"]="Recipe: Prehistoric Pulled Raptor",["npcDrops"]={253214,261786,261898,261934,262689,262696}}
+data.Item[250183]={["name"]="Recipe: Prehistoric Pulled Raptor",["npcDrops"]={253214,253215,261786,261898,261934,262115,262685,262687,262689,262696}}
 data.Item[250184]={["name"]="Recipe: Raptor Rouladen",["npcDrops"]={4357}}
 data.Item[250185]={["name"]="Recipe: Twice-Spiced Raptor Slice",["npcDrops"]={855}}
 data.Item[250186]={["name"]="Recipe: Giant Scrambled Eggs",["npcDrops"]={1106}}
@@ -33783,31 +33865,31 @@ data.Item[251336]={["name"]="Plans: Sterling Silver Leggings",["npcDrops"]={48}}
 data.Item[251337]={["name"]="Plans: Sterling Silver Gauntlet",["npcDrops"]={3711}}
 data.Item[251338]={["name"]="Plans: Sterling Silver Shoulders",["npcDrops"]={433}}
 data.Item[251339]={["name"]="Plans: Sterling Silver Breastplate",["npcDrops"]={10758}}
-data.Item[251340]={["name"]="Plans: Veteran's Chain Shirt",["npcDrops"]={643,645,646,647,1763,3864,3865,11517,11518,11519,11520,644,3586,3653,3669,3671,3914,5912}}
-data.Item[251341]={["name"]="Plans: Guard's Chain Shirt",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520}}
+data.Item[251340]={["name"]="Plans: Veteran's Chain Shirt",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520,255699}}
+data.Item[251341]={["name"]="Plans: Guard's Chain Shirt",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520,255699}}
 data.Item[251342]={["name"]="Plans: Protector's Chain Shirt",["npcDrops"]={643,644,645,646,1763,3864,3865,11517,11518,11519,11520,647,3586,3653,3669,3671,3914,5912,255699}}
 data.Item[251343]={["name"]="Plans: Acolyte's Chain Shirt",["npcDrops"]={643,644,645,646,647,1763,3864,3865,11517,11518,11519,11520,3586,3653,3669,3671,3914,5912,255699}}
 data.Item[251344]={["name"]="Plans: Crusader's Chain Shirt",["npcDrops"]={643,644,645,646,647,1763,3864,11517,11518,11519,11520,3586,3653,3669,3671,3865,3914,5912,255699}}
 data.Item[251345]={["name"]="Plans: Veteran's Chain Leggings",["npcDrops"]={639,1696,4887,3654,3670,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,4831,5775}}
-data.Item[251346]={["name"]="Plans: Guard's Chain Leggings",["npcDrops"]={639,1696,3865,4831,4887,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
+data.Item[251346]={["name"]="Plans: Guard's Chain Leggings",["npcDrops"]={639,1696,3654,3670,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,4831,4887,5775}}
 data.Item[251347]={["name"]="Plans: Protector's Chain Leggings",["npcDrops"]={639,1696,4831,4887,645,3654,3670,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
-data.Item[251348]={["name"]="Plans: Acolyte's Chain Leggings",["npcDrops"]={639,1696,3865,4831,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,4887,5775}}
+data.Item[251348]={["name"]="Plans: Acolyte's Chain Leggings",["npcDrops"]={639,1696,3865,4831,3654,3670,3673,3674,3864,3872,3886,3887,3927,4274,4275,4278,4279,4887,5775}}
 data.Item[251349]={["name"]="Plans: Crusader's Chain Leggings",["npcDrops"]={4831,4887,639,1696,3654,3670,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
 data.Item[251350]={["name"]="Plans: Veteran's Chain Helm",["npcDrops"]={1663,1666,1717,4420,4829,4830,4832,6243,12876,1716,1720,3974,3983,4421,4422,4424,4425,4428,4543,4842,6168,6228,6229,6235,6488,6489,6490,7079,7361,7800,12902}}
 data.Item[251351]={["name"]="Plans: Guard's Chain Helm",["npcDrops"]={1663,1666,1717,4829,4830,4832,12902,1716,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876}}
-data.Item[251352]={["name"]="Plans: Protector's Chain Helm",["npcDrops"]={1663,1717,4424,4829,4830,4832,6168,6243,6488,12876,12902,1666,1716,1720,3974,3983,4420,4421,4422,4425,4428,4543,4842,6228,6229,6235,6489,7079,7361,7800}}
-data.Item[251353]={["name"]="Plans: Acolyte's Chain Helm",["npcDrops"]={1666,1716,4424,4832,6243,1663,1717,1720,3974,3983,4420,4421,4422,4425,4428,4543,4829,4830,4842,6168,6228,6229,6235,6489,6490,7079,7361,7800,12876,12902}}
+data.Item[251352]={["name"]="Plans: Protector's Chain Helm",["npcDrops"]={1663,1717,4424,4829,4830,4832,6168,6243,6488,12876,12902,1666,1716,1720,3974,3983,4420,4421,4422,4425,4428,4543,4842,6228,6229,6235,6489,6490,7079,7361,7800}}
+data.Item[251353]={["name"]="Plans: Acolyte's Chain Helm",["npcDrops"]={1666,1716,4424,4832,6243,1663,1717,1720,3974,3983,4420,4421,4422,4425,4428,4543,4829,4830,4842,6168,6228,6229,6235,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[251354]={["name"]="Plans: Crusader's Chain Helm",["npcDrops"]={1717,4420,4829,4830,4832,12876,1663,1666,1716,1720,3974,3983,4421,4422,4424,4425,4428,4543,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12902}}
 data.Item[251355]={["name"]="Plans: Veteran's Boots",["vendors"]={248197,256730}}
 data.Item[251356]={["name"]="Plans: Guard's Boots",["vendors"]={248197,256730}}
 data.Item[251357]={["name"]="Plans: Protector's Boots",["vendors"]={248197,256730}}
 data.Item[251358]={["name"]="Plans: Acolyte's Boots",["vendors"]={248197,256730}}
 data.Item[251359]={["name"]="Plans: Crusader's Boots",["vendors"]={248197,256730}}
-data.Item[251360]={["name"]="Plans: Veteran's Gloves",["vendors"]={248197,256730}}
-data.Item[251361]={["name"]="Plans: Guard's Gloves",["vendors"]={248197,256730}}
-data.Item[251362]={["name"]="Plans: Protector's Gloves",["vendors"]={248197,256730}}
-data.Item[251363]={["name"]="Plans: Acolyte's Gloves",["vendors"]={248197,256730}}
-data.Item[251364]={["name"]="Plans: Crusader's Gloves",["vendors"]={248197,256730}}
+data.Item[251360]={["name"]="Plans: Veteran's Gloves",["npcDrops"]={643,644,3653,3669},["vendors"]={248197,256730}}
+data.Item[251361]={["name"]="Plans: Guard's Gloves",["npcDrops"]={3653,3864},["vendors"]={248197,256730}}
+data.Item[251362]={["name"]="Plans: Protector's Gloves",["npcDrops"]={3669,3865,11517},["vendors"]={248197,256730}}
+data.Item[251363]={["name"]="Plans: Acolyte's Gloves",["npcDrops"]={646},["vendors"]={248197,256730}}
+data.Item[251364]={["name"]="Plans: Crusader's Gloves",["npcDrops"]={645,3669,11520},["vendors"]={248197,256730}}
 data.Item[251365]={["name"]="Plans: Veteran's Chain Belt",["vendors"]={248197,256730}}
 data.Item[251366]={["name"]="Plans: Guard's Chain Belt",["vendors"]={248197,256730}}
 data.Item[251367]={["name"]="Plans: Protector's Chain Belt",["vendors"]={248197,256730}}
@@ -33819,15 +33901,15 @@ data.Item[251372]={["name"]="Plans: Protector's Silvered Chain Shirt",["vendors"
 data.Item[251373]={["name"]="Plans: Acolyte's Silvered Chain Shirt",["vendors"]={248197,256730}}
 data.Item[251374]={["name"]="Plans: Crusader's Silvered Chain Shirt",["vendors"]={248197,256730}}
 data.Item[251375]={["name"]="Plans: Veteran's Silvered Chain Leggings",["vendors"]={248197,256730}}
-data.Item[251376]={["name"]="Plans: Guard's Silvered Chain Leggings",["vendors"]={248197,256730}}
+data.Item[251376]={["name"]="Plans: Guard's Silvered Chain Leggings",["npcDrops"]={4424,12902},["vendors"]={248197,256730}}
 data.Item[251377]={["name"]="Plans: Protector's Silvered Chain Leggings",["vendors"]={248197,256730}}
-data.Item[251378]={["name"]="Plans: Acolyte's Silvered Chain Leggings",["vendors"]={248197,256730}}
-data.Item[251379]={["name"]="Plans: Crusader's Silvered Chain Leggings",["vendors"]={248197,256730}}
-data.Item[251380]={["name"]="Plans: Veteran's Silvered Chain Helm",["vendors"]={248197,256730}}
-data.Item[251381]={["name"]="Plans: Guard's Silvered Chain Helm",["vendors"]={248197,256730}}
-data.Item[251382]={["name"]="Plans: Protector's Silvered Chain Helm",["vendors"]={248197,256730}}
-data.Item[251383]={["name"]="Plans: Acolyte's Silvered Chain Helm",["vendors"]={248197,256730}}
-data.Item[251384]={["name"]="Plans: Crusader's Silvered Chain Helm",["vendors"]={248197,256730}}
+data.Item[251378]={["name"]="Plans: Acolyte's Silvered Chain Leggings",["npcDrops"]={4829,4830},["vendors"]={248197,256730}}
+data.Item[251379]={["name"]="Plans: Crusader's Silvered Chain Leggings",["npcDrops"]={4832},["vendors"]={248197,256730}}
+data.Item[251380]={["name"]="Plans: Veteran's Silvered Chain Helm",["npcDrops"]={1696,3673,4831},["vendors"]={248197,256730}}
+data.Item[251381]={["name"]="Plans: Guard's Silvered Chain Helm",["npcDrops"]={3887,4274,4831},["vendors"]={248197,256730}}
+data.Item[251382]={["name"]="Plans: Protector's Silvered Chain Helm",["npcDrops"]={3927,4274},["vendors"]={248197,256730}}
+data.Item[251383]={["name"]="Plans: Acolyte's Silvered Chain Helm",["npcDrops"]={4278},["vendors"]={248197,256730}}
+data.Item[251384]={["name"]="Plans: Crusader's Silvered Chain Helm",["npcDrops"]={5775},["vendors"]={248197,256730}}
 data.Item[251385]={["name"]="Plans: Hard Gold Cuirass",["npcDrops"]={4101}}
 data.Item[251386]={["name"]="Plans: Hard Gold Boots",["npcDrops"]={2586,267065}}
 data.Item[251387]={["name"]="Plans: Hard Gold Bracers",["npcDrops"]={4711}}
@@ -33842,15 +33924,15 @@ data.Item[251395]={["name"]="Plans: Shining Mithril Helm",["npcDrops"]={1907}}
 data.Item[251396]={["name"]="Plans: Shining Mithril Pants",["npcDrops"]={2653}}
 data.Item[251397]={["name"]="Plans: Shining Mithril Gauntlet",["npcDrops"]={7855}}
 data.Item[251398]={["name"]="Plans: Officer's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
-data.Item[251399]={["name"]="Plans: Sentinel's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10082}}
-data.Item[251400]={["name"]="Plans: Warder's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10082}}
-data.Item[251401]={["name"]="Plans: Prefect's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
-data.Item[251402]={["name"]="Plans: Justicar's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10082}}
-data.Item[251403]={["name"]="Plans: Officer's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9319,9502,9537,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
-data.Item[251404]={["name"]="Plans: Sentinel's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9499,9502,9537,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
-data.Item[251405]={["name"]="Plans: Warder's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9024,9025,9056,9319,9537,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
-data.Item[251406]={["name"]="Plans: Prefect's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9319,9502,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
-data.Item[251407]={["name"]="Plans: Justicar's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9025,9056,9319,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[251399]={["name"]="Plans: Sentinel's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[251400]={["name"]="Plans: Warder's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[251401]={["name"]="Plans: Prefect's Boots",["npcDrops"]={3975,3976,3977,4421,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[251402]={["name"]="Plans: Justicar's Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[251403]={["name"]="Plans: Officer's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[251404]={["name"]="Plans: Sentinel's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[251405]={["name"]="Plans: Warder's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7272,7273,7275,7797,8580,9018,9024,9025,9319,9499,9502,9543,12201,12203,12225,12258,13282,13596,13601,7271,7796,8127,8440,9056,9537,12236,12237}}
+data.Item[251406]={["name"]="Plans: Prefect's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[251407]={["name"]="Plans: Justicar's Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[251408]={["name"]="Plans: Officer's Belt"}
 data.Item[251409]={["name"]="Plans: Sentinel's Belt"}
 data.Item[251410]={["name"]="Plans: Warder's Belt"}
@@ -33881,14 +33963,14 @@ data.Item[251434]={["name"]="Plans: Sentinel's Wristguard",["vendors"]={248197,2
 data.Item[251435]={["name"]="Plans: Warder's Wristguard",["vendors"]={248197,256730}}
 data.Item[251436]={["name"]="Plans: Prefect's Wristguard",["vendors"]={248197,256730}}
 data.Item[251437]={["name"]="Plans: Justicar's Wristguards",["vendors"]={248197,256730}}
-data.Item[251438]={["name"]="Plans: Blessed Plate Pauldrons",["npcDrops"]={6117}}
-data.Item[251439]={["name"]="Plans: Blessed Plate Boots",["npcDrops"]={8566}}
-data.Item[251440]={["name"]="Plans: Blessed Plate Gauntlet",["npcDrops"]={7155}}
+data.Item[251438]={["name"]="Plans: Blessed Plate Pauldrons",["npcDrops"]={6116,6117}}
+data.Item[251439]={["name"]="Plans: Blessed Plate Boots",["npcDrops"]={5846,8504,8566}}
+data.Item[251440]={["name"]="Plans: Blessed Plate Gauntlet",["npcDrops"]={7153,7154,7155}}
 data.Item[251441]={["name"]="Plans: Imperial Plate Gauntlets",["npcDrops"]={6199}}
-data.Item[251442]={["name"]="Plans: Blessed Plate Bracers",["npcDrops"]={7108}}
-data.Item[251443]={["name"]="Plans: Blessed Plate Leggings",["npcDrops"]={7451}}
-data.Item[251444]={["name"]="Plans: Blessed Plate Belt",["npcDrops"]={8600}}
-data.Item[251445]={["name"]="Plans: Blessed Plate Helm",["npcDrops"]={1834}}
+data.Item[251442]={["name"]="Plans: Blessed Plate Bracers",["npcDrops"]={7107,7108}}
+data.Item[251443]={["name"]="Plans: Blessed Plate Leggings",["npcDrops"]={7451,7452,7453,7454}}
+data.Item[251444]={["name"]="Plans: Blessed Plate Belt",["npcDrops"]={8596,8597,8600,8601}}
+data.Item[251445]={["name"]="Plans: Blessed Plate Helm",["npcDrops"]={1827,1834}}
 data.Item[251446]={["name"]="Plans: Blessed Plate Chest",["npcDrops"]={249220,249221,249222,260826}}
 data.Item[251447]={["name"]="Plans: Enriched Thorium Breastplate",["vendors"]={248197,256730}}
 data.Item[251448]={["name"]="Plans: Enriched Thorium Leggings",["vendors"]={248197,256730}}
@@ -33922,7 +34004,7 @@ data.Item[251522]={["name"]="Blood-Stained Letter",["relatedQuests"]={92415,9516
 data.Item[251523]={["name"]="The Friends We Made Along the Way"}
 data.Item[251524]={["name"]="Whimsyfin"}
 data.Item[251525]={["name"]="Savory Whimsyfin Delight"}
-data.Item[251526]={["name"]="Recipe: Savory Whimsyfin Delight",["npcDrops"]={334,422,426,428,440,441,442,446,505,547,548,580,712,1083,4463,335,345,423,424,430,431,433,434,435,436,485,568,578,579,615,819,4064,4065,4462,4464,14269,271898}}
+data.Item[251526]={["name"]="Recipe: Savory Whimsyfin Delight",["npcDrops"]={422,423,424,426,428,430,434,435,436,440,441,442,446,485,486,505,547,548,578,712,1083,4065,214519,271898,334,335,345,431,432,433,437,568,579,580,615,703,819,4064,4462,4463,4464,14269}}
 data.Item[251533]={["name"]="Forsaken Greataxe",["questRewards"]={92422}}
 data.Item[251534]={["name"]="Gnarled Necromancer's Staff",["questRewards"]={92422}}
 data.Item[251641]={["name"]="Hyjal Venison Cut",["npcDrops"]={248041,256809}}
@@ -33968,16 +34050,16 @@ data.Item[251931]={["name"]="Depleted Windstone",["npcDrops"]={251143}}
 data.Item[251932]={["name"]="Sharpened Cirrusfly Stinger",["npcDrops"]={251402}}
 data.Item[251941]={["name"]="Scribbled Letter",["relatedQuests"]={92479}}
 data.Item[251960]={["name"]="Yngwe's Axe"}
-data.Item[251961]={["name"]="Arcane Mote",["npcDrops"]={246020,250657}}
+data.Item[251961]={["name"]="Arcane Mote",["npcDrops"]={246020},["relatedQuests"]={92458,92459,96984,97287}}
 data.Item[251962]={["name"]="Violet Sash",["questRewards"]={92489}}
 data.Item[251963]={["name"]="Gravewalker Boots",["questRewards"]={96986}}
 data.Item[251965]={["name"]="Undead Knight's Bracers",["questRewards"]={96986}}
-data.Item[251983]={["name"]="Fel Infused Blossom"}
-data.Item[252022]={["name"]="Galestrider Jerky",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,259385,259398,270201,251145,251448,251451,252666,257521,257532,276415,276416}}
+data.Item[251983]={["name"]="Fel Infused Blossom",["relatedQuests"]={92456}}
+data.Item[252022]={["name"]="Galestrider Jerky",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,259385,259398,270201,251145,251160,251448,251451,252666,256935,256996,257521,257532,276415,276416}}
 data.Item[252023]={["name"]="Zaalanarr Sharp"}
 data.Item[252026]={["name"]="Gustberry Pie",["vendors"]={254089,255940}}
 data.Item[252027]={["name"]="Gustberry Juice",["vendors"]={254089,255940}}
-data.Item[252028]={["name"]="Fresh Gustberry Bread",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,257532,259385,270201,251145,251160,251448,251451,256935,256996,257521,259398,276416}}
+data.Item[252028]={["name"]="Fresh Gustberry Bread",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,257532,259385,270201,251145,251160,251448,251451,252666,256935,256996,257521,259398,276415,276416}}
 data.Item[252029]={["name"]="Hippogryph Flank",["vendors"]={254089,255940}}
 data.Item[252030]={["name"]="Pungent Skycheddar",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,259385,270201,259398},["vendors"]={254089,255940}}
 data.Item[252031]={["name"]="Crisp Spring Water",["npcDrops"]={251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256966,257196,259385,259398,270201}}
@@ -34012,7 +34094,7 @@ data.Item[252450]={["name"]="Defender's Leather Tunic"}
 data.Item[252451]={["name"]="Totemic Leather Tunic"}
 data.Item[252452]={["name"]="Mystic Heavy Armor Kit"}
 data.Item[252453]={["name"]="Forceful Heavy Armor Kit"}
-data.Item[252455]={["name"]="Defender's Leather Helm",["npcDrops"]={1666,1716,1717,3983,4421,4422,4424,4428,4543,4829,4830,4832,4842,6168,6243,12902}}
+data.Item[252455]={["name"]="Defender's Leather Helm",["npcDrops"]={1666,1716,1717,3983,4421,4422,4424,4428,4543,4829,4830,4832,4842,6168,6243,12902,1663}}
 data.Item[252456]={["name"]="Totemic Leather Helm",["npcDrops"]={1663,1666,1716,3983,4421,4424,4829,4830,4832,6243,6488,6490,12876,12902}}
 data.Item[252457]={["name"]="Defender's Leather Kilt"}
 data.Item[252458]={["name"]="Totemic Leather Leggings"}
@@ -34067,10 +34149,10 @@ data.Item[252508]={["name"]="Brawler's Leather Tunic"}
 data.Item[252509]={["name"]="Trapper's Leather Tunic"}
 data.Item[252510]={["name"]="Stormrider's Leather Tunic"}
 data.Item[252511]={["name"]="Wisdom's Leather Tunic"}
-data.Item[252512]={["name"]="Brawler's Leather Helm",["npcDrops"]={1663,1666,1716,1717,3974,4421,4422,4424,4425,4428,4829,4832,6168,6243,6488,6489,6490,12902}}
+data.Item[252512]={["name"]="Brawler's Leather Helm",["npcDrops"]={4829}}
 data.Item[252513]={["name"]="Trapper's Leather Helm"}
-data.Item[252514]={["name"]="Stormrider's Leather Helm"}
-data.Item[252515]={["name"]="Wisdom's Leather Helm"}
+data.Item[252514]={["name"]="Stormrider's Leather Helm",["npcDrops"]={1716,4428,4829,7361}}
+data.Item[252515]={["name"]="Wisdom's Leather Helm",["npcDrops"]={4832,7361}}
 data.Item[252516]={["name"]="Brawler's Leather Legguards"}
 data.Item[252517]={["name"]="Trapper's Leather Legguards"}
 data.Item[252518]={["name"]="Stormrider's Leather Kilt"}
@@ -34185,16 +34267,16 @@ data.Item[252771]={["name"]="Pattern: Brawler's Leather Armor",["npcDrops"]={643
 data.Item[252772]={["name"]="Pattern: Trapper's Leather Armor",["npcDrops"]={643,645,646,647,1763,3864,11517,11518,11519,11520,644,3586,3653,3669,3671,3865,3914,5912,255699}}
 data.Item[252773]={["name"]="Pattern: Defender's Leather Armor",["npcDrops"]={643,644,646,647,1763,3864,11517,11518,11519,11520,645,3586,3653,3669,3671,3865,3914,5912,255699}}
 data.Item[252774]={["name"]="Pattern: Totemic Leather Armor",["npcDrops"]={643,644,645,646,647,1763,3864,3865,11517,11518,11519,11520,3586,3653,3669,3671,3914,5912}}
-data.Item[252775]={["name"]="Pattern: Stormrider's Leather Armor",["npcDrops"]={644,645,646,647,1763,3864,3865,11517,11518,11519,11520,643,3586,3653,3669,3671,3914,5912}}
+data.Item[252775]={["name"]="Pattern: Stormrider's Leather Armor",["npcDrops"]={644,645,646,647,1763,3864,3865,11517,11518,11519,11520,643,3586,3653,3669,3671,3914,5912,255699}}
 data.Item[252776]={["name"]="Pattern: Wisdom's Leather Armor",["npcDrops"]={643,644,645,646,647,1763,3864,3865,11517,11518,11519,11520,3586,3653,3669,3671,3914,5912,255699}}
-data.Item[252777]={["name"]="Pattern: Brawler's Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252778]={["name"]="Pattern: Trapper's Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252779]={["name"]="Pattern: Defender's Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252780]={["name"]="Pattern: Totemic Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252781]={["name"]="Pattern: Stormrider's Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252782]={["name"]="Pattern: Wisdom's Leather Gloves",["vendors"]={248201,256734}}
+data.Item[252777]={["name"]="Pattern: Brawler's Leather Gloves",["npcDrops"]={647,11517},["vendors"]={248201,256734}}
+data.Item[252778]={["name"]="Pattern: Trapper's Leather Gloves",["npcDrops"]={645,647},["vendors"]={248201,256734}}
+data.Item[252779]={["name"]="Pattern: Defender's Leather Gloves",["npcDrops"]={643,646,3653},["vendors"]={248201,256734}}
+data.Item[252780]={["name"]="Pattern: Totemic Leather Gloves",["npcDrops"]={644,11519},["vendors"]={248201,256734}}
+data.Item[252781]={["name"]="Pattern: Stormrider's Leather Gloves",["npcDrops"]={645,3864},["vendors"]={248201,256734}}
+data.Item[252782]={["name"]="Pattern: Wisdom's Leather Gloves",["npcDrops"]={3669,3671},["vendors"]={248201,256734}}
 data.Item[252783]={["name"]="Pattern: Mystic Medium Armor Kit",["vendors"]={3005,3366,4225,4589,5128,5565,7854}}
-data.Item[252784]={["name"]="Pattern: Forceful Medium Armor Kit",["vendors"]={3005,3366,4225,4589,5128,5565,7854}}
+data.Item[252784]={["name"]="Pattern: Forceful Medium Armor Kit",["vendors"]={3005,3366,4225,4589,5128,5565,7854,8160}}
 data.Item[252786]={["name"]="Pattern: Brawler's Leather Boots",["vendors"]={248201,256734}}
 data.Item[252787]={["name"]="Pattern: Trapper's Leather Boots",["vendors"]={248201,256734}}
 data.Item[252788]={["name"]="Pattern: Defender's Leather Boots",["vendors"]={248201,256734}}
@@ -34204,15 +34286,15 @@ data.Item[252791]={["name"]="Pattern: Wisdom's Leather Boots",["vendors"]={24820
 data.Item[252792]={["name"]="Pattern: Brawler's Leather Pants",["npcDrops"]={639,1696,3865,4887,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,4831,5775}}
 data.Item[252793]={["name"]="Pattern: Trapper's Leather Pants",["npcDrops"]={639,1696,3865,4831,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,4887,5775}}
 data.Item[252794]={["name"]="Pattern: Defender's Leather Pants",["npcDrops"]={639,3865,4831,4887,1696,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
-data.Item[252795]={["name"]="Pattern: Totemic Leather Pants",["npcDrops"]={639,1696,4831,4887,3654,3670,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
+data.Item[252795]={["name"]="Pattern: Totemic Leather Pants",["npcDrops"]={639,1696,4831,4887,3654,3670,3671,3673,3674,3865,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
 data.Item[252796]={["name"]="Pattern: Stormrider's Leather Pants",["npcDrops"]={639,1696,3865,4887,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,4831,5775}}
 data.Item[252797]={["name"]="Pattern: Wisdom's Leather Pants",["npcDrops"]={639,1696,3865,4831,4887,3654,3670,3673,3674,3872,3886,3887,3927,4274,4275,4278,4279,5775}}
-data.Item[252798]={["name"]="Pattern: Brawler's Leather Hood",["vendors"]={248201,256734}}
-data.Item[252799]={["name"]="Pattern: Trapper's Leather Hood",["npcDrops"]={639,3865,4831},["vendors"]={248201,256734}}
-data.Item[252800]={["name"]="Pattern: Defender's Leather Hood",["vendors"]={248201,256734}}
-data.Item[252801]={["name"]="Pattern: Totemic Leather Hood",["vendors"]={248201,256734}}
-data.Item[252802]={["name"]="Pattern: Stormrider's Leather Hood",["vendors"]={248201,256734}}
-data.Item[252803]={["name"]="Pattern: Wisdom's Leather Hood",["npcDrops"]={639,1696,3865,4831,4887},["vendors"]={248201,256734}}
+data.Item[252798]={["name"]="Pattern: Brawler's Leather Hood",["npcDrops"]={3670,3674},["vendors"]={248201,256734}}
+data.Item[252799]={["name"]="Pattern: Trapper's Leather Hood",["npcDrops"]={639,3865,4831,3670,3887},["vendors"]={248201,256734}}
+data.Item[252800]={["name"]="Pattern: Defender's Leather Hood",["npcDrops"]={4887,5775},["vendors"]={248201,256734}}
+data.Item[252801]={["name"]="Pattern: Totemic Leather Hood",["npcDrops"]={3670,3872,3927,5775},["vendors"]={248201,256734}}
+data.Item[252802]={["name"]="Pattern: Stormrider's Leather Hood",["npcDrops"]={4887},["vendors"]={248201,256734}}
+data.Item[252803]={["name"]="Pattern: Wisdom's Leather Hood",["npcDrops"]={639,1696,3865,4831,4887,4275,4278,5775},["vendors"]={248201,256734}}
 data.Item[252804]={["name"]="Pattern: Hillman's Leather Boots",["npcDrops"]={3817}}
 data.Item[252805]={["name"]="Pattern: Brawler's Leather Tunic",["vendors"]={248201,256734}}
 data.Item[252806]={["name"]="Pattern: Trapper's Leather Tunic",["vendors"]={248201,256734}}
@@ -34222,18 +34304,18 @@ data.Item[252809]={["name"]="Pattern: Stormrider's Leather Tunic",["vendors"]={2
 data.Item[252810]={["name"]="Pattern: Wisdom's Leather Tunic",["vendors"]={248201,256734}}
 data.Item[252811]={["name"]="Pattern: Mystic Heavy Armor Kit",["vendors"]={3005,4225,7854}}
 data.Item[252812]={["name"]="Pattern: Forceful Heavy Armor Kit",["vendors"]={3005,4225,7854}}
-data.Item[252814]={["name"]="Pattern: Brawler's Leather Helm",["npcDrops"]={1663,1666,1716,1717,3983,4421,4424,4829,4830,4832,6243,12902,1720,3974,4420,4422,4425,4428,4543,4842,6168,6228,6229,6235,6488,6489,6490,7079,7361,7800,12876}}
+data.Item[252814]={["name"]="Pattern: Brawler's Leather Helm",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[252815]={["name"]="Pattern: Trapper's Leather Helm",["npcDrops"]={1663,1666,1716,4421,4424,4428,4829,12876,12902,1717,1720,3974,3983,4420,4422,4425,4543,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800}}
 data.Item[252816]={["name"]="Pattern: Defender's Leather Helm",["npcDrops"]={1663,1716,4428,4829,4830,6168,12902,1666,1717,1720,3974,3983,4420,4421,4422,4424,4425,4543,4832,4842,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876}}
 data.Item[252817]={["name"]="Pattern: Totemic Leather Helm",["npcDrops"]={1663,1716,1717,4422,4829,4830,4832,6243,12902,1666,1720,3974,3983,4420,4421,4424,4425,4428,4543,4842,6168,6228,6229,6235,6488,6489,6490,7079,7361,7800,12876}}
 data.Item[252818]={["name"]="Pattern: Stormrider's Leather Helm",["npcDrops"]={1663,1716,1717,4428,4829,4830,4832,6243,12902,1666,1720,3974,3983,4420,4421,4422,4424,4425,4543,4842,6168,6228,6229,6235,6488,6489,6490,7079,7361,7800,12876}}
 data.Item[252819]={["name"]="Pattern: Wisdom's Leather Helm",["npcDrops"]={1663,1666,1717,1720,4421,4424,4829,4830,4832,12876,12902,1716,3974,3983,4420,4422,4425,4428,4543,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800}}
-data.Item[252820]={["name"]="Pattern: Brawler's Leather Legguards",["vendors"]={248201,256734}}
-data.Item[252821]={["name"]="Pattern: Trapper's Leather Legguards",["vendors"]={248201,256734}}
-data.Item[252822]={["name"]="Pattern: Defender's Leather Kilt",["vendors"]={248201,256734}}
-data.Item[252823]={["name"]="Pattern: Totemic Leather Leggings",["vendors"]={248201,256734}}
-data.Item[252824]={["name"]="Pattern: Stormrider's Leather Kilt",["vendors"]={248201,256734}}
-data.Item[252825]={["name"]="Pattern: Wisdom's Leather Leggings",["vendors"]={248201,256734}}
+data.Item[252820]={["name"]="Pattern: Brawler's Leather Legguards",["npcDrops"]={1716,4830,4832,6243},["vendors"]={248201,256734}}
+data.Item[252821]={["name"]="Pattern: Trapper's Leather Legguards",["npcDrops"]={4832,12902},["vendors"]={248201,256734}}
+data.Item[252822]={["name"]="Pattern: Defender's Leather Kilt",["npcDrops"]={1716},["vendors"]={248201,256734}}
+data.Item[252823]={["name"]="Pattern: Totemic Leather Leggings",["npcDrops"]={4829,6243},["vendors"]={248201,256734}}
+data.Item[252824]={["name"]="Pattern: Stormrider's Leather Kilt",["npcDrops"]={4428,4832},["vendors"]={248201,256734}}
+data.Item[252825]={["name"]="Pattern: Wisdom's Leather Leggings",["npcDrops"]={1716,6243},["vendors"]={248201,256734}}
 data.Item[252826]={["name"]="Pattern: Prowler's Leather Belt",["vendors"]={258306}}
 data.Item[252827]={["name"]="Pattern: Skulker's Leather Belt",["vendors"]={258306}}
 data.Item[252828]={["name"]="Pattern: Stalker's Leather Belt",["vendors"]={258306}}
@@ -34250,11 +34332,11 @@ data.Item[252839]={["name"]="Pattern: Warden's Leather Gloves",["vendors"]={2482
 data.Item[252840]={["name"]="Pattern: Skirmisher's Leather Gloves",["vendors"]={248201,256734}}
 data.Item[252841]={["name"]="Pattern: Skycaller's Leather Gloves",["vendors"]={248201,256734}}
 data.Item[252842]={["name"]="Pattern: Mender's Leather Gloves",["vendors"]={248201,256734}}
-data.Item[252843]={["name"]="Pattern: Prowler's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
-data.Item[252844]={["name"]="Pattern: Skulker's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10082}}
-data.Item[252845]={["name"]="Pattern: Warden's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10082}}
+data.Item[252843]={["name"]="Pattern: Prowler's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[252844]={["name"]="Pattern: Skulker's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
+data.Item[252845]={["name"]="Pattern: Warden's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[252846]={["name"]="Pattern: Skycaller's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
-data.Item[252847]={["name"]="Pattern: Mender's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10082}}
+data.Item[252847]={["name"]="Pattern: Mender's Leather Shoes",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[252848]={["name"]="Pattern: Prowler's Leather Shoulders",["vendors"]={248201,256734}}
 data.Item[252849]={["name"]="Pattern: Skulker's Leather Shoulder",["vendors"]={248201,256734}}
 data.Item[252850]={["name"]="Pattern: Warden's Leather Shoulders",["vendors"]={248201,256734}}
@@ -34274,10 +34356,10 @@ data.Item[252863]={["name"]="Pattern: Skycaller's Leather Boots",["vendors"]={24
 data.Item[252864]={["name"]="Pattern: Mender's Leather Boots",["vendors"]={248201,256734}}
 data.Item[252865]={["name"]="Pattern: Tooled Leather Boots",["npcDrops"]={7158}}
 data.Item[252866]={["name"]="Pattern: Blue Suede Gloves",["npcDrops"]={7153}}
-data.Item[252867]={["name"]="Pattern: Prowler's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
-data.Item[252868]={["name"]="Pattern: Skulker's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
-data.Item[252869]={["name"]="Pattern: Warden's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9319,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
-data.Item[252870]={["name"]="Pattern: Skycaller's Leather Gauntlets",["npcDrops"]={2748,5709,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252867]={["name"]="Pattern: Prowler's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252868]={["name"]="Pattern: Skulker's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252869]={["name"]="Pattern: Warden's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252870]={["name"]="Pattern: Skycaller's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[252871]={["name"]="Pattern: Mender's Leather Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[252872]={["name"]="Pattern: Prowler's Leather Waistguard",["vendors"]={248201,256734}}
 data.Item[252873]={["name"]="Pattern: Skulker's Leather Waistguard",["vendors"]={248201,256734}}
@@ -34294,16 +34376,16 @@ data.Item[252883]={["name"]="Pattern: Blue Suede Armor",["npcDrops"]={6005}}
 data.Item[252884]={["name"]="Pattern: Wicked Leather Shoulders",["npcDrops"]={8523}}
 data.Item[252885]={["name"]="Pattern: Tooled Leather Bracers",["npcDrops"]={8534}}
 data.Item[252886]={["name"]="Pattern: Blue Suede Belt",["npcDrops"]={7885}}
-data.Item[252887]={["name"]="Pattern: Tooled Leather Epaulets"}
+data.Item[252887]={["name"]="Pattern: Tooled Leather Epaulets",["npcDrops"]={9777}}
 data.Item[252888]={["name"]="Pattern: Blue Suede Bracers",["npcDrops"]={7025}}
-data.Item[252889]={["name"]="Pattern: Tooled Leather Pants"}
+data.Item[252889]={["name"]="Pattern: Tooled Leather Pants",["npcDrops"]={7376}}
 data.Item[252890]={["name"]="Pattern: Blue Suede Hat",["npcDrops"]={7440}}
 data.Item[252891]={["name"]="Pattern: Living Crown",["npcDrops"]={11462}}
-data.Item[252892]={["name"]="Pattern: Dawn Armor"}
+data.Item[252892]={["name"]="Pattern: Dawn Armor",["npcDrops"]={11443}}
 data.Item[252893]={["name"]="Pattern: Timbermaw Tunic",["npcDrops"]={258516}}
-data.Item[252894]={["name"]="Pattern: Warbear Helm"}
+data.Item[252894]={["name"]="Pattern: Warbear Helm",["npcDrops"]={11469}}
 data.Item[252895]={["name"]="Pattern: Ironfeather Leggings",["npcDrops"]={9262}}
-data.Item[252896]={["name"]="Pattern: Stalker's Mail Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
+data.Item[252896]={["name"]="Pattern: Stalker's Mail Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[252897]={["name"]="Pattern: Skycaller's Mail Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[252898]={["name"]="Pattern: Skirmisher's Mail Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[252899]={["name"]="Pattern: Mender's Mail Boots",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
@@ -34325,9 +34407,9 @@ data.Item[252914]={["name"]="Pattern: Supple Scorpid Leggings",["npcDrops"]={650
 data.Item[252915]={["name"]="Pattern: Charged Scorpid Helm",["npcDrops"]={9318}}
 data.Item[252916]={["name"]="Pattern: Supple Scorpid Bracers",["npcDrops"]={5262}}
 data.Item[252917]={["name"]="Pattern: Charged Scorpid Shoulders",["npcDrops"]={950}}
-data.Item[252918]={["name"]="Pattern: Stalker's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
-data.Item[252919]={["name"]="Pattern: Skycaller's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9025,9056,9319,9499,9502,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
-data.Item[252920]={["name"]="Pattern: Skirmisher's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9319,9499,9502,9537,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
+data.Item[252918]={["name"]="Pattern: Stalker's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252919]={["name"]="Pattern: Skycaller's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[252920]={["name"]="Pattern: Skirmisher's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[252921]={["name"]="Pattern: Mender's Mail Gauntlets",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[252922]={["name"]="Pattern: Stalker's Mail Belt",["vendors"]={248201,256734}}
 data.Item[252923]={["name"]="Pattern: Skycaller's Mail Belt",["vendors"]={248201,256734}}
@@ -34343,11 +34425,11 @@ data.Item[252932]={["name"]="Pattern: Charged Scorpid Vest",["npcDrops"]={6195}}
 data.Item[252933]={["name"]="Pattern: Supple Scorpid Vest",["vendors"]={266901}}
 data.Item[252934]={["name"]="Pattern: Charged Scorpid Leggings",["npcDrops"]={11291}}
 data.Item[252935]={["name"]="Pattern: Supple Scorpid Sabatons",["npcDrops"]={8597}}
-data.Item[252936]={["name"]="Pattern: Charged Scorpid Boots"}
+data.Item[252936]={["name"]="Pattern: Charged Scorpid Boots",["npcDrops"]={7379}}
 data.Item[252937]={["name"]="Pattern: Red Dragonscale Leggings",["npcDrops"]={10425}}
-data.Item[252938]={["name"]="Pattern: Blue Dragonscale Helm",["npcDrops"]={261968,262167,262197}}
+data.Item[252938]={["name"]="Pattern: Blue Dragonscale Helm",["npcDrops"]={261770,262164,261774,261780,261968,262166,262167,262197}}
 data.Item[252939]={["name"]="Pattern: Black Dragonscale Helm",["npcDrops"]={10318}}
-data.Item[252940]={["name"]="Pattern: Pristine Scorpid Leggings"}
+data.Item[252940]={["name"]="Pattern: Pristine Scorpid Leggings",["npcDrops"]={10499}}
 data.Item[252941]={["name"]="Pattern: Mystic Rugged Armor Kit",["vendors"]={248201,256734}}
 data.Item[252942]={["name"]="Pattern: Forceful Rugged Armor Kit",["vendors"]={7854}}
 data.Item[252948]={["name"]="Cleansed Felbloom"}
@@ -34373,7 +34455,7 @@ data.Item[253666]={["name"]="Flutterfly Swatter",["relatedQuests"]={92683}}
 data.Item[253667]={["name"]="Woolen Reagent Bag"}
 data.Item[253668]={["name"]="Pattern: Woolen Reagent Bag",["vendors"]={1347,1454,1474,1672,2394,2668,2669,2670,3005,3091,3096,3364,3485,4168,4189,4577,5154,5944,6567,6568,6574,6576,7940,8681,242498,251973,251991,252380,254695,258415,258463,258466,258548,258568,258572,260570}}
 data.Item[253710]={["name"]="Bruuz's Dorsal Fin",["npcDrops"]={209797},["relatedQuests"]={92706}}
-data.Item[253711]={["name"]="Goliath's Wristguards",["npcDrops"]={218032}}
+data.Item[253711]={["name"]="Goliath's Wristguards",["npcDrops"]={218032},["startQuest"]=92707,["relatedQuests"]={92707}}
 data.Item[253884]={["name"]="Template Item"}
 data.Item[253885]={["name"]="Novice Arcanist's Sash"}
 data.Item[253886]={["name"]="Pattern: Novice Arcanist's Sash"}
@@ -34396,11 +34478,11 @@ data.Item[253902]={["name"]="Pattern: Filigreed Pristine Gown",["npcDrops"]={643
 data.Item[253903]={["name"]="Filigreed Silky Gown"}
 data.Item[253904]={["name"]="Pattern: Filigreed Silky Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520}}
 data.Item[253905]={["name"]="Filigreed Flame Gown"}
-data.Item[253906]={["name"]="Pattern: Filigreed Flame Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520}}
+data.Item[253906]={["name"]="Pattern: Filigreed Flame Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520,255699}}
 data.Item[253907]={["name"]="Filigreed Shadow Gown"}
 data.Item[253908]={["name"]="Pattern: Filigreed Shadow Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520}}
 data.Item[253909]={["name"]="Filigreed Pearly Gown"}
-data.Item[253910]={["name"]="Pattern: Filigreed Pearly Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520}}
+data.Item[253910]={["name"]="Pattern: Filigreed Pearly Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520,255699}}
 data.Item[253911]={["name"]="Filigreed Shining Gown"}
 data.Item[253912]={["name"]="Pattern: Filigreed Shining Gown",["npcDrops"]={643,644,645,646,647,1763,3586,3653,3669,3671,3864,3865,3914,5912,11517,11518,11519,11520,255699}}
 data.Item[253913]={["name"]="Pristine Gloves"}
@@ -34468,13 +34550,13 @@ data.Item[253974]={["name"]="Pattern: Silk Reagent Bag",["vendors"]={253139}}
 data.Item[253975]={["name"]="Filigreed Pristine Circlet"}
 data.Item[253976]={["name"]="Pattern: Filigreed Pristine Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253977]={["name"]="Filigreed Silky Circlet"}
-data.Item[253978]={["name"]="Pattern: Filigreed Silky Circlet",["npcDrops"]={1663,1666,1716,1717,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
+data.Item[253978]={["name"]="Pattern: Filigreed Silky Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253979]={["name"]="Filigreed Flame Circlet"}
-data.Item[253980]={["name"]="Pattern: Filigreed Flame Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6489,6490,7079,7361,7800,12876,12902}}
+data.Item[253980]={["name"]="Pattern: Filigreed Flame Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253981]={["name"]="Filigreed Shadow Circlet"}
-data.Item[253982]={["name"]="Pattern: Filigreed Shadow Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
+data.Item[253982]={["name"]="Pattern: Filigreed Shadow Circlet",["npcDrops"]={1663,1666,1696,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253983]={["name"]="Filigreed Pearly Circlet"}
-data.Item[253984]={["name"]="Pattern: Filigreed Pearly Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6490,7079,7361,7800,12876,12902}}
+data.Item[253984]={["name"]="Pattern: Filigreed Pearly Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253985]={["name"]="Filigreed Shining Circlet"}
 data.Item[253986]={["name"]="Pattern: Filigreed Shining Circlet",["npcDrops"]={1663,1666,1716,1717,1720,3974,3983,4420,4421,4422,4424,4425,4428,4543,4829,4830,4832,4842,6168,6228,6229,6235,6243,6488,6489,6490,7079,7361,7800,12876,12902}}
 data.Item[253987]={["name"]="Pristine Leggings"}
@@ -34528,17 +34610,17 @@ data.Item[254034]={["name"]="Pattern: Earthen Silk Shoulders",["npcDrops"]={2907
 data.Item[254035]={["name"]="Mageweave Reagent Bag"}
 data.Item[254036]={["name"]="Pattern: Mageweave Reagent Bag",["vendors"]={248202,256735}}
 data.Item[254037]={["name"]="Gilded Cord"}
-data.Item[254038]={["name"]="Pattern: Gilded Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
+data.Item[254038]={["name"]="Pattern: Gilded Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[254039]={["name"]="Frothing Cord"}
-data.Item[254040]={["name"]="Pattern: Frothing Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10082}}
+data.Item[254040]={["name"]="Pattern: Frothing Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[254041]={["name"]="Fiery Cord"}
-data.Item[254042]={["name"]="Pattern: Fiery Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10082}}
+data.Item[254042]={["name"]="Pattern: Fiery Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[254043]={["name"]="Black Cord"}
-data.Item[254044]={["name"]="Pattern: Black Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
+data.Item[254044]={["name"]="Pattern: Black Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[254045]={["name"]="Golden Cord"}
-data.Item[254046]={["name"]="Pattern: Golden Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
+data.Item[254046]={["name"]="Pattern: Golden Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,7023,7206,7228,7291,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082,6910,7272,7354}}
 data.Item[254047]={["name"]="Radiant Cord"}
-data.Item[254048]={["name"]="Pattern: Radiant Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10081,10082}}
+data.Item[254048]={["name"]="Pattern: Radiant Cord",["npcDrops"]={3975,3976,3977,4542,4854,6487,6906,6907,6910,7023,7206,7228,7272,7291,7354,7355,7356,7357,7358,7604,7796,8567,10080,10081,10082}}
 data.Item[254049]={["name"]="Nethergeld Shoulders"}
 data.Item[254050]={["name"]="Pattern: Nethergeld Shoulders",["vendors"]={248202,256735}}
 data.Item[254051]={["name"]="Netherfroth Shoulders"}
@@ -34586,17 +34668,17 @@ data.Item[254092]={["name"]="Pattern: Radiant Waistcord",["vendors"]={248202,256
 data.Item[254093]={["name"]="Earthenweave Boots"}
 data.Item[254094]={["name"]="Pattern: Earthenweave Boots",["npcDrops"]={5297}}
 data.Item[254095]={["name"]="Gilded Gloves"}
-data.Item[254096]={["name"]="Pattern: Gilded Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[254096]={["name"]="Pattern: Gilded Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254097]={["name"]="Frothing Gloves"}
-data.Item[254098]={["name"]="Pattern: Frothing Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9502,9537,9543,12201,12203,12225,12236,12258,13282,13596,13601}}
+data.Item[254098]={["name"]="Pattern: Frothing Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254099]={["name"]="Fiery Gloves"}
 data.Item[254100]={["name"]="Pattern: Fiery Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254101]={["name"]="Black Gloves"}
-data.Item[254102]={["name"]="Pattern: Black Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9056,9319,9502,9537,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[254102]={["name"]="Pattern: Black Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254103]={["name"]="Golden Gloves"}
-data.Item[254104]={["name"]="Pattern: Golden Gloves",["npcDrops"]={2748,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[254104]={["name"]="Pattern: Golden Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254105]={["name"]="Radiant Gloves"}
-data.Item[254106]={["name"]="Pattern: Radiant Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9502,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
+data.Item[254106]={["name"]="Pattern: Radiant Gloves",["npcDrops"]={2748,5709,5710,5715,5719,5721,7267,7271,7272,7273,7275,7796,7797,8127,8440,8580,9018,9024,9025,9056,9319,9499,9502,9537,9543,12201,12203,12225,12236,12237,12258,13282,13596,13601}}
 data.Item[254107]={["name"]="Gilded Sandals"}
 data.Item[254108]={["name"]="Pattern: Gilded Sandals",["vendors"]={248202,256735}}
 data.Item[254109]={["name"]="Frothing Sandals"}
@@ -34614,19 +34696,19 @@ data.Item[254120]={["name"]="Pattern: Earthenweave Mantle",["npcDrops"]={1785}}
 data.Item[254121]={["name"]="Earthenweave Vest"}
 data.Item[254122]={["name"]="Pattern: Earthenweave Vest",["npcDrops"]={7523}}
 data.Item[254123]={["name"]="Runecloth Cuffs"}
-data.Item[254124]={["name"]="Pattern: Runecloth Cuffs",["vendors"]={266901}}
+data.Item[254124]={["name"]="Pattern: Runecloth Cuffs",["questRewards"]={95769},["vendors"]={266901}}
 data.Item[254125]={["name"]="Earthenweave Leggings"}
 data.Item[254126]={["name"]="Pattern: Earthenweave Leggings",["npcDrops"]={7139}}
 data.Item[254127]={["name"]="Ghostweave Mantle"}
-data.Item[254128]={["name"]="Pattern: Ghostweave Mantle"}
+data.Item[254128]={["name"]="Pattern: Ghostweave Mantle",["npcDrops"]={5978}}
 data.Item[254129]={["name"]="Ghostweave Boots"}
-data.Item[254130]={["name"]="Pattern: Ghostweave Boots"}
+data.Item[254130]={["name"]="Pattern: Ghostweave Boots",["npcDrops"]={8520}}
 data.Item[254131]={["name"]="Earthenweave Cuffs"}
 data.Item[254132]={["name"]="Pattern: Earthenweave Cuffs",["npcDrops"]={12178}}
 data.Item[254133]={["name"]="Mooncloth Reagent Bag"}
 data.Item[254134]={["name"]="Pattern: Mooncloth Reagent Bag"}
 data.Item[254135]={["name"]="Ghostweave Hood"}
-data.Item[254136]={["name"]="Pattern: Ghostweave Hood"}
+data.Item[254136]={["name"]="Pattern: Ghostweave Hood",["npcDrops"]={7149}}
 data.Item[254137]={["name"]="Earthenweave Crown"}
 data.Item[254138]={["name"]="Pattern: Earthenweave Crown",["npcDrops"]={1795}}
 data.Item[254139]={["name"]="Bottomless Reagent Bag"}
@@ -34661,7 +34743,7 @@ data.Item[254695]={["name"]="Fel-Tainted Remains"}
 data.Item[254696]={["name"]="Reverence"}
 data.Item[254779]={["name"]="A'sharahm, the Roiling Tempest"}
 data.Item[254780]={["name"]="Huge Feather",["npcDrops"]={249223}}
-data.Item[254840]={["name"]="Imbued Tears"}
+data.Item[254840]={["name"]="Imbued Tears",["vendors"]={5398}}
 data.Item[254841]={["name"]="Petrified Bark"}
 data.Item[254842]={["name"]="Well Cursed Bone",["npcDrops"]={253360}}
 data.Item[254859]={["name"]="Vicious Hook Talon",["npcDrops"]={249473}}
@@ -34674,12 +34756,12 @@ data.Item[255154]={["name"]="Ruined Gyrostabilizer",["npcDrops"]={480,276061}}
 data.Item[255155]={["name"]="Precessive Autocognition Assembly",["npcDrops"]={36,114,115,480},["startQuest"]=92910,["relatedQuests"]={92910}}
 data.Item[255403]={["name"]="Enhanced Necromancy Staff"}
 data.Item[255645]={["name"]="Swollen Venom Sac",["npcDrops"]={5422,5423,5424,5988,7405,7803,8926,9691}}
-data.Item[255656]={["name"]="Pylon Fragment"}
-data.Item[255657]={["name"]="Pylon Shard"}
+data.Item[255656]={["name"]="Pylon Fragment",["relatedQuests"]={96010}}
+data.Item[255657]={["name"]="Pylon Shard",["relatedQuests"]={96010}}
 data.Item[255658]={["name"]="Al'Aketh Windstone Charm",["npcDrops"]={252664,252665,252762,252763,252764,252765,252767,253195,253511,256966,270201},["relatedQuests"]={92834,93740}}
-data.Item[255662]={["name"]="Mana Sieve"}
+data.Item[255662]={["name"]="Mana Sieve",["relatedQuests"]={96018}}
 data.Item[255663]={["name"]="Windstone",["npcDrops"]={251662,251676,251918,251966,252068,252664,252665,252762,252763,252764,252765,252767,252802,252820,253195,253511,253622,254596,254626,255534,256935,256966,256996,257196,257521,257532,259385,270201,259398,276415,276416},["questRewards"]={93552}}
-data.Item[255667]={["name"]="Coalesced Mana Crystal"}
+data.Item[255667]={["name"]="Coalesced Mana Crystal",["relatedQuests"]={96018}}
 data.Item[255715]={["name"]="Potent Anti-Venom"}
 data.Item[255716]={["name"]="Simple Poultice"}
 data.Item[255717]={["name"]="Clever Poultice"}
@@ -34694,15 +34776,15 @@ data.Item[255725]={["name"]="Manual: Superior Healing Potion",["npcDrops"]={5236
 data.Item[255726]={["name"]="Manual: Leather Tourniquet",["npcDrops"]={2739}}
 data.Item[255727]={["name"]="Manual: Superior Poultice",["npcDrops"]={2243}}
 data.Item[255728]={["name"]="Manual: Potent Anti-Venom",["npcDrops"]={760}}
-data.Item[255729]={["name"]="Manual: Major Healing Potion",["vendors"]={266901}}
+data.Item[255729]={["name"]="Manual: Major Healing Potion",["questRewards"]={96622},["vendors"]={266901}}
 data.Item[255730]={["name"]="Manual: Surgical Tourniquet",["npcDrops"]={6575}}
 data.Item[255731]={["name"]="Manual: Powerful Poultice"}
 data.Item[255875]={["name"]="Necromantic Garb",["npcDrops"]={11559}}
 data.Item[255878]={["name"]="Tear of Theradras"}
 data.Item[255941]={["name"]="Gelkis Necromantic Garb"}
 data.Item[255945]={["name"]="Accursed Skull"}
-data.Item[256036]={["name"]="Handful of Dirt",["npcDrops"]={11459,13021,248395,254566,254567,269175}}
-data.Item[256037]={["name"]="Grass Clippings",["npcDrops"]={11459,11489,13196,13197,248395,254566,254567,269175}}
+data.Item[256036]={["name"]="Handful of Dirt",["npcDrops"]={11458,11459,11461,11465,11489,13021,13196,13197,13285,14303,248395,254566,254567,260822,261770,261774,261780,262166,262167,262197,269175}}
+data.Item[256037]={["name"]="Grass Clippings",["npcDrops"]={1813,11458,11459,11461,11465,11489,13021,13196,13197,13285,248395,254566,254567,260822,261774,262167,262197,269175}}
 data.Item[256038]={["name"]="Rage of the Sleeper"}
 data.Item[256039]={["name"]="Rake of the Sleeper"}
 data.Item[256044]={["name"]="Iridescent Insect Carapace"}
@@ -34774,27 +34856,27 @@ data.Item[258323]={["name"]="Missing Mail",["npcDrops"]={7457,7458,7459,7460,101
 data.Item[258526]={["name"]="Flight Log"}
 data.Item[258530]={["name"]="Lucky Lure",["npcDrops"]={757},["relatedQuests"]={93430}}
 data.Item[258661]={["name"]="Uthek's Draenethyst Staff"}
-data.Item[258734]={["name"]="Unfinished Masterwork Sword"}
-data.Item[258735]={["name"]="Phantasmal Blade"}
-data.Item[258771]={["name"]="Al'Aketh Cultist's Ear",["npcDrops"]={252664,252665,252762,252763,252764,252765,252767,253195,253511,253622,256966,257196,270201},["relatedQuests"]={93165,93459}}
+data.Item[258734]={["name"]="Unfinished Masterwork Sword",["relatedQuests"]={93450}}
+data.Item[258735]={["name"]="Phantasmal Blade",["relatedQuests"]={93450}}
+data.Item[258771]={["name"]="Al'Aketh Cultist's Ear",["npcDrops"]={252664,252665,252762,252763,252764,252765,252767,253195,253511,256966,257196,270201,253622},["relatedQuests"]={93165,93459}}
 data.Item[258772]={["name"]="Windstone Cluster",["relatedQuests"]={93552}}
 data.Item[258773]={["name"]="Broken Dart Trap"}
 data.Item[258774]={["name"]="Gimashi's Findings",["npcDrops"]={255003}}
 data.Item[258882]={["name"]="Worn Greatsword",["questRewards"]={92470}}
-data.Item[259226]={["name"]="Spectral Iron Ore"}
+data.Item[259226]={["name"]="Spectral Iron Ore",["relatedQuests"]={93546}}
 data.Item[259229]={["name"]="Vindael's Spectral Pickaxe"}
 data.Item[259268]={["name"]="Bag of Thorn Seeds"}
 data.Item[259357]={["name"]="Burning Keystone"}
 data.Item[259460]={["name"]="Shield, Lordaeron Guard"}
-data.Item[259461]={["name"]="Partially Digested Collar",["npcDrops"]={255207}}
+data.Item[259461]={["name"]="Partially Digested Collar",["npcDrops"]={255207},["startQuest"]=93568}
 data.Item[259846]={["name"]="Wide-Brimmed Fishing Hat"}
 data.Item[259890]={["name"]="Deep-Sea Waders"}
 data.Item[259891]={["name"]="Berdun's Trusty Rifle"}
 data.Item[259892]={["name"]="Feardred's Cleansed Amulet"}
-data.Item[259893]={["name"]="Corpsefeeder's Carapace",["npcDrops"]={253394}}
+data.Item[259893]={["name"]="Corpsefeeder's Carapace",["npcDrops"]={253394},["startQuest"]=93574}
 data.Item[259990]={["name"]="Tusk Ring"}
 data.Item[260166]={["name"]="Rageroar's Best Club"}
-data.Item[260167]={["name"]="Adventurer's Lost Boots"}
+data.Item[260167]={["name"]="Adventurer's Lost Boots",["questRewards"]={86777}}
 data.Item[260168]={["name"]="Mourner's Shroud"}
 data.Item[260169]={["name"]="Amice of Sorrow"}
 data.Item[260171]={["name"]="Timbermaw Prayer Beads"}
@@ -34812,7 +34894,7 @@ data.Item[260186]={["name"]="Darkblade"}
 data.Item[260195]={["name"]="Headdress of the Damned"}
 data.Item[260196]={["name"]="Belt of Shadows"}
 data.Item[260201]={["name"]="Highborne Memory Crystal"}
-data.Item[260205]={["name"]="Highborne Research Tablet"}
+data.Item[260205]={["name"]="Highborne Research Tablet",["questRewards"]={89053}}
 data.Item[260207]={["name"]="Staff of Archmage Selwyn"}
 data.Item[260208]={["name"]="Prelate's Orb"}
 data.Item[260209]={["name"]="Truesong's Hammer"}
@@ -34824,27 +34906,27 @@ data.Item[260214]={["name"]="Staff of Wild Beasts"}
 data.Item[260215]={["name"]="Wild Malleus"}
 data.Item[260216]={["name"]="Ouroboros Ring"}
 data.Item[260217]={["name"]="Eagle's Head Signet"}
-data.Item[260218]={["name"]="Malefactor's End"}
+data.Item[260218]={["name"]="Malefactor's End",["questRewards"]={92065}}
 data.Item[260219]={["name"]="Engraved Band"}
 data.Item[260236]={["name"]="Scribbled Directions to Sulfur Vents"}
-data.Item[260237]={["name"]="Virulent Blood of Agamaggan",["npcDrops"]={255669}}
+data.Item[260237]={["name"]="Virulent Blood of Agamaggan",["npcDrops"]={255669},["relatedQuests"]={93604,93606}}
 data.Item[260244]={["name"]="Benevolent Bouquet"}
 data.Item[260245]={["name"]="Vibrant Flower",["npcDrops"]={254566,254567}}
 data.Item[260247]={["name"]="Forlorn Necklace"}
 data.Item[260307]={["name"]="Hyjal Postal Satchel"}
 data.Item[260308]={["name"]="Hyjal Postal Clasp"}
-data.Item[260347]={["name"]="Tattered Journal",["npcDrops"]={11559,253272}}
-data.Item[260348]={["name"]="Barely Legible Journal Entry, Page I",["npcDrops"]={252711,255174,263681,253272,254283,254284,254566,254567,255207,255238,276401}}
+data.Item[260347]={["name"]="Tattered Journal",["npcDrops"]={11559,253272},["startQuest"]=93644}
+data.Item[260348]={["name"]="Barely Legible Journal Entry, Page I",["npcDrops"]={252711,254566,254567,255174,255207,255238,263681,276401,253272,254283,254284}}
 data.Item[260349]={["name"]="Barely Legible Journal Entry, Page II",["npcDrops"]={252711,253272,253275,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
-data.Item[260350]={["name"]="Barely Legible Journal Entry, Page III",["npcDrops"]={252711,253272,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
+data.Item[260350]={["name"]="Barely Legible Journal Entry, Page III",["npcDrops"]={252711,253272,253274,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
 data.Item[260351]={["name"]="Barely Legible Journal Entry, Page IV",["npcDrops"]={252711,253272,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
 data.Item[260352]={["name"]="Barely Legible Journal Entry, Page V",["npcDrops"]={252711,253272,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
-data.Item[260353]={["name"]="Barely Legible Journal Entry, Page VI",["npcDrops"]={252711,253272,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
-data.Item[260354]={["name"]="Barely Legible Journal Entry, Page VII",["npcDrops"]={252711,253272,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
+data.Item[260353]={["name"]="Barely Legible Journal Entry, Page VI",["npcDrops"]={252711,253272,253274,253275,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
+data.Item[260354]={["name"]="Barely Legible Journal Entry, Page VII",["npcDrops"]={252711,253272,253274,254283,254284,254566,254567,255174,255207,255238,263681,276401}}
 data.Item[260356]={["name"]="Barely Legible Journal Entry, Page VIII"}
 data.Item[260357]={["name"]="Barely Legible Journal Entry, Page IX"}
 data.Item[260358]={["name"]="Barely Legible Journal Entry, Page X"}
-data.Item[260452]={["name"]="Courier's Shipment"}
+data.Item[260452]={["name"]="Courier's Shipment",["npcDrops"]={255831}}
 data.Item[260466]={["name"]="A Blood Spattered Letter"}
 data.Item[260518]={["name"]="Azore's Transcription"}
 data.Item[260623]={["name"]="Candied Fruit Sampler"}
@@ -34852,10 +34934,10 @@ data.Item[260624]={["name"]="Pristine Peach"}
 data.Item[260625]={["name"]="Garnished Rice Cake"}
 data.Item[260627]={["name"]="Savory Shen'dralar Steak"}
 data.Item[260628]={["name"]="Stuffed Pumpkin"}
-data.Item[260629]={["name"]="Spectral Spirits"}
-data.Item[260631]={["name"]="Arcane Wine",["vendors"]={32337}}
-data.Item[260632]={["name"]="Slushberry Brandy"}
-data.Item[260633]={["name"]="Sip of Lemonale"}
+data.Item[260629]={["name"]="Spectral Spirits",["vendors"]={255705}}
+data.Item[260631]={["name"]="Arcane Wine",["vendors"]={32337,255705}}
+data.Item[260632]={["name"]="Slushberry Brandy",["vendors"]={255705}}
+data.Item[260633]={["name"]="Sip of Lemonale",["vendors"]={255705}}
 data.Item[260704]={["name"]="Polished Bronze Safety Goggles"}
 data.Item[260784]={["name"]="SAF-T Tabs"}
 data.Item[260792]={["name"]="SAF-T Dynamite"}
@@ -34914,9 +34996,9 @@ data.Item[262803]={["name"]="Burrow Beetle Bits",["npcDrops"]={256714}}
 data.Item[262816]={["name"]="Intact Owl Body",["npcDrops"]={249053}}
 data.Item[262818]={["name"]="Bear Berries"}
 data.Item[262887]={["name"]="Sealed Apprentice's Writ"}
-data.Item[262888]={["name"]="Sealed Journeyman's Writ",["npcDrops"]={3,48,202,203,205,206,210,212,215,218,232,300,314,315,334,335,345,397,429,431,432,433,434,435,436,437,445,485,486,511,518,531,533,544,565,568,569,570,579,580,587,588,595,604,615,616,628,639,657,681,682,683,685,688,689,694,697,699,701,702,703,711,736,740,775,785,787,819,855,856,889,891,892,898,905,909,910,920,923,930,937,938,940,941,943,948,949,976,1007,1008,1009,1010,1011,1012,1013,1014,1015,1016,1017,1018,1019,1020,1021,1022,1023,1024,1025,1026,1027,1028,1029,1030,1031,1032,1033,1034,1035,1036,1037,1038,1039,1040,1041,1042,1043,1044,1051,1052,1053,1054,1057,1069,1085,1094,1097,1108,1110,1111,1140,1150,1157,1158,1159,1160,1200,1210,1251,1258,1259,1270,1353,1364,1400,1417,1418,1421,1487,1663,1666,1696,1706,1707,1708,1711,1715,1716,1717,1729,1754,1755,1947,1973,2089,2102,2120,2160,2183,2236,2240,2241,2244,2248,2249,2250,2251,2252,2260,2261,2264,2265,2266,2267,2268,2269,2270,2271,2272,2304,2305,2319,2335,2337,2344,2345,2346,2348,2349,2350,2351,2354,2356,2358,2359,2360,2368,2369,2370,2371,2372,2373,2374,2375,2376,2377,2384,2385,2387,2403,2404,2406,2407,2408,2411,2412,2413,2415,2427,2428,2448,2449,2450,2451,2476,2503,2529,2552,2553,2554,2555,2556,2559,2560,2562,2563,2564,2575,2577,2578,2579,2581,2582,2586,2587,2589,2618,2619,2628,3235,3237,3238,3239,3249,3250,3252,3253,3374,3375,3376,3377,3378,3392,3414,3424,3434,3435,3436,3456,3457,3458,3459,3466,3472,3473,3474,3476,3637,3654,3660,3664,3670,3673,3674,3711,3727,3736,3740,3742,3743,3745,3746,3748,3749,3750,3752,3754,3755,3757,3758,3759,3762,3763,3765,3767,3770,3771,3772,3774,3780,3781,3782,3783,3784,3789,3791,3797,3799,3801,3802,3803,3804,3806,3807,3808,3809,3810,3814,3817,3818,3819,3820,3821,3824,3825,3833,3834,3854,3855,3857,3859,3863,3866,3868,3872,3873,3875,3877,3879,3886,3887,3893,3899,3917,3919,3921,3922,3923,3924,3925,3926,3927,3928,3932,3940,3943,3944,3974,3983,3984,3985,3986,3987,3992,3993,3999,4003,4004,4012,4013,4014,4015,4016,4017,4018,4019,4020,4021,4022,4023,4024,4025,4026,4027,4028,4029,4030,4031,4034,4035,4036,4037,4038,4040,4041,4042,4044,4050,4051,4052,4053,4054,4056,4057,4061,4062,4064,4065,4066,4067,4070,4073,4074,4093,4094,4095,4096,4097,4099,4100,4101,4104,4107,4109,4110,4111,4112,4113,4114,4116,4117,4118,4119,4120,4124,4126,4128,4130,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4202,4248,4249,4250,4264,4274,4275,4278,4279,4280,4281,4282,4283,4284,4285,4287,4288,4291,4293,4296,4299,4304,4306,4308,4409,4420,4421,4422,4424,4427,4428,4435,4436,4437,4438,4440,4442,4462,4463,4464,4481,4490,4499,4511,4512,4514,4515,4516,4517,4518,4519,4520,4522,4523,4525,4530,4531,4532,4538,4539,4541,4543,4548,4619,4623,4627,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4646,4647,4648,4649,4663,4664,4665,4666,4667,4670,4671,4672,4673,4674,4675,4689,4692,4696,4697,4711,4712,4713,4714,4718,4726,4728,4788,4789,4798,4799,4802,4803,4805,4807,4809,4810,4811,4812,4813,4814,4815,4818,4819,4820,4821,4822,4823,4824,4825,4827,4829,4830,4831,4832,4842,4887,4969,4978,5056,5756,5762,5775,5797,5798,5799,5800,5827,5831,5832,5847,5849,5851,5928,6035,6073,6115,6132,6167,6168,6170,6206,6207,6208,6210,6211,6212,6213,6215,6218,6219,6220,6221,6222,6223,6224,6225,6226,6227,6229,6230,6231,6232,6233,6234,6235,6238,6243,6329,6391,6392,6407,6426,6427,6489,6490,6523,6547,6575,6668,7053,7079,7327,7332,7333,7361,7404,7603,7800,7843,7872,7873,7874,8518,9377,10617,10756,10757,10758,10759,10760,10761,10882,10896,10992,11562,11563,11576,11656,11680,11681,11682,11683,11684,11697,11921,12347,12579,12676,12677,12678,12759,12856,12860,12876,12896,12897,12902,12918,12940,12977,13019,14269,14275,14278,14279,14280,14425,14427,203139,214456,214519,218029,246600,246664,246888,246990,246992,246993,247001,247003,247016,255066,255068,255069,255070,255072,256433,260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,264081,264082,264083,266216,266862,268622,268623,269134,270094,270589,270892,271334,271336,271338,271346,271348,271351,271458,271460,271462,271732,271749,271750,272389,274715,275044,275045,275046,277645,277881}}
-data.Item[262889]={["name"]="Sealed Expert's Writ",["npcDrops"]={92,206,212,300,314,315,412,507,522,587,588,595,597,660,667,669,670,671,672,674,675,676,677,678,679,680,681,682,683,684,685,686,687,688,689,690,691,694,696,697,699,701,702,709,710,728,729,730,731,736,740,741,742,743,744,745,747,750,751,752,755,757,759,760,761,762,764,765,766,767,768,772,775,780,781,782,783,784,814,854,855,856,858,871,873,875,877,879,905,920,921,922,937,938,939,940,941,942,976,978,979,1053,1054,1059,1061,1062,1081,1082,1084,1085,1087,1088,1094,1095,1096,1097,1108,1114,1142,1144,1150,1151,1152,1200,1270,1364,1488,1489,1490,1491,1492,1550,1551,1557,1558,1561,1562,1563,1564,1565,1653,1713,1754,1907,2091,2240,2241,2242,2243,2245,2246,2247,2248,2249,2250,2251,2252,2253,2254,2255,2256,2257,2258,2271,2272,2287,2304,2305,2306,2318,2319,2320,2335,2345,2346,2347,2358,2359,2369,2371,2375,2376,2377,2406,2407,2408,2411,2412,2413,2414,2415,2416,2417,2421,2422,2423,2431,2440,2530,2534,2535,2536,2537,2541,2544,2545,2547,2548,2549,2550,2551,2553,2554,2555,2556,2557,2558,2559,2560,2561,2562,2563,2564,2565,2566,2567,2569,2570,2571,2572,2573,2574,2575,2578,2579,2580,2581,2582,2583,2584,2585,2586,2587,2588,2589,2590,2591,2592,2595,2596,2597,2599,2600,2611,2612,2615,2618,2619,2624,2628,2635,2640,2641,2642,2643,2644,2645,2649,2650,2651,2652,2653,2654,2655,2656,2657,2658,2680,2686,2691,2692,2693,2694,2701,2715,2716,2717,2718,2720,2721,2723,2725,2726,2727,2728,2729,2731,2732,2733,2734,2735,2736,2738,2739,2740,2742,2743,2745,2760,2761,2762,2765,2773,2781,2783,2791,2829,2830,2831,2892,2893,2894,2906,2907,2923,2924,2925,2926,2927,2928,2929,2932,2944,2945,3752,3757,3941,3974,3975,3976,3977,3983,3984,3985,4062,4063,4101,4104,4110,4130,4131,4133,4139,4140,4142,4143,4144,4147,4150,4151,4154,4158,4260,4281,4282,4283,4286,4287,4288,4289,4290,4291,4292,4293,4294,4295,4296,4297,4298,4299,4300,4301,4302,4303,4304,4306,4308,4323,4324,4328,4329,4331,4334,4341,4342,4343,4344,4345,4351,4352,4355,4356,4357,4358,4359,4360,4361,4362,4363,4374,4376,4377,4378,4379,4382,4385,4386,4387,4389,4391,4396,4397,4398,4400,4401,4402,4403,4404,4405,4411,4412,4413,4414,4415,4420,4421,4422,4424,4427,4428,4438,4457,4458,4461,4465,4466,4467,4468,4479,4480,4481,4490,4504,4505,4506,4525,4532,4538,4539,4540,4542,4543,4548,4623,4632,4633,4634,4635,4636,4637,4638,4639,4640,4641,4642,4643,4644,4645,4646,4647,4648,4649,4651,4652,4654,4655,4656,4657,4659,4662,4663,4664,4665,4666,4667,4668,4670,4671,4672,4673,4674,4675,4676,4677,4678,4679,4680,4681,4682,4684,4685,4686,4689,4692,4693,4695,4696,4697,4699,4700,4701,4702,4705,4711,4712,4713,4714,4715,4716,4718,4719,4723,4725,4726,4727,4728,4729,4834,4841,4842,4844,4845,4846,4847,4848,4849,4850,4851,4852,4853,4854,4855,4856,4857,4860,4861,4863,4872,5044,5046,5184,5224,5225,5226,5228,5229,5232,5234,5235,5236,5237,5238,5239,5240,5243,5244,5245,5246,5247,5249,5251,5253,5254,5255,5256,5258,5260,5261,5263,5267,5268,5269,5272,5278,5286,5287,5292,5293,5295,5296,5299,5300,5304,5305,5306,5307,5308,5328,5331,5332,5333,5334,5335,5336,5337,5357,5359,5360,5361,5419,5420,5422,5423,5424,5425,5426,5428,5429,5452,5455,5459,5461,5462,5471,5472,5473,5474,5475,5477,5481,5490,5600,5615,5616,5617,5618,5622,5623,5643,5645,5647,5648,5649,5650,5760,5771,5839,5840,5843,5844,5846,5853,5854,5855,5856,5858,5861,5982,5984,5990,5992,6068,6069,6073,6116,6117,6125,6126,6127,6168,6170,6190,6193,6212,6222,6223,6224,6225,6226,6227,6229,6230,6232,6234,6235,6239,6391,6407,6426,6427,6487,6489,6505,6575,6733,6910,7011,7012,7022,7023,7030,7078,7079,7091,7153,7175,7206,7228,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7286,7290,7291,7320,7321,7327,7328,7329,7332,7333,7334,7335,7337,7341,7342,7344,7345,7346,7347,7348,7349,7351,7352,7353,7355,7356,7357,7358,7361,7396,7397,7405,7604,7605,7606,7608,7725,7726,7727,7795,7796,7797,7800,7803,7805,7808,7809,7847,7848,7855,7856,7857,7858,7872,7873,7874,7883,8095,8120,8127,8136,8311,8318,8337,8384,8504,8566,8567,8637,8667,8759,8956,8959,9165,9377,9396,10992,11559,11561,11562,11563,11576,11577,11578,11686,11687,11777,11778,11781,11782,11783,11784,11785,11786,11787,11788,11789,11790,11791,11792,11793,11794,11937,12206,12207,12216,12217,12218,12219,12220,12221,12222,12223,12239,12240,12241,12243,12347,12369,12676,12865,12976,12977,13019,13141,13142,13323,13696,13718,14123,14221,217305,217836,218029,218032,222233,222286,246600,246664,246993,247001,250187,252711,253272,253394,253524,253525,253526,254283,254284,254560,255003,255174,255207,255238,255262,255267,255271,255276,255309,255377,255560,255561,255769,255770,255772,255774,255849,255850,255851,255898,255901,255906,255995,256383,256433,256434,256749,256795,256797,256798,256799,256800,256801,256807,256899,256952,257001,257017,257034,257885,257888,257900,257901,257910,257915,257916,257926,258032,258038,258040,258042,258100,258102,258104,258331,258522,258573,258574,258687,258792,258797,258799,258804,258818,258897,259046,259052,259054,259055,259258,259263,259267,259269,259801,259979,259981,259987,260211,260225,260235,260244,260353,260419,260429,260931,260968,260969,260973,260995,260996,261497,261710,261711,262037,262065,262169,262397,262473,262477,262838,263071,263196,263307,263343,263348,263380,263615,263681,263749,263899,264082,266357,266862,267065,268321,268423,268462,268831,269175,270094,270589,270664,270667,270892,271338,271346,271348,271351,271373,271458,271460,271462,271780,271784,272228,272313,272315,272389}}
-data.Item[262890]={["name"]="Sealed Artisan's Writ",["npcDrops"]={818,1492,1493,1494,1559,1565,1653,1783,1784,1785,1787,1791,1793,1794,1795,1796,1809,1815,1816,1817,1822,1824,1826,1835,1853,1883,2505,2521,2534,2546,2550,2641,2642,2643,2644,2645,2646,2647,2648,2653,2654,2655,2656,2659,2681,2686,2692,2693,2694,2707,2748,2925,2926,2928,2929,4374,4465,4466,4467,4468,4469,4472,4474,4475,4493,4494,4857,5226,5228,5238,5239,5243,5244,5245,5246,5247,5256,5259,5262,5263,5267,5269,5270,5271,5273,5274,5277,5280,5283,5288,5291,5293,5295,5296,5297,5299,5304,5305,5306,5308,5333,5357,5358,5359,5360,5361,5362,5363,5364,5366,5420,5421,5424,5426,5429,5430,5431,5441,5450,5451,5452,5453,5454,5455,5456,5457,5459,5461,5462,5471,5472,5474,5475,5481,5485,5490,5623,5649,5650,5709,5710,5711,5712,5713,5714,5715,5717,5721,5722,5833,5840,5843,5844,5846,5850,5852,5853,5854,5855,5858,5860,5861,5862,5982,5984,5988,5990,5991,5992,5993,6004,6005,6006,6011,6116,6117,6125,6126,6138,6146,6147,6190,6193,6194,6195,6196,6198,6199,6200,6201,6202,6348,6350,6351,6375,6377,6380,6499,6500,6505,6506,6507,6508,6509,6510,6511,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6556,6557,6559,6585,7025,7026,7027,7028,7029,7033,7034,7035,7039,7040,7041,7044,7047,7048,7055,7086,7092,7093,7099,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7138,7139,7153,7154,7155,7156,7157,7158,7246,7247,7267,7268,7269,7271,7272,7273,7274,7275,7276,7291,7320,7321,7396,7397,7438,7439,7440,7441,7442,7443,7445,7447,7448,7449,7450,7451,7452,7453,7455,7457,7458,7460,7524,7604,7795,7797,7803,7809,7847,7855,7856,7857,7858,7864,7885,7886,7977,7995,8095,8120,8127,8311,8318,8319,8336,8384,8438,8440,8442,8497,8504,8527,8528,8532,8534,8557,8558,8560,8562,8565,8566,8580,8581,8596,8597,8600,8601,8602,8603,8605,8636,8675,8759,8761,8762,8766,8889,8890,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8905,8906,8907,8908,8909,8910,8911,8912,8913,8914,8915,8920,8921,8933,8956,8957,8958,8959,8960,8961,8983,9016,9017,9019,9024,9025,9026,9029,9032,9033,9041,9042,9044,9045,9056,9096,9097,9098,9156,9162,9163,9164,9165,9166,9167,9196,9197,9199,9201,9216,9239,9240,9257,9258,9259,9261,9262,9263,9266,9268,9318,9376,9416,9454,9464,9476,9477,9502,9541,9543,9545,9547,9583,9604,9677,9683,9684,9692,9695,9696,9701,9716,9717,9718,9817,9818,9819,9860,9862,9878,9879,9938,9956,10040,10041,10043,10177,10197,10220,10268,10317,10318,10319,10339,10366,10372,10374,10375,10381,10382,10385,10391,10394,10398,10400,10405,10406,10407,10408,10409,10412,10413,10414,10416,10417,10418,10419,10420,10421,10422,10424,10438,10442,10447,10463,10469,10471,10476,10477,10478,10480,10481,10485,10487,10488,10489,10495,10503,10505,10507,10516,10580,10605,10648,10678,10717,10738,10742,10801,10802,10916,11257,11290,11441,11448,11450,11451,11455,11456,11457,11459,11461,11462,11464,11469,11472,11473,11477,11489,11582,11611,11735,11738,11740,11746,11783,11784,11789,11791,11793,11794,12050,12201,12203,12206,12207,12218,12219,12220,12221,12222,12223,12224,12225,12236,12242,12258,12418,13022,13036,13136,13142,13143,13160,13196,13197,13282,13299,13323,13447,13696,14400,14564,203138,222525,236028,236874,236876,239942,243509,244188,244525,247006,247237,247248,247470,248041,248395,249053,249221,249222,249223,249228,249229,249230,249236,249237,249247,249474,249490,249491,249493,250023,250027,251199,255247,255262,255267,255271,255276,255309,255347,255364,255373,255377,255394,255995,256800,256809,257861,257915,258329,258508,259758,260826,261749,261779,261785,261786,261914,261934,262687,262696,264867,268834,268864,269254,271780,271784,272307,277474,278644}}
+data.Item[262888]={["name"]="Sealed Journeyman's Writ",["npcDrops"]={1417,1706,1707,1708,1715,2384,3899,4281,4308,4805,6071,6392,7053,7603,11576,259897}}
+data.Item[262889]={["name"]="Sealed Expert's Writ"}
+data.Item[262890]={["name"]="Sealed Artisan's Writ"}
 data.Item[262896]={["name"]="Forger's Quill"}
 data.Item[262902]={["name"]="Forged Delivery Receipt"}
 data.Item[262913]={["name"]="Fel-Tainted Bear Heart",["npcDrops"]={244530}}
@@ -35174,15 +35256,15 @@ data.Item[264221]={["name"]="Schematic: Gnomish Army Knife",["vendors"]={248200,
 data.Item[264222]={["name"]="Schematic: Loot-A-Rang",["vendors"]={248200,256733}}
 data.Item[264223]={["name"]="Schematic: SAF-T Tube",["npcDrops"]={7037}}
 data.Item[264224]={["name"]="Schematic: SAF-T Clever Dynamite",["npcDrops"]={7033}}
-data.Item[264225]={["name"]="Schematic: EZ-Thro Shell"}
+data.Item[264225]={["name"]="Schematic: EZ-Thro Shell",["npcDrops"]={7372}}
 data.Item[264226]={["name"]="Schematic: EZ-Thro Thorium Grenade",["npcDrops"]={8527}}
-data.Item[264227]={["name"]="Schematic: EZ-Thro Dark Bomb"}
+data.Item[264227]={["name"]="Schematic: EZ-Thro Dark Bomb",["npcDrops"]={8545}}
 data.Item[264228]={["name"]="Schematic: EZ-Thro Mana Bomb",["npcDrops"]={9862}}
 data.Item[264229]={["name"]="Schematic: EZ-Thro Field Transporter: Gadgetzan",["npcDrops"]={10498}}
 data.Item[264230]={["name"]="Schematic: SAF-T Emergency Ripper: Everlook",["npcDrops"]={10426}}
-data.Item[264231]={["name"]="Schematic: EZ and SAF Field Transporter: Mt. Hyjal",["npcDrops"]={250027}}
+data.Item[264231]={["name"]="Schematic: EZ and SAF Field Transporter: Mt. Hyjal",["npcDrops"]={250027,280424}}
 data.Item[264232]={["name"]="Schematic: Ultrasafe Rechargeable Battery",["vendors"]={248200,256733}}
-data.Item[264233]={["name"]="Schematic: Dimensional Transporter: Mt. Hyjal",["vendors"]={266901}}
+data.Item[264233]={["name"]="Schematic: Dimensional Transporter: Mt. Hyjal",["questRewards"]={91564},["vendors"]={266901}}
 data.Item[264234]={["name"]="Schematic: Gnomish Poultryizer",["vendors"]={248200,256733}}
 data.Item[264235]={["name"]="Schematic: Ultralight Goblin Glider",["vendors"]={248200,256733}}
 data.Item[264236]={["name"]="Schematic: Gnomish Weather Machine"}
@@ -35191,9 +35273,9 @@ data.Item[264238]={["name"]="Schematic: SAF-T Nitro Boosts"}
 data.Item[264239]={["name"]="Schematic: EZ-Thro Magnetic Displacer"}
 data.Item[264240]={["name"]="Schematic: SAF-T Teleport"}
 data.Item[264356]={["name"]="Iceclaw Bear Pendant",["npcDrops"]={706,946},["relatedQuests"]={94373}}
-data.Item[264360]={["name"]="Diemetradon Meat",["npcDrops"]={9162,9163,9164}}
+data.Item[264360]={["name"]="Diemetradon Meat",["npcDrops"]={9162,9163,9164,279811}}
 data.Item[264361]={["name"]="Pterrordax Meat",["npcDrops"]={9165,9166,9167}}
-data.Item[264501]={["name"]="Ancient Skyborne Blade"}
+data.Item[264501]={["name"]="Ancient Skyborne Blade",["relatedQuests"]={97029}}
 data.Item[264671]={["name"]="(DNT) Sylvestris' Bow"}
 data.Item[264693]={["name"]="Scarlet Crusade Attack Plans",["npcDrops"]={1537,1538,250287,259433},["relatedQuests"]={94440}}
 data.Item[264908]={["name"]="Ancient Heirloom",["questRewards"]={92460}}
@@ -35202,7 +35284,7 @@ data.Item[265066]={["name"]="Hearty Stew"}
 data.Item[265105]={["name"]="Lady's Tear Moss",["relatedQuests"]={94485}}
 data.Item[265140]={["name"]="Pristine Shriekling Feather",["npcDrops"]={256092},["relatedQuests"]={94486}}
 data.Item[265141]={["name"]="Bloody Heirloom",["npcDrops"]={252664,252665},["relatedQuests"]={94487}}
-data.Item[265357]={["name"]="Snargl's Snout",["npcDrops"]={255906}}
+data.Item[265357]={["name"]="Snargl's Snout",["npcDrops"]={255906},["relatedQuests"]={94533,94679}}
 data.Item[265358]={["name"]="Stolen Ore",["npcDrops"]={255769,255770,255772,255774,255906}}
 data.Item[265359]={["name"]="Novice's Robe"}
 data.Item[265360]={["name"]="Novice's Pants"}
@@ -35223,12 +35305,12 @@ data.Item[265806]={["name"]="Riverweed"}
 data.Item[265808]={["name"]="Sweetberry",["relatedQuests"]={94734}}
 data.Item[265810]={["name"]="Treat for Snufflesnout"}
 data.Item[265821]={["name"]="Twilight Key",["npcDrops"]={256799}}
-data.Item[265837]={["name"]="Kilgar's Head",["npcDrops"]={256881}}
+data.Item[265837]={["name"]="Kilgar's Head",["npcDrops"]={256881},["relatedQuests"]={94768,94890,94891,94894}}
 data.Item[265838]={["name"]="Green Skeletal Horse"}
 data.Item[265839]={["name"]="Dark Skeletal Horse"}
 data.Item[265840]={["name"]="Purple Skeletal Horse"}
 data.Item[265932]={["name"]="A Bloodsoaked Note"}
-data.Item[266148]={["name"]="Farmers' Mementos",["npcDrops"]={256952}}
+data.Item[266148]={["name"]="Farmers' Mementos",["npcDrops"]={256952},["relatedQuests"]={94829}}
 data.Item[266154]={["name"]="Lumber Tree Seed"}
 data.Item[266156]={["name"]="Fresh Manure"}
 data.Item[266157]={["name"]="Jumbo Crawfish Shell",["npcDrops"]={258588}}
@@ -35245,9 +35327,9 @@ data.Item[266427]={["name"]="Field Marshal's Log",["npcDrops"]={254560,256798,25
 data.Item[266428]={["name"]="Marshal Ryan's Crest",["relatedQuests"]={94892,94893}}
 data.Item[266433]={["name"]="Abandoned Belongings",["relatedQuests"]={94896}}
 data.Item[266434]={["name"]="Resaan's Heirloom",["npcDrops"]={259013},["relatedQuests"]={94897}}
-data.Item[266884]={["name"]="Robbie's Hat"}
+data.Item[266884]={["name"]="Robbie's Hat",["relatedQuests"]={94923}}
 data.Item[266888]={["name"]="Prized Lion Hide",["npcDrops"]={259054,259055}}
-data.Item[266889]={["name"]="Komuk's Warmaul",["npcDrops"]={259056}}
+data.Item[266889]={["name"]="Komuk's Warmaul",["npcDrops"]={259056},["startQuest"]=94926,["relatedQuests"]={94926}}
 data.Item[266891]={["name"]="Shipment to Farholde Keep"}
 data.Item[266895]={["name"]="Solomon's Plea to Farholde"}
 data.Item[266897]={["name"]="Saw Blade"}
@@ -35262,7 +35344,7 @@ data.Item[267089]={["name"]="Krol'dok Compound Key",["questRewards"]={94974,9498
 data.Item[267090]={["name"]="Semblance of Twilight",["questRewards"]={94975}}
 data.Item[267091]={["name"]="Cultist Ear",["npcDrops"]={258042,258100,258102,258104,258972,268423}}
 data.Item[267104]={["name"]="Tome of Twilight",["npcDrops"]={258964}}
-data.Item[267137]={["name"]="Krol'dok Moulding",["npcDrops"]={259256}}
+data.Item[267137]={["name"]="Krol'dok Moulding",["npcDrops"]={259256},["startQuest"]=94973}
 data.Item[267138]={["name"]="Krol'dok Moulding",["npcDrops"]={259256},["startQuest"]=94980}
 data.Item[267178]={["name"]="Wheeler's Steed Feed"}
 data.Item[267223]={["name"]="Pawprint Tracing"}
@@ -35272,7 +35354,7 @@ data.Item[267234]={["name"]="Twilight Bangle",["npcDrops"]={258042,258100,258102
 data.Item[267244]={["name"]="Care Package"}
 data.Item[267256]={["name"]="Field Marshal's Log"}
 data.Item[267263]={["name"]="Bundle of Lion Pelts"}
-data.Item[267266]={["name"]="Mudfin Murloc Head",["npcDrops"]={258573,258574,255899}}
+data.Item[267266]={["name"]="Mudfin Murloc Head",["npcDrops"]={255899,258573,258574},["relatedQuests"]={94842}}
 data.Item[267272]={["name"]="Taming Rod",["relatedQuests"]={94978}}
 data.Item[267289]={["name"]="Scarlet Dart Tuber"}
 data.Item[267298]={["name"]="Taming Rod",["relatedQuests"]={94979}}
@@ -35302,7 +35384,7 @@ data.Item[268298]={["name"]="Concoction of Cleansing"}
 data.Item[268312]={["name"]="Monster - Mace1H, Basic Stone Hammer (Large)"}
 data.Item[268336]={["name"]="Improved Concoction of Cleansing"}
 data.Item[268341]={["name"]="Rot-Covered Harpoon",["npcDrops"]={257001}}
-data.Item[268344]={["name"]="Saltwater Murloc Eye",["npcDrops"]={255898,255899,255900,255903,255904,256801}}
+data.Item[268344]={["name"]="Saltwater Murloc Eye",["npcDrops"]={255898,255899,255900,255903,255904,256801},["relatedQuests"]={95121}}
 data.Item[268345]={["name"]="Sand Crawler Meat",["npcDrops"]={255901,256807}}
 data.Item[268346]={["name"]="Eastsea Powder Keg"}
 data.Item[268359]={["name"]="Ott's Masterwork",["relatedQuests"]={95126}}
@@ -35315,7 +35397,7 @@ data.Item[268422]={["name"]="Velvet of Kala'th's Horn"}
 data.Item[268423]={["name"]="Whisker of Shalla'kal"}
 data.Item[268484]={["name"]="Moonsilver Blade",["questRewards"]={95126},["relatedQuests"]={95140}}
 data.Item[268502]={["name"]="Tiny Bronze Whelpling"}
-data.Item[268503]={["name"]="Tiny Azure Whelpling",["npcDrops"]={10659,10660}}
+data.Item[268503]={["name"]="Tiny Azure Whelpling",["npcDrops"]={10659,10660,10661}}
 data.Item[268505]={["name"]="Remote Explosive Charge"}
 data.Item[268506]={["name"]="Lamora's Loot"}
 data.Item[268507]={["name"]="Broken Staff",["npcDrops"]={259875}}
@@ -35337,11 +35419,11 @@ data.Item[268580]={["name"]="Intact Limbs",["npcDrops"]={250618,250621,250622,25
 data.Item[268581]={["name"]="Scoutmaster's Eye",["npcDrops"]={260211,260215}}
 data.Item[268582]={["name"]="Corrupted Totems"}
 data.Item[268586]={["name"]="Trapclaw's Pincer",["npcDrops"]={260235}}
-data.Item[268632]={["name"]="Beast Entrails",["npcDrops"]={255851,255901,256807,257017,258331,258522,258588,258617,259046,259054,259055,259267,259269,260235,262037,263307,263343,263348,263380,266862,266883,268831}}
+data.Item[268632]={["name"]="Beast Entrails",["npcDrops"]={255851,255901,256807,257017,258331,258522,258617,259046,259054,259055,259267,259269,260235,262037,263307,263343,263348,263380,266862,268831},["relatedQuests"]={95261}}
 data.Item[268633]={["name"]="Sea Monster's Head",["npcDrops"]={260244}}
 data.Item[268646]={["name"]="Amberhall's Soulstone"}
 data.Item[268647]={["name"]="Big Ball o' Bait"}
-data.Item[268664]={["name"]="Rotflesh Mushroom"}
+data.Item[268664]={["name"]="Rotflesh Mushroom",["relatedQuests"]={95261}}
 data.Item[268675]={["name"]="Refined Concoction of Cleansing"}
 data.Item[268677]={["name"]="Barkskin Purification Tonic"}
 data.Item[268705]={["name"]="Blood and Battle"}
@@ -35358,7 +35440,7 @@ data.Item[268816]={["name"]="Surplus Crops"}
 data.Item[268824]={["name"]="The Friz Special"}
 data.Item[268825]={["name"]="Bottle of Whispers"}
 data.Item[268829]={["name"]="Chef's Hat"}
-data.Item[268873]={["name"]="Defender of the Barkskin"}
+data.Item[268873]={["name"]="Defender of the Barkskin",["vendors"]={256629}}
 data.Item[268879]={["name"]="Uber Diablo Stone"}
 data.Item[268880]={["name"]="\"Secret\" Bait"}
 data.Item[268881]={["name"]="Perishable Minor Healing Potion"}
@@ -35370,7 +35452,7 @@ data.Item[268967]={["name"]="Token of the Wild King",["npcDrops"]={249551,264508
 data.Item[268990]={["name"]="Pristine Fel-Slime Crystal"}
 data.Item[268997]={["name"]="Wormwing Pinfeather",["npcDrops"]={249220,249221,249222,249223,249473,260826,263919}}
 data.Item[268998]={["name"]="Omnuron's Spear",["npcDrops"]={260826,263919}}
-data.Item[269000]={["name"]="SI:7 Disguise Kit"}
+data.Item[269000]={["name"]="SI:7 Disguise Kit",["relatedQuests"]={95198}}
 data.Item[269008]={["name"]="Corrupted Grovewalker Sap"}
 data.Item[269011]={["name"]="Ash-tainted Sap",["npcDrops"]={260822}}
 data.Item[269013]={["name"]="Altered Concoction of Cleansing"}
@@ -35379,7 +35461,7 @@ data.Item[269233]={["name"]="Ashen Infused Crystal"}
 data.Item[269244]={["name"]="Calcified Excrement"}
 data.Item[269246]={["name"]="Warped Metal Scrap"}
 data.Item[269247]={["name"]="Inert Phylactery"}
-data.Item[269257]={["name"]="Skullbasher",["npcDrops"]={260973}}
+data.Item[269257]={["name"]="Skullbasher",["npcDrops"]={260973},["relatedQuests"]={95425}}
 data.Item[269326]={["name"]="NOT USED"}
 data.Item[269327]={["name"]="Edge of Oblivion"}
 data.Item[269351]={["name"]="Executioner's Mace",["npcDrops"]={256891}}
@@ -35413,7 +35495,7 @@ data.Item[269830]={["name"]="Snowy Wolf Pup"}
 data.Item[269900]={["name"]="Centaur Banner Deployment Device"}
 data.Item[269901]={["name"]="Schematic: Centaur Banner Deployment Device",["vendors"]={253139}}
 data.Item[269902]={["name"]="Hoof-Shaped Foot Pedal"}
-data.Item[269903]={["name"]="Schematic: Hoof-Shaped Foot Pedal",["vendors"]={253139}}
+data.Item[269903]={["name"]="Schematic: Hoof-Shaped Foot Pedal",["questRewards"]={1371},["vendors"]={253139,253140}}
 data.Item[269920]={["name"]="Hyjal Owl Egg"}
 data.Item[269944]={["name"]="Bag of Enchanted Seeds"}
 data.Item[269990]={["name"]="Crystal Catalyst"}
@@ -35527,21 +35609,22 @@ data.Item[270112]={["name"]="Gryphon Rider's Crop"}
 data.Item[270113]={["name"]="Singed Cloth Robe"}
 data.Item[270114]={["name"]="Dragonscale Pants"}
 data.Item[270115]={["name"]="Leggings of Freedom and Sorrow",["questRewards"]={1446}}
-data.Item[270117]={["name"]="Shapeshifter's Helm"}
+data.Item[270117]={["name"]="Shapeshifter's Helm",["questRewards"]={3528}}
 data.Item[270118]={["name"]="Cindercloth Gown"}
 data.Item[270119]={["name"]="Dark Iron Signet"}
-data.Item[270120]={["name"]="Boots of Requite"}
-data.Item[270121]={["name"]="Private Rocknot's Spare Bracers"}
+data.Item[270120]={["name"]="Boots of Requite",["questRewards"]={4201}}
+data.Item[270121]={["name"]="Private Rocknot's Spare Bracers",["questRewards"]={4201}}
 data.Item[270122]={["name"]="Yesterday's Pants"}
 data.Item[270123]={["name"]="Ragnar's Favorite Hat"}
-data.Item[270124]={["name"]="Warpwood Bracers"}
-data.Item[270125]={["name"]="Satyrhide Armbands"}
+data.Item[270124]={["name"]="Warpwood Bracers",["questRewards"]={7488,7489}}
+data.Item[270125]={["name"]="Satyrhide Armbands",["questRewards"]={7488,7489}}
+data.Item[270126]={["name"]="Conqueror's Pendant"}
 data.Item[270127]={["name"]="Incanter's Pantaloons"}
 data.Item[270151]={["name"]="Benedict's Orders",["npcDrops"]={262119},["relatedQuests"]={95621}}
 data.Item[270180]={["name"]="Horrible Rootcore",["npcDrops"]={260808}}
 data.Item[270181]={["name"]="[DNT] REUSE"}
 data.Item[270225]={["name"]="Jewel of the Guard Captain"}
-data.Item[270226]={["name"]="Golden Banana"}
+data.Item[270226]={["name"]="Golden Banana",["questRewards"]={630}}
 data.Item[270227]={["name"]="Ephemeral Choker",["npcDrops"]={261306}}
 data.Item[270228]={["name"]="Golemheart Stave",["npcDrops"]={261311}}
 data.Item[270229]={["name"]="Treads of the Protector Golem",["npcDrops"]={261311}}
@@ -35552,20 +35635,20 @@ data.Item[270257]={["name"]="Captain Sander's Locker",["questRewards"]={140}}
 data.Item[270260]={["name"]="Direhammer Leggings",["npcDrops"]={261319}}
 data.Item[270261]={["name"]="Robes of the Disgraced Thane",["npcDrops"]={261319}}
 data.Item[270270]={["name"]="Scale of the Tidebender"}
-data.Item[270275]={["name"]="Cleansed Vilebranch Medallion"}
+data.Item[270275]={["name"]="Cleansed Vilebranch Medallion",["questRewards"]={2994}}
 data.Item[270276]={["name"]="Cleansed Vilebranch Icon"}
 data.Item[270298]={["name"]="Unholy Icon"}
 data.Item[270301]={["name"]="Ve'han's Research Notes"}
 data.Item[270302]={["name"]="Chakuyak's Pelt",["npcDrops"]={268558},["relatedQuests"]={96130}}
 data.Item[270303]={["name"]="Monster - Trident, Naga (Brass)"}
 data.Item[270304]={["name"]="Monster - Trident, Silver"}
-data.Item[270305]={["name"]="Brinescale Trident",["npcDrops"]={262397}}
-data.Item[270308]={["name"]="The First Tablet of I'lalai"}
+data.Item[270305]={["name"]="Brinescale Trident",["npcDrops"]={262397},["relatedQuests"]={95773}}
+data.Item[270308]={["name"]="The First Tablet of I'lalai",["relatedQuests"]={95775,95787}}
 data.Item[270309]={["name"]="The Second Tablet of I'lalai",["relatedQuests"]={95775,95787}}
 data.Item[270310]={["name"]="The Third Tablet of I'lalai"}
 data.Item[270311]={["name"]="The Fourth Tablet of I'lalai"}
-data.Item[270312]={["name"]="Translated Tale of I'lalai"}
-data.Item[270313]={["name"]="Tale of I'lalai in Zandali"}
+data.Item[270312]={["name"]="Translated Tale of I'lalai",["questRewards"]={96078},["vendors"]={2519}}
+data.Item[270313]={["name"]="Tale of I'lalai in Zandali",["questRewards"]={96078},["vendors"]={2519}}
 data.Item[270332]={["name"]="Fredd's Head"}
 data.Item[270333]={["name"]="Voodoo-Infused Artifact",["npcDrops"]={270912,259979,259981,259987,260353}}
 data.Item[270334]={["name"]="Sweat-Stained Shirt"}
@@ -35635,16 +35718,16 @@ data.Item[271625]={["name"]="Engineering Certification",["vendors"]={248200,2567
 data.Item[271626]={["name"]="Leatherworking Certification",["vendors"]={248201,256734}}
 data.Item[271627]={["name"]="Tailoring Certification",["vendors"]={248202,256735}}
 data.Item[271629]={["name"]="Wood Bundle"}
-data.Item[271630]={["name"]="Makeshift Stickin' Spear"}
+data.Item[271630]={["name"]="Makeshift Stickin' Spear",["relatedQuests"]={95951}}
 data.Item[271639]={["name"]="Makeshift Stickin' Spear"}
 data.Item[271646]={["name"]="How to Make Friend",["vendors"]={263230}}
 data.Item[271647]={["name"]="Once Used Shoe",["vendors"]={263230}}
 data.Item[271648]={["name"]="Ogre Tooth Cleaner",["vendors"]={263230}}
 data.Item[271650]={["name"]="Crawler Spittle",["npcDrops"]={256807}}
-data.Item[271653]={["name"]="Goblin Degreaser",["vendors"]={260565}}
+data.Item[271653]={["name"]="Goblin Degreaser",["vendors"]={260565},["relatedQuests"]={95988}}
 data.Item[271654]={["name"]="Expired Poison",["vendors"]={260560}}
 data.Item[271655]={["name"]="Thendal Apprentice's Shirt"}
-data.Item[271657]={["name"]="Fresh Chum",["vendors"]={260487}}
+data.Item[271657]={["name"]="Fresh Chum",["vendors"]={260487},["relatedQuests"]={95988}}
 data.Item[271658]={["name"]="Thendal Apprentice's Pants"}
 data.Item[271659]={["name"]="Thendal Apprentice's Boots"}
 data.Item[271661]={["name"]="Thendal Novice's Boots"}
@@ -35662,9 +35745,9 @@ data.Item[271672]={["name"]="Thendal Warrior's Pants"}
 data.Item[271673]={["name"]="Grove Scoundrel's Boots"}
 data.Item[271674]={["name"]="Grove Scoundrel's Pants"}
 data.Item[271675]={["name"]="Grove Scoundrel's Shirt"}
-data.Item[271716]={["name"]="Explorer's League Dustcover"}
-data.Item[271718]={["name"]="Linken's Boots of Iron",["npcDrops"]={258905,260042,260243,263886,258924,260202,260468,264172,264177}}
-data.Item[271719]={["name"]="Furs of the Earthen Ring"}
+data.Item[271716]={["name"]="Explorer's League Dustcover",["questRewards"]={98824}}
+data.Item[271718]={["name"]="Linken's Boots of Iron",["npcDrops"]={258905,258924,260042,260202,260243,260468,263886,264172,264177}}
+data.Item[271719]={["name"]="Furs of the Earthen Ring",["questRewards"]={98823}}
 data.Item[271720]={["name"]="Crocolisk Skin Gaiter"}
 data.Item[271721]={["name"]="Krol'dok Ogre Key",["npcDrops"]={258968}}
 data.Item[271722]={["name"]="Shen'dorei Magister's Belt"}
@@ -35741,8 +35824,8 @@ data.Item[271810]={["name"]="Corpsefeeder's Shedding"}
 data.Item[271811]={["name"]="Clacking Carapace Spaulders"}
 data.Item[271812]={["name"]="Discarded Circlet"}
 data.Item[271822]={["name"]="Frothing Mug"}
-data.Item[271823]={["name"]="Wildflower"}
-data.Item[271828]={["name"]="Ghostmaw's Fang",["npcDrops"]={263380}}
+data.Item[271823]={["name"]="Wildflower",["relatedQuests"]={95975}}
+data.Item[271828]={["name"]="Ghostmaw's Fang",["npcDrops"]={263380},["relatedQuests"]={95991,95992}}
 data.Item[271870]={["name"]="Lump of Coal"}
 data.Item[271871]={["name"]="Gift of Galloping",["vendors"]={263384}}
 data.Item[271872]={["name"]="Broken Staff of Incinerator Gar'im",["npcDrops"]={214519},["relatedQuests"]={95999}}
@@ -35810,7 +35893,7 @@ data.Item[271965]={["name"]="Jewelcrafting Chisel"}
 data.Item[271972]={["name"]="Partially Digested Journal Page",["npcDrops"]={253214,253215,261786,262685,262696,262697}}
 data.Item[271992]={["name"]="Phantasmal Blade"}
 data.Item[271993]={["name"]="Monster Weapon"}
-data.Item[271994]={["name"]="Undermine Satchel"}
+data.Item[271994]={["name"]="Undermine Satchel",["questRewards"]={96076}}
 data.Item[272000]={["name"]="Golden Statue"}
 data.Item[272001]={["name"]="Gold Ring"}
 data.Item[272004]={["name"]="Marsh Gas Vial"}
@@ -35828,8 +35911,8 @@ data.Item[272023]={["name"]="Headmaster's Records",["npcDrops"]={1853}}
 data.Item[272024]={["name"]="Grain Shipment Records",["npcDrops"]={10440}}
 data.Item[272025]={["name"]="Dathrohan's Correspondance",["npcDrops"]={10812,10813,235843,235844,241493,244766}}
 data.Item[272026]={["name"]="Ysera's Tear",["npcDrops"]={5709,218571}}
-data.Item[272027]={["name"]="Mark of Xavius"}
-data.Item[272028]={["name"]="Freya's Sigil"}
+data.Item[272027]={["name"]="Mark of Xavius",["npcDrops"]={247234}}
+data.Item[272028]={["name"]="Freya's Sigil",["npcDrops"]={261809}}
 data.Item[272053]={["name"]="Darkspear Islands Field Ration",["vendors"]={263570}}
 data.Item[272054]={["name"]="Darkspear Islands Iron Ration",["vendors"]={263570}}
 data.Item[272055]={["name"]="Darkspear Islands Enriched Ration",["vendors"]={263570}}
@@ -35886,7 +35969,7 @@ data.Item[272105]={["name"]="Darkspear Pauldrons",["vendors"]={263570}}
 data.Item[272106]={["name"]="Darkspear Epaulets",["vendors"]={263570}}
 data.Item[272107]={["name"]="Darkspear Mantle",["vendors"]={263570}}
 data.Item[272108]={["name"]="Darkspear Spaulders",["vendors"]={263570}}
-data.Item[272124]={["name"]="Translated Tale of I'lalai"}
+data.Item[272124]={["name"]="Translated Tale of I'lalai",["questRewards"]={95799},["vendors"]={2277}}
 data.Item[272126]={["name"]="Makeshift Bandages"}
 data.Item[272127]={["name"]="Drinking Water Sample"}
 data.Item[272151]={["name"]="Damaged Undermine Supply Crate",["vendors"]={227853}}
@@ -35908,12 +35991,12 @@ data.Item[272170]={["name"]="Monster - Mace 2H, Skyborne (Gray)"}
 data.Item[272171]={["name"]="Monster - Mace 2H, Skyborne (Green)"}
 data.Item[272172]={["name"]="Monster - Mace 2H, Skyborne (White)"}
 data.Item[272179]={["name"]="Greatsword of Great Pasts"}
-data.Item[272180]={["name"]="Spectral Magister's Commission"}
+data.Item[272180]={["name"]="Spectral Magister's Commission",["questRewards"]={96060}}
 data.Item[272181]={["name"]="Phantasmal Shiv"}
 data.Item[272184]={["name"]="Amulet of Vengeance"}
 data.Item[272185]={["name"]="Amulet of Forgiveness"}
 data.Item[272186]={["name"]="Overgrown Cuffs"}
-data.Item[272187]={["name"]="Thornplated Cord"}
+data.Item[272187]={["name"]="Thornplated Cord",["questRewards"]={93404}}
 data.Item[272190]={["name"]="Gronok's Key",["npcDrops"]={263749}}
 data.Item[272313]={["name"]="Ancient Hilt"}
 data.Item[272314]={["name"]="Neutralizing Concoction"}
@@ -36291,7 +36374,7 @@ data.Item[272859]={["name"]="Premier Grand Marshal's Swiftblade"}
 data.Item[272925]={["name"]="Ketharas' Note"}
 data.Item[272932]={["name"]="Parcel of Supplies"}
 data.Item[272936]={["name"]="Deadwood Key",["npcDrops"]={259874}}
-data.Item[272941]={["name"]="Thick Logs",["vendors"]={1650,2381,2397,2664,3027,3085,3400,4223,4265,4553,5160,5483,8307,12033,14738,242498,248198,251905,252083,254695,256731,259962,267000,270780,272646}}
+data.Item[272941]={["name"]="Thick Logs",["vendors"]={1650,2381,2397,2664,3027,3085,3400,4223,4265,4553,5160,5483,8307,12033,14738,242498,248198,251905,252083,254695,256731,257006,259962,267000,270780,272646}}
 data.Item[272957]={["name"]="Theramore Shoulderguards"}
 data.Item[272958]={["name"]="Darkspear Shoulderguards",["vendors"]={263570}}
 data.Item[272973]={["name"]="Drop of Stolen Life",["npcDrops"]={249226,249228,249247,267125}}
@@ -36336,7 +36419,7 @@ data.Item[273046]={["name"]="Guardian's Dualblade",["npcDrops"]={246017}}
 data.Item[273047]={["name"]="Unstable Crystalline Shoulderpads",["npcDrops"]={246017}}
 data.Item[273048]={["name"]="Refractory Scaleguards",["npcDrops"]={246017}}
 data.Item[273049]={["name"]="Archmagister's Faceted Pendant",["npcDrops"]={246020}}
-data.Item[273050]={["name"]="Blackmaw Pouch",["npcDrops"]={247195,247198,247206,247207,247209,247231,247234,247235,247237,247248,247249,250023,250027,250034,255247,255347,255394,258152,258264,258329,258508,258516,258668,268834,268864,268865,269104,269111,269151,272307,277474}}
+data.Item[273050]={["name"]="Blackmaw Pouch",["npcDrops"]={247195,247198,247206,247209,247231,247235,247237,247248,247249,250023,255247,255347,258264,258329,269104,277474,247207,247234,247412,250027,250034,255394,258152,258508,258516,258668,268834,268864,268865,269111,269151,272307,280422,280423,280424,280425,280426,280427},["relatedQuests"]={96246,97327}}
 data.Item[273051]={["name"]="Violet Sorcerer's Mantle",["npcDrops"]={246020}}
 data.Item[273052]={["name"]="Ponderous Orb",["npcDrops"]={246020}}
 data.Item[273053]={["name"]="Tendonscraper Dagger",["npcDrops"]={247032}}
@@ -36402,7 +36485,7 @@ data.Item[273318]={["name"]="Pack of Journeyman Supplies"}
 data.Item[273319]={["name"]="Pack of Apprentice Supplies"}
 data.Item[273320]={["name"]="Pack of Expert Supplies"}
 data.Item[273321]={["name"]="Pack of Artisan Supplies"}
-data.Item[273322]={["name"]="Watcher's Eye",["npcDrops"]={249237}}
+data.Item[273322]={["name"]="Watcher's Eye",["npcDrops"]={249237},["relatedQuests"]={90865}}
 data.Item[273323]={["name"]="Slimy Pinecone"}
 data.Item[273324]={["name"]="Premier Mortarplate Girdle"}
 data.Item[273325]={["name"]="Premier Plate Girdle"}
@@ -36700,7 +36783,7 @@ data.Item[273632]={["name"]="Enchant Necklace - Healing Power"}
 data.Item[273633]={["name"]="Enchant Necklace - Agility"}
 data.Item[273634]={["name"]="Enchant Necklace - Deflection"}
 data.Item[273635]={["name"]="Enchant Chest - Absorption"}
-data.Item[273636]={["name"]="Chef's Knife",["vendors"]={1678,1684,2383,2626,3029,3178,3333,3497,3550,3572,4222,4574,5162,5494,5940,5942,7945,8508,10118,12031,12962,14740,242498,257008,260487,270545}}
+data.Item[273636]={["name"]="Chef's Knife",["vendors"]={1678,1684,2383,2626,3029,3178,3333,3497,3550,3572,4222,4574,5162,5494,5940,5942,7945,8508,10118,12031,12962,14740,242498,254695,257008,260487,270545}}
 data.Item[273637]={["name"]="Blade of Silverlaine",["npcDrops"]={3887}}
 data.Item[273642]={["name"]="Ring of the Fallen Soldier",["npcDrops"]={249228,267125}}
 data.Item[273643]={["name"]="Worgenbane Talisman",["npcDrops"]={4278}}
@@ -36709,7 +36792,7 @@ data.Item[273646]={["name"]="Half-Eaten Boots",["npcDrops"]={4274}}
 data.Item[273647]={["name"]="Worgpelt Leggings",["npcDrops"]={3927}}
 data.Item[273654]={["name"]="Crystal Thread Cloak"}
 data.Item[273658]={["name"]="Bloody Parchment",["npcDrops"]={264082},["startQuest"]=96294}
-data.Item[273659]={["name"]="Bloody Parchment"}
+data.Item[273659]={["name"]="Bloody Parchment",["relatedQuests"]={96294}}
 data.Item[273771]={["name"]="Sentinel's Sight"}
 data.Item[273772]={["name"]="Blackthorne Intelligence",["npcDrops"]={264508}}
 data.Item[273798]={["name"]="Ring of the Fallen Soldier"}
@@ -36727,7 +36810,7 @@ data.Item[273811]={["name"]="Repurposed Rack",["npcDrops"]={1717}}
 data.Item[273812]={["name"]="Airy Magister's Shirt",["vendors"]={271480}}
 data.Item[273813]={["name"]="Airy Peacekeeper's Shirt",["vendors"]={271480}}
 data.Item[273814]={["name"]="Airy Skyseer's Shirt",["vendors"]={271480}}
-data.Item[273815]={["name"]="Airy Windseeker's Shirt",["npcDrops"]={252664,252665,252762,252763,252764,252765,252767,256966,270201,253195,253511,253622}}
+data.Item[273815]={["name"]="Airy Windseeker's Shirt",["npcDrops"]={252664,252665,252762,252763,252764,252765,252767,253195,253511,253622,256966,270201}}
 data.Item[273816]={["name"]="Apprentice's Blouse"}
 data.Item[273817]={["name"]="Graverobber's Shovel",["npcDrops"]={1663}}
 data.Item[273819]={["name"]="Boneslicer",["npcDrops"]={1663}}
@@ -36736,10 +36819,10 @@ data.Item[273822]={["name"]="Vengeance"}
 data.Item[273824]={["name"]="Defias Jailbreakers",["npcDrops"]={1716}}
 data.Item[273825]={["name"]="Red Wool Cloak",["npcDrops"]={1716}}
 data.Item[273827]={["name"]="Debt Collector",["npcDrops"]={1716}}
-data.Item[273828]={["name"]="Recoiling Gnarlybark Staff",["npcDrops"]={264570,275174}}
+data.Item[273828]={["name"]="Recoiling Gnarlybark Staff",["npcDrops"]={264570,275174},["relatedQuests"]={92533}}
 data.Item[273829]={["name"]="Concealed Hand Crossbow",["npcDrops"]={1716}}
 data.Item[273830]={["name"]="Blackthorne Maul",["npcDrops"]={264570,275174}}
-data.Item[273832]={["name"]="Wicked Ritualist's Kris",["npcDrops"]={249551,275173}}
+data.Item[273832]={["name"]="Wicked Ritualist's Kris",["npcDrops"]={249551,275173},["relatedQuests"]={92533}}
 data.Item[273839]={["name"]="Spiked Shell Band",["npcDrops"]={4887}}
 data.Item[273840]={["name"]="Cursed Murloc Eye",["npcDrops"]={6243}}
 data.Item[273841]={["name"]="Twilight Maul",["npcDrops"]={12902}}
@@ -36903,7 +36986,7 @@ data.Item[274028]={["name"]="Blood Red Bandana",["npcDrops"]={255262,255271,2552
 data.Item[274029]={["name"]="Ornate Shackle Key",["npcDrops"]={256236}}
 data.Item[274030]={["name"]="Malleable Essence of Nature"}
 data.Item[274035]={["name"]="Staghide Drape"}
-data.Item[274041]={["name"]="Document Box",["relatedQuests"]={96376,96377}}
+data.Item[274041]={["name"]="Document Box",["questRewards"]={96337},["relatedQuests"]={96376,96377}}
 data.Item[274042]={["name"]="Skullduggery Belt",["npcDrops"]={7361}}
 data.Item[274043]={["name"]="Irradiated Shield",["npcDrops"]={7361}}
 data.Item[274044]={["name"]="Twisted Fire Totem",["npcDrops"]={2891,2893,2894,2701,2715,2716,2717,2718,2719,2720,2892,2906,2907,2944,2945,6733}}
@@ -37009,10 +37092,10 @@ data.Item[274256]={["name"]="Premier Lamellar Gauntlets"}
 data.Item[274257]={["name"]="Premier Lamellar Armsplints"}
 data.Item[274258]={["name"]="Premier Lamellar Sabatons"}
 data.Item[274259]={["name"]="Premier Lamellar Cinch"}
-data.Item[274265]={["name"]="Brush Cutter"}
+data.Item[274265]={["name"]="Brush Cutter",["questRewards"]={91923}}
 data.Item[274268]={["name"]="Dark Iron Map",["npcDrops"]={6123,6124},["startQuest"]=96391,["relatedQuests"]={96391}}
-data.Item[274270]={["name"]="Weed Whacker"}
-data.Item[274271]={["name"]="Deadhead Blade"}
+data.Item[274270]={["name"]="Weed Whacker",["questRewards"]={91923}}
+data.Item[274271]={["name"]="Deadhead Blade",["questRewards"]={91923}}
 data.Item[274273]={["name"]="Flask of Natural Accuracy"}
 data.Item[274274]={["name"]="Flask of Natural Aggression"}
 data.Item[274275]={["name"]="Flask of Natural Precision"}
@@ -37082,7 +37165,7 @@ data.Item[274483]={["name"]="The Walks of Shaman"}
 data.Item[274484]={["name"]="Axe of Inevitable Ruin",["npcDrops"]={7228}}
 data.Item[274485]={["name"]="Axe of Lingering Dread",["npcDrops"]={7023}}
 data.Item[274490]={["name"]="Centaur Hoofwarmers"}
-data.Item[274491]={["name"]="Pattern: Centaur Hoofwarmers",["vendors"]={253139}}
+data.Item[274491]={["name"]="Pattern: Centaur Hoofwarmers",["vendors"]={253139,253140}}
 data.Item[274501]={["name"]="Monster - Sword, Golden Long"}
 data.Item[274517]={["name"]="Unerring Purpose",["npcDrops"]={249247}}
 data.Item[274559]={["name"]="Level 23 Cloth Gear"}
@@ -37203,8 +37286,8 @@ data.Item[274917]={["name"]="Brittle Trap"}
 data.Item[274918]={["name"]="Warding Candle"}
 data.Item[274919]={["name"]="Neophyte's Wand"}
 data.Item[274920]={["name"]="Twilight Carver"}
-data.Item[274922]={["name"]="Riverglades Marsh Gas"}
-data.Item[274926]={["name"]="Matriarch Quiver"}
+data.Item[274922]={["name"]="Riverglades Marsh Gas",["questRewards"]={96063}}
+data.Item[274926]={["name"]="Matriarch Quiver",["questRewards"]={96109}}
 data.Item[274928]={["name"]="Curly's Chopper"}
 data.Item[274929]={["name"]="Hurley's Felling Axe"}
 data.Item[274930]={["name"]="Umber Galestrider",["vendors"]={265756}}
@@ -37231,13 +37314,13 @@ data.Item[274958]={["name"]="Especially Delicious Berries"}
 data.Item[274959]={["name"]="Farholde Horns",["questRewards"]={95064}}
 data.Item[274961]={["name"]="Brute Slayer Band"}
 data.Item[274962]={["name"]="Crocskin Waders",["questRewards"]={95991,95992}}
-data.Item[274963]={["name"]="Rot-Covered Harpoon"}
-data.Item[274964]={["name"]="Mote of Unstable Magic",["npcDrops"]={1788,1805,1841,1852,1853,5271,5401,5709,5710,5711,5719,5721,5722,5860,5861,5862,6583,6584,7040,7041,7042,7043,7044,7046,7136,7728,8419,8440,8889,8894,8905,8909,8910,8911,8912,8914,8929,8983,9016,9017,9018,9019,9024,9026,9033,9045,9098,9156,9196,9197,9198,9201,9217,9218,9219,9236,9237,9239,9240,9257,9261,9262,9263,9264,9266,9269,9437,9438,9439,9441,9442,9443,9449,9461,9476,9568,9596,9693,9717,9718,9736,9816,9817,9818,10083,10198,10202,10220,10263,10264,10268,10339,10363,10372,10376,10398,10399,10400,10419,10420,10422,10423,10425,10426,10429,10430,10432,10433,10435,10436,10437,10438,10439,10440,10464,10469,10470,10471,10472,10476,10477,10498,10499,10500,10502,10503,10504,10505,10506,10507,10508,10509,10516,10558,10584,10596,10738,10806,10808,10809,10811,10812,10899,10901,10997,11032,11043,11143,11261,11467,11487,11488,11489,11490,11492,11496,11497,11498,11501,11582,11622,12128,12201,12203,12225,12236,12237,12258,13280,13282,13596,13601,14324,14327,14354,203138,222525,247195,247198,247206,247207,247209,247231,247234,247235,247237,247248,247249,247972,250023,250027,250034,253201,255247,255394,258152,258508,258516,258668,261809,261811,261812,261813,261974,262081,262127,262297,268864,269104,269111,269151,272307,272561,277474,278644}}
-data.Item[274966]={["name"]="Silvermoon Shimmerwine",["npcDrops"]={6198,6199,8581,246920,246991,247006,247013,250448,252865,259620}}
+data.Item[274963]={["name"]="Rot-Covered Harpoon",["questRewards"]={95120}}
+data.Item[274964]={["name"]="Mote of Unstable Magic"}
+data.Item[274966]={["name"]="Silvermoon Shimmerwine",["npcDrops"]={6198,6199,8581,246920,246991,247006,247013,252865},["relatedQuests"]={96609}}
 data.Item[274968]={["name"]="Premier Senior Sergeant's Insignia"}
 data.Item[274969]={["name"]="Premier Master Sergeant's Insignia"}
 data.Item[274971]={["name"]="Briny Seafood Stew"}
-data.Item[274972]={["name"]="Recipe: Briny Seafood Stew"}
+data.Item[274972]={["name"]="Recipe: Briny Seafood Stew",["questRewards"]={95121},["vendors"]={259962}}
 data.Item[274974]={["name"]="Message in a Bottle",["vendors"]={15078}}
 data.Item[274975]={["name"]="Rog'mar Supply Crate"}
 data.Item[274976]={["name"]="Plain Ol' Paletusk"}
@@ -37271,14 +37354,14 @@ data.Item[275028]={["name"]="Twilight Mine Light"}
 data.Item[275036]={["name"]="Pauldron of Order",["questRewards"]={94926}}
 data.Item[275040]={["name"]="Head-Harvest Crossbow",["questRewards"]={93971}}
 data.Item[275041]={["name"]="Bloodied Sash",["questRewards"]={93971}}
-data.Item[275042]={["name"]="Farholde Keep Tabard"}
-data.Item[275043]={["name"]="Bloodmaster's Ring"}
+data.Item[275042]={["name"]="Farholde Keep Tabard",["questRewards"]={94891}}
+data.Item[275043]={["name"]="Bloodmaster's Ring",["questRewards"]={95063}}
 data.Item[275044]={["name"]="Bloodsport Band"}
 data.Item[275045]={["name"]="Ogre Horn Ring"}
 data.Item[275046]={["name"]="Twilight Overlord Drape"}
 data.Item[275049]={["name"]="Farholde Bastion"}
 data.Item[275050]={["name"]="Cloak of the Cult"}
-data.Item[275051]={["name"]="Twilight Barrier"}
+data.Item[275051]={["name"]="Twilight Barrier",["questRewards"]={94768}}
 data.Item[275052]={["name"]="Orc Bone Bow",["questRewards"]={95066}}
 data.Item[275067]={["name"]="Scroll of Imbue Chillknife"}
 data.Item[275069]={["name"]="Scroll of Rat Familiar"}
@@ -37373,7 +37456,7 @@ data.Item[275688]={["name"]="Power Recycler"}
 data.Item[275698]={["name"]="Yaely's Mending Tool"}
 data.Item[275700]={["name"]="Glaive Thrower Muffler"}
 data.Item[275701]={["name"]="Copper Plated Pipe"}
-data.Item[275706]={["name"]="Syndicate Uniform"}
+data.Item[275706]={["name"]="Syndicate Uniform",["relatedQuests"]={96786}}
 data.Item[275708]={["name"]="Ghansurok Hide Tunic"}
 data.Item[275709]={["name"]="Stolen Funds"}
 data.Item[275711]={["name"]="Chimaera Wing Cape"}
@@ -37388,7 +37471,7 @@ data.Item[275721]={["name"]="Rocketeer Leggings",["questRewards"]={93383}}
 data.Item[275722]={["name"]="Ukor's Lost Pack",["npcDrops"]={266851},["startQuest"]=96876,["relatedQuests"]={96876}}
 data.Item[275723]={["name"]="Halikor's Hoof",["npcDrops"]={266852},["startQuest"]=96877,["relatedQuests"]={96877}}
 data.Item[275724]={["name"]="Hexed Pendant",["npcDrops"]={3206,3207}}
-data.Item[275729]={["name"]="Rusty Propeller Blade"}
+data.Item[275729]={["name"]="Rusty Propeller Blade",["questRewards"]={93383}}
 data.Item[275730]={["name"]="Arcane Censer"}
 data.Item[275736]={["name"]="Horn of Ve'han"}
 data.Item[275737]={["name"]="Hermit's Pauldron"}
@@ -37445,7 +37528,7 @@ data.Item[275989]={["name"]="Tome of Dalaran"}
 data.Item[275991]={["name"]="Galvinquam's Drinking Gourd"}
 data.Item[275993]={["name"]="White Kodo"}
 data.Item[275994]={["name"]="Captain Nials' Correspondence"}
-data.Item[275996]={["name"]="The Founding of Dalaran"}
+data.Item[275996]={["name"]="The Founding of Dalaran",["relatedQuests"]={96987}}
 data.Item[275997]={["name"]="Cracked Sentry Core",["npcDrops"]={246664,246017}}
 data.Item[275998]={["name"]="Galvinquam's Belongings"}
 data.Item[276063]={["name"]="Black Skeletal Horse"}
@@ -37458,6 +37541,7 @@ data.Item[276069]={["name"]="Gravetoll Gavel",["npcDrops"]={10433}}
 data.Item[276070]={["name"]="Chol'aruk's Head",["npcDrops"]={267307},["relatedQuests"]={97003,97005}}
 data.Item[276071]={["name"]="The Black Helm",["npcDrops"]={10433}}
 data.Item[276072]={["name"]="Soulwoven Drape",["npcDrops"]={10432}}
+data.Item[276073]={["name"]="Band of the Damned",["npcDrops"]={10432}}
 data.Item[276087]={["name"]="Nail"}
 data.Item[276088]={["name"]="Metal Bracket"}
 data.Item[276099]={["name"]="Sawyer Family Ledger"}
@@ -37468,7 +37552,7 @@ data.Item[276105]={["name"]="Scoutmaster's Eyepatch"}
 data.Item[276145]={["name"]="Explosive Runeshard"}
 data.Item[276158]={["name"]="Crystallized Shard",["npcDrops"]={246600,246664,246888,246990,246992,246993,247001,247003}}
 data.Item[276160]={["name"]="Mana Fragment",["npcDrops"]={246600,246664,246888,246990,246992,246993,247001,247003}}
-data.Item[276188]={["name"]="Eluvi'ana"}
+data.Item[276188]={["name"]="Eluvi'ana",["questRewards"]={97029}}
 data.Item[276199]={["name"]="Haughty Fellow's Monocle",["vendors"]={255897}}
 data.Item[276200]={["name"]="Crawler's Clackers",["vendors"]={255897}}
 data.Item[276201]={["name"]="Misplaced Pantaloons",["vendors"]={255897}}
@@ -37529,6 +37613,7 @@ data.Item[276545]={["name"]="Pattern: Spiritcaller Boots",["vendors"]={264797}}
 data.Item[276561]={["name"]="Black Tome"}
 data.Item[276614]={["name"]="Zayus's Exorcism Censer"}
 data.Item[276631]={["name"]="Coldflame Saber"}
+data.Item[276632]={["name"]="Wit's Edge"}
 data.Item[276637]={["name"]="Currency Wallet"}
 data.Item[276685]={["name"]="Militia Bow",["questRewards"]={91777}}
 data.Item[276686]={["name"]="Junior's Hunting Bow",["questRewards"]={46}}
@@ -37572,14 +37657,14 @@ data.Item[276888]={["name"]="Quilboar Toothpick",["questRewards"]={97003,97005}}
 data.Item[276889]={["name"]="Thornwoven Shield",["questRewards"]={97003,97005}}
 data.Item[276890]={["name"]="Zarla's Journal",["npcDrops"]={255702}}
 data.Item[276891]={["name"]="Spidersilk Pouch",["questRewards"]={96260}}
-data.Item[276892]={["name"]="Spidersilk Sack"}
+data.Item[276892]={["name"]="Spidersilk Sack",["questRewards"]={96260}}
 data.Item[276893]={["name"]="Blackmaw Ritual Totem",["npcDrops"]={247209}}
 data.Item[276894]={["name"]="Ancient Gurubashi Idol",["npcDrops"]={260202}}
 data.Item[276895]={["name"]="Transformative Cocoon",["questRewards"]={96261}}
 data.Item[276896]={["name"]="Everlasting Silvermoon Shimmerwine"}
 data.Item[276897]={["name"]="A Lesson in Destruction"}
-data.Item[276898]={["name"]="Salve and Salvation"}
-data.Item[276899]={["name"]="Knucklebound Thimble"}
+data.Item[276898]={["name"]="Salve and Salvation",["questRewards"]={96800}}
+data.Item[276899]={["name"]="Knucklebound Thimble",["questRewards"]={96800}}
 data.Item[276900]={["name"]="Denric's Dog Tags"}
 data.Item[276901]={["name"]="Uncle's Heroism"}
 data.Item[276902]={["name"]="Youngster's First Bow"}
@@ -37715,30 +37800,30 @@ data.Item[277052]={["name"]="Azure Windraveled Cover"}
 data.Item[277053]={["name"]="Azure Windraveled Drapes"}
 data.Item[277054]={["name"]="Azure Stormsewn Cowl"}
 data.Item[277055]={["name"]="Azure Stormsewn Epaulets"}
-data.Item[277056]={["name"]="Al'Aketh Chainmail",["npcDrops"]={253195,253511,253622,270201},["vendors"]={272045}}
-data.Item[277057]={["name"]="Al'Aketh Wristguards",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277058]={["name"]="Al'Aketh Gauntlets",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277059]={["name"]="Al'Aketh Chain",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277060]={["name"]="Al'Aketh Legguards",["npcDrops"]={252765,253195,253511,253622},["vendors"]={272045}}
-data.Item[277061]={["name"]="Al'Aketh Greaves",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277062]={["name"]="Al'Aketh Harness",["npcDrops"]={252664,252762,253195,253511,253622,270201},["vendors"]={272045}}
-data.Item[277063]={["name"]="Al'Aketh Bracers",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277064]={["name"]="Al'Aketh Gloves",["npcDrops"]={252762,253195,253511},["vendors"]={272045}}
-data.Item[277065]={["name"]="Al'Aketh Belt",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277066]={["name"]="Al'Aketh Trousers",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277067]={["name"]="Al'Aketh Boots",["npcDrops"]={253195,253511},["vendors"]={272045}}
-data.Item[277068]={["name"]="Al'Aketh Jerkin",["npcDrops"]={252765,253195,253511,253622},["vendors"]={272045}}
-data.Item[277069]={["name"]="Al'Aketh Armguards",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
+data.Item[277056]={["name"]="Al'Aketh Chainmail",["npcDrops"]={253195,253511,253622,270201}}
+data.Item[277057]={["name"]="Al'Aketh Wristguards",["npcDrops"]={252762,253195,252664,253511,253622}}
+data.Item[277058]={["name"]="Al'Aketh Gauntlets",["npcDrops"]={253195,253511,253622}}
+data.Item[277059]={["name"]="Al'Aketh Chain",["npcDrops"]={253195,253511,253622,270201}}
+data.Item[277060]={["name"]="Al'Aketh Legguards",["npcDrops"]={253195,253511,252765,253622}}
+data.Item[277061]={["name"]="Al'Aketh Greaves",["npcDrops"]={253195,253622,253511}}
+data.Item[277062]={["name"]="Al'Aketh Harness",["npcDrops"]={253195,253511,252664,252762,253622,270201}}
+data.Item[277063]={["name"]="Al'Aketh Bracers",["npcDrops"]={252664,253511,253195,253622},["vendors"]={272045}}
+data.Item[277064]={["name"]="Al'Aketh Gloves",["npcDrops"]={253195,253511,252762,253622}}
+data.Item[277065]={["name"]="Al'Aketh Belt",["npcDrops"]={253511,253622,253195}}
+data.Item[277066]={["name"]="Al'Aketh Trousers",["npcDrops"]={253195,253511,253622}}
+data.Item[277067]={["name"]="Al'Aketh Boots",["npcDrops"]={253195,253511,253622}}
+data.Item[277068]={["name"]="Al'Aketh Jerkin",["npcDrops"]={252765,253195,253511,253622}}
+data.Item[277069]={["name"]="Al'Aketh Armguards",["npcDrops"]={253195,253511,253622}}
 data.Item[277070]={["name"]="Al'Aketh Mitts",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277071]={["name"]="Al'Aketh Strap",["npcDrops"]={252762,253195,253511,253622},["vendors"]={272045}}
-data.Item[277072]={["name"]="Al'Aketh Pants",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277073]={["name"]="Al'Aketh Footwraps",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277074]={["name"]="Al'Aketh Vestments",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277075]={["name"]="Al'Aketh Cuffs",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277076]={["name"]="Al'Aketh Handwraps",["npcDrops"]={253195,253511},["vendors"]={272045}}
-data.Item[277077]={["name"]="Al'Aketh Cord",["npcDrops"]={253511,253622},["vendors"]={272045}}
-data.Item[277078]={["name"]="Al'Aketh Leggings",["npcDrops"]={253195,253511,253622},["vendors"]={272045}}
-data.Item[277079]={["name"]="Al'Aketh Shoes",["npcDrops"]={252664,253195,253511,253622,270201},["vendors"]={272045}}
+data.Item[277071]={["name"]="Al'Aketh Strap",["npcDrops"]={253195,253511,253622,252762}}
+data.Item[277072]={["name"]="Al'Aketh Pants",["npcDrops"]={252762,253195,253511,252767,253622}}
+data.Item[277073]={["name"]="Al'Aketh Footwraps",["npcDrops"]={253195,253511,253622}}
+data.Item[277074]={["name"]="Al'Aketh Vestments",["npcDrops"]={252664,253195,253511,253622}}
+data.Item[277075]={["name"]="Al'Aketh Cuffs",["npcDrops"]={253195,253511,253622}}
+data.Item[277076]={["name"]="Al'Aketh Handwraps",["npcDrops"]={253195,253511,253622}}
+data.Item[277077]={["name"]="Al'Aketh Cord",["npcDrops"]={253195,253511,253622}}
+data.Item[277078]={["name"]="Al'Aketh Leggings",["npcDrops"]={253195,253511,253622}}
+data.Item[277079]={["name"]="Al'Aketh Shoes",["npcDrops"]={253511,253622,252664,253195,270201}}
 data.Item[277080]={["name"]="Zephrali Chainmail",["vendors"]={271478}}
 data.Item[277081]={["name"]="Zephrali Wristguards",["vendors"]={271478}}
 data.Item[277082]={["name"]="Zephrali Gauntlets",["vendors"]={271478}}
@@ -37782,7 +37867,7 @@ data.Item[277129]={["name"]="Fragment of the Firelands",["npcDrops"]={9938}}
 data.Item[277132]={["name"]="Harvester Override Signalcaster",["questRewards"]={92911}}
 data.Item[277135]={["name"]="Forgotten Loa Idol",["relatedQuests"]={97225}}
 data.Item[277136]={["name"]="Brooch of the Wardens"}
-data.Item[277140]={["name"]="An'she's Radiance"}
+data.Item[277140]={["name"]="An'she's Radiance",["relatedQuests"]={96776}}
 data.Item[277153]={["name"]="Intricate Filigree"}
 data.Item[277154]={["name"]="Corrupted Gemstone"}
 data.Item[277158]={["name"]="Wrapped Reading Material",["relatedQuests"]={97234}}
@@ -37829,7 +37914,7 @@ data.Item[277228]={["name"]="Snakescale Pauldrons"}
 data.Item[277229]={["name"]="Enduring Chain Vest"}
 data.Item[277230]={["name"]="Grayscale Bracers"}
 data.Item[277231]={["name"]="Conductive Gauntlets"}
-data.Item[277232]={["name"]="Jailer's Discarded Chain"}
+data.Item[277232]={["name"]="Jailer's Discarded Chain",["questRewards"]={97048}}
 data.Item[277233]={["name"]="Clinking Mail Legguards"}
 data.Item[277234]={["name"]="Alacritous Treads",["questRewards"]={95999}}
 data.Item[277235]={["name"]="Soldier's Visor"}
@@ -37902,7 +37987,7 @@ data.Item[277534]={["name"]="Arena Spoils"}
 data.Item[277555]={["name"]="Monster - Shield, Skyborne (Gray)"}
 data.Item[277556]={["name"]="Razza's Heart",["npcDrops"]={11497}}
 data.Item[277557]={["name"]="Skarr's Broken Gauntlet",["npcDrops"]={11498}}
-data.Item[277558]={["name"]="Mushgog's Crown of Thorns"}
+data.Item[277558]={["name"]="Mushgog's Crown of Thorns",["npcDrops"]={11447}}
 data.Item[277559]={["name"]="Shen'dralar Relic"}
 data.Item[277566]={["name"]="Yelmak's Potion",["relatedQuests"]={97275}}
 data.Item[277648]={["name"]="Stormwind Library Card"}
@@ -37915,10 +38000,10 @@ data.Item[277672]={["name"]="Rough Copper Chain Boots"}
 data.Item[277673]={["name"]="Plans: Rough Copper Chain Boots",["questRewards"]={95217,96874}}
 data.Item[277714]={["name"]="Spectral Bear Cub"}
 data.Item[277715]={["name"]="Light Leather Reagent Bag"}
-data.Item[277716]={["name"]="Pattern: Light Leather Reagent Bag",["questRewards"]={96875},["vendors"]={4225}}
+data.Item[277716]={["name"]="Pattern: Light Leather Reagent Bag",["questRewards"]={96875},["vendors"]={3168,4225}}
 data.Item[277717]={["name"]="Spectral Bear Tabard"}
 data.Item[277718]={["name"]="Reins of the Spectral Bear"}
-data.Item[277844]={["name"]="Mirage Mirror"}
+data.Item[277844]={["name"]="Mirage Mirror",["questRewards"]={97821}}
 data.Item[277845]={["name"]="A Reasonably Large Bag"}
 data.Item[277910]={["name"]="Mysticbloom Seed"}
 data.Item[277915]={["name"]="Stonetalon Supply Satchel",["relatedQuests"]={86574}}
@@ -37983,7 +38068,7 @@ data.Item[278265]={["name"]="Nutritious Slime Sludge",["vendors"]={4612},["relat
 data.Item[278398]={["name"]="Excavation Tools",["relatedQuests"]={86613}}
 data.Item[278402]={["name"]="Unstudied Artifact",["npcDrops"]={2739,2740,2893,2894}}
 data.Item[278403]={["name"]="Explorers' League Mining Helmet"}
-data.Item[278404]={["name"]="Pristine Mattock"}
+data.Item[278404]={["name"]="Pristine Mattock",["relatedQuests"]={97617}}
 data.Item[278423]={["name"]="Monster - Mining Pick"}
 data.Item[278462]={["name"]="Packaged Tonics"}
 data.Item[278468]={["name"]="Premier Grand Marshal's Barricade"}
@@ -37992,12 +38077,12 @@ data.Item[278515]={["name"]="Mus'hale's Stolen Supplies",["npcDrops"]={2701,2715
 data.Item[278543]={["name"]="Pouch of Tomb Dust"}
 data.Item[278567]={["name"]="Stromgarde Hood",["questRewards"]={92867}}
 data.Item[278569]={["name"]="Yesterday's Leftovers"}
-data.Item[278570]={["name"]="Mardenholde Armbands"}
-data.Item[278744]={["name"]="Mirage Mirror",["npcDrops"]={269756}}
+data.Item[278570]={["name"]="Mardenholde Armbands",["npcDrops"]={1838}}
+data.Item[278744]={["name"]="Mirage Mirror",["npcDrops"]={269756},["startQuest"]=97821}
 data.Item[278796]={["name"]="Condensed Elemental Fragment"}
 data.Item[278797]={["name"]="Crystallized Elemental Shard"}
 data.Item[278836]={["name"]="Head of Rend Blackhand"}
-data.Item[278868]={["name"]="Tremayne Family Blacksmithing Techniques"}
+data.Item[278868]={["name"]="Tremayne Family Blacksmithing Techniques",["relatedQuests"]={97884}}
 data.Item[279020]={["name"]="Unstable Potion"}
 data.Item[279023]={["name"]="Inert Potion"}
 data.Item[279024]={["name"]="Corrupted Chestguard of the Warden"}
@@ -38022,7 +38107,7 @@ data.Item[279045]={["name"]="Thundris' Letter",["relatedQuests"]={97914}}
 data.Item[279046]={["name"]="Cracked Crab Pincer",["npcDrops"]={258818}}
 data.Item[279048]={["name"]="Alexston's Reply",["relatedQuests"]={97926}}
 data.Item[279082]={["name"]="Gnarlpine Totem",["relatedQuests"]={97977}}
-data.Item[279171]={["name"]="Diplomatic Satchel"}
+data.Item[279171]={["name"]="Diplomatic Satchel",["relatedQuests"]={86615}}
 data.Item[279173]={["name"]="Veteran Adventurer's Chestpiece"}
 data.Item[279174]={["name"]="Veteran Adventurer's Belt"}
 data.Item[279175]={["name"]="Veteran Adventurer's Legguards"}
@@ -38116,7 +38201,7 @@ data.Item[279394]={["name"]="Darthalia's Orders",["relatedQuests"]={98094}}
 data.Item[279395]={["name"]="Apothecary Vials"}
 data.Item[279415]={["name"]="Ash of Asharell",["npcDrops"]={270451}}
 data.Item[279448]={["name"]="Bloodsplattered Bandana",["questRewards"]={96334}}
-data.Item[279450]={["name"]="Fractured Insignia"}
+data.Item[279450]={["name"]="Fractured Insignia",["questRewards"]={96376,96377}}
 data.Item[279464]={["name"]="Monster Shoulder (DNT)"}
 data.Item[279465]={["name"]="Monster Chest (DNT)"}
 data.Item[279466]={["name"]="Monster Waist (DNT)"}
@@ -38192,8 +38277,8 @@ data.Item[279886]={["name"]="Sacrificial Sword",["questRewards"]={96078}}
 data.Item[279887]={["name"]="I'lalai Flayer",["questRewards"]={96078}}
 data.Item[279888]={["name"]="Tidesoaked Leggings",["questRewards"]={95776}}
 data.Item[279889]={["name"]="Naga Priestess's Mantle",["questRewards"]={95776}}
-data.Item[279891]={["name"]="Guidance of Ursoc"}
-data.Item[279892]={["name"]="Wisdom of Ursol"}
+data.Item[279891]={["name"]="Guidance of Ursoc",["questRewards"]={92066}}
+data.Item[279892]={["name"]="Wisdom of Ursol",["questRewards"]={92066}}
 data.Item[279893]={["name"]="Nama's Cherished Necklace"}
 data.Item[279894]={["name"]="Calibrated Blunderbuss",["questRewards"]={96393}}
 data.Item[279895]={["name"]="Ironforge Greathammer",["questRewards"]={96393}}
@@ -38315,13 +38400,14 @@ data.Item[280078]={["name"]="Apprentice's Protective Treads",["npcDrops"]={26911
 data.Item[280079]={["name"]="Lunarlight Robe",["npcDrops"]={269104}}
 data.Item[280080]={["name"]="Claymore of Two Moons",["npcDrops"]={269104}}
 data.Item[280081]={["name"]="Sad-Sack Sandals",["npcDrops"]={247412}}
+data.Item[280082]={["name"]="Staff of Sorrow",["npcDrops"]={247412}}
 data.Item[280083]={["name"]="Truesight Rifle",["npcDrops"]={269151}}
 data.Item[280084]={["name"]="Furbolg Rib Protector",["npcDrops"]={269151}}
 data.Item[280085]={["name"]="Tunnelweb Pincer",["npcDrops"]={250034}}
 data.Item[280086]={["name"]="Octofinger Gauntlets",["npcDrops"]={250034}}
 data.Item[280087]={["name"]="Soft Nightsaber Pelt",["npcDrops"]={2042},["relatedQuests"]={87288}}
 data.Item[280088]={["name"]="Soft Saber Sack",["questRewards"]={87288}}
-data.Item[280092]={["name"]="Wyrmtail"}
+data.Item[280092]={["name"]="Wyrmtail",["relatedQuests"]={98231}}
 data.Item[280095]={["name"]="Cryptwalker Bracers",["questRewards"]={96394}}
 data.Item[280096]={["name"]="Tomb Robber's Gloves",["questRewards"]={96403}}
 data.Item[280099]={["name"]="Crimson Crate",["relatedQuests"]={98240}}
@@ -38350,7 +38436,7 @@ data.Item[280326]={["name"]="Schematic: Bent Goggles",["vendors"]={248200,256733
 data.Item[280327]={["name"]="Schematic: Stuckbutton Goggles",["vendors"]={248200,256733}}
 data.Item[280328]={["name"]="Schematic: Dented Goggles",["vendors"]={248200,256733}}
 data.Item[280330]={["name"]="Carnage's Head",["npcDrops"]={271336}}
-data.Item[280331]={["name"]="Malignant Rotclaw Flesh",["npcDrops"]={271334}}
+data.Item[280331]={["name"]="Malignant Rotclaw Flesh",["npcDrops"]={271334},["relatedQuests"]={98283}}
 data.Item[280347]={["name"]="Shadowgale Squirrel",["vendors"]={254151}}
 data.Item[280363]={["name"]="Nightclaw Mantle",["vendors"]={254151}}
 data.Item[280369]={["name"]="Dragonmaw Armaments",["relatedQuests"]={98293}}
@@ -38380,7 +38466,7 @@ data.Item[280452]={["name"]="Manaflare Boots"}
 data.Item[280453]={["name"]="Manaflare Pants"}
 data.Item[280454]={["name"]="Manaflare Mantle"}
 data.Item[280455]={["name"]="Manaflare Crown"}
-data.Item[280456]={["name"]="Weevil K. Neevil"}
+data.Item[280456]={["name"]="Weevil K. Neevil",["questRewards"]={93176}}
 data.Item[280459]={["name"]="Crystal Infused Scale",["npcDrops"]={6505,6506,6507,6508,9162,9163,9164,9165,9166,9167,279811}}
 data.Item[280502]={["name"]="Relic of the Fang",["relatedQuests"]={98342,98396,98404}}
 data.Item[280504]={["name"]="Mudsoaked Scrap"}
@@ -38506,10 +38592,10 @@ data.Item[280974]={["name"]="Grovekeeper Chestguard"}
 data.Item[280976]={["name"]="Grovekeeper Pauldrons"}
 data.Item[280977]={["name"]="Grovekeeper Cover"}
 data.Item[281014]={["name"]="Vine-Wrapped Scroll"}
-data.Item[281015]={["name"]="Scroll: DOST OREM",["npcDrops"]={1783,1784,1785,1787,1791,1793,1795,1796,1809,1816,1817,1822,1826,1831,1835,2648,2681,4474,4475,4493,5273,5277,5280,5708,5711,5712,5713,5721,5722,5988,5991,5993,6004,6005,6006,6010,6195,6196,6198,6199,6200,6201,6202,6348,6351,6379,6508,6510,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6557,6559,7025,7026,7027,7033,7034,7035,7037,7039,7040,7041,7047,7048,7092,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7126,7132,7138,7139,7156,7157,7158,7438,7439,7440,7441,7442,7445,7447,7448,7450,7451,7453,7454,7455,7456,7457,7458,7459,7885,7995,8440,8526,8528,8541,8556,8561,8562,8565,8578,8581,8596,8597,8598,8600,8601,8602,8603,8761,8891,8892,8893,8894,8895,8896,8897,8898,8899,8900,8902,8903,8904,8905,8906,8910,8911,8913,8915,8920,8922,8925,8957,8961,8977,9017,9024,9026,9097,9163,9164,9166,9167,9199,9257,9259,9263,9266,9267,9269,9416,9517,9684,9817,9862,9878,9879,9956,10040,10177,10366,10375,10382,10390,10391,10399,10400,10405,10408,10409,10411,10416,10418,10421,10422,10424,10426,10464,10471,10477,10485,10487,10489,10491,10495,10498,10605,10648,10678,10717,10742,10916,11291,11452,11459,11469,11470,11473,11477,11480,11738,11739,11746,11873,11887,12248,13021,13022,14327,228609,236874,236876,239939,239942,243509,246920,247013,247235,247237,248395,249053,249221,249222,249228,249229,249230,249237,249247,249474,249490,249491,249493,250023,250027,253215,255247,255347,256809,258152,258516,261786,261914,277474,278644}}
-data.Item[281016]={["name"]="Scroll: FORGOT HOOF THUD",["npcDrops"]={1784,1785,1787,1789,1791,1793,1794,1795,1796,1812,1815,1816,1817,1821,1831,1833,2648,2681,2707,4474,4475,4494,5271,5277,5280,5709,5710,5711,5714,5716,5719,5721,5722,5988,5993,6004,6005,6006,6010,6195,6196,6198,6199,6200,6201,6202,6378,6499,6503,6508,6510,6512,6513,6514,6516,6517,6518,6519,6520,6521,6527,6551,6552,6553,6555,6557,6559,7025,7027,7029,7032,7033,7034,7035,7039,7040,7041,7047,7055,7092,7093,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7125,7132,7139,7149,7156,7157,7158,7431,7438,7439,7440,7441,7442,7443,7447,7448,7449,7451,7452,7453,7454,7455,7456,7457,7458,7459,7669,7886,7995,8520,8528,8531,8534,8535,8561,8581,8596,8597,8598,8600,8601,8602,8603,8605,8675,8761,8764,8766,8891,8892,8893,8894,8896,8897,8898,8899,8902,8903,8904,8905,8906,8907,8908,8910,8911,8913,8914,8915,8920,8957,8961,9016,9017,9096,9097,9163,9164,9166,9167,9196,9200,9240,9241,9257,9262,9268,9269,9416,9443,9454,9462,9464,9477,9545,9547,9583,9622,9684,9691,9693,9696,9701,9717,9817,9818,9862,9879,9956,10040,10083,10221,10318,10375,10381,10382,10390,10391,10399,10400,10405,10407,10412,10414,10418,10419,10421,10422,10425,10426,10442,10463,10469,10472,10480,10495,10498,10507,10596,10648,10717,10807,11291,11441,11443,11462,11472,11480,11483,11484,11551,11735,11737,11738,11739,11740,11746,11883,12178,12250,13021,13022,13036,13160,13196,14354,14399,14564,236874,239942,239966,243509,244525,246920,247013,247237,247248,247470,248041,248395,249053,249220,249221,249223,249228,249229,249230,249237,249247,249490,249491,250023,250027,253215,255247,255347,256809,258152,258516,262696,272307,272318,277474,278644}}
-data.Item[281017]={["name"]="Scroll: KEEP CLEF FOCI",["npcDrops"]={1783,1784,1785,1787,1789,1791,1793,1794,1795,1817,1821,1824,1833,1834,1835,1883,2648,2681,2707,4472,4474,4493,5271,5277,5280,5712,5715,5988,5991,6004,6005,6006,6009,6137,6148,6195,6196,6198,6199,6200,6201,6202,6371,6378,6498,6499,6508,6510,6512,6513,6514,6516,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6559,7025,7026,7028,7032,7034,7035,7036,7037,7038,7039,7041,7047,7092,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7120,7125,7126,7132,7139,7156,7157,7158,7438,7439,7440,7441,7442,7443,7445,7448,7449,7450,7451,7452,7453,7454,7456,7457,7458,7460,7523,7886,8419,8527,8528,8530,8538,8551,8581,8596,8597,8600,8601,8603,8605,8675,8761,8891,8892,8893,8894,8895,8896,8897,8898,8899,8902,8904,8905,8906,8907,8908,8910,8911,8912,8913,8914,8915,8920,8957,8961,9032,9096,9097,9163,9164,9166,9167,9201,9259,9261,9262,9266,9267,9268,9319,9416,9454,9464,9554,9681,9684,9691,9692,9817,9819,9862,9878,9879,9956,10040,10319,10375,10381,10382,10390,10391,10405,10407,10413,10416,10418,10419,10421,10436,10437,10447,10464,10470,10480,10487,10489,10502,10558,10605,10648,10717,10806,11043,11290,11441,11464,11470,11473,11477,11487,11551,11736,11738,11739,11740,11741,11744,11746,11887,12179,12201,13021,13022,13136,13160,13276,236573,236867,236876,239942,239966,243509,244525,246991,247248,247470,248041,248395,249053,249220,249221,249222,249228,249229,249230,249237,249247,249493,250023,250027,253214,255247,255347,256809,258264,258508,260148,261774,261786,262164,262689,277474}}
-data.Item[281018]={["name"]="Scroll: RARE SERVICHI RADAR",["npcDrops"]={1783,1784,1785,1787,1789,1793,1794,1795,1796,1804,1815,1816,1817,1821,1822,1824,1826,1831,2648,2681,4472,4474,4475,4494,5271,5273,5277,5280,5709,5717,5719,5721,5722,5981,5988,5993,6004,6005,6146,6148,6195,6196,6198,6199,6200,6201,6350,6378,6380,6498,6508,6510,6512,6513,6514,6516,6518,6519,6520,6521,6527,6551,6552,6553,6554,6555,6557,6559,7025,7026,7027,7029,7032,7034,7035,7036,7038,7039,7040,7041,7044,7047,7048,7055,7092,7098,7100,7101,7106,7107,7108,7109,7110,7111,7112,7113,7114,7115,7118,7120,7126,7132,7138,7139,7149,7156,7157,7158,7434,7438,7440,7441,7442,7443,7444,7447,7448,7449,7450,7451,7452,7453,7456,7457,7458,7459,7460,7523,7669,7885,8524,8531,8534,8541,8555,8562,8563,8581,8600,8601,8602,8603,8675,8761,8766,8891,8892,8894,8896,8897,8900,8904,8905,8906,8910,8911,8912,8913,8914,8915,8920,8957,8961,9017,9024,9025,9097,9098,9163,9164,9166,9167,9198,9200,9201,9240,9258,9259,9262,9266,9267,9269,9443,9445,9462,9464,9477,9518,9541,9622,9690,9691,9696,9862,9878,9879,9956,10220,10268,10316,10319,10366,10375,10381,10382,10390,10391,10405,10414,10416,10418,10419,10420,10437,10464,10471,10480,10486,10495,10499,10678,10717,10738,10802,10916,11290,11441,11456,11457,11465,11467,11472,11473,11475,11483,11489,11735,11738,11739,11744,11880,13022,13036,13136,13196,13197,13276,14342,14523,14564,236876,239966,243509,244525,246920,246991,247006,247237,247248,247972,248041,248395,249053,249220,249221,249222,249223,249228,249230,249237,249247,249474,249490,249491,249493,249974,250023,250027,255247,255394,256809,258329,258508,258668,272318,278644}}
+data.Item[281015]={["name"]="Scroll: DOST OREM"}
+data.Item[281016]={["name"]="Scroll: FORGOT HOOF THUD"}
+data.Item[281017]={["name"]="Scroll: KEEP CLEF FOCI"}
+data.Item[281018]={["name"]="Scroll: RARE SERVICHI RADAR",["npcDrops"]={1783,1785,1789,1791,1816,1817,1821,1822,1833,1849,2648,4494,5271,5277,5709,5715,5721,5988,5993,6004,6195,6198,6199,6200,6202,6347,6510,6512,6513,6516,6518,6519,6520,6521,6527,6553,6557,7025,7026,7027,7029,7034,7039,7047,7100,7101,7106,7110,7112,7115,7132,7157,7158,7431,7434,7439,7442,7443,7447,7448,7450,7451,7453,7458,7460,7670,8408,8524,8557,8578,8596,8597,8600,8601,8603,8761,8766,8893,8896,8897,8900,8904,8906,8907,8908,8910,8911,8913,8915,8920,8927,8957,8961,9017,9042,9045,9097,9098,9156,9163,9164,9166,9167,9239,9241,9267,9477,9537,9554,9680,9692,9693,9716,9879,10366,10375,10381,10390,10394,10464,10470,10489,10717,10816,11441,11476,11477,11480,11516,11582,11611,11736,11741,11881,12179,13021,13022,13036,13136,13197,236876,243509,244525,248041,248395,249053,249222,249223,249229,249230,249247,249493,255247,255394,256809,258329,261934}}
 data.Item[281019]={["name"]="Monster - Sword1H, Skyborne Back Sheathe (Blue)"}
 data.Item[281020]={["name"]="Monster - Shield, Skyborne (White)"}
 data.Item[281023]={["name"]="Mature Fel Moss",["npcDrops"]={272116},["relatedQuests"]={98403}}
@@ -38527,7 +38613,7 @@ data.Item[281043]={["name"]="Sinew Thread",["vendors"]={3005}}
 data.Item[281044]={["name"]="Ceremonial Flint and Tinder",["vendors"]={3027}}
 data.Item[281046]={["name"]="Raven Hill Tome",["relatedQuests"]={96139}}
 data.Item[281048]={["name"]="Clearcutter Key",["npcDrops"]={272173},["relatedQuests"]={98427}}
-data.Item[281052]={["name"]="Ombassa's Hide",["npcDrops"]={263315}}
+data.Item[281052]={["name"]="Ombassa's Hide",["npcDrops"]={263315},["relatedQuests"]={95986,96105}}
 data.Item[281059]={["name"]="Loose Clearcutter Blade",["questRewards"]={98427}}
 data.Item[281060]={["name"]="Replica Ironforge Air Rifle"}
 data.Item[281139]={["name"]="Thunderhorn's Report"}
@@ -38542,7 +38628,7 @@ data.Item[281167]={["name"]="Zergling Leash"}
 data.Item[281168]={["name"]="Diablo Stone"}
 data.Item[281228]={["name"]="Filled Freshwater Phial"}
 data.Item[281229]={["name"]="Empty Phial"}
-data.Item[281234]={["name"]="Potion of Winterspring Shrouding"}
+data.Item[281234]={["name"]="Potion of Winterspring Shrouding",["questRewards"]={98462}}
 data.Item[281240]={["name"]="Tom's Gift",["relatedQuests"]={98459}}
 data.Item[281241]={["name"]="Chillwind Chimaera Fur",["npcDrops"]={7447,7448,7449}}
 data.Item[281242]={["name"]="Winterspring Owl Feather",["npcDrops"]={7455,7456}}
@@ -38610,7 +38696,7 @@ data.Item[281309]={["name"]="Razormaw Shorts"}
 data.Item[281310]={["name"]="Carnage Trousers"}
 data.Item[281312]={["name"]="Fallen Dragon's Scepter",["questRewards"]={98297}}
 data.Item[281313]={["name"]="Trusty Sword",["questRewards"]={98297}}
-data.Item[281314]={["name"]="Subdued Dragon's Fang"}
+data.Item[281314]={["name"]="Subdued Dragon's Fang",["questRewards"]={98297}}
 data.Item[281315]={["name"]="Foulfur Gloves",["questRewards"]={98298}}
 data.Item[281316]={["name"]="Glimmerchain Trousers"}
 data.Item[281317]={["name"]="Redstone Boots"}
@@ -38641,6 +38727,7 @@ data.Item[281586]={["name"]="Elderwild Construction Hammer"}
 data.Item[281587]={["name"]="Greatflank Flayer"}
 data.Item[281588]={["name"]="Nature's Cull"}
 data.Item[281598]={["name"]="Rusthowl's Worn Collar",["npcDrops"]={263935}}
+data.Item[281599]={["name"]="Ragged Colors"}
 data.Item[281600]={["name"]="Wail of Death",["npcDrops"]={249226}}
 data.Item[281628]={["name"]="Blade of Bandarion"}
 data.Item[281629]={["name"]="Patrol Orders"}
@@ -38724,7 +38811,7 @@ data.Item[282006]={["name"]="Crumbling Hearthstone"}
 data.Item[282007]={["name"]="Emerald Watcher's Dreamstaff",["npcDrops"]={1063}}
 data.Item[282008]={["name"]="Wyrmak's Cuirass",["npcDrops"]={14445}}
 data.Item[282009]={["name"]="Ravaged Leather Leggings",["npcDrops"]={8300}}
-data.Item[282010]={["name"]="Tusk of Grunter"}
+data.Item[282010]={["name"]="Tusk of Grunter",["npcDrops"]={8303}}
 data.Item[282011]={["name"]="Restored Healing Potion"}
 data.Item[282012]={["name"]="Corsepickers",["npcDrops"]={8299}}
 data.Item[282013]={["name"]="Restored Mana Potion"}
@@ -38738,8 +38825,9 @@ data.Item[282020]={["name"]="Stonegaze Wand",["npcDrops"]={8302}}
 data.Item[282021]={["name"]="Dreadscorn's Spaulders",["npcDrops"]={8304}}
 data.Item[282023]={["name"]="Clack's Claw"}
 data.Item[282026]={["name"]="Unyielding Battle Signet",["npcDrops"]={8297}}
+data.Item[282027]={["name"]="Scales of the Devourer"}
 data.Item[282028]={["name"]="Broken Frond of Celastrus",["npcDrops"]={249051}}
-data.Item[282029]={["name"]="Reaver's Repeater"}
+data.Item[282029]={["name"]="Reaver's Repeater",["npcDrops"]={8981}}
 data.Item[282046]={["name"]="Gnome Skull",["npcDrops"]={3581}}
 data.Item[282047]={["name"]="Baby Crocolisk",["npcDrops"]={3581}}
 data.Item[282048]={["name"]="Ragged Dark Iron Cuffs",["npcDrops"]={8978}}
@@ -38747,10 +38835,10 @@ data.Item[282049]={["name"]="Deathmaw's Guise",["npcDrops"]={10077}}
 data.Item[282064]={["name"]="Tim's Lost Rib",["questRewards"]={98545}}
 data.Item[282065]={["name"]="Sealed Letter",["relatedQuests"]={98545}}
 data.Item[282070]={["name"]="Gruklash's Basher",["npcDrops"]={8979}}
-data.Item[282071]={["name"]="Shin Slicers"}
+data.Item[282071]={["name"]="Shin Slicers",["npcDrops"]={9602}}
 data.Item[282074]={["name"]="Ogre Sorcerer Belt",["npcDrops"]={9604}}
 data.Item[282080]={["name"]="Flame Seared Signet",["npcDrops"]={10078}}
-data.Item[282085]={["npcDrops"]={8976}}
+data.Item[282085]={["name"]="Dragonblood Greatsword",["npcDrops"]={8976}}
 data.Item[282088]={["name"]="Heart of Smoldar",["npcDrops"]={8278}}
 data.Item[282094]={["name"]="Blackheart's Vest",["npcDrops"]={8283}}
 data.Item[282097]={["name"]="Unbreakable Golem Grips",["npcDrops"]={8279}}
@@ -38774,7 +38862,7 @@ data.Item[282420]={["name"]="Folded Parchment",["relatedQuests"]={92485}}
 data.Item[282421]={["name"]="Scribbled Note",["relatedQuests"]={92482}}
 data.Item[282422]={["name"]="Simple Note",["relatedQuests"]={92483}}
 data.Item[282423]={["name"]="Consecrated Scroll",["relatedQuests"]={98601}}
-data.Item[282431]={["name"]="Tears of Anguish"}
+data.Item[282431]={["name"]="Tears of Anguish",["npcDrops"]={7523,7524}}
 data.Item[282547]={["name"]="Abyssal Mote"}
 data.Item[282548]={["name"]="Star of Elune"}
 data.Item[282550]={["name"]="Combat Tuning Wrench",["npcDrops"]={14224}}
@@ -38800,11 +38888,13 @@ data.Item[282654]={["name"]="Gnawed Bone",["npcDrops"]={14425}}
 data.Item[282655]={["name"]="Bog Pickers",["npcDrops"]={14424}}
 data.Item[282658]={["name"]="Dragonmaw Battle Shroud",["npcDrops"]={1037}}
 data.Item[282699]={["name"]="Cleansed Water Globe"}
+data.Item[282700]={["name"]="Shadow Scalper"}
 data.Item[282702]={["name"]="Molok's Masher",["npcDrops"]={2604}}
 data.Item[282703]={["name"]="Needletooth's Needletooth",["npcDrops"]={217836}}
 data.Item[282704]={["name"]="Shadow Council Apprentice's Mantle",["npcDrops"]={2598}}
 data.Item[282705]={["name"]="Ruul's Secondstone",["npcDrops"]={2602}}
 data.Item[282706]={["name"]="Rotting Meat",["npcDrops"]={2601}}
+data.Item[282707]={["name"]="Arcanum of Binding"}
 data.Item[282710]={["name"]="Dun Garok Rifle",["npcDrops"]={14275}}
 data.Item[282711]={["name"]="Naga Maiden's Gown",["npcDrops"]={14277}}
 data.Item[282712]={["name"]="Libram of Binding",["npcDrops"]={11480,11483,11484,11496,14399,14400}}
@@ -38820,6 +38910,7 @@ data.Item[283254]={["name"]="Heart of Alterac",["npcDrops"]={2258}}
 data.Item[283255]={["name"]="Syndicate Executioner's Slicer",["npcDrops"]={14221}}
 data.Item[283259]={["name"]="Bearhide Vicegrips",["npcDrops"]={12432}}
 data.Item[283361]={["name"]="Gorefang's Runners",["npcDrops"]={12431}}
+data.Item[283387]={["name"]="Scrawled Note"}
 data.Item[283389]={["name"]="Skonk's List"}
 data.Item[283460]={["name"]="Decaying Flesh Belt",["npcDrops"]={271080}}
 data.Item[283462]={["name"]="Bayne's Bite",["npcDrops"]={10356}}
@@ -38828,7 +38919,7 @@ data.Item[283473]={["name"]="Batwing Bindings",["npcDrops"]={10357}}
 data.Item[283480]={["name"]="Cracked Carapace Hauberk",["npcDrops"]={10359}}
 data.Item[283545]={["name"]="Moonchaser's Headdress",["npcDrops"]={8210}}
 data.Item[284040]={["name"]="Cliff Jumpers",["npcDrops"]={8211}}
-data.Item[284041]={["name"]="Ironback Signet"}
+data.Item[284041]={["name"]="Ironback Signet",["npcDrops"]={8213}}
 data.Item[284043]={["name"]="Dissolved Link Legguards",["npcDrops"]={8212}}
 data.Item[284046]={["name"]="Witherheart's Stabber",["npcDrops"]={8218}}
 data.Item[284050]={["name"]="High Elf's Recurve",["npcDrops"]={8214}}
@@ -38837,28 +38928,30 @@ data.Item[284063]={["name"]="Witherbark Hatecleaver",["npcDrops"]={8219}}
 data.Item[284064]={["name"]="Cliffbreaker's Pauldrons",["npcDrops"]={8215}}
 data.Item[284065]={["name"]="Crown of Maldazzar",["npcDrops"]={1848}}
 data.Item[284066]={["name"]="Husk of the Husk"}
-data.Item[284067]={["name"]="Rusted Family Memento"}
+data.Item[284067]={["name"]="Rusted Family Memento",["npcDrops"]={1847}}
 data.Item[284070]={["name"]="Dreadwhisper's Touch",["npcDrops"]={1849}}
 data.Item[284072]={["name"]="Scarlet Judge's Mace",["npcDrops"]={1837}}
 data.Item[284079]={["name"]="High Clerist's Seal",["npcDrops"]={1839}}
 data.Item[284086]={["name"]="Scarlet Executioner's Guise",["npcDrops"]={1841}}
-data.Item[284091]={["name"]="Scarlet Forgemaster's Bindings"}
+data.Item[284091]={["name"]="Scarlet Forgemaster's Bindings",["npcDrops"]={1843}}
 data.Item[284092]={["name"]="Keystone Fragment"}
 data.Item[284093]={["name"]="Keystone Fragment"}
 data.Item[284097]={["name"]="Everstaring Abomination Eye",["npcDrops"]={1850}}
-data.Item[284100]={["name"]="Horseman's Unyielding Shroud"}
-data.Item[284101]={["name"]="Blade of Senseless Slaughter"}
-data.Item[284102]={["name"]="Signet of the Soulless Rider"}
-data.Item[284104]={["name"]="Cultist's Cuffs"}
-data.Item[284105]={["name"]="Wildhammer Soldier's Spaulders"}
+data.Item[284100]={["name"]="Horseman's Unyielding Shroud",["npcDrops"]={10819}}
+data.Item[284101]={["name"]="Blade of Senseless Slaughter",["npcDrops"]={10820}}
+data.Item[284102]={["name"]="Signet of the Soulless Rider",["npcDrops"]={10818}}
+data.Item[284104]={["name"]="Cultist's Cuffs",["npcDrops"]={10827}}
+data.Item[284105]={["name"]="Wildhammer Soldier's Spaulders",["npcDrops"]={10817}}
 data.Item[284146]={["name"]="Essene's Waterskin"}
 data.Item[284150]={["name"]="Essene's Spellbook"}
 data.Item[284151]={["name"]="Essene's Note"}
 data.Item[284154]={["name"]="Unmovable Sabatons",["npcDrops"]={10825}}
-data.Item[284157]={["name"]="Ranger Lord's Longsword"}
+data.Item[284157]={["name"]="Ranger Lord's Longsword",["npcDrops"]={10824}}
 data.Item[284158]={["name"]="Mossflayer Warlord's Girdle",["npcDrops"]={10822}}
 data.Item[284161]={["name"]="Treads of Rotting Flesh"}
-data.Item[284162]={["name"]="Mossflayer Witchdoctor's Robe"}
+data.Item[284162]={["name"]="Mossflayer Witchdoctor's Robe",["npcDrops"]={10823}}
+data.Item[284163]={["name"]="Scarlet Hearthstone"}
+data.Item[284164]={["name"]="Scarlet Hearthstone",["npcDrops"]={10828}}
 data.Item[284165]={["name"]="Duskstalker's Hide",["npcDrops"]={14430}}
 data.Item[284166]={["name"]="Gnarlpine War Staff",["npcDrops"]={14429}}
 data.Item[284167]={["name"]="Blackmoss Robes",["npcDrops"]={3535}}
@@ -38877,15 +38970,17 @@ data.Item[284215]={["name"]="Ancient Lichen Vestments",["npcDrops"]={7104}}
 data.Item[284218]={["name"]="Slime-Coated Gloves",["npcDrops"]={14345}}
 data.Item[284228]={["name"]="Vial of Vile Liquid",["npcDrops"]={14340}}
 data.Item[284230]={["name"]="Rage Paw",["npcDrops"]={14342}}
+data.Item[284231]={["name"]="Sayaad Charm",["npcDrops"]={10201}}
 data.Item[284253]={["name"]="Eternally Frozen Band",["npcDrops"]={10198}}
-data.Item[284257]={["name"]="Icesworn Decapitator"}
+data.Item[284257]={["name"]="Icesworn Decapitator",["npcDrops"]={10196}}
 data.Item[284261]={["name"]="Magically Fortified Legguards",["npcDrops"]={10202}}
 data.Item[284262]={["name"]="Howling Hide",["npcDrops"]={10197}}
 data.Item[284266]={["name"]="Wintersaber Hide Lined Gloves",["npcDrops"]={10200}}
 data.Item[284268]={["name"]="Furbolg Shaman's Girdle",["npcDrops"]={10199}}
+data.Item[284270]={["name"]="Ancient Giant's Gaze"}
 data.Item[284271]={["name"]="Emergency Cache"}
 data.Item[284272]={["name"]="Chimaera Hide Legs",["npcDrops"]={8660}}
-data.Item[284282]={["name"]="Queen Guard's Royal Seal"}
+data.Item[284282]={["name"]="Queen Guard's Royal Seal",["npcDrops"]={6118}}
 data.Item[284283]={["name"]="Horn of Antilos",["npcDrops"]={6648}}
 data.Item[284285]={["name"]="Feardred's Gauntlets",["npcDrops"]={236496}}
 data.Item[284286]={["name"]="Battleguard Captain's Sticker",["npcDrops"]={5824}}
@@ -38906,14 +39001,14 @@ data.Item[284459]={["name"]="Dendweller's Hammer",["npcDrops"]={5915}}
 data.Item[284573]={["name"]="Ursol'lok's Paws",["npcDrops"]={12037}}
 data.Item[284574]={["name"]="Snapped Branch Wand",["npcDrops"]={10641}}
 data.Item[284583]={["name"]="Coin Pouch"}
-data.Item[284584]={["name"]="Coin Pouch",["questRewards"]={94004,94212,94213,94214,94216,94217,94231,94233,94234,94235,94236,94237,94238,94241,94245,94247,94248,94249,94250,94255}}
+data.Item[284584]={["name"]="Coin Pouch",["questRewards"]={94004,94212,94213,94214,94215,94216,94217,94218,94219,94220,94221,94222,94223,94224,94225,94226,94227,94228,94229,94230,94231,94232,94233,94234,94235,94236,94237,94238,94239,94240,94241,94242,94243,94244,94245,94246,94247,94248,94249,94250,94251,94252,94253,94254,94255}}
 data.Item[284585]={["name"]="Coin Pouch"}
 data.Item[284586]={["name"]="Coin Pouch"}
-data.Item[284587]={["name"]="Ankle Slicers"}
+data.Item[284587]={["name"]="Ankle Slicers",["npcDrops"]={10417}}
 data.Item[284597]={["name"]="Monster - Mace, Thaurissan Hammer"}
 data.Item[284664]={["name"]="Packmule Treat",["vendors"]={256384,256389}}
 data.Item[284666]={["name"]="Wolf Whistle",["npcDrops"]={10644}}
-data.Item[284667]={["name"]="Flame Seared Sword"}
+data.Item[284667]={["name"]="Flame Seared Sword",["npcDrops"]={3773}}
 data.Item[284668]={["name"]="Apothecary's Concoction",["npcDrops"]={3735}}
 data.Item[284696]={["name"]="Carved Furbolg Tooth",["npcDrops"]={10640}}
 data.Item[284697]={["name"]="Arcane Charged Robes",["npcDrops"]={10647}}
@@ -38931,7 +39026,7 @@ data.Item[284716]={["name"]="Band of the Better Half"}
 data.Item[284717]={["name"]="Royal Satyr Slicer",["npcDrops"]={14225}}
 data.Item[284843]={["name"]="Sturdy Bearhide Legguards",["npcDrops"]={5352}}
 data.Item[284844]={["name"]="Dragonmaw Dispatch",["npcDrops"]={275046}}
-data.Item[284845]={["name"]="Thicket Raptor Hide",["npcDrops"]={260325,260800,260801,260802}}
+data.Item[284845]={["name"]="Thicket Raptor Hide",["npcDrops"]={260325,260800,260801,260802},["relatedQuests"]={98815}}
 data.Item[284847]={["name"]="Hippogryph Down Leggings",["npcDrops"]={5347}}
 data.Item[284848]={["name"]="Diamond Studded Belt"}
 data.Item[284850]={["name"]="Naga Caster's Staff",["npcDrops"]={5343}}
@@ -38944,6 +39039,7 @@ data.Item[284871]={["name"]="Recipe: Transmute Legionite",["npcDrops"]={249229,2
 data.Item[285043]={["name"]="Snarling Fang",["npcDrops"]={5356}}
 data.Item[285047]={["name"]="Yeti Hide Stompers",["npcDrops"]={5346}}
 data.Item[285063]={["name"]="Black Brood Battleguards",["npcDrops"]={4339}}
+data.Item[285066]={["name"]="Ooze Rummagers",["npcDrops"]={14475}}
 data.Item[285088]={["name"]="Ooze Dripping Robes",["npcDrops"]={14237}}
 data.Item[285089]={["name"]="Swamp Roamer's Band",["npcDrops"]={14231}}
 data.Item[285093]={["name"]="Ripscaled Cuffs",["npcDrops"]={14233}}
@@ -38986,14 +39082,14 @@ data.Item[285278]={["name"]="Satchel of Dark Iron Bombs"}
 data.Item[285279]={["name"]="Cracked Blacksmith Hammer"}
 data.Item[285280]={["name"]="Mithril Blacksmith Hammer"}
 data.Item[285281]={["name"]="Arcanite Blacksmith Hammer"}
-data.Item[285282]={["name"]="Jagged Knives of the Bandit",["npcDrops"]={2184,2186,2192,3270,3295,3470,5829,5830,5835,5836,5837,5838,5841,5863,7015}}
-data.Item[285283]={["name"]="Serrated Axes of the Bear",["npcDrops"]={5935,14232}}
-data.Item[285284]={["name"]="Balanced Knives of the Bandit",["npcDrops"]={6583,6585}}
+data.Item[285282]={["name"]="Jagged Knives of Frost Protection",["npcDrops"]={2184,2186,2192,3270,3295,3470,3652,5829,5830,5835,5836,5837,5838,5841,5863,7015,7017}}
+data.Item[285283]={["name"]="Serrated Axes of the Champion",["npcDrops"]={5935,14230,14231,14232}}
+data.Item[285284]={["name"]="Balanced Knives of the Gorilla",["npcDrops"]={2931,6582,6583,6585,7104,7137,10197,14340}}
 data.Item[285285]={["name"]="Schematic: Satchel of Copper Bombs",["vendors"]={248200,256733}}
 data.Item[285286]={["name"]="Schematic: Satchel of Bronze Bombs",["vendors"]={248200,256733}}
 data.Item[285287]={["name"]="Schematic: Satchel of Iron Bombs",["vendors"]={248200,256733}}
 data.Item[285288]={["name"]="Schematic: Satchel of Dark Iron Bombs",["vendors"]={248200,256733}}
-data.Item[285289]={["name"]="Plans: Cracked Blacksmith Hammer"}
+data.Item[285289]={["name"]="Plans: Cracked Blacksmith Hammer",["vendors"]={248197,256730}}
 data.Item[285290]={["name"]="Plans: Mithril Blacksmith Hammer"}
 data.Item[285291]={["name"]="Plans: Arcanite Blacksmith Hammer"}
 data.Item[285292]={["name"]="Dull Sawblade",["npcDrops"]={642}}
@@ -39138,7 +39234,7 @@ data.Item[286536]={["name"]="Heckler's Hide",["npcDrops"]={5829}}
 data.Item[286537]={["name"]="Thunderstomp's Horn",["npcDrops"]={5832}}
 data.Item[286540]={["name"]="The Skyblade",["npcDrops"]={5834}}
 data.Item[286541]={["name"]="Bael'dun Tankard",["npcDrops"]={5848}}
-data.Item[286552]={["name"]="Sandcaster's Mantle"}
+data.Item[286552]={["name"]="Sandcaster's Mantle",["npcDrops"]={8200}}
 data.Item[286554]={["name"]="Warleader's Signet",["npcDrops"]={8199}}
 data.Item[286556]={["name"]="Winds of Tanaris",["npcDrops"]={8206}}
 data.Item[286568]={["name"]="Blisterpaw Bones",["npcDrops"]={8208}}
@@ -39146,17 +39242,22 @@ data.Item[286569]={["name"]="Firebird Leggings",["npcDrops"]={8207}}
 data.Item[286570]={["name"]="Silithid Flesh Bindings",["npcDrops"]={8205}}
 data.Item[286571]={["name"]="Silithid Hauberk",["npcDrops"]={8204}}
 data.Item[286572]={["name"]="Ogre Casting Cloak",["npcDrops"]={8202}}
+data.Item[286573]={["name"]="Unleashed Swarm",["npcDrops"]={14473}}
+data.Item[286590]={["name"]="Silithid Queen's Husk",["npcDrops"]={14474}}
 data.Item[286597]={["name"]="Calm Air Band",["npcDrops"]={14478}}
-data.Item[286604]={["name"]="Spawn of Grubthor"}
+data.Item[286604]={["name"]="Spawn of Grubthor",["npcDrops"]={14477}}
 data.Item[286609]={["name"]="Krellack's Carapace"}
 data.Item[286612]={["name"]="Sand-Covered Silk Sash"}
 data.Item[286613]={["name"]="King Mosh's Tooth",["npcDrops"]={6584}}
 data.Item[286614]={["name"]="Gruff's Tough Tongue",["npcDrops"]={6583}}
 data.Item[286616]={["name"]="Matriarch's Prowlers",["npcDrops"]={6581}}
-data.Item[286618]={["name"]="Clutchmother's Guards"}
+data.Item[286618]={["name"]="Clutchmother's Guards",["npcDrops"]={6582}}
 data.Item[286619]={["name"]="Big Basher's Belt",["npcDrops"]={6585}}
 data.Item[286639]={["name"]="Ambassador's Bloodrobes",["npcDrops"]={7895}}
-data.Item[286640]={["name"]="High Priestess's Kilt"}
+data.Item[286640]={["name"]="High Priestess's Kilt",["npcDrops"]={11383}}
+data.Item[286641]={["name"]="Cannibal's Cleaver"}
+data.Item[286644]={["name"]="Shattered Atal'ai Spear",["npcDrops"]={5400}}
+data.Item[286645]={["name"]="Reforged Atal'ai Spear"}
 data.Item[286646]={["name"]="Gill's Gills",["npcDrops"]={264177}}
 data.Item[286647]={["name"]="Depleted Crystal Heart",["npcDrops"]={252711}}
 data.Item[286648]={["name"]="Depleted Crystal Heart"}
@@ -39193,70 +39294,74 @@ data.Item[286754]={["name"]="Ukta's Conduit",["npcDrops"]={276105}}
 data.Item[286755]={["name"]="Helm Splitter",["npcDrops"]={276089}}
 data.Item[286756]={["name"]="Spectral Wolf Pack"}
 data.Item[286977]={["name"]="Sword of the Fallen",["npcDrops"]={250622,250627,250630}}
-data.Item[286978]={["name"]="Rotmender's Garb",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,250652}}
-data.Item[286979]={["name"]="Rotmender's Gloves",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250689,250735,255109,255964,256040}}
-data.Item[286980]={["name"]="Rotmender's Sash",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250654,250656,250689,250735,255109,255964,256040,250652}}
+data.Item[286978]={["name"]="Rotmender's Garb",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250689,250735,255109,255964,256040,250488}}
+data.Item[286979]={["name"]="Rotmender's Gloves",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250689,250735,255109,255964,256040,250488}}
+data.Item[286980]={["name"]="Rotmender's Sash",["npcDrops"]={250484,250618,250619,250620,250622,250623,250624,250625,250626,250627,250629,250630,250650,250651,250652,250654,250656,250689,250735,255109,255964,256040,250488}}
 data.Item[286981]={["name"]="Death Bindings",["npcDrops"]={250618,250624,250626,255964}}
-data.Item[286982]={["name"]="Unearthed Barrier",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,274715}}
-data.Item[286983]={["name"]="Ancient Cleaver",["npcDrops"]={260796,260797,260799,260800,260801,260802,260803,260804,274715}}
+data.Item[286982]={["name"]="Unearthed Barrier",["npcDrops"]={260796,260797,260798,260800,260801,260802,260803,260804,260809,274715,260799,260808,260810}}
+data.Item[286983]={["name"]="Ancient Cleaver",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260810,274715}}
 data.Item[286984]={["name"]="Mark of the Marsh",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260809,260810,274715}}
 data.Item[286985]={["name"]="Thicket Bindings",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,274715}}
-data.Item[286986]={["name"]="Abandoned Leggings",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260810}}
+data.Item[286986]={["name"]="Abandoned Leggings",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,271732,274715}}
 data.Item[286987]={["name"]="Violet Sorcerer's Sandals",["npcDrops"]={246664,246888,255066,255068,255070,255072,269134,246600,246990,246992,246993,247001,247003,255069}}
 data.Item[286988]={["name"]="Violet Sorcerer's Leggings",["npcDrops"]={247001,255066,255072,246600,246664,246888,246990,246992,246993,247003,255068,255069,255070,269134}}
 data.Item[286989]={["name"]="Violet Sorcerer's Wraps",["npcDrops"]={246993,247003,255066,269134,246600,246664,246888,246990,246992,247001,255068,255069,255070,255072}}
 data.Item[286990]={["name"]="Arcane Remnant Leggings",["npcDrops"]={246992,246600,246664,246888,246990,246993,247001,247003,255066,255068,255069,255070,255072,269134}}
-data.Item[286991]={["name"]="Roused Nature Footwraps",["npcDrops"]={247003,246600,246664,246990,246992,246993,247001,255066,255068,255069,255070,269134}}
+data.Item[286991]={["name"]="Roused Nature Footwraps",["npcDrops"]={247003,246600,246664,246888,246990,246992,246993,247001,255066,255068,255069,255070,255072,269134}}
 data.Item[286992]={["name"]="Construct's Grips",["npcDrops"]={246664}}
-data.Item[286993]={["name"]="Suffused Bindings",["npcDrops"]={246664,246888,246990,246993,247001,247003,255066,255068,255069,255070,255072,269134}}
+data.Item[286993]={["name"]="Suffused Bindings",["npcDrops"]={246600,246664,246888,246990,246992,246993,247001,247003,255066,255068,255069,255070,255072,269134}}
 data.Item[286994]={["name"]="Tattered Kirin Tor Cloak",["npcDrops"]={246600,246664,246888,246990,246992,246993,247001,247003,255066,255068,255069,255070,255072,269134}}
 data.Item[286995]={["name"]="Guardian's Emblem",["npcDrops"]={246600,246664,246888,246990,246992,246993,247001,247003,255066,255068,255069,255070,255072,269134}}
 data.Item[286996]={["name"]="City Guard's Tarnished Blade",["npcDrops"]={247003,246600,246664,246888,246990,246992,246993,247001,255066,255068,255069,255070,255072,269134}}
 data.Item[286997]={["name"]="Depth-Risen Leggings",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321}}
-data.Item[286998]={["name"]="Deep Flora Bindings",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,263196,263899,268321,268462}}
-data.Item[286999]={["name"]="Deathcrawler's Chest",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,263196,263899,268321}}
-data.Item[287000]={["name"]="Skin-Flayed Footguards",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,263196,263899,268321,268462}}
-data.Item[287001]={["name"]="Waterlogged Shoulderpads",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259987,263196,263899,268321,268462}}
+data.Item[286998]={["name"]="Deep Flora Bindings",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
+data.Item[286999]={["name"]="Deathcrawler's Chest",["npcDrops"]={258792,258797,258799,258804,258897,259981,259987,263196,263899,250187,258818,259979,260353,268321,268462}}
+data.Item[287000]={["name"]="Skin-Flayed Footguards",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
+data.Item[287001]={["name"]="Waterlogged Shoulderpads",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
 data.Item[287002]={["name"]="Risen Sentry's Links",["npcDrops"]={258792}}
-data.Item[287003]={["name"]="Corroded Handguards",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,263196,263899,268462}}
-data.Item[287004]={["name"]="Touch of the Depths",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321}}
-data.Item[287005]={["name"]="Sword of Dismemberment",["npcDrops"]={250187,258792,258797,258799,258804,258818,259979,259981,259987,260353,263196,268321}}
-data.Item[287006]={["name"]="Resurged Axe",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321}}
-data.Item[287007]={["name"]="Stretched Footpads",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067}}
-data.Item[287008]={["name"]="Ogre Magi's Mantle",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067}}
+data.Item[287003]={["name"]="Corroded Handguards",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
+data.Item[287004]={["name"]="Touch of the Depths",["npcDrops"]={250187,258792,258797,258799,258804,258818,259979,259987,260353,268321,258897,259981,263196,263899,268462}}
+data.Item[287005]={["name"]="Sword of Dismemberment",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
+data.Item[287006]={["name"]="Resurged Axe",["npcDrops"]={250187,258792,258797,258799,258804,258818,258897,259979,259981,259987,260353,263196,263899,268321,268462}}
+data.Item[287007]={["name"]="Stretched Footpads",["npcDrops"]={257885,257900,258038,258042,258100,258104,258687,262067,257888,258040,258102,262065}}
+data.Item[287008]={["name"]="Ogre Magi's Mantle",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423}}
 data.Item[287009]={["name"]="Twilight Enforcer's Legs",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423}}
 data.Item[287010]={["name"]="Outrider's Gloves",["npcDrops"]={258102}}
 data.Item[287011]={["name"]="Guise of Battle",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423}}
-data.Item[287012]={["name"]="Krol'dok Warplate Gauntlets",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423}}
-data.Item[287013]={["name"]="Krol'dok Warplate Legplates",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,262716}}
+data.Item[287012]={["name"]="Krol'dok Warplate Gauntlets",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,262716,268423}}
+data.Item[287013]={["name"]="Krol'dok Warplate Legplates",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,262716,268423}}
 data.Item[287014]={["name"]="Krol'dok Warplate Pauldrons",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423}}
-data.Item[287015]={["name"]="Supreme Smasher",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262067}}
-data.Item[287016]={["name"]="Shadow-Seer Orb",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262067}}
-data.Item[287017]={["name"]="Chaplain's Mitre",["npcDrops"]={255262,255267,255271,255276,255309,255373,255377,255995}}
-data.Item[287018]={["name"]="Compound Gloves",["npcDrops"]={255271,255262,255276,255309,255373,255377,255995}}
+data.Item[287015]={["name"]="Supreme Smasher",["npcDrops"]={258042,258100,258104,258687,257885,257888,257900,258038,258040,258102,262067,268423}}
+data.Item[287016]={["name"]="Shadow-Seer Orb",["npcDrops"]={257885,257888,257900,258038,258040,258042,258100,258102,258104,258687,262065,262067,268423,276078}}
+data.Item[287017]={["name"]="Chaplain's Mitre",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
+data.Item[287018]={["name"]="Compound Gloves",["npcDrops"]={255271,255262,255267,255276,255309,255364,255373,255377,255995,271784}}
 data.Item[287019]={["name"]="Defias Enforcer's Mask",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
-data.Item[287020]={["name"]="Defias Enforcer's Chest",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271784}}
+data.Item[287020]={["name"]="Defias Enforcer's Chest",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
 data.Item[287021]={["name"]="Defias Enforcer's Prowlers",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
-data.Item[287022]={["name"]="Spaulders of Containment",["npcDrops"]={255271,255309,255364,255373,255377,255995,271784}}
-data.Item[287023]={["name"]="Iron-Wrought Cuffs",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995}}
-data.Item[287024]={["name"]="Mark of Captivity",["npcDrops"]={255262,255364,255377}}
+data.Item[287022]={["name"]="Spaulders of Containment",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
+data.Item[287023]={["name"]="Iron-Wrought Cuffs",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
+data.Item[287024]={["name"]="Mark of Captivity",["npcDrops"]={255262,255267,255271,255276,255309,255364,255373,255377,255995,271780,271784}}
 data.Item[287025]={["name"]="Enchantresses' Spire",["npcDrops"]={255373}}
-data.Item[287026]={["name"]="Escape Plan",["npcDrops"]={255262,255267,255271,255309,255373,255377,255995}}
-data.Item[287028]={["name"]="Tormented Cuffs",["npcDrops"]={247237,255247,255347,258152,277474}}
-data.Item[287029]={["name"]="Nature Guardian's Legguards"}
-data.Item[287030]={["name"]="Blackmaw Bindings",["npcDrops"]={247237,250023,255347,258264,268834}}
-data.Item[287031]={["name"]="Spearfisher's Waders",["npcDrops"]={250023,250027,255247,255347,258264,277474}}
-data.Item[287032]={["name"]="Den Champion's Binding",["npcDrops"]={250023,250027,258508}}
-data.Item[287033]={["name"]="Furbolg Berserker's Boots",["npcDrops"]={247237,250023,255247,255394}}
-data.Item[287034]={["name"]="Grove Subjugator's Blade",["npcDrops"]={247235,247248,255247,255347,258668}}
-data.Item[287035]={["name"]="Demon Worshipper's Necklace",["npcDrops"]={247235,250023,250027,255247,277474}}
-data.Item[287036]={["name"]="Satyr's Touch",["npcDrops"]={247235,247248,255247,255347,272307}}
-data.Item[287037]={["name"]="Shaper's Robe",["npcDrops"]={261750,261786}}
-data.Item[287038]={["name"]="Naturopathy Footpads",["npcDrops"]={261785}}
-data.Item[287039]={["name"]="Tattered Explorer's Cuffs",["npcDrops"]={253214,261779}}
-data.Item[287040]={["name"]="Dinosaur Hide Belt",["npcDrops"]={253215,261786}}
-data.Item[287045]={["name"]="Ancient Mattock",["npcDrops"]={262689}}
-data.Item[287046]={["name"]="Pylon Poker",["npcDrops"]={262167}}
+data.Item[287026]={["name"]="Escape Plan",["npcDrops"]={255267,255276,255377,255995,255262,255271,255309,255373,271780,271784}}
+data.Item[287028]={["name"]="Tormented Cuffs",["npcDrops"]={247235,247237,247248,250023,250027,255247,255347,255394,258152,258264,258329,258508,258516,258668,277474}}
+data.Item[287029]={["name"]="Nature Guardian's Legguards",["npcDrops"]={247235,247237,247248,250023,250027,255347,255394,258152,258668}}
+data.Item[287030]={["name"]="Blackmaw Bindings",["npcDrops"]={247235,247237,247248,250023,250027,255347,255394,258264,258329,258508,268834,277474,280423,280427}}
+data.Item[287031]={["name"]="Spearfisher's Waders",["npcDrops"]={247235,247237,247248,250023,250027,255247,255347,255394,258264,258516,258668,268864,272307,277474,280426}}
+data.Item[287032]={["name"]="Den Champion's Binding",["npcDrops"]={247235,247237,250023,250027,255347,255394,258264,258508,258516}}
+data.Item[287033]={["name"]="Furbolg Berserker's Boots",["npcDrops"]={247235,247237,250023,250027,255247,255347,255394,258152,258264,258329,258508,280426}}
+data.Item[287034]={["name"]="Grove Subjugator's Blade",["npcDrops"]={247235,247248,255247,255347,258668,268864,272307,280426,280427}}
+data.Item[287035]={["name"]="Demon Worshipper's Necklace",["npcDrops"]={247235,247237,250023,250027,255247,255347,258264,258329,258508,258516,277474,280426,280427}}
+data.Item[287036]={["name"]="Satyr's Touch",["npcDrops"]={247235,247248,255247,255347,258668,268864,272307,280426,280427}}
+data.Item[287037]={["name"]="Shaper's Robe",["npcDrops"]={253215,261750,261771,261773,261783,261786,261898,261934,262696}}
+data.Item[287038]={["name"]="Naturopathy Footpads",["npcDrops"]={253215,261785,262684,262696}}
+data.Item[287039]={["name"]="Tattered Explorer's Cuffs",["npcDrops"]={253214,261779,261898,261934,262168,262684}}
+data.Item[287040]={["name"]="Dinosaur Hide Belt",["npcDrops"]={253215,261786,261898,261934,262164,262684,262689}}
+data.Item[287041]={["name"]="Time-Forgotten Bindings",["npcDrops"]={261779,261784,261786,262684}}
+data.Item[287042]={["name"]="Pauldrons of the Stone Guardian",["npcDrops"]={261781,262167,262682,262684,262696}}
+data.Item[287043]={["name"]="Predaceous Band",["npcDrops"]={253214,253215,261752,261783,262684,262689}}
+data.Item[287044]={["name"]="Predator's Shroud",["npcDrops"]={253215,261771,261774,261786,262684,262687,262696}}
+data.Item[287045]={["name"]="Ancient Mattock",["npcDrops"]={262689,261749,261783,262301,262696}}
+data.Item[287046]={["name"]="Pylon Poker",["npcDrops"]={253214,253215,261779,261786,261898,261934,262167,262197}}
 data.Item[287059]={["name"]="Footman's Pocketknife",["questRewards"]={11}}
 data.Item[287060]={["name"]="Rezlak's Spare Knife"}
 data.Item[287061]={["name"]="Cheese Knife"}
@@ -39265,9 +39370,9 @@ data.Item[287063]={["name"]="Serrated Knife"}
 data.Item[287064]={["name"]="Beastculler's Knife",["questRewards"]={98093}}
 data.Item[287066]={["name"]="Wizlo's Tuning Wrench",["questRewards"]={5151}}
 data.Item[287067]={["name"]="Dragonmaw Skinflayer"}
-data.Item[287068]={["name"]="Excavated Dagger",["npcDrops"]={260796,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,271732}}
+data.Item[287068]={["name"]="Excavated Dagger",["npcDrops"]={260796,260797,260798,260799,260800,260801,260802,260803,260804,260808,260809,260810,271732}}
 data.Item[287069]={["name"]="Yeti Skinner",["questRewards"]={565}}
-data.Item[287070]={["name"]="Skypierce Javelin",["npcDrops"]={783,1564,2925,4467,4506,5239,5258,5295,5308,5336,5420,5615,5623,5648,5649,5650,5843,7246,7247,7269,7397,7584,7604,7606,7856,7857,11789,11791,12216,12221,12224,257885,257915,257916,263141}}
+data.Item[287070]={["name"]="Skypierce Javelin",["npcDrops"]={1907,2791,7247,8095,678,752,783,1551,1564,1565,1653,2257,2642,2650,2658,2686,2692,2693,2725,2736,2925,2928,4465,4466,4467,4506,5239,5245,5247,5255,5258,5278,5292,5293,5295,5296,5305,5308,5336,5420,5472,5474,5481,5615,5623,5648,5649,5650,5839,5843,5844,5850,5860,5984,6116,6127,6190,7246,7269,7272,7276,7396,7397,7584,7604,7606,7803,7855,7856,7857,7858,7883,8199,8311,8318,8637,8759,8959,11783,11784,11789,11791,11794,12216,12218,12219,12220,12221,12222,12224,12242,13141,13142,13323,236028,256795,256797,256800,256892,257885,257910,257915,257916,258042,262477,263141,263749}}
 data.Item[287071]={["name"]="Goblin Switchblade",["questRewards"]={600}}
 data.Item[287072]={["name"]="Bladewhisper's Namesake",["questRewards"]={95912}}
 data.Item[287073]={["name"]="Orwin's Axe",["questRewards"]={2987}}
@@ -39291,12 +39396,17 @@ data.Item[287647]={["name"]="Ensemble: Gilded Blademaster's Armor"}
 data.Item[287648]={["name"]="Gilded Blademaster's Greatsword"}
 data.Item[287958]={["name"]="Titan Relic",["relatedQuests"]={98823}}
 data.Item[287959]={["name"]="Titan Relic",["relatedQuests"]={98824}}
+data.Item[287960]={["name"]="Portable Wormhole Generator"}
+data.Item[287961]={["name"]="Portable Repair Bot"}
+data.Item[287962]={["name"]="Enchanted Silk Bag"}
 data.Item[287963]={["name"]="Roasted Quail"}
 data.Item[287964]={["name"]="Morning Glory Dew"}
+data.Item[287965]={["name"]="Adventurer's Supply Bundle"}
 data.Item[287966]={["name"]="Minor Healing Potion"}
 data.Item[287967]={["name"]="Lesser Healing Potion"}
 data.Item[287968]={["name"]="Minor Mana Potion"}
 data.Item[287969]={["name"]="Lesser Mana Potion"}
+data.Item[287970]={["name"]="Adventurer's Field Kit"}
 data.Item[287971]={["name"]="Woolen Bag"}
 data.Item[287972]={["name"]="Rumsey Rum Dark"}
 data.Item[287973]={["name"]="Tender Wolf Steak"}
@@ -39309,131 +39419,142 @@ data.Item[287979]={["name"]="Lesser Wizard Oil"}
 data.Item[287980]={["name"]="Elemental Sharpening Stone"}
 data.Item[287992]={["name"]="Old Key"}
 data.Item[288185]={["name"]="Adventurer's Tent"}
+data.Item[288206]={["name"]="Recipe: Draught of Water Walking"}
 data.Item[288336]={["name"]="Blue Firework"}
 data.Item[288337]={["name"]="Green Firework"}
 data.Item[288338]={["name"]="Red Firework"}
 data.Item[288339]={["name"]="Red Streaks Firework"}
 data.Item[288340]={["name"]="Yellow Rose Firework"}
-data.Item[288823]={["name"]="Arcanist Crown",["npcDrops"]={1995,2009,2152}}
-data.Item[288824]={["name"]="Arcanist Leggings",["npcDrops"]={2008,278863}}
-data.Item[288825]={["name"]="Arcanist Mantle",["npcDrops"]={2008,2009}}
-data.Item[288826]={["name"]="Arcanist Robes",["npcDrops"]={2008,2010,2042}}
-data.Item[288827]={["name"]="Arcanist Bindings",["npcDrops"]={2009}}
-data.Item[288828]={["name"]="Arcanist Boots",["npcDrops"]={1999,2008,2009,2152}}
-data.Item[288829]={["name"]="Arcanist Gloves",["npcDrops"]={1998,2008,2009,2152}}
-data.Item[288830]={["name"]="Arcanist Belt",["npcDrops"]={2042}}
-data.Item[288831]={["name"]="Felheart Slippers",["npcDrops"]={1995,2152}}
-data.Item[288832]={["name"]="Felheart Bracers",["npcDrops"]={278863}}
-data.Item[288833]={["name"]="Felheart Gloves",["npcDrops"]={2008,2009,278863}}
-data.Item[288834]={["name"]="Felheart Belt",["npcDrops"]={1995,2008}}
-data.Item[288835]={["name"]="Felheart Shoulder Pads",["npcDrops"]={2009,2042}}
-data.Item[288836]={["name"]="Felheart Horns",["npcDrops"]={1995,2010,2152}}
-data.Item[288837]={["name"]="Felheart Robes",["npcDrops"]={2008,278863}}
-data.Item[288839]={["name"]="Boots of Prophecy",["npcDrops"]={2008,2010,278863}}
-data.Item[288840]={["name"]="Gloves of Prophecy",["npcDrops"]={2010}}
-data.Item[288841]={["name"]="Circlet of Prophecy",["npcDrops"]={2008}}
-data.Item[288844]={["name"]="Mantle of Prophecy",["npcDrops"]={2008,2152}}
-data.Item[288845]={["name"]="Girdle of Prophecy",["npcDrops"]={2152}}
-data.Item[288847]={["name"]="Nightslayer Chestpiece",["npcDrops"]={2008,2010,2042,278863}}
-data.Item[288848]={["name"]="Nightslayer Cover",["npcDrops"]={1999,2008,2010}}
-data.Item[288849]={["name"]="Nightslayer Pants",["npcDrops"]={2010,2042}}
-data.Item[288850]={["name"]="Nightslayer Shoulder Pads",["npcDrops"]={2008}}
-data.Item[288851]={["name"]="Nightslayer Boots",["npcDrops"]={2008,2009,2042}}
-data.Item[288853]={["name"]="Nightslayer Gloves",["npcDrops"]={2008,2010,278863}}
-data.Item[288855]={["name"]="Cenarion Belt",["npcDrops"]={2009,2010}}
-data.Item[288856]={["name"]="Cenarion Boots",["npcDrops"]={1995,2008,2010,2042,2043,278863}}
-data.Item[288857]={["name"]="Cenarion Bracers",["npcDrops"]={1998,2008,2042}}
-data.Item[288858]={["name"]="Cenarion Gloves",["npcDrops"]={1998,2042,2152}}
-data.Item[288859]={["name"]="Cenarion Vestments",["npcDrops"]={2009}}
-data.Item[288860]={["name"]="Cenarion Helm",["npcDrops"]={2009,2010,2152,278863}}
-data.Item[288861]={["name"]="Cenarion Leggings",["npcDrops"]={2009,2010,2042,278863}}
-data.Item[288862]={["name"]="Cenarion Spaulders",["npcDrops"]={2010,2022}}
-data.Item[288863]={["name"]="Earthfury Boots",["npcDrops"]={2008,278863}}
-data.Item[288864]={["name"]="Earthfury Belt",["npcDrops"]={1998,2152}}
-data.Item[288865]={["name"]="Earthfury Gauntlets",["npcDrops"]={1998,2010}}
-data.Item[288866]={["name"]="Earthfury Bracers",["npcDrops"]={2008,2010,2042}}
-data.Item[288867]={["name"]="Earthfury Vestments",["npcDrops"]={1998,2010}}
-data.Item[288868]={["name"]="Earthfury Helmet",["npcDrops"]={2008,2010,2042}}
-data.Item[288869]={["name"]="Earthfury Legguards",["npcDrops"]={2008}}
-data.Item[288870]={["name"]="Earthfury Epaulets",["npcDrops"]={1995,2008,2152}}
-data.Item[288871]={["name"]="Giantstalker's Breastplate",["npcDrops"]={1998}}
-data.Item[288872]={["name"]="Giantstalker's Helmet",["npcDrops"]={2008,2009,2010,2152,278863}}
-data.Item[288873]={["name"]="Giantstalker's Leggings",["npcDrops"]={1998,2008,2010}}
-data.Item[288874]={["name"]="Giantstalker's Epaulets",["npcDrops"]={2008,2009,2152}}
-data.Item[288875]={["name"]="Giantstalker's Boots",["npcDrops"]={1998,2008,2022}}
-data.Item[288876]={["name"]="Giantstalker's Bracers",["npcDrops"]={2010,2152,278863}}
-data.Item[288877]={["name"]="Giantstalker's Belt",["npcDrops"]={2042}}
-data.Item[288879]={["name"]="Lawbringer Chestguard",["npcDrops"]={2008,2010,2152}}
-data.Item[288880]={["name"]="Lawbringer Helm",["npcDrops"]={2008,278863}}
-data.Item[288881]={["name"]="Lawbringer Legplates",["npcDrops"]={1998,2008,278863}}
-data.Item[288882]={["name"]="Lawbringer Spaulders",["npcDrops"]={2009}}
-data.Item[288883]={["name"]="Lawbringer Bracers",["npcDrops"]={2008,2010,2042,278863}}
-data.Item[288884]={["name"]="Lawbringer Belt",["npcDrops"]={2022,2042}}
-data.Item[288885]={["name"]="Lawbringer Boots",["npcDrops"]={1995,1998,278863}}
-data.Item[288886]={["name"]="Lawbringer Gauntlets",["npcDrops"]={2008,2009}}
-data.Item[288887]={["name"]="Bracers of Might",["npcDrops"]={2152}}
-data.Item[288888]={["name"]="Sabatons of Might",["npcDrops"]={2008,2010,2042}}
-data.Item[288889]={["name"]="Gauntlets of Might",["npcDrops"]={1995,2042,278863}}
-data.Item[288890]={["name"]="Belt of Might",["npcDrops"]={2152}}
-data.Item[288891]={["name"]="Breastplate of Might",["npcDrops"]={2008,2009}}
-data.Item[288892]={["name"]="Helm of Might",["npcDrops"]={2008}}
-data.Item[288893]={["name"]="Legplates of Might",["npcDrops"]={2009,2010,2042}}
-data.Item[288894]={["name"]="Pauldrons of Might",["npcDrops"]={1995,2009,2010,2152}}
-data.Item[288896]={["name"]="Superior Healing Potion",["npcDrops"]={1995,1998,1999,2008,2009,2010,2022,2042,2152,278863}}
-data.Item[288897]={["name"]="Superior Mana Potion",["npcDrops"]={1995,2008,2009,2010,2042,2152,278863}}
-data.Item[288898]={["name"]="Swiftness Potion",["npcDrops"]={1998,1999,2008,2009,2022,278863}}
-data.Item[288900]={["name"]="Earthshaker",["npcDrops"]={1995,1998,2008,2009,2010,2043}}
-data.Item[288901]={["name"]="Spinal Reaper",["npcDrops"]={1999,2008,2009,2010,2022,2042,278863}}
-data.Item[288902]={["name"]="Hyperthermically Insulated Lava Dredger",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288903]={["name"]="Shadowstrike",["npcDrops"]={2008,2009,2010,2022,2152,278863}}
-data.Item[288904]={["name"]="Bonereaver's Edge",["npcDrops"]={1995,2008,2009,2010,2042,2152,278863}}
-data.Item[288905]={["name"]="Obsidian Edged Blade",["npcDrops"]={1998,2008,2010,2042,2152,278863}}
-data.Item[288906]={["name"]="Staff of Dominance",["npcDrops"]={1998,1999,2009,2010,2042,2152}}
-data.Item[288907]={["name"]="Gutgore Ripper",["npcDrops"]={1995,2008,2009,2010,2042,2152}}
-data.Item[288908]={["name"]="Aurastone Hammer",["npcDrops"]={1998,2008,2010,278863}}
-data.Item[288909]={["name"]="Perdition's Blade",["npcDrops"]={1995,1998,2008,2009,2152,278863}}
-data.Item[288910]={["name"]="Sorcerous Dagger",["npcDrops"]={1995,1998,2008,2009,2022,2152,278863}}
-data.Item[288911]={["name"]="Striker's Mark",["npcDrops"]={1998,2008,2009,2010,2042,2152}}
-data.Item[288913]={["name"]="Blastershot Launcher",["npcDrops"]={2008,2009,2010,2042,2152}}
-data.Item[288914]={["name"]="Crimson Shocker",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288915]={["name"]="Azuresong Mageblade",["npcDrops"]={1999,2008,2010,2042,2152,278863}}
-data.Item[288916]={["name"]="Drillborer Disk",["npcDrops"]={2008,2010,2152}}
-data.Item[288917]={["name"]="Fire Runed Grimoire",["npcDrops"]={2008,2009,2010,2022,2042,278863}}
-data.Item[288918]={["name"]="Malistar's Defender",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152}}
-data.Item[288919]={["name"]="Band of Accuria",["npcDrops"]={2008,2009,2010,2042,278863}}
-data.Item[288920]={["name"]="Medallion of Steadfast Might",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288921]={["name"]="Cloak of the Shrouded Mists",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288922]={["name"]="Dragon's Blood Cape",["npcDrops"]={1995,1998,2008,2042,2152,278863}}
-data.Item[288923]={["name"]="Choker of Enlightenment",["npcDrops"]={1998,2008,2009,2010,2043,2152,278863}}
-data.Item[288924]={["name"]="Seal of the Archmagus",["npcDrops"]={1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288925]={["name"]="Fireproof Cloak",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288926]={["name"]="Choker of the Fire Lord",["npcDrops"]={1998,2008,2009,2022,2042,278863}}
-data.Item[288927]={["name"]="Quick Strike Ring",["npcDrops"]={1995,1998,2008,2009,2010,2152,278863}}
-data.Item[288928]={["name"]="Heavy Dark Iron Ring",["npcDrops"]={1995,2008,2009,2010,2042,2152,278863}}
-data.Item[288929]={["name"]="Band of Sulfuras",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[288930]={["name"]="Cauterizing Band",["npcDrops"]={1995,1998,2008,2009,2010,2022,2042,2152,278863}}
-data.Item[288931]={["name"]="Ring of Spell Power",["npcDrops"]={1995,1999,2008,2009,2010,2042,2152,278863}}
-data.Item[289081]={["name"]="Noggenfogger Elixir",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[289082]={["name"]="Elixir of Endless Intellect",["npcDrops"]={1998,1999,2008,2009,2010,2022,2042,2043,2152,278863}}
-data.Item[289083]={["name"]="Elixir of Endless Power",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[289084]={["name"]="Elixir of Endless Healing",["npcDrops"]={1995,1998,2008,2009,2010,2152,278863}}
-data.Item[289086]={["name"]="Elixir of Endless Rapidity",["npcDrops"]={1995,2008,2009,2010,2042,2152,278863}}
-data.Item[289087]={["name"]="Elixir of Endless Opportunity",["npcDrops"]={1995,1998,2008,2009,2010,2042,278863}}
-data.Item[289088]={["name"]="Scroll of Endless Fortitude",["npcDrops"]={1999,2008,2009,2010,2042,2152,278863}}
+data.Item[288358]={["name"]="Gnoll Greataxe",["npcDrops"]={278256}}
+data.Item[288823]={["name"]="Arcanist Crown",["npcDrops"]={285,1995,2009,2152,3100}}
+data.Item[288824]={["name"]="Arcanist Leggings",["npcDrops"]={116,524,2008,3100,3128,256092,278863}}
+data.Item[288825]={["name"]="Arcanist Mantle",["npcDrops"]={2008,2009,3128,256092}}
+data.Item[288826]={["name"]="Arcanist Robes",["npcDrops"]={30,113,2008,2010,2042,3099,3127,256092}}
+data.Item[288827]={["name"]="Arcanist Bindings",["npcDrops"]={113,285,525,2009,3099,3100,256092,278863}}
+data.Item[288828]={["name"]="Arcanist Boots",["npcDrops"]={30,1999,2008,2009,2152,3100,3128,251676,256092,278863}}
+data.Item[288829]={["name"]="Arcanist Gloves",["npcDrops"]={94,113,735,1998,2008,2009,2152,3099,3123,251676,256092,278863}}
+data.Item[288830]={["name"]="Arcanist Belt",["npcDrops"]={2042,3128,256092}}
+data.Item[288831]={["name"]="Felheart Slippers",["npcDrops"]={1995,2152,251676,256092}}
+data.Item[288832]={["name"]="Felheart Bracers",["npcDrops"]={285,3126,3128,256092,278863}}
+data.Item[288833]={["name"]="Felheart Gloves",["npcDrops"]={116,2008,2009,256092,278863}}
+data.Item[288834]={["name"]="Felheart Belt",["npcDrops"]={1995,2008,3099,3123,250927,256092}}
+data.Item[288835]={["name"]="Felheart Shoulder Pads",["npcDrops"]={30,94,2009,2042,3100,3128,256092}}
+data.Item[288836]={["name"]="Felheart Horns",["npcDrops"]={113,1995,2010,2152,256092}}
+data.Item[288837]={["name"]="Felheart Robes",["npcDrops"]={113,2008,3128,256092,278863}}
+data.Item[288838]={["name"]="Felheart Pants",["npcDrops"]={3100,251676,256092,278863}}
+data.Item[288839]={["name"]="Boots of Prophecy",["npcDrops"]={113,2008,2010,256092,278863}}
+data.Item[288840]={["name"]="Gloves of Prophecy",["npcDrops"]={2010,3128,251676,256092}}
+data.Item[288841]={["name"]="Circlet of Prophecy",["npcDrops"]={113,2008,3115,3125,256092}}
+data.Item[288842]={["name"]="Pants of Prophecy",["npcDrops"]={525,3099,3100,3127}}
+data.Item[288843]={["name"]="Robes of Prophecy",["npcDrops"]={113,285,3100,256092}}
+data.Item[288844]={["name"]="Mantle of Prophecy",["npcDrops"]={113,822,2008,2152,3127,256092,278863}}
+data.Item[288845]={["name"]="Girdle of Prophecy",["npcDrops"]={2152,3125,256092,278863}}
+data.Item[288846]={["name"]="Vambraces of Prophecy",["npcDrops"]={113,116,3100,256092}}
+data.Item[288847]={["name"]="Nightslayer Chestpiece",["npcDrops"]={113,2008,2010,2042,3100,3127,278863}}
+data.Item[288848]={["name"]="Nightslayer Cover",["npcDrops"]={113,285,1999,2008,2010}}
+data.Item[288849]={["name"]="Nightslayer Pants",["npcDrops"]={2010,2042,256092}}
+data.Item[288850]={["name"]="Nightslayer Shoulder Pads",["npcDrops"]={2008,251676,278863}}
+data.Item[288851]={["name"]="Nightslayer Boots",["npcDrops"]={116,2008,2009,2042,3100,251676,256092}}
+data.Item[288852]={["name"]="Nightslayer Bracelets",["npcDrops"]={3100,256092}}
+data.Item[288853]={["name"]="Nightslayer Gloves",["npcDrops"]={113,285,2008,2010,256092,278863}}
+data.Item[288854]={["name"]="Nightslayer Belt",["npcDrops"]={3100,3128,251676,256092}}
+data.Item[288855]={["name"]="Cenarion Belt",["npcDrops"]={2009,2010,256092}}
+data.Item[288856]={["name"]="Cenarion Boots",["npcDrops"]={113,1995,2008,2010,2042,2043,278863}}
+data.Item[288857]={["name"]="Cenarion Bracers",["npcDrops"]={30,1998,2008,2042,3100,251676,256092}}
+data.Item[288858]={["name"]="Cenarion Gloves",["npcDrops"]={1998,2042,2152,3106,3123,3126,251676,256092}}
+data.Item[288859]={["name"]="Cenarion Vestments",["npcDrops"]={113,524,822,2009,3116,3123,3128,256092}}
+data.Item[288860]={["name"]="Cenarion Helm",["npcDrops"]={113,2009,2010,2152,3099,251676,256092,278863}}
+data.Item[288861]={["name"]="Cenarion Leggings",["npcDrops"]={822,2009,2010,2042,3127,3128,256092,278863}}
+data.Item[288862]={["name"]="Cenarion Spaulders",["npcDrops"]={113,285,735,2010,2022,3100,3127,256092}}
+data.Item[288863]={["name"]="Earthfury Boots",["npcDrops"]={2008,256092,278863}}
+data.Item[288864]={["name"]="Earthfury Belt",["npcDrops"]={94,524,1998,2152,3100,251676,256092}}
+data.Item[288865]={["name"]="Earthfury Gauntlets",["npcDrops"]={30,1998,2010,3126,3127,251676,256092}}
+data.Item[288866]={["name"]="Earthfury Bracers",["npcDrops"]={2008,2010,2042,3128,256092,278863}}
+data.Item[288867]={["name"]="Earthfury Vestments",["npcDrops"]={524,1998,2010,3115,256092}}
+data.Item[288868]={["name"]="Earthfury Helmet",["npcDrops"]={113,2008,2010,2042,3100,3122,251676,256092}}
+data.Item[288869]={["name"]="Earthfury Legguards",["npcDrops"]={113,2008,3128,256092}}
+data.Item[288870]={["name"]="Earthfury Epaulets",["npcDrops"]={1995,2008,2152,3100,3128,256092}}
+data.Item[288871]={["name"]="Giantstalker's Breastplate",["npcDrops"]={1998,3123,256092,278863}}
+data.Item[288872]={["name"]="Giantstalker's Helmet",["npcDrops"]={113,2008,2009,2010,2152,3100,256092,278863}}
+data.Item[288873]={["name"]="Giantstalker's Leggings",["npcDrops"]={30,113,299,1998,2008,2010,256092}}
+data.Item[288874]={["name"]="Giantstalker's Epaulets",["npcDrops"]={113,2008,2009,2152,256092}}
+data.Item[288875]={["name"]="Giantstalker's Boots",["npcDrops"]={1998,2008,2022,3099,3123,3129,250927,256092}}
+data.Item[288876]={["name"]="Giantstalker's Bracers",["npcDrops"]={2010,2152,256092,278863}}
+data.Item[288877]={["name"]="Giantstalker's Belt",["npcDrops"]={113,525,2042,256092}}
+data.Item[288878]={["name"]="Giantstalker's Gloves",["npcDrops"]={524,3100,251676,256092}}
+data.Item[288879]={["name"]="Lawbringer Chestguard",["npcDrops"]={285,2008,2010,2152,3100,3122,256092}}
+data.Item[288880]={["name"]="Lawbringer Helm",["npcDrops"]={299,822,2008,3127,256092,278863}}
+data.Item[288881]={["name"]="Lawbringer Legplates",["npcDrops"]={30,1998,2008,3099,3123,256092,278863}}
+data.Item[288882]={["name"]="Lawbringer Spaulders",["npcDrops"]={94,113,2009,3123,251676,256092}}
+data.Item[288883]={["name"]="Lawbringer Bracers",["npcDrops"]={113,2008,2010,2042,256092,278863}}
+data.Item[288884]={["name"]="Lawbringer Belt",["npcDrops"]={2022,2042,3100,256092,278863}}
+data.Item[288885]={["name"]="Lawbringer Boots",["npcDrops"]={113,1995,1998,3100,3128,256092,278863}}
+data.Item[288886]={["name"]="Lawbringer Gauntlets",["npcDrops"]={113,2008,2009,3128,251676,256092}}
+data.Item[288887]={["name"]="Bracers of Might",["npcDrops"]={2152,256092}}
+data.Item[288888]={["name"]="Sabatons of Might",["npcDrops"]={113,2008,2010,2042,3127,256092}}
+data.Item[288889]={["name"]="Gauntlets of Might",["npcDrops"]={113,1995,2042,256092,278863}}
+data.Item[288890]={["name"]="Belt of Might",["npcDrops"]={113,2152,3128,256092}}
+data.Item[288891]={["name"]="Breastplate of Might",["npcDrops"]={113,822,2008,2009,3099,3100,251676,256092}}
+data.Item[288892]={["name"]="Helm of Might",["npcDrops"]={113,2008,3100,3128,256092}}
+data.Item[288893]={["name"]="Legplates of Might",["npcDrops"]={113,524,822,2009,2010,2042,3099,3100,251676,256092}}
+data.Item[288894]={["name"]="Pauldrons of Might",["npcDrops"]={116,1995,2009,2010,2152,3103,3128,251676}}
+data.Item[288896]={["name"]="Superior Healing Potion",["npcDrops"]={30,113,116,285,735,822,1995,1998,1999,2008,2009,2010,2022,2042,2152,3099,3100,3115,3122,3126,3127,250927,251676,256092,278863}}
+data.Item[288897]={["name"]="Superior Mana Potion",["npcDrops"]={30,113,116,285,525,822,1995,2008,2009,2010,2042,2152,3100,3106,3127,3128,251676,256092,278863}}
+data.Item[288898]={["name"]="Swiftness Potion",["npcDrops"]={30,94,113,285,524,1998,1999,2008,2009,2022,3099,3100,3123,3126,3127,3128,251676,256092,278863}}
+data.Item[288900]={["name"]="Earthshaker",["npcDrops"]={113,116,285,822,1995,1998,2008,2009,2010,2043,3099,3100,3123,3128,256092}}
+data.Item[288901]={["name"]="Spinal Reaper",["npcDrops"]={113,1999,2008,2009,2010,2022,2042,3100,3127,3128,256092,278863}}
+data.Item[288902]={["name"]="Hyperthermically Insulated Lava Dredger",["npcDrops"]={113,524,822,1995,1998,2008,2009,2010,2042,2152,3100,3122,3123,3128,251676,256092,278863}}
+data.Item[288903]={["name"]="Shadowstrike",["npcDrops"]={113,116,524,822,2008,2009,2010,2022,2152,3100,3123,251676,256092,278863}}
+data.Item[288904]={["name"]="Bonereaver's Edge",["npcDrops"]={30,113,1995,2008,2009,2010,2042,2152,3100,3122,3127,3128,256092,278863}}
+data.Item[288905]={["name"]="Obsidian Edged Blade",["npcDrops"]={30,113,116,285,822,1998,2008,2010,2042,2152,3099,3100,3123,3126,3128,256092,278863}}
+data.Item[288906]={["name"]="Staff of Dominance",["npcDrops"]={113,116,285,1998,1999,2009,2010,2042,2152,3099,3100,3128,256092}}
+data.Item[288907]={["name"]="Gutgore Ripper",["npcDrops"]={113,285,525,735,1995,2008,2009,2010,2042,2152,3126,3127,3128,3129,251676,256092,278863}}
+data.Item[288908]={["name"]="Aurastone Hammer",["npcDrops"]={94,113,116,1998,2008,2010,3099,3100,3106,3123,3128,256092,278863}}
+data.Item[288909]={["name"]="Perdition's Blade",["npcDrops"]={30,113,822,1995,1998,2008,2009,2152,3100,3127,3128,251676,256092,278863}}
+data.Item[288910]={["name"]="Sorcerous Dagger",["npcDrops"]={113,285,524,1995,1998,2008,2009,2022,2152,3116,3122,3128,250927,251676,256092,278863}}
+data.Item[288911]={["name"]="Striker's Mark",["npcDrops"]={30,94,113,285,299,1998,2008,2009,2010,2042,2152,3099,3100,3128,251676,256092}}
+data.Item[288913]={["name"]="Blastershot Launcher",["npcDrops"]={113,2008,2009,2010,2042,2152,3100,3127,3128,251676,256092}}
+data.Item[288914]={["name"]="Crimson Shocker",["npcDrops"]={113,285,524,1995,1998,2008,2009,2010,2042,2152,3099,3100,3115,3122,3127,250927,251676,256092,278863}}
+data.Item[288915]={["name"]="Azuresong Mageblade",["npcDrops"]={30,113,299,524,822,1999,2008,2010,2042,2152,3099,3100,3127,3128,251676,256092,278863}}
+data.Item[288916]={["name"]="Drillborer Disk",["npcDrops"]={113,116,2008,2010,2152,3099,3115,3128,251676,256092,278863}}
+data.Item[288917]={["name"]="Fire Runed Grimoire",["npcDrops"]={94,113,822,2008,2009,2010,2022,2042,3099,3100,3123,3128,251676,256092,278863}}
+data.Item[288918]={["name"]="Malistar's Defender",["npcDrops"]={113,822,1995,1998,2008,2009,2010,2042,2152,3100,3103,3115,3123,3127,3128,251676,256092,278863}}
+data.Item[288919]={["name"]="Band of Accuria",["npcDrops"]={113,285,524,822,2008,2009,2010,2042,3100,3115,3122,3123,3127,250927,256092,278256,278863}}
+data.Item[288920]={["name"]="Medallion of Steadfast Might",["npcDrops"]={113,822,1995,1998,2008,2009,2010,2042,2152,3099,3100,3106,3123,251676,256092,278863}}
+data.Item[288921]={["name"]="Cloak of the Shrouded Mists",["npcDrops"]={113,285,1995,1998,2008,2009,2010,2042,2152,3099,3100,3122,3125,3127,3128,256092,278863}}
+data.Item[288922]={["name"]="Dragon's Blood Cape",["npcDrops"]={30,113,285,1995,1998,2008,2042,2152,3100,3123,251676,256092,278863}}
+data.Item[288923]={["name"]="Choker of Enlightenment",["npcDrops"]={113,524,1998,2008,2009,2010,2043,2152,3115,3122,3123,3125,256092,278863}}
+data.Item[288924]={["name"]="Seal of the Archmagus",["npcDrops"]={113,116,822,1998,2008,2009,2010,2042,2152,3100,3103,3123,3128,251676,256092,278863}}
+data.Item[288925]={["name"]="Fireproof Cloak",["npcDrops"]={113,822,1995,1998,2008,2009,2010,2042,2152,3099,3100,3125,3126,3128,251676,256092,278863}}
+data.Item[288926]={["name"]="Choker of the Fire Lord",["npcDrops"]={113,285,1998,2008,2009,2022,2042,3100,3115,3123,3127,3128,251676,256092,278863}}
+data.Item[288927]={["name"]="Quick Strike Ring",["npcDrops"]={113,116,822,1995,1998,2008,2009,2010,2152,3099,3100,3127,3128,251676,256092,278863}}
+data.Item[288928]={["name"]="Heavy Dark Iron Ring",["npcDrops"]={94,113,116,525,735,1995,2008,2009,2010,2042,2152,3099,3100,3127,251676,256092,278863}}
+data.Item[288929]={["name"]="Band of Sulfuras",["npcDrops"]={94,113,116,285,299,525,1995,1998,2008,2009,2010,2042,2152,3099,3100,3127,3128,3129,251676,256092,278256,278863}}
+data.Item[288930]={["name"]="Cauterizing Band",["npcDrops"]={30,113,524,525,735,822,1995,1998,2008,2009,2010,2022,2042,2152,3099,3100,3123,3126,3128,251676,256092,278863}}
+data.Item[288931]={["name"]="Ring of Spell Power",["npcDrops"]={30,113,285,1995,1999,2008,2009,2010,2042,2152,3099,3100,3122,3126,3128,251676,256092,278863}}
+data.Item[289081]={["name"]="Noggenfogger Elixir",["npcDrops"]={113,285,524,1995,1998,2008,2009,2010,2042,2152,3100,3125,3127,3128,256092,278863}}
+data.Item[289082]={["name"]="Elixir of Endless Intellect",["npcDrops"]={30,94,113,285,299,524,735,822,1998,1999,2008,2009,2010,2022,2042,2043,2152,3099,3100,3122,3125,3126,3128,251676,256092,278256,278863}}
+data.Item[289083]={["name"]="Elixir of Endless Power",["npcDrops"]={113,285,822,1995,1998,2008,2009,2010,2042,2152,3099,3100,3106,3115,3122,3123,3125,3127,3128,251676,256092,278863}}
+data.Item[289084]={["name"]="Elixir of Endless Healing",["npcDrops"]={30,113,116,285,525,735,822,1995,1998,2008,2009,2010,2152,3099,3100,3122,3123,3127,3128,250927,251676,256092,278863}}
+data.Item[289086]={["name"]="Elixir of Endless Rapidity",["npcDrops"]={30,113,116,285,525,735,822,1995,2008,2009,2010,2042,2152,3099,3100,3106,3115,3122,3123,3128,251676,256092,278863}}
+data.Item[289087]={["name"]="Elixir of Endless Opportunity",["npcDrops"]={30,113,116,285,524,525,822,1995,1998,2008,2009,2010,2042,3100,3115,3123,3125,3126,3127,3128,3129,251676,256092,278256,278677,278863}}
+data.Item[289088]={["name"]="Scroll of Endless Fortitude",["npcDrops"]={30,113,285,299,524,822,1999,2008,2009,2010,2042,2152,3099,3100,3115,3122,3123,3128,251676,256092,278863}}
 data.Item[289292]={["name"]="Hammer of Bestial Fury"}
-data.Item[289294]={["name"]="Thunderfury, Blessed Blade of the Windseeker"}
-data.Item[289295]={["name"]="Sulfuras, Hand of Ragnaros"}
+data.Item[289294]={["name"]="Thunderfury, Blessed Blade of the Windseeker",["npcDrops"]={278256}}
+data.Item[289295]={["name"]="Sulfuras, Hand of Ragnaros",["npcDrops"]={278256}}
 data.Item[289296]={["name"]="Benediction"}
 data.Item[289297]={["name"]="Anathema"}
-data.Item[289303]={["name"]="Rhok'delar, Longbow of the Ancient Keepers"}
-data.Item[289321]={["name"]="Elixir of Endless Mana",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
-data.Item[289329]={["name"]="Elixir of Endless Growth",["npcDrops"]={1995,1998,2008,2009,2010,2022,2042,2152,278863}}
-data.Item[289330]={["name"]="Scroll of Endless Speed",["npcDrops"]={1995,1998,2008,2009,2010,2022,2042,2152,278863}}
-data.Item[289334]={["name"]="Elixir of Endless Experience",["npcDrops"]={1995,1998,2008,2009,2010,2042,2152,278863}}
+data.Item[289302]={["name"]="Quel'Serrar",["npcDrops"]={278256}}
+data.Item[289303]={["name"]="Rhok'delar, Longbow of the Ancient Keepers",["npcDrops"]={278256}}
+data.Item[289321]={["name"]="Elixir of Endless Mana",["npcDrops"]={94,113,116,822,1995,1998,2008,2009,2010,2042,2152,3099,3100,3106,3122,3127,3128,251676,256092,278863}}
+data.Item[289329]={["name"]="Elixir of Endless Growth",["npcDrops"]={30,113,524,822,1995,1998,2008,2009,2010,2022,2042,2152,3099,3100,3123,3125,3127,3128,251676,256092,278863}}
+data.Item[289330]={["name"]="Scroll of Endless Speed",["npcDrops"]={30,113,285,735,822,1995,1998,2008,2009,2010,2022,2042,2152,3099,3100,3106,3115,3123,3126,3127,3128,251676,256092,278256,278863}}
+data.Item[289334]={["name"]="Elixir of Endless Experience",["npcDrops"]={30,113,285,524,525,735,822,1995,1998,2008,2009,2010,2042,2152,3099,3100,3106,3115,3123,3125,3127,3128,251676,256092,278256,278863}}
 data.Item[289439]={["name"]="Pouch of Violet Dust"}
 data.Item[289559]={["name"]="Enchant Boots - Speed"}
 data.Item[289560]={["name"]="Formula: Enchant Boots - Speed",["vendors"]={248199,256732}}
 data.Item[290333]={["name"]="Berdun's Trusty Rifle",["questRewards"]={89013,91608}}
+data.Item[291005]={["name"]="Camper's Lure"}
 data.Quest[2]={["name"]="Sharptalon's Claw"}
 data.Quest[5]={["name"]="Jitters' Growling Gut"}
 data.Quest[6]={["name"]="Bounty on Garrick Padfoot"}
@@ -42004,6 +42125,9 @@ data.Quest[5693]={["name"]="<NYI> In the Dark It was Created"}
 data.Quest[5704]={["name"]="<NYI> <TXT> Undead Priest Robe"}
 data.Quest[5705]={["name"]="<NYI> No Longer a Shadow"}
 data.Quest[5706]={["name"]="<NYI> No Longer a Shadow"}
+data.Quest[5707]={["name"]="<NYI> <TXT> Flirting With Darkness"}
+data.Quest[5708]={["name"]="<NYI> Flirting With Darkness"}
+data.Quest[5709]={["name"]="<NYI> Flirting With Darkness"}
 data.Quest[5713]={["name"]="One Shot.  One Kill."}
 data.Quest[5721]={["name"]="The Battle of Darrowshire"}
 data.Quest[5722]={["name"]="Searching for the Lost Satchel"}
@@ -42519,6 +42643,7 @@ data.Quest[7786]={["name"]="Thunderaan the Windseeker"}
 data.Quest[7787]={["name"]="Rise, Thunderfury!"}
 data.Quest[7788]={["name"]="Vanquish the Invaders!"}
 data.Quest[7789]={["name"]="Quell the Silverwing Usurpers"}
+data.Quest[7790]={["name"]="River Ends"}
 data.Quest[7791]={["name"]="A Donation of Wool"}
 data.Quest[7792]={["name"]="A Donation of Wool"}
 data.Quest[7793]={["name"]="A Donation of Silk"}
@@ -42721,6 +42846,7 @@ data.Quest[8148]={["name"]="Maelstrom's Wrath"}
 data.Quest[8149]={["name"]="Honoring a Hero"}
 data.Quest[8150]={["name"]="Honoring a Hero"}
 data.Quest[8151]={["name"]="The Hunter's Charm"}
+data.Quest[8152]={["name"]="Rapid Escape"}
 data.Quest[8153]={["name"]="Courser Antlers"}
 data.Quest[8154]={["name"]="Arathi Basin Resources!"}
 data.Quest[8155]={["name"]="Arathi Basin Resources!"}
@@ -43790,6 +43916,8 @@ data.Quest[79975]={["name"]="Eagle's Fist"}
 data.Quest[79976]={["name"]="This Must Be The Place"}
 data.Quest[79980]={["name"]="Scramble"}
 data.Quest[80001]={["name"]="Rekindle"}
+data.Quest[80241]={["name"]="The Origins of Smithing"}
+data.Quest[80324]={["name"]="The Mad King"}
 data.Quest[80325]={["name"]="The Mad King"}
 data.Quest[80411]={["name"]="The Talisman of Kazdor"}
 data.Quest[80453]={["name"]="Best Laid Plans"}
@@ -43819,7 +43947,43 @@ data.Quest[81762]={["name"]="Some Good News"}
 data.Quest[81764]={["name"]="The Mysterious Merchant"}
 data.Quest[81765]={["name"]="Elrick, Paladin of the Silver Hand"}
 data.Quest[81766]={["name"]="The Bloody Missive"}
+data.Quest[81786]={["name"]="Hinterlands Mission I: Defeat Moonkin"}
+data.Quest[81787]={["name"]="Hinterlands Mission II: Defeat Giant Turtles"}
+data.Quest[81788]={["name"]="Hinterlands Mission III: Defeat Dragonkin"}
+data.Quest[81789]={["name"]="Hinterlands Mission IV: Dragon Intelligence"}
 data.Quest[81790]={["name"]="Materials of Significance"}
+data.Quest[81817]={["name"]="Hinterlands Mission V: Turtle Intelligence"}
+data.Quest[81820]={["name"]="Hinterlands Mission VI: Moonkin Intelligence"}
+data.Quest[81826]={["name"]="Hinterlands Mission VII: Recover Star-Touched Dragonegg"}
+data.Quest[81830]={["name"]="Hinterlands Mission VIII: Recover Elunar Relic"}
+data.Quest[81832]={["name"]="Hinterlands Mission IX: Recover Dreampearl"}
+data.Quest[81833]={["name"]="Hinterlands Mission X: Star Lotus"}
+data.Quest[81834]={["name"]="Hinterlands Mission XI: Starsilver Ore"}
+data.Quest[81835]={["name"]="Hinterlands Mission XII: Starshells"}
+data.Quest[81837]={["name"]="Hinterlands Mission XIII: Defeat Florius"}
+data.Quest[81838]={["name"]="Hinterlands Mission XIV: Defeat Doomkin"}
+data.Quest[81839]={["name"]="Hinterlands Mission XV: Defeat Ghamoo-Raja"}
+data.Quest[81850]={["name"]="Hinterlands Mission XVI: Rescue Elianar Shadowdrinker"}
+data.Quest[81851]={["name"]="Hinterlands Mission XVII: Rescue Serlina Starbright"}
+data.Quest[81852]={["name"]="Hinterlands Mission XVIII: Rescue Veanna Cloudsleeper"}
+data.Quest[81855]={["name"]="Feralas Mission I: Defeat Children of Cenarius"}
+data.Quest[81856]={["name"]="Feralas Mission II: Defeat Harpies"}
+data.Quest[81857]={["name"]="Feralas Mission III: Defeat Dragonkin"}
+data.Quest[81858]={["name"]="Feralas Mission IV: Dragon Intelligence"}
+data.Quest[81859]={["name"]="Feralas Mission V: Cenarion Intelligence"}
+data.Quest[81860]={["name"]="Feralas Mission VI: Harpy Intelligence"}
+data.Quest[81861]={["name"]="Feralas Mission VII: Recover Moonglow Dragonegg"}
+data.Quest[81863]={["name"]="Feralas Mission VIII: Recover Keeper's Notes"}
+data.Quest[81864]={["name"]="Feralas Mission IX: Recover Harpy Screed"}
+data.Quest[81865]={["name"]="Feralas Mission X: Moonroot"}
+data.Quest[81866]={["name"]="Feralas Mission XI: Greater Moonstone"}
+data.Quest[81867]={["name"]="Feralas Mission XII: Greater Moondragon Scales"}
+data.Quest[81868]={["name"]="Feralas Mission XIII: Defeat Tyrannikus"}
+data.Quest[81870]={["name"]="Feralas Mission XIV: Defeat Alondrius"}
+data.Quest[81871]={["name"]="Feralas Mission XV: Defeat Slirena"}
+data.Quest[81872]={["name"]="Feralas Mission XVI: Rescue Mellias Earthtender"}
+data.Quest[81873]={["name"]="Feralas Mission XVII: Rescue Nerene Brooksinger"}
+data.Quest[81874]={["name"]="Feralas Mission XVIII: Rescue Jamniss Treemender"}
 data.Quest[81885]={["name"]="The Ritual"}
 data.Quest[81900]={["name"]="The Burning Beast"}
 data.Quest[81917]={["name"]="Chains That Bind"}
@@ -43835,10 +43999,15 @@ data.Quest[81954]={["name"]="Venomous Journeys"}
 data.Quest[81955]={["name"]="A Mind of Metal"}
 data.Quest[81956]={["name"]="Conjurer's Codex"}
 data.Quest[82062]={["name"]="Ever After"}
+data.Quest[82068]={["name"]="Fight the Nightmare Incursions"}
 data.Quest[82084]={["name"]="A Lesson in Literacy"}
 data.Quest[82135]={["name"]="The Price of Hope"}
 data.Quest[82208]={["name"]="Greater Friend of the Library"}
+data.Quest[82656]={["name"]="Wild Leather Vest"}
+data.Quest[82657]={["name"]="Wild Leather Vest"}
+data.Quest[82662]={["name"]="The Way of the Weaponsmith"}
 data.Quest[83934]={["name"]="Show Me the Money!"}
+data.Quest[84124]={["name"]="Legacy of Valor"}
 data.Quest[84135]={["name"]="Beach Bot"}
 data.Quest[84137]={["name"]="Mechanical Romance"}
 data.Quest[84138]={["name"]="Frosty Favors"}
@@ -43860,10 +44029,51 @@ data.Quest[84160]={["name"]="An Earnest Proposition"}
 data.Quest[84161]={["name"]="An Earnest Proposition"}
 data.Quest[84162]={["name"]="An Earnest Proposition"}
 data.Quest[84163]={["name"]="Just Compensation"}
+data.Quest[84164]={["name"]="Just Compensation"}
+data.Quest[84165]={["name"]="Just Compensation"}
 data.Quest[84166]={["name"]="Just Compensation"}
+data.Quest[84167]={["name"]="Just Compensation"}
+data.Quest[84168]={["name"]="Just Compensation"}
+data.Quest[84169]={["name"]="Just Compensation"}
+data.Quest[84170]={["name"]="Just Compensation"}
 data.Quest[84171]={["name"]="Just Compensation"}
+data.Quest[84172]={["name"]="Just Compensation"}
+data.Quest[84173]={["name"]="Just Compensation"}
+data.Quest[84174]={["name"]="Just Compensation"}
+data.Quest[84175]={["name"]="Just Compensation"}
+data.Quest[84176]={["name"]="Just Compensation"}
+data.Quest[84177]={["name"]="Just Compensation"}
+data.Quest[84178]={["name"]="Just Compensation"}
+data.Quest[84179]={["name"]="Anthion's Parting Words"}
+data.Quest[84180]={["name"]="Anthion's Parting Words"}
+data.Quest[84181]={["name"]="Anthion's Parting Words"}
+data.Quest[84182]={["name"]="Anthion's Parting Words"}
+data.Quest[84183]={["name"]="Anthion's Parting Words"}
+data.Quest[84184]={["name"]="Anthion's Parting Words"}
+data.Quest[84186]={["name"]="Anthion's Parting Words"}
+data.Quest[84187]={["name"]="Anthion's Parting Words"}
+data.Quest[84188]={["name"]="Anthion's Parting Words"}
+data.Quest[84189]={["name"]="Anthion's Parting Words"}
+data.Quest[84190]={["name"]="Anthion's Parting Words"}
+data.Quest[84191]={["name"]="Anthion's Parting Words"}
+data.Quest[84192]={["name"]="Anthion's Parting Words"}
+data.Quest[84193]={["name"]="Anthion's Parting Words"}
+data.Quest[84194]={["name"]="Anthion's Parting Words"}
+data.Quest[84195]={["name"]="Saving the Best for Last"}
+data.Quest[84196]={["name"]="Saving the Best for Last"}
+data.Quest[84197]={["name"]="Saving the Best for Last"}
+data.Quest[84198]={["name"]="Saving the Best for Last"}
+data.Quest[84200]={["name"]="Saving the Best for Last"}
+data.Quest[84202]={["name"]="Saving the Best for Last"}
+data.Quest[84203]={["name"]="Saving the Best for Last"}
+data.Quest[84204]={["name"]="Saving the Best for Last"}
+data.Quest[84205]={["name"]="Saving the Best for Last"}
+data.Quest[84207]={["name"]="Saving the Best for Last"}
+data.Quest[84208]={["name"]="Saving the Best for Last"}
+data.Quest[84210]={["name"]="Saving the Best for Last"}
 data.Quest[84211]={["name"]="Poacher's Den"}
 data.Quest[84212]={["name"]="Bookin' it Back"}
+data.Quest[84213]={["name"]="Rift Away"}
 data.Quest[84318]={["name"]="Oi!"}
 data.Quest[84319]={["name"]="Oh No Ye Don't!"}
 data.Quest[84330]={["name"]="A Wee Bit O' Necromancy"}
@@ -43879,6 +44089,9 @@ data.Quest[84400]={["name"]="The Knight and the Lady"}
 data.Quest[84401]={["name"]="Scourge: Undead Menace or Misunderstood?"}
 data.Quest[84402]={["name"]="Necromancy 101"}
 data.Quest[84414]={["name"]="Send Me On Me Way"}
+data.Quest[84555]={["name"]="Nostro's Compendium"}
+data.Quest[85712]={["name"]="The Art of the Armorsmith"}
+data.Quest[85713]={["name"]="The Art of the Armorsmith"}
 data.Quest[86574]={["name"]="Stonetalon Supply Run"}
 data.Quest[86576]={["name"]="Bloodfury Trinkets"}
 data.Quest[86577]={["name"]="A Sampling of Putrescence"}
@@ -44014,6 +44227,7 @@ data.Quest[91899]={["name"]="A Sealed Crate"}
 data.Quest[91900]={["name"]="A Sealed Crate"}
 data.Quest[91901]={["name"]="A Sealed Crate"}
 data.Quest[91902]={["name"]="A Sealed Crate"}
+data.Quest[91903]={["name"]="A Sealed Crate"}
 data.Quest[91904]={["name"]="A Sealed Crate"}
 data.Quest[91905]={["name"]="A Sealed Crate"}
 data.Quest[91906]={["name"]="A Sealed Crate"}
@@ -44637,6 +44851,7 @@ data.Quest[95034]={["name"]="The Debt"}
 data.Quest[95036]={["name"]="A Moon-Kissed Blade"}
 data.Quest[95041]={["name"]="Data Hoarders"}
 data.Quest[95042]={["name"]="Seeking the Kor Gem"}
+data.Quest[95056]={["name"]="Krol'dok No More!"}
 data.Quest[95059]={["name"]="Frazzlespark's Crate"}
 data.Quest[95062]={["name"]="Frazzlespark's Crate"}
 data.Quest[95063]={["name"]="Bloodmaster's Ring"}
@@ -44795,6 +45010,7 @@ data.Quest[95809]={["name"]="Heartwoven"}
 data.Quest[95810]={["name"]="Lost Relic Carry"}
 data.Quest[95816]={["name"]="Sign Me Up!"}
 data.Quest[95817]={["name"]="Rotgath Stonebeard"}
+data.Quest[95818]={["name"]="A Quick Craft"}
 data.Quest[95819]={["name"]="Sign Me Up!"}
 data.Quest[95882]={["name"]="WANTED: Scoutmaster Vargas"}
 data.Quest[95883]={["name"]="The Tortured Soul"}
@@ -44833,6 +45049,8 @@ data.Quest[96016]={["name"]="The Tempest's Weapons"}
 data.Quest[96018]={["name"]="Powering the Pylons"}
 data.Quest[96025]={["name"]="As the Crow Flies"}
 data.Quest[96026]={["name"]="Step Two: More Rock"}
+data.Quest[96027]={["name"]="Might Over Magic"}
+data.Quest[96028]={["name"]="Magic Over Might"}
 data.Quest[96031]={["name"]="Camping 101: Leatherworking"}
 data.Quest[96044]={["name"]="Camping 101: Blacksmithing"}
 data.Quest[96045]={["name"]="Camping 101: Alchemy"}
@@ -44847,6 +45065,7 @@ data.Quest[96059]={["name"]="Camping 101: Enchanting"}
 data.Quest[96060]={["name"]="Tempered Expectations"}
 data.Quest[96063]={["name"]="Gaseous Gold"}
 data.Quest[96067]={["name"]="Rock 'em and Sock 'em"}
+data.Quest[96075]={["name"]="In Demand - Blackrock Legal Records"}
 data.Quest[96076]={["name"]="In Demand - Ancient Elven Curiosities"}
 data.Quest[96077]={["name"]="Belle's Ring"}
 data.Quest[96078]={["name"]="A Tale Spun Around the Fire"}
@@ -44855,6 +45074,7 @@ data.Quest[96082]={["name"]="Doctor's Orderly"}
 data.Quest[96083]={["name"]="Clerical Quarantine"}
 data.Quest[96084]={["name"]="Something's in the Water"}
 data.Quest[96085]={["name"]="Upstream Contamination"}
+data.Quest[96088]={["name"]="In Demand - Titan Relics"}
 data.Quest[96101]={["name"]="The Great Outdoors"}
 data.Quest[96102]={["name"]="Camping 101: Tailoring"}
 data.Quest[96103]={["name"]="A Feast for Buzzards"}
@@ -44922,6 +45142,7 @@ data.Quest[96550]={["name"]="Battle Recall"}
 data.Quest[96558]={["name"]="Soldier's Solace"}
 data.Quest[96559]={["name"]="Supply Drop"}
 data.Quest[96561]={["name"]="Last Wishes"}
+data.Quest[96601]={["name"]="CLUCK! CLUCK!"}
 data.Quest[96602]={["name"]="More Unstable Magic"}
 data.Quest[96603]={["name"]="Unstable Magic"}
 data.Quest[96604]={["name"]="The Great Outdoors"}
@@ -44987,6 +45208,8 @@ data.Quest[96898]={["name"]="Remnants of War"}
 data.Quest[96899]={["name"]="Bandarion Keep"}
 data.Quest[96912]={["name"]="Field of Honor: Week 1"}
 data.Quest[96913]={["name"]="Field of Honor: Week 2"}
+data.Quest[96914]={["name"]="Field of Honor: Week 3"}
+data.Quest[96915]={["name"]="Field of Honor: Week 4"}
 data.Quest[96930]={["name"]="The Capricious Corvid"}
 data.Quest[96931]={["name"]="Heading Up the Mountain"}
 data.Quest[96939]={["name"]="The Balance of Life and Death"}
@@ -45107,9 +45330,13 @@ data.Quest[97404]={["name"]="Too Bad to Bear"}
 data.Quest[97405]={["name"]="Noise Complaints"}
 data.Quest[97411]={["name"]="An Earnest Proposition"}
 data.Quest[97412]={["name"]="Just Compensation"}
+data.Quest[97413]={["name"]="Anthion's Parting Words"}
+data.Quest[97414]={["name"]="Saving the Best for Last"}
 data.Quest[97420]={["name"]="Reduce, Reuse, Reconcile"}
 data.Quest[97446]={["name"]="Your First Riding Kodo"}
 data.Quest[97447]={["name"]="An Earnest Proposition"}
+data.Quest[97448]={["name"]="Just Compensation"}
+data.Quest[97449]={["name"]="Anthion's Parting Words"}
 data.Quest[97453]={["name"]="Weed Whacked"}
 data.Quest[97485]={["name"]="Traditions of the Bluff"}
 data.Quest[97490]={["name"]="Halt the Hail"}
@@ -45291,6 +45518,7 @@ data.Quest[98417]={["name"]="Vengeful Trail"}
 data.Quest[98418]={["name"]="Shared Fury"}
 data.Quest[98423]={["name"]="The Treaty of Understanding"}
 data.Quest[98424]={["name"]="Fizsprocket's Notes"}
+data.Quest[98426]={["name"]="REUSEME"}
 data.Quest[98427]={["name"]="Ceasing Operations"}
 data.Quest[98430]={["name"]="The Longwalkers"}
 data.Quest[98435]={["name"]="Thunderhorn's Report"}
@@ -45310,6 +45538,7 @@ data.Quest[98575]={["name"]="Tainted Tablet"}
 data.Quest[98576]={["name"]="Glyphic Parchment"}
 data.Quest[98581]={["name"]="Archaic Rune"}
 data.Quest[98601]={["name"]="A Difficult Path"}
+data.Quest[98685]={["name"]="Libram of Binding"}
 data.Quest[98731]={["name"]="Blessings of the Great Cat Spirit"}
 data.Quest[98738]={["name"]="Blessings of the Great Windborne Cat Spirit"}
 data.Quest[98739]={["name"]="Blessings of the Great Cat Spirit"}
@@ -45344,6 +45573,8 @@ data.Quest[98912]={["name"]="Darkspear's Advanced Care Package"}
 data.Quest[98913]={["name"]="Theramore Basic Care Package"}
 data.Quest[98914]={["name"]="Darkspear's Standard Care Package"}
 data.Quest[98915]={["name"]="Darkspear's Advanced Care Package"}
+data.Quest[98918]={["name"]="Conquering the Isles"}
+data.Quest[98919]={["name"]="Conquering the Island"}
 data.Quest[98977]={["name"]="Mossheart the Elder"}
 data.Quest[98983]={["name"]="Frostleaf the Elder"}
 data.Quest[99046]={["name"]="The Lost Runner"}
@@ -45400,18 +45631,28 @@ data.Quest[99206]={["name"]="Swift as the Wind"}
 data.Quest[99207]={["name"]="Swift as the Wind"}
 data.Quest[99208]={["name"]="Swift as the Wind"}
 data.Quest[99209]={["name"]="Swift as the Wind"}
+data.Quest[99210]={["name"]="An Epic Ride"}
+data.Quest[99211]={["name"]="An Epic Ride"}
+data.Quest[99212]={["name"]="An Epic Ride"}
 data.Quest[99213]={["name"]="An Epic Ride"}
 data.Quest[99214]={["name"]="An Epic Ride"}
 data.Quest[99215]={["name"]="An Epic Ride"}
+data.Quest[99216]={["name"]="An Epic Ride"}
+data.Quest[99217]={["name"]="An Epic Ride"}
+data.Quest[99218]={["name"]="An Epic Ride"}
 data.Quest[99233]={["name"]="Brawl at the Maul"}
+data.Quest[99234]={["name"]="Brawl at the Maul"}
 data.Quest[99257]={["name"]="A Heart of Crystal"}
 data.Quest[99258]={["name"]="Mana Mania"}
 data.Quest[99260]={["name"]="Fillion's Mission"}
 data.Quest[99267]={["name"]="An Unfortunate End"}
 data.Quest[99326]={["name"]="Your First Horse"}
+data.Quest[99366]={["name"]="An Epic Ride"}
+data.Quest[99367]={["name"]="An Epic Ride"}
 data.Quest[99411]={["name"]="Kyle's Gone Missing!"}
 data.Quest[99435]={["name"]="The Great Masquerade"}
 data.Quest[99670]={["name"]="Return to Jereman"}
+data.Quest[100282]={["name"]="Again Into the Great Ossuary"}
 data.Item[159].relatedQuests={16,99050}
 data.Item[182].relatedQuests={6}
 data.Item[723].relatedQuests={22}
@@ -45735,7 +45976,7 @@ data.Item[3842].relatedQuests={2753}
 data.Item[3848].relatedQuests={94227}
 data.Item[3851].relatedQuests={2754}
 data.Item[3853].relatedQuests={1203,5284,5302,8781,94273}
-data.Item[3855].relatedQuests={5284,5302,8786}
+data.Item[3855].relatedQuests={5284,5302,8786,92818}
 data.Item[3857].relatedQuests={3375,7736,8241,8242,9266}
 data.Item[3860].relatedQuests={2761,2762,2763,6861,6862,8545,8546}
 data.Item[3862].relatedQuests={571}
@@ -46068,7 +46309,7 @@ data.Item[5717].relatedQuests={1080}
 data.Item[5718].relatedQuests={1079}
 data.Item[5734].relatedQuests={1093}
 data.Item[5736].relatedQuests={1096}
-data.Item[5739].relatedQuests={7883}
+data.Item[5739].relatedQuests={7883,92817}
 data.Item[5766].relatedQuests={94247}
 data.Item[5770].relatedQuests={1796}
 data.Item[5792].relatedQuests={1101}
@@ -46129,7 +46370,7 @@ data.Item[5965].relatedQuests={94293}
 data.Item[5996].relatedQuests={94219}
 data.Item[5997].relatedQuests={1581}
 data.Item[6037].relatedQuests={50,2762,4083}
-data.Item[6040].relatedQuests={2758}
+data.Item[6040].relatedQuests={2758,80241}
 data.Item[6041].relatedQuests={94270}
 data.Item[6048].relatedQuests={94214}
 data.Item[6049].relatedQuests={94263}
@@ -46328,9 +46569,9 @@ data.Item[7929].relatedQuests={94327}
 data.Item[7930].relatedQuests={2773}
 data.Item[7931].relatedQuests={2771}
 data.Item[7933].relatedQuests={2772}
-data.Item[7935].relatedQuests={5283,5301}
-data.Item[7936].relatedQuests={5283,5301,8540,8805}
-data.Item[7937].relatedQuests={5283,5301}
+data.Item[7935].relatedQuests={5283,5301,85712,85713}
+data.Item[7936].relatedQuests={5283,5301,8540,8805,85712,85713}
+data.Item[7937].relatedQuests={5283,5301,85712,85713}
 data.Item[7941].relatedQuests={5284,5302,94279}
 data.Item[7942].relatedQuests={94272}
 data.Item[7943].relatedQuests={94276}
@@ -46485,7 +46726,7 @@ data.Item[9740].relatedQuests={914}
 data.Item[9741].relatedQuests={914}
 data.Item[9998].relatedQuests={94310}
 data.Item[10004].relatedQuests={94307}
-data.Item[10008].relatedQuests={94313}
+data.Item[10008].relatedQuests={92814,94313}
 data.Item[10009].relatedQuests={94311}
 data.Item[10023].relatedQuests={94305}
 data.Item[10025].relatedQuests={94358}
@@ -46575,6 +46816,7 @@ data.Item[11127].relatedQuests={3902}
 data.Item[11128].relatedQuests={6026,94221}
 data.Item[11129].relatedQuests={7201}
 data.Item[11131].relatedQuests={3883}
+data.Item[11135].relatedQuests={92755}
 data.Item[11143].relatedQuests={3922}
 data.Item[11144].relatedQuests={94277}
 data.Item[11149].relatedQuests={3924}
@@ -46703,7 +46945,7 @@ data.Item[12358].relatedQuests={4768}
 data.Item[12359].relatedQuests={6026,6861,6862,7653,7654,7655,7656,7657,7658,7659,8499,8500,9234,9235,9236}
 data.Item[12360].relatedQuests={5067,5068,7630,7642,8728,9034,9036,9037,9038,9039,9040,9041,9042,9043,9044,9045,9046,9047,9048,9049,9050,9054,9055,9056,9057,9058,9059,9060,9061,9068,9069,9070,9071,9072,9073,9074,9075,9077,9078,9082,9084,9230,9234,9235,9236,97179}
 data.Item[12361].relatedQuests={8728,9230,9232}
-data.Item[12363].relatedQuests={5063,9093,9101,9102,9109,9110,9117,9118,9121,9122}
+data.Item[12363].relatedQuests={5063,9093,9101,9102,9109,9110,9117,9118,9121,9122,98685}
 data.Item[12364].relatedQuests={8779,8807}
 data.Item[12366].relatedQuests={3783}
 data.Item[12367].relatedQuests={977}
@@ -46821,6 +47063,7 @@ data.Item[13448].relatedQuests={5341,5343}
 data.Item[13450].relatedQuests={5341,5343}
 data.Item[13451].relatedQuests={5341,5343}
 data.Item[13457].relatedQuests={94318}
+data.Item[13459].relatedQuests={92754}
 data.Item[13461].relatedQuests={9201}
 data.Item[13469].relatedQuests={5342}
 data.Item[13470].relatedQuests={5344}
@@ -46860,7 +47103,7 @@ data.Item[14256].relatedQuests={8419,8420}
 data.Item[14339].relatedQuests={4812}
 data.Item[14341].relatedQuests={5518,5519}
 data.Item[14342].relatedQuests={6032,8782,8808,8947,9071,9090,9092,9095,9096,9097,9098,9099,9100,9101,9103,9104,9105,9106,9107,9108,9109,9111,9112,9113,9114,9115,9116,9117}
-data.Item[14344].relatedQuests={7483,7484,7485,7627,8332,8333,8341,8342,8779,8807,8950}
+data.Item[14344].relatedQuests={7483,7484,7485,7627,8332,8333,8341,8342,8779,8807,8950,98685}
 data.Item[14395].relatedQuests={5725}
 data.Item[14396].relatedQuests={5725}
 data.Item[14529].relatedQuests={8522,8523,8609,8610}
@@ -46939,78 +47182,78 @@ data.Item[16642].relatedQuests={6504}
 data.Item[16643].relatedQuests={6504}
 data.Item[16644].relatedQuests={6504}
 data.Item[16663].relatedQuests={6502,6602}
-data.Item[16666].relatedQuests={9011}
-data.Item[16667].relatedQuests={9011}
-data.Item[16668].relatedQuests={8957}
-data.Item[16669].relatedQuests={8957}
-data.Item[16670].relatedQuests={8957}
+data.Item[16666].relatedQuests={9011,84208}
+data.Item[16667].relatedQuests={9011,84208}
+data.Item[16668].relatedQuests={8957,84192,97449}
+data.Item[16669].relatedQuests={8957,84192,97449}
+data.Item[16670].relatedQuests={8957,84192,97449}
 data.Item[16671].relatedQuests={8918,84160,97447}
-data.Item[16672].relatedQuests={8942}
-data.Item[16673].relatedQuests={8942}
-data.Item[16674].relatedQuests={9000,9008}
-data.Item[16675].relatedQuests={8952,9017}
-data.Item[16676].relatedQuests={8931,8938}
-data.Item[16677].relatedQuests={9000,9008}
-data.Item[16678].relatedQuests={8952,9017}
-data.Item[16679].relatedQuests={8952,9017}
-data.Item[16680].relatedQuests={8931,8938}
-data.Item[16681].relatedQuests={8906,8914,84156}
-data.Item[16682].relatedQuests={8953,9018}
-data.Item[16683].relatedQuests={8907,8915}
-data.Item[16684].relatedQuests={8932,8939}
-data.Item[16685].relatedQuests={8932,8939}
+data.Item[16672].relatedQuests={8942,84176,97448}
+data.Item[16673].relatedQuests={8942,84176,97448}
+data.Item[16674].relatedQuests={9000,9008,84196,84204}
+data.Item[16675].relatedQuests={8952,9017,84180,84188}
+data.Item[16676].relatedQuests={8931,8938,84164,84172}
+data.Item[16677].relatedQuests={9000,9008,84196,84204}
+data.Item[16678].relatedQuests={8952,9017,84180,84188}
+data.Item[16679].relatedQuests={8952,9017,84180,84188}
+data.Item[16680].relatedQuests={8931,8938,84164,84172}
+data.Item[16681].relatedQuests={8906,8914,84148,84156}
+data.Item[16682].relatedQuests={8953,9018,84181,84189}
+data.Item[16683].relatedQuests={8907,8915,84149,84157}
+data.Item[16684].relatedQuests={8932,8939,84165,84173}
+data.Item[16685].relatedQuests={8932,8939,84165,84173}
 data.Item[16686].relatedQuests={9001,9014}
-data.Item[16687].relatedQuests={8953,9018}
+data.Item[16687].relatedQuests={8953,9018,84181,84189}
 data.Item[16688].relatedQuests={9001,9014}
-data.Item[16689].relatedQuests={8953,9018}
+data.Item[16689].relatedQuests={8953,9018,84181,84189}
 data.Item[16690].relatedQuests={9003,9009}
-data.Item[16691].relatedQuests={8955,9019}
-data.Item[16692].relatedQuests={8934,8940}
+data.Item[16691].relatedQuests={8955,9019,84183,84190}
+data.Item[16692].relatedQuests={8934,8940,84167,84174}
 data.Item[16693].relatedQuests={9003,9009}
-data.Item[16694].relatedQuests={8955,9019}
-data.Item[16695].relatedQuests={8955,9019}
-data.Item[16696].relatedQuests={8934,8940}
+data.Item[16694].relatedQuests={8955,9019,84183,84190}
+data.Item[16695].relatedQuests={8955,9019,84183,84190}
+data.Item[16696].relatedQuests={8934,8940,84167,84174}
 data.Item[16697].relatedQuests={8909,8916,84151,84158}
 data.Item[16698].relatedQuests={9005,9012}
-data.Item[16699].relatedQuests={8958,9021}
+data.Item[16699].relatedQuests={8958,9021,84193}
 data.Item[16700].relatedQuests={9005,9012}
-data.Item[16701].relatedQuests={8958,9021}
-data.Item[16702].relatedQuests={8936,8943}
+data.Item[16701].relatedQuests={8958,9021,84193}
+data.Item[16702].relatedQuests={8936,8943,84169,84177}
 data.Item[16703].relatedQuests={8911,8919,84153,84161}
-data.Item[16704].relatedQuests={8958,9021}
-data.Item[16705].relatedQuests={8936,8943}
-data.Item[16706].relatedQuests={8999,9007}
-data.Item[16707].relatedQuests={9004,9010}
-data.Item[16708].relatedQuests={8956,9020}
-data.Item[16709].relatedQuests={8956,9020}
+data.Item[16704].relatedQuests={8958,9021,84193}
+data.Item[16705].relatedQuests={8936,8943,84169,84177}
+data.Item[16706].relatedQuests={8999,9007,84195,84203}
+data.Item[16707].relatedQuests={9004,9010,84200,84207}
+data.Item[16708].relatedQuests={8956,9020,84184,84191}
+data.Item[16709].relatedQuests={8956,9020,84184,84191}
 data.Item[16710].relatedQuests={8910,8917,84152,84159}
-data.Item[16711].relatedQuests={8956,9020}
-data.Item[16712].relatedQuests={8935,8941}
-data.Item[16713].relatedQuests={8935,8941}
+data.Item[16711].relatedQuests={8956,9020,84184,84191}
+data.Item[16712].relatedQuests={8935,8941,84168,84175}
+data.Item[16713].relatedQuests={8935,8941,84168,84175}
 data.Item[16714].relatedQuests={8905,8913,84147,84155}
-data.Item[16715].relatedQuests={8951,9016}
+data.Item[16715].relatedQuests={8951,9016,84179,84187}
 data.Item[16716].relatedQuests={8926,8927,84163,84171}
 data.Item[16717].relatedQuests={8926,8927,84163,84171}
-data.Item[16718].relatedQuests={8951,9016}
-data.Item[16719].relatedQuests={8951,9016}
-data.Item[16720].relatedQuests={8999,9007}
-data.Item[16721].relatedQuests={9004,9010}
-data.Item[16722].relatedQuests={8908,84150}
+data.Item[16718].relatedQuests={8951,9016,84179,84187}
+data.Item[16719].relatedQuests={8951,9016,84179,84187}
+data.Item[16720].relatedQuests={8999,9007,84195,84203}
+data.Item[16721].relatedQuests={9004,9010,84200,84207}
+data.Item[16722].relatedQuests={8908,84150,97411}
 data.Item[16723].relatedQuests={8933,84166,97412}
 data.Item[16724].relatedQuests={8933,84166,97412}
-data.Item[16725].relatedQuests={8954}
-data.Item[16726].relatedQuests={9002}
-data.Item[16727].relatedQuests={9002}
-data.Item[16728].relatedQuests={8954}
-data.Item[16729].relatedQuests={8954}
-data.Item[16730].relatedQuests={9006,9013}
-data.Item[16731].relatedQuests={9006,9013}
-data.Item[16732].relatedQuests={8959,9022}
-data.Item[16733].relatedQuests={8959,9022}
-data.Item[16734].relatedQuests={8959,9022}
+data.Item[16725].relatedQuests={8954,84182,97413}
+data.Item[16726].relatedQuests={9002,84198,97414}
+data.Item[16727].relatedQuests={9002,84198,97414}
+data.Item[16728].relatedQuests={8954,84182,97413}
+data.Item[16729].relatedQuests={8954,84182,97413}
+data.Item[16730].relatedQuests={9006,9013,84202,84210}
+data.Item[16731].relatedQuests={9006,9013,84202,84210}
+data.Item[16732].relatedQuests={8959,9022,84186,84194}
+data.Item[16733].relatedQuests={8959,9022,84186,84194}
+data.Item[16734].relatedQuests={8959,9022,84186,84194}
 data.Item[16735].relatedQuests={8912,8920,84154,84162}
-data.Item[16736].relatedQuests={8937,8944}
-data.Item[16737].relatedQuests={8937,8944}
+data.Item[16736].relatedQuests={8937,8944,84170,84178}
+data.Item[16737].relatedQuests={8937,8944,84170,84178}
 data.Item[16742].relatedQuests={6571}
 data.Item[16743].relatedQuests={6571}
 data.Item[16744].relatedQuests={6571}
@@ -47108,7 +47351,7 @@ data.Item[18331].relatedQuests={9208}
 data.Item[18332].relatedQuests={7483}
 data.Item[18333].relatedQuests={7484}
 data.Item[18334].relatedQuests={7485}
-data.Item[18335].relatedQuests={7483,7484,7485,7646,7667,97168,97184}
+data.Item[18335].relatedQuests={7483,7484,7485,7646,7667,97168,97184,98685}
 data.Item[18336].relatedQuests={1318,7703}
 data.Item[18412].relatedQuests={7848}
 data.Item[18426].relatedQuests={7488,7489}
@@ -47385,7 +47628,7 @@ data.Item[21508].relatedQuests={8573}
 data.Item[21515].relatedQuests={8574}
 data.Item[21829].relatedQuests={8979,9024}
 data.Item[21833].relatedQuests={8979,9024}
-data.Item[21928].relatedQuests={8905,8906,8907,8908,8909,8910,8911,8912,84147,84150,84151,84152,84153,84154,97447}
+data.Item[21928].relatedQuests={8905,8906,8907,8908,8909,8910,8911,8912,84147,84148,84149,84150,84151,84152,84153,84154,97447}
 data.Item[21935].relatedQuests={8924}
 data.Item[21936].relatedQuests={8924}
 data.Item[21937].relatedQuests={8924}
@@ -47445,7 +47688,7 @@ data.Item[22373].relatedQuests={9077,9078,9079,9080,9081,9082,9083,9084,9086,908
 data.Item[22374].relatedQuests={9054,9055,9056,9057,9058,9059,9060,9061,9068,9069,9070,9071,9072,9073,9074,9075}
 data.Item[22375].relatedQuests={9034,9036,9037,9038,9039,9040,9041,9042,9043,9044,9045,9046,9047,9048,9049,9050}
 data.Item[22376].relatedQuests={9095,9096,9097,9098,9099,9100,9101,9102,9103,9104,9105,9106,9107,9108,9109,9110,9111,9112,9113,9114,9115,9116,9117,9118}
-data.Item[22381].relatedQuests={8913,8914,8915,8916,8917,8918,8919,8920,84155,84156,84158,84159,84160,84161,84162}
+data.Item[22381].relatedQuests={8913,8914,8915,8916,8917,8918,8919,8920,84155,84156,84157,84158,84159,84160,84161,84162,97411}
 data.Item[22434].relatedQuests={9052}
 data.Item[22435].relatedQuests={9052}
 data.Item[22444].relatedQuests={9053}
@@ -47493,6 +47736,7 @@ data.Item[209872].relatedQuests={78132}
 data.Item[209873].relatedQuests={78133}
 data.Item[209874].relatedQuests={78134}
 data.Item[210177].relatedQuests={79096}
+data.Item[210183].relatedQuests={78261}
 data.Item[210187].relatedQuests={78270}
 data.Item[210953].relatedQuests={78676}
 data.Item[211269].relatedQuests={78823}
@@ -47522,9 +47766,27 @@ data.Item[219402].relatedQuests={81741}
 data.Item[219404].relatedQuests={81736}
 data.Item[219405].relatedQuests={81737}
 data.Item[219406].relatedQuests={81738}
+data.Item[219454].relatedQuests={81833}
+data.Item[219486].relatedQuests={81834}
+data.Item[219487].relatedQuests={81835}
+data.Item[219488].relatedQuests={81826}
+data.Item[219490].relatedQuests={81830}
+data.Item[219491].relatedQuests={81832}
+data.Item[219514].relatedQuests={81865}
+data.Item[219515].relatedQuests={81866}
+data.Item[219517].relatedQuests={81867}
+data.Item[219518].relatedQuests={81864}
+data.Item[219519].relatedQuests={81863}
+data.Item[219520].relatedQuests={81861}
 data.Item[219776].relatedQuests={81733}
 data.Item[219778].relatedQuests={81734}
 data.Item[219803].relatedQuests={81735}
+data.Item[219928].relatedQuests={81789}
+data.Item[219937].relatedQuests={81817}
+data.Item[219938].relatedQuests={81820}
+data.Item[219957].relatedQuests={81858}
+data.Item[219958].relatedQuests={81859}
+data.Item[219959].relatedQuests={81860}
 data.Item[220166].relatedQuests={81790}
 data.Item[220167].relatedQuests={81790}
 data.Item[220168].relatedQuests={81790}
@@ -47539,6 +47801,10 @@ data.Item[220349].relatedQuests={81953}
 data.Item[220350].relatedQuests={81954}
 data.Item[220352].relatedQuests={81955}
 data.Item[220353].relatedQuests={81956}
+data.Item[221256].relatedQuests={93162}
+data.Item[221257].relatedQuests={93162}
+data.Item[221258].relatedQuests={93162}
+data.Item[221259].relatedQuests={93162}
 data.Item[221359].relatedQuests={82084}
 data.Item[221360].relatedQuests={82084}
 data.Item[221361].relatedQuests={82084}
@@ -47614,7 +47880,7 @@ data.Item[251641].relatedQuests={93759}
 data.Item[251781].relatedQuests={92446}
 data.Item[251918].relatedQuests={92473}
 data.Item[251924].relatedQuests={92466}
-data.Item[251961].relatedQuests={92458,96984}
+data.Item[251961].relatedQuests={92458,92459,96984,97287}
 data.Item[251983].relatedQuests={92456}
 data.Item[252661].relatedQuests={92550}
 data.Item[252665].relatedQuests={92470}
@@ -47630,12 +47896,17 @@ data.Item[253597].relatedQuests={92684}
 data.Item[253710].relatedQuests={92706}
 data.Item[253711].relatedQuests={92707}
 data.Item[254378].relatedQuests={92741}
+data.Item[254392].relatedQuests={92743}
 data.Item[254432].relatedQuests={92811,92812,93224,93225}
 data.Item[254546].relatedQuests={92742}
 data.Item[254547].relatedQuests={92742}
 data.Item[254548].relatedQuests={92744}
+data.Item[254663].relatedQuests={92844}
 data.Item[254676].relatedQuests={92747}
 data.Item[254692].relatedQuests={92858}
+data.Item[254840].relatedQuests={92847}
+data.Item[254841].relatedQuests={92847}
+data.Item[254842].relatedQuests={92873}
 data.Item[254871].relatedQuests={93927}
 data.Item[254877].relatedQuests={92878}
 data.Item[255007].relatedQuests={92909,92911}
@@ -47643,12 +47914,19 @@ data.Item[255010].relatedQuests={92909}
 data.Item[255656].relatedQuests={96010}
 data.Item[255657].relatedQuests={96010}
 data.Item[255658].relatedQuests={92834,93740}
+data.Item[255662].relatedQuests={96018}
+data.Item[255875].relatedQuests={93037}
+data.Item[255878].relatedQuests={93044}
+data.Item[255945].relatedQuests={93041}
+data.Item[256061].relatedQuests={93045}
+data.Item[256892].relatedQuests={93129}
 data.Item[257107].relatedQuests={92850}
 data.Item[257128].relatedQuests={93160}
 data.Item[257941].relatedQuests={93317}
 data.Item[257942].relatedQuests={93318}
 data.Item[257945].relatedQuests={93319}
 data.Item[258296].relatedQuests={93404}
+data.Item[258323].relatedQuests={93406}
 data.Item[258530].relatedQuests={93430}
 data.Item[258735].relatedQuests={93450}
 data.Item[258771].relatedQuests={93165,93459}
@@ -47658,7 +47936,7 @@ data.Item[259226].relatedQuests={93546}
 data.Item[259461].relatedQuests={93568}
 data.Item[259893].relatedQuests={93574}
 data.Item[260176].relatedQuests={95568}
-data.Item[260237].relatedQuests={93604}
+data.Item[260237].relatedQuests={93604,93606}
 data.Item[260244].relatedQuests={93606}
 data.Item[260247].relatedQuests={93609}
 data.Item[260347].relatedQuests={93644}
@@ -47675,6 +47953,7 @@ data.Item[262816].relatedQuests={93833}
 data.Item[262818].relatedQuests={93831}
 data.Item[262917].relatedQuests={93862}
 data.Item[263028].relatedQuests={93827}
+data.Item[263030].relatedQuests={93830}
 data.Item[263227].relatedQuests={93407}
 data.Item[263415].relatedQuests={93927}
 data.Item[263418].relatedQuests={93927}
@@ -47834,6 +48113,7 @@ data.Item[264160].relatedQuests={94360}
 data.Item[264356].relatedQuests={94373}
 data.Item[264360].relatedQuests={94399}
 data.Item[264361].relatedQuests={94399}
+data.Item[264501].relatedQuests={97029}
 data.Item[264693].relatedQuests={94440}
 data.Item[265105].relatedQuests={94485}
 data.Item[265140].relatedQuests={94486}
@@ -47850,7 +48130,7 @@ data.Item[265751].relatedQuests={95427,95562}
 data.Item[265773].relatedQuests={94500}
 data.Item[265806].relatedQuests={94734}
 data.Item[265808].relatedQuests={94734}
-data.Item[265837].relatedQuests={94768,94890}
+data.Item[265837].relatedQuests={94768,94890,94891,94894}
 data.Item[266156].relatedQuests={94842}
 data.Item[266157].relatedQuests={94842}
 data.Item[266251].relatedQuests={94858}
@@ -47922,7 +48202,7 @@ data.Item[270311].relatedQuests={95775,95787}
 data.Item[270333].relatedQuests={95789}
 data.Item[270343].relatedQuests={95788}
 data.Item[270435].relatedQuests={91317}
-data.Item[270865].relatedQuests={95810}
+data.Item[270865].relatedQuests={95810,98824}
 data.Item[270866].relatedQuests={95664}
 data.Item[270897].relatedQuests={95816,95819}
 data.Item[271100].relatedQuests={95697}
@@ -47949,16 +48229,22 @@ data.Item[271823].relatedQuests={95975}
 data.Item[271828].relatedQuests={95991,95992}
 data.Item[271872].relatedQuests={95999}
 data.Item[271877].relatedQuests={96009}
-data.Item[271892].relatedQuests={95183}
+data.Item[271892].relatedQuests={95183,96027}
 data.Item[271894].relatedQuests={95928}
 data.Item[271898].relatedQuests={95928}
 data.Item[271902].relatedQuests={95928}
 data.Item[271912].relatedQuests={95928}
 data.Item[271972].relatedQuests={95790}
 data.Item[272004].relatedQuests={96063}
+data.Item[272017].relatedQuests={96075}
+data.Item[272018].relatedQuests={96075}
+data.Item[272019].relatedQuests={96075}
 data.Item[272020].relatedQuests={96076}
 data.Item[272021].relatedQuests={96076}
 data.Item[272022].relatedQuests={96076}
+data.Item[272026].relatedQuests={96088}
+data.Item[272027].relatedQuests={96088}
+data.Item[272028].relatedQuests={96088}
 data.Item[272190].relatedQuests={96126}
 data.Item[272448].relatedQuests={95036}
 data.Item[272936].relatedQuests={91698}
@@ -47966,7 +48252,7 @@ data.Item[272973].relatedQuests={92317}
 data.Item[272974].relatedQuests={92500}
 data.Item[273001].relatedQuests={96241}
 data.Item[273008].relatedQuests={95380}
-data.Item[273050].relatedQuests={97327}
+data.Item[273050].relatedQuests={96246,97327}
 data.Item[273164].relatedQuests={96252}
 data.Item[273169].relatedQuests={96800}
 data.Item[273181].relatedQuests={96260}
@@ -47986,6 +48272,8 @@ data.Item[274044].relatedQuests={79358,79361}
 data.Item[274045].relatedQuests={79358,79361}
 data.Item[274046].relatedQuests={79358,79361}
 data.Item[274047].relatedQuests={79358,79361}
+data.Item[274162].relatedQuests={93444}
+data.Item[274163].relatedQuests={96301}
 data.Item[274286].relatedQuests={96393}
 data.Item[274287].relatedQuests={92017}
 data.Item[274288].relatedQuests={92017}
@@ -47996,9 +48284,10 @@ data.Item[274463].relatedQuests={79360,96264}
 data.Item[274586].relatedQuests={92014}
 data.Item[274617].relatedQuests={92702}
 data.Item[274800].relatedQuests={96561}
-data.Item[274895].relatedQuests={98887,98888,98889,98890,98891,98892,98893,98895,98896,98897,98899,98900,98901}
+data.Item[274895].relatedQuests={98887,98888,98889,98890,98891,98892,98893,98894,98895,98896,98897,98898,98899,98900,98901,98902}
 data.Item[274949].relatedQuests={91794}
-data.Item[274964].relatedQuests={96603,98477}
+data.Item[274958].relatedQuests={96601}
+data.Item[274964].relatedQuests={96602,96603,98476,98477}
 data.Item[274966].relatedQuests={96609}
 data.Item[274971].relatedQuests={95982}
 data.Item[274975].relatedQuests={95426}
@@ -48074,6 +48363,7 @@ data.Item[278402].relatedQuests={97617}
 data.Item[278403].relatedQuests={97617}
 data.Item[278404].relatedQuests={97617}
 data.Item[278462].relatedQuests={92519}
+data.Item[278515].relatedQuests={97663}
 data.Item[278744].relatedQuests={97821}
 data.Item[278868].relatedQuests={97884}
 data.Item[279082].relatedQuests={97977}
@@ -48085,6 +48375,7 @@ data.Item[279279].relatedQuests={98042}
 data.Item[279379].relatedQuests={86667}
 data.Item[279383].relatedQuests={98069}
 data.Item[279385].relatedQuests={98072}
+data.Item[279389].relatedQuests={98071}
 data.Item[279469].relatedQuests={93680}
 data.Item[279472].relatedQuests={98155}
 data.Item[279505].relatedQuests={86757}
@@ -48148,9 +48439,11 @@ data.Item[281242].relatedQuests={92859,98462}
 data.Item[281246].relatedQuests={97291}
 data.Item[281300].relatedQuests={97291}
 data.Item[282028].relatedQuests={91923}
+data.Item[282712].relatedQuests={98685}
 data.Item[284146].relatedQuests={88757}
 data.Item[284150].relatedQuests={88757}
 data.Item[284705].relatedQuests={88757}
+data.Item[284844].relatedQuests={95682}
 data.Item[284845].relatedQuests={98815}
 data.Item[286008].relatedQuests={99051}
 data.Item[286009].relatedQuests={99052}

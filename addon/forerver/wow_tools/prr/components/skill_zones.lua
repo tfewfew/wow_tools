@@ -876,18 +876,17 @@ local function PriceText(copper)
     return ns.Utilities.Money(copper)
 end
 
--- "Materials: 1g 20s 00c" -- the reagents of one craft by the auction scan;
--- "+ ?" when a reagent has no price, "no price" when none has.
-function SkillZones.CostText(evaluation)
-    local value
+-- The cost of the reagents for one craft by the auction scan;
+-- "+ ?" for partial costs unless markPartialCost is false, "no price" when none has.
+function SkillZones.CostValueText(evaluation, markPartialCost)
     if evaluation.missing > 0 and evaluation.cost == 0 then
-        value = Config.COLOR_HINT .. Text("skill_zones.no_price") .. "|r"
-    elseif evaluation.missing > 0 then
-        value = PriceText(evaluation.cost) .. Config.COLOR_HINT .. " + ?|r"
-    else
-        value = PriceText(evaluation.cost)
+        return Config.COLOR_HINT .. Text("skill_zones.no_price") .. "|r"
     end
-    return Config.COLOR_HINT .. Text("skill_zones.materials") .. "|r " .. value
+    local value = PriceText(evaluation.cost)
+    if evaluation.missing > 0 and markPartialCost ~= false then
+        value = value .. Config.COLOR_HINT .. " + ?|r"
+    end
+    return value
 end
 
 -- "Sale: 2g 05s 00c" -- what one craft makes, by the auction scan; "" for an
@@ -919,7 +918,8 @@ function SkillZones.Show(page, spellID)
         panel.status:SetText(SkillZones.StatusText(ns.SkillRange.Zone(recipe, skill)))
     end
     local evaluation = ns.Dataflows.CraftPlanner.Evaluate(recipe)
-    panel.cost:SetText(SkillZones.CostText(evaluation))
+    local cost = SkillZones.CostValueText(evaluation)
+    panel.cost:SetText(Config.COLOR_HINT .. Text("skill_zones.materials") .. "|r " .. cost)
     panel.sale:SetText(SkillZones.SaleText(evaluation))
     views[panel]:SetVerticalScroll(0)   -- a new recipe: the window and the page from their top
     if wraps[page] then

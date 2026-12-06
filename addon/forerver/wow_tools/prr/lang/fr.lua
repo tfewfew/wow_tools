@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("fr", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Composants :",
         "crafted_by": "Fabriqué par :",
         "reagent_for": "Composant pour :",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("fr", [==[
         }
     },
     "window": {
+        "shopping_lists": "Listes d’achats",
+        "shopping_lists_tooltip": "Affiche le champ de quantité et le bouton de liste d’achats Auctionator dans les recettes.",
+        "shopping_lists_requires_auctionator": "Installez et activez Auctionator pour créer des listes d’achats pour les recettes.",
+        "shopping_craft_count": "Nombre de fabrications. Les quantités de composants par fabrication sont multipliées par ce nombre.",
+        "shopping_create": "Créer ou mettre à jour la liste d’achats Auctionator pour cette recette.",
+        "shopping_names_loading": "Certains noms d’objets sont encore en cours de chargement. Cliquez de nouveau dans un instant.",
         "slot_hint": "Maj+clic sur un objet dans les sacs ou glissez-le ici",
         "reagent_for": "Composant pour (%d) :",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("fr", [==[
             "language": "Langue"
         },
         "sections": {
+            "recipe_costs": "Coûts des composants",
             "general": "Général",
             "crafting": "Artisanat",
             "auction": "Hôtel des ventes",
@@ -138,6 +146,13 @@ ns.Localization.Add("fr", [==[
             "links": "Liens Wowhead",
             "loot_window": "Fenêtre de butin",
             "language": "Langue de l'addon"
+        },
+        "tooltip_visibility": {
+            "name": "Afficher les infobulles quand",
+            "description": "Choisissez quand afficher les lignes de PRR dans ces infobulles.",
+            "always": "Toujours",
+            "shift": "Maj enfoncée",
+            "ctrl": "Ctrl enfoncée"
         },
         "show_tooltip": {
             "name": "Afficher PRR dans les infobulles d'objets",
@@ -158,6 +173,11 @@ ns.Localization.Add("fr", [==[
         "show_auction_price": {
             "name": "Prix à l'hôtel des ventes",
             "description": "Le plus bas prix d'achat immédiat de votre dernier scan du planificateur, avec la date."
+        },
+        "show_recipe_cost": {
+            "name": "Afficher les coûts des composants",
+            "description": "Affiche le prix aux enchères des composants pour une fabrication dans les infobulles des recettes et des objets.",
+            "profession_description": "Affiche les coûts des composants pour ce métier."
         },
         "show_disenchant": {
             "name": "Se désenchante en",

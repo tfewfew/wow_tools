@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("it", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Reagenti:",
         "crafted_by": "Creato con:",
         "reagent_for": "Reagente per:",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("it", [==[
         }
     },
     "window": {
+        "shopping_lists": "Liste della spesa",
+        "shopping_lists_tooltip": "Mostra il campo della quantità e il pulsante della lista della spesa di Auctionator nelle ricette.",
+        "shopping_lists_requires_auctionator": "Installa e attiva Auctionator per creare liste della spesa per le ricette.",
+        "shopping_craft_count": "Numero di creazioni. Le quantità dei reagenti per creazione vengono moltiplicate per questo numero.",
+        "shopping_create": "Crea o aggiorna la lista della spesa di Auctionator per questa ricetta.",
+        "shopping_names_loading": "Alcuni nomi degli oggetti sono ancora in caricamento. Fai clic di nuovo tra poco.",
         "slot_hint": "Maiusc+clic su un oggetto nelle borse o trascinalo qui",
         "reagent_for": "Reagente per (%d):",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("it", [==[
             "language": "Lingua"
         },
         "sections": {
+            "recipe_costs": "Costi dei reagenti",
             "general": "Generale",
             "crafting": "Creazione",
             "auction": "Casa d'aste",
@@ -138,6 +146,13 @@ ns.Localization.Add("it", [==[
             "links": "Link Wowhead",
             "loot_window": "Finestra bottino",
             "language": "Lingua dell'addon"
+        },
+        "tooltip_visibility": {
+            "name": "Mostra i tooltip quando",
+            "description": "Scegli quando mostrare le righe di PRR in questi tooltip.",
+            "always": "Sempre",
+            "shift": "Maiusc premuto",
+            "ctrl": "Ctrl premuto"
         },
         "show_tooltip": {
             "name": "Mostra PRR nei tooltip degli oggetti",
@@ -158,6 +173,11 @@ ns.Localization.Add("it", [==[
         "show_auction_price": {
             "name": "Prezzo d'asta",
             "description": "Il prezzo di acquisto immediato più basso dall'ultima scansione del pianificatore, con la data."
+        },
+        "show_recipe_cost": {
+            "name": "Mostra i costi dei reagenti",
+            "description": "Mostra il costo all’asta dei reagenti per una creazione nei tooltip delle ricette e degli oggetti.",
+            "profession_description": "Mostra i costi dei reagenti per questa professione."
         },
         "show_disenchant": {
             "name": "Si disincanta in",

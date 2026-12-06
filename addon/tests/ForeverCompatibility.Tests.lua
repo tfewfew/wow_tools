@@ -629,7 +629,8 @@ if flavor == "forerver" then
     end
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
-    assert(bestiary.sourceVersion == "2.4.8" and prr.sourceVersion == "1.8.0", "Adopted source versions differ")
+    assert(bestiary.sourceVersion == "2.4.16" and prr.sourceVersion == "1.9.0" and lueur.sourceVersion == "2.2.0",
+        "Adopted source versions differ")
     if TEST_THIRD_PARTY_DISABLED then
         assert(not bestiary.db and not bestiary.BuildBestiary and not RaynnaBestiaryAPI,
             "Disabled Bestiary initialized its runtime")
@@ -715,11 +716,13 @@ if flavor == "forerver" then
             and bestiary.ReferenceItem(271204).drops[250660],
             "Bestiary Forever dungeon source binding failed")
         local hammer = bestiary.ReferenceItem(285289)
-        local observedVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted an observed recipe vendor")
-        local referenceVendor = assert(hammer.drops["vendor:256730"], "Bestiary omitted a reference recipe vendor")
-        assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 248197
-            and observedVendor.details == "Area 17"
+        local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4223"],
+            "Bestiary omitted an observed recipe vendor")
+        local referenceVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted a reference recipe vendor")
+        assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4223
+            and observedVendor.details == "Area 1657"
             and observedVendor.source == "Efficient Games Forever vendor observations"
+            and referenceVendor.details == "Area 17"
             and referenceVendor.source == "DungeonsForeverProf Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
         assert(bestiary.ReferenceItem(16382).drops["vendor:5815"].source
@@ -990,6 +993,8 @@ if flavor == "forerver" then
         GameTooltip:Hide()
 
         local trainerPostCall = assert(trainerSpellPostCall, "PRR did not bind the native spell tooltip post-call")
+        local showRecipeCost = prr.db.settings.showRecipeCost
+        prr.db.settings.showRecipeCost = false
         local trainerLevels = prr.SkillRange.Text(prr.Dataflows.RecipeIndex.Get(9198))
         GameTooltip.lines = {"Native trainer tooltip"}
         GameTooltip.processingInfo = {getterName = "GetTrainerService"}
@@ -1025,6 +1030,17 @@ if flavor == "forerver" then
         trainerPostCall(GameTooltip, {id = 9198})
         assert(#GameTooltip.lines == 2, "PRR added trainer levels to an unrelated or unreadable spell")
         GameTooltip.processingInfo = nil
+        prr.db.settings.showRecipeCost = true
+        function GameTooltip:AddDoubleLine(left, right)
+            assert(type(left) == "string" and type(right) == "string", "PRR cost tooltip line requires two strings")
+            self:AddLine(left)
+        end
+        GameTooltip.lines = {}
+        trainerPostCall(GameTooltip, {id = 9198})
+        assert(#GameTooltip.lines == 2 and GameTooltip.lines[2]:find(text("tooltip.recipe_reagents"), 1, true),
+            "PRR recipe tooltip did not bind the material cost line")
+        GameTooltip.AddDoubleLine = nil
+        prr.db.settings.showRecipeCost = showRecipeCost
         ProfessionsFrame:Hide()
         WoWTools.settings.Open("raynna_bestiary")
         assert(bestiary.optionsPanel and bestiary.optionsPanel:GetParent() == bestiary.settingsPanel,

@@ -6,8 +6,9 @@ local _, Addon = ...
 local T = Addon.Text
 local bestiaryFrame, selectedSubject, showingPreview, isPinned = nil, nil, false, false
 local sourceRows, requestedItems = {}, {}
+local controllerColumn, controllerRow, highlightedRow
 local columns = { { rows = {}, offset = 0 }, { rows = {}, offset = 0 } }
-local itemLockedForAlt = false
+local itemLockedForInspect = false
 local rowTooltipLevel, rowTooltipStrata
 
 -- Tooltip ownership and layering
@@ -237,6 +238,53 @@ local function refreshWindow()
     bestiaryFrame.footer:SetPoint('BOTTOMLEFT', 10, 8)
 end
 
+local function SelectControllerRow(columnIndex, rowIndex)
+    if highlightedRow then highlightedRow:UnlockHighlight() end
+    controllerColumn, controllerRow, highlightedRow = nil, nil, nil
+    local row = columns[columnIndex] and columns[columnIndex].rows[rowIndex]
+    if row and row.entry and row:IsShown() then
+        controllerColumn, controllerRow, highlightedRow = columnIndex, rowIndex, row
+        row:LockHighlight()
+    end
+end
+
+local function ControllerInput(_, key)
+    if not controllerColumn then
+        if key == 'PADBACK' or key == 'PAD2' then bestiaryFrame:Hide() end
+        return
+    end
+    if key == 'PADDLEFT' or key == 'PADDRIGHT' then
+        local other = controllerColumn == 1 and 2 or 1
+        if columns[other].frame:IsShown() and columns[other].rows[1].entry then
+            SelectControllerRow(other, 1)
+        end
+    elseif key == 'PADDUP' or key == 'PADDDOWN' then
+        local column = columns[controllerColumn]
+        local delta = key == 'PADDUP' and -1 or 1
+        local nextRow = controllerRow + delta
+        if column.rows[nextRow] and column.rows[nextRow].entry then
+            SelectControllerRow(controllerColumn, nextRow)
+        elseif nextRow < 1 or nextRow > #column.rows then
+            local previousOffset = column.offset
+            column.offset = column.offset + delta
+            refreshWindow()
+            if column.offset ~= previousOffset then hideRowTooltip() end
+        end
+    elseif key == 'PAD1' then
+        highlightedRow:Click('LeftButton')
+        if bestiaryFrame:IsShown() then SelectControllerRow(1, 1) end
+    elseif key == 'PADBACK' or key == 'PAD2' then
+        bestiaryFrame:Hide()
+    end
+end
+
+function Addon.StartControllerNavigation()
+    if not bestiaryFrame or not bestiaryFrame:IsShown() or not bestiaryFrame.EnableGamePadButton then return end
+    bestiaryFrame:EnableGamePadButton(true)
+    SelectControllerRow(1, 1)
+    if not highlightedRow and columns[2].frame:IsShown() then SelectControllerRow(2, 1) end
+end
+
 -- Open, position and raise the window
 function Addon.ShowBestiary(monster, demo, pin)
     if not bestiaryFrame then
@@ -266,7 +314,7 @@ function Addon.BestiaryDemo()
     Addon.ShowBestiary(Addon.ReferenceMonster(587), true, true)
 end
 
--- Alt-hover selection and item locking
+-- Hover selection and item locking
 local function itemID(value)
     if isReadableValue(value) and type(value) == 'number' and value > 0 then
         return value
@@ -311,12 +359,12 @@ local function showHoveredItem()
     if Addon.db.bestiary.itemHover == false then
         return false
     end
-    if not IsAltKeyDown() then
-        itemLockedForAlt = false
+    if not Addon.InspectHeld() then
+        itemLockedForInspect = false
         return false
     end
     -- Keep the first item stable while crossing other bag slots to reach the list.
-    if itemLockedForAlt then
+    if itemLockedForInspect then
         return true
     end
     if isPinned or (bestiaryFrame:IsShown() and bestiaryFrame:IsMouseOver()) then
@@ -326,7 +374,7 @@ local function showHoveredItem()
     if not id then
         return false
     end
-    itemLockedForAlt = true
+    itemLockedForInspect = true
     if not bestiaryFrame:IsShown() or not selectedSubject or selectedSubject.itemID ~= id then
         Addon.ShowBestiary(Addon.ReferenceItem(id), false, false)
     end
@@ -336,7 +384,7 @@ local function showMouseoverCreature()
     if Addon.db.bestiary.npcHover == false then
         return
     end
-    if isPinned or itemLockedForAlt or bestiaryFrame:IsMouseOver() or not IsAltKeyDown() then
+    if isPinned or itemLockedForInspect or bestiaryFrame:IsMouseOver() or not Addon.InspectHeld() then
         return
     end
     local ok, guid = pcall(UnitGUID, 'mouseover')
@@ -483,7 +531,7 @@ function Addon.BuildBestiary()
                             local craftedItemID = selectedSubject.itemID
                             hideRowTooltip()
                             bestiaryFrame:Hide()
-                            itemLockedForAlt = IsAltKeyDown()
+                            itemLockedForInspect = Addon.InspectHeld()
                             itemWindow.ShowCraftingRecipe(craftedItemID, source.spellID)
                         end
                     elseif source.itemID then
@@ -605,8 +653,13 @@ function Addon.BuildBestiary()
         hideRowTooltip()
         refreshWindow()
     end)
+    if bestiaryFrame.EnableGamePadButton then
+        bestiaryFrame:SetScript('OnGamePadButtonDown', ControllerInput)
+    end
     bestiaryFrame:SetScript('OnHide', function()
-        isPinned, itemLockedForAlt = false, false
+        if bestiaryFrame.EnableGamePadButton then bestiaryFrame:EnableGamePadButton(false) end
+        SelectControllerRow(nil, nil)
+        isPinned, itemLockedForInspect = false, false
         local owner = GameTooltip:GetOwner()
         for _, row in ipairs(sourceRows) do
             if owner == row then
@@ -618,11 +671,11 @@ function Addon.BuildBestiary()
 
     -- Lifetime rules and native tooltip hooks
     local function dismissOutside()
-        if not IsAltKeyDown() then
-            itemLockedForAlt = false
+        if not Addon.InspectHeld() then
+            itemLockedForInspect = false
         end
         if isPinned or bestiaryFrame:IsMouseOver() or columns[1].scrollbar.dragging
-            or columns[2].scrollbar.dragging or IsAltKeyDown() then
+            or columns[2].scrollbar.dragging or Addon.InspectHeld() then
             return
         end
         bestiaryFrame:Hide()
@@ -637,26 +690,25 @@ function Addon.BuildBestiary()
     bestiaryFrame:RegisterEvent('UPDATE_MOUSEOVER_UNIT')
     bestiaryFrame:RegisterEvent('MODIFIER_STATE_CHANGED')
     bestiaryFrame:RegisterEvent('GET_ITEM_INFO_RECEIVED')
-    bestiaryFrame:SetScript('OnEvent', function(_, event, key, state)
-        if event == 'MODIFIER_STATE_CHANGED' and (key == 'LALT' or key == 'RALT') and state == 0 then
-            itemLockedForAlt = false
+    function Addon.UpdateHoverInspection()
+        if not Addon.InspectHeld() then
             dismissOutside()
-            return
+        elseif not showHoveredItem() then
+            showMouseoverCreature()
         end
+    end
+    bestiaryFrame:SetScript('OnEvent', function(_, event)
         if event == 'GET_ITEM_INFO_RECEIVED' then
             if bestiaryFrame:IsShown() then
                 refreshWindow()
             end
         else
-            if not showHoveredItem() then
-                showMouseoverCreature()
-            end
-            dismissOutside()
+            Addon.UpdateHoverInspection()
         end
     end)
     if TooltipDataProcessor and Enum and Enum.TooltipDataType then
         TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(tooltip, data)
-            -- Appended item previews must not take the first selection in an Alt press.
+            -- Appended item previews must not take the first selection during an inspection.
             if tooltip == GameTooltip and data == tooltip:GetPrimaryTooltipData() then
                 showHoveredItem()
             end

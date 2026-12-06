@@ -77,12 +77,12 @@ function Addon.BuildOptions(host)
     panel = host
     label(T("Raynna's Bestiary"), 24, -20, true)
     label(T('Settings save for this character.'), 24, -50)
-    checkbox('Alt-hover monsters', 24, -85, function()
+    checkbox('Inspect hovered monsters', 24, -85, function()
         return Addon.db.bestiary.npcHover ~= false
     end, function(value)
         Addon.db.bestiary.npcHover = value
     end)
-    checkbox('Alt-hover inventory items', 280, -85, function()
+    checkbox('Inspect hovered inventory items', 280, -85, function()
         return Addon.db.bestiary.itemHover ~= false
     end, function(value)
         Addon.db.bestiary.itemHover = value
@@ -127,11 +127,38 @@ function Addon.BuildOptions(host)
         if not InCombatLockdown() then ReloadUI() end
     end)
     label(T('Reload to apply the selected language.'), 185, -366)
-    local namesHint = label(T('Chinese NPC and quest names use QuestieDB translations when available. Missing translations keep their original names.'), 24, -402)
+    label(T('Hover inspection key'), 24, -407)
+    local hoverKey = CreateFrame('DropdownButton', nil, panel, 'WowStyle1DropdownTemplate')
+    hoverKey:SetPoint('TOPLEFT', 245, -397)
+    hoverKey:SetSize(180, 25)
+    local choices = { { 'ALT', 'Alt' }, { 'CTRL', 'Ctrl' }, { 'SHIFT', 'Shift' }, { 'BINDING', T('Game key binding') } }
+    local function refreshHoverKey()
+        local saved = Addon.db.bestiary.hoverKey
+        for _, choice in ipairs(choices) do
+            if saved == choice[1] then
+                hoverKey:SetDefaultText(choice[2])
+                return
+            end
+        end
+        hoverKey:SetDefaultText('Alt')
+    end
+    hoverKey:SetupMenu(function(_, menu)
+        for _, choice in ipairs(choices) do
+            local key, name = choice[1], choice[2]
+            menu:CreateRadio(name, function()
+                return (Addon.db.bestiary.hoverKey or 'ALT') == key
+            end, function()
+                Addon.SetHoverKey(key)
+                refreshHoverKey()
+            end)
+        end
+    end)
+    local namesHint = label(T('Chinese NPC and quest names use QuestieDB translations when available. Missing translations keep their original names.'), 24, -437)
     namesHint:SetWidth(560)
     namesHint:SetWordWrap(true)
     refreshers[#refreshers + 1] = function()
         refreshLanguage()
+        refreshHoverKey()
         reload:SetEnabled(not InCombatLockdown())
     end
     local function refresh()

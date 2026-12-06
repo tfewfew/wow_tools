@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("zh", [==[
 {
     "tooltip": {
+        "recipe_reagents": "材料：",
         "crafted_by": "制作专业：",
         "reagent_for": "材料用于：",
         "created_count": "x%d",
@@ -83,6 +84,12 @@ ns.Localization.Add("zh", [==[
         }
     },
     "window": {
+        "shopping_lists": "购物清单",
+        "shopping_lists_tooltip": "在配方行中显示数量输入框和 Auctionator 购物清单按钮。",
+        "shopping_lists_requires_auctionator": "请安装并启用 Auctionator，以便为配方创建购物清单。",
+        "shopping_craft_count": "制作次数。每次制作所需的材料数量将乘以此数。",
+        "shopping_create": "为此配方创建或更新 Auctionator 购物清单。",
+        "shopping_names_loading": "部分物品名称尚未加载，请稍后再次点击。",
         "slot_hint": "Shift+点击背包中的物品，或将其拖到这里",
         "reagent_for": "材料用于（%d）：",
         "profession_count": "%s（%d）",
@@ -133,6 +140,7 @@ ns.Localization.Add("zh", [==[
             "language": "语言"
         },
         "sections": {
+            "recipe_costs": "材料成本",
             "general": "常规",
             "crafting": "制作",
             "auction": "拍卖行",
@@ -148,6 +156,13 @@ ns.Localization.Add("zh", [==[
             "links": "Wowhead 链接",
             "loot_window": "拾取窗口",
             "language": "插件语言"
+        },
+        "tooltip_visibility": {
+            "name": "鼠标提示显示条件",
+            "description": "选择何时在这些鼠标提示中显示 PRR 信息。",
+            "always": "总是",
+            "shift": "按住 Shift 时",
+            "ctrl": "按住 Ctrl 时"
         },
         "show_tooltip": {
             "name": "在物品提示中显示 PRR",
@@ -168,6 +183,11 @@ ns.Localization.Add("zh", [==[
         "show_auction_price": {
             "name": "拍卖价格",
             "description": "上次规划器扫描到的最低一口价，附扫描日期。"
+        },
+        "show_recipe_cost": {
+            "name": "显示材料成本",
+            "description": "在配方和物品的鼠标提示中显示制作一次所需材料的拍卖行成本。",
+            "profession_description": "显示此专业的材料成本。"
         },
         "show_disenchant": {
             "name": "分解为",

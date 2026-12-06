@@ -14,14 +14,14 @@ local Print, IsSecret, SafeCall, CopyDefaults, Clamp = ns.Print, ns.IsSecret, ns
 local Store, Color, Look = ns.Store, ns.GetColor, ns.Look
 local ApplyCVars, RestoreCVars, RepairSavedCVars = ns.ApplyCVars, ns.RestoreCVars, ns.RepairSavedCVars
 local NameKey, ResolveTarget = ns.NameKey, ns.ResolveTarget
-local ApplySilhouette, ShowLabel, Release, Unmute = ns.ApplySilhouette, ns.ShowLabel, ns.Release, ns.Unmute
+local ApplySilhouette, ShowLabel, Release = ns.ApplySilhouette, ns.ShowLabel, ns.Release
 local Evaluate, SampleName = ns.Evaluate, ns.SampleName
 
 local db, cdb
 ns.OnSettings(function(account, character) db, cdb = account, character end)
 
 
-local SCHEMA = 11 -- version des réglages sauvegardés
+local SCHEMA = 12 -- version des réglages sauvegardés
 
 -- Styles du halo d'avant la version 0.5 -> effet qui les remplace
 local LEGACY_STYLES = { aura = "aura", reticule = "aura", discret = "subtle" }
@@ -116,6 +116,7 @@ end
 local function SanitizeLook()
 	if not EFFECTS[db.effect] or db.effect == "fallback" then db.effect = DEFAULTS.effect end
 	if not ns.IsFont(db.textFont) then db.textFont = DEFAULTS.textFont end
+	if ns.SOUND_IDS[db.sound] == nil then db.sound = DEFAULTS.sound end
 	-- réglages propres aux catégories : seuls restent ceux qui ont un sens
 	for category, own in pairs(db.categorySettings) do
 		if not DEFAULTS.colors[category] or type(own) ~= "table" then
@@ -124,7 +125,7 @@ local function SanitizeLook()
 			for key, value in pairs(own) do
 				local limits = LIMITS[key]
 				if not LOOK[key] or type(value) ~= type(DEFAULTS[key]) or (key == "effect" and (not EFFECTS[value] or value == "fallback"))
-					or (key == "textFont" and not ns.IsFont(value)) then
+					or (key == "textFont" and not ns.IsFont(value)) or (key == "sound" and ns.SOUND_IDS[value] == nil) then
 					own[key] = nil
 				elseif limits then
 					own[key] = Clamp(value, limits[1], limits[2]) + 0
@@ -254,6 +255,17 @@ function ns.LoadSettings()
 				db[key] = nil
 			end
 		end
+		if from < 12 then
+			-- le mode exclusif est parti (2026-11-30) : la CVar qu'il basculait ne sert pas à la lueur, vu
+			-- en jeu. Son réglage s'en va, du profil en service comme des autres ; ce que Lueur gardait de
+			-- ses CVars est rendu au joueur à la connexion (ApplyCVars)
+			db.exclusive = nil
+			if type(db.profiles) == "table" then
+				for _, profile in pairs(db.profiles) do
+					if type(profile) == "table" and type(profile.settings) == "table" then profile.settings.exclusive = nil end
+				end
+			end
+		end
 		db.schema = SCHEMA
 	end
 	if type(db.savedCVars) == "table" then db.savedCVars.SoftTargetInteract = nil end
@@ -302,17 +314,18 @@ end
 local APPLY = {
 	offsetY = Reattach, followAlpha = Reattach, silhouette = ApplySilhouette, showName = RefreshLabel, showIcon = RefreshLabel, textSize = RefreshLabel,
 	textFont = RefreshLabel,
-	hideInCombat = Evaluate, hideInInstance = Evaluate, hideUntrained = Evaluate,
-	nodeSwitch = UpdateTracking, nodeSwitchYards = UpdateTracking,
+	hideInCombat = Evaluate, hideInInstance = Evaluate, hideUntrained = Evaluate, otherReadables = Evaluate,
+	nodeSwitch = UpdateTracking, nodeSwitchYards = UpdateTracking, nodeSwitchRest = UpdateTracking,
 }
 
 function APPLY.enabled()
 	if db.enabled then
+		-- (rallumée par le joueur : elle reprend aussi les CVars qu'un autre addon lui avait prises)
+		ns.ForgetFights()
 		ApplyCVars()
 		Evaluate()
 	else
 		Release()
-		Unmute()
 		RestoreCVars()
 	end
 	UpdateTracking()
@@ -323,14 +336,10 @@ function APPLY.range()
 end
 APPLY.arc = APPLY.range
 
-function APPLY.exclusive()
-	S.gateOpen = nil
-	Evaluate()
-end
-
 -- (le nom et l'icône de Lueur, sur la cible comme dans l'aperçu)
 APPLY.glowOnly = RefreshLabel
 
+-- La touche d'interaction rendue au joueur près d'un PNJ lui est reprise si le réglage s'éteint
 function APPLY.debug()
 	S.lastReport = nil
 end
@@ -524,12 +533,18 @@ local function ResetOptions()
 	ResetTo(CHAR_DEFAULTS, cdb)
 	silhouette.show = false
 	ApplySilhouette()
-	S.gateOpen, S.lastReport = nil, nil
+	S.lastReport = nil
 	if db.enabled then ApplyCVars() end
 	Reattach()
 	RefreshLabel()
 	UpdateTracking()
 	Notify()
+end
+
+-- Joue un des sons qu'un objet peut avoir en s'allumant (Core.lua, SOUNDS), pour l'entendre en le choisissant
+local function PreviewSound(key)
+	local id = ns.SOUND_IDS[key]
+	if id then pcall(PlaySound, id, "SFX") end
 end
 
 -- Active ou désactive Lueur en l'annonçant : sans le menu sous les yeux, rien d'autre ne le dit
@@ -573,7 +588,7 @@ function profiles.Use(id)
 		SanitizeLook()
 		ClampAll()
 		ApplySilhouette()
-		S.gateOpen, S.lastReport = nil, nil
+		S.lastReport = nil
 		if db.enabled then ApplyCVars() end
 		if glow.anchor then glow.targetR, glow.targetG, glow.targetB = Color(glow.category) end
 		Reattach()
@@ -632,6 +647,7 @@ ns.Notify, ns.GetOption, ns.SetOption, ns.IsCategoryShown, ns.SetCategory = Noti
 ns.HasOwnSettings, ns.ClearOwnSettings, ns.SetColor, ns.SetColor2, ns.SwapColors = HasOwnSettings, ClearOwnSettings, SetColor, SetColor2, SwapColors
 ns.IgnoreTarget, ns.IgnoredNames, ns.ToggleIgnored = IgnoreTarget, IgnoredNames, ToggleIgnored
 ns.Toggle, ns.ResetOptions, ns.ShowZone = Toggle, ResetOptions, ShowZone
+ns.PreviewSound = PreviewSound
 
 function ns.IsZoneShown()
 	return silhouette.show == true

@@ -153,11 +153,13 @@ end
 -- { recipe, cost, missing, sale, cut, profit, scannedAt } of one recipe;
 -- numbers in copper, sale, cut and profit nil when not known; cut -- what the
 -- auction house keeps of the sale (settings.planner.auctionCut percent).
-function CraftPlanner.Evaluate(recipe)
+-- getReagentPrice overrides the stored prices for the reagent cost.
+function CraftPlanner.Evaluate(recipe, getReagentPrice)
+    getReagentPrice = getReagentPrice or AuctionPrices.Get
     local cost = 0
     local missing = 0
     for _, reagent in ipairs(recipe.reagents or {}) do
-        local price = AuctionPrices.Get(reagent[1])
+        local price = getReagentPrice(reagent[1])
         if price then
             cost = cost + price * reagent[2]
         else

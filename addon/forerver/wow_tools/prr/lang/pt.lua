@@ -7,6 +7,7 @@ local ADDON, ns = ...
 ns.Localization.Add("pt", [==[
 {
     "tooltip": {
+        "recipe_reagents": "Reagentes:",
         "crafted_by": "Criado com:",
         "reagent_for": "Reagente para:",
         "created_count": "x%d",
@@ -73,6 +74,12 @@ ns.Localization.Add("pt", [==[
         }
     },
     "window": {
+        "shopping_lists": "Listas de compras",
+        "shopping_lists_tooltip": "Mostra o campo de quantidade e o botão da lista de compras do Auctionator nas receitas.",
+        "shopping_lists_requires_auctionator": "Instale e ative o Auctionator para criar listas de compras para receitas.",
+        "shopping_craft_count": "Número de fabricações. As quantidades de reagentes por fabricação são multiplicadas por esse número.",
+        "shopping_create": "Cria ou atualiza a lista de compras do Auctionator para esta receita.",
+        "shopping_names_loading": "Alguns nomes de itens ainda estão carregando. Clique novamente em instantes.",
         "slot_hint": "Shift+clique em um item nas bolsas ou arraste-o aqui",
         "reagent_for": "Reagente para (%d):",
         "profession_count": "%s (%d)",
@@ -123,6 +130,7 @@ ns.Localization.Add("pt", [==[
             "language": "Idioma"
         },
         "sections": {
+            "recipe_costs": "Custos dos reagentes",
             "general": "Geral",
             "crafting": "Criação",
             "auction": "Casa de Leilões",
@@ -138,6 +146,13 @@ ns.Localization.Add("pt", [==[
             "links": "Links do Wowhead",
             "loot_window": "Janela de saque",
             "language": "Idioma do addon"
+        },
+        "tooltip_visibility": {
+            "name": "Mostrar dicas quando",
+            "description": "Escolha quando exibir as linhas do PRR nessas dicas.",
+            "always": "Sempre",
+            "shift": "Shift pressionado",
+            "ctrl": "Ctrl pressionado"
         },
         "show_tooltip": {
             "name": "Mostrar PRR nas dicas de itens",
@@ -158,6 +173,11 @@ ns.Localization.Add("pt", [==[
         "show_auction_price": {
             "name": "Preço no leilão",
             "description": "O menor arremate do item no seu último escaneamento do planejador, com a data."
+        },
+        "show_recipe_cost": {
+            "name": "Mostrar custos dos reagentes",
+            "description": "Mostra o custo no leilão dos reagentes para uma fabricação nas dicas de receitas e itens.",
+            "profession_description": "Mostra os custos dos reagentes para esta profissão."
         },
         "show_disenchant": {
             "name": "Desencanta em",

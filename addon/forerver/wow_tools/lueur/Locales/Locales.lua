@@ -58,17 +58,18 @@ function ns.LanguageChoices()
 	return list
 end
 
--- Adjectifs trop répandus pour rapprocher à eux seuls un objet d'un objectif de quête. Ils sont
--- rangés par langue de client, et non avec les textes : noms d'objets et objectifs viennent du
+-- Adjectifs trop répandus pour rapprocher à eux seuls un objet d'un objectif de quête, et les mots
+-- du mobilier et de ses matières : un banc de pierre de la cathédrale de Hurlevent passait pour un objet
+-- de quête par le mot « stone » d'un objectif (signalé le 2026-11-25). Ils sont rangés par langue de client, et non avec les textes : noms d'objets et objectifs viennent du
 -- client, dans sa langue, quelle que soit la langue affichée et même si elle n'a pas de fichier ici.
 local COMMON_WORDS = {
-	enUS = "small little large great giant ancient",
-	frFR = "petit petite grand grande vieux vieille ancien ancienne",
-	deDE = "klein kleine kleiner kleines kleinen groß große großer großes großen alte alter altes alten uralt uralte uralter",
-	esES = "pequeño pequeña pequeños pequeñas grande grandes viejo vieja viejos viejas antiguo antigua antiguos antiguas",
-	ptBR = "pequeno pequena pequenos pequenas grande grandes velho velha velhos velhas antigo antiga antigos antigas",
-	itIT = "piccolo piccola piccoli piccole grande grandi vecchio vecchia vecchi vecchie antico antica antichi antiche",
-	ruRU = "маленький маленькая маленькое маленькие большой большая большое большие старый старая старое старые древний древняя древнее древние",
+	enUS = "small little large great giant ancient stone wooden bench chair stool table",
+	frFR = "petit petite grand grande vieux vieille ancien ancienne pierre chaise tabouret table",
+	deDE = "klein kleine kleiner kleines kleinen groß große großer großes großen alte alter altes alten uralt uralte uralter stein steinbank stuhl hocker tisch hölzern",
+	esES = "pequeño pequeña pequeños pequeñas grande grandes viejo vieja viejos viejas antiguo antigua antiguos antiguas piedra madera banco silla taburete",
+	ptBR = "pequeno pequena pequenos pequenas grande grandes velho velha velhos velhas antigo antiga antigos antigas pedra madeira banco cadeira",
+	itIT = "piccolo piccola piccoli piccole grande grandi vecchio vecchia vecchi vecchie antico antica antichi antiche pietra legno panca sedia sgabello",
+	ruRU = "маленький маленькая маленькое маленькие большой большая большое большие старый старая старое старые древний древняя древнее древние каменная каменный скамья деревянный",
 }
 
 function ns.CommonWords()

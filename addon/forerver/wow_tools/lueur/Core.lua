@@ -44,12 +44,13 @@ local DEFAULTS = {
 	textSize    = 100,    -- taille de ce nom (% de celle de la police du jeu)
 	textFont    = "game", -- sa police : celle du jeu, ou l'une des autres polices du jeu (Locales.lua)
 	silhouette  = true,   -- la lueur passe derrière le personnage au lieu de le recouvrir
-	exclusive   = true,   -- le jeu ne met en avant (nameplate, icône) que les cibles mises en lumière
 	glowOnly    = false,  -- la lumière seule : ni nom ni icône de Lueur, la nameplate laissée au jeu ou à un autre addon (toujours avec Plumber)
 	hideInCombat   = false,  -- pas de lueur en combat
 	hideInInstance = false,  -- ni en donjon, en raid ou en champ de bataille
 	hideLocked     = false,  -- ni sur un objet que le jeu refuse pour l'instant
 	hideUntrained  = true,   -- ni sur une plante ou un filon quand le personnage n'a pas le métier qui les récolte
+	-- près d'un PNJ ami, le jeu lui donne la cible d'interaction, et un sort de soutien lancé sans cible
+	sound       = "none",   -- son joué quand un nouvel objet s'allume (SOUNDS) ; "none" : aucun
 	debug       = false,
 	language    = "auto",   -- langue des textes : "auto" (celle du client) ou le code d'une langue du dossier Locales
 	questObjects = {},    -- nom d'objet -> titre de sa quête, appris de son infobulle
@@ -65,19 +66,21 @@ local CHAR_DEFAULTS = {
 	bodyShift   = 0,      -- décalage vertical de cette zone (% de la hauteur du personnage)
 	nodeSwitch  = false,  -- deux métiers de récolte : Lueur allume tour à tour le pistage des plantes et celui des minerais
 	nodeSwitchYards = 15, -- distance parcourue entre deux de ces bascules (mètres)
+	nodeSwitchRest = true, -- ... et pas en ville ni à l'auberge (zone de repos), où il n'y a rien à récolter
+	otherReadables = false, -- des autres objets, ne montrer que ceux qui se lisent : livres, écriteaux (curseur loupe)
 }
 
 -- Réglages de personnalisation : chacun vaut pour tous les objets, sauf pour une catégorie qui
 -- a le sien dans db.categorySettings. La couleur, elle, n'existe que par catégorie (db.colors).
 local LOOK = { effect = true, size = true, intensity = true, offsetY = true, followAlpha = true, showName = true, showIcon = true, textSize = true, textFont = true,
-	silhouette = true }
+	silhouette = true, sound = true }
 
 -- Réglages qui font un profil : ceux de la lueur, de sa détection et de son masquage. Le reste de
 -- DEFAULTS vaut pour le compte quel que soit le profil : l'activation, la langue, le diagnostic, le
 -- bouton de la minimap, ce que Lueur a appris et ce que le joueur a écarté. (Settings.lua : profils.)
 local PROFILE = { range = true, arc = true, offsetY = true, size = true, effect = true, categorySettings = true, colors = true,
 	colors2 = true, intensity = true, followAlpha = true, showName = true, showIcon = true, textSize = true, textFont = true, silhouette = true,
-	exclusive = true, glowOnly = true, hideInCombat = true, hideInInstance = true, hideLocked = true, hideUntrained = true }
+	glowOnly = true, hideInCombat = true, hideInInstance = true, hideLocked = true, hideUntrained = true, sound = true }
 
 -- Bornes des réglages numériques, communes aux commandes et aux curseurs du menu
 local LIMITS = {
@@ -91,6 +94,22 @@ local LIMITS = {
 	bodyShift = { -100, 100 },
 	nodeSwitchYards = { 10, 50 },
 }
+
+-- Sons qu'un objet qui s'allume peut jouer : des sons d'interface du jeu (Blizzard_SharedXML/Mainline/
+-- SoundKitConstants.lua, build 1.60.1.71139), par leur numéro, que le client de Classic Era n'a pas
+-- forcément tous : PlaySound échoue alors en silence. Le premier, de NodeSight, est celui de la
+-- demande des joueurs (2026-11-26).
+local SOUNDS = {
+	{ "none" },
+	{ "waypoint", 170270 },  -- UI_MAP_WAYPOINT_SUPER_TRACK_ON
+	{ "ping", 3175 },        -- MAP_PING
+	{ "chime", 73275 },      -- UI_WORLDQUEST_START
+	{ "toast", 18019 },      -- UI_BNET_TOAST
+	{ "coin", 120 },         -- LOOT_WINDOW_COIN_SOUND
+	{ "page", 875 },         -- IG_QUEST_LIST_OPEN
+}
+local SOUND_ORDER, SOUND_IDS = {}, {}
+for index, sound in ipairs(SOUNDS) do SOUND_ORDER[index], SOUND_IDS[sound[1]] = sound[1], sound[2] or false end
 
 -- "chest" : ce qui se fouille (coffres, caisses, tonneaux) ; "bobber" : le flotteur de la ligne de pêche ;
 -- "other" : le reste (portes, boîtes aux lettres…)
@@ -114,11 +133,11 @@ ns.OnSettings(function(account, character) db, cdb = account, character end)
 
 -- Ce que plusieurs fichiers du cœur lisent et écrivent
 ns.state = {
-	gateOpen = nil,       -- l'affichage natif de la cible est-il ouvert ? nil = à réappliquer
 	pendingCVars = false, -- "apply" ou "restore" : ce que le combat a fait remettre à sa fin
 	lineOut = false,      -- la ligne de pêche du joueur est à l'eau, et son flotteur fait partie des objets mis en lumière
 	directWorks = false,  -- GetNamePlateForUnit("softinteract") a déjà abouti pour un objet
 	lastReport = nil,     -- dernière ligne de debug affichée (évite les répétitions)
+	cvarsWaiting = nil,   -- les CVars attendent que le jeu ait fini de charger les siennes (CVars.lua)
 }
 
 ns.glow = { layers = {} }  -- cadre unique de la lueur, état de son animation, couches de tous ses effets
@@ -158,6 +177,22 @@ end
 local function Approach(value, target, step)
 	if value < target then return min(value + step, target) end
 	return max(value - step, target)
+end
+
+-- Carte de la zone, place du joueur sur elle (0 à 1, y vers le sud) et taille de la carte en
+-- mètres ; nil quand le jeu ne le dit pas (en instance)
+local function MapPosition()
+	if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition and C_Map.GetMapWorldSize) then return nil end
+	local map = SafeCall(C_Map.GetBestMapForUnit, "player")
+	if type(map) ~= "number" then return nil end
+	local position = SafeCall(C_Map.GetPlayerMapPosition, map, "player")
+	if type(position) ~= "table" or not position.GetXY then return nil end
+	local ok, x, y = pcall(position.GetXY, position)
+	if not ok or IsSecret(x) or IsSecret(y) or type(x) ~= "number" or type(y) ~= "number" then return nil end
+	local sized, wide, tall = pcall(C_Map.GetMapWorldSize, map)
+	if not sized or IsSecret(wide) or IsSecret(tall) or type(wide) ~= "number" or type(tall) ~= "number" then return nil end
+	if wide <= 0 or tall <= 0 then return nil end
+	return map, x, y, wide, tall
 end
 
 -- Table où vit un réglage : celle du personnage, ou celle du compte
@@ -258,6 +293,8 @@ end
 
 -- Ce dont les fichiers suivants se servent
 ns.PROFILE = PROFILE
+ns.SOUND_ORDER, ns.SOUND_IDS = SOUND_ORDER, SOUND_IDS
+ns.MapPosition = MapPosition
 ns.DEFAULTS, ns.CHAR_DEFAULTS, ns.LOOK, ns.LIMITS, ns.CATEGORY_ORDER = DEFAULTS, CHAR_DEFAULTS, LOOK, LIMITS, CATEGORY_ORDER
 ns.Print, ns.IsSecret, ns.SafeCall, ns.CopyDefaults, ns.Clamp, ns.Approach = Print, IsSecret, SafeCall, CopyDefaults, Clamp, Approach
 ns.Store, ns.GetColor, ns.GetColor2, ns.Look, ns.Fold = Store, Color, Color2, Look, Fold

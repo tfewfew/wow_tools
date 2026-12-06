@@ -1,5 +1,5 @@
 WoWTools.prr.RegisterSource(function(...)
--- tooltip.lua -- adds the recipe lines to item tooltips, the gathering lines
+-- tooltip.lua -- adds recipe lines to item and spell tooltips, the gathering lines
 -- to herb and ore nodes in the world and to beasts (components/gather_tooltip.lua).
 -- Modern clients (Forever among them) build tooltips from TooltipDataProcessor;
 -- older ones fire OnTooltipSetItem.
@@ -7,6 +7,9 @@ WoWTools.prr.RegisterSource(function(...)
 local ADDON, ns = ...
 
 local ItemTooltip = ns.Components.ItemTooltip
+local RecipeIndex = ns.Dataflows.RecipeIndex
+local IsSecret = ns.Utilities.IsSecret
+local TooltipTypes = Enum and Enum.TooltipDataType
 
 -- only the main tooltips: not comparison ones and not forbidden ones
 local function IsOwnTooltip(tooltip)
@@ -59,10 +62,48 @@ local function OnTrainerSpell(tooltip, data)
     end
 end
 
-if TooltipDataProcessor and Enum.TooltipDataType then
-    TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, OnItem)
-    if Enum.TooltipDataType.Spell then
-        TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Spell, OnTrainerSpell)
+local function OnRecipe(tooltip, data)
+    if not ns.db or not ns.db.settings.showTooltip or not ns.db.settings.showRecipeCost
+        or tooltip:IsForbidden() then return end
+    if not ns.Utilities.TooltipModeAllows(ns.db.settings.itemTooltipVisibility) then return end
+    if type(data) ~= "table" or IsSecret(data) then return end
+
+    -- A spell embedded in a recipe item already gets its cost in the item tooltip.
+    local primaryData = tooltip.GetPrimaryTooltipData and tooltip:GetPrimaryTooltipData()
+    if IsSecret(primaryData) or (primaryData and primaryData ~= data) then return end
+
+    local spellID = data.id
+    local info = tooltip.GetPrimaryTooltipInfo and tooltip:GetPrimaryTooltipInfo()
+    if type(info) == "table" and not IsSecret(info) then
+        local getterName = info.getterName
+        local arguments = info.getterArgs
+        if not IsSecret(getterName) and getterName == "GetRecipeRankInfo"
+            and type(arguments) == "table" and not IsSecret(arguments) then
+            spellID = arguments[1]
+        end
+    end
+    if not IsSecret(spellID) and type(spellID) ~= "number" and tooltip.GetSpell then
+        local _, tooltipSpellID = tooltip:GetSpell()
+        spellID = tooltipSpellID
+    end
+    if type(spellID) == "number" and not IsSecret(spellID) then
+        local recipe = RecipeIndex.Get(spellID)
+        if recipe and RecipeIndex.IsListed(recipe) then
+            ItemTooltip.AddRecipeCost(tooltip, recipe)
+        end
+    end
+end
+
+if TooltipDataProcessor and TooltipTypes then
+    TooltipDataProcessor.AddTooltipPostCall(TooltipTypes.Item, OnItem)
+    if TooltipTypes.Spell then
+        TooltipDataProcessor.AddTooltipPostCall(TooltipTypes.Spell, function(tooltip, data)
+            OnTrainerSpell(tooltip, data)
+            OnRecipe(tooltip, data)
+        end)
+    end
+    if TooltipTypes.RecipeRankInfo then
+        TooltipDataProcessor.AddTooltipPostCall(TooltipTypes.RecipeRankInfo, OnRecipe)
     end
 else
     GameTooltip:HookScript("OnTooltipSetItem", OnItem)
@@ -76,10 +117,6 @@ end
 local GatherTooltip = ns.Components.GatherTooltip
 local Gathering = ns.Dataflows.Gathering
 local gatherShown = {}           -- [tooltip] = true: the gathering lines are in it already
-
-local function IsSecret(value)
-    return ns.Utilities.IsSecret(value)
-end
 
 local function ObjectID(guid)
     if type(guid) ~= "string" or IsSecret(guid) then return nil end
@@ -109,6 +146,7 @@ end
 
 local function CanAddGathering(tooltip)
     return ns.db ~= nil and tooltip == GameTooltip and not tooltip:IsForbidden() and not gatherShown[tooltip]
+        and ns.Utilities.TooltipModeAllows(ns.db.settings.gatheringTooltipVisibility)
 end
 
 local function AddNode(tooltip, data)
@@ -249,13 +287,31 @@ function ns.Events.ExplainSkinning()
     return lines
 end
 
--- Shift shows the full lists: redraw the tooltip when it is pressed or released.
+local TOOLTIP_MODIFIERS = {
+    LSHIFT = "shift", RSHIFT = "shift",
+    LCTRL = "ctrl", RCTRL = "ctrl",
+}
+
+local function RefreshVisibleTooltip(tooltip)
+    if tooltip.RefreshData and tooltip:IsShown() and not tooltip:IsForbidden() then
+        tooltip:RefreshData()
+    end
+end
+
+-- A configured modifier controls visibility. Shift also expands the item lists.
 ns.Events.On("MODIFIER_STATE_CHANGED", function(key)
-    local isShift = key == "LSHIFT" or key == "RSHIFT"
-    if not isShift then return end
-    local canRefresh = GameTooltip:IsShown() and GameTooltip.RefreshData and GameTooltip:GetItem()
-    if canRefresh then
-        GameTooltip:RefreshData()
+    local modifier = TOOLTIP_MODIFIERS[key]
+    if not modifier or not ns.db then return end
+    local settings = ns.db.settings
+    local refreshItem = settings.showTooltip and settings.itemTooltipVisibility == modifier
+    local refreshGathering = settings.gatheringTooltipVisibility == modifier
+    local expandItem = modifier == "shift" and GameTooltip:IsShown()
+        and not GameTooltip:IsForbidden() and GameTooltip:GetItem()
+    if refreshItem or refreshGathering or expandItem then
+        RefreshVisibleTooltip(GameTooltip)
+    end
+    if refreshItem then
+        RefreshVisibleTooltip(ItemRefTooltip)
     end
 end)
 end)

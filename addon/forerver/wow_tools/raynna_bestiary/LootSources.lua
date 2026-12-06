@@ -81,6 +81,7 @@ local vendorSources = {
     'Efficient Games Forever vendor observations',
     'Efficient Games earlier Forever vendor observations',
     'QuestieDB Forever metadata',
+    'DungeonsForeverProf earlier Forever vendor reference',
 }
 
 -- Bundled quest and location metadata

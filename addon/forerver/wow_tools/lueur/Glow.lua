@@ -11,7 +11,7 @@ local EFFECTS = ns.EFFECTS
 local Lerp, Sized, Tint, Place = ns.Lerp, ns.Sized, ns.Tint, ns.Place
 local S, glow = ns.state, ns.glow
 local SafeCall, IsSecret, Clamp, Approach, Look, Color, Color2 = ns.SafeCall, ns.IsSecret, ns.Clamp, ns.Approach, ns.Look, ns.GetColor, ns.GetColor2
-local GetCVarValue, SetGate = ns.GetCVarValue, ns.SetGate
+local GetCVarValue = ns.GetCVarValue
 
 local db, cdb
 ns.OnSettings(function(account, character) db, cdb = account, character end)
@@ -283,7 +283,7 @@ local function ShowLabel(unit, name, category)
 	local frame = label or CreateLabel()
 	local hasIcon = false
 	if showIcon and unit then
-		hasIcon = SafeCall(SetUnitCursorTexture, frame.icon, unit, nil, true) == true
+		hasIcon = SafeCall(SetUnitCursorTexture, frame.icon, unit, nil, true, false) == true
 	elseif showIcon then
 		hasIcon = frame.icon:SetTexture(CURSORS .. (SAMPLE_CURSOR[category] or SAMPLE_CURSOR.other)) ~= false
 	end
@@ -346,6 +346,23 @@ function glow.Veil(field, frame)
 	if pcall(frame.SetAlpha, frame, 0) then glow[field] = { frame = frame, alpha = alpha } end
 end
 
+-- Ce qu'un autre addon pose directement sur la nameplate, hors du cadre du jeu : l'icône de cible
+-- d'interaction de Platynator (Display/Nameplate.lua, SoftTargetIcon, rattachée à la nameplate même),
+-- qui doublait celle de Lueur (signalé le 2026-11-06 et le 2026-11-22). Les régions de la nameplate
+-- sont masquées avec le reste, leur opacité gardée (glow.veiled) et rendue avec lui.
+local function VeilRegions(plate)
+	local ok, regions = pcall(function() return { plate:GetRegions() } end)
+	if not ok or type(regions) ~= "table" then return end
+	glow.veiled = glow.veiled or {}
+	for _, region in ipairs(regions) do
+		if not glow.veiled[region] then
+			local fine, alpha = pcall(region.GetAlpha, region)
+			if not fine or IsSecret(alpha) or type(alpha) ~= "number" then alpha = 1 end
+			if alpha > 0 and pcall(region.SetAlpha, region, 0) then glow.veiled[region] = alpha end
+		end
+	end
+end
+
 -- Rend au jeu l'affichage de la nameplate que la lueur vient de quitter
 local function RestoreNative()
 	if glow.native then
@@ -353,6 +370,10 @@ local function RestoreNative()
 		glow.native = nil
 	end
 	glow.Veil("nativeIcon", nil)
+	if glow.veiled then
+		for region, alpha in pairs(glow.veiled) do pcall(region.SetAlpha, region, alpha) end
+		glow.veiled = nil
+	end
 end
 
 -- Masque ce que le jeu dessine sur la nameplate qui porte la lueur. Le cadre masqué est gardé :
@@ -363,13 +384,23 @@ local function HideNative(plate)
 	if unitFrame ~= glow.native then RestoreNative() end
 	if unitFrame and pcall(unitFrame.SetAlpha, unitFrame, 0) then glow.native = unitFrame end
 	glow.Veil("nativeIcon", unitFrame and glow.Detached(unitFrame))
+	VeilRegions(plate)
+end
+
+-- Le jeu rend son opacité au cadre de la nameplate chaque fois qu'il en met à jour l'icône centrale
+-- (CompactUnitFrame_UpdateCenterStatusIcon, qui finit par frame:SetAlpha, build 1.60.1.71139) : le nom
+-- et l'icône du jeu revenaient par éclairs jusqu'au regard suivant de Lueur. On le remasque aussitôt.
+-- (NodeSight s'accroche au même endroit.)
+if hooksecurefunc and CompactUnitFrame_UpdateCenterStatusIcon then
+	hooksecurefunc("CompactUnitFrame_UpdateCenterStatusIcon", function(frame)
+		if frame ~= nil and frame == glow.native then pcall(frame.SetAlpha, frame, 0) end
+	end)
 end
 
 -- Plumber (1.9.7, Modules\SoftTargetName.lua) écrit lui-même le nom de la cible d'interaction, avec
 -- l'objectif de quête et une barre d'incantation, dans un cadre posé sur sa nameplate sous l'icône du
 -- jeu, quand son module « Nameplate: Soft Target » est allumé ; et rien quand le jeu ne donne pas de
--- nameplate. Avec lui, Lueur ne met que sa lumière (glow.Bare) et laisse le jeu montrer toutes les
--- cibles (glow.Exclusive). Signalé le 2026-11-09 (Threed : « Perhaps an option to only use the shiny
+-- nameplate. Avec lui, Lueur ne met que sa lumière (glow.Bare). Signalé le 2026-11-09 (Threed : « Perhaps an option to only use the shiny
 -- part and nothing else? »). Son module se lit dans PlumberDB, que Plumber lit lui-même (GetDBBool).
 -- (Plumber se charge après Lueur : seul un oui se retient.)
 function glow.Plumber()
@@ -383,69 +414,6 @@ end
 -- nameplate reste
 function glow.Bare()
 	return db.glowOnly == true or glow.Plumber()
-end
-
--- Le jeu ne montre-t-il que les cibles mises en lumière ?
-function glow.Exclusive()
-	return db.exclusive and not glow.Plumber()
-end
-
--- En combat le jeu ne laisse plus toucher aux CVars, et l'affichage natif a été ouvert juste avant
--- pour que la lueur y paraisse encore (PLAYER_REGEN_DISABLED) : le jeu donne alors une nameplate à
--- toute cible d'interaction, PNJ et cadavres compris, avec leur barre de vie. Celle d'une cible que
--- Lueur n'éclaire pas est donc masquée de la même façon, le temps qu'elle est la cible (`muted`).
--- (Signalé le 2026-10-13 : « certains nameplates de pnj apparaissent en combat avec l'addon, des
--- barres de vies notamment, cela ne devrait pas ».)
-local muted
-
-local function Unmute()
-	-- (l'icône sortie du cadre que la lueur porte désormais : c'est HideNative qui la tient masquée)
-	if glow.mutedIcon and not (glow.nativeIcon and glow.nativeIcon.frame == glow.mutedIcon.frame) then glow.Veil("mutedIcon", nil) end
-	glow.mutedIcon = nil
-	if not muted then return end
-	-- (le même cadre porte la lueur désormais : c'est HideNative qui le tient masqué)
-	if muted ~= glow.native then pcall(muted.SetAlpha, muted, 1) end
-	muted = nil
-end
-
-local function Mute(plate)
-	local ok, unitFrame = pcall(function() return plate.UnitFrame end)
-	if not ok or type(unitFrame) ~= "table" then unitFrame = nil end
-	if unitFrame ~= muted then Unmute() end
-	if unitFrame and pcall(unitFrame.SetAlpha, unitFrame, 0) then muted = unitFrame end
-	glow.Veil("mutedIcon", unitFrame and glow.Detached(unitFrame))
-end
-
--- Les réglages du joueur montreraient-ils la nameplate de cette unité sans qu'elle soit la cible
--- d'interaction ? Celle d'un objet du décor ou d'un mort, jamais. Pour les autres, c'est la CVar de
--- leur camp qui le dit ; faute de pouvoir la lire, ou de savoir le camp, la nameplate est laissée.
-local PLATE_CVARS = {
-	enemy = { "nameplateShowEnemies" },
-	player = { "nameplateShowFriendlyPlayers", "nameplateShowFriends" },
-	npc = { "nameplateShowFriendlyNpcs", "nameplateShowFriends" },
-}
-
-local function PlateOwed(unit)
-	if SafeCall(UnitIsGameObject, unit) == true then return false end
-	if UnitIsDead and SafeCall(UnitIsDead, unit) == true then return false end
-	local hostile = UnitCanAttack and SafeCall(UnitCanAttack, "player", unit)
-	if hostile == nil then return true end
-	local names = PLATE_CVARS[hostile and "enemy" or (UnitIsPlayer and SafeCall(UnitIsPlayer, unit) == true) and "player" or "npc"]
-	local known = false
-	for _, name in ipairs(names) do
-		local value = GetCVarValue(name)
-		if value == "1" then return true end
-		known = known or value ~= nil
-	end
-	return not known
-end
-
--- La cible n'est pas mise en lumière : l'affichage natif se referme. S'il ne le peut pas (en
--- combat), renvoie la nameplate à masquer, sauf en mode non exclusif ou si le joueur la montre de
--- toute façon.
-local function Shut(unit, plate)
-	SetGate(false)
-	if plate and glow.Exclusive() and S.gateOpen ~= false and not PlateOwed(unit) then return plate end
 end
 
 local function CreateGhost()
@@ -673,6 +641,25 @@ local function ProposeState(state)
 	end
 end
 
+-- Le son d'un objet qui s'allume (réglage sound, par catégorie ; demandé le 2026-11-26 par deux
+-- joueurs). Une fois par objet : le même, revu dans les CHIME_AGAIN secondes, ne sonne pas de nouveau.
+-- Un objet se reconnaît à son GUID, sinon à son nom.
+local CHIME_AGAIN = 30
+local chimed = {} -- objet -> moment de son dernier son
+
+local function Chime(unit, name, category)
+	local id = ns.SOUND_IDS[Look(category, "sound")]
+	if not id then return end
+	local now = GetTime()
+	local who = SafeCall(UnitGUID, unit) or name or "?"
+	if chimed[who] and now - chimed[who] < CHIME_AGAIN then return end
+	for other, at in pairs(chimed) do
+		if now - at >= CHIME_AGAIN then chimed[other] = nil end
+	end
+	chimed[who] = now
+	pcall(PlaySound, id, "SFX")
+end
+
 local function Present(plate, unit, name, category, state)
 	-- une nameplate qui change de catégorie se traite comme une autre cible : effet, taille,
 	-- décalage et couleur peuvent tous changer avec elle
@@ -680,6 +667,7 @@ local function Present(plate, unit, name, category, state)
 		glow.held = nil -- une vraie cible : l'aperçu de la fenêtre des réglages lui cède la lueur
 		Release()
 		Attach(plate, category, state)
+		Chime(unit, name, category)
 	else
 		glow.targetR, glow.targetG, glow.targetB = Color(category)
 		ProposeState(state)
@@ -691,5 +679,5 @@ end
 
 -- Ce dont les fichiers suivants se servent
 ns.silhouette, ns.ApplySilhouette, ns.SetState, ns.ShowLabel = silhouette, ApplySilhouette, SetState, ShowLabel
-ns.Release, ns.Attach, ns.Present, ns.Mute, ns.Unmute, ns.Shut = Release, Attach, Present, Mute, Unmute, Shut
+ns.Release, ns.Attach, ns.Present, ns.HideNative = Release, Attach, Present, HideNative
 end)
