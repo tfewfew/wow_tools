@@ -1311,6 +1311,7 @@ local expectedCategories = {
     pet_skills="information", character_info="information",
     macro_generator="utilities",
 }
+if flavor == "forerver" then expectedCategories.hit_gear = "information" end
 assert(#WoWTools.settings.categories == 5, "Wrong primary settings category count")
 local categoryWidth = math.max(1, settingsCanvas:GetWidth() - 16) / #WoWTools.settings.categories
 local divider = assert(settingsCanvas.categoryDivider, "Missing primary navigation divider")
@@ -1347,6 +1348,11 @@ for _, group in ipairs(WoWTools.settings.groups) do
             "Secondary tab anchor must use the left column")
         secondaryRow = secondaryRow + 1
     end
+end
+if flavor == "forerver" then
+    assert(WoWTools.settings.tabs.hit_gear:GetParent() == settingsCanvas
+        and WoWTools.settings.tabs.hit_gear.Text:GetText() == "命中装备"
+        and WoWTools.settings.pages.hit_gear.frame, "Hit gear catalog is missing its settings integration")
 end
 do
     local settings = WoWTools.settings
@@ -1657,6 +1663,20 @@ do
             end
         end
         function scroll:ScrollToBegin() end
+    end
+    if flavor == "forerver" then
+        local settings = WoWTools.settings
+        local previous = settings.selected
+        settings.Open("hit_gear")
+        local page = settings.pages.hit_gear.frame
+        local catalog = WoWTools.modules.hit_gear.catalog
+        local listing
+        for _, candidate in ipairs(frames) do
+            if candidate.contractEntries and candidate:GetParent():GetParent() == page then listing = candidate; break end
+        end
+        assert(listing and #listing.contractEntries == #catalog and listing.contractRow.cells[8],
+            "Hit gear settings must bind the catalog to its native scroll list and eight columns")
+        settings.Select(previous)
     end
     function GetServerTime() return 12345678 end
     function GetMoneyString(value) assert(type(value) == "number"); return tostring(value) end

@@ -59,7 +59,7 @@ local weaponProficiency = {
     [19]={PRIEST=true,MAGE=true,WARLOCK=true}, -- Wand
 }
 
-local function ClassCanEquip(metadata, weapon, classFile)
+function module.CanEquipItemType(metadata, weapon, classFile)
     local subtype, slot = metadata.subclass, metadata.equipLocation
     if weapon then
         if slot == "INVTYPE_WEAPONOFFHAND" and not dualWield[classFile] then return false end
@@ -117,7 +117,7 @@ function module.CanWearItem(metadata, link, itemID, className, classFile)
     local weapon, armor = classes and classes.Weapon or 2, classes and classes.Armor or 4
     if metadata.class ~= weapon and metadata.class ~= armor then return false end
     if not metadata.equipLocation or metadata.equipLocation == "" then return false end
-    if not ClassCanEquip(metadata, metadata.class == weapon, classFile) then return false end
+    if not module.CanEquipItemType(metadata, metadata.class == weapon, classFile) then return false end
 
     local tooltip = C_TooltipInfo
     local lines = tooltip and (TooltipLines(tooltip.GetHyperlink, link) or TooltipLines(tooltip.GetItemByID, itemID))
