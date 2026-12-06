@@ -1,4 +1,3 @@
-local module = WoWTools.modules.hit_gear
 local character = WoWTools.modules.character_info
 local style = character.panelStyle
 
@@ -14,25 +13,31 @@ local locations = {
 
 local columns = {
     {"装备名称", "name", .175}, {"种类", "category", .065}, {"型号", "model", .085},
-    {"部位", "slot", .072}, {"需求等级", "required", .064}, {"命中", "hit", .087},
+    {"部位", "slot", .072}, {"需求等级", "required", .064}, {"", "effect", .087},
     {"其他属性及效果", "attributes", .225}, {"获取方式", "source", .227},
 }
-local searchKeys = {"name", "category", "model", "slot", "hit", "attributes", "source"}
-local statusOrder = {["当前可获取"]=1, ["首批团本相关"]=2, ["配方来源待核"]=3, ["来源待核"]=4,
-    ["经典来源参考"]=5, ["旧军衔记录"]=6, ["旧版或旧团本"]=7}
+local searchKeys = {"name", "category", "model", "slot", "effect", "attributes", "source"}
+local statusOrder = {["当前可获取"]=1, ["首批团本相关"]=2, ["军衔逐周开放"]=3, ["配方来源待核"]=4,
+    ["来源待核"]=5, ["经典来源参考"]=6, ["旧军衔记录"]=7, ["旧版或旧团本"]=8}
 
-local function ReadCatalog()
+local function ReadCatalog(module)
     local rows = {}
     for _, data in ipairs(module.catalog) do
         local id, name, class, subclass, inventory, required, quality, icon, model, slot, rating,
-            hitEffect, attributes, source, status, classes, faction = unpack(data)
+            effectText, attributes, source, status, classes, faction, trigger = unpack(data)
         local weapon = class == 2
-        local hit = rating > 0 and ("+%g 等级"):format(rating) or hitEffect
-        if rating > 0 and hitEffect ~= "" then hit = hit .. "\n" .. hitEffect end
+        local effect, detail = effectText, effectText
+        if trigger then
+            effect = trigger:gsub("/", "\n")
+        elseif rating > 0 then
+            effect = ("+%g 等级"):format(rating)
+            if effectText ~= "" then effect = effect .. "\n" .. effectText end
+            detail = effect
+        end
         rows[#rows + 1] = {
             id=id, name=name, category=weapon and "武器" or "护甲", model=model, slot=slot, required=required,
-            quality=quality, icon=icon, hit=hit, rating=rating, attributes=attributes, source=source, status=status,
-            classes=classes, faction=faction, weapon=weapon,
+            quality=quality, icon=icon, effect=effect, effectDetail=detail, rating=rating, attributes=attributes,
+            source=source, status=status, classes=classes, faction=faction, weapon=weapon, trigger=trigger,
             equipment={subclass=subclass, equipLocation=locations[inventory]},
         }
     end
@@ -76,7 +81,7 @@ local function ShowTooltip(row)
         tooltip:AddLine(entry.required > 0 and ("需求等级 %d"):format(entry.required) or "物品无等级门槛", 1, 1, 1)
         tooltip:AddLine(entry.attributes ~= "" and entry.attributes or "—", 1, 1, 1, true)
     end
-    tooltip:AddLine("命中：" .. entry.hit, .35, .9, .55, true)
+    tooltip:AddLine(row.effectTitle .. "：" .. entry.effectDetail, .35, .9, .55, true)
     tooltip:AddLine("获取：" .. ItemStatus(entry), 1, .83, .25, true)
     tooltip:AddLine(("物品 ID：%d"):format(entry.id), .6, .6, .6)
     style.ShowItemTooltip()
@@ -133,7 +138,7 @@ local function BuildRow(row, entry)
     LayoutRow(row)
 end
 
-local function BuildPage(page)
+local function BuildPage(page, module)
     local rows, Render
     local headers, filterButtons = {}, {}
     local state = {descending=false, usable=false}
@@ -184,6 +189,9 @@ local function BuildPage(page)
     Filter("slot", "全部部位", 474, -10, 106, function() return Choices("slot") end)
     Filter("status", "全部获取状态", 12, -39, 129, function() return Choices("status") end)
     Filter("level", "全部等级", 149, -39, 112, function() return {"当前等级"} end)
+    if module.triggerOptions then
+        Filter("trigger", "全部触发方式", 490, -39, 122, function() return module.triggerOptions end)
+    end
 
     local wearable = style.Button(page, "我能用的", function()
         state.usable = not state.usable
@@ -192,7 +200,8 @@ local function BuildPage(page)
     wearable:SetPoint("TOPLEFT", page, "TOPLEFT", 269, -39)
     wearable:SetSize(105, 24)
     local clear = style.Button(page, "清除筛选", function()
-        state.category, state.model, state.slot, state.status, state.level, state.usable = nil, nil, nil, nil, nil, false
+        state.category, state.model, state.slot, state.status, state.level, state.trigger = nil, nil, nil, nil, nil, nil
+        state.usable = false
         search:SetText("")
         search:ClearFocus()
         Render(true)
@@ -202,7 +211,7 @@ local function BuildPage(page)
 
     local legend = style.Font(page, 12, false, true)
     legend:SetPoint("TOPLEFT", page, "TOPLEFT", 13, -72)
-    legend:SetText("10 命中等级 = 1% 命中　　我能用的按当前职业与阵营筛选，需求等级可另外筛选。")
+    legend:SetText(module.legend)
     local count = style.Font(page, 12, false, true)
     count:SetPoint("BOTTOMLEFT", page, "BOTTOMLEFT", 13, 10)
     local version = style.Font(page, 12, false, true)
@@ -212,7 +221,11 @@ local function BuildPage(page)
     local listFrame = CreateFrame("Frame", nil, page)
     listFrame:SetPoint("TOPLEFT", 8, -116)
     listFrame:SetPoint("BOTTOMRIGHT", -8, 31)
-    local list = style.List(listFrame, 48, BuildRow)
+    local function InitRow(row, entry)
+        row.effectTitle = module.effectTitle
+        BuildRow(row, entry)
+    end
+    local list = style.List(listFrame, 48, InitRow)
     local empty = style.Font(page, 14, false, true)
     empty:SetPoint("CENTER")
     empty:SetText("没有符合筛选条件的装备")
@@ -224,7 +237,8 @@ local function BuildPage(page)
             header:ClearAllPoints()
             header:SetPoint("TOPLEFT", page, "TOPLEFT", 9 + left, -88)
             header:SetSize(math.max(1, width - 2), 24)
-            header:SetText(column[1] .. (state.sort == column[2] and (state.descending and " ↓" or " ↑") or ""))
+            local label = column[2] == "effect" and module.effectTitle or column[1]
+            header:SetText(label .. (state.sort == column[2] and (state.descending and " ↓" or " ↑") or ""))
         end)
     end
 
@@ -232,14 +246,14 @@ local function BuildPage(page)
         local key = column[2]
         headers[index] = style.Button(page, column[1], function()
             if state.sort == key then state.descending = not state.descending
-            else state.sort, state.descending = key, key == "hit" end
+            else state.sort, state.descending = key, key == "effect" and not module.triggerOptions end
             Render(true)
         end)
     end
     list:SetScript("OnSizeChanged", PositionHeaders)
 
     Render = function(resetScroll)
-        if not rows then rows = ReadCatalog() end
+        if not rows then rows = ReadCatalog(module) end
         local query = (search:GetText() or ""):match("^%s*(.-)%s*$"):lower()
         local _, classFile, classID = UnitClass("player")
         local faction = UnitFactionGroup("player")
@@ -250,6 +264,7 @@ local function BuildPage(page)
                 and (not state.model or entry.model == state.model)
                 and (not state.slot or entry.slot == state.slot)
                 and (not state.status or entry.status == state.status)
+                and (not state.trigger or ("/" .. (entry.trigger or "") .. "/"):find("/" .. state.trigger .. "/", 1, true))
                 and (not state.level or (level and entry.required <= level))
                 and (not state.usable or Usable(entry, classFile, classID, faction))
                 and MatchesText(entry, query) then
@@ -258,11 +273,12 @@ local function BuildPage(page)
         end
         table.sort(filtered, function(a, b)
             if not state.sort then
-                if a.status ~= b.status then return statusOrder[a.status] < statusOrder[b.status] end
+                local left, right = statusOrder[a.status] or math.huge, statusOrder[b.status] or math.huge
+                if left ~= right then return left < right end
                 if a.required ~= b.required then return a.required < b.required end
                 return a.id < b.id
             end
-            local key = state.sort == "hit" and "rating" or state.sort
+            local key = state.sort == "effect" and not module.triggerOptions and "rating" or state.sort
             local left, right = a[key], b[key]
             if left == right then return a.id < b.id end
             if state.descending then return left > right end
@@ -283,15 +299,26 @@ local function BuildPage(page)
     return Render
 end
 
-function module.BuildSettings(parent)
+local function BuildSettings(parent, module)
     local page = style.Frame(parent)
     page:SetAllPoints(parent)
     local refresh
     page:SetScript("OnShow", function(self)
-        if not refresh then refresh = BuildPage(self) end
+        if not refresh then refresh = BuildPage(self, module) end
         self:RegisterEvent("PLAYER_LEVEL_UP")
         refresh(false)
     end)
     page:SetScript("OnHide", function(self) self:UnregisterEvent("PLAYER_LEVEL_UP") end)
     return page
 end
+
+local hit = WoWTools.modules.hit_gear
+hit.effectTitle = "命中"
+hit.legend = "10 命中等级 = 1% 命中　　我能用的按当前职业与阵营筛选，需求等级可另外筛选。"
+function hit.BuildSettings(parent) return BuildSettings(parent, hit) end
+
+local proc = WoWTools.modules.proc_gear
+proc.effectTitle = "触发方式"
+proc.legend = "收录命中附伤、受击反伤、额外攻击及召唤等效果。悬停装备可查看完整说明。"
+proc.triggerOptions = {"命中触发", "受击反伤", "战斗触发", "额外攻击", "召唤攻击", "套装触发"}
+function proc.BuildSettings(parent) return BuildSettings(parent, proc) end
