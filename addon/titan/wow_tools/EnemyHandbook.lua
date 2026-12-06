@@ -2,7 +2,7 @@ local module = {}
 WoWTools.modules.enemy_handbook = module
 local style = WoWTools.modules.character_info.panelStyle
 
-local records, refreshPage
+local records, review, refreshPage
 -- First deployment of the legacy handbook, before the recording start was saved.
 local firstRelease = 1796543800
 local seen, nextPrune = {}, 0
@@ -122,8 +122,11 @@ function module.RecordDeath(death, participants, recovery)
     local seen = {}
     if recovery then
         for _, record in ipairs(records) do
-            if record.victimGuid == death.victimGuid and record.sourceGuid and math.abs(record.at - death.at) <= 5 then
+            local sameDeath = record.recapKey and death.recapKey and record.recapKey == death.recapKey
+                or (not record.recapKey or not death.recapKey) and record.at == death.at
+            if sameDeath and record.victimGuid == death.victimGuid and record.sourceGuid then
                 seen[record.sourceGuid] = true
+                record.recapKey = record.recapKey or death.recapKey
             end
         end
     end
@@ -135,6 +138,7 @@ function module.RecordDeath(death, participants, recovery)
             participant.at, participant.location = death.at, death.location
             participant.victimGuid, participant.victim = death.victimGuid, death.victim
             participant.victimLevel = death.victimLevel
+            participant.recapKey = death.recapKey
             records[#records + 1] = participant
             count = count + 1
         end
@@ -149,14 +153,18 @@ function module.HistoricalTime(timestamp, now)
     if at >= wowDetectorDB.enemyHandbookStartedAt and at <= now + 2 then return at end
 end
 
-function module.HistoricalContext(victimGuid, at)
-    if not at then return end
+function module.HistoricalContext(victimGuid, at, recapKey)
     local closest, distance
     for _, record in ipairs(records) do
         if record.victimGuid == victimGuid then
-            local gap = math.abs(record.at - at)
-            if gap <= 5 and (not distance or gap < distance) then
-                closest, distance = record, gap
+            if recapKey and record.recapKey == recapKey then
+                closest = record
+                break
+            elseif at and (not recapKey or not record.recapKey) then
+                local gap = math.abs(record.at - at)
+                if gap <= 2 and (not distance or gap < distance) then
+                    closest, distance = record, gap
+                end
             end
         end
     end
@@ -164,8 +172,37 @@ function module.HistoricalContext(victimGuid, at)
     if not closest or not NonEmpty(faction) or (faction ~= "Alliance" and faction ~= "Horde") then return end
     return {
         at = closest.at, faction = faction, location = closest.location,
-        victimGuid = victimGuid, victim = closest.victim, victimLevel = closest.victimLevel,
+        victimGuid = victimGuid, victim = closest.victim, victimLevel = closest.victimLevel, recapKey = recapKey,
     }
+end
+
+local function ReviewKey(death)
+    return death.recapKey and death.victimGuid .. ":" .. death.recapKey
+end
+
+function module.QueueReview(death, actors)
+    local key = ReviewKey(death)
+    if not key or #actors == 0 then return end
+    local saved = review[key]
+    if not saved then
+        review[key] = { death = death, actors = actors }
+        return
+    end
+    local present = {}
+    for _, actor in ipairs(saved.actors) do present[actor.sourceGuid] = true end
+    for _, actor in ipairs(actors) do
+        if not present[actor.sourceGuid] then saved.actors[#saved.actors + 1] = actor end
+    end
+end
+
+function module.RemoveReview(death)
+    local key = ReviewKey(death)
+    if key then review[key] = nil end
+end
+
+function module.UpdateHistoryStatus(now, count, written)
+    wowDetectorDB.enemyHandbookLastScan = { at = now, recaps = count, written = written }
+    if refreshPage then refreshPage() end
 end
 
 local events = CreateFrame("Frame")
@@ -180,7 +217,9 @@ events:SetScript("OnEvent", function(self, event, unit)
             wowDetectorDB.enemyHandbookStartedAt = existing and firstRelease or math.max(firstRelease, now)
         end
         if type(wowDetectorDB.enemyHandbook) ~= "table" then wowDetectorDB.enemyHandbook = {} end
+        if type(wowDetectorDB.enemyHandbookReview) ~= "table" then wowDetectorDB.enemyHandbookReview = {} end
         records = wowDetectorDB.enemyHandbook
+        review = wowDetectorDB.enemyHandbookReview
         self:UnregisterEvent(event)
         self:RegisterEvent("PLAYER_ENTERING_WORLD")
         self:RegisterEvent("NAME_PLATE_UNIT_ADDED")
@@ -285,10 +324,71 @@ local function MatchesSearch(record, time, query)
     return false
 end
 
+local function ReviewList()
+    local list = {}
+    for key, entry in pairs(review or {}) do
+        list[#list + 1] = { key = key, death = entry.death, source = entry.actors[1].source }
+    end
+    table.sort(list, function(left, right)
+        if left.death.at == right.death.at then return left.key < right.key end
+        return left.death.at > right.death.at
+    end)
+    return list
+end
+
+local function ConfirmHistory(list)
+    local key = "WOWTOOLS_ENEMY_HANDBOOK_HISTORY"
+    StaticPopupDialogs[key] = StaticPopupDialogs[key] or {
+        text = "%s", button1 = "补录", button2 = CANCEL or "取消", timeout = 0, whileDead = true,
+        hideOnEscape = true, OnAccept = function(_, callback) callback() end,
+    }
+    local prompt = ("确认所选 %d 次死亡都发生在战场和竞技场之外？地点未知的记录将按原死亡时间补录。"):format(#list)
+    StaticPopup_Show(key, prompt, nil, function()
+        for _, item in ipairs(list) do
+            local saved = review[item.key]
+            if saved then
+                review[item.key] = nil
+                module.RecordDeath(saved.death, saved.actors, true)
+            end
+        end
+        if refreshPage then refreshPage() end
+    end)
+end
+
+local function BuildHistoryControls(page)
+    local dropdown = style.Dropdown(page, "待补录死亡", function(root)
+        local list = ReviewList()
+        local function Offer(label, selected)
+            root:CreateRadio(label, function() return false end, function() ConfirmHistory(selected) end)
+        end
+        if #list > 1 then Offer("补录全部待确认死亡", list) end
+        for _, item in ipairs(list) do
+            local label = date("%m-%d %H:%M:%S", item.death.at) .. "  " .. item.death.victim .. " · " .. item.source
+            Offer(label, { item })
+        end
+    end)
+    dropdown:SetSize(130, 22)
+    dropdown:SetPoint("BOTTOMRIGHT", -10, 3)
+    local rescan = style.Button(page, "重扫历史", function() module.ScanHistory() end)
+    rescan:SetSize(90, 22)
+    rescan:SetPoint("RIGHT", dropdown, "LEFT", -6, 0)
+    local status = style.Font(page, 12, false, true)
+    status:SetPoint("RIGHT", rescan, "LEFT", -12, 0)
+    return function()
+        local count = 0
+        for _ in pairs(review or {}) do count = count + 1 end
+        dropdown:SetDefaultText(("待确认 %d 次"):format(count))
+        dropdown:SetEnabled(count > 0)
+        local scan = wowDetectorDB.enemyHandbookLastScan
+        if scan then status:SetFormattedText("可读死亡 %d 次", scan.recaps) else status:SetText("") end
+    end
+end
+
 local function BuildTable(page)
     local selection, menus, headers = {}, {}, {}
     local sortKey, descending = "at", true
     local Render
+    local refreshHistory = module.ScanHistory and BuildHistoryControls(page)
 
     local search = CreateFrame("EditBox", nil, page, "SearchBoxTemplate")
     search:SetPoint("TOPLEFT", 14, -8)
@@ -403,6 +503,7 @@ local function BuildTable(page)
         empty:SetText(total == 0 and "暂无击杀记录" or "没有符合筛选条件的记录")
         empty:SetShown(#entries == 0)
         counter:SetFormattedText("%d / %d 条", #entries, total)
+        if refreshHistory then refreshHistory() end
     end
     search:HookScript("OnTextChanged", function() Render(true) end)
     return Render

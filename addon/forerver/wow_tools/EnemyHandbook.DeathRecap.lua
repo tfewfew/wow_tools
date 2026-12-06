@@ -1,5 +1,6 @@
 local handbook = WoWTools.modules.enemy_handbook
 local pending, previousRecap, history
+local queued, rescanAfterCombat, QueueHistoryScan
 local retryDelays = { 0.3, 0.5, 1, 2 }
 
 local function ReadRecap(id)
@@ -13,8 +14,11 @@ local function ReadRecap(id)
         or handbook.Readable(entry.sourceName, "string") and entry.sourceName
     local spell = handbook.Readable(entry.spellId, "number") and entry.spellId
     local amount = handbook.Readable(entry.amount, "number") and entry.amount
-    local key = table.concat({ tostring(stamp or ""), source or "", tostring(spell or ""), tostring(amount or "") }, "\31")
-    return entries, key, stamp
+    local last = entries[#entries]
+    local lastStamp = handbook.Readable(last, "table") and handbook.Readable(last.timestamp, "number") and last.timestamp
+    local original = table.concat({ tostring(stamp or ""), source or "", tostring(spell or ""), tostring(amount or "") }, "\31")
+    local key = table.concat({ original, tostring(lastStamp or ""), tostring(#entries) }, "\31")
+    return entries, key, stamp, original
 end
 
 local function Participants(death, entries)
@@ -78,62 +82,110 @@ local function Capture(death, attempt)
     if key then previousRecap = key end
     pending = nil
     wowDetectorDB.enemyHandbookLastCapture = { at = death.at, result = result, participants = count }
+    if rescanAfterCombat then
+        rescanAfterCombat = nil
+        QueueHistoryScan()
+    end
 end
 
-local function FindContext(victimGuid, key, at)
+local function FindContext(victimGuid, key, original, at)
+    local closest, distance
     for index = #history, 1, -1 do
         local death = history[index]
-        if death.victimGuid == victimGuid and ((key and death.recapKey == key)
-            or (at and math.abs(death.at - at) <= 5)) then return death end
+        if death.victimGuid == victimGuid then
+            if death.recapKey == key or death.recapKey == original then return death end
+            if at and not death.recapKey then
+                local gap = math.abs(death.at - at)
+                if gap <= 2 and (not distance or gap < distance) then closest, distance = death, gap end
+            end
+        end
     end
+    return closest
 end
 
-local function ImportRecap(id, victimGuid, now, corpse)
-    local entries, key, stamp = ReadRecap(id)
+local function ImportRecap(scan, id, corpse)
+    local entries, key, stamp, original = ReadRecap(id)
     if not entries then return end
-    local at = handbook.HistoricalTime(stamp, now)
-    local death = FindContext(victimGuid, key, at) or handbook.HistoricalContext(victimGuid, at)
-    if not death and corpse and at then
-        corpse.at, death = at, corpse
-    end
+    if scan.read[key] then return key end
+    scan.read[key] = true
+    scan.recaps = scan.recaps + 1
+    local victimGuid = scan.player.victimGuid
+    local at = handbook.HistoricalTime(stamp, scan.now)
+    local death = FindContext(victimGuid, key, original, at) or handbook.HistoricalContext(victimGuid, at, key)
+    if not death and corpse and at then corpse.at, death = at, corpse end
     if death then
+        death.recapKey = key
         local actors, incomplete = Participants(death, entries)
         for _, actor in ipairs(actors) do actor.sourceLevel = nil end
-        handbook.RecordDeath(death, actors, true)
+        scan.written = scan.written + handbook.RecordDeath(death, actors, true)
+        handbook.RemoveReview(death)
         if not incomplete then RemoveContext(death) end
+    elseif at then
+        local candidate = { at = at, victimGuid = victimGuid, victim = scan.player.victim,
+            faction = scan.player.faction, recapKey = key }
+        local actors = Participants(candidate, entries)
+        for _, actor in ipairs(actors) do actor.sourceLevel = nil end
+        handbook.QueueReview(candidate, actors)
     end
     return key
 end
 
-local function ImportHistory(reloading)
-    local victimGuid = handbook.PlayerGUID(UnitGUID("player"))
-    if not victimGuid then return end
-    local now = GetServerTime()
-    local corpse = reloading and UnitIsDead("player") and not UnitIsGhost("player") and handbook.GetDeathContext() or nil
-    previousRecap = ImportRecap(nil, victimGuid, now, corpse)
-    local meter, deaths = C_DamageMeter, Enum and Enum.DamageMeterType and Enum.DamageMeterType.Deaths
-    if not (meter and deaths) then return end
-    local ok, sessions = pcall(meter.GetAvailableCombatSessions)
-    if not ok or not handbook.Readable(sessions, "table") then return end
-    local visited = {}
-    for _, session in ipairs(sessions) do
-        if handbook.Readable(session, "table") and handbook.Readable(session.sessionID, "number") then
-            local got, detail = pcall(meter.GetCombatSessionFromID, session.sessionID, deaths)
-            if got and handbook.Readable(detail, "table") and handbook.Readable(detail.combatSources, "table") then
-                for _, source in ipairs(detail.combatSources) do
-                    if handbook.Readable(source, "table") and source.isLocalPlayer == true
-                        and handbook.Readable(source.deathRecapID, "number") and source.deathRecapID > 0
-                        and not visited[source.deathRecapID] then
-                        local guid = handbook.PlayerGUID(source.sourceGUID)
-                        if not guid or guid == victimGuid then
-                            visited[source.deathRecapID] = true
-                            ImportRecap(source.deathRecapID, victimGuid, now)
-                        end
-                    end
+local function ScanSessions(scan)
+    local meter, deathType = C_DamageMeter, Enum and Enum.DamageMeterType and Enum.DamageMeterType.Deaths
+    if not (meter and deathType) then return end
+    local function ReadSources(ok, detail)
+        if not ok or not handbook.Readable(detail, "table") or not handbook.Readable(detail.combatSources, "table") then return end
+        for _, source in ipairs(detail.combatSources) do
+            if handbook.Readable(source, "table") and source.isLocalPlayer == true then
+                local id, guid = source.deathRecapID, handbook.PlayerGUID(source.sourceGUID)
+                if handbook.Readable(id, "number") and id > 0 and not scan.ids[id] and (not guid or guid == scan.player.victimGuid) then
+                    scan.ids[id] = true
+                    ImportRecap(scan, id)
                 end
             end
         end
     end
+
+    local sessionTypes = Enum.DamageMeterSessionType
+    if sessionTypes and meter.GetCombatSessionFromType then
+        for _, kind in ipairs({ "Current", "Expired", "Overall" }) do
+            local value = sessionTypes[kind]
+            if value then ReadSources(pcall(meter.GetCombatSessionFromType, value, deathType)) end
+        end
+    end
+    local ok, sessions = pcall(meter.GetAvailableCombatSessions)
+    if ok and handbook.Readable(sessions, "table") then
+        for _, session in ipairs(sessions) do
+            if handbook.Readable(session, "table") and handbook.Readable(session.sessionID, "number") then
+                ReadSources(pcall(meter.GetCombatSessionFromID, session.sessionID, deathType))
+            end
+        end
+    end
+end
+
+local function ImportHistory(reloading)
+    if pending or (InCombatLockdown and InCombatLockdown()) then
+        rescanAfterCombat = true
+        return
+    end
+    local player = handbook.GetDeathContext()
+    if not player then return end
+    local scan = { player = player, now = GetServerTime(), ids = {}, read = {}, recaps = 0, written = 0 }
+    local corpse = reloading and UnitIsDead("player") and not UnitIsGhost("player") and player or nil
+    local latest = ImportRecap(scan, nil, corpse)
+    if latest then previousRecap = latest end
+    ScanSessions(scan)
+    handbook.UpdateHistoryStatus(scan.now, scan.recaps, scan.written)
+end
+handbook.ScanHistory = function() ImportHistory(true) end
+
+QueueHistoryScan = function()
+    if queued then return end
+    queued = true
+    C_Timer.After(0.5, function()
+        queued = nil
+        ImportHistory()
+    end)
 end
 
 local events = CreateFrame("Frame")
@@ -146,6 +198,8 @@ events:SetScript("OnEvent", function(self, event, name, reloading)
         history = wowDetectorDB.enemyHandbookPendingRecaps
         self:RegisterEvent("PLAYER_DEAD")
         self:RegisterEvent("PLAYER_ENTERING_WORLD")
+        self:RegisterEvent("PLAYER_REGEN_ENABLED")
+        self:RegisterEvent("DAMAGE_METER_COMBAT_SESSION_UPDATED")
     elseif event == "PLAYER_DEAD" then
         local death = handbook.GetDeathContext()
         pending = death
@@ -153,9 +207,17 @@ events:SetScript("OnEvent", function(self, event, name, reloading)
             history[#history + 1] = death
             Capture(death, 1)
         end
+    elseif event == "PLAYER_REGEN_ENABLED" then
+        if rescanAfterCombat then
+            rescanAfterCombat = nil
+            QueueHistoryScan()
+        end
+    elseif event == "DAMAGE_METER_COMBAT_SESSION_UPDATED" then
+        if Enum.DamageMeterType and name == Enum.DamageMeterType.Deaths then QueueHistoryScan() end
     elseif not pending then
         if name or reloading then
             ImportHistory(reloading)
+            QueueHistoryScan()
         else
             local _, key = ReadRecap()
             previousRecap = key

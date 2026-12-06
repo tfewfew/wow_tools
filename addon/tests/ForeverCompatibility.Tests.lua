@@ -1558,28 +1558,51 @@ do
     assert(#records == 4 and records[4].sourceGuid == missing.sourceGuid and records[4].at == historical,
         "A retained death must fill a missing participant using the existing death context")
     if flavor == "forerver" then
-        local previousMeter, previousTypes = C_DamageMeter, Enum.DamageMeterType
+        local previousMeter, previousTypes, previousSessionTypes = C_DamageMeter, Enum.DamageMeterType, Enum.DamageMeterSessionType
         local older = historical - 20
         local olderRecap = Recap(older)
+        local currentRecap, expiredRecap = Recap(older - 20), Recap(older - 23)
         records[5] = { at = older, sourceGuid = attacker, source = "角色乙-邻服", victimGuid = victim,
             victim = "角色甲-测试服务器", victimLevel = 55, location = "测试区域 / 码头" }
         Enum.DamageMeterType = { Deaths = 9 }
+        Enum.DamageMeterSessionType = { Overall = 0, Current = 1, Expired = 2 }
+        local function DeathSource(id)
+            return { combatSources = {{isLocalPlayer = true, sourceGUID = victim, deathRecapID = id}} }
+        end
         C_DamageMeter = {
             GetAvailableCombatSessions = function() return {{sessionID = 32}} end,
             GetCombatSessionFromID = function(id, kind)
                 assert(id == 32 and kind == Enum.DamageMeterType.Deaths)
-                return { combatSources = {{isLocalPlayer = true, sourceGUID = victim, deathRecapID = 17}} }
+                return DeathSource(17)
+            end,
+            GetCombatSessionFromType = function(kind, deathType)
+                assert(deathType == Enum.DamageMeterType.Deaths)
+                if kind == Enum.DamageMeterSessionType.Current then return DeathSource(18) end
+                if kind == Enum.DamageMeterSessionType.Expired then return DeathSource(19) end
+                assert(kind == Enum.DamageMeterSessionType.Overall)
+                return DeathSource(17)
             end,
         }
         C_DeathRecap.GetRecapEvents = function(id)
             if id == nil then return recap end
+            if id == 18 then return currentRecap end
+            if id == 19 then return expiredRecap end
             assert(id == 17, "Archived session must use the native death recap ID")
             return olderRecap
         end
         out(collector, "PLAYER_ENTERING_WORLD", false, true)
         assert(#records == 6 and records[6].sourceGuid == unseen and records[6].at == older
             and records[6].location == records[5].location, "Archived death recap must enrich the matching world death")
-        C_DamageMeter, Enum.DamageMeterType = previousMeter, previousTypes
+        local recoveries = {}
+        for _, candidate in pairs(wowDetectorDB.enemyHandbookReview) do
+            recoveries[#recoveries + 1] = candidate
+            local death = candidate.death
+            assert(death.victimGuid == victim and not death.location and #candidate.actors == 2)
+            handbook.RecordDeath(death, candidate.actors, true)
+        end
+        assert(#recoveries == 2 and #records == 10, "Closely spaced deaths from different sessions must remain distinct")
+        wipe(wowDetectorDB.enemyHandbookReview)
+        C_DamageMeter, Enum.DamageMeterType, Enum.DamageMeterSessionType = previousMeter, previousTypes, previousSessionTypes
     end
     wipe(records)
     C_Timer.After = oldAfter

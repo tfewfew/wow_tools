@@ -37,7 +37,12 @@ local function SaveFight(fight, death, recovery)
             players[#players + 1] = player
         end
     end
-    handbook.RecordDeath(death, players, recovery)
+    if fight.review then
+        handbook.QueueReview(death, players)
+        return 0
+    end
+    handbook.RemoveReview(death)
+    return handbook.RecordDeath(death, players, recovery)
 end
 
 local function FinishDeath(fight)
@@ -95,14 +100,20 @@ local function ReadHistoryEntry(history, stamp, event, _, guid, name, flags, _, 
         or not handbook.Readable(event, "string") then return end
     local at = handbook.HistoricalTime(stamp, history.now)
     if event == "UNIT_DIED" then
-        local death = handbook.HistoricalContext(victimGuid, at)
+        local key = at and "combat:" .. tostring(stamp)
+        local death = handbook.HistoricalContext(victimGuid, at, key)
         if not death and at and history.corpse then
             death = history.corpse
             death.at = at
         end
         history.corpse, history.fight = nil, nil
+        local needsReview = not death
+        if not death and at and history.player then
+            death = { at = at, victimGuid = victimGuid, victim = history.player.victim, faction = history.player.faction }
+        end
         if death then
-            local fight = { death = death, attackers = {}, byGuid = {}, previousHit = at }
+            death.recapKey = key
+            local fight = { death = death, attackers = {}, byGuid = {}, previousHit = at, review = needsReview }
             history.fights[#history.fights + 1] = fight
             history.fight = fight
         end
@@ -126,11 +137,16 @@ local function ReadHistoryEntry(history, stamp, event, _, guid, name, flags, _, 
     if lethal then fight.fatalSeen = true end
 end
 
-local function ImportHistory(reloading)
+local function ImportHistory(reloading, attempt)
     local victimGuid = handbook.PlayerGUID(UnitGUID("player"))
-    if not victimGuid or (CombatLogUpdateFrame and CombatLogUpdateFrame.refiltering) then return end
-    local corpse = reloading and UnitIsDead("player") and not UnitIsGhost("player") and handbook.GetDeathContext() or nil
-    local history = { victimGuid = victimGuid, corpse = corpse, now = GetServerTime(), fights = {} }
+    if not victimGuid then return end
+    if CombatLogUpdateFrame and CombatLogUpdateFrame.refiltering then
+        if (attempt or 0) < 2 then C_Timer.After(0.5, function() ImportHistory(reloading, (attempt or 0) + 1) end) end
+        return
+    end
+    local player = handbook.GetDeathContext()
+    local corpse = reloading and UnitIsDead("player") and not UnitIsGhost("player") and player or nil
+    local history = { victimGuid = victimGuid, player = player, corpse = corpse, now = GetServerTime(), fights = {} }
     local ok = pcall(function()
         if C_CombatLog.IsCombatLogRestricted and C_CombatLog.IsCombatLogRestricted() then return end
         local count = C_CombatLog.GetEntryCount(true)
@@ -143,9 +159,12 @@ local function ImportHistory(reloading)
         C_CombatLog.SeekToNewestEntry(true)
     end)
     if ok then
-        for _, fight in ipairs(history.fights) do SaveFight(fight, fight.death, true) end
+        local written = 0
+        for _, fight in ipairs(history.fights) do written = written + SaveFight(fight, fight.death, true) end
+        handbook.UpdateHistoryStatus(history.now, #history.fights, written)
     end
 end
+handbook.ScanHistory = function() ImportHistory(true) end
 
 local events = CreateFrame("Frame")
 events:RegisterEvent("ADDON_LOADED")
