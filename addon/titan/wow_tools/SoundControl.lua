@@ -7,9 +7,10 @@ local channels = {
     { label = "对话", volume = "Sound_DialogVolume", enabled = "Sound_EnableDialog" },
 }
 local backgroundSound = "Sound_EnableSoundWhenGameIsInBG"
+local outputDevice = "Sound_OutputDriverIndex"
 local displayMode, displayMonitor = "gxMaximize", "gxMonitor"
-local monitorButtonHeight, monitorRowStep, visibleMonitorRows, monitorInset = 24, 28, 3, 4
-local popupBaseHeight = 329
+local optionButtonHeight, optionRowStep, maxVisibleOptionRows, optionInset = 24, 28, 3, 4
+local controlHeight, popupBaseHeight = 25, 304
 local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice, changingWindow
 local views = {}
 local Refresh, RefreshDevices, RefreshVideo
@@ -73,7 +74,7 @@ local function OutputDevices()
     for index = 0, count - 1 do
         local read, name = pcall(Sound_GameSystem_GetOutputDriverNameByIndex, index)
         if read and Readable(name) and type(name) == "string" and name ~= "" then
-            devices[#devices + 1] = { index = index, name = name }
+            devices[#devices + 1] = { value = index, label = name }
         end
     end
     return devices
@@ -85,14 +86,15 @@ local function RestartSound()
     return ok and Readable(result) and result ~= false
 end
 
-local function SelectDevice(index, expectedName)
+local function SelectDevice(option)
     if changingDevice then return end
+    local index = option.value
     -- Re-enumerate before writing because hotplug can reuse a driver's index.
     local found = false
     for _, device in ipairs(OutputDevices() or {}) do
-        if device.index == index and device.name == expectedName then found = true; break end
+        if device.value == index and device.label == option.label then found = true; break end
     end
-    local previous = Read("Sound_OutputDriverIndex")
+    local previous = Read(outputDevice)
     if not found or previous == nil then
         Status("设备列表已变化，请重新选择。")
         RefreshDevices()
@@ -104,12 +106,10 @@ local function SelectDevice(index, expectedName)
         return
     end
     changingDevice = true
-    local switched = Write("Sound_OutputDriverIndex", index) and RestartSound()
-        and Read("Sound_OutputDriverIndex") == index
+    local switched = Write(outputDevice, index) and RestartSound() and Read(outputDevice) == index
     local restored = true
     if not switched then
-        restored = Write("Sound_OutputDriverIndex", previous) and RestartSound()
-            and Read("Sound_OutputDriverIndex") == previous
+        restored = Write(outputDevice, previous) and RestartSound() and Read(outputDevice) == previous
     end
     changingDevice = false
     Refresh()
@@ -174,17 +174,17 @@ local function CreateModeButton(parent, label, value)
     return button
 end
 
-local function RefreshVideoButton(button, available, selected)
+local function RefreshOptionButton(button, available, selected)
     button:SetEnabled(available)
     button:SetNormalFontObject(selected and GameFontHighlightOutline or GameFontNormalOutline)
     if selected then button:LockHighlight() else button:UnlockHighlight() end
 end
 
-local function MonitorRowsHeight(count)
-    return (math.max(1, count) - 1) * monitorRowStep + monitorButtonHeight
+local function OptionRowsHeight(count)
+    return (math.max(1, count) - 1) * optionRowStep + optionButtonHeight
 end
 
-local function SetupMonitorGroup(group)
+local function SetupOptionGroup(group, selectOption)
     group:SetBackdrop({
         bgFile = "Interface\\Buttons\\WHITE8X8",
         edgeFile = "Interface\\Buttons\\WHITE8X8",
@@ -195,28 +195,27 @@ local function SetupMonitorGroup(group)
     group:SetBackdropBorderColor(0.48, 0.51, 0.56, 1)
 
     local scroll = CreateFrame("ScrollFrame", nil, group, "ScrollFrameTemplate")
-    scroll:SetPoint("TOPLEFT", group, "TOPLEFT", monitorInset, -monitorInset)
-    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -monitorInset, monitorInset)
+    scroll:SetPoint("TOPLEFT", group, "TOPLEFT", optionInset, -optionInset)
+    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -optionInset, optionInset)
     scroll.ScrollBar:ClearAllPoints()
     scroll.ScrollBar:SetPoint("TOPRIGHT", group, "TOPRIGHT", -5, -5)
     scroll.ScrollBar:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -5, 5)
     scroll.ScrollBar:SetHideIfUnscrollable(true)
-    scroll:SetPanExtent(monitorRowStep)
+    scroll:SetPanExtent(optionRowStep)
 
     local content = CreateFrame("Frame", nil, scroll)
-    content:SetSize(1, monitorButtonHeight)
+    content:SetSize(1, optionButtonHeight)
     scroll:SetScrollChild(content)
     scroll:HookScript("OnSizeChanged", function(_, width) content:SetWidth(math.max(1, width)) end)
 
     local empty = group:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     empty:SetPoint("CENTER")
-    empty:SetText("显示器列表不可用")
     group.scroll, group.content, group.empty, group.buttons = scroll, content, empty, {}
+    group.selectOption, group.optionCount = selectOption, 0
 end
 
-local function SelectMonitor(button)
+local function SelectMonitor(option)
     -- A monitor can be disconnected or renamed before the click arrives.
-    local option = button.option
     local latest = MonitorOptions()
     local current = latest and latest[option.value + 1]
     if not current or current.label ~= option.label then
@@ -227,13 +226,14 @@ local function SelectMonitor(button)
     SelectVideoSetting(displayMonitor, option.value)
 end
 
-local function CreateMonitorButton(content, index)
+local function CreateOptionButton(group, index)
+    local content = group.content
     local button = CreateFrame("Button", nil, content, "UIPanelButtonTemplate")
-    local y = -(index - 1) * monitorRowStep
+    local y = -(index - 1) * optionRowStep
     button:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y)
     button:SetPoint("TOPRIGHT", content, "TOPRIGHT", 0, y)
-    button:SetHeight(monitorButtonHeight)
-    button:SetScript("OnClick", SelectMonitor)
+    button:SetHeight(optionButtonHeight)
+    button:SetScript("OnClick", function(self) group.selectOption(self.option) end)
     local label = button:GetFontString()
     label:ClearAllPoints()
     label:SetPoint("LEFT", button, "LEFT", 8, 0)
@@ -251,45 +251,51 @@ local function CreateMonitorButton(content, index)
     return button
 end
 
-local function RefreshMonitorButtons(group, options, current, available)
+local function RefreshOptionButtons(group, options, current, available, emptyMessage)
     local count = #options
-    local scroll, content, buttons = group.scroll, group.content, group.buttons
-    local height = MonitorRowsHeight(math.min(count, visibleMonitorRows)) + 2 * monitorInset
-    local resized = group:GetHeight() ~= height
-    if resized then group:SetHeight(height) end
-    local rightInset = count > visibleMonitorRows and 26 or monitorInset
-    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -rightInset, monitorInset)
-    content:SetSize(math.max(1, scroll:GetWidth()), MonitorRowsHeight(count))
+    local buttons = group.buttons
+    group.empty:SetText(emptyMessage)
     group.empty:SetShown(count == 0)
 
-    local activeIndex
+    local selectedIndex
     for index, option in ipairs(options) do
         local button = buttons[index]
         if not button then
-            button = CreateMonitorButton(content, index)
+            button = CreateOptionButton(group, index)
             buttons[index] = button
         end
         local selected = current == option.value
-        if selected then activeIndex = index end
+        if selected then selectedIndex = index end
         button.option = option
         button:SetText(option.label)
-        RefreshVideoButton(button, available, selected)
+        RefreshOptionButton(button, available, selected)
         button:Show()
     end
     for index = count + 1, #buttons do buttons[index]:Hide() end
+    group.optionCount, group.selectedIndex = count, selectedIndex
+end
 
+local function LayoutOptionGroup(group, visibleRows)
+    local scroll, content = group.scroll, group.content
+    local count, selectedIndex = group.optionCount, group.selectedIndex
+    local height = OptionRowsHeight(visibleRows) + 2 * optionInset
+    local resized = group:GetHeight() ~= height
+    if resized then group:SetHeight(height) end
+    local rightInset = count > visibleRows and 26 or optionInset
+    scroll:SetPoint("BOTTOMRIGHT", group, "BOTTOMRIGHT", -rightInset, optionInset)
+    content:SetSize(math.max(1, scroll:GetWidth()), OptionRowsHeight(count))
     scroll:UpdateScrollChildRect()
     local offset, range = scroll:GetVerticalScroll(), scroll:GetVerticalScrollRange()
     local nextOffset = math.min(offset, range)
-    if activeIndex and activeIndex ~= group.activeIndex then
-        local y = (activeIndex - 1) * monitorRowStep
-        if y < nextOffset or y + monitorButtonHeight > nextOffset + scroll:GetHeight() then
+    if selectedIndex and (resized or selectedIndex ~= group.activeIndex) then
+        local y = (selectedIndex - 1) * optionRowStep
+        if y < nextOffset or y + optionButtonHeight > nextOffset + scroll:GetHeight() then
             nextOffset = math.min(y, range)
         end
     end
     if nextOffset ~= offset then scroll:SetVerticalScroll(nextOffset) end
-    group.activeIndex = activeIndex
-    return resized
+    group.activeIndex = selectedIndex
+    return height
 end
 
 local function AudioSettingsCategory()
@@ -336,8 +342,15 @@ end
 
 RefreshDevices = function()
     if changingDevice then return end
+    local devices = OutputDevices()
+    local current = Read(outputDevice)
+    local canSwitch = current ~= nil and type(Sound_GameSystem_RestartSoundSystem) == "function"
+    local emptyMessage = devices and "未找到输出设备" or "输出设备列表不可用"
     for _, view in ipairs(views) do
-        if view:IsShown() then view.deviceDropdown:GenerateMenu() end
+        if view:IsVisible() then
+            RefreshOptionButtons(view.outputGroup, devices or {}, current, canSwitch, emptyMessage)
+            view.LayoutControls()
+        end
     end
 end
 
@@ -348,15 +361,10 @@ RefreshVideo = function()
     for _, view in ipairs(views) do
         if view:IsVisible() then
             for value, button in pairs(view.modeButtons) do
-                RefreshVideoButton(button, canUpdate and (mode == 0 or mode == 1), mode == value)
+                RefreshOptionButton(button, canUpdate and (mode == 0 or mode == 1), mode == value)
             end
-            if RefreshMonitorButtons(view.monitorGroup, options, monitor, canUpdate and monitor ~= nil) then
-                if view.LayoutControls then
-                    view.LayoutControls()
-                else
-                    view:SetHeight(popupBaseHeight + view.monitorGroup:GetHeight())
-                end
-            end
+            RefreshOptionButtons(view.monitorGroup, options, monitor, canUpdate and monitor ~= nil, "显示器列表不可用")
+            view.LayoutControls()
         end
     end
 end
@@ -376,7 +384,7 @@ end
 local function CreatePanel(parent)
     local panel = CreateFrame("Frame", parent and "wowToolsSoundSettingsPanel" or "wowToolsSoundControlPanel", parent or UIParent,
         not parent and "BasicFrameTemplateWithInset" or nil)
-    panel:SetSize(344, popupBaseHeight + MonitorRowsHeight(1) + 2 * monitorInset)
+    panel:SetSize(344, popupBaseHeight + 2 * (OptionRowsHeight(1) + 2 * optionInset))
     panel:SetFrameStrata("DIALOG")
     panel:SetClampedToScreen(true)
     panel:SetMovable(true)
@@ -451,32 +459,17 @@ local function CreatePanel(parent)
     panel.backgroundToggle.Text:SetText("背景声音")
 
     local controlRows = {}
-    local function AddControl(label, y, frameType, template)
+    local function AddControl(label, template)
         local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-        title:SetPoint("LEFT", panel, "TOPLEFT", 12, y)
         title:SetText(label)
-        local control = CreateFrame(frameType, nil, panel, template)
-        control:SetSize(256, 25)
-        control:SetPoint("TOPLEFT", 76, y + 12)
+        local control = CreateFrame("Frame", nil, panel, template)
+        control:SetSize(256, controlHeight)
         controlRows[#controlRows + 1] = { title = title, control = control }
         return control
     end
-    panel.deviceDropdown = AddControl("输出设备", -218, "DropdownButton", "WowStyle1DropdownTemplate")
-    panel.deviceDropdown:SetupMenu(function(dropdown, root)
-        -- The native dropdown also calls this on every open, refreshing hotplugged devices.
-        local devices = OutputDevices()
-        local current = Read("Sound_OutputDriverIndex")
-        local available = devices ~= nil and #devices > 0
-        dropdown:SetEnabled(available and current ~= nil and type(Sound_GameSystem_RestartSoundSystem) == "function")
-        dropdown:SetDefaultText(not devices and "设备列表不可用" or not available and "未找到输出设备" or "请选择输出设备")
-        root:SetScrollMode(200)
-        for _, device in ipairs(devices or {}) do
-            root:CreateRadio(device.name,
-                function(data) return Read("Sound_OutputDriverIndex") == data.index end,
-                function(data) SelectDevice(data.index, data.name) end, device)
-        end
-    end)
-    local modeRow = AddControl("显示模式", -246, "Frame")
+    panel.outputGroup = AddControl("输出设备", "BackdropTemplate")
+    SetupOptionGroup(panel.outputGroup, SelectDevice)
+    local modeRow = AddControl("显示模式")
     local windowed = CreateModeButton(modeRow, "窗口化", 0)
     windowed:SetPoint("TOPLEFT", modeRow)
     windowed:SetPoint("BOTTOMRIGHT", modeRow, "BOTTOM", -4, 0)
@@ -485,8 +478,8 @@ local function CreatePanel(parent)
     fullscreen:SetPoint("BOTTOMRIGHT", modeRow)
     panel.modeButtons = { [0] = windowed, [1] = fullscreen }
 
-    panel.monitorGroup = AddControl("显示器", -274, "Frame", "BackdropTemplate")
-    SetupMonitorGroup(panel.monitorGroup)
+    panel.monitorGroup = AddControl("显示器", "BackdropTemplate")
+    SetupOptionGroup(panel.monitorGroup, SelectMonitor)
 
     local function AddSettingsButton(label, getCategory)
         local button = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
@@ -514,6 +507,7 @@ local function CreatePanel(parent)
     panel.status:SetJustifyH("LEFT")
     panel:SetScript("OnShow", function(self)
         if not parent then PositionPanel() end
+        self.outputGroup.activeIndex = nil
         self.monitorGroup.activeIndex = nil
         Status()
         Refresh()
@@ -529,7 +523,6 @@ local function CreatePanel(parent)
         self:UnregisterEvent("SOUND_DEVICE_UPDATE")
         self:UnregisterEvent("DISPLAY_SIZE_CHANGED")
         self:UnregisterEvent("ADAPTER_LIST_CHANGED")
-        self.deviceDropdown:CloseMenu()
         GameTooltip:Hide()
     end)
     panel:SetScript("OnEvent", function(_, event, key)
@@ -543,15 +536,33 @@ local function CreatePanel(parent)
             elseif name == "gxmaximize" or name == "gxmonitor" then RefreshVideo() end
         end
     end)
-    if parent then
-        panel:ClearAllPoints()
-        panel:SetAllPoints(parent)
-        local function Layout()
+    local function LayoutControlRows(labelX, controlX, width, y, step)
+        for _, row in ipairs(controlRows) do
+            row.title:ClearAllPoints()
+            row.title:SetPoint("LEFT", panel, "TOPLEFT", labelX, y)
+            row.control:ClearAllPoints()
+            row.control:SetPoint("TOPLEFT", controlX, y + 12)
+            row.control:SetWidth(width)
+            y = y - step - (row.control:GetHeight() - controlHeight)
+        end
+    end
+
+    local function Layout()
+        local outputRows = math.min(maxVisibleOptionRows, math.max(1, panel.outputGroup.optionCount))
+        local monitorRows = math.min(maxVisibleOptionRows, math.max(1, panel.monitorGroup.optionCount))
+        if parent then
             local width, height = math.max(360, panel:GetWidth()), math.max(420, panel:GetHeight())
             local rowCount = #rows + #controlRows
-            local step = math.min(64, math.max(32, (height - 160) / (rowCount + 1)))
-            -- Leave space below the monitor group for the shortcuts and status.
-            step = math.min(step, (height - 128 - panel.monitorGroup:GetHeight()) / rowCount)
+            local fixedHeight = 128 - controlHeight
+            -- Reserve a full control height per row before sharing space between the two lists.
+            local listPadding = 2 * (OptionRowsHeight(1) + 2 * optionInset - optionRowStep)
+            local rowBudget = math.floor((height - fixedHeight - rowCount * controlHeight - listPadding) / optionRowStep)
+            outputRows = math.min(outputRows, math.max(math.ceil(rowBudget / 2), rowBudget - monitorRows))
+            monitorRows = math.min(monitorRows, rowBudget - outputRows)
+            local outputHeight = LayoutOptionGroup(panel.outputGroup, outputRows)
+            local monitorHeight = LayoutOptionGroup(panel.monitorGroup, monitorRows)
+            local step = math.min(64, math.max(32, (height - 160) / (rowCount + 1)),
+                (height - fixedHeight - outputHeight - monitorHeight) / rowCount)
             for index, row in ipairs(rows) do
                 local y = -76 - (index - 1) * step
                 row.label:ClearAllPoints()
@@ -565,20 +576,22 @@ local function CreatePanel(parent)
             local backgroundY = -76 - #rows * step
             panel.backgroundToggle:ClearAllPoints()
             panel.backgroundToggle:SetPoint("LEFT", panel, "TOPLEFT", 16, backgroundY)
-            for index, row in ipairs(controlRows) do
-                local y = backgroundY - index * step
-                row.title:ClearAllPoints()
-                row.title:SetPoint("LEFT", panel, "TOPLEFT", 16, y)
-                row.control:ClearAllPoints()
-                row.control:SetPoint("TOPLEFT", 100, y + 12)
-                row.control:SetWidth(width - 116)
-            end
+            LayoutControlRows(16, 100, width - 116, backgroundY - step, step)
             panel.status:SetWidth(width - 32)
+        else
+            local outputHeight = LayoutOptionGroup(panel.outputGroup, outputRows)
+            local monitorHeight = LayoutOptionGroup(panel.monitorGroup, monitorRows)
+            LayoutControlRows(12, 76, 256, -218, 28)
+            panel:SetHeight(popupBaseHeight + outputHeight + monitorHeight)
         end
-        panel.LayoutControls = Layout
-        panel:SetScript("OnSizeChanged", Layout)
-        Layout()
     end
+    panel.LayoutControls = Layout
+    if parent then
+        panel:ClearAllPoints()
+        panel:SetAllPoints(parent)
+        panel:SetScript("OnSizeChanged", Layout)
+    end
+    Layout()
     views[#views + 1] = panel
     return panel
 end
