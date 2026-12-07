@@ -409,7 +409,7 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
 
     private sealed class Arguments
     {
-        private static readonly HashSet<string> Flags = ["--wait", "--runtime", "--all", "--direct"];
+        private static readonly HashSet<string> Flags = ["--wait", "--runtime", "--all", "--direct", "--auto-rest"];
         private readonly Dictionary<string, List<string>> options = new(StringComparer.Ordinal);
         private readonly List<string> positionals = [];
 
