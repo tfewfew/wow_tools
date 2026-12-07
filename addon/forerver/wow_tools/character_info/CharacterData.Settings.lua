@@ -21,6 +21,7 @@ local columnCount = math.max(#overviewColumns, #globalItemColumns)
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
+local redTextCode, yellowTextCode = "|cffff0000", "|cffffff00"
 
 local function When(stamp)
     return type(stamp) == "number" and stamp > 0 and date(dateFormat, stamp) or ""
@@ -39,10 +40,16 @@ local function Duration(seconds)
     return ("%d秒"):format(n)
 end
 
-local function Remaining(stamp)
-    if type(stamp) ~= "number" then return "未记录" end
-    local left = stamp - (GetServerTime and GetServerTime() or time())
-    return left > 0 and Duration(left) or "可用"
+local function ColorText(text, colorCode)
+    return colorCode and (colorCode .. text .. "|r") or text
+end
+
+local function CooldownText(id, cooldown, now)
+    local name = (cooldown.name or "法术 #" .. id) .. " "
+    if type(cooldown.expires) ~= "number" then return name .. "未记录" end
+    if cooldown.expires > now then return name .. Duration(cooldown.expires - now) end
+    local text = name .. "可用"
+    return text, ColorText(text, redTextCode)
 end
 
 local function Add(rows, name, content, status, detail, link)
@@ -352,21 +359,27 @@ local function OverviewRows(rows)
         local maximum = role.xpMaximum
         local isOnline = key == online
         local xp, xpPercent = ExperienceText(role.xp, maximum)
-        local rested, restedPercent = ExperienceText(module.RestedExperience(role, isOnline, now), maximum)
+        local restedAmount = module.RestedExperience(role, isOnline, now)
+        local rested, restedPercent = ExperienceText(restedAmount, maximum)
+        local restedColor
+        if rested and restedAmount > maximum then
+            -- The rested XP cap is rounded down to a whole point.
+            restedColor = restedAmount >= math.floor(maximum * 1.5) and redTextCode or yellowTextCode
+        end
         local boost = module.BoostedRestRemaining(role, isOnline)
         local boostedRest = boost and (boost > 0 and Duration(boost) or "无") or "未采集"
         local boostSample = boost and boost > 0 and not isOnline and "下线时" or nil
         local cooldowns, otherCooldowns = {}, {}
-        local studyCooldown
+        local studyCooldown, studyDisplay
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
             if module.CanDisplayCooldown(id, cd) then
-                local text = (cd.name or "法术 #" .. id) .. " " .. Remaining(cd.expires)
+                local text, colored = CooldownText(id, cd, now)
                 cooldowns[#cooldowns + 1] = text
                 if id == module.dedicatedStudySpellID then
-                    studyCooldown = text
+                    studyCooldown, studyDisplay = text, colored or text
                 else
-                    otherCooldowns[#otherCooldowns + 1] = text
+                    otherCooldowns[#otherCooldowns + 1] = colored or text
                 end
             end
         end
@@ -379,9 +392,10 @@ local function OverviewRows(rows)
         end
         rows[#rows + 1] = {
             role=role, online=isOnline,
-            values={DisplayName(role), xp, rested, boostedRest, Amount(role.money), skills[1], studyCooldown or otherCooldownText,
+            values={DisplayName(role), xp, rested, boostedRest, Amount(role.money), skills[1], studyCooldown or cooldownText,
                 role.location, role.bindLocation},
-            secondValues={[2]=xpPercent, [3]=restedPercent, [4]=boostSample, [6]=skills[2],
+            displayValues={[3]=ColorText(rested, restedColor), [7]=studyDisplay or otherCooldownText},
+            secondValues={[2]=xpPercent, [3]=ColorText(restedPercent, restedColor), [4]=boostSample, [6]=skills[2],
                 [7]=studyCooldown and #otherCooldowns > 0 and otherCooldownText or nil},
             detail={["等级"]=role.level, ["当前经验"]=xp and (xp .. " " .. xpPercent),
                 ["双倍经验"]=rested and (rested .. " " .. restedPercent), ["金币"]=Amount(role.money),
@@ -762,7 +776,7 @@ function module.BuildCharacterView(host)
         row.icon:SetTexture(item.icon)
         row.icon:SetShown(item.icon ~= nil)
         for i, cell in ipairs(row.cells) do
-            local value = item.values[i]
+            local value = item.displayValues and item.displayValues[i] or item.values[i]
             cell:SetText(value ~= nil and value ~= "" and tostring(value) or "—")
             local lower = item.secondValues and item.secondValues[i]
             if lower then
