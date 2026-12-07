@@ -21,7 +21,6 @@ local columnCount = math.max(#overviewColumns, #globalItemColumns)
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
 local dateFormat = "%Y-%m-%d %H:%M"
-local redTextCode, yellowTextCode = "|cffff0000", "|cffffff00"
 
 local function When(stamp)
     return type(stamp) == "number" and stamp > 0 and date(dateFormat, stamp) or ""
@@ -40,16 +39,16 @@ local function Duration(seconds)
     return ("%d秒"):format(n)
 end
 
-local function ColorText(text, colorCode)
-    return colorCode and (colorCode .. text .. "|r") or text
+local function ColorText(text, color)
+    return color and color:WrapTextInColorCode(text) or text
 end
 
-local function CooldownText(id, cooldown, now)
+local function CooldownText(id, cooldown, now, readyColor)
     local name = (cooldown.name or "法术 #" .. id) .. " "
     if type(cooldown.expires) ~= "number" then return name .. "未记录" end
     if cooldown.expires > now then return name .. Duration(cooldown.expires - now) end
     local text = name .. "可用"
-    return text, ColorText(text, redTextCode)
+    return text, ColorText(text, readyColor)
 end
 
 local function Add(rows, name, content, status, detail, link)
@@ -358,13 +357,14 @@ local function OverviewRows(rows)
         local role = characters[key]
         local maximum = role.xpMaximum
         local isOnline = key == online
+        local highlight = tonumber(role.level) ~= 1
         local xp, xpPercent = ExperienceText(role.xp, maximum)
         local restedAmount = module.RestedExperience(role, isOnline, now)
         local rested, restedPercent = ExperienceText(restedAmount, maximum)
         local restedColor
-        if rested and restedAmount > maximum then
+        if highlight and rested and restedAmount > maximum then
             -- The rested XP cap is rounded down to a whole point.
-            restedColor = restedAmount >= math.floor(maximum * 1.5) and redTextCode or yellowTextCode
+            restedColor = restedAmount >= math.floor(maximum * 1.5) and RED_FONT_COLOR or NORMAL_FONT_COLOR
         end
         local boost = module.BoostedRestRemaining(role, isOnline)
         local boostedRest = boost and (boost > 0 and Duration(boost) or "无") or "未采集"
@@ -374,7 +374,7 @@ local function OverviewRows(rows)
         for _, id in ipairs(SortedKeys(role.cooldowns)) do
             local cd = role.cooldowns[id]
             if module.CanDisplayCooldown(id, cd) then
-                local text, colored = CooldownText(id, cd, now)
+                local text, colored = CooldownText(id, cd, now, highlight and RED_FONT_COLOR)
                 cooldowns[#cooldowns + 1] = text
                 if id == module.dedicatedStudySpellID then
                     studyCooldown, studyDisplay = text, colored or text
