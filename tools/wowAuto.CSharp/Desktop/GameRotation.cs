@@ -76,9 +76,7 @@ internal sealed partial class GameSession
             MenuFrame frame;
             try
             {
-                Size size = Capture.ReadClientSize(Client.ProcessId, Client.StartTicks, Client.Path);
-                using Bitmap bitmap = Rotation.Capture(Client.ProcessId, Client.StartTicks, Client.Path, size.Width, size.Height);
-                frame = await ScreenOcr.Menu(bitmap, size, Client.Flavor, catalog, Token);
+                frame = await ReadMenuFrame(catalog, Token);
             }
             catch (WowAutoCapture.PendingException) { await RepairCapture(); continue; }
             catch (OperationCanceledException) when (Current) { message = "OCR 超时，等待重试。"; continue; }
@@ -195,7 +193,11 @@ internal sealed partial class GameSession
                 message = $"角色 {role} 已死亡。";
                 currentBatch.Drop(Endpoint.Key);
                 if (!ConfiguredRoles().Any(IsEligible))
+                {
+                    if (automaticRest)
+                        await FinishAutomaticRest();
                     return false;
+                }
                 batch = await automation.JoinRotation(Endpoint, Token);
                 return await Rotate(batch);
             }
@@ -262,8 +264,60 @@ internal sealed partial class GameSession
         }
     }
 
-    private Task<ActionResult> Logout() => Operate("Rotation.Logout", op => LoginMode() != "unknown" &&
-        NativeInput.SendRotationCommand(Client.ProcessId, Client.StartTicks, Client.Path, "logout", 0, op.Timing.ChatKeyPressMs));
+    private Task<ActionResult> Logout(CancellationToken? cancellation = null) => Operate("Rotation.Logout", op => LoginMode() != "unknown" &&
+        NativeInput.SendRotationCommand(Client.ProcessId, Client.StartTicks, Client.Path, "logout", 0, op.Timing.ChatKeyPressMs),
+        cancellation: cancellation);
+
+    private async Task<MenuFrame> ReadMenuFrame(CharacterRecord[] catalog, CancellationToken cancellation)
+    {
+        Size size = Capture.ReadClientSize(Client.ProcessId, Client.StartTicks, Client.Path);
+        using Bitmap bitmap = Rotation.Capture(Client.ProcessId, Client.StartTicks, Client.Path, size.Width, size.Height);
+        return await ScreenOcr.Menu(bitmap, size, Client.Flavor, catalog, cancellation);
+    }
+
+    private async Task FinishAutomaticRest()
+    {
+        const int logoutTimeoutMs = 90000;
+        phase = "logging-out";
+        message = "本次自动放号已结束，正在登出最后一个角色。";
+        metrics = null;
+        long until = Now + logoutTimeoutMs;
+        deadline = until;
+        Publish();
+
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(Token);
+        timeout.CancelAfter(logoutTimeoutMs);
+        long nextLogout = Now;
+        try
+        {
+            while (Now < until)
+            {
+                timeout.Token.ThrowIfCancellationRequested();
+                try
+                {
+                    if (LoginMode() == "unknown")
+                    {
+                        if ((await ReadMenuFrame(accountRecords, timeout.Token)).Menu)
+                        {
+                            message = "本次自动放号已结束，已返回角色选择界面。";
+                            return;
+                        }
+                    }
+                    else if (Now >= nextLogout)
+                    {
+                        await Logout(timeout.Token);
+                        // Leave time for the client's normal logout countdown before sending again.
+                        nextLogout = Now + 30000;
+                    }
+                }
+                catch (WowAutoCapture.PendingException) { await RepairCapture(until, timeout.Token); continue; }
+                catch (OperationCanceledException) when (!timeout.IsCancellationRequested) { }
+                await Tick(Math.Clamp(settings.Periods.MenuMs, 300, 1000));
+            }
+        }
+        catch (OperationCanceledException) when (Current && timeout.IsCancellationRequested) { }
+        throw new InvalidOperationException("自动放号收尾超时，未能确认最后一个角色已登出，请检查游戏窗口。");
+    }
 
     private static string? ResolveAccount(MenuTarget[] targets, CharacterRecord[] catalog)
     {

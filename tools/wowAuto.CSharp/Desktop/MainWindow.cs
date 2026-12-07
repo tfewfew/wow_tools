@@ -296,7 +296,7 @@ internal sealed partial class MainWindow : GrayForm
         RenderTaskPages(state, configuration);
     }
 
-    private static bool IsBusy(ProcessView process) => process.Phase is "running" or "starting" or "switching" or "scanning";
+    private static bool IsBusy(ProcessView process) => process.Phase is "running" or "starting" or "switching" or "scanning" or "logging-out";
     private int Px(int value) => Ui.Pixels(value, DeviceDpi);
 
     private void ResizeCards()
@@ -487,6 +487,7 @@ internal sealed partial class MainWindow : GrayForm
                 : key is null ? "开始任务后通过选角页角色名识别子战网，并加载该子战网角色任务。" : configuredRoleSummary);
             string remaining = !busy ? "--" : current.Phase == "scanning" && owner.automation.CharacterScanActive ? "扫描中" :
                 current.Phase == "switching" ? "角色切换中" :
+                current.Phase == "logging-out" ? "登出中" :
                 current.Mode is "rest" or "shop" && current.Deadline is { } end ? Seconds(end, now) :
                 current.Mode == "rest" && Number("remaining") is { } rest ? $"{Math.Ceiling(rest / 1000)}秒" :
                 current.Direct ? "直接开始" : current.RotationDueAt is { } due ? Seconds(due, now) : "未启用定时轮转";

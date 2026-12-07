@@ -199,9 +199,14 @@ internal sealed partial class GameSession
                 ApplyConfig();
                 if (!ConfiguredRoles().Any(IsEligible))
                 {
-                    if (!automaticRest && excluded.Count > 0 && !ConfiguredRoles().Any(item => !IsExcluded(item)))
-                        await automation.CloseClient(row, version, settings, Token);
-                    message = automaticRest ? "本次自动放号已结束。" : "本次轮转已完成。";
+                    if (automaticRest)
+                        await FinishAutomaticRest();
+                    else
+                    {
+                        if (excluded.Count > 0 && !ConfiguredRoles().Any(item => !IsExcluded(item)))
+                            await automation.CloseClient(row, version, settings, Token);
+                        message = "本次轮转已完成。";
+                    }
                     break;
                 }
                 batch = await automation.JoinRotation(Endpoint, Token);
@@ -347,10 +352,10 @@ internal sealed partial class GameSession
     private bool Chat(Operation operation, string action) => NativeInput.SendShoppingCommand(Client.ProcessId, Client.StartTicks,
         Client.Path, action, operation.Timing.ChatKeyPressMs);
 
-    private async Task RepairCapture(long? expires = null)
+    private async Task RepairCapture(long? expires = null, CancellationToken? cancellation = null)
     {
         foreach (var repair in Capture.PendingRestores().Where(item => item.ProcessId == Client.ProcessId && item.StartTicks == Client.StartTicks))
-            await Operate("Capture.Restore", _ => { Capture.RestoreMinimized(repair); return true; }, false);
+            await Operate("Capture.Restore", _ => { Capture.RestoreMinimized(repair); return true; }, false, cancellation);
         int delay = settings.Periods.CaptureRetryMs;
         await Tick(expires is { } end ? (int)Math.Clamp(end - Now, 1, delay) : delay);
     }
