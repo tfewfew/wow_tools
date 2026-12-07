@@ -12,6 +12,7 @@ module.borderStyles = {
 }
 local white = "Interface\\Buttons\\WHITE8X8"
 local mediaPath = "Interface\\AddOns\\wow_tools\\Media\\"
+local windowMasks = WoWTools.buttonWindowMasks
 local defaults = {
     mode="blue", material="builtin:flat",
     colors={normal={.16,.16,.16,1}, pushed={.08,.08,.08,1},
@@ -323,8 +324,8 @@ local function SameCoordinates(first, second)
     end
     return true
 end
-local function AtlasCoordinates(atlas, coords)
-    local info = C_Texture and C_Texture.GetAtlasInfo(atlas)
+local function AtlasCoordinates(atlas, coords, info)
+    info = info or C_Texture and C_Texture.GetAtlasInfo(atlas)
     if not info then return coords end
     local left, right, top, bottom = info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
     if not (Finite(left) and Finite(right) and Finite(top) and Finite(bottom))
@@ -640,17 +641,85 @@ local function SameColor(first, second)
         and first[3] == second[3] and first[4] == second[4]
 end
 local windowBlue = {.44,.74,1,1}
+local function WindowMaskRegion(source, atlas, info)
+    local file = Read(source,"GetTextureFileID")
+    if atlas then
+        local name = atlas:lower():gsub("%-2x$", ""):gsub("%-c60$", "")
+        local entries = windowMasks.atlases[file]
+        if entries and entries[name] then return entries[name] end
+        entries = windowMasks.atlases[info and info.file]
+        return entries and entries[name]
+    end
+    local path = Read(source,"GetTexture")
+    local name = type(path) == "string" and path:lower():match("([^/\\]+)$")
+    local fromPath = name and windowMasks.paths[name:gsub("%.blp$", "")]
+    local base = file or (type(path) == "number" and path) or fromPath
+    if not windowMasks.files[base] then base = fromPath end
+    return windowMasks.files[base],base
+end
+local function PaintWindowFill(record, mode, palette)
+    local button, fill = record.button,record.windowFill
+    local enabled = windowMasks and (palette or UsesLoginArtwork(mode)) and IsWindowControl(button)
+        and Read(button,"IsEnabled") ~= false
+    if not enabled then
+        if fill then fill.layer:Hide() end
+        return
+    end
+    local pushed = Read(button,"GetButtonState") == "PUSHED"
+    local source = (pushed and Read(button,"GetPushedTexture")) or Read(button,"GetNormalTexture")
+    local atlas = Read(source,"GetAtlas")
+    local info = atlas and C_Texture and C_Texture.GetAtlasInfo(atlas)
+    local region,file = WindowMaskRegion(source,atlas,info)
+    local coords = region and Numbers(source,"GetTexCoord",8)
+    if not coords or atlas and not info then
+        if fill then fill.layer:Hide() end
+        return
+    end
+    if atlas then coords = AtlasCoordinates(atlas,coords,info) end
+    if not fill then
+        local layer = button:CreateTexture(nil,"OVERLAY",nil,7)
+        layer:Hide()
+        local mask = button:CreateMaskTexture(nil,"ARTWORK")
+        mask:SetTexture(mediaPath.."ButtonWindowFillMask.tga","CLAMPTOBLACKADDITIVE","CLAMPTOBLACKADDITIVE")
+        mask:SetAllPoints(layer)
+        layer:AddMaskTexture(mask)
+        fill = {layer=layer,mask=mask}
+        record.windowFill = fill
+    end
+    if source ~= fill.source or region ~= fill.region or not SameCoordinates(coords,fill.coords) then
+        fill.layer:Hide()
+        fill.layer:ClearAllPoints()
+        fill.layer:SetAllPoints(source)
+        if atlas then fill.layer:SetAtlas(atlas)
+        elseif fill.layer:SetTexture(file) == false then return end
+        fill.layer:SetDesaturation(1)
+        fill.layer:SetTexCoord(unpack(coords))
+        local x,y,w,h = unpack(region)
+        local masked = {}
+        for index=1,8,2 do
+            masked[index] = (x+coords[index]*w)/windowMasks.width
+            masked[index+1] = (y+coords[index+1]*h)/windowMasks.height
+        end
+        fill.mask:SetTexCoord(unpack(masked))
+        fill.source,fill.region,fill.coords = source,region,coords
+        fill.color = nil
+    end
+    local tint = palette and palette.tint or (mode == "blue" and windowBlue)
+    local color = Numbers(source,"GetVertexColor",4) or {1,1,1,1}
+    if tint then
+        for channel=1,3 do color[channel] = color[channel]*tint[channel] end
+    end
+    if not SameColor(color,fill.color) then
+        fill.layer:SetVertexColor(unpack(color))
+        fill.color = color
+    end
+    fill.layer:Show()
+end
 local function TintSources(record, mode, palette)
     local sources = {}
     local button = record.button
     if not palette and not UsesLoginArtwork(mode) then return sources end
-    if IsWindowControl(button) then
-        for _,state in ipairs(module.states) do
-            local texture = Read(button,state.getter)
-            if texture and not sources[texture] then sources[texture] = state.key end
-        end
-        return sources,palette and palette.tint or (mode == "blue" and windowBlue)
-    end
+    if IsWindowControl(button) then return sources end
     if mode == "gray" or palette then
         for texture in pairs(BlueSources(button)) do
             local artwork = record.blue and record.blue[texture]
@@ -753,6 +822,7 @@ local function Paint(record, value)
     local mode = palette and "palette" or value.mode
     if not PaintLoginArtwork(record,UsesLoginArtwork(mode) or (palette and palette.base == "blue")) then return false end
     PaintTextureColors(record,mode,palette)
+    PaintWindowFill(record,mode,palette)
     if not custom then return true end
     if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
@@ -859,7 +929,8 @@ local function TryPaint(record)
 end
 local function QueueRecord(record)
     if not initialized or current.mode == "original" and not record.active and not record.previewPalette
-        and not next(record.blue or {}) and not next(record.tintArtwork or {}) then return end
+        and not next(record.blue or {}) and not next(record.tintArtwork or {})
+        and not Read(record.windowFill and record.windowFill.layer,"IsShown") then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
     ScheduleFlush()
