@@ -135,8 +135,9 @@ local function ReadReference(button, files, atlases, family)
     for _,state in ipairs(module.states) do sources[#sources+1] = Read(button,state.getter) or false end
     for _,texture in ipairs(sources) do
         local atlas,path = Read(texture,"GetAtlas"),Read(texture,"GetTexture")
+        local file = Read(texture,"GetTextureFileID") or path
         if type(atlas) == "string" then atlases[atlas]=family or true
-        elseif type(path) == "number" then files[path]=family or true end
+        elseif type(file) == "number" then files[file]=family or true end
     end
 end
 ReadReference(reference,nativeFiles,nativeAtlases)
@@ -160,7 +161,7 @@ local function IsClose(button)
     local atlas,path = Read(normal,"GetAtlas"),Read(normal,"GetTexture")
     return CloseFamily(button.atlasName) or CloseFamily(button.buttonArtKit)
         or CloseFamily(atlas) or CloseFamily(path) or closeAtlases[atlas]
-        or type(path) == "number" and not atlas and closeFiles[path]
+        or not atlas and closeFiles[Read(normal,"GetTextureFileID") or path]
 end
 local function WindowFamily(name)
     if (issecretvalue and issecretvalue(name)) or type(name) ~= "string" then return nil end
@@ -224,7 +225,10 @@ local originalFiles = {
     [130762]={"highlight",1,.71875}, [130760]={"disabled",1,.71875},
 }
 local fileStates = {up="normal", down="pushed", highlight="highlight", disabled="disabled"}
-local blueSlices = {left={0,24/256}, center={24/256,123/256}, right={123/256,148/256}}
+local blueSlices = {
+    left={0,24/256,cap=24}, middle={24/256,123/256}, right={123/256,148/256,cap=25},
+}
+blueSlices.center = blueSlices.middle
 local function BlueArtwork(atlas, file)
     if type(atlas) == "string" then
         local name = atlas:lower():gsub("^_", ""):gsub("%-c60$", "")
@@ -255,17 +259,18 @@ end
 local function BlueSources(button)
     local textures = {}
     for _, key in ipairs({"Left","Middle","Center","Right"}) do
-        if button[key] then textures[button[key]] = true end
+        if button[key] then textures[button[key]] = key:lower() end
     end
     for _, state in ipairs(module.states) do
         local texture = Read(button,state.getter)
-        if texture then textures[texture] = true end
+        if texture and not textures[texture] then textures[texture] = true end
     end
     return textures
 end
 local function SuitableForBlue(button)
     if excluded[button] or Read(button,"IsForbidden") == true
         or Read(button,"IsObjectType","Button") ~= true then return false end
+    if IsClose(button) then return true end
     for texture in pairs(BlueSources(button)) do
         local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
         local state = BlueArtwork(atlas,file) or BlueArtwork(atlas,Read(texture,"GetTextureFileID"))
@@ -310,6 +315,38 @@ local function UpdateDesaturation(texture, appearance, gray)
         appearance.desaturation = nil
     end
 end
+local function AdjustBlueCap(button, texture, artwork, cap)
+    local width, height = Read(button,"GetWidth"), Read(button,"GetHeight")
+    local buttonScale, textureScale = Read(button,"GetEffectiveScale"), Read(texture,"GetEffectiveScale")
+    local original = Read(texture,"GetWidth")
+    if not (Finite(width) and Finite(height) and Finite(buttonScale) and Finite(textureScale) and Finite(original))
+        or width <= 0 or height <= 0 or buttonScale <= 0 or textureScale <= 0 then return end
+    -- The red atlas has uneven end caps, including an 82-unit right region in the game menu.
+    -- Use the proportions of the 148x48 blue artwork and leave the center between the caps.
+    local desired = math.min(height/48,width/(blueSlices.left.cap+blueSlices.right.cap))*cap*buttonScale/textureScale
+    if original ~= artwork.appliedWidth then artwork.originalWidth = original end
+    if original ~= desired then texture:SetWidth(desired) end
+    artwork.appliedWidth = Read(texture,"GetWidth") or desired
+end
+local function RestoreBlueCap(texture, artwork)
+    if artwork.originalWidth and Read(texture,"GetWidth") == artwork.appliedWidth then
+        texture:SetWidth(artwork.originalWidth)
+    end
+end
+local function LoginCoordinates(coords, state, width, height, slice)
+    local y1 = state == "highlight" and .6875 or .75
+    if slice then
+        local left, right = slice[1], slice[2]
+        return {left,0,left,y1,right,0,right,y1}
+    end
+    local x1 = state == "highlight" and .625 or 148/256
+    local mapped = {}
+    for index=1,8,2 do
+        mapped[index] = x1*coords[index]/width
+        mapped[index+1] = y1*coords[index+1]/height
+    end
+    return mapped
+end
 local function PaintLoginArtwork(record, enabled, gray)
     if not record.blue and not enabled then return true end
     local saved = record.blue or {}
@@ -327,10 +364,11 @@ local function PaintLoginArtwork(record, enabled, gray)
                 texture:SetTexCoord(unpack(previous.coords))
             end
             if previous.tiled then texture:SetHorizTile(true) end
+            RestoreBlueCap(texture,previous)
             saved[texture] = nil
         end
     end
-    for texture in pairs(sources) do
+    for texture, role in pairs(sources) do
         local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
         local fileID = Read(texture,"GetTextureFileID") or file
         local previous = saved[texture]
@@ -339,26 +377,26 @@ local function PaintLoginArtwork(record, enabled, gray)
         local state, width, height, slice = BlueArtwork(atlas,fileID)
         if not state and fileID ~= file then state,width,height,slice = BlueArtwork(atlas,file) end
         if state then
+            local cap = atlas and slice and slice.cap
+            if not atlas and width == .625 and state ~= "highlight" then slice = blueSlices[role] end
             local coords = Numbers(texture,"GetTexCoord",8)
             if coords and not (isBlue and SameCoordinates(coords,previous.applied)) then
                 if atlas and not isBlue then coords = AtlasCoordinates(atlas,coords) end
-                -- Preserve the stretched centre and the original end-cap anchoring.
-                local x0, x1 = 0, (state == "highlight" and .625 or 148/256)
-                if slice then x0, x1 = slice[1], slice[2] end
-                local y1 = state == "highlight" and .6875 or .75
-                local mapped = {}
-                for index=1,8,2 do
-                    mapped[index] = x0+(x1-x0)*coords[index]/width
-                    mapped[index+1] = y1*coords[index+1]/height
-                end
+                local mapped = LoginCoordinates(coords,state,width,height,slice)
                 local tiled = previous and previous.tiled or Read(texture,"GetHorizTile") == true
-                saved[texture] = {atlas=atlas, file=file or fileID, fileID=fileID, coords=coords,
-                    applied=mapped, blue=blueFiles[state], tiled=tiled, desaturation=previous and previous.desaturation}
+                local artwork = previous or {}
+                artwork.atlas,artwork.file,artwork.fileID = atlas,file or fileID,fileID
+                artwork.coords,artwork.applied,artwork.blue,artwork.tiled = coords,mapped,blueFiles[state],tiled
+                saved[texture] = artwork
                 if not isBlue and texture:SetTexture(blueFiles[state]) == false then return false end
                 if tiled then texture:SetHorizTile(false) end
                 texture:SetTexCoord(unpack(mapped))
             end
-            if saved[texture] then UpdateDesaturation(texture,saved[texture],gray) end
+            local artwork = saved[texture]
+            if artwork then
+                if cap then AdjustBlueCap(record.button,texture,artwork,cap) end
+                UpdateDesaturation(texture,artwork,gray)
+            end
         end
     end
     return true
@@ -566,6 +604,45 @@ local function SameColor(first, second)
     return first and second and first[1] == second[1] and first[2] == second[2]
         and first[3] == second[3] and first[4] == second[4]
 end
+local function PaintCloseArtwork(record, mode)
+    local enabled = UsesLoginArtwork(mode) and IsClose(record.button)
+    if not enabled and not record.closeArtwork then return end
+    local sources, saved = {}, record.closeArtwork or {}
+    record.closeArtwork = saved
+    if enabled then
+        for _,state in ipairs(module.states) do
+            local texture = Read(record.button,state.getter)
+            if texture and not sources[texture] then sources[texture] = state.key end
+        end
+    end
+    for texture,artwork in pairs(saved) do
+        if not sources[texture] then
+            if SameColor(Numbers(texture,"GetVertexColor",4),artwork.applied) then
+                texture:SetVertexColor(unpack(artwork.color))
+            end
+            UpdateDesaturation(texture,artwork,false)
+            saved[texture] = nil
+        end
+    end
+    for texture,state in pairs(sources) do
+        local color = Numbers(texture,"GetVertexColor",4)
+        if color then
+            local artwork = saved[texture] or {}
+            saved[texture] = artwork
+            UpdateDesaturation(texture,artwork,true)
+            local tint = mode == "blue" and state ~= "disabled"
+            local unchanged = SameColor(color,artwork.applied)
+            if not unchanged then artwork.color = color end
+            if not unchanged or artwork.tinted ~= tint then
+                local r,g,b,a = unpack(artwork.color)
+                if tint then r,g = r*.44,g*.74 end
+                texture:SetVertexColor(r,g,b,a)
+                artwork.applied = Numbers(texture,"GetVertexColor",4) or {r,g,b,a}
+                artwork.tinted = tint
+            end
+        end
+    end
+end
 local function SyncState(record, value)
     if not record.active or value.mode ~= "custom" then return true end
     local button = record.button
@@ -618,6 +695,7 @@ local function Paint(record, value)
         record.layoutDirty = true
     end
     if not PaintLoginArtwork(record,UsesLoginArtwork(value.mode),value.mode == "gray") then return false end
+    PaintCloseArtwork(record,value.mode)
     if value.mode ~= "custom" then return true end
     if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
@@ -723,7 +801,8 @@ local function TryPaint(record)
     return false
 end
 local function QueueRecord(record)
-    if not initialized or current.mode == "original" and not record.active and not next(record.blue or {}) then return end
+    if not initialized or current.mode == "original" and not record.active
+        and not next(record.blue or {}) and not next(record.closeArtwork or {}) then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
     ScheduleFlush()
