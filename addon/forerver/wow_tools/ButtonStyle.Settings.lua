@@ -209,7 +209,7 @@ local function BuildPopup()
     return frame
 end
 local function BuildEditor(parent)
-    local hint=Label(parent,"蓝色和灰色适用于菜单按钮、确认按钮及窗口关闭按钮。",8,-8)
+    local hint=Label(parent,"蓝色和灰色适用于菜单、确认及窗口关闭、展开、还原按钮。",8,-8)
     hint:SetWidth(398);hint:SetJustifyH("LEFT")
     local editor={swatches={},parent=parent}
     module.editors[#module.editors+1]=editor

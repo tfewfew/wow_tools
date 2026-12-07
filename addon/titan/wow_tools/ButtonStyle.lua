@@ -173,13 +173,16 @@ local function WindowGlyph(button)
     local normal = Read(button,"GetNormalTexture")
     local atlas,path = Read(normal,"GetAtlas"),Read(normal,"GetTexture")
     local glyph = windowAtlases[atlas]
-    if type(path) == "number" and not atlas then glyph=windowFiles[path] end
+    if not atlas then glyph=windowFiles[Read(normal,"GetTextureFileID") or path] end
     return glyph or WindowFamily(atlas) or WindowFamily(path)
+end
+local function IsWindowControl(button)
+    return IsClose(button) or WindowGlyph(button) ~= nil
 end
 local function Suitable(button)
     if excluded[button] or Read(button,"IsForbidden") == true
         or Read(button,"IsObjectType","Button") ~= true then return false end
-    if IsClose(button) or WindowGlyph(button) then return true end
+    if IsWindowControl(button) then return true end
     local sliced = button.Left and button.Right
     if sliced and (Family(button.atlasName) or Family(button.buttonArtKit)) then return true end
     for _,texture in ipairs(Sources(button)) do
@@ -270,7 +273,7 @@ end
 local function SuitableForBlue(button)
     if excluded[button] or Read(button,"IsForbidden") == true
         or Read(button,"IsObjectType","Button") ~= true then return false end
-    if IsClose(button) then return true end
+    if IsWindowControl(button) then return true end
     for texture in pairs(BlueSources(button)) do
         local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
         local state = BlueArtwork(atlas,file) or BlueArtwork(atlas,Read(texture,"GetTextureFileID"))
@@ -604,11 +607,11 @@ local function SameColor(first, second)
     return first and second and first[1] == second[1] and first[2] == second[2]
         and first[3] == second[3] and first[4] == second[4]
 end
-local function PaintCloseArtwork(record, mode)
-    local enabled = UsesLoginArtwork(mode) and IsClose(record.button)
-    if not enabled and not record.closeArtwork then return end
-    local sources, saved = {}, record.closeArtwork or {}
-    record.closeArtwork = saved
+local function PaintWindowArtwork(record, mode)
+    local enabled = UsesLoginArtwork(mode) and IsWindowControl(record.button)
+    if not enabled and not record.windowArtwork then return end
+    local sources, saved = {}, record.windowArtwork or {}
+    record.windowArtwork = saved
     if enabled then
         for _,state in ipairs(module.states) do
             local texture = Read(record.button,state.getter)
@@ -695,7 +698,7 @@ local function Paint(record, value)
         record.layoutDirty = true
     end
     if not PaintLoginArtwork(record,UsesLoginArtwork(value.mode),value.mode == "gray") then return false end
-    PaintCloseArtwork(record,value.mode)
+    PaintWindowArtwork(record,value.mode)
     if value.mode ~= "custom" then return true end
     if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
@@ -802,7 +805,7 @@ local function TryPaint(record)
 end
 local function QueueRecord(record)
     if not initialized or current.mode == "original" and not record.active
-        and not next(record.blue or {}) and not next(record.closeArtwork or {}) then return end
+        and not next(record.blue or {}) and not next(record.windowArtwork or {}) then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
     ScheduleFlush()
