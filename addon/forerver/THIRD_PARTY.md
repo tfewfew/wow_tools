@@ -12,7 +12,7 @@
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9947955) | 2.4.16 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-08 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09、RB-10 | 物品来源窗可跳转到当前物品的 PRR 配方页 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10057784) | 1.9.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-08 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17、PR-18 | 物品配方跳转复用 PRR 原生物品槽和配方列表，自动清空旧搜索 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10057784) | 1.9.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-08 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17、PR-18、PR-19 | 配方用途窗口打开时显示在 wow_tools 设置前方 |
 | lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/10064031) | 2.2.0 | Forever 发布包 10064031，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-06 | LU-01、LU-02 | 新增 CVar 冲突处理、光效设置及快捷键，沿用客户端控制页的交互开关 |
 
 ## 客户端资源包
@@ -85,6 +85,8 @@
 - PR-17 收编版通过 `/prr`、制作规划和统一设置打开。已停用的小地图按钮脚本、设置、命令及其八套翻译均已清理。部署在校验备份后归档旧脚本。
 
 - PR-18 `prr/components/item_window.lua` 的 `ShowItemRecipes` 清空旧搜索并通过现有 `SetItem` 打开配方页。Raynna 物品按钮、制造业来源跳转和 PRR 物品历史共用此入口，沿用现有配方索引及物品历史。
+
+- PR-19 PRR 配方用途、附魔目标及链接窗口在 `ui/panel.lua` 创建时使用 `DIALOG` 层，复用原有的 `Show` 和 `SetShown` 后置提层。Raynna 跳转到已打开的配方用途窗口时也会将其提到 wow_tools 设置前方。
 
 ## 已回退适配
 

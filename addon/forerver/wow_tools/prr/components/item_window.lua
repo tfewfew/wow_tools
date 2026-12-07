@@ -199,6 +199,7 @@ local function Create()
         width = width,
         height = height,
         title = ns.Constants.ADDON_TITLE,
+        frameStrata = "DIALOG",
         gameSkin = true,
         onMoved = SavePosition,
         resizable = resizeBounds,

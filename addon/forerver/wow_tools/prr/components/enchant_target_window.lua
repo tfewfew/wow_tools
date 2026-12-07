@@ -66,6 +66,7 @@ local function Create()
         width = WIDTH,
         height = HEIGHT,
         title = "",
+        frameStrata = "DIALOG",
         gameSkin = true,
     })
     frame:SetPoint("CENTER")

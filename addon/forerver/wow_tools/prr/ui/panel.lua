@@ -142,7 +142,7 @@ local function ApplyTooltipLook(frame)
     frame:SetBackdropBorderColor(0.55, 0.55, 0.6, 1)
 end
 
--- options: width, height, title, onMoved(frame), onClose(),
+-- options: width, height, title, frameStrata (default "MEDIUM"), onMoved(frame), onClose(),
 -- resizable -- { minWidth, minHeight, onResized(frame) }: a corner grip to resize,
 -- gameSkin -- the game-window look (ui/client_border.lua) instead of the
 -- tooltip one: the title goes centered into the title band of the border,
@@ -152,6 +152,7 @@ end
 -- hides and shows them
 function ns.UI.Panel(name, parent, options)
     local frame = CreateFrame("Frame", name, parent, BackdropTemplateMixin and "BackdropTemplate")
+    frame:SetFrameStrata(options.frameStrata or "MEDIUM")
     frame:SetSize(options.width, options.height)
 
     local skinned = false
@@ -163,14 +164,9 @@ function ns.UI.Panel(name, parent, options)
         ApplyTooltipLook(frame)
     end
 
-    -- Our windows share the strata. Without this their child frames (border,
-    -- title band, scroll bar) interleave by frame level where two windows
-    -- overlap. Toplevel: a click raises the whole window with its children
-    -- above the others; a window that opens comes up on top too -- on every
-    -- Show, also of a window already open under another one (OnShow does not
-    -- come then), and once more on the next frame: a Raise while the window
-    -- is only being shown may not take.
-    frame:SetFrameStrata("MEDIUM")
+    -- Toplevel raises the whole window on click. Raise after every Show or
+    -- SetShown(true), including calls on an already visible window.
+    -- Repeat on the next frame so the initial show has finished.
     frame:SetToplevel(true)
     local function BringToFront(self)
         self:Raise()

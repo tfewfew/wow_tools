@@ -26,10 +26,10 @@ local function Create()
         width = WIDTH,
         height = HEIGHT,
         title = Text("link.title"),
+        frameStrata = "DIALOG",
         gameSkin = true,
     })
     frame:SetPoint("CENTER", 0, 120)
-    frame:SetFrameStrata("DIALOG")
     table.insert(UISpecialFrames, FRAME_NAME)
 
     local field = CreateFrame("EditBox", nil, frame, "InputBoxTemplate")
