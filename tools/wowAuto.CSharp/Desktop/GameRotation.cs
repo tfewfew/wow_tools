@@ -13,7 +13,8 @@ internal sealed partial class GameSession
         metrics = null;
         deadline = Now + 180000;
         CharacterRecord[] catalog = AccountCatalog.Read(Client);
-        if (catalog.Length == 0)
+        bool readRestCatalog = automaticRest && restPlan is null;
+        if (catalog.Length == 0 && !readRestCatalog)
             throw new InvalidOperationException("此客户端没有可校验的插件角色记录。");
         if (account is not null)
         {
@@ -88,11 +89,20 @@ internal sealed partial class GameSession
                 message = "等待角色选择界面。";
                 continue;
             }
-            deadline = Now + 180000;
+            if (!automaticRest)
+                deadline = Now + 180000;
             menus++;
             metrics = new { menus, retries, targets = frame.Targets };
             if (menus < 3)
                 continue;
+            if (readRestCatalog)
+            {
+                // The character just logged out may have written a newer Boosted Rest duration.
+                catalog = AccountCatalog.Read(Client);
+                readRestCatalog = false;
+                if (catalog.Length == 0)
+                    throw new InvalidOperationException("此客户端没有可校验的插件角色记录。");
+            }
             if (account is null)
             {
                 account = ResolveAccount(frame.Targets, catalog);
@@ -100,6 +110,8 @@ internal sealed partial class GameSession
                 {
                     accountRecords = catalog.Where(item => item.Account == account).ToArray();
                     message = $"OCR 已识别子战网 {account}。";
+                    if (automaticRest)
+                        PrepareRestPlan();
                     if (!ChooseRole())
                         return false;
                 }
@@ -112,6 +124,9 @@ internal sealed partial class GameSession
             {
                 if (retries >= 30)
                 {
+                    if (automaticRest)
+                        throw new InvalidOperationException(account is null ? "无法唯一识别当前子战网，已停止自动放号。" :
+                            $"无法在选角页唯一定位 {role}，已停止自动放号。");
                     message = "重识别 30 次仍无法唯一定位，准备退出客户端。";
                     currentBatch.Drop(Endpoint.Key);
                     await automation.CloseClient(row, version, settings, Token);
@@ -156,7 +171,11 @@ internal sealed partial class GameSession
                 Client.ProcessId, Client.StartTicks, Client.Path, selected.X, selected.Y, baseline.Width, baseline.Height,
                 first, second, min, max));
             if (click.Executed)
+            {
+                if (automaticRest)
+                    deadline = Now + 180000;
                 break;
+            }
             currentBatch.Clear(Endpoint.Key, 2);
             repeats = 0;
             prior = null;
@@ -172,7 +191,7 @@ internal sealed partial class GameSession
             string login = await ObserveMode();
             if (login == "dead")
             {
-                excluded.Add(role!);
+                ExcludeSelectedRole();
                 message = $"角色 {role} 已死亡。";
                 currentBatch.Drop(Endpoint.Key);
                 if (!ConfiguredRoles().Any(IsEligible))

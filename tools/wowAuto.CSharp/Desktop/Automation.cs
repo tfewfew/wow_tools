@@ -190,7 +190,7 @@ internal sealed class Automation : IAsyncDisposable
         string mode = settings.DirectModes.GetValueOrDefault($"{client.ProcessId}:{client.StartTicks}", "fish").ToLowerInvariant();
         long version = row.Endpoint.Advance();
         ProcessView view = Volatile.Read(ref row.View) with { Phase = "scanning", SessionVersion = version, ConfigRevision = configuration.Revision,
-            Mode = mode, SampledAt = Hub.Now, Message = "正在检查检测色块。", Metrics = null };
+            Mode = mode, SampledAt = Hub.Now, Message = "正在检查检测色块。", Metrics = null, AutomaticRest = false, RestPlan = null };
         Volatile.Write(ref row.View, view);
         Changed();
         bool valid = false;
@@ -244,8 +244,10 @@ internal sealed class Automation : IAsyncDisposable
     }
 
     public async Task<GameSession[]> Start(GameRow[] selected, string? mode, bool direct, string? role,
-        bool replace, CancellationToken cancellation)
+        bool replace, CancellationToken cancellation, bool automaticRest = false)
     {
+        if (automaticRest && (selected is not [{ Client.Flavor: "forerver" }] || direct || role is not null || replace))
+            throw new ArgumentException("自动放号需要指定一个无限服进程。");
         if (!direct)
             await WaitForBatch(cancellation);
         await mutations.WaitAsync(cancellation);
@@ -273,7 +275,8 @@ internal sealed class Automation : IAsyncDisposable
                 foreach (GameRow row in selected)
                 {
                     string defaultMode = Config.Effective.DirectModes.GetValueOrDefault($"{row.Client.ProcessId}:{row.Client.StartTicks}", "fish");
-                    var session = new GameSession(this, row, mode ?? defaultMode.ToLowerInvariant(), direct, role, rememberedAccount, batch);
+                    var session = new GameSession(this, row, automaticRest ? "rest" : mode ?? defaultMode.ToLowerInvariant(),
+                        direct, role, rememberedAccount, batch, automaticRest);
                     row.Session = session;
                     sessions.Add(session);
                 }

@@ -10,7 +10,7 @@ internal sealed record ProcessView(int Pid, long StartTicks, string Flavor, stri
     string Phase, string? Mode, string? Account, string? Role, bool Direct, int Round, long Cycles, long BiteTimeouts,
     long SessionVersion, long ConfigRevision, long TaskRevision, long SampledAt, long? Deadline, string Message, object? Metrics,
     long? RotationDueAt = null, int RotationSwitches = 0, string? TargetRole = null,
-    int? RoleRound = null, int? RoleRounds = null);
+    int? RoleRound = null, int? RoleRounds = null, bool AutomaticRest = false, AutomaticRestPlan? RestPlan = null);
 
 internal sealed class GameRow(Client client, Endpoint endpoint)
 {
@@ -36,7 +36,7 @@ internal sealed partial class GameSession
     private readonly Channel<ManualAction> manual = Channel.CreateBounded<ManualAction>(16);
     private readonly SemaphoreSlim wake = new(0, 1);
     private readonly Dictionary<(string Realm, string Name, string Mode), int> completedRounds = [];
-    private readonly HashSet<string> excluded = new(StringComparer.Ordinal);
+    private readonly HashSet<(string? Realm, string Name)> excluded = [];
     private readonly TaskCompletionSource<bool> started = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private TaskOverrides overrides = new(0, [], null);
     private AppliedTaskConfiguration? applied;
@@ -44,10 +44,13 @@ internal sealed partial class GameSession
     private Settings settings = new();
     private string mode;
     private readonly bool direct;
+    private readonly bool automaticRest;
     private readonly long version;
     private string? role, roleRealm, account, target;
     private RoleSettings? selectedRole;
     private CharacterRecord[] accountRecords = [];
+    private AutomaticRestPlan? restPlan;
+    private RoleSettings[]? plannedRestRoles;
     private string phase = "starting", message = "正在开始任务。", position = "";
     private object? metrics;
     private long? deadline;
@@ -76,13 +79,14 @@ internal sealed partial class GameSession
     public AppliedTaskConfiguration? Applied => Volatile.Read(ref applied);
 
     public GameSession(Automation automation, GameRow row, string mode, bool direct, string? target, string? account, RotationBatch? batch,
-        TaskOverrides? initialOverrides = null)
+        bool automaticRest = false, TaskOverrides? initialOverrides = null)
     {
         this.automation = automation;
         this.row = row;
         version = row.Endpoint.Advance();
         this.mode = mode;
         this.direct = direct;
+        this.automaticRest = automaticRest;
         this.target = target;
         this.account = account;
         this.batch = batch;
@@ -184,7 +188,7 @@ internal sealed partial class GameSession
                 if (direct)
                     break;
                 if (result is "角色死亡" or "背包已满")
-                    excluded.Add(role!);
+                    ExcludeSelectedRole();
                 if (result is RoundCompleted or "购物结束")
                 {
                     completedRounds[RoleTaskKey(selectedRole!)] = roleRound;
@@ -195,9 +199,9 @@ internal sealed partial class GameSession
                 ApplyConfig();
                 if (!ConfiguredRoles().Any(IsEligible))
                 {
-                    if (excluded.Count > 0 && !ConfiguredRoles().Any(r => !excluded.Contains(r.Name)))
+                    if (!automaticRest && excluded.Count > 0 && !ConfiguredRoles().Any(item => !IsExcluded(item)))
                         await automation.CloseClient(row, version, settings, Token);
-                    message = "本次轮转已完成。";
+                    message = automaticRest ? "本次自动放号已结束。" : "本次轮转已完成。";
                     break;
                 }
                 batch = await automation.JoinRotation(Endpoint, Token);
@@ -261,17 +265,26 @@ internal sealed partial class GameSession
     private bool IsSelectedRole(RoleSettings item) => item.Name == role && item.Realm == roleRealm;
     private bool IsSelectedTask(RoleSettings item) => IsSelectedRole(item) && item.Mode == mode;
 
-    private RoleSettings[] ConfiguredRoles() => account is not null && settings.Accounts.TryGetValue($"{Client.Flavor}:{account}", out var roles)
-        ? AccountCatalog.NormalizeRoles(roles, accountRecords).Where(item => item.Enabled).ToArray() : [];
+    private RoleSettings[] ConfiguredRoles()
+    {
+        if (automaticRest)
+            return plannedRestRoles ?? [];
+        return account is not null && settings.Accounts.TryGetValue($"{Client.Flavor}:{account}", out var roles)
+            ? AccountCatalog.NormalizeRoles(roles, accountRecords).Where(item => item.Enabled).ToArray() : [];
+    }
 
     private static (string Realm, string Name, string Mode) RoleTaskKey(RoleSettings item) => (item.Realm, item.Name, item.Mode);
 
     private int CompletedRounds(RoleSettings item) => completedRounds.GetValueOrDefault(RoleTaskKey(item));
 
+    private void ExcludeSelectedRole() => excluded.Add((automaticRest ? roleRealm : null, role!));
+
+    private bool IsExcluded(RoleSettings item) => excluded.Contains((automaticRest ? item.Realm : null, item.Name));
+
     private bool IsEligible(RoleSettings item)
     {
         int limit = item.RoundLimit(settings);
-        return !excluded.Contains(item.Name) && (limit == 0 || CompletedRounds(item) < limit) &&
+        return !IsExcluded(item) && (limit == 0 || CompletedRounds(item) < limit) &&
             accountRecords.Any(record => record.Name == item.Name && record.Realm == item.Realm);
     }
 
@@ -283,7 +296,7 @@ internal sealed partial class GameSession
             phase == "running" && nextRotate is > 0 and < long.MaxValue ? nextRotate : null, rotationSwitches,
             phase == "switching" ? target : null,
             phase == "running" && !direct ? roleRound : null,
-            phase == "running" && roleRounds > 0 ? roleRounds : null);
+            phase == "running" && roleRounds > 0 ? roleRounds : null, automaticRest, restPlan);
         if (ReferenceEquals(row.Session, this))
         {
             string before = Volatile.Read(ref row.View).Message;

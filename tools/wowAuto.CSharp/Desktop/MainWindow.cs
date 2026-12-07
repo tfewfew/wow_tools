@@ -79,8 +79,8 @@ internal sealed partial class MainWindow : GrayForm
         };
         var headings = new Panel { Dock = DockStyle.Top, Height = Ui.Length(32), BackColor = Ui.Heading };
         Ui.Label(headings, "游戏进程 / 版本 / 窗口位置", 12, 3, 360, 25);
-        Ui.Label(headings, "操作", 386, 3, 310, 25);
-        Ui.Label(headings, "实时状态（最新日志在上）", 716, 3, 350, 25);
+        Ui.Label(headings, "操作", 386, 3, 420, 25);
+        Ui.Label(headings, "实时状态（最新日志在上）", 830, 3, 320, 25);
         var footer = new Label
         {
             Dock = DockStyle.Bottom, Height = Ui.Length(48), Padding = Ui.Spacing(12, 10, 0, 0),
@@ -293,7 +293,7 @@ internal sealed partial class MainWindow : GrayForm
     {
         private readonly MainWindow owner;
         private readonly Label name, account, roles, progress;
-        private readonly Button start, direct, stop, configure;
+        private readonly Button start, direct, automaticRest, stop, configure;
         private readonly ComboBox mode;
         private readonly StatusLog status;
         private readonly string modeKey;
@@ -306,6 +306,8 @@ internal sealed partial class MainWindow : GrayForm
         private bool hasConfiguredRoles;
         private string configuredRoleSummary = "";
         private object? previousMetrics;
+        private AutomaticRestPlan? previousRestPlan;
+        private string restPlanDetails = "";
         private JsonElement metrics;
         public (int Pid, long Start) Identity { get; }
         public Panel Panel { get; } = new() { Size = Ui.Size(1170, 224), Margin = Ui.Spacing(0, 0, 0, 6), BackColor = Ui.Surface };
@@ -326,16 +328,17 @@ internal sealed partial class MainWindow : GrayForm
             mode.DropDownClosed += (_, _) => RefreshModeAfterClose();
             mode.SelectionChangeCommitted += (_, _) => SaveMode();
             direct = Ui.Button(Panel, "直接开始", 536, 33, 94, 40, () => Run("task", "start", "--direct"), true);
-            stop = Ui.Button(Panel, "停止", 636, 33, 68, 40, () => Run("task", "stop", "--wait"));
+            automaticRest = Ui.Button(Panel, "自动放号", 636, 33, 108, 40, () => Run("task", "start", "--auto-rest"), true);
+            stop = Ui.Button(Panel, "停止", 750, 33, 68, 40, () => Run("task", "stop", "--wait"));
             Ui.Label(Panel, "子战网", 12, 106, 90, 28);
             account = Ui.Label(Panel, "", 110, 106, 400, 28);
             account.AutoEllipsis = true;
             configure = Ui.Button(Panel, "配置角色任务", 520, 102, 178, 34, () => owner.Run(() => owner.OpenSettings(process), SetError));
-            roles = Ui.Label(Panel, "", 12, 146, 686, 34);
+            roles = Ui.Label(Panel, "", 12, 146, 800, 34);
             roles.AutoEllipsis = true;
-            progress = Ui.Label(Panel, "", 12, 192, 686, 26);
+            progress = Ui.Label(Panel, "", 12, 192, 800, 26);
             progress.AutoEllipsis = true;
-            status = Ui.Place(Panel, new StatusLog(), 710, 12, 448, 212);
+            status = Ui.Place(Panel, new StatusLog(), 824, 12, 334, 212);
             status.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         }
 
@@ -420,6 +423,9 @@ internal sealed partial class MainWindow : GrayForm
             start.Enabled = canManage && !busy && hasConfiguredRoles;
             mode.Enabled = canManage && !busy;
             direct.Enabled = mode.Enabled && mode.SelectedIndex >= 0;
+            automaticRest.Visible = current.Flavor == "forerver";
+            automaticRest.Enabled = canManage && !busy;
+            stop.Left = owner.Px(current.Flavor == "forerver" ? 750 : 636);
             stop.Enabled = busy;
             configure.Enabled = canManage;
 
@@ -440,13 +446,15 @@ internal sealed partial class MainWindow : GrayForm
                 _ => ""
             }));
             Ui.SetText(account, current.Account ?? (rotating ? "识别中（等待选角界面）" : "未识别（开始任务后自动识别）"));
-            Ui.SetText(roles, key is null ? "开始任务后通过选角页角色名识别子战网，并加载该子战网角色任务。" :
-                configuredRoleSummary);
+            Ui.SetText(roles, current.AutomaticRest
+                ? current.RestPlan is { } plan ? $"本次自动放号清单 · {plan.Roles.Length} 个角色 · 两轮" :
+                    busy ? "正在准备本次自动放号清单。" : "未生成自动放号清单。"
+                : key is null ? "开始任务后通过选角页角色名识别子战网，并加载该子战网角色任务。" : configuredRoleSummary);
             string remaining = !busy ? "--" : current.Phase == "switching" ? "角色切换中" :
                 current.Mode is "rest" or "shop" && current.Deadline is { } end ? Seconds(end, now) :
                 current.Mode == "rest" && Number("remaining") is { } rest ? $"{Math.Ceiling(rest / 1000)}秒" :
                 current.Direct ? "直接开始" : current.RotationDueAt is { } due ? Seconds(due, now) : "未启用定时轮转";
-            string? roleName = current.Phase == "switching" ? current.TargetRole : current.Role;
+            string? roleName = current.Phase == "switching" && !current.AutomaticRest ? current.TargetRole : current.Role;
             string role = !busy ? "未运行" : roleName is { Length: > 0 } activeRole
                 ? (current.Phase == "switching" ? "切换至" : "") + activeRole
                 : current.Direct ? "当前已登录角色" : "确认中";
@@ -466,7 +474,25 @@ internal sealed partial class MainWindow : GrayForm
                     error = null;
                 lastMessage = current.Message;
             }
-            status.ShowStatus(error ?? current.Message, settings.StatusLogLimit, detail);
+            if (!ReferenceEquals(previousRestPlan, current.RestPlan))
+            {
+                previousRestPlan = current.RestPlan;
+                restPlanDetails = current.RestPlan is { } restPlan ? FormatRestPlan(restPlan) : "";
+            }
+            status.ShowStatus(error ?? current.Message, settings.StatusLogLimit, detail + restPlanDetails);
+        }
+
+        private static string FormatRestPlan(AutomaticRestPlan plan)
+        {
+            var lines = new List<string> { "", "第 1、2 轮（每轮按以下顺序）" };
+            lines.AddRange(plan.Roles.Select(role => $"{role.FullName}  {role.RoundDurationMs / 1000m:0.#} 秒"));
+            if (plan.Roles.Length == 0)
+                lines.Add("无可安排角色");
+            if (plan.ZeroRemaining > 0)
+                lines.Add($"剩余时长为零：{plan.ZeroRemaining} 个角色");
+            if (plan.Unrecorded.Length > 0)
+                lines.Add("未采集时长：" + string.Join("、", plan.Unrecorded));
+            return string.Join("\r\n", lines);
         }
 
         private double? Number(string key) => metrics.ValueKind == JsonValueKind.Object &&

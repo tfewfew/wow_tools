@@ -8,6 +8,7 @@ internal sealed record CharacterRecord(string Account, string Name, string Realm
 {
     public string? LegacyName { get; init; }
     public string? LegacyRealm { get; init; }
+    public int? BoostedRestSeconds { get; init; }
     public string FullName => (LegacyName ?? Name) + "-" + DisplayRealm;
     public string MenuName => Name.Replace(" ", "");
     public string MenuFullName => FullName.Replace(" ", "");
@@ -71,7 +72,10 @@ internal static partial class AccountCatalog
                 role.Integer("level", 1, 1000), role.Integer("freeBagSlots", 0, 11000),
                 classId is int id && SettingsRules.ClassIds.Contains(id) ? id : null,
                 role.Integer64("recordedAt", 1, 253402300799), LimitedText(role.Text("professions"), 4096),
-                LimitedText(role.Text("secondarySkills"), 4096), LimitedText(role.Text("bindLocation"), 256)));
+                LimitedText(role.Text("secondarySkills"), 4096), LimitedText(role.Text("bindLocation"), 256))
+            {
+                BoostedRestSeconds = role.Integer("boostedRestSeconds", 0, int.MaxValue)
+            });
         }
 
         // Directory labels identify the surname of regional characters during the transition from realm names.

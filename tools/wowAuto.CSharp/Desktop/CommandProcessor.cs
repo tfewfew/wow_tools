@@ -16,6 +16,7 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
         "config list", "config get [PATH]", "config set PATH VALUE [--runtime] [--revision N]",
         "config patch --set PATH=VALUE [...] [--runtime] [--revision N]", "config import OLD_DIRECTORY [--revision N]",
         "account list [--flavor titan|forerver]", "task start --pid PID|--all [--mode MODE] [--role NAME] [--wait]",
+        "task start --pid PID --auto-rest [--wait]",
         "task stop --pid PID|--all [--wait]", "task switch --pid PID (--mode MODE|--role NAME) [--wait]", "task get --pid PID [PATH]",
         "task update --pid PID [--set PATH=VALUE ...] [--use-item true|false] [--mode MODE|--role NAME] [--wait]",
         "action list", "action send NAME --pid PID [--wait]", "shutdown set SECONDS [--wait]", "shutdown cancel",
@@ -158,11 +159,12 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
                 string? role = options.Value("--role");
                 string? mode = Mode(options);
                 bool direct = options.Flag("--direct") || mode is not null;
+                bool automaticRest = options.Flag("--auto-rest");
                 bool wait = options.Flag("--wait");
                 options.Done(0);
                 if ((role is not null && direct) || (command == "task switch" && (rows.Length != 1 || (mode is null && role is null))))
                     throw new ArgumentException("角色切换指定一个 PID 和角色名。切换到直接任务可指定 --mode。");
-                GameSession[] sessions = await automation.Start(rows, mode, direct, role, command == "task switch", automation.Token);
+                GameSession[] sessions = await automation.Start(rows, mode, direct, role, command == "task switch", automation.Token, automaticRest);
                 return await Work(id, wait, async () =>
                 {
                     bool[] confirmed = await Task.WhenAll(sessions.Select(session => session.Started));

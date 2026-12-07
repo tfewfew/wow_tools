@@ -2,10 +2,37 @@ using WowAuto.Threading;
 
 namespace WowAuto.Desktop;
 
+internal sealed record AutomaticRestRole(string Name, string Realm, string FullName, int RemainingSeconds)
+{
+    public long RoundDurationMs => 500L * RemainingSeconds;
+}
+
+internal sealed record AutomaticRestPlan(AutomaticRestRole[] Roles, string[] Unrecorded, int ZeroRemaining)
+{
+    public int Rounds => 2;
+}
+
 internal sealed partial class GameSession
 {
+    private void PrepareRestPlan()
+    {
+        restPlan = new(accountRecords.Where(record => record.BoostedRestSeconds > 0)
+            .Select(record => new AutomaticRestRole(record.Name, record.Realm, record.FullName, record.BoostedRestSeconds!.Value)).ToArray(),
+            accountRecords.Where(record => record.BoostedRestSeconds is null).Select(record => record.FullName).ToArray(),
+            accountRecords.Count(record => record.BoostedRestSeconds == 0));
+        plannedRestRoles = restPlan.Roles.Select(record => new RoleSettings
+        {
+            Name = record.Name, Realm = record.Realm, Mode = "rest", Enabled = true, Rounds = restPlan.Rounds
+        }).ToArray();
+        if (plannedRestRoles.Length == 0)
+            throw new InvalidOperationException("当前子战网没有已采集且剩余强化休息时长大于零的角色。");
+        message = $"已生成两轮自动放号清单，共 {plannedRestRoles.Length} 个角色。";
+        Publish();
+    }
+
     private async Task<string> Rest()
     {
+        long? plannedDuration = restPlan?.Roles.Single(item => item.Name == role && item.Realm == roleRealm).RoundDurationMs;
         long startedAt = Now, accumulated = 0, observed = startedAt, lastJump = 0;
         bool wasRest = false, startedRest = false;
         while (Current)
@@ -13,7 +40,7 @@ internal sealed partial class GameSession
             ApplyConfig();
             if (!direct && !ConfiguredRoles().Any(IsSelectedTask))
                 return "角色任务已变更";
-            long duration = 1000L * RoleDuration(settings.Rest.DurationSeconds);
+            long duration = plannedDuration ?? 1000L * RoleDuration(settings.Rest.DurationSeconds);
             if (direct)
             {
                 long end = startedAt + duration;
@@ -73,7 +100,11 @@ internal sealed partial class GameSession
                 {
                     lastJump = result.SentAt;
                     if (!startedRest)
+                    {
                         observed = lastJump;
+                        if (plannedDuration is not null)
+                            deadline = lastJump + duration;
+                    }
                     startedRest = true;
                 }
                 else
