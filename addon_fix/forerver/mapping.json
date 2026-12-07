@@ -58,7 +58,8 @@
           "background-scans/2.2.4/manifest.json",
           "background-scans/2.2.8/manifest.json",
           "background-scans/2.2.16/manifest.json",
-          "background-scans/2.2.24/manifest.json"
+          "background-scans/2.2.24/manifest.json",
+          "background-scans/2.2.34/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -85,7 +86,8 @@
           "background-scans/2.0.3-20261123/manifest.json",
           "background-scans/2.0.3-20261126/manifest.json",
           "background-scans/2.0.3-20261129/manifest.json",
-          "background-scans/2.0.3-20261206/manifest.json"
+          "background-scans/2.0.3-20261206/manifest.json",
+          "background-scans/2.0.3-20261207/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -113,7 +115,8 @@
           "background-scans/2.0.4/manifest.json",
           "background-scans/2.0.4-20261202/manifest.json",
           "background-scans/2.0.4-20261204/manifest.json",
-          "background-scans/2.0.4-20261206/manifest.json"
+          "background-scans/2.0.4-20261206/manifest.json",
+          "background-scans/2.0.4-20261207/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
