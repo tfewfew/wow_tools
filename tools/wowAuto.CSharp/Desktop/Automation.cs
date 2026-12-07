@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Reflection;
 using System.Text.Json;
 using System.Threading.Channels;
 using WowAuto.Protocol;
@@ -11,13 +12,15 @@ namespace WowAuto.Desktop;
 internal sealed record RuntimeView(Guid InstanceId, DateTimeOffset StartedAt, long Now, long ConfigRevision,
     bool Paused, bool ShuttingDownGames, long? ShutdownAt, long? ShutdownRemainingMs, string? RotationBatch,
     object? CharacterCreate, object? Desktop, ProcessView[] Processes, object[] PendingActions, ActionResult[] RecentActions,
-    string? LogError, bool CharacterScanActive);
+    string? LogError, bool CharacterScanActive, string BuildVersion);
 
 internal readonly record struct DesktopView(long Now, bool ShuttingDownGames, long? ShutdownAt, long? ShutdownRemainingMs,
     CreationView Creation, ProcessView[] Processes, string? LogError, bool CharacterScanActive);
 
 internal sealed class Automation : IAsyncDisposable
 {
+    private static readonly string BuildVersion = typeof(Automation).Assembly
+        .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
     private readonly object gate = new();
     private readonly SemaphoreSlim mutations = new(1, 1);
     private readonly ConcurrentDictionary<int, GameRow> rows = new();
@@ -67,7 +70,8 @@ internal sealed class Automation : IAsyncDisposable
         return new(InstanceId, startedAt, now, Config.Revision, Hub.Paused, shuttingDown, due > 0 ? due : null,
             due > 0 ? Math.Max(0, due - now) : null, Hub.Batch is { } batch && !batch.All(8) ? batch.Id : null,
             Creator.View, DesktopState?.Invoke(), ProcessViews(pid), Hub.OperationSnapshots(),
-            completed.Where(action => pid is null || action.Pid == pid).ToArray(), Hub.Logger.LastError, CharacterScanActive);
+            completed.Where(action => pid is null || action.Pid == pid).ToArray(), Hub.Logger.LastError, CharacterScanActive,
+            BuildVersion);
     }
 
     public DesktopView DesktopSnapshot()

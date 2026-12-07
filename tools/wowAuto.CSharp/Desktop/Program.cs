@@ -9,6 +9,8 @@ internal static class Program
     [STAThread]
     private static int Main(string[] args)
     {
+        string? executable = Environment.ProcessPath;
+        string workingDirectory = Environment.CurrentDirectory;
         ApplicationConfiguration.Initialize();
         string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "wowAuto.CSharp");
         if (args is ["--data-root", var supplied])
@@ -40,12 +42,18 @@ internal static class Program
             }
             finally { unique.ReleaseMutex(); }
         }
-        if (restart && Environment.ProcessPath is { } executable)
+        if (restart)
         {
-            var start = new ProcessStartInfo(executable);
-            foreach (string arg in args)
-                start.ArgumentList.Add(arg);
-            Process.Start(start)?.Dispose();
+            try
+            {
+                DesktopRestart.AfterExit(executable ?? throw new InvalidOperationException("无法确定当前程序路径。"),
+                    workingDirectory, args.Length == 0 ? null : data);
+            }
+            catch (Exception error)
+            {
+                MessageBox.Show(error.Message, "wowAuto 重启失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 1;
+            }
         }
         return 0;
     }
