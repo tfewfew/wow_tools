@@ -1,5 +1,5 @@
 -- Titan 38002 button materials, colors and native appearance restoration.
-local module = { editors = {}, configVersion = 0, states = {
+local module = { editors = {}, configVersion = 0, paletteVersion = 0, states = {
     {key="normal", label="正常", getter="GetNormalTexture", setter="SetNormalTexture"},
     {key="pushed", label="按下", getter="GetPushedTexture", setter="SetPushedTexture"},
     {key="highlight", label="悬停", getter="GetHighlightTexture", setter="SetHighlightTexture"},
@@ -20,6 +20,19 @@ local defaults = {
 }
 local function UsesLoginArtwork(mode)
     return mode == "blue" or mode == "gray"
+end
+local palettes = {}
+local function PaletteName(mode)
+    return type(mode) == "string" and mode:match("^palette:(.+)$") or nil
+end
+local function CopyPalette(palette)
+    return {base=palette.base, color={unpack(palette.color)}, saturation=palette.saturation}
+end
+local function TintColor(palette)
+    local r,g,b = unpack(palette.color)
+    local gray = .2126*r+.7152*g+.0722*b
+    local saturation = palette.saturation
+    return {gray+(r-gray)*saturation,gray+(g-gray)*saturation,gray+(b-gray)*saturation,1}
 end
 local function Copy(value)
     local border = value.border or defaults.border
@@ -54,6 +67,18 @@ excluded[windowReference.MaximizeButton] = true
 excluded[windowReference.MinimizeButton] = true
 function module.Exclude(button) excluded[button] = true end
 function module.GetConfig() return Copy(current) end
+function module.GetPaletteNames()
+    local names = {}
+    for name in pairs(palettes) do names[#names+1] = name end
+    table.sort(names)
+    return names
+end
+function module.GetPaletteDraft()
+    local name = PaletteName(current.mode)
+    if palettes[name] then return CopyPalette(palettes[name]),name end
+    local base = current.mode == "original" and "red" or "blue"
+    return {base=base, color={1,1,1,1}, saturation=1}
+end
 local function Read(object, method, ...)
     if not object or type(object[method]) ~= "function" then return nil end
     local ok, value = pcall(object[method], object, ...)
@@ -102,11 +127,21 @@ local function ValidColor(color)
     end
     return true
 end
+local function ValidPaletteName(name)
+    return type(name) == "string" and #name > 0 and #name <= 96
+        and not name:find("[%c|]") and name:match("%S")
+end
+local function ValidPalette(palette)
+    return type(palette) == "table" and (palette.base == "blue" or palette.base == "red")
+        and ValidColor(palette.color) and type(palette.saturation) == "number"
+        and palette.saturation >= 0 and palette.saturation <= 1
+end
 local function Valid(value)
     if type(value) ~= "table" or type(value.material) ~= "string"
         or type(value.colors) ~= "table" then return false end
     local mode = value.mode
-    if mode ~= nil and mode ~= "original" and mode ~= "custom" and not UsesLoginArtwork(mode) then return false end
+    if mode ~= nil and mode ~= "original" and mode ~= "custom"
+        and not UsesLoginArtwork(mode) and not palettes[PaletteName(mode)] then return false end
     if value.material ~= "builtin:flat" and value.material ~= "builtin:blizzard"
         and not value.material:match("^lsm:.+") then return false end
     if #value.material > 256 or value.material:find("[%c]") then return false end
@@ -350,7 +385,7 @@ local function LoginCoordinates(coords, state, width, height, slice)
     end
     return mapped
 end
-local function PaintLoginArtwork(record, enabled, gray)
+local function PaintLoginArtwork(record, enabled)
     if not record.blue and not enabled then return true end
     local saved = record.blue or {}
     record.blue = saved
@@ -359,7 +394,6 @@ local function PaintLoginArtwork(record, enabled, gray)
         local atlas = Read(texture,"GetAtlas")
         local file = Read(texture,"GetTextureFileID") or Read(texture,"GetTexture")
         if not sources[texture] or atlas or file ~= previous.blue then
-            UpdateDesaturation(texture,previous,false)
             if not atlas and file == previous.blue then
                 if previous.atlas then texture:SetAtlas(previous.atlas) else texture:SetTexture(previous.file) end
                 texture:SetTexCoord(unpack(previous.coords))
@@ -390,16 +424,14 @@ local function PaintLoginArtwork(record, enabled, gray)
                 local artwork = previous or {}
                 artwork.atlas,artwork.file,artwork.fileID = atlas,file or fileID,fileID
                 artwork.coords,artwork.applied,artwork.blue,artwork.tiled = coords,mapped,blueFiles[state],tiled
+                artwork.state = state
                 saved[texture] = artwork
                 if not isBlue and texture:SetTexture(blueFiles[state]) == false then return false end
                 if tiled then texture:SetHorizTile(false) end
                 texture:SetTexCoord(unpack(mapped))
             end
             local artwork = saved[texture]
-            if artwork then
-                if cap then AdjustBlueCap(record.button,texture,artwork,cap) end
-                UpdateDesaturation(texture,artwork,gray)
-            end
+            if artwork and cap then AdjustBlueCap(record.button,texture,artwork,cap) end
         end
     end
     return true
@@ -607,17 +639,36 @@ local function SameColor(first, second)
     return first and second and first[1] == second[1] and first[2] == second[2]
         and first[3] == second[3] and first[4] == second[4]
 end
-local function PaintWindowArtwork(record, mode)
-    local enabled = UsesLoginArtwork(mode) and IsWindowControl(record.button)
-    if not enabled and not record.windowArtwork then return end
-    local sources, saved = {}, record.windowArtwork or {}
-    record.windowArtwork = saved
-    if enabled then
+local windowBlue = {.44,.74,1,1}
+local function TintSources(record, mode, palette)
+    local sources = {}
+    local button = record.button
+    if not palette and not UsesLoginArtwork(mode) then return sources end
+    if IsWindowControl(button) then
         for _,state in ipairs(module.states) do
-            local texture = Read(record.button,state.getter)
+            local texture = Read(button,state.getter)
             if texture and not sources[texture] then sources[texture] = state.key end
         end
+        return sources,palette and palette.tint or (mode == "blue" and windowBlue)
     end
+    if mode == "gray" or palette then
+        for texture in pairs(BlueSources(button)) do
+            local artwork = record.blue and record.blue[texture]
+            if artwork then
+                sources[texture] = artwork.state
+            else
+                local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
+                sources[texture] = BlueArtwork(atlas,file) or BlueArtwork(atlas,Read(texture,"GetTextureFileID"))
+            end
+        end
+    end
+    return sources,palette and palette.tint
+end
+local function PaintTextureColors(record, mode, palette)
+    local sources,tint = TintSources(record,mode,palette)
+    if not next(sources) and not record.tintArtwork then return end
+    local saved = record.tintArtwork or {}
+    record.tintArtwork = saved
     for texture,artwork in pairs(saved) do
         if not sources[texture] then
             if SameColor(Numbers(texture,"GetVertexColor",4),artwork.applied) then
@@ -628,20 +679,20 @@ local function PaintWindowArtwork(record, mode)
         end
     end
     for texture,state in pairs(sources) do
+        local artwork = saved[texture] or {}
+        saved[texture] = artwork
+        UpdateDesaturation(texture,artwork,true)
         local color = Numbers(texture,"GetVertexColor",4)
         if color then
-            local artwork = saved[texture] or {}
-            saved[texture] = artwork
-            UpdateDesaturation(texture,artwork,true)
-            local tint = mode == "blue" and state ~= "disabled"
+            local colorTint = state ~= "disabled" and tint or nil
             local unchanged = SameColor(color,artwork.applied)
             if not unchanged then artwork.color = color end
-            if not unchanged or artwork.tinted ~= tint then
+            if not unchanged or artwork.tint ~= colorTint then
                 local r,g,b,a = unpack(artwork.color)
-                if tint then r,g = r*.44,g*.74 end
+                if colorTint then r,g,b = r*colorTint[1],g*colorTint[2],b*colorTint[3] end
                 texture:SetVertexColor(r,g,b,a)
                 artwork.applied = Numbers(texture,"GetVertexColor",4) or {r,g,b,a}
-                artwork.tinted = tint
+                artwork.tint = colorTint
             end
         end
     end
@@ -682,7 +733,9 @@ end
 local function Paint(record, value)
     local button = record.button
     if Read(button,"IsForbidden") == true then return false end
-    if value.mode ~= "custom" and record.active then
+    local palette = record.previewPalette or palettes[PaletteName(value.mode)]
+    local custom = value.mode == "custom" and not palette
+    if not custom and record.active then
         record.fill:Hide()
         record.border:Hide()
         if record.glyph then record.glyph:Hide() end
@@ -697,9 +750,10 @@ local function Paint(record, value)
         record.enabled,record.state,record.highlight,record.level = nil,nil,nil,nil
         record.layoutDirty = true
     end
-    if not PaintLoginArtwork(record,UsesLoginArtwork(value.mode),value.mode == "gray") then return false end
-    PaintWindowArtwork(record,value.mode)
-    if value.mode ~= "custom" then return true end
+    local mode = palette and "palette" or value.mode
+    if not PaintLoginArtwork(record,UsesLoginArtwork(mode) or (palette and palette.base == "blue")) then return false end
+    PaintTextureColors(record,mode,palette)
+    if not custom then return true end
     if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
     local path = materialPath
@@ -804,8 +858,8 @@ local function TryPaint(record)
     return false
 end
 local function QueueRecord(record)
-    if not initialized or current.mode == "original" and not record.active
-        and not next(record.blue or {}) and not next(record.windowArtwork or {}) then return end
+    if not initialized or current.mode == "original" and not record.active and not record.previewPalette
+        and not next(record.blue or {}) and not next(record.tintArtwork or {}) then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
     ScheduleFlush()
@@ -882,14 +936,14 @@ local function Watch(record)
 end
 local function Track(button)
     if records[button] then return end
-    local suitable = UsesLoginArtwork(current.mode) and SuitableForBlue or Suitable
+    local suitable = (UsesLoginArtwork(current.mode) or palettes[PaletteName(current.mode)]) and SuitableForBlue or Suitable
     if not suitable(button) then return end
     local record = {button=button,layoutDirty=true}
     records[button] = record
     Watch(record)
     return record
 end
-function module.ApplyPreview(button)
+function module.ApplyPreview(button, palette)
     excluded[button] = true
     local record = module.previews[button]
     if not record then
@@ -897,6 +951,7 @@ function module.ApplyPreview(button)
         module.previews[button]=record
         Watch(record)
     end
+    record.previewPalette = palette and {base=palette.base,tint=TintColor(palette)} or nil
     return TryPaint(record)
 end
 module.previews = {}
@@ -946,7 +1001,8 @@ function module.Apply(discover)
         gray="已使用灰色按钮",
         custom="已保存，已应用 "..applied.." 个按钮",
     }
-    module.lastStatus = status[current.mode]..(failed>0 and ("，"..failed.." 个待重试。") or "。")
+    local message = status[current.mode] or ("已使用配色「"..(PaletteName(current.mode) or "").."」")
+    module.lastStatus = message..(failed>0 and ("，"..failed.." 个待重试。") or "。")
     if deferred > 0 then module.lastStatus=module.lastStatus.." "..deferred.." 个隐藏按钮将在显示时更新。" end
     if missing and current.mode == "custom" then module.lastStatus=module.lastStatus.." 材质尚未加载，暂用纯色。" end
     if module.RefreshSettings then module.RefreshSettings() end
@@ -959,6 +1015,32 @@ local function RequestApply(discover)
     ScheduleFlush()
     return module.lastStatus
 end
+local function StoreConfig(desired)
+    local discover = desired.mode ~= current.mode
+    current = desired
+    module.configVersion = module.configVersion+1
+    if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
+    wowDetectorDB.buttonStyle = Copy(current)
+    return true,RequestApply(discover)
+end
+function module.SavePalette(name, palette)
+    name = type(name) == "string" and name:match("^%s*(.-)%s*$")
+    if not ValidPaletteName(name) then return false,"请输入有效的配色名称。" end
+    if not ValidPalette(palette) then return false,"配色无效。" end
+    local mode = "palette:"..name
+    if palettes[name] and current.mode ~= mode then
+        return false,"名称已存在，请先在样式中选择该配色，或使用新名称。"
+    end
+    if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
+    if type(wowDetectorDB.buttonStylePalettes) ~= "table" then wowDetectorDB.buttonStylePalettes = {} end
+    palettes[name] = CopyPalette(palette)
+    palettes[name].tint = TintColor(palette)
+    wowDetectorDB.buttonStylePalettes[name] = CopyPalette(palette)
+    module.paletteVersion = module.paletteVersion+1
+    local desired = Copy(current)
+    desired.mode = mode
+    return StoreConfig(desired)
+end
 function module.Save(value)
     if not Valid(value) then return false,"按钮材质、颜色或边框无效。" end
     local desired = Copy(value)
@@ -968,12 +1050,7 @@ function module.Save(value)
         same = same and SameColor(desired.colors[state.key],current.colors[state.key])
     end
     if same then return true,module.lastStatus end
-    local discover = desired.mode ~= current.mode
-    current = desired
-    module.configVersion = module.configVersion+1
-    if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
-    wowDetectorDB.buttonStyle = Copy(current)
-    return true,RequestApply(discover)
+    return StoreConfig(desired)
 end
 function module.Reset()
     if module.CloseColorPicker then module.CloseColorPicker() end
@@ -1040,6 +1117,16 @@ events:RegisterEvent("UI_SCALE_CHANGED")
 events:RegisterEvent("DISPLAY_SIZE_CHANGED")
 events:SetScript("OnEvent",function(_,event,name)
     if event == "ADDON_LOADED" and name == "wow_tools" then
+        local storedPalettes = type(wowDetectorDB) == "table" and wowDetectorDB.buttonStylePalettes
+        if type(storedPalettes) == "table" then
+            for name,palette in pairs(storedPalettes) do
+                if ValidPaletteName(name) and ValidPalette(palette) then
+                    palettes[name] = CopyPalette(palette)
+                    palettes[name].tint = TintColor(palette)
+                end
+            end
+        end
+        module.paletteVersion = module.paletteVersion+1
         local saved = type(wowDetectorDB) == "table" and wowDetectorDB.buttonStyle
         current = Valid(saved) and Copy(saved) or Copy(defaults)
         module.configVersion = module.configVersion+1
