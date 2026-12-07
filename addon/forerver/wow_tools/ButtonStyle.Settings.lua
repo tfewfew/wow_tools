@@ -2,8 +2,8 @@
 local module = WoWTools.buttonStyle
 module.settingsHeight = 600
 local modes = {
-    {key="blue", label="原版蓝色"},
-    {key="original", label="客户端原版"},
+    {key="original", label="红色"},
+    {key="blue", label="蓝色"},
     {key="custom", label="自定义"},
 }
 local popup, pickerSession
@@ -31,8 +31,9 @@ function module.RefreshSettings()
     for _,editor in ipairs(module.editors) do
         if editor.parent:IsVisible() then
             if editor.configVersion~=module.configVersion or editor.path~=path or editor.missing~=missing then
-                for index,mode in ipairs(modes) do
-                    if mode.key==value.mode then editor.modeGroup:SelectAtIndex(index) end
+                if editor.selectedMode~=value.mode then
+                    editor.modeDropdown:GenerateMenu()
+                    editor.selectedMode=value.mode
                 end
                 local custom=value.mode=="custom"
                 editor.material:SetEnabled(custom)
@@ -207,29 +208,29 @@ local function BuildPopup()
     return frame
 end
 local function BuildEditor(parent)
-    local hint=Label(parent,"原版蓝色适用于游戏菜单、确认弹窗等文字按钮。",8,-8)
+    local hint=Label(parent,"蓝色适用于游戏菜单、确认弹窗等文字按钮。",8,-8)
     hint:SetWidth(398);hint:SetJustifyH("LEFT")
     local editor={swatches={},parent=parent}
     module.editors[#module.editors+1]=editor
     Label(parent,"样式",8,-51)
-    editor.modeGroup=CreateRadioButtonGroup()
-    editor.modeOptions={}
-    for index,mode in ipairs(modes) do
-        local key=mode.key
-        local tab=CreateFrame("Button",nil,parent,"MinimalTabTemplate")
-        module.Exclude(tab)
-        tab:SetSize(90,30)
-        tab.Text:SetText(mode.label)
-        editor.modeGroup:AddButton(tab)
-        tab:SetScript("OnClick",function()
-            module.CloseColorPicker()
-            if popup then popup:Hide() end
-            local value=module.GetConfig()
-            value.mode=key
-            module.Save(value)
-        end)
-        editor.modeOptions[index]=tab
-    end
+    editor.modeDropdown=CreateFrame("DropdownButton",nil,parent,"WowStyle1DropdownTemplate")
+    module.Exclude(editor.modeDropdown)
+    editor.modeDropdown:SetSize(278,26)
+    editor.modeDropdown:SetPoint("TOPLEFT",82,-42)
+    editor.modeDropdown:SetupMenu(function(_,root)
+        for _,mode in ipairs(modes) do
+            local key=mode.key
+            root:CreateRadio(mode.label,function()
+                return module.GetConfig().mode==key
+            end,function()
+                module.CloseColorPicker()
+                if popup then popup:Hide() end
+                local value=module.GetConfig()
+                value.mode=key
+                module.Save(value)
+            end)
+        end
+    end)
     Label(parent,"材质",8,-94)
     editor.material=Button(parent,"",278,26)
     editor.material:SetPoint("TOPLEFT",82,-86)
@@ -295,6 +296,7 @@ local function BuildEditor(parent)
     editor.status:SetHeight(32)
     parent:SetScript("OnShow",module.RefreshSettings)
     parent:SetScript("OnHide",function()
+        editor.modeDropdown:CloseMenu()
         if popup and popup.editor==editor then popup:Hide() end
         if pickerSession and pickerSession.editor==editor then module.CloseColorPicker() end
     end)
@@ -302,16 +304,12 @@ local function BuildEditor(parent)
         local width=math.max(420,parent:GetWidth())
         hint:SetWidth(width-16)
         editor.status:SetWidth(width-16)
+        editor.modeDropdown:SetWidth(width-100)
         editor.material:SetWidth(width-100)
         editor.sample:SetWidth(width-100)
         for _,swatch in pairs(editor.swatches) do swatch:SetWidth(width-100) end
         editor.borderColor:SetWidth(width-100)
         local tabWidth=math.floor((width-100)/3)
-        for index,tab in ipairs(editor.modeOptions) do
-            tab:ClearAllPoints()
-            tab:SetPoint("TOPLEFT",82+(index-1)*tabWidth,-42)
-            tab:SetWidth(tabWidth-6)
-        end
         for index,style in ipairs(module.borderStyles) do
             local tab=editor.borderOptions[style.key]
             tab:ClearAllPoints()

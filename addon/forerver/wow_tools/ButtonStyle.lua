@@ -841,7 +841,7 @@ function module.Apply(discover)
     end
     if not next(retryRecords) then events:UnregisterEvent("PLAYER_REGEN_ENABLED") end
     local status = {
-        original="已使用客户端原版样式",
+        original="已使用原版红色按钮",
         blue="已使用原版蓝色按钮",
         custom="已保存，已应用 "..applied.." 个按钮",
     }
