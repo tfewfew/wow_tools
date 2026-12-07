@@ -48,6 +48,7 @@ character_info\Bootstrap.lua
 character_info\CharacterData.Profile.lua
 character_info\CharacterData.lua
 character_info\CharacterData.Client.lua
+character_info\CharacterData.Materials.lua
 character_info\CharacterData.Library.lua
 character_info\PanelStyle.lua
 character_info\PanelTalents.lua

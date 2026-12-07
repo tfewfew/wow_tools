@@ -215,6 +215,48 @@ function module.CharacterKeys(includeHidden)
     return keys
 end
 
+function module.CharacterLabels(db)
+    local keys, nameCounts, labels = module.CharacterKeys(true), {}, {}
+    for _, key in ipairs(keys) do
+        local name = db.characters[key].name or key
+        labels[key] = name
+        nameCounts[name] = (nameCounts[name] or 0) + 1
+    end
+    for _, key in ipairs(keys) do
+        local name = labels[key]
+        if nameCounts[name] > 1 then labels[key] = name .. "（" .. (db.characters[key].realm or key) .. "）" end
+    end
+    return keys, labels
+end
+
+function module.MaterialInventory(db)
+    local totals = {}
+    local function AddInventory(snapshot, holder)
+        for _, item in ipairs(snapshot and snapshot.items or {}) do
+            local material = module.materialsByItem[item.id]
+            local count = item.count or 1
+            if material and count > 0 and not item.cod then
+                local total = totals[item.id]
+                if not total then
+                    total = {count=0, holders={}, material=material}
+                    totals[item.id] = total
+                end
+                total.count = total.count + count
+                total.holders[holder] = (total.holders[holder] or 0) + count
+                total.link = total.link or item.link
+            end
+        end
+    end
+    local keys, labels = module.CharacterLabels(db)
+    for _, key in ipairs(keys) do
+        for _, source in ipairs(module.inventorySources) do
+            AddInventory(module.GetItems(db.characters[key], source), labels[key])
+        end
+    end
+    AddInventory(db.sharedBank, ACCOUNT_BANK_PANEL_TITLE or "战团银行")
+    return totals
+end
+
 function module.ManageCharacter(key, action)
     local db = module.Database()
     local role = db.characters[key]
