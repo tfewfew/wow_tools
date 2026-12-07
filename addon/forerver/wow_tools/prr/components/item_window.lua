@@ -460,12 +460,17 @@ local function SetSearchText(text)
     searchText = text
 end
 
-function ItemWindow.ShowCraftingRecipe(itemID, spellID)
+-- An external item lookup resets any previous search before showing its recipes.
+function ItemWindow.ShowItemRecipes(itemID)
     if frame then
         frame.search:ClearFocus()
         SetSearchText("")
     end
     ItemWindow.SetItem(itemID)
+end
+
+function ItemWindow.ShowCraftingRecipe(itemID, spellID)
+    ItemWindow.ShowItemRecipes(itemID)
     frame.list:RevealCraftingRecipe(spellID)
 end
 
@@ -480,12 +485,11 @@ end
 -- A click in the history: an item -- into the slot with no search, a search --
 -- into the field with the slot empty.
 function ItemWindow.OpenHistoryEntry(entry)
-    frame.search:ClearFocus()
     if entry.kind == "item" then
-        SetSearchText("")
-        ItemWindow.SetItem(entry.itemID)
+        ItemWindow.ShowItemRecipes(entry.itemID)
         return
     end
+    frame.search:ClearFocus()
     ns.db.settings.window.itemID = nil
     SetSearchText(entry.text)
     ns.Dataflows.SearchHistory.AddSearch(entry.text)

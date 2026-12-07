@@ -767,12 +767,14 @@ if flavor == "forerver" then
         assert(raptor.item == 250076 and raptor.recipeItem == 250184,
             "PRR Raptor Rouladen output and recipe IDs changed")
         local craftingID = "crafting:" .. raptor.spellID
-        local prrDataflows = prr.Dataflows
-        prr.Dataflows = nil -- PRR bootstrap is present even when its runtime sources are disabled.
+        local prrDataflows, prrDB = prr.Dataflows, prr.db
+        prr.Dataflows, prr.db = nil, nil -- The PRR bootstrap remains present when disabled.
         assert(not bestiary.ReferenceItem(raptor.item).drops[craftingID]
             and bestiary.ReferenceItem(raptor.recipeItem).drops[4357],
             "Bestiary item sources must work with PRR disabled")
-        prr.Dataflows = prrDataflows
+        bestiary.ShowBestiary(bestiary.ReferenceItem(raptor.recipeItem), false, true)
+        assert(not detail.prr:IsShown(), "Bestiary exposed an item lookup with PRR disabled")
+        prr.Dataflows, prr.db = prrDataflows, prrDB
         local crafting = assert(bestiary.ReferenceItem(raptor.item).drops[craftingID],
             "Bestiary did not use PRR's created-item index")
         assert(crafting.kind == "Crafting" and crafting.source == "PRR" and crafting.spellID == raptor.spellID
@@ -825,12 +827,23 @@ if flavor == "forerver" then
             "Bestiary crafting source did not hand off the crafted item and spell to PRR")
         bestiaryItemPostCall(GameTooltip, produced)
         assert(not detail:IsShown(), "The same Alt press reopened Bestiary after the PRR handoff")
+        bestiary.ShowBestiary(bestiary.ReferenceItem(raptor.recipeItem), false, true)
+        assert(detail.prr:IsShown() and detail.prr:GetText() == "PRR"
+            and detail.prr.point[1] == "RIGHT" and detail.prr.point[2] == detail.pin
+            and detail.prr.point[3] == "LEFT" and detail.prr.point[4] < 0,
+            "Bestiary item lookup must be immediately left of Pin")
+        local setItem, openedFromHeader = itemWindow.SetItem
+        itemWindow.SetItem = function(itemID) openedFromHeader = itemID end
+        detail.prr:GetScript("OnClick")(detail.prr, "LeftButton")
+        itemWindow.SetItem = setItem
+        assert(openedFromHeader == raptor.recipeItem and not detail:IsShown(),
+            "Bestiary header lookup must pass the selected item ID to PRR")
         GameTooltip.primaryInfo = nil
         IsAltKeyDown, C_Container.GetContainerItemID = originalAlt, originalContainerID
         local savedScale = bestiary.db.bestiary.scale
         local right = detail.columns[2]
         bestiary.ShowBestiary(boar, false, false)
-        assert(detail:GetWidth() == 600 and right.frame:IsShown()
+        assert(detail:GetWidth() == 600 and right.frame:IsShown() and not detail.prr:IsShown()
             and right.section:GetText() == bestiary.Text("SKINNING  /  ") .. "2"
             and right.rows[1].entry.drop.kind == "Skinning"
             and right.rows[1].detail:GetText():find("%%")

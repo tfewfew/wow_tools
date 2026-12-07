@@ -22,6 +22,27 @@ local function hideRowTooltip()
         rowTooltipLevel, rowTooltipStrata = nil, nil
     end
 end
+
+local function prrItemWindow()
+    local prr = WoWTools.prr
+    return prr and prr.db and prr.Components and prr.Components.ItemWindow
+end
+
+local function openPRR(spellID)
+    local itemID = selectedSubject and selectedSubject.itemID
+    local itemWindow = prrItemWindow()
+    if not itemID or not itemWindow then return end
+
+    hideRowTooltip()
+    bestiaryFrame:Hide()
+    itemLockedForInspect = Addon.InspectHeld()
+    if spellID then
+        itemWindow.ShowCraftingRecipe(itemID, spellID)
+    else
+        itemWindow.ShowItemRecipes(itemID)
+    end
+end
+
 local titleColor = Addon.Theme.gold
 local isReadableValue = Addon.IsReadableValue
 
@@ -126,6 +147,7 @@ local function refreshWindow()
             )
     )
     bestiaryFrame.pin:SetText(isPinned and T('Unpin') or T('Pin'))
+    bestiaryFrame.prr:SetShown(not not (selectedSubject.itemID and prrItemWindow()))
     local rowHeight = selectedSubject.itemID and 36 or 24
     local maximumRows = 1
     for index, column in ipairs(columns) do
@@ -431,7 +453,7 @@ function Addon.BuildBestiary()
     end
     local title = CreateFrame('Frame', nil, bestiaryFrame)
     title:SetPoint('TOPLEFT', 6, -4)
-    title:SetSize(195, 26)
+    title:SetSize(125, 26)
     title:EnableMouse(true)
     title:RegisterForDrag('LeftButton')
     title:SetScript('OnDragStart', function()
@@ -442,7 +464,7 @@ function Addon.BuildBestiary()
         local point, _, relative, x, y = bestiaryFrame:GetPoint()
         Addon.db.bestiary.position = { point = point, relative = relative, x = x, y = y }
     end)
-    createLabel(title, 11, 4, -7, 188, T("RAYNNA'S BESTIARY")):SetTextColor(unpack(titleColor))
+    createLabel(title, 11, 4, -7, 120, T("RAYNNA'S BESTIARY")):SetTextColor(unpack(titleColor))
     bestiaryFrame.pin = button(bestiaryFrame, T('Pin'), 207, -6, 49, function()
         isPinned = not isPinned
         refreshWindow()
@@ -456,6 +478,12 @@ function Addon.BuildBestiary()
     bestiaryFrame.pin:ClearAllPoints()
     bestiaryFrame.pin:SetPoint('TOPRIGHT', -44, -6)
     bestiaryFrame.pin:SetWidth(72)
+    bestiaryFrame.prr = button(bestiaryFrame, 'PRR', 0, 0, 44, function()
+        openPRR()
+    end)
+    bestiaryFrame.prr:ClearAllPoints()
+    bestiaryFrame.prr:SetPoint('RIGHT', bestiaryFrame.pin, 'LEFT', -4, 0)
+    bestiaryFrame.prr:SetHeight(18)
     bestiaryFrame.close:ClearAllPoints()
     bestiaryFrame.close:SetPoint('TOPRIGHT', -13, -6)
     bestiaryFrame.portrait = CreateFrame('Frame', nil, bestiaryFrame)
@@ -525,15 +553,7 @@ function Addon.BuildBestiary()
                             showSourceOnMap(npcID, source.objectID, source.name, nil)
                         end
                     elseif source.kind == 'Crafting' then
-                        local prr = WoWTools.prr
-                        local itemWindow = prr and prr.Components and prr.Components.ItemWindow
-                        if itemWindow then
-                            local craftedItemID = selectedSubject.itemID
-                            hideRowTooltip()
-                            bestiaryFrame:Hide()
-                            itemLockedForInspect = Addon.InspectHeld()
-                            itemWindow.ShowCraftingRecipe(craftedItemID, source.spellID)
-                        end
+                        openPRR(source.spellID)
                     elseif source.itemID then
                         hideRowTooltip()
                         Addon.ShowBestiary(Addon.ReferenceItem(source.itemID), false, true)

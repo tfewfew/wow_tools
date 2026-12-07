@@ -11,8 +11,8 @@
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定，清除停用的像素化快照设置 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
-| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9947955) | 2.4.16 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-06 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09 | 接入查看键、手柄来源列表和怪物搜索，更新 QuestieDB Forever 及配方商人资料 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10057784) | 1.9.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-06 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17 | 正式包 10057784 增加配方材料成本和购物量提示。用 1.60.1.71139 数据复核学习等级与变色阈值 |
+| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/9947955) | 2.4.16 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-08 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09、RB-10 | 物品来源窗可跳转到当前物品的 PRR 配方页 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10057784) | 1.9.0 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-08 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17、PR-18 | 物品配方跳转复用 PRR 原生物品槽和配方列表，自动清空旧搜索 |
 | lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/10064031) | 2.2.0 | Forever 发布包 10064031，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-06 | LU-01、LU-02 | 新增 CVar 冲突处理、光效设置及快捷键，沿用客户端控制页的交互开关 |
 
 ## 客户端资源包
@@ -58,6 +58,7 @@
 - RB-07 物品来源窗优先显示配方商人。按无限服 71139 的 Item 分类核对 DungeonsForeverProf 2.0.4、Efficient Games 商人观察及 QuestieDB，按配方物品和 NPC ID 合并去重。来源行显示商人、区域和出处，有坐标可沿用右键地图入口。生成器及数据依据见 REFERENCE-SOURCES.txt。
 - RB-08 物品来源按无限服原生悬停提示的主数据与请求参数识别。依照 bebcb6bf309cf41b41bd74f8ca651e6a105b2676 的 TooltipDataHandler，接受物品 ID、物品链接与背包格入口，并跳过追加的预览数据。迅猛龙肉卷食谱以 250184 查血沼鞭尾龙，成品 250076 沿用独立物品来源。
 - RB-09 物品来源窗按成品 ID 调用 PRR 1.8.0 的 `RecipeIndex.CraftedBy`，逐条显示可用制造配方与所属专业。左键点击制造业来源时，将成品 ID 和配方法术 ID 传给 PRR，打开配方页并定位到该配方。配方索引沿用 PRR 的扫描和修正，无额外持久化。PRR 停用时继续显示现有来源。接口检查使用迅猛龙肉卷及其食谱核对成品与图纸的 ID 和来源。
+- RB-10 `raynna_bestiary/Bestiary.lua` 在物品来源窗的「固定」左侧加入「PRR」。点击后关闭来源窗，并用当前物品 ID 打开 PRR 配方页。按钮随物品来源和 PRR 加载状态显示，复用制造业来源跳转的提示框清理及查看键处理。
 - PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
 - PR-02 保留设置与迁移接入。Ace 设置以 WoWToolsPRR 嵌入统一页面，部署按账号直接迁移 PRRDB 并归档原目录，收编源码移除旧配置导入入口。依据为 7c38572、e3a1ac8。1.6.0 的新增选项由原版声明提供，由宿主 AceConfig 渲染。
 - PR-03 保留中文默认与补译。`prr/config/defaults.lua`、`core.lua`、`components/options_panel.lua`、`lang/en.lua`、`lang/zh.lua` 默认使用中文，首次将旧自动语言配置转为中文，保留用户明确指定的其他语言，中文优先列出并补齐标题。依据为收编后的 f09b9c4。
@@ -82,6 +83,8 @@
 - PR-16 重新校准 2,523 条配方。用无限服 71037 的 SkillLineAbility 核对黄灰阈值，学习等级采用当前物品教学链、自动获得记录和近三个正式构建的 Efficient Games 实测，修正 95 条学习门槛和 27 条变色数据。原有橙黄同值 315 条中，56 条修正、217 条得到现有证据支持，42 条因证据不足沿用原值，逐项记录在 `RECIPE-SOURCES.json`。皮革鞣制架同时应用暴雪 11 月 6 日的熟练度热修。`RecipeIndex` 提供统一等级，显式用户修正保持优先。训练师提示按本服 `GetTrainerServiceSkillReq` 读取当前服务要求，数值不可用时沿用索引，颜色与括号共用 `SkillRange.Text`。
 
 - PR-17 收编版通过 `/prr`、制作规划和统一设置打开。已停用的小地图按钮脚本、设置、命令及其八套翻译均已清理。部署在校验备份后归档旧脚本。
+
+- PR-18 `prr/components/item_window.lua` 的 `ShowItemRecipes` 清空旧搜索并通过现有 `SetItem` 打开配方页。Raynna 物品按钮、制造业来源跳转和 PRR 物品历史共用此入口，沿用现有配方索引及物品历史。
 
 ## 已回退适配
 
