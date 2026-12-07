@@ -1,5 +1,6 @@
 -- Forever exposes bank storage as purchased C_Bank tabs and carries a reagent bag.
 local client = {recipeEvents={"TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE"},
+    recipeCatalogEvents={"TRADE_SKILL_DATA_SOURCE_CHANGED", "NEW_RECIPE_LEARNED"},
     bankEvents={"BANK_TABS_CHANGED"}}
 WoWTools.modules.character_info.client = client
 
@@ -71,6 +72,39 @@ function client.RecipeCooldowns(tracked, store)
             store(id, info.name, remaining, profession and profession.professionName)
         end
     end
+end
+
+function client.KnownRecipes()
+    local api = C_TradeSkillUI
+    if not client.IsCraftingOpen() or not api or not api.IsTradeSkillReady() or api.IsTradeSkillLinked()
+        or api.IsTradeSkillGuild() or (api.IsTradeSkillGuildMember and api.IsTradeSkillGuildMember())
+        or (api.IsNPCCrafting and api.IsNPCCrafting()) then return end
+    local info = api.GetBaseProfessionInfo()
+    local name = info and info.professionName
+    if not name or name == "" or info.maxSkillLevel == 0 then return end
+    local key = WoWTools.modules.character_info.ProfessionSkillID(name) or info.professionID or name
+    local ids = api.GetAllRecipeIDs and api.GetAllRecipeIDs()
+    local complete = ids and #ids > 0
+    if not complete then
+        ids = api.GetFilteredRecipeIDs and api.GetFilteredRecipeIDs()
+        local search = api.GetRecipeItemNameFilter and api.GetRecipeItemNameFilter()
+        complete = (not search or search == "") and Professions and Professions.IsUsingDefaultFilters
+            and Professions.IsUsingDefaultFilters(true)
+    end
+    local recipes, learned = {}, false
+    for _, id in ipairs(ids or {}) do
+        local recipe = api.GetRecipeInfo(id)
+        if recipe and recipe.learned == true and type(recipe.name) == "string" and not recipe.isDummyRecipe then
+            recipes[id] = {name=recipe.name, link=recipe.hyperlink or api.GetRecipeLink and api.GetRecipeLink(id),
+                icon=recipe.icon}
+            learned = true
+        elseif recipe and recipe.learned == false then
+            recipes[id] = false
+        else
+            complete = false
+        end
+    end
+    if next(recipes) then return {key=key, name=name, recipes=recipes, complete=complete and learned} end
 end
 
 

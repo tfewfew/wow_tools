@@ -241,6 +241,90 @@ popup:Hide()
 assert(#messages == 3 and not scheduled)
 print("PASS: " .. flavor .. " recipe cooldown interfaces, legacy record filtering and class-colored popup text.")
 
+chunk = assert(loadfile(source .. "CharacterData.Library.lua"))
+setfenv(chunk, env)
+chunk()
+
+local foreignBook = false
+local catalogEvent = flavor == "titan" and "TRADE_SKILL_FILTER_UPDATE" or "TRADE_SKILL_DATA_SOURCE_CHANGED"
+assert(registeredEvents[catalogEvent] and registeredEvents.NEW_RECIPE_LEARNED)
+local collectors = assert(FindUpvalue(frame.OnEvent, "collect"))
+if flavor == "titan" then
+    local expanded = false
+    env.IsTradeSkillLinked = function() return foreignBook end
+    env.GetNumTradeSkills = function() return expanded and 2 or 1 end
+    env.GetTradeSkillInfo = function(index)
+        if index == 1 then return "布甲", "header", nil, expanded end
+        assert(index == 2 and expanded)
+        return recipeNames[1], "optimal"
+    end
+    env.ExpandTradeSkillSubClass = function(index) assert(index == 1); expanded = true end
+    env.CollapseTradeSkillSubClass = function(index) assert(index == 1 and expanded); expanded = false end
+    env.GetTradeSkillRecipeLink = function(index) assert(index == 2 and expanded); return "|Henchant:3859|h" end
+    env.TradeSkillFrameEditBox = {GetText=function() return "" end}
+    env.TradeSkillFrameAvailableFilterCheckButton = {GetChecked=function() return false end}
+    env.GetTradeSkillSubClassFilter = function(index) assert(index == 0); return 1 end
+    env.GetTradeSkillInvSlotFilter = env.GetTradeSkillSubClassFilter
+    local scan = assert(character.client.KnownRecipes())
+    assert(not expanded and scan.complete and scan.recipes[3859].name == recipeNames[1])
+    assert(not character.client.KnownRecipes(), "Filter events must not expand the same headers again")
+    frame.OnEvent(frame, "TRADE_SKILL_CLOSE")
+
+    env.TradeSkillFrame = nil
+    env.CraftFrame = tradeFrame
+    env.GetCraftDisplaySkillLine = function() return "附魔", 150, 225 end
+    env.GetCraftFilter = function(index) assert(index == 0); return true end
+    env.CraftFrameAvailableFilterCheckButton = env.TradeSkillFrameAvailableFilterCheckButton
+    env.GetNumCrafts = function() return 1 end
+    env.GetCraftInfo = function(index) assert(index == 1); return "附魔胸甲", "", "optimal" end
+    env.GetCraftRecipeLink = function(index) assert(index == 1); return "|Henchant:7420|h" end
+    local craft = assert(character.client.KnownRecipes())
+    assert(craft.key == 333 and craft.recipes[7420].name == "附魔胸甲")
+    env.TradeSkillFrame, env.CraftFrame = tradeFrame, nil
+else
+    local api = env.C_TradeSkillUI
+    api.GetAllRecipeIDs = nil
+    api.GetFilteredRecipeIDs = function() return {3859, 18560} end
+    api.IsNPCCrafting = function() return foreignBook end
+    api.GetRecipeInfo = function(id)
+        return {name=recipeNames[1], icon=133, learned=id == 3859}
+    end
+    api.GetRecipeLink = function(id) assert(id == 3859); return "|Henchant:3859|h" end
+    local scan = assert(character.client.KnownRecipes())
+    assert(not scan.complete and scan.recipes[3859].link == "|Henchant:3859|h" and scan.recipes[18560] == false)
+end
+local sample = {name="Tailor", realm="West", professions="197|裁缝|125|150",
+    recipes={[197]={name="裁缝", recipes={[18560]={name="月布"}}}}}
+db.characters["Tailor@West"] = sample
+foreignBook = true
+collectors.recipes(sample)
+assert(sample.recipes[197].recipes[18560] and not sample.recipes[197].recipes[3859],
+    "An inspected or NPC recipe list must not become the player's recipe record")
+foreignBook = false
+collectors.recipes(sample)
+assert(sample.recipes[197].recipes[3859].name == recipeNames[1] and not sample.recipes[197].recipes[18560],
+    "Known recipes must be saved under the character's profession and remove verified unlearned rows")
+character.RecordProfile({name="Tailor", realm="West", professions=""})
+assert(not sample.recipes[197], "A removed profession must also remove its recipe record")
+
+local equipment = {
+    [5]={level=170}, [11]={level=150}, [12]={level=160},
+    [16]={level=155, equipLocation="INVTYPE_WEAPONMAINHAND"}, [17]={level=140}, [18]={},
+}
+local dualWield = false
+env.CanDualWield = function() return dualWield end
+env.GetInventoryItemID = function(unit, slot) assert(unit == "player"); return equipment[slot] and slot end
+env.GetInventoryItemLink = function(unit, slot) assert(unit == "player" and equipment[slot]); return "equipped:" .. slot end
+local function Metadata(link) return assert(equipment[tonumber(link:match("^equipped:(%d+)$"))]) end
+local upgrades = character.UpgradeFilter(Metadata)
+assert(upgrades({equipLocation="INVTYPE_ROBE", level=171}) and not upgrades({equipLocation="INVTYPE_ROBE", level=170}))
+assert(upgrades({equipLocation="INVTYPE_FINGER", level=151}) and not upgrades({equipLocation="INVTYPE_FINGER", level=149}))
+assert(upgrades({equipLocation="INVTYPE_TRINKET", level=1}) and not upgrades({equipLocation="INVTYPE_RANGED", level=200}))
+assert(not upgrades({equipLocation="INVTYPE_WEAPON", level=145}))
+dualWield = true
+assert(character.UpgradeFilter(Metadata)({equipLocation="INVTYPE_WEAPON", level=145}))
+print("PASS: " .. flavor .. " known recipe, saved profession and live equipped slot interfaces.")
+
 if flavor == "forerver" then
     local handlers = assert(FindUpvalue(frame.OnEvent, "handlers"))
     local collectors = assert(FindUpvalue(handlers.SPELL_UPDATE_COOLDOWN, "collect"))

@@ -57,6 +57,7 @@ for id,names in pairs({
     [129]={"急救","急救术","急救術","First Aid"},[185]={"烹饪","烹飪","Cooking"},
     [356]={"钓鱼","釣魚","Fishing"},[794]={"考古学","考古學","Archaeology"},
 }) do for _,name in ipairs(names) do skillNames[name]=id end end
+module.ProfessionSkillID=function(name) return skillNames[name] end
 local function SkillLineAPI()
     local api=C_SkillInfo
     if api and type(api.GetNumSkillLines)=="function" and type(api.GetSkillLineInfo)=="function" then

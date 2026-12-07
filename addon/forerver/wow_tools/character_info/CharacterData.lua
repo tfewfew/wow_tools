@@ -13,7 +13,7 @@ local dedicatedStudyNode = 110284
 local dedicatedStudyEntry = 136844
 local dedicatedStudyDuration = 23 * 60 * 60
 module.dedicatedStudySpellID = dedicatedStudySpellID
-local queued
+local queued, scanningRecipes
 local trackedCooldowns = {
     [19566] = {name="筛盐", profession="制皮"},
     [17187] = {name="奥金锭", profession="炼金术"},
@@ -72,8 +72,19 @@ local function Character(name, realm)
     return record, key
 end
 
+local function RemoveUnlearnedProfessions(record, previous, current)
+    if not record.recipes or not current or current == "?" or current == previous then return end
+    local known = {}
+    for _, skill in ipairs(module.ProfessionEntries(current)) do known[skill.id] = true end
+    for _, skill in ipairs(module.ProfessionEntries(previous)) do
+        if not known[skill.id] then record.recipes[skill.id] = nil end
+    end
+end
+
 function module.RecordProfile(profile, recordedAt)
     local record = Character(profile.name, profile.realm)
+    RemoveUnlearnedProfessions(record, record.professions, profile.professions)
+    RemoveUnlearnedProfessions(record, record.secondarySkills, profile.secondarySkills)
     record.level = profile.level or record.level
     record.classId = profile.classId or record.classId
     record.professions = profile.professions or record.professions
@@ -717,6 +728,35 @@ local function SampleToken()
     end
 end
 
+function collect.recipes(record)
+    scanningRecipes = true
+    local scan = Safe(module.client.KnownRecipes)
+    scanningRecipes = nil
+    if not scan then return end
+
+    record.recipes = record.recipes or {}
+    local profession = record.recipes[scan.key]
+    if not profession then
+        profession = {name=scan.name, recipes={}}
+        record.recipes[scan.key] = profession
+    end
+    if profession.name ~= scan.name then profession.name, changed = scan.name, true end
+    local recipes = profession.recipes
+    if scan.complete then
+        for id in pairs(recipes) do
+            if scan.recipes[id] == nil then recipes[id], changed = nil, true end
+        end
+    end
+    for id, recipe in pairs(scan.recipes) do
+        local saved = recipes[id]
+        if recipe == false then
+            if saved then recipes[id], changed = nil, true end
+        elseif not saved or saved.name ~= recipe.name or saved.link ~= recipe.link or saved.icon ~= recipe.icon then
+            recipes[id], changed = recipe, true
+        end
+    end
+end
+
 function module.Request(section)
     if section == "游戏时间" then Safe(RequestTimePlayed)
     elseif section == "副本" then Safe(RequestRaidInfo)
@@ -750,7 +790,7 @@ local function Queue(...)
 end
 
 local function RequestSnapshots()
-    Queue("identity", "bags", "equipment", "overview", "currency", "salt", "cooldowns", "boostedRest")
+    Queue("identity", "bags", "equipment", "overview", "currency", "salt", "cooldowns", "recipes", "boostedRest")
     Safe(RequestRaidInfo)
     Safe(RequestTimePlayed)
 end
@@ -835,7 +875,7 @@ local handlers = {
     GLYPH_UPDATED = function() Queue("equipment") end,
     ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
-    SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns") end,
+    SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns", "recipes") end,
     PLAYER_REGEN_ENABLED = function() Queue("studyCooldown") end,
     SPELLS_CHANGED = function() Queue("studyCooldown") end,
     SPELL_UPDATE_COOLDOWN = function(_, id, baseId, category)
@@ -959,7 +999,19 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
         end
         for name in pairs(handlers) do pcall(self.RegisterEvent, self, name) end
         for _, name in ipairs(module.client.recipeEvents) do
-            if pcall(self.RegisterEvent, self, name) then handlers[name] = function() Queue("cooldowns") end end
+            if pcall(self.RegisterEvent, self, name) then
+                handlers[name] = function() if not scanningRecipes then Queue("cooldowns", "recipes") end end
+            end
+        end
+        for _, name in ipairs(module.client.recipeCatalogEvents) do
+            if pcall(self.RegisterEvent, self, name) then
+                handlers[name] = function() if not scanningRecipes then Queue("recipes") end end
+            end
+        end
+        for _, name in ipairs(module.client.recipeCloseEvents or {}) do
+            if pcall(self.RegisterEvent, self, name) then
+                handlers[name], sessionEvents[name] = module.client.ResetRecipeScan, true
+            end
         end
         for _, name in ipairs(module.client.bankEvents or {}) do
             if pcall(self.RegisterEvent, self, name) then

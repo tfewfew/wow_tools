@@ -125,6 +125,61 @@ function module.CanWearItem(metadata, link, itemID, className, classFile)
     return MeetsItemClassRestriction(lines, className, classFile)
 end
 
+local upgradeSlots = {
+    INVTYPE_HEAD={1}, INVTYPE_NECK={2}, INVTYPE_SHOULDER={3}, INVTYPE_CHEST={5},
+    INVTYPE_ROBE={5}, INVTYPE_WAIST={6}, INVTYPE_LEGS={7}, INVTYPE_FEET={8},
+    INVTYPE_WRIST={9}, INVTYPE_HAND={10}, INVTYPE_FINGER={11, 12}, INVTYPE_TRINKET={13, 14},
+    INVTYPE_CLOAK={15}, INVTYPE_WEAPONMAINHAND={16}, INVTYPE_2HWEAPON={16},
+    INVTYPE_WEAPONOFFHAND={17}, INVTYPE_SHIELD={17}, INVTYPE_HOLDABLE={17},
+    INVTYPE_RANGED={18}, INVTYPE_RANGEDRIGHT={18}, INVTYPE_THROWN={18}, INVTYPE_RELIC={18},
+}
+local mainHand, eitherHand = {16}, {16, 17}
+local titansGripWeapons = {[1]=true, [5]=true, [8]=true}
+
+function module.UpgradeFilter(itemMetadata)
+    local equipment, mainWeapon = {}
+    if GetInventoryItemID and GetInventoryItemLink then
+        for slot = 1, 18 do
+            local id = GetInventoryItemID("player", slot)
+            if Readable(id) then
+                if not id then
+                    equipment[slot] = 0
+                else
+                    local link = GetInventoryItemLink("player", slot)
+                    if Readable(link) and link then
+                        local item = itemMetadata(link)
+                        equipment[slot] = item.level
+                        if slot == 16 then mainWeapon = item end
+                    end
+                end
+            end
+        end
+    end
+    local dual = CanDualWield and CanDualWield()
+    local gripSpell = module.client.titansGripSpell
+    local isKnown = IsPlayerSpell or IsSpellKnown
+    local grip = gripSpell and isKnown and isKnown(gripSpell)
+    local offHandAvailable = not mainWeapon or mainWeapon.equipLocation ~= "INVTYPE_2HWEAPON"
+        or grip and titansGripWeapons[mainWeapon.subclass]
+    return function(item)
+        local location, level = item.equipLocation, item.level
+        if type(level) ~= "number" or level <= 0 then return false end
+        local slots = upgradeSlots[location]
+        if location == "INVTYPE_WEAPON" then
+            slots = dual and eitherHand or mainHand
+        elseif location == "INVTYPE_2HWEAPON" and grip and titansGripWeapons[item.subclass] then
+            slots = eitherHand
+        elseif location == "INVTYPE_WEAPONOFFHAND" and not dual then
+            return false
+        end
+        if not slots then return false end
+        for _, slot in ipairs(slots) do
+            if equipment[slot] and level > equipment[slot] and (slot ~= 17 or offHandAvailable) then return true end
+        end
+        return false
+    end
+end
+
 function module.RestedExperience(record, online, now)
     local maximum = record.xpMaximum
     if type(maximum) ~= "number" or maximum <= 0 then return nil end

@@ -3,6 +3,7 @@ local style = module.panelStyle
 local sections = {
     {"总览", "总览"}, {"副本", INSTANCE or "副本"},
     {"货币", CURRENCY or "货币"}, {"物品", ITEMS or "物品"}, {"全局物品", "全局\n物品"},
+    {"所有专业", "所有\n专业"},
     {"邮件", BUTTON_LAG_MAIL or "邮件"},
     {"交易", TRADE or "交易"}, {"拍卖", AUCTIONS or "拍卖"}, {"时光徽章", ITEM_QUALITY8_DESC or "时光徽章"},
     {"游戏时间", (GAME or "游戏") .. "\n时间"}, {"管理角色", (CHAT_MODERATE or "管理") .. "\n" .. (CHARACTER or "角色")},
@@ -11,6 +12,7 @@ local itemColumns = {{"物品名称", 29}, {"种类", 11}, {"型号", 14}, {"物
     {"需求等级", 10}, {"物品等级", 10}, {"来源", 14}}
 local globalItemColumns = {{"物品名称", 24}, {"种类", 10}, {"型号", 12}, {"物品部位", 10},
     {"需求等级", 8}, {"物品等级", 8}, {"数量", 7}, {"来源", 21}}
+local recipeColumns = {{"配方名称", 34}, {"专业", 16}, {"制作角色", 50}}
 local overviewColumns = {{"角色", 16}, {"当前经验", 8}, {"双倍经验", 8}, {"强化休息", 8},
     {"金币", 8}, {"专业", 15}, {"专业CD", 15}, {"所处位置", 11}, {"炉石绑定位置", 11}}
 local columnCount = math.max(#overviewColumns, #globalItemColumns)
@@ -135,30 +137,40 @@ local function ItemRows(rows, role, selectedSource)
     return table.concat(snapshots, "  ·  ")
 end
 
-local function GlobalItemRows(rows, db, selectedSource, excludeBound)
-    local keys, nameCounts = module.CharacterKeys(true), {}
-    for _, key in ipairs(keys) do
-        local name = db.characters[key].name or key
-        nameCounts[name] = (nameCounts[name] or 0) + 1
-    end
-
-    local sources = selectedSource == "" and module.inventorySources or {selectedSource}
-    local items = {}
+local function CharacterLabels(db)
+    local keys, nameCounts, labels = module.CharacterKeys(true), {}, {}
     for _, key in ipairs(keys) do
         local role = db.characters[key]
         local name = role.name or key
-        if nameCounts[name] > 1 then name = name .. "（" .. (role.realm or key) .. "）" end
+        labels[key] = name
+        nameCounts[name] = (nameCounts[name] or 0) + 1
+    end
+    for _, key in ipairs(keys) do
+        local name = labels[key]
+        if nameCounts[name] > 1 then labels[key] = name .. "（" .. (db.characters[key].realm or key) .. "）" end
+    end
+    return keys, labels
+end
+
+local function GlobalItemRows(rows, db, selectedSource, excludeBound, upgrades)
+    local keys, labels = CharacterLabels(db)
+    local sources = selectedSource == "" and module.inventorySources or {selectedSource}
+    local items, current = {}, module.CurrentKey()
+    for _, key in ipairs(keys) do
+        local role = db.characters[key]
+        local hideBound = excludeBound or upgrades and key ~= current
         for _, source in ipairs(sources) do
             local snapshot = module.GetItems(role, source)
             for _, item in ipairs(snapshot and snapshot.items or {}) do
                 local count = item.count or 1
-                if count > 0 and (not excludeBound or item.bound ~= true) then
-                    local total = items[item.id]
+                if count > 0 and (not hideBound or item.bound ~= true) then
+                    local query = upgrades and item.link or item.id
+                    local total = items[query]
                     if not total then
-                        total = {count=0, sources={}}
-                        items[item.id] = total
+                        total = {id=item.id, count=0, sources={}}
+                        items[query] = total
                     end
-                    local label = name .. "-" .. (item.cod and "邮箱（付款）" or source)
+                    local label = labels[key] .. "-" .. (item.cod and "邮箱（付款）" or source)
                     total.count = total.count + count
                     total.sources[label] = (total.sources[label] or 0) + count
                     total.link = total.link or item.link
@@ -167,14 +179,49 @@ local function GlobalItemRows(rows, db, selectedSource, excludeBound)
         end
     end
 
-    for _, id in ipairs(SortedKeys(items)) do
-        local item = items[id]
-        local data = ItemMetadata(id)
-        rows[#rows + 1] = {values={data.name or "物品 #" .. id, data.category, data.model, data.slot,
+    for _, query in ipairs(SortedKeys(items)) do
+        local item = items[query]
+        local data = ItemMetadata(query)
+        rows[#rows + 1] = {values={data.name or "物品 #" .. item.id, data.category, data.model, data.slot,
             data.required, data.level, item.count, table.concat(SortedKeys(item.sources), "、")},
-            id=id, link=data.link or item.link, icon=data.icon, quality=data.quality,
+            id=item.id, link=data.link or item.link, icon=data.icon, quality=data.quality,
             metadata=data, detail=item.sources}
     end
+end
+
+local function ProfessionRows(rows, db)
+    local keys, labels = CharacterLabels(db)
+    local professions = {}
+    for _, key in ipairs(keys) do
+        for professionID, profession in pairs(db.characters[key].recipes or {}) do
+            local recipes = professions[professionID]
+            if not recipes then
+                recipes = {}
+                professions[professionID] = recipes
+            end
+            for id, recipe in pairs(profession.recipes) do
+                if not recipes[id] then
+                    recipes[id] = {name=recipe.name, profession=profession.name, link=recipe.link,
+                        icon=recipe.icon, crafters={}}
+                end
+                local entry = recipes[id]
+                entry.link, entry.icon = entry.link or recipe.link, entry.icon or recipe.icon
+                entry.crafters[#entry.crafters + 1] = labels[key]
+            end
+        end
+    end
+    for _, recipes in pairs(professions) do
+        for id, recipe in pairs(recipes) do
+            local crafters = table.concat(recipe.crafters, "、")
+            rows[#rows + 1] = {values={recipe.name, recipe.profession, crafters}, recipeID=id,
+                link=recipe.link, icon=recipe.icon, crafters=crafters}
+        end
+    end
+    table.sort(rows, function(a, b)
+        if a.values[2] ~= b.values[2] then return a.values[2] < b.values[2] end
+        if a.values[1] ~= b.values[1] then return a.values[1] < b.values[1] end
+        return a.recipeID < b.recipeID
+    end)
 end
 
 local function JournalRows(rows, records, direction, day)
@@ -351,7 +398,8 @@ local function BuildInfo(rows, state, refresh)
 end
 
 function module.BuildCharacterView(host)
-    local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="", usable=false, view="all", sort=0}
+    local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="",
+        profession="", usable=false, upgrades=false, view="all", sort=0}
     local frame = CreateFrame("Frame", nil, host)
     frame:SetPoint("TOPLEFT", host, "TOPLEFT", 0, 0)
     frame:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
@@ -359,7 +407,7 @@ function module.BuildCharacterView(host)
     local navigation, sourceTabs = {}, {}
     local search, useGrid, showTable, fixedOrder, headersTop
     local trail = {}
-    local pendingItemInfo
+    local pendingItemInfo, pendingEquipment
 
     local function SelectMenu(label, x, y, width, setup)
         local menu = style.Dropdown(frame, label, setup)
@@ -377,7 +425,8 @@ function module.BuildCharacterView(host)
         end
     end
     local function ResetFilters()
-        state.category, state.model, state.slot, state.itemSource, state.usable = "", "", "", "", false
+        state.category, state.model, state.slot, state.itemSource, state.profession = "", "", "", "", ""
+        state.usable, state.upgrades = false, false
     end
 
     local function ClearSearch()
@@ -483,6 +532,9 @@ function module.BuildCharacterView(host)
     local categoryMenu = FilterMenu("全部种类", 241, "category", 2)
     local modelMenu = FilterMenu("全部型号", 342, "model", 3)
     local slotMenu = FilterMenu("全部部位", 443, "slot", 4)
+    local professionMenu = FilterMenu("全部专业", 145, "profession", 2)
+    professionMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 145, -5)
+    professionMenu:SetWidth(130)
     local sourceMenu = SelectMenu("全部来源", 145, -31, 89, function(root)
         Options(root, "itemSource", {{"", "全部来源"}, {"银行", "银行"}, {"背包", "背包"}, {"邮箱", "邮箱"}},
             function() Reload(true) end)
@@ -497,13 +549,17 @@ function module.BuildCharacterView(host)
         state.usable = not state.usable
         Reload(true)
     end)
-    usabilityButton:SetPoint("TOPLEFT", frame, "TOPLEFT", 545, -31)
-    local clearFilters = Button("清除筛选", 668, function()
+    usabilityButton:SetWidth(94)
+    local upgradeButton = Button("有提升的", 647, function()
+        state.upgrades = not state.upgrades
+        Reload(true)
+    end)
+    upgradeButton:SetWidth(94)
+    local clearFilters = Button("清除筛选", 749, function()
         ResetFilters()
         ClearSearch()
         Reload(true)
     end)
-    clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", 668, -31)
     clearFilters:SetSize(90, 22)
     local back = Button("返回上一级", 9, function() table.remove(trail); Reload(true) end)
     local deleteDay = Button(DELETE or "删除", 306, function()
@@ -558,7 +614,8 @@ function module.BuildCharacterView(host)
 
     local function HoverItem(owner)
         local item = owner.item
-        local link = item and (item.link or item.id and ("item:" .. item.id))
+        local link = item and (item.link or item.id and ("item:" .. item.id)
+            or item.recipeID and ("spell:" .. item.recipeID))
         if not link then return end
         local tooltip = style.BeginItemTooltip(owner)
         if not tooltip then return end
@@ -568,6 +625,8 @@ function module.BuildCharacterView(host)
         end
         if columns == globalItemColumns then
             tooltip:AddLine("点击查看各来源数量", 0.75, 0.85, 1)
+        elseif item.crafters then
+            tooltip:AddLine("制作角色  " .. item.crafters, 0.75, 0.85, 1, true)
         end
         style.ShowItemTooltip()
     end
@@ -735,23 +794,30 @@ function module.BuildCharacterView(host)
         local globalItems = columns == globalItemColumns
         local itemPage = columns == itemColumns or globalItems
         local usableOnly = itemPage and state.usable
+        local upgrades = itemPage and state.upgrades and module.UpgradeFilter(ItemMetadata)
+        local recipes = columns == recipeColumns
         local playerClass, playerClassFile
-        if usableOnly and UnitClass then playerClass, playerClassFile = UnitClass("player") end
+        if (usableOnly or upgrades) and UnitClass then playerClass, playerClassFile = UnitClass("player") end
         for index, row in ipairs(rows) do
-            local matches = query == "" or row.id and tostring(row.id) == query
+            local id = row.id or row.recipeID
+            local matches = query == "" or id and tostring(id) == query
             if not matches then
                 for _, value in pairs(row.values) do
                     if tostring(value):lower():find(query, 1, true) then matches = true; break end
                 end
             end
-            if matches and (not itemPage or ((state.category == "" or row.values[2] == state.category)
+            if matches and (not recipes or state.profession == "" or row.values[2] == state.profession)
+                and (not itemPage or ((state.category == "" or row.values[2] == state.category)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (globalItems or state.itemSource == "" or row.source == state.itemSource))) then
-                if usableOnly and row.usable == nil then
-                    row.usable = row.detail.bound ~= true
-                        and module.CanWearItem(row.metadata, row.link or "item:" .. row.id, row.id, playerClass, playerClassFile)
+                local bound = row.detail and row.detail.bound == true and not globalItems
+                if (usableOnly or upgrades) and row.wearable == nil then
+                    row.wearable = module.CanWearItem(row.metadata, row.link or "item:" .. row.id,
+                        row.id, playerClass, playerClassFile) == true
                 end
-                if not usableOnly or row.usable then
+                if (not usableOnly or row.wearable and not bound)
+                    and (not upgrades or row.wearable and upgrades(row.metadata)
+                        and (not bound or state.role == module.CurrentKey())) then
                     row.index = index
                     filtered[#filtered + 1] = row
                 end
@@ -796,6 +862,7 @@ function module.BuildCharacterView(host)
         end
         if resetScroll then list:ScrollToBegin(true) end
         empty:SetShown(#filtered == 0)
+        empty:SetText(recipes and #rows == 0 and "请用各角色打开已学习的专业窗口以采集配方" or "没有可显示的记录")
         status:SetText(("%d / %d 条%s"):format(#filtered, #rows, state.note and ("  ·  " .. state.note) or ""))
         LayoutHeaders()
     end
@@ -814,6 +881,7 @@ function module.BuildCharacterView(host)
         frame:Show()
         local inventory = state.section == "物品"
         local globalItems = isRoot and state.section == "全局物品"
+        local recipes = isRoot and state.section == "所有专业"
         local journal = historyFields[state.section] ~= nil
         local showRoles = inventory or journal
         local showDays = journal and state.view ~= "inbox"
@@ -866,7 +934,8 @@ function module.BuildCharacterView(host)
         useGrid = itemPage and not allItems
         local overview = isRoot and state.section == "总览"
         fixedOrder = overview
-        columns = globalItems and globalItemColumns or itemPage and itemColumns or overview and overviewColumns or infoColumns
+        columns = globalItems and globalItemColumns or itemPage and itemColumns or recipes and recipeColumns
+            or overview and overviewColumns or infoColumns
         view:SetElementExtent(overview and 44 or 24)
         if state.sort > #columns then state.sort, state.descending = 0, false end
         headersTop = not isRoot and -62 or -32
@@ -892,14 +961,18 @@ function module.BuildCharacterView(host)
         sourceMenu:SetShown(allItems)
         usabilityButton:SetShown(allItems)
         usabilityButton:SetSelected(state.usable)
-        clearFilters:SetShown(allItems)
+        upgradeButton:SetShown(allItems)
+        upgradeButton:SetSelected(state.upgrades)
+        clearFilters:SetShown(allItems or recipes)
+        professionMenu:SetShown(recipes)
+        professionMenu:SetDefaultText(state.profession ~= "" and state.profession or "全部专业")
         categoryMenu:SetDefaultText(state.category ~= "" and state.category or "全部种类")
         modelMenu:SetDefaultText(state.model ~= "" and state.model or "全部型号")
         slotMenu:SetDefaultText(state.slot ~= "" and state.slot or "全部部位")
         sourceMenu:SetDefaultText(state.itemSource ~= "" and state.itemSource or "全部来源")
         search:ClearAllPoints()
-        search:SetShown(allItems)
-        search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, globalItems and -4 or -30)
+        search:SetShown(allItems or recipes)
+        search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, (globalItems or recipes) and -4 or -30)
         search:SetWidth(130)
         local filterTop = globalItems and -5 or -31
         sourceMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 145, filterTop)
@@ -907,7 +980,8 @@ function module.BuildCharacterView(host)
         modelMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 342, filterTop)
         slotMenu:SetPoint("TOPLEFT", frame, "TOPLEFT", 443, filterTop)
         usabilityButton:SetPoint("TOPLEFT", frame, "TOPLEFT", 545, filterTop)
-        clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", 668, filterTop)
+        upgradeButton:SetPoint("TOPLEFT", frame, "TOPLEFT", 647, filterTop)
+        clearFilters:SetPoint("TOPLEFT", frame, "TOPLEFT", recipes and 284 or 749, recipes and -5 or filterTop)
         local modes = displayModes[state.section]
         modeMenu:SetShown(isRoot and modes ~= nil)
         modeMenu:ClearAllPoints()
@@ -946,7 +1020,9 @@ function module.BuildCharacterView(host)
             local detail = trail[#trail]
             if type(detail) == "function" then detail(rows) else AddDetails(rows, detail) end
         elseif globalItems then
-            GlobalItemRows(rows, db, state.itemSource, state.usable)
+            GlobalItemRows(rows, db, state.itemSource, state.usable, state.upgrades)
+        elseif recipes then
+            ProfessionRows(rows, db)
         elseif itemPage then
             if role or shared then state.note = ItemRows(rows, role, shared and "战团银行" or state.source) end
         else
@@ -955,8 +1031,14 @@ function module.BuildCharacterView(host)
         Render(resetScroll)
     end
     frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-    frame:SetScript("OnEvent", function(self, _, _, success)
-        if host:IsVisible() and success then pendingItemInfo = true end
+    frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
+    frame:SetScript("OnEvent", function(_, event, _, success)
+        if not host:IsVisible() then return end
+        if event == "PLAYER_EQUIPMENT_CHANGED" then
+            if state.upgrades then pendingEquipment = true end
+        elseif success then
+            pendingItemInfo = true
+        end
     end)
     host:SetScript("OnShow", function() Reload(false) end)
     host:SetScript("OnHide", function() search:ClearFocus() end)
@@ -968,10 +1050,10 @@ function module.BuildCharacterView(host)
     end
     host.RefreshCharacterView = function()
         local now = math.floor(GetTime() / (state.section == "总览" and 1 or 30))
-        if pendingItemInfo or module.ConsumeChanges()
+        if pendingItemInfo or pendingEquipment or module.ConsumeChanges()
             or ((state.section == "总览" and #trail == 0) or state.section == "副本")
                 and now ~= state.minute then
-            pendingItemInfo, state.minute = false, now
+            pendingItemInfo, pendingEquipment, state.minute = false, false, now
             Reload(false)
         end
     end

@@ -1,5 +1,7 @@
 -- Titan still exposes the personal bank as the legacy bank container plus purchased bag slots.
 local client = {recipeEvents={"TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE"},
+    recipeCatalogEvents={"TRADE_SKILL_FILTER_UPDATE", "NEW_RECIPE_LEARNED", "CRAFT_SHOW", "CRAFT_UPDATE"},
+    recipeCloseEvents={"TRADE_SKILL_CLOSE", "CRAFT_CLOSE"},
     bankEvents={"PLAYERBANKBAGSLOTS_CHANGED"}}
 WoWTools.modules.character_info.client = client
 
@@ -24,6 +26,7 @@ client.recipeCooldownIDs = {
 -- Wrath includes the Rogue axe and Druid polearm proficiencies.
 client.rogueOneHandedAxes = true
 client.druidPolearms = true
+client.titansGripSpell = 46917
 
 function client.CarriedBags()
     local bags = {}
@@ -73,6 +76,90 @@ function client.RecipeCooldowns(tracked, store)
                 store(id, name, GetTradeSkillCooldown(index), profession)
             end
         end
+    end
+end
+
+local expandedProfession
+
+function client.ResetRecipeScan()
+    expandedProfession = nil
+end
+
+local function ReadKnownRecipes(source, complete)
+    local key, name = source.key, source.name
+    local canExpand = complete and expandedProfession ~= key
+    local recipes, expanded = {}, {}
+
+    -- Expand at most once per opening so delayed filter events only read the restored list.
+    local ok = pcall(function()
+        local index = 1
+        while index <= source.count() do
+            local recipe, kind, isExpanded = source.row(index)
+            if kind == "header" or kind == "subheader" then
+                if not isExpanded and canExpand then
+                    expandedProfession = key
+                    expanded[#expanded + 1] = index
+                    source.expand(index)
+                    local _, _, open = source.row(index)
+                    if not open then complete = false end
+                elseif not isExpanded then
+                    complete = false
+                end
+            elseif recipe then
+                local link = source.link(index)
+                local id = link and tonumber(link:match("|Henchant:(%d+)") or link:match("|Hspell:(%d+)"))
+                if id then
+                    recipes[id] = {name=recipe, link=link, icon=source.icon and source.icon(index)}
+                else
+                    complete = false
+                end
+            else
+                complete = false
+            end
+            index = index + 1
+        end
+    end)
+    for index = #expanded, 1, -1 do
+        if not pcall(source.collapse, expanded[index]) then complete = false end
+    end
+    if ok and next(recipes) then return {key=key, name=name, recipes=recipes, complete=complete} end
+end
+
+function client.KnownRecipes()
+    local skillID = WoWTools.modules.character_info.ProfessionSkillID
+    if client.IsCraftingOpen() then
+        if IsTradeSkillLinked and IsTradeSkillLinked() then return end
+        local name = GetTradeSkillLine()
+        if not name or name == "" or name == "UNKNOWN" or name == UNKNOWN then return end
+        local key = skillID(name) or name
+        if name == "Smelting" or name == "熔炼" or name == "熔煉" then
+            key = 186
+            local mining = C_SkillInfo and C_SkillInfo.GetSkillLineInfoByID and C_SkillInfo.GetSkillLineInfoByID(key)
+            name = mining and mining.name or name
+        end
+        local search = TradeSkillFrameEditBox and TradeSkillFrameEditBox:GetText()
+        local complete = (search == "" or search == SEARCH)
+            and TradeSkillFrameAvailableFilterCheckButton and not TradeSkillFrameAvailableFilterCheckButton:GetChecked()
+            and GetTradeSkillSubClassFilter(0) == 1 and GetTradeSkillInvSlotFilter(0) == 1
+        return ReadKnownRecipes({key=key, name=name, count=GetNumTradeSkills, link=GetTradeSkillRecipeLink,
+            icon=GetTradeSkillIcon, expand=ExpandTradeSkillSubClass, collapse=CollapseTradeSkillSubClass,
+            row=function(index)
+                local recipe, kind, _, expanded = GetTradeSkillInfo(index)
+                return recipe, kind, expanded
+            end}, complete)
+    end
+    if CraftFrame and CraftFrame:IsShown() and GetCraftDisplaySkillLine then
+        local name = GetCraftDisplaySkillLine()
+        local key = skillID(name)
+        if not key then return end
+        local complete = GetCraftFilter(0)
+            and CraftFrameAvailableFilterCheckButton and not CraftFrameAvailableFilterCheckButton:GetChecked()
+        return ReadKnownRecipes({key=key, name=name, count=GetNumCrafts, link=GetCraftRecipeLink,
+            icon=GetCraftIcon, expand=ExpandCraftSkillLine, collapse=CollapseCraftSkillLine,
+            row=function(index)
+                local recipe, _, kind, _, expanded = GetCraftInfo(index)
+                return recipe, kind, expanded
+            end}, complete)
     end
 end
 
