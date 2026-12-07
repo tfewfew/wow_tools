@@ -4,6 +4,7 @@ module.settingsHeight = 600
 local modes = {
     {key="original", label="红色"},
     {key="blue", label="蓝色"},
+    {key="gray", label="灰色"},
     {key="custom", label="自定义"},
 }
 local popup, pickerSession
@@ -208,7 +209,7 @@ local function BuildPopup()
     return frame
 end
 local function BuildEditor(parent)
-    local hint=Label(parent,"蓝色适用于游戏菜单、确认弹窗等文字按钮。",8,-8)
+    local hint=Label(parent,"蓝色和灰色适用于游戏菜单、确认弹窗等文字按钮。",8,-8)
     hint:SetWidth(398);hint:SetJustifyH("LEFT")
     local editor={swatches={},parent=parent}
     module.editors[#module.editors+1]=editor

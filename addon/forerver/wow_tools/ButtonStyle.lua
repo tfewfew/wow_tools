@@ -18,6 +18,9 @@ local defaults = {
         highlight={1,1,1,.18}, disabled={.3,.3,.3,.5}},
     border={style="native", color={.65,.65,.65,.8}},
 }
+local function UsesLoginArtwork(mode)
+    return mode == "blue" or mode == "gray"
+end
 local function Copy(value)
     local border = value.border or defaults.border
     local result = {mode=value.mode or defaults.mode, material=value.material, colors={},
@@ -103,7 +106,7 @@ local function Valid(value)
     if type(value) ~= "table" or type(value.material) ~= "string"
         or type(value.colors) ~= "table" then return false end
     local mode = value.mode
-    if mode ~= nil and mode ~= "blue" and mode ~= "original" and mode ~= "custom" then return false end
+    if mode ~= nil and mode ~= "original" and mode ~= "custom" and not UsesLoginArtwork(mode) then return false end
     if value.material ~= "builtin:flat" and value.material ~= "builtin:blizzard"
         and not value.material:match("^lsm:.+") then return false end
     if #value.material > 256 or value.material:find("[%c]") then return false end
@@ -294,7 +297,20 @@ local function AtlasCoordinates(atlas, coords)
     end
     return normalized
 end
-local function PaintBlue(record, enabled)
+local function UpdateDesaturation(texture, appearance, gray)
+    if not gray and appearance.desaturation == nil then return end
+    local desaturation = Read(texture,"GetDesaturation")
+    if gray then
+        if desaturation ~= nil and desaturation ~= 1 then
+            appearance.desaturation = desaturation
+            texture:SetDesaturation(1)
+        end
+    else
+        if desaturation == 1 then texture:SetDesaturation(appearance.desaturation) end
+        appearance.desaturation = nil
+    end
+end
+local function PaintLoginArtwork(record, enabled, gray)
     if not record.blue and not enabled then return true end
     local saved = record.blue or {}
     record.blue = saved
@@ -302,7 +318,8 @@ local function PaintBlue(record, enabled)
     for texture, previous in pairs(saved) do
         local atlas = Read(texture,"GetAtlas")
         local file = Read(texture,"GetTextureFileID") or Read(texture,"GetTexture")
-        if not sources[texture] or not atlas and file ~= previous.blue then
+        if not sources[texture] or atlas or file ~= previous.blue then
+            UpdateDesaturation(texture,previous,false)
             if not atlas and file == previous.blue then
                 if previous.atlas then texture:SetAtlas(previous.atlas) else texture:SetTexture(previous.file) end
                 texture:SetTexCoord(unpack(previous.coords))
@@ -335,12 +352,13 @@ local function PaintBlue(record, enabled)
                     mapped[index+1] = y1*coords[index+1]/height
                 end
                 local tiled = previous and previous.tiled or Read(texture,"GetHorizTile") == true
-                saved[texture] = {atlas=atlas, file=file or fileID, fileID=fileID,
-                    coords=coords, applied=mapped, blue=blueFiles[state], tiled=tiled}
+                saved[texture] = {atlas=atlas, file=file or fileID, fileID=fileID, coords=coords,
+                    applied=mapped, blue=blueFiles[state], tiled=tiled, desaturation=previous and previous.desaturation}
                 if not isBlue and texture:SetTexture(blueFiles[state]) == false then return false end
                 if tiled then texture:SetHorizTile(false) end
                 texture:SetTexCoord(unpack(mapped))
             end
+            if saved[texture] then UpdateDesaturation(texture,saved[texture],gray) end
         end
     end
     return true
@@ -599,7 +617,7 @@ local function Paint(record, value)
         record.enabled,record.state,record.highlight,record.level = nil,nil,nil,nil
         record.layoutDirty = true
     end
-    if not PaintBlue(record,value.mode == "blue") then return false end
+    if not PaintLoginArtwork(record,UsesLoginArtwork(value.mode),value.mode == "gray") then return false end
     if value.mode ~= "custom" then return true end
     if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
@@ -782,7 +800,7 @@ local function Watch(record)
 end
 local function Track(button)
     if records[button] then return end
-    local suitable = current.mode == "blue" and SuitableForBlue or Suitable
+    local suitable = UsesLoginArtwork(current.mode) and SuitableForBlue or Suitable
     if not suitable(button) then return end
     local record = {button=button,layoutDirty=true}
     records[button] = record
@@ -843,6 +861,7 @@ function module.Apply(discover)
     local status = {
         original="已使用原版红色按钮",
         blue="已使用原版蓝色按钮",
+        gray="已使用灰色按钮",
         custom="已保存，已应用 "..applied.." 个按钮",
     }
     module.lastStatus = status[current.mode]..(failed>0 and ("，"..failed.." 个待重试。") or "。")
