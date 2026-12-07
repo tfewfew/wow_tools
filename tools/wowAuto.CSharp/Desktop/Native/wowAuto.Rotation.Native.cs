@@ -147,6 +147,31 @@ namespace WowAutoRotation {
         public static bool ClickCharacter(int pid,long ticks,string path,double x,double y,int expectedWidth,int expectedHeight,int firstDelayMs,int secondDelayMs) {
             return ClickCharacter(pid,ticks,path,x,y,expectedWidth,expectedHeight,firstDelayMs,secondDelayMs,100,250);
         }
+        public static bool ScrollCharacterList(int pid, long ticks, string path, double x, double y, Size expected, bool up) {
+            IntPtr old = SetThreadDpiAwarenessContext(new IntPtr(-4));
+            try {
+                IntPtr window = Window(pid, ticks, path);
+                var origin = new Point();
+                if (x <= 0 || x >= 1 || y <= 0 || y >= 1 || !GetClientRect(window, out Rect bounds) ||
+                    !ClientToScreen(window, ref origin) ||
+                    !ClientSizeWithinTolerance(expected.Width, expected.Height, bounds.R, bounds.B))
+                    return false;
+                var target = new Point { X = origin.X + (int)Math.Round(x * bounds.R), Y = origin.Y + (int)Math.Round(y * bounds.B) };
+                if (GetAncestor(WindowFromPoint(target), 2) != window || !SetCursorPos(target.X, target.Y))
+                    return false;
+                var currentOrigin = new Point();
+                if (Window(pid, ticks, path) != window || !GetClientRect(window, out Rect current) ||
+                    current.R != bounds.R || current.B != bounds.B || !ClientToScreen(window, ref currentOrigin) ||
+                    currentOrigin.X != origin.X || currentOrigin.Y != origin.Y || GetAncestor(WindowFromPoint(target), 2) != window)
+                    return false;
+                var wheel = new Input();
+                wheel.Data.Mouse.Flags = 0x0800;
+                wheel.Data.Mouse.Value = unchecked((uint)(up ? 120 : -120));
+                return SendInput(1, new[] { wheel }, Marshal.SizeOf(typeof(Input))) == 1;
+            } finally {
+                if (old != IntPtr.Zero) SetThreadDpiAwarenessContext(old);
+            }
+        }
         public static bool ClickCharacter(int pid,long ticks,string path,double x,double y,int expectedWidth,int expectedHeight,int firstDelayMs,int secondDelayMs,int minimumMs,int maximumMs) {
             IntPtr old=SetThreadDpiAwarenessContext(new IntPtr(-4));
             try {
@@ -182,13 +207,13 @@ namespace WowAutoRotation {
         }
         // Include the full name column even when the character list keeps a fixed
         // pixel width while the game client is resized.
-        public static Rectangle NamesRegion(Bitmap b) {
+        public static Rectangle NamesRegion(Bitmap b, bool scan = false) {
             // The older 0.373-height crop cut the first glyph in narrow windows.
             int width=Math.Min(b.Width,Math.Max(1,(int)Math.Ceiling(b.Height*0.47)));
-            return new Rectangle(b.Width-width,0,width,Math.Max(1,(int)Math.Floor(b.Height*0.84)));
+            return new Rectangle(b.Width-width,0,width,Math.Max(1,(int)Math.Floor(b.Height*(scan ? 0.90 : 0.84))));
         }
-        public static byte[] NamesPng(Bitmap b,int maximumDimension) {
-            return TextPng(b,NamesRegion(b),maximumDimension);
+        public static byte[] NamesPng(Bitmap b,int maximumDimension,bool scan = false) {
+            return TextPng(b,NamesRegion(b,scan),maximumDimension);
         }
         public static byte[] AnchorsPng(Bitmap b,int maximumDimension) {
             return TextPng(b,new Rectangle(0,0,b.Width,b.Height),maximumDimension);

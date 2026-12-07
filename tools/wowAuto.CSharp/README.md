@@ -27,6 +27,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\publish.ps1
 登录已启用插件的角色，输入 `/wowtools` 确认它已加载。然后在桌面程序点「刷新进程」，选择对应窗口。使用钓鱼、战斗或抓宠时，核对程序中的按键与游戏里的按键绑定。已登录角色可以按所选模式「直接开始」。
 
 - **角色轮转。** 用需要编排的角色登录并正常下线一次，让插件将资料保存到账号级角色数据库。在「设置 → 子战网」选择服务器和子战网，再启用要轮转的角色。也可以从进程卡片点「配置角色任务」直接打开对应页面。安装目录有调整时，在「设置 → 游戏目录」更新对应服务器目录。
+- **扫描角色状态。** 在「进程任务」点「扫描角色状态」，依次扫描已打开游戏窗口所显示的子战网角色列表。扫描前请停止游戏任务，展开选角页的角色分组，并保持「角色记录」采集启用。程序滚动到列表两端确认范围，逐一登录、下线并核对新写入的角色记录。点击「停止角色扫描」会在当前角色下线后停止。
 - **角色轮转的 OCR。** 在管理员 PowerShell 中检查简体中文 OCR 组件。若状态为 `NotPresent`，再执行安装命令。
 
   ~~~powershell
@@ -77,6 +78,7 @@ WowAuto.exe 在当前 Windows 用户会话建立命名管道。启动桌面程�
 | 停止、换角或换任务 | task stop --pid PID 或 --all、task switch --pid PID --role NAME 或 --mode MODE |
 | 查改运行中的任务 | task get --pid PID [PATH]、task update --pid PID --set PATH=VALUE，可重复 --set。支持 --use-item、--role 或 --mode |
 | 下发单次业务动作 | action list、action send NAME --pid PID [--wait] |
+| 扫描角色状态 | character scan [--wait]、character scan-stop |
 | 角色创建 | character create --pid PID、character preview --pid PID 或 --image PATH，可用 --output PNG 保存预览、character stop |
 | 音频和截图 | audio preview FLAVOR ID、audio stop、screenshot select |
 | 游戏退出倒计时 | shutdown set SECONDS、shutdown cancel |

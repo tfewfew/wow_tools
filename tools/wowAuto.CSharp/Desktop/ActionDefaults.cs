@@ -25,7 +25,7 @@ internal static class ActionDefaults
 
     public static int Priority(Settings settings, string name)
     {
-        if (name is "Rotation.ParkCursor" or "Rotation.Up")
+        if (name is "Rotation.ParkCursor" or "Rotation.Up" or "Rotation.Scroll")
             name = "Rotation.Select";
         return settings.Priorities.TryGetValue(name, out int value) ? value : Priorities[name];
     }

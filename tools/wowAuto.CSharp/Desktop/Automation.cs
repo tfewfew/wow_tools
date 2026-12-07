@@ -10,10 +10,11 @@ namespace WowAuto.Desktop;
 
 internal sealed record RuntimeView(Guid InstanceId, DateTimeOffset StartedAt, long Now, long ConfigRevision,
     bool Paused, bool ShuttingDownGames, long? ShutdownAt, long? ShutdownRemainingMs, string? RotationBatch,
-    object? CharacterCreate, object? Desktop, ProcessView[] Processes, object[] PendingActions, ActionResult[] RecentActions, string? LogError);
+    object? CharacterCreate, object? Desktop, ProcessView[] Processes, object[] PendingActions, ActionResult[] RecentActions,
+    string? LogError, bool CharacterScanActive);
 
 internal readonly record struct DesktopView(long Now, bool ShuttingDownGames, long? ShutdownAt, long? ShutdownRemainingMs,
-    CreationView Creation, ProcessView[] Processes, string? LogError);
+    CreationView Creation, ProcessView[] Processes, string? LogError, bool CharacterScanActive);
 
 internal sealed class Automation : IAsyncDisposable
 {
@@ -27,6 +28,7 @@ internal sealed class Automation : IAsyncDisposable
     private readonly SettingsStore config;
     private readonly Task idleMonitor;
     private CancellationTokenSource? countdown;
+    private CancellationTokenSource? characterScan;
     private long shutdownAt;
     private volatile bool shuttingDown;
     private bool formingBatch;
@@ -41,6 +43,7 @@ internal sealed class Automation : IAsyncDisposable
     public Configuration Config => config.Current;
     public GameRow[] Rows => rows.Values.OrderBy(item => item.Client.ProcessId).ToArray();
     public CancellationToken Token => lifetime.Token;
+    public bool CharacterScanActive => Volatile.Read(ref characterScan) is not null;
     public Func<Settings, Action<bool>?>? PrepareSettings { get; set; }
     public Func<object>? DesktopState { get; set; }
 
@@ -64,14 +67,14 @@ internal sealed class Automation : IAsyncDisposable
         return new(InstanceId, startedAt, now, Config.Revision, Hub.Paused, shuttingDown, due > 0 ? due : null,
             due > 0 ? Math.Max(0, due - now) : null, Hub.Batch is { } batch && !batch.All(8) ? batch.Id : null,
             Creator.View, DesktopState?.Invoke(), ProcessViews(pid), Hub.OperationSnapshots(),
-            completed.Where(action => pid is null || action.Pid == pid).ToArray(), Hub.Logger.LastError);
+            completed.Where(action => pid is null || action.Pid == pid).ToArray(), Hub.Logger.LastError, CharacterScanActive);
     }
 
     public DesktopView DesktopSnapshot()
     {
         long now = Hub.Now, due = Interlocked.Read(ref shutdownAt);
         return new(now, shuttingDown, due > 0 ? due : null, due > 0 ? Math.Max(0, due - now) : null,
-            Creator.View, ProcessViews(null), Hub.Logger.LastError);
+            Creator.View, ProcessViews(null), Hub.Logger.LastError, CharacterScanActive);
     }
 
     private ProcessView[] ProcessViews(int? pid) => Rows.Where(row => pid is null || row.Client.ProcessId == pid)
@@ -135,6 +138,7 @@ internal sealed class Automation : IAsyncDisposable
 
     public async Task Refresh(bool scan, CancellationToken cancellation)
     {
+        RequireCharacterScanIdle();
         await mutations.WaitAsync(cancellation);
         try
         {
@@ -246,6 +250,7 @@ internal sealed class Automation : IAsyncDisposable
     public async Task<GameSession[]> Start(GameRow[] selected, string? mode, bool direct, string? role,
         bool replace, CancellationToken cancellation, bool automaticRest = false)
     {
+        RequireCharacterScanIdle();
         if (automaticRest && (selected is not [{ Client.Flavor: "forerver" }] || direct || role is not null || replace))
             throw new ArgumentException("自动放号需要指定一个无限服进程。");
         if (!direct)
@@ -288,8 +293,70 @@ internal sealed class Automation : IAsyncDisposable
         finally { mutations.Release(); }
     }
 
-    public async Task Stop(GameRow[] selected, CancellationToken cancellation)
+    public async Task<CharacterScanReport> ScanCharacters()
     {
+        if (!await mutations.WaitAsync(0, Token))
+            throw new InvalidOperationException("另一项操作正在运行，请稍后扫描角色。");
+        using var owner = CancellationTokenSource.CreateLinkedTokenSource(Token);
+        try
+        {
+            lock (gate)
+            {
+                AssertAvailable();
+                if (Rows.Any(row => row.Session?.Active == true) || countdown is not null)
+                    throw new InvalidOperationException("请先停止运行中的游戏任务和退出倒计时。");
+                if (Hub.Paused)
+                    throw new InvalidOperationException("请先关闭暂停游戏操作的窗口。");
+                Volatile.Write(ref characterScan, owner);
+            }
+            RefreshRows();
+            GameRow[] selected = Rows;
+            if (selected.Length == 0)
+                throw new InvalidOperationException("当前没有可用游戏进程。");
+            var results = new List<CharacterScanResult>();
+            foreach (GameRow row in selected)
+            {
+                if (owner.IsCancellationRequested)
+                    break;
+                results.Add(await Task.Run(() => new CharacterStatusScan(this, row).Run(owner.Token)).ConfigureAwait(false));
+            }
+            return new(selected.Length, results.ToArray(), owner.IsCancellationRequested);
+        }
+        finally
+        {
+            lock (gate)
+            {
+                if (ReferenceEquals(characterScan, owner))
+                    Volatile.Write(ref characterScan, null);
+            }
+            mutations.Release();
+            Changed();
+        }
+    }
+
+    public bool StopCharacterScan()
+    {
+        lock (gate)
+        {
+            if (characterScan is not { IsCancellationRequested: false } owner)
+                return false;
+            owner.Cancel();
+            return true;
+        }
+    }
+
+    private void RequireCharacterScanIdle()
+    {
+        if (CharacterScanActive)
+            throw new InvalidOperationException("角色状态扫描正在运行。");
+    }
+
+    public async Task Stop(GameRow[] selected, CancellationToken cancellation, bool all = false)
+    {
+        if (all)
+            StopCharacterScan();
+        else
+            RequireCharacterScanIdle();
         await mutations.WaitAsync(cancellation);
         try { await StopCore(selected, cancellation); }
         finally { mutations.Release(); }
@@ -305,6 +372,7 @@ internal sealed class Automation : IAsyncDisposable
 
     public async Task<T> Exclusive<T>(Func<Task<T>> setup, CancellationToken cancellation)
     {
+        RequireCharacterScanIdle();
         await mutations.WaitAsync(cancellation);
         try { AssertAvailable(); return await setup(); }
         finally { mutations.Release(); }
@@ -412,6 +480,8 @@ internal sealed class Automation : IAsyncDisposable
                 throw new InvalidOperationException("游戏退出流程已经开始。");
             if (seconds is not null && Creator.Active)
                 throw new InvalidOperationException("请先停止角色创建。");
+            if (seconds is not null)
+                RequireCharacterScanIdle();
             countdown?.Cancel();
             Interlocked.Exchange(ref shutdownAt, seconds is null ? 0 : Hub.Now + seconds.Value * 1000L);
             Changed();
@@ -505,6 +575,8 @@ internal sealed class Automation : IAsyncDisposable
         await Creator.Stop();
         await StopCore(Rows, CancellationToken.None);
         lifetime.Cancel();
+        await mutations.WaitAsync();
+        mutations.Release();
         await idleMonitor;
         foreach (var watcher in watchers.Values)
             watcher.Writer.TryComplete();

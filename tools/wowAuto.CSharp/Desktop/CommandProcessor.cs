@@ -22,7 +22,8 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
         "action list", "action send NAME --pid PID [--wait]", "shutdown set SECONDS [--wait]", "shutdown cancel",
         "character create --pid PID [--start-ticks TICKS] [--wait]",
         "character preview (--pid PID [--start-ticks TICKS]|--image PATH) [--output PNG]",
-        "character stop [--wait]", "audio preview FLAVOR ID", "audio stop", "screenshot select [--wait]",
+        "character stop [--wait]", "character scan [--wait]", "character scan-stop",
+        "audio preview FLAVOR ID", "audio stop", "screenshot select [--wait]",
         "request get ID", "runtime close", "runtime restart"
     ];
 
@@ -175,12 +176,13 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
             }
             case "task stop":
             {
+                bool all = args.Contains("--all", StringComparer.Ordinal);
                 var rows = Select(options);
                 bool wait = options.Flag("--wait");
                 options.Done(0);
                 return await Work(id, wait, async () =>
                 {
-                    await automation.Stop(rows, automation.Token);
+                    await automation.Stop(rows, automation.Token, all);
                     return (true, rows.Select(row => Volatile.Read(ref row.View)).ToArray());
                 });
             }
@@ -290,6 +292,18 @@ internal sealed class CommandProcessor(Automation automation, DesktopServices de
                 bool waitStop = options.Flag("--wait");
                 options.Done(0);
                 return await Work(id, waitStop, async () => { await automation.Creator.Stop(); return (true, automation.Creator.View); });
+            case "character scan":
+                bool waitScan = options.Flag("--wait");
+                options.Done(0);
+                return await Work(id, waitScan, async () =>
+                {
+                    CharacterScanReport report = await automation.ScanCharacters();
+                    return (!report.Stopped && report.Results.All(item => item.Error is null), report);
+                });
+            case "character scan-stop":
+                options.Done(0);
+                result = new { stopping = automation.StopCharacterScan() };
+                break;
             case "audio preview":
                 options.Done(2);
                 if (!int.TryParse(options.Required(1), out int sample))

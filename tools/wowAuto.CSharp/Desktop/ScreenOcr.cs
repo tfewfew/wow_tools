@@ -53,15 +53,15 @@ internal static partial class ScreenOcr
     public static byte[] Image(Bitmap bitmap) => Rotation.OcrPng(bitmap, (int)OcrEngine.MaxImageDimension);
 
     public static async Task<MenuFrame> Menu(Bitmap bitmap, Size clientSize, string flavor,
-        CharacterRecord[] catalog, CancellationToken cancellation)
+        CharacterRecord[] catalog, CancellationToken cancellation, bool scan = false)
     {
-        Rectangle names = Rotation.NamesRegion(bitmap);
+        Rectangle names = Rotation.NamesRegion(bitmap, scan);
         int maximumDimension = (int)OcrEngine.MaxImageDimension;
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
         timeout.CancelAfter(Rotation.OcrTimeoutMs(flavor));
         var fullTask = Read(Rotation.OcrPng(bitmap, maximumDimension), timeout.Token);
         var anchorsTask = Read(Rotation.AnchorsPng(bitmap, maximumDimension), timeout.Token);
-        var namesTask = Read(Rotation.NamesPng(bitmap, maximumDimension), timeout.Token);
+        var namesTask = Read(Rotation.NamesPng(bitmap, maximumDimension, scan), timeout.Token);
         await Task.WhenAll(fullTask, anchorsTask, namesTask);
         OcrLine[] full = fullTask.Result.Concat(anchorsTask.Result).ToArray();
         double bx = (double)names.X / bitmap.Width, by = (double)names.Y / bitmap.Height;
@@ -77,6 +77,9 @@ internal static partial class ScreenOcr
             return new(false, [], clientSize);
 
         var known = catalog.SelectMany(role => new[] { role.MenuName, role.MenuFullName }).ToHashSet();
+        if (scan)
+            return new(true, ScanTargets(labels, full, known, bx, flavor == "forerver" ? .88 : .82), clientSize);
+
         double expectedFirst = flavor == "forerver" ? .1432 : .119;
         double expectedStep = flavor == "forerver" ? .082 : .0743;
         (double first, double step) = Geometry(labels, expectedFirst, expectedStep);
@@ -92,6 +95,31 @@ internal static partial class ScreenOcr
                 targets.Add(new(row + 1, bx + bw / 2, middle, line.Text));
         }
         return new(true, targets.Distinct().ToArray(), clientSize);
+    }
+
+    private static MenuTarget[] ScanTargets(OcrLine[] labels, OcrLine[] full, HashSet<string> known, double left, double bottom)
+    {
+        // Smooth scrolling can leave a row between the fixed positions used by rotation.
+        // Prefer gold name text. Full-frame OCR can recover a name when the row is highlighted.
+        var candidates = labels.Where(line => line.CenterY > .08 && line.CenterY < bottom &&
+                (known.Contains(line.Text) || ScanName().IsMatch(line.Text) &&
+                    line.Text is not ("选择服务器" or "进入魔兽世界" or "创建角色" or "新建角色" or "删除角色" or "恢复角色" or
+                        "搜索" or "搜索角色" or "添加分组" or "添加战团小队")))
+            .Concat(full.Where(line => line.X >= left && line.CenterY > .08 && line.CenterY < bottom && known.Contains(line.Text)))
+            .OrderBy(line => line.CenterY);
+        var rows = new List<List<OcrLine>>();
+        foreach (OcrLine line in candidates)
+        {
+            if (rows.Count == 0 || line.CenterY - rows[^1][0].CenterY > .018)
+                rows.Add([]);
+            rows[^1].Add(line);
+        }
+        return rows.SelectMany((row, index) =>
+        {
+            var recorded = row.Where(line => known.Contains(line.Text)).ToArray();
+            return (recorded.Length == 0 ? row.ToArray() : recorded).DistinctBy(line => line.Text)
+                .Select(line => new MenuTarget(index + 1, line.CenterX, line.CenterY, line.Text));
+        }).ToArray();
     }
 
     private static (double First, double Step) Geometry(OcrLine[] lines, double first, double step)
@@ -116,5 +144,6 @@ internal static partial class ScreenOcr
 
     [GeneratedRegex(@"\s+")] private static partial Regex Whitespace();
     [GeneratedRegex(@"^[\p{L}\p{M}]+$")] private static partial Regex Letters();
+    [GeneratedRegex(@"\A[\p{L}\p{M}]{1,48}(?:-[\p{L}\p{M}0-9]{1,48})?\z")] private static partial Regex ScanName();
     [GeneratedRegex(@"^[0一_—\-口□]+|[一_—\-口□]+$")] private static partial Regex Anchor();
 }

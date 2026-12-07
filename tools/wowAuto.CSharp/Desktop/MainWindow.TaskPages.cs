@@ -243,7 +243,7 @@ internal sealed partial class MainWindow
         }
         foreach (Control input in creationInputs)
             input.Enabled = !creation.Active;
-        bool createAvailable = !creation.Active && !scanning && state.ShutdownAt is null &&
+        bool createAvailable = !creation.Active && !scanning && !state.CharacterScanActive && state.ShutdownAt is null &&
             !state.ShuttingDownGames && !state.Processes.Any(IsBusy);
         createStart.Enabled = previewGame.Enabled = createAvailable && creationWindows.SelectedIndex >= 0;
         previewFile.Enabled = createAvailable;
@@ -262,7 +262,7 @@ internal sealed partial class MainWindow
         }
         ProcessChoice? target = tameWindows.SelectedItem as ProcessChoice;
         ProcessView? process = target is null ? null : state.Processes.FirstOrDefault(item => item.Pid == target.Pid && item.StartTicks == target.Start);
-        tameStart.Enabled = process is not null && !IsBusy(process) && !scanning && !state.Creation.Active &&
+        tameStart.Enabled = process is not null && !IsBusy(process) && !scanning && !state.CharacterScanActive && !state.Creation.Active &&
             !state.ShuttingDownGames;
         tameStop.Enabled = process is { Mode: "tame" } && IsBusy(process);
         Ui.SetText(tameStatus, process?.Message ?? "使用“进程任务”页的刷新按钮发现游戏进程。");

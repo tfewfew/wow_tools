@@ -19,9 +19,11 @@ internal sealed partial class MainWindow : GrayForm
     private readonly Dictionary<(int Pid, long Start), ProcessCard> cards = [];
     private TabPage processPage = null!;
     private Button refresh = null!, startAll = null!, stopAll = null!, settingsButton = null!, restart = null!, shutdown = null!;
+    private Button scanCharacters = null!;
     private Label count = null!, summary = null!;
     private bool scanning;
     private string? commandError;
+    private string? characterScanMessage;
     private long summaryRevision = -1;
 
     public MainWindow(Automation automation, CommandProcessor commands, DesktopServices desktop)
@@ -64,10 +66,11 @@ internal sealed partial class MainWindow : GrayForm
         startAll = Ui.Button(toolbar, "全部开始", 142, 10, 120, 35, () => Run(StartAll), true);
         stopAll = Ui.Button(toolbar, "全部停止", 272, 10, 120, 35,
             () => Run(() => Send("task", "stop", "--all", "--wait")));
-        count = Ui.Label(toolbar, "", 410, 15, 245, 28);
-        settingsButton = Ui.Button(toolbar, "设置", 665, 10, 110, 35, () => Run(() => OpenSettings()));
-        restart = Ui.Button(toolbar, "重启客户端", 790, 10, 130, 35, () => Run(() => Send("runtime", "restart")));
-        shutdown = Ui.Button(toolbar, "结束倒计时", 935, 10, 260, 35, () => Run(OpenCountdown));
+        scanCharacters = Ui.Button(toolbar, "扫描角色状态", 402, 10, 155, 35, () => Run(ScanCharacters));
+        count = Ui.Label(toolbar, "", 571, 15, 208, 28);
+        settingsButton = Ui.Button(toolbar, "设置", 782, 10, 90, 35, () => Run(() => OpenSettings()));
+        restart = Ui.Button(toolbar, "重启客户端", 886, 10, 130, 35, () => Run(() => Send("runtime", "restart")));
+        shutdown = Ui.Button(toolbar, "结束倒计时", 1030, 10, 165, 35, () => Run(OpenCountdown));
         summary = Ui.Label(toolbar, "", 12, 56, 1250, 52);
         summary.AutoEllipsis = true;
         summary.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -112,12 +115,41 @@ internal sealed partial class MainWindow : GrayForm
             await automation.Start(rows, null, false, null, false, automation.Token);
     }
 
+    private async Task ScanCharacters()
+    {
+        if (automation.CharacterScanActive)
+        {
+            if (automation.StopCharacterScan())
+                characterScanMessage = "正在停止角色扫描，等待本次登录的角色下线并保存。";
+            return;
+        }
+        characterScanMessage = "正在扫描各游戏窗口的角色状态。";
+        Task<CharacterScanReport> pending = automation.ScanCharacters();
+        Render();
+        try
+        {
+            CharacterScanReport report = await pending;
+            int failed = report.Results.Count(result => result.Error is not null);
+            string outcome = report.Stopped ? "扫描已停止" : failed == 0 ? "扫描完成" : $"{failed} 个窗口未完成，请查看行内状态";
+            characterScanMessage = $"已确认 {report.Results.Sum(result => result.Scanned)} 个角色的最新记录。{outcome}。";
+        }
+        catch
+        {
+            characterScanMessage = null;
+            throw;
+        }
+    }
+
     private async void Run(Func<Task> action, Action<string>? showError = null)
     {
         try
         {
             if (showError is null)
+            {
                 commandError = null;
+                if (!automation.CharacterScanActive)
+                    characterScanMessage = null;
+            }
             await action();
         }
         catch (Exception error)
@@ -218,7 +250,7 @@ internal sealed partial class MainWindow : GrayForm
         Settings effective = configuration.Effective;
         if (timer.Interval != effective.Operations.UiRefreshMs)
             timer.Interval = effective.Operations.UiRefreshMs;
-        bool blocked = scanning || state.ShuttingDownGames || state.Creation.Active;
+        bool blocked = scanning || state.CharacterScanActive || state.ShuttingDownGames || state.Creation.Active;
         processPage.Enabled = !state.ShuttingDownGames && !state.Creation.Active;
         foreach (var key in cards.Keys.Except(state.Processes.Select(item => (item.Pid, item.StartTicks))).ToArray())
         {
@@ -242,19 +274,22 @@ internal sealed partial class MainWindow : GrayForm
         }
         Ui.SetText(count, $"进程 {state.Processes.Length} · 验证通过 {state.Processes.Count(p => p.Phase is "ready" or "running")}");
         refresh.Enabled = !blocked;
+        scanCharacters.Enabled = state.CharacterScanActive || (!blocked && state.ShutdownAt is null && !state.Processes.Any(IsBusy));
+        Ui.SetText(scanCharacters, state.CharacterScanActive ? "停止角色扫描" : "扫描角色状态");
         settingsButton.Enabled = !blocked;
         restart.Enabled = !state.ShuttingDownGames;
         shutdown.Enabled = !blocked;
         startAll.Enabled = cards.Values.Any(card => card.CanStart);
-        stopAll.Enabled = !state.ShuttingDownGames && (scanning || state.Processes.Any(IsBusy));
+        stopAll.Enabled = !state.ShuttingDownGames && (scanning || state.CharacterScanActive || state.Processes.Any(IsBusy));
         Ui.SetText(shutdown, state.ShutdownRemainingMs is { } remaining ? $"倒计时：{(remaining + 999) / 1000}秒" : "结束倒计时");
-        if (summaryRevision != configuration.Revision || commandError is not null || state.LogError is not null || summary.Tag is true)
+        if (summaryRevision != configuration.Revision || commandError is not null || state.LogError is not null ||
+            characterScanMessage is not null || summary.Tag is true)
         {
             summaryRevision = configuration.Revision;
             FishFlavor titan = effective.Fish.Titan, forever = effective.Fish.Forerver;
-            string? error = commandError ?? state.LogError;
-            summary.Tag = error is not null;
-            Ui.SetText(summary, error ??
+            string? notice = commandError ?? state.LogError ?? characterScanMessage;
+            summary.Tag = notice is not null;
+            Ui.SetText(summary, notice ??
                 $"收杆延迟区间（ms）：时光服 {titan.MinimumMs}–{titan.MaximumMs}；无限服 {forever.MinimumMs}–{forever.MaximumMs}；无咬钩保护（ms）：时光服 {titan.AudioTimeoutMs} / 无限服 {forever.AudioTimeoutMs}；焦点重试 {effective.Operations.FocusRetryMs}。\r\n" +
                 $"音频门槛：时光服 {titan.AudioThresholdPercent}% / 无限服 {forever.AudioThresholdPercent}%；片段：时光服 {titan.AudioRecordingId} / 无限服 {forever.AudioRecordingId}；定期跳跃 {effective.Fish.JumpEveryCycles} 次（0关闭）；界面日志 {effective.StatusLogLimit} 条；文件日志上限 {effective.LogMaxSizeMB} MB。");
         }
@@ -426,7 +461,7 @@ internal sealed partial class MainWindow : GrayForm
             automaticRest.Visible = current.Flavor == "forerver";
             automaticRest.Enabled = canManage && !busy;
             stop.Left = owner.Px(current.Flavor == "forerver" ? 750 : 636);
-            stop.Enabled = busy;
+            stop.Enabled = busy && !owner.automation.CharacterScanActive;
             configure.Enabled = canManage;
 
             if (!ReferenceEquals(previousMetrics, current.Metrics))
@@ -450,7 +485,8 @@ internal sealed partial class MainWindow : GrayForm
                 ? current.RestPlan is { } plan ? $"本次自动放号清单 · {plan.Roles.Length} 个角色 · 两轮" :
                     busy ? "正在准备本次自动放号清单。" : "未生成自动放号清单。"
                 : key is null ? "开始任务后通过选角页角色名识别子战网，并加载该子战网角色任务。" : configuredRoleSummary);
-            string remaining = !busy ? "--" : current.Phase == "switching" ? "角色切换中" :
+            string remaining = !busy ? "--" : current.Phase == "scanning" && owner.automation.CharacterScanActive ? "扫描中" :
+                current.Phase == "switching" ? "角色切换中" :
                 current.Mode is "rest" or "shop" && current.Deadline is { } end ? Seconds(end, now) :
                 current.Mode == "rest" && Number("remaining") is { } rest ? $"{Math.Ceiling(rest / 1000)}秒" :
                 current.Direct ? "直接开始" : current.RotationDueAt is { } due ? Seconds(due, now) : "未启用定时轮转";
