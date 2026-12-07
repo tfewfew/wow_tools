@@ -325,6 +325,43 @@ dualWield = true
 assert(character.UpgradeFilter(Metadata)({equipLocation="INVTYPE_WEAPON", level=145}))
 print("PASS: " .. flavor .. " known recipe, saved profession and live equipped slot interfaces.")
 
+chunk = assert(loadfile(source .. "CharacterData.Materials.lua"))
+setfenv(chunk, env)
+chunk()
+local catalog = character.materialsByItem
+local supported = {}
+for _, profession in ipairs(character.materialProfessions) do
+    assert(not supported[profession[1]])
+    supported[profession[1]] = true
+end
+for _, material in pairs(catalog) do
+    assert((material.name == nil or type(material.name) == "string" and material.name ~= "") and next(material.professions))
+    for profession in pairs(material.professions) do assert(supported[profession]) end
+end
+assert(catalog[2589].name == "亚麻布" and catalog[2589].professions[129])
+assert(catalog[6291].professions[185] and catalog[6291].professions[356])
+assert(catalog[3356].professions[165] and catalog[3356].professions[171])
+
+local savedCharacters, savedSharedBank = db.characters, db.sharedBank
+db.characters = {
+    ["Alpha@West"]={name="Alpha", realm="West", inventory={
+        ["背包"]={items={{id=3356, count=4}, {id=2589, bound=true}}},
+        ["银行"]={items={{id=3356, count=3}}},
+        ["邮箱"]={items={{id=3356, count=5, cod=200}, {id=6291, count=6}}},
+    }},
+    ["Alpha@East"]={name="Alpha", realm="East", hidden=true, inventory={
+        ["背包"]={items={{id=3356, count=2}, {id=25, count=20}}},
+    }},
+}
+db.sharedBank = {items={{id=3356, count=1}}}
+local stock = character.MaterialInventory(db)
+db.characters, db.sharedBank = savedCharacters, savedSharedBank
+assert(stock[3356].count == 10 and stock[3356].material == catalog[3356])
+assert(stock[3356].holders["Alpha（West）"] == 7 and stock[3356].holders["Alpha（East）"] == 2)
+assert(stock[3356].holders["战团银行"] == 1 and stock[2589].count == 1 and stock[6291].count == 6)
+assert(not stock[25])
+print("PASS: " .. flavor .. " offline materials, overlapping profession IDs and saved holder totals.")
+
 if flavor == "forerver" then
     local handlers = assert(FindUpvalue(frame.OnEvent, "handlers"))
     local collectors = assert(FindUpvalue(handlers.SPELL_UPDATE_COOLDOWN, "collect"))

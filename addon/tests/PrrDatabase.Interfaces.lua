@@ -14,6 +14,27 @@ local file = assert(io.open(addon .. "RECIPE-SOURCES.json", "r"))
 local provenance = ns.json.decode(file:read("*a"))
 file:close()
 local index = ns.Dataflows.RecipeIndex
+local character = {}
+WoWTools.modules = {character_info=character}
+dofile(root .. "/addon/forerver/wow_tools/character_info/CharacterData.Materials.lua")
+local professions = {}
+for _, filter in ipairs(character.materialProfessions) do professions[filter[1]] = true end
+ns.db.settings.developer = false
+for _, recipe in ipairs(index.AllRecipes()) do
+    if professions[recipe.profession] then
+        for _, reagent in ipairs(recipe.reagents or {}) do
+            if reagent[1] > 0 and reagent[2] > 0 then
+                local material = character.materialsByItem[reagent[1]]
+                assert(material and material.professions[recipe.profession],
+                    ("Missing PRR reagent %d for recipe %d"):format(reagent[1], recipe.spellID))
+            end
+        end
+    end
+end
+ns.db.settings.developer = true
+index.Invalidate()
+print("PASS: all listed PRR reagents retain their respective professions in the offline catalog.")
+
 local calibration = ns.Database.RecipeCalibration
 ns.Database.RecipeCalibration = {}
 local confirmed, statuses = {}, {corrected = 0, rejectedReference = 0, confirmedLearnAboveYellow = 0}

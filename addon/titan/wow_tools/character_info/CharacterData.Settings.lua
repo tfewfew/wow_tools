@@ -3,6 +3,7 @@ local style = module.panelStyle
 local sections = {
     {"总览", "总览"}, {"副本", INSTANCE or "副本"},
     {"货币", CURRENCY or "货币"}, {"物品", ITEMS or "物品"}, {"全局物品", "全局\n物品"},
+    {"专业材料", "专业\n材料"},
     {"所有专业", "所有\n专业"},
     {"邮件", BUTTON_LAG_MAIL or "邮件"},
     {"交易", TRADE or "交易"}, {"拍卖", AUCTIONS or "拍卖"}, {"时光徽章", ITEM_QUALITY8_DESC or "时光徽章"},
@@ -12,6 +13,7 @@ local itemColumns = {{"物品名称", 29}, {"种类", 11}, {"型号", 14}, {"物
     {"需求等级", 10}, {"物品等级", 10}, {"来源", 14}}
 local globalItemColumns = {{"物品名称", 24}, {"种类", 10}, {"型号", 12}, {"物品部位", 10},
     {"需求等级", 8}, {"物品等级", 8}, {"数量", 7}, {"来源", 21}}
+local materialColumns = {{"名称", 34}, {"数量", 10}, {"持有人", 56}}
 local recipeColumns = {{"配方名称", 34}, {"专业", 16}, {"制作角色", 50}}
 local overviewColumns = {{"角色", 17}, {"当前经验", 9}, {"双倍经验", 9}, {"金币", 9},
     {"专业", 16}, {"专业CD", 16}, {"所处位置", 12}, {"炉石绑定位置", 12}}
@@ -137,23 +139,8 @@ local function ItemRows(rows, role, selectedSource)
     return table.concat(snapshots, "  ·  ")
 end
 
-local function CharacterLabels(db)
-    local keys, nameCounts, labels = module.CharacterKeys(true), {}, {}
-    for _, key in ipairs(keys) do
-        local role = db.characters[key]
-        local name = role.name or key
-        labels[key] = name
-        nameCounts[name] = (nameCounts[name] or 0) + 1
-    end
-    for _, key in ipairs(keys) do
-        local name = labels[key]
-        if nameCounts[name] > 1 then labels[key] = name .. "（" .. (db.characters[key].realm or key) .. "）" end
-    end
-    return keys, labels
-end
-
 local function GlobalItemRows(rows, db, selectedSource, excludeBound, upgrades)
-    local keys, labels = CharacterLabels(db)
+    local keys, labels = module.CharacterLabels(db)
     local sources = selectedSource == "" and module.inventorySources or {selectedSource}
     local items, current = {}, module.CurrentKey()
     for _, key in ipairs(keys) do
@@ -189,8 +176,25 @@ local function GlobalItemRows(rows, db, selectedSource, excludeBound, upgrades)
     end
 end
 
+local function MaterialRows(rows, db)
+    local materials = module.MaterialInventory(db)
+    for _, id in ipairs(SortedKeys(materials)) do
+        local item = materials[id]
+        local material = item.material
+        local holders = {}
+        for _, name in ipairs(SortedKeys(item.holders)) do
+            holders[#holders + 1] = name .. " ×" .. item.holders[name]
+        end
+        local holderText = table.concat(holders, "、")
+        local name = material.name or (item.link and item.link:match("|h%[(.-)%]|h")) or ("物品 #" .. id)
+        rows[#rows + 1] = {values={name, item.count, holderText},
+            id=id, icon=material.icon, quality=material.quality, link=item.link,
+            detail=item.holders, holders=holderText, professions=material.professions}
+    end
+end
+
 local function ProfessionRows(rows, db)
-    local keys, labels = CharacterLabels(db)
+    local keys, labels = module.CharacterLabels(db)
     local professions = {}
     for _, key in ipairs(keys) do
         for professionID, profession in pairs(db.characters[key].recipes or {}) do
@@ -384,12 +388,12 @@ end
 
 function module.BuildCharacterView(host)
     local state = {section="总览", source="所有物品", category="", model="", slot="", itemSource="",
-        profession="", usable=false, upgrades=false, view="all", sort=0}
+        profession="", materialProfession=0, usable=false, upgrades=false, view="all", sort=0}
     local frame = CreateFrame("Frame", nil, host)
     frame:SetPoint("TOPLEFT", host, "TOPLEFT", 0, 0)
     frame:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
     local rows, columns, headers, Render, Reload = {}, itemColumns, {}
-    local navigation, sourceTabs = {}, {}
+    local navigation, sourceTabs, materialFilters = {}, {}, {}
     local search, useGrid, showTable, fixedOrder, headersTop
     local trail = {}
     local pendingItemInfo, pendingEquipment
@@ -412,6 +416,7 @@ function module.BuildCharacterView(host)
     local function ResetFilters()
         state.category, state.model, state.slot, state.itemSource, state.profession = "", "", "", "", ""
         state.usable, state.upgrades = false, false
+        state.materialProfession = 0
     end
 
     local function ClearSearch()
@@ -420,7 +425,7 @@ function module.BuildCharacterView(host)
     end
 
     local function ResetView()
-        state.sort, state.descending = 0, false
+        state.sort, state.descending = state.section == "专业材料" and 1 or 0, false
         ResetFilters()
         trail = {}
         Reload(true)
@@ -481,7 +486,7 @@ function module.BuildCharacterView(host)
     for index, entry in ipairs(sections) do
         local key, title = entry[1], entry[2]
         local button = style.Button(host, title, function() SelectSection(key) end)
-        button:SetPoint("TOPRIGHT", host, "TOPLEFT", 1, -10 - (index - 1) * 42)
+        button:SetPoint("TOPRIGHT", host, "TOPLEFT", 1, -10 - (index - 1) * 39)
         button:SetSize(46, 32)
         button.label:SetWidth(42)
         navigation[key] = button
@@ -495,6 +500,20 @@ function module.BuildCharacterView(host)
         button:SetPoint("TOPLEFT", frame, "TOPLEFT", 20 + (index - 1) * 80, -3)
         button:SetSize(index == 1 and 74 or 60, 22)
         sourceTabs[source] = button
+    end
+
+    local function AddMaterialFilter(profession, label)
+        local button = style.Button(frame, label, function()
+            state.materialProfession = profession
+            Render(true)
+        end)
+        button:SetPoint("TOPLEFT", frame, "TOPLEFT", 8 + #materialFilters * 70, -4)
+        button:SetSize(64, 22)
+        materialFilters[#materialFilters + 1] = {profession=profession, button=button}
+    end
+    AddMaterialFilter(0, "全部")
+    for _, profession in ipairs(module.materialProfessions) do
+        AddMaterialFilter(profession[1], profession[2])
     end
 
     local modeMenu = SelectMenu("显示范围", 9, -40, 140, function(root)
@@ -610,6 +629,8 @@ function module.BuildCharacterView(host)
         end
         if columns == globalItemColumns then
             tooltip:AddLine("点击查看各来源数量", 0.75, 0.85, 1)
+        elseif item.holders then
+            tooltip:AddLine("持有人  " .. item.holders, 0.75, 0.85, 1, true)
         elseif item.crafters then
             tooltip:AddLine("制作角色  " .. item.crafters, 0.75, 0.85, 1, true)
         end
@@ -781,6 +802,7 @@ function module.BuildCharacterView(host)
         local usableOnly = itemPage and state.usable
         local upgrades = itemPage and state.upgrades and module.UpgradeFilter(ItemMetadata)
         local recipes = columns == recipeColumns
+        local materials = columns == materialColumns
         local playerClass, playerClassFile
         if (usableOnly or upgrades) and UnitClass then playerClass, playerClassFile = UnitClass("player") end
         for index, row in ipairs(rows) do
@@ -792,6 +814,7 @@ function module.BuildCharacterView(host)
                 end
             end
             if matches and (not recipes or state.profession == "" or row.values[2] == state.profession)
+                and (not materials or state.materialProfession == 0 or row.professions[state.materialProfession])
                 and (not itemPage or ((state.category == "" or row.values[2] == state.category)
                 and (state.model == "" or row.values[3] == state.model) and (state.slot == "" or row.values[4] == state.slot)
                 and (globalItems or state.itemSource == "" or row.source == state.itemSource))) then
@@ -846,6 +869,11 @@ function module.BuildCharacterView(host)
             style.Populate(list, filtered)
         end
         if resetScroll then list:ScrollToBegin(true) end
+        if materials then
+            for _, filter in ipairs(materialFilters) do
+                filter.button:SetSelected(filter.profession == state.materialProfession)
+            end
+        end
         empty:SetShown(#filtered == 0)
         empty:SetText(recipes and #rows == 0 and "请用各角色打开已学习的专业窗口以采集配方" or "没有可显示的记录")
         status:SetText(("%d / %d 条%s"):format(#filtered, #rows, state.note and ("  ·  " .. state.note) or ""))
@@ -866,6 +894,7 @@ function module.BuildCharacterView(host)
         frame:Show()
         local inventory = state.section == "物品"
         local globalItems = isRoot and state.section == "全局物品"
+        local materials = isRoot and state.section == "专业材料"
         local recipes = isRoot and state.section == "所有专业"
         local journal = historyFields[state.section] ~= nil
         local showRoles = inventory or journal
@@ -919,11 +948,12 @@ function module.BuildCharacterView(host)
         useGrid = itemPage and not allItems
         local overview = isRoot and state.section == "总览"
         fixedOrder = overview
-        columns = globalItems and globalItemColumns or itemPage and itemColumns or recipes and recipeColumns
+        columns = globalItems and globalItemColumns or itemPage and itemColumns or materials and materialColumns
+            or recipes and recipeColumns
             or overview and overviewColumns or infoColumns
         view:SetElementExtent(overview and 44 or 24)
         if state.sort > #columns then state.sort, state.descending = 0, false end
-        headersTop = not isRoot and -62 or -32
+        headersTop = materials and -58 or not isRoot and -62 or -32
         scroll:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, columns == itemColumns and -85 or headersTop - 28)
         local journalPage = isRoot and journal
         gridPane:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, shared and -4 or -28)
@@ -940,6 +970,7 @@ function module.BuildCharacterView(host)
             button:SetShown(isRoot and inventory and not shared)
             button:SetSelected(source == state.source)
         end
+        for _, filter in ipairs(materialFilters) do filter.button:SetShown(materials) end
         categoryMenu:SetShown(allItems)
         modelMenu:SetShown(allItems)
         slotMenu:SetShown(allItems)
@@ -956,7 +987,7 @@ function module.BuildCharacterView(host)
         slotMenu:SetDefaultText(state.slot ~= "" and state.slot or "全部部位")
         sourceMenu:SetDefaultText(state.itemSource ~= "" and state.itemSource or "全部来源")
         search:ClearAllPoints()
-        search:SetShown(allItems or recipes)
+        search:SetShown(allItems or recipes or materials)
         search:SetPoint("TOPLEFT", frame, "TOPLEFT", 8, (globalItems or recipes) and -4 or -30)
         search:SetWidth(130)
         local filterTop = globalItems and -5 or -31
@@ -1006,6 +1037,8 @@ function module.BuildCharacterView(host)
             if type(detail) == "function" then detail(rows) else AddDetails(rows, detail) end
         elseif globalItems then
             GlobalItemRows(rows, db, state.itemSource, state.usable, state.upgrades)
+        elseif materials then
+            MaterialRows(rows, db)
         elseif recipes then
             ProfessionRows(rows, db)
         elseif itemPage then

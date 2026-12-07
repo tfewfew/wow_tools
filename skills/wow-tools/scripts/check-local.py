@@ -32,6 +32,9 @@ def main():
     from third_party_catalog import sync_catalogs
     sync_catalogs(repo)
     print('PASS: third-party maintenance tables and runtime version/date catalogs.')
+    from build_profession_materials import check_prr_materials
+    check_prr_materials(repo)
+    print('PASS: offline material catalog matches the bundled PRR revision.')
 
     compiler = LuaRuntime().eval('''function(source, name)
         local chunk, message = loadstring(source, name)

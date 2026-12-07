@@ -6,6 +6,8 @@
 
 修改此仓库前，阅读 `skills/wow-tools/SKILL.md`。
 
+升级、重新收编或维护 PRR 配方数据时，使用 [prr-materials](.agents/skills/prr-materials/SKILL.md)，同批离线生成角色数据的专业材料库。
+
 处理 QuestEcho 语音归一化或部署其工具时，使用 `tools/QuestEchoVoice/SKILL.md`。
 
 开发、生成、归档或安装图标材质效果时，使用 `tools/IconMaker/SKILL.md`。运行已发布的图标安装入口执行本地安装和核验，由安装脚本按客户端加锁。修改源码和同步正式工作区沿用下方工作区锁流程。
