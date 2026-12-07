@@ -86,7 +86,7 @@ foreach ($profile in $profiles) {
         -Target (Join-Path $profile.Target 'ls_toasts') `
         -BackupPath (Join-Path $backup "$($profile.Flavor)\retired-ls_toasts")
     if ($retiredToasts) { Write-Output "Archived $retiredToasts obsolete ls_Toasts files for $($profile.Flavor)." }
-    $retiredFiles = @('Rotation.lua', 'CharacterRecord.lua')
+    $retiredFiles = @('Rotation.lua', 'CharacterRecord.lua', 'Media\ButtonWindowFillMask.tga')
     if ($profile.Flavor -eq 'forerver') {
         $retiredFiles += @(
             'raynna_bestiary\RecipeView.lua'
