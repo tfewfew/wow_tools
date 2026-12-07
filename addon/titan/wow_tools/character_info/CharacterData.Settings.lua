@@ -15,8 +15,9 @@ local globalItemColumns = {{"物品名称", 24}, {"种类", 10}, {"型号", 12},
     {"需求等级", 8}, {"物品等级", 8}, {"数量", 7}, {"来源", 21}}
 local materialColumns = {{"名称", 34}, {"数量", 10}, {"持有人", 56}}
 local recipeColumns = {{"配方名称", 34}, {"专业", 16}, {"制作角色", 50}}
-local overviewColumns = {{"角色", 17}, {"当前经验", 9}, {"双倍经验", 9}, {"金币", 9},
-    {"专业", 16}, {"专业CD", 16}, {"所处位置", 12}, {"炉石绑定位置", 12}}
+local overviewColumns = {{"角色", 17}, {"当前经验", 9}, {"双倍经验", 9}, {"金币", 11},
+    {"专业", 15}, {"专业CD", 15}, {"所处位置", 12}, {"炉石绑定位置", 12}}
+local overviewMoneyColumn = 4
 local columnCount = math.max(#overviewColumns, #globalItemColumns)
 local infoColumns = {{"项目", 28}, {"内容", 46}, {"状态 / 时间", 26}}
 local sourceOptions = {"所有物品", "银行", "背包", "邮箱", "装备", "天赋"}
@@ -28,6 +29,36 @@ end
 
 local function Amount(value)
     return type(value) == "number" and value >= 0 and GetMoneyString(value) or ""
+end
+
+local function CreateOverviewMoney(row, cell)
+    local money = CreateFrame("Frame", nil, row)
+    money:SetPoint("LEFT", cell, "LEFT")
+    money:SetPoint("RIGHT", cell, "RIGHT")
+    money:SetHeight(18)
+
+    local silverIcon = money:CreateTexture(nil, "ARTWORK")
+    silverIcon:SetTexture("Interface/MoneyFrame/UI-SilverIcon")
+    silverIcon:SetSize(14, 14)
+    silverIcon:SetPoint("RIGHT")
+    local silver = style.Font(money, 14, true, true)
+    silver:SetPoint("RIGHT", silverIcon, "LEFT", -2, 0)
+    silver:SetWidth(20)
+    silver:SetJustifyH("RIGHT")
+    silver:SetWordWrap(false)
+
+    local goldIcon = money:CreateTexture(nil, "ARTWORK")
+    goldIcon:SetTexture("Interface/MoneyFrame/UI-GoldIcon")
+    goldIcon:SetSize(14, 14)
+    goldIcon:SetPoint("RIGHT", silver, "LEFT", -3, 0)
+    local gold = style.Font(money, 14, true, true)
+    gold:SetPoint("LEFT")
+    gold:SetPoint("RIGHT", goldIcon, "LEFT", -2, 0)
+    gold:SetJustifyH("RIGHT")
+    gold:SetWordWrap(false)
+
+    money.gold, money.silver = gold, silver
+    return money
 end
 
 local function Duration(seconds)
@@ -355,6 +386,7 @@ local function OverviewRows(rows)
     local online = module.CurrentKey()
     for _, key in ipairs(module.CharacterKeys()) do
         local role = characters[key]
+        local money = type(role.money) == "number" and role.money >= 0 and role.money or nil
         local maximum = role.xpMaximum
         local isOnline = key == online
         local highlight = tonumber(role.level) ~= 1
@@ -380,7 +412,7 @@ local function OverviewRows(rows)
         end
         rows[#rows + 1] = {
             role=role, online=isOnline,
-            values={DisplayName(role), xp, rested, Amount(role.money), skills[1], cooldownText,
+            values={DisplayName(role), xp, rested, money, skills[1], cooldownText,
                 role.location, role.bindLocation},
             displayValues={[3]=ColorText(rested, restedColor), [6]=table.concat(cooldownDisplay, "、")},
             secondValues={[2]=xpPercent, [3]=ColorText(restedPercent, restedColor), [5]=skills[2]},
@@ -708,10 +740,12 @@ function module.BuildCharacterView(host)
         for index, cell in ipairs(row.cells) do
             local column = columns[index]
             local character = index == 1 and columns == overviewColumns and item and item.role
+            local money = index == overviewMoneyColumn and columns == overviewColumns and item
+                and item.values[index] ~= nil
             local split = column ~= nil and columns == overviewColumns and item and item.secondValues
                 and item.secondValues[index] ~= nil
             local second = row.secondCells[index]
-            cell:SetShown(column ~= nil and not character)
+            cell:SetShown(column ~= nil and not character and not money)
             if second then second:SetShown(split == true) end
             if column then
                 local inset = item and item.icon and index == 1 and 23 or 4
@@ -759,6 +793,13 @@ function module.BuildCharacterView(host)
             style.Character(row.overviewCharacter, item.role, item.values[1], false, item.online)
         end
         if row.overviewCharacter then row.overviewCharacter:SetShown(item.role ~= nil) end
+        local money = columns == overviewColumns and item.values[overviewMoneyColumn] or nil
+        if money then
+            row.overviewMoney = row.overviewMoney or CreateOverviewMoney(row, row.cells[overviewMoneyColumn])
+            row.overviewMoney.gold:SetText(("%d"):format(math.floor(money / 10000)))
+            row.overviewMoney.silver:SetText(("%2d"):format(math.floor(money / 100) % 100))
+        end
+        if row.overviewMoney then row.overviewMoney:SetShown(money ~= nil) end
         row.icon:SetTexture(item.icon)
         row.icon:SetShown(item.icon ~= nil)
         for i, cell in ipairs(row.cells) do
