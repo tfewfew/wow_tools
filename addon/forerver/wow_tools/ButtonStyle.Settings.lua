@@ -1,6 +1,11 @@
 -- Forever 16001 material list, RGBA swatches and live button preview.
 local module = WoWTools.buttonStyle
 module.settingsHeight = 600
+local modes = {
+    {key="blue", label="原版蓝色"},
+    {key="original", label="客户端原版"},
+    {key="custom", label="自定义"},
+}
 local popup, pickerSession
 local pickerGeneration=0
 local hookedPickers=setmetatable({}, {__mode="k"})
@@ -26,23 +31,29 @@ function module.RefreshSettings()
     for _,editor in ipairs(module.editors) do
         if editor.parent:IsVisible() then
             if editor.configVersion~=module.configVersion or editor.path~=path or editor.missing~=missing then
-                editor.enabled:SetChecked(value.enabled)
+                for index,mode in ipairs(modes) do
+                    if mode.key==value.mode then editor.modeGroup:SelectAtIndex(index) end
+                end
+                local custom=value.mode=="custom"
+                editor.material:SetEnabled(custom)
                 editor.material:SetText(name..(missing and "（未加载）" or "").."  ▾")
                 editor.sample:SetTexture(path)
                 for _,state in ipairs(module.states) do
+                    editor.swatches[state.key]:SetEnabled(custom)
                     editor.swatches[state.key].color:SetColorTexture(unpack(value.colors[state.key]))
                 end
                 for index,style in ipairs(module.borderStyles) do
+                    editor.borderOptions[style.key]:SetEnabled(custom)
                     if style.key==value.border.style then editor.borderGroup:SelectAtIndex(index) end
                 end
                 editor.borderColor.color:SetColorTexture(unpack(value.border.color))
-                editor.borderColor:SetEnabled(value.border.style=="thin")
+                editor.borderColor:SetEnabled(custom and value.border.style=="thin")
                 module.ApplyPreview(editor.preview)
                 module.ApplyPreview(editor.disabled)
                 module.ApplyPreview(editor.closePreview)
                 editor.configVersion,editor.path,editor.missing=module.configVersion,path,missing
             end
-            local status=module.lastStatus or "勾选启用后立即应用并保存。"
+            local status=module.lastStatus or "样式切换后立即应用并保存。"
             if editor.statusText~=status then
                 editor.status:SetText(status)
                 editor.statusText=status
@@ -196,21 +207,29 @@ local function BuildPopup()
     return frame
 end
 local function BuildEditor(parent)
-    local hint=Label(parent,"游戏菜单及同类按钮，包含地图和窗口的关闭按钮。修改立即应用并保存。",8,-8)
+    local hint=Label(parent,"原版蓝色适用于游戏菜单、确认弹窗等文字按钮。",8,-8)
     hint:SetWidth(398);hint:SetJustifyH("LEFT")
     local editor={swatches={},parent=parent}
     module.editors[#module.editors+1]=editor
-    local enabled=CreateFrame("CheckButton",nil,parent,"UICheckButtonTemplate")
-    module.Exclude(enabled)
-    enabled:SetSize(28,28)
-    enabled:SetPoint("TOPLEFT",8,-44)
-    Label(parent,"启用自定义按钮样式",42,-51)
-    editor.enabled=enabled
-    enabled:SetScript("OnClick",function(self)
-        local value=module.GetConfig()
-        value.enabled=self:GetChecked()==true
-        module.Save(value)
-    end)
+    Label(parent,"样式",8,-51)
+    editor.modeGroup=CreateRadioButtonGroup()
+    editor.modeOptions={}
+    for index,mode in ipairs(modes) do
+        local key=mode.key
+        local tab=CreateFrame("Button",nil,parent,"MinimalTabTemplate")
+        module.Exclude(tab)
+        tab:SetSize(90,30)
+        tab.Text:SetText(mode.label)
+        editor.modeGroup:AddButton(tab)
+        tab:SetScript("OnClick",function()
+            module.CloseColorPicker()
+            if popup then popup:Hide() end
+            local value=module.GetConfig()
+            value.mode=key
+            module.Save(value)
+        end)
+        editor.modeOptions[index]=tab
+    end
     Label(parent,"材质",8,-94)
     editor.material=Button(parent,"",278,26)
     editor.material:SetPoint("TOPLEFT",82,-86)
@@ -288,6 +307,11 @@ local function BuildEditor(parent)
         for _,swatch in pairs(editor.swatches) do swatch:SetWidth(width-100) end
         editor.borderColor:SetWidth(width-100)
         local tabWidth=math.floor((width-100)/3)
+        for index,tab in ipairs(editor.modeOptions) do
+            tab:ClearAllPoints()
+            tab:SetPoint("TOPLEFT",82+(index-1)*tabWidth,-42)
+            tab:SetWidth(tabWidth-6)
+        end
         for index,style in ipairs(module.borderStyles) do
             local tab=editor.borderOptions[style.key]
             tab:ClearAllPoints()

@@ -13,14 +13,14 @@ module.borderStyles = {
 local white = "Interface\\Buttons\\WHITE8X8"
 local mediaPath = "Interface\\AddOns\\wow_tools\\Media\\"
 local defaults = {
-    enabled=false, material="builtin:flat",
+    mode="blue", material="builtin:flat",
     colors={normal={.16,.16,.16,1}, pushed={.08,.08,.08,1},
         highlight={1,1,1,.18}, disabled={.3,.3,.3,.5}},
     border={style="native", color={.65,.65,.65,.8}},
 }
 local function Copy(value)
     local border = value.border or defaults.border
-    local result = {enabled=value.enabled, material=value.material, colors={},
+    local result = {mode=value.mode or defaults.mode, material=value.material, colors={},
         border={style=border.style, color={unpack(border.color)}}}
     for _, state in ipairs(module.states) do result.colors[state.key] = {unpack(value.colors[state.key])} end
     return result
@@ -100,8 +100,10 @@ local function ValidColor(color)
     return true
 end
 local function Valid(value)
-    if type(value) ~= "table" or type(value.enabled) ~= "boolean" or type(value.material) ~= "string"
+    if type(value) ~= "table" or type(value.material) ~= "string"
         or type(value.colors) ~= "table" then return false end
+    local mode = value.mode
+    if mode ~= nil and mode ~= "blue" and mode ~= "original" and mode ~= "custom" then return false end
     if value.material ~= "builtin:flat" and value.material ~= "builtin:blizzard"
         and not value.material:match("^lsm:.+") then return false end
     if #value.material > 256 or value.material:find("[%c]") then return false end
@@ -206,6 +208,142 @@ local function Numbers(object, method, count)
         if not Finite(result[index]) then return nil end
     end
     return result
+end
+-- The blue login artwork is shared by both clients. Keep each button's own
+-- texture regions and native state transitions.
+local blueFiles = {
+    normal = 235506, pushed = 235504, highlight = 235505, disabled = 131169,
+}
+local originalFiles = {
+    [130828]={"normal",.625,.6875}, [130825]={"pushed",.625,.6875},
+    [130826]={"highlight",.625,.6875}, [130824]={"disabled",.625,.6875},
+    [130763]={"normal",1,.71875}, [130761]={"pushed",1,.71875},
+    [130762]={"highlight",1,.71875}, [130760]={"disabled",1,.71875},
+}
+local fileStates = {up="normal", down="pushed", highlight="highlight", disabled="disabled"}
+local blueSlices = {left={0,24/256}, center={24/256,123/256}, right={123/256,148/256}}
+local function BlueArtwork(atlas, file)
+    if type(atlas) == "string" then
+        local name = atlas:lower():gsub("^_", ""):gsub("%-c60$", "")
+        local piece, suffix = name:match("^128%-redbutton%-(%a+)(.*)$")
+        if not piece then piece, suffix = name:match("^128%-goldredbutton%-(%a+)(.*)$") end
+        if piece == "highlight" and suffix == "" then return "highlight", 1, 1 end
+        if piece == "up" and suffix == "" then return "normal", 1, 1 end
+        if piece == "pressed" and suffix == "" then return "pushed", 1, 1 end
+        if piece == "disable" and suffix == "" then return "disabled", 1, 1 end
+        local slice = blueSlices[piece]
+        if slice then
+            if suffix == "" then return "normal", 1, 1, slice end
+            if suffix == "-pressed" then return "pushed", 1, 1, slice end
+            if suffix == "-disabled" then return "disabled", 1, 1, slice end
+        end
+    elseif type(file) == "number" then
+        local info = originalFiles[file]
+        if info then return unpack(info) end
+    elseif type(file) == "string" then
+        local name = file:lower():match("([^/\\]+)$")
+        name = name and name:gsub("%.blp$", "")
+        local panel = name and fileStates[name:match("^ui%-panel%-button%-(%a+)$")]
+        if panel then return panel, .625, .6875 end
+        local dialog = name and fileStates[name:match("^ui%-dialogbox%-button%-(%a+)$")]
+        if dialog then return dialog, 1, .71875 end
+    end
+end
+local function BlueSources(button)
+    local textures = {}
+    for _, key in ipairs({"Left","Middle","Center","Right"}) do
+        if button[key] then textures[button[key]] = true end
+    end
+    for _, state in ipairs(module.states) do
+        local texture = Read(button,state.getter)
+        if texture then textures[texture] = true end
+    end
+    return textures
+end
+local function SuitableForBlue(button)
+    if excluded[button] or Read(button,"IsForbidden") == true
+        or Read(button,"IsObjectType","Button") ~= true then return false end
+    for texture in pairs(BlueSources(button)) do
+        local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
+        local state = BlueArtwork(atlas,file) or BlueArtwork(atlas,Read(texture,"GetTextureFileID"))
+        if state and state ~= "highlight" then return true end
+    end
+    return false
+end
+local function SameCoordinates(first, second)
+    if not first or not second then return false end
+    for index=1,8 do
+        if math.abs(first[index]-second[index]) > .000001 then return false end
+    end
+    return true
+end
+local function AtlasCoordinates(atlas, coords)
+    local info = C_Texture and C_Texture.GetAtlasInfo(atlas)
+    if not info then return coords end
+    local left, right, top, bottom = info.leftTexCoord, info.rightTexCoord, info.topTexCoord, info.bottomTexCoord
+    if not (Finite(left) and Finite(right) and Finite(top) and Finite(bottom))
+        or right <= left or bottom <= top then return coords end
+    for index=1,8,2 do
+        if coords[index] < left-.000001 or coords[index] > right+.000001
+            or coords[index+1] < top-.000001 or coords[index+1] > bottom+.000001 then return coords end
+    end
+    local normalized = {}
+    for index=1,8,2 do
+        normalized[index] = (coords[index]-left)/(right-left)
+        normalized[index+1] = (coords[index+1]-top)/(bottom-top)
+    end
+    return normalized
+end
+local function PaintBlue(record, enabled)
+    if not record.blue and not enabled then return true end
+    local saved = record.blue or {}
+    record.blue = saved
+    local sources = enabled and BlueSources(record.button) or {}
+    for texture, previous in pairs(saved) do
+        local atlas = Read(texture,"GetAtlas")
+        local file = Read(texture,"GetTextureFileID") or Read(texture,"GetTexture")
+        if not sources[texture] or not atlas and file ~= previous.blue then
+            if not atlas and file == previous.blue then
+                if previous.atlas then texture:SetAtlas(previous.atlas) else texture:SetTexture(previous.file) end
+                texture:SetTexCoord(unpack(previous.coords))
+            elseif not atlas and SameCoordinates(Numbers(texture,"GetTexCoord",8),previous.applied) then
+                texture:SetTexCoord(unpack(previous.coords))
+            end
+            if previous.tiled then texture:SetHorizTile(true) end
+            saved[texture] = nil
+        end
+    end
+    for texture in pairs(sources) do
+        local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
+        local fileID = Read(texture,"GetTextureFileID") or file
+        local previous = saved[texture]
+        local isBlue = previous and not atlas and fileID == previous.blue
+        if isBlue then atlas,file,fileID = previous.atlas,previous.file,previous.fileID end
+        local state, width, height, slice = BlueArtwork(atlas,fileID)
+        if not state and fileID ~= file then state,width,height,slice = BlueArtwork(atlas,file) end
+        if state then
+            local coords = Numbers(texture,"GetTexCoord",8)
+            if coords and not (isBlue and SameCoordinates(coords,previous.applied)) then
+                if atlas and not isBlue then coords = AtlasCoordinates(atlas,coords) end
+                -- Preserve the stretched centre and the original end-cap anchoring.
+                local x0, x1 = 0, (state == "highlight" and .625 or 148/256)
+                if slice then x0, x1 = slice[1], slice[2] end
+                local y1 = state == "highlight" and .6875 or .75
+                local mapped = {}
+                for index=1,8,2 do
+                    mapped[index] = x0+(x1-x0)*coords[index]/width
+                    mapped[index+1] = y1*coords[index+1]/height
+                end
+                local tiled = previous and previous.tiled or Read(texture,"GetHorizTile") == true
+                saved[texture] = {atlas=atlas, file=file or fileID, fileID=fileID,
+                    coords=coords, applied=mapped, blue=blueFiles[state], tiled=tiled}
+                if not isBlue and texture:SetTexture(blueFiles[state]) == false then return false end
+                if tiled then texture:SetHorizTile(false) end
+                texture:SetTexCoord(unpack(mapped))
+            end
+        end
+    end
+    return true
 end
 local function Rectangle(object, allowCollapsed)
     local rect = Numbers(object,"GetRect",4)
@@ -359,9 +497,9 @@ local function Geometry(record, native, buttonRect)
     return {left=left, right=right, bottom=bottom, top=top, thickness=thickness,
         pixel=pixel, textures=textures, buttonRect=buttonRect, native=native}
 end
-local function Capture(button)
-    local record = {button=button, alpha={}, appliedAlpha={}, masked={}, textures={},
-        colors={}, active=false, layoutDirty=true}
+local function CreateCustomOverlay(record)
+    local button = record.button
+    record.alpha,record.appliedAlpha,record.masked,record.textures,record.colors = {},{},{},{},{}
     record.symbol = IsClose(button) and "×" or WindowGlyph(button)
     record.fill = CreateFrame("Button",nil,button)
     excluded[record.fill] = true
@@ -397,7 +535,6 @@ local function Capture(button)
         record.glyph:SetTextColor(1,1,1,1)
         record.glyph:Hide()
     end
-    return record
 end
 local function Remember(record, texture, native)
     if not texture or type(texture.SetAlpha) ~= "function" then return end
@@ -411,8 +548,8 @@ local function SameColor(first, second)
     return first and second and first[1] == second[1] and first[2] == second[2]
         and first[3] == second[3] and first[4] == second[4]
 end
-local function SyncState(record, value, preview)
-    if not record.active or not value.enabled and not preview then return true end
+local function SyncState(record, value)
+    if not record.active or value.mode ~= "custom" then return true end
     local button = record.button
     if Read(button,"IsForbidden") == true then return false end
     local level = math.max(0,(Read(button,"GetFrameLevel") or 1)-1)
@@ -444,11 +581,10 @@ local function SyncState(record, value, preview)
     end
     return true
 end
-local function Paint(record, value, preview)
+local function Paint(record, value)
     local button = record.button
     if Read(button,"IsForbidden") == true then return false end
-    if not value.enabled and not preview then
-        if not record.active then return true end
+    if value.mode ~= "custom" and record.active then
         record.fill:Hide()
         record.border:Hide()
         if record.glyph then record.glyph:Hide() end
@@ -462,10 +598,12 @@ local function Paint(record, value, preview)
         record.fillShown,record.borderStyle = false,nil
         record.enabled,record.state,record.highlight,record.level = nil,nil,nil,nil
         record.layoutDirty = true
-        return true
     end
+    if not PaintBlue(record,value.mode == "blue") then return false end
+    if value.mode ~= "custom" then return true end
+    if not record.fill then CreateCustomOverlay(record) end
     local native = value.border.style == "native"
-    local path = preview and module.ResolveMaterial(value.material) or materialPath
+    local path = materialPath
     local buttonRect = Rectangle(button)
     if not buttonRect then return false end
     local previous = record.geometry or {}
@@ -540,7 +678,7 @@ local function Paint(record, value, preview)
             record.appliedAlpha[texture] = alpha
         end
     end
-    if not SyncState(record,value,preview) then return false end
+    if not SyncState(record,value) then return false end
     record.material,record.geometry = path,geometry
     record.layoutDirty,record.refreshNative,record.deferred = false,false,false
     return true
@@ -557,7 +695,7 @@ local function TryPaint(record)
         retryRecords[record] = nil
         return true
     end
-    local ok,result = pcall(Paint,record,current,record.preview)
+    local ok,result = pcall(Paint,record,current)
     if ok and result then
         retryRecords[record] = nil
         record.deferred = false
@@ -567,7 +705,7 @@ local function TryPaint(record)
     return false
 end
 local function QueueRecord(record)
-    if not initialized or not current.enabled and not record.preview and not record.active then return end
+    if not initialized or current.mode == "original" and not record.active and not next(record.blue or {}) then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
     ScheduleFlush()
@@ -589,12 +727,11 @@ ScheduleFlush = function()
     end
     if C_Timer and type(C_Timer.After) == "function" then C_Timer.After(0,Run) else Run() end
 end
-local function Watch(record, preview)
+local function Watch(record)
     local button = record.button
-    record.preview = preview
     local function Update(stateOnly)
         if not initialized then return end
-        local ok,result = pcall(SyncState,record,current,preview)
+        local ok,result = pcall(SyncState,record,current)
         if not ok or not result then
             Retry(record)
         end
@@ -631,7 +768,7 @@ local function Watch(record, preview)
         if type(button.UpdateButton) == "function" then
             pcall(hooksecurefunc,button,"UpdateButton",function() Update(false) end)
         end
-        for _, method in ipairs({"SetButtonState","SetScale"}) do
+        for _, method in ipairs({"SetButtonState","SetScale","SetNormalAtlas","SetPushedAtlas","SetHighlightAtlas","SetDisabledAtlas"}) do
             if type(button[method]) == "function" then pcall(hooksecurefunc,button,method,function() Update(false) end) end
         end
         if type(button.SetFrameLevel) == "function" then
@@ -644,20 +781,21 @@ local function Watch(record, preview)
     end
 end
 local function Track(button)
-    if records[button] or not Suitable(button) then return end
-    local ok, record = pcall(Capture,button)
-    if not ok then return end
+    if records[button] then return end
+    local suitable = current.mode == "blue" and SuitableForBlue or Suitable
+    if not suitable(button) then return end
+    local record = {button=button,layoutDirty=true}
     records[button] = record
-    Watch(record,false)
+    Watch(record)
     return record
 end
 function module.ApplyPreview(button)
     excluded[button] = true
     local record = module.previews[button]
     if not record then
-        record=Capture(button)
+        record={button=button,layoutDirty=true}
         module.previews[button]=record
-        Watch(record,true)
+        Watch(record)
     end
     return TryPaint(record)
 end
@@ -694,7 +832,7 @@ function module.Apply(discover)
     local applied, failed, deferred = 0, 0, 0
     local path,_,missing = module.ResolveMaterial(current.material)
     materialPath = path
-    if current.enabled and discover then DiscoverAll({}) end
+    if current.mode ~= "original" and discover then DiscoverAll({}) end
     for _, record in pairs(records) do
         local result = TryPaint(record)
         if not result then failed=failed+1
@@ -702,10 +840,14 @@ function module.Apply(discover)
         else applied=applied+1 end
     end
     if not next(retryRecords) then events:UnregisterEvent("PLAYER_REGEN_ENABLED") end
-    module.lastStatus = current.enabled and ("已保存，已应用 "..applied.." 个按钮"..(failed>0 and ("，"..failed.." 个待重试") or "。"))
-        or ("自定义按钮样式已关闭"..(failed>0 and ("，"..failed.." 个按钮待恢复。") or "。"))
+    local status = {
+        original="已使用客户端原版样式",
+        blue="已使用原版蓝色按钮",
+        custom="已保存，已应用 "..applied.." 个按钮",
+    }
+    module.lastStatus = status[current.mode]..(failed>0 and ("，"..failed.." 个待重试。") or "。")
     if deferred > 0 then module.lastStatus=module.lastStatus.." "..deferred.." 个隐藏按钮将在显示时更新。" end
-    if missing then module.lastStatus=module.lastStatus.." 材质尚未加载，暂用纯色。" end
+    if missing and current.mode == "custom" then module.lastStatus=module.lastStatus.." 材质尚未加载，暂用纯色。" end
     if module.RefreshSettings then module.RefreshSettings() end
     return applied,failed
 end
@@ -719,13 +861,13 @@ end
 function module.Save(value)
     if not Valid(value) then return false,"按钮材质、颜色或边框无效。" end
     local desired = Copy(value)
-    local same = desired.enabled == current.enabled and desired.material == current.material
+    local same = desired.mode == current.mode and desired.material == current.material
         and desired.border.style == current.border.style and SameColor(desired.border.color,current.border.color)
     for _,state in ipairs(module.states) do
         same = same and SameColor(desired.colors[state.key],current.colors[state.key])
     end
     if same then return true,module.lastStatus end
-    local discover = value.enabled and not current.enabled
+    local discover = desired.mode ~= current.mode
     current = desired
     module.configVersion = module.configVersion+1
     if type(wowDetectorDB) ~= "table" then wowDetectorDB = {} end
@@ -734,13 +876,14 @@ function module.Save(value)
 end
 function module.Reset()
     if module.CloseColorPicker then module.CloseColorPicker() end
+    local discover = current.mode ~= defaults.mode
     current = Copy(defaults)
     module.configVersion = module.configVersion+1
     if type(wowDetectorDB) == "table" then wowDetectorDB.buttonStyle = nil end
-    RequestApply(false)
+    RequestApply(discover)
 end
 local function QueueScan(name, parent)
-    if not initialized or not current.enabled then return end
+    if not initialized or current.mode == "original" then return end
     if scanAll and queued then return end
     local root = type(name) == "string" and _G[name]
     if type(parent) == "string" then parent = _G[parent] end
@@ -768,7 +911,7 @@ local function QueueScan(name, parent)
         local roots, all = scanRoots,scanAll
         scanRoots,scanAll = {},false
         scanCost = 0
-        if not current.enabled then return end
+        if current.mode == "original" then return end
         local found = {}
         if all then DiscoverAll(found)
         else
@@ -821,7 +964,7 @@ events:SetScript("OnEvent",function(_,event,name)
         for record in pairs(work) do TryPaint(record) end
         if next(work) then
             module.lastStatus = next(retryRecords) and "部分按钮仍待重试。"
-                or current.enabled and "待重试按钮已更新。" or "按钮原生外观已恢复。"
+                or current.mode ~= "original" and "待重试按钮已更新。" or "按钮原生外观已恢复。"
             if module.RefreshSettings then module.RefreshSettings() end
         end
         return
