@@ -111,6 +111,39 @@ assert(primary == "186|Mining|200|300" and secondary == "129|急救|150|225;356|
 print("PASS: " .. flavor .. " character skill ID/tuple contracts, unloaded data, unlearned skills and restricted values.")
 
 -- The loading-screen event can show a single-line notice without a global popup slot or timer.
+-- Model a recipe API that returns the same cooldown even for ordinary recipes.
+chunk = assert(loadfile(source .. "CharacterData.Client.lua"))
+setfenv(chunk, env)
+chunk()
+local recipeIDs = {3859, 18560, 11479, 11480}
+local recipeNames = {"碧蓝丝质外衣", "月布", "转化：点铁成金", "转化：秘银点真银"}
+local recipeDurations = {[3859]=60, [18560]=60, [11479]=60, [11480]=1.5}
+local recipeReads = {}
+local function RecipeCooldown(id)
+    recipeReads[id] = true
+    return assert(recipeDurations[id])
+end
+local tradeFrame = {IsShown=function() return true end}
+if flavor == "titan" then
+    env.TradeSkillFrame = tradeFrame
+    env.GetTradeSkillLine = function() return "裁缝" end
+    env.GetNumTradeSkills = function() return #recipeIDs end
+    env.GetTradeSkillInfo = function(index) return recipeNames[index], "optimal" end
+    env.GetTradeSkillRecipeLink = function(index) return "|Henchant:" .. recipeIDs[index] .. "|h" end
+    env.GetTradeSkillCooldown = function(index) return RecipeCooldown(recipeIDs[index]) end
+else
+    env.ProfessionsFrame = tradeFrame
+    env.C_TradeSkillUI = {
+        IsTradeSkillReady=function() return true end,
+        IsTradeSkillLinked=function() return false end,
+        IsTradeSkillGuild=function() return false end,
+        GetBaseProfessionInfo=function() return {professionName="裁缝"} end,
+        GetAllRecipeIDs=function() return recipeIDs end,
+        GetRecipeInfo=function(id) return {learned=true, name="配方 #" .. id} end,
+        GetRecipeCooldown=RecipeCooldown,
+    }
+end
+
 local label = {}
 function label:SetPoint(point) assert(point == "TOP") end
 function label:SetWordWrap(wrap) assert(wrap == false) end
@@ -161,10 +194,6 @@ character.panelStyle = { Backdrop=function(owner, opacity) assert(owner == popup
 character.Preferences = function() return {} end
 character.PlayerIdentity = function() return "Alpha", "West" end
 character.InstallInventoryTooltip = function() end
-character.client = {
-    recipeEvents={},
-    RecipeCooldowns=function(store) store(18560, "月布", 60, "裁缝") end,
-}
 env.C_CreatureInfo = { GetClassInfo=function(id) assert(id == 8); return {classFile="MAGE"} end }
 env.C_ClassColor = { GetClassColor=function(classFile)
     local colors = {WARRIOR="ffc79c6e", MAGE="ff3fc7eb"}
@@ -176,7 +205,11 @@ db.characters = {
         [19566]={name="筛盐", expires=env.time()-1},
         [18560]={name="月布", expires=env.time()-1},
     }},
-    B={name="Beta", classId=8, cooldowns={[1]={name="传承\r\n研习", expires=env.time()}}},
+    B={name="Beta", classId=8, cooldowns={
+        [11479]={name="转化：点铁\r\n成金", expires=env.time()},
+        [3859]={name="碧蓝丝质外衣", expires=env.time()},
+        [1229504]={name="阵营旗帜", expires=env.time()},
+    }},
 }
 if flavor == "forerver" then
     db.characters.C = {name="Gamma", cooldowns={[1225469]={name="潜心研究", expires=env.time()-1}}}
@@ -189,8 +222,15 @@ frame.OnEvent(frame, "ADDON_LOADED", "wow_tools")
 assert(registeredEvents.LOADING_SCREEN_DISABLED)
 frame.OnEvent(frame, "LOADING_SCREEN_DISABLED")
 assert(not registeredEvents.LOADING_SCREEN_DISABLED and env.UISpecialFrames[1] == name)
+assert(not recipeReads[3859] and recipeReads[18560] and recipeReads[11479] and recipeReads[11480],
+    "Only recipes with a verified cooldown should reach the native cooldown API")
+local cooldowns = db.characters["Alpha@West"].cooldowns
+assert(cooldowns[18560].expires == env.time()+60 and cooldowns[11479].expires == env.time()+60)
+assert(not cooldowns[3859] and not cooldowns[11480], "Ordinary recipes and a transient GCD must stay out of the record")
+assert(not db.characters.B.cooldowns[3859] and not db.characters.B.cooldowns[1229504],
+    "Previously unverified cooldowns on offline characters must be removed before displaying notices")
 assert(not scheduled and #messages == 1 and messages[1] == "|cffc79c6eAlpha|r 的 奥金锭 CD 已经抵达")
-for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff3fc7ebBeta|r 的 传承 研习 CD 已经抵达"}) do
+for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff3fc7ebBeta|r 的 转化：点铁 成金 CD 已经抵达"}) do
     button:OnClick()
     local callback = assert(scheduled)
     scheduled = nil
@@ -199,7 +239,7 @@ for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff
 end
 popup:Hide()
 assert(#messages == 3 and not scheduled)
-print("PASS: " .. flavor .. " cooldown popup frame, one-line text and class-color interfaces.")
+print("PASS: " .. flavor .. " recipe cooldown interfaces, legacy record filtering and class-colored popup text.")
 
 if flavor == "forerver" then
     local handlers = assert(FindUpvalue(frame.OnEvent, "handlers"))

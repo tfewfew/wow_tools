@@ -383,6 +383,16 @@ local function SaveCooldown(record, id, name, remaining, profession)
     end
 end
 
+local function RemoveUntrackedCooldowns()
+    for _, role in pairs(Database().characters) do
+        for id in pairs(role.cooldowns or {}) do
+            if id ~= dedicatedStudySpellID and not trackedCooldowns[id] and not module.client.recipeCooldownIDs[id] then
+                role.cooldowns[id] = nil
+            end
+        end
+    end
+end
+
 function module.CanDisplayCooldown(id, cooldown)
     return id ~= dedicatedStudySpellID or cooldown.learned == true
 end
@@ -585,13 +595,13 @@ function collect.cooldowns(record)
         local remaining = SpellCooldownRemaining(id)
         if remaining and remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
     end
-    module.client.RecipeCooldowns(function(id, name, remaining, profession)
-        if id == dedicatedStudySpellID then return end
+    module.client.RecipeCooldowns(trackedCooldowns, function(id, name, remaining, profession)
         local entry = trackedCooldowns[id]
-        if entry then
-            SaveCooldown(record, id, entry.name, remaining or 0, entry.profession)
-        elseif (Number(remaining) or 0) > 0 then
-            SaveCooldown(record, id, name, remaining, profession)
+        local duration = Number(remaining)
+        if duration and duration > 2 then
+            SaveCooldown(record, id, entry and entry.name or name, duration, entry and entry.profession or profession)
+        elseif entry and Plain(remaining) and (remaining == nil or duration == 0) then
+            SaveCooldown(record, id, entry.name, 0, entry.profession)
         end
     end)
 end
@@ -941,6 +951,7 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
         if addon ~= "wow_tools" then return end
         self:UnregisterEvent("ADDON_LOADED")
         self:RegisterEvent("LOADING_SCREEN_DISABLED")
+        RemoveUntrackedCooldowns()
         local preferences = module.Preferences()
         local oldSwitches = type(wowDetectorDB) == "table" and wowDetectorDB.thirdPartyAddons
         if preferences.recordingPaused == nil and type(oldSwitches) == "table" and oldSwitches.character_info == false then

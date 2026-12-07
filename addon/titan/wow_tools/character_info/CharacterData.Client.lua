@@ -3,6 +3,24 @@ local client = {recipeEvents={"TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE"},
     bankEvents={"PLAYERBANKBAGSLOTS_CHANGED"}}
 WoWTools.modules.character_info.client = client
 
+-- Wrath 3.80.2.71312 SkillLineAbility, SpellEffect and SpellCooldowns.
+-- Use recovery or category recovery, excluding the global cooldown and item-use spells.
+client.recipeCooldownIDs = {
+    [11479]=true, [11480]=true, -- Metal transmutes
+    [17559]=true, [17560]=true, [17561]=true, [17562]=true, -- Classic essence transmutes
+    [17563]=true, [17564]=true, [17565]=true, [17566]=true,
+    [28566]=true, [28567]=true, [28568]=true, [28569]=true, -- Primal transmutes
+    [28580]=true, [28581]=true, [28582]=true, [28583]=true, [28584]=true, [28585]=true,
+    [53771]=true, [53773]=true, [53774]=true, [53775]=true, -- Eternal transmutes
+    [53776]=true, [53777]=true, [53779]=true, [53780]=true, [53781]=true,
+    [53782]=true, [53783]=true, [53784]=true, [54020]=true,
+    [66658]=true, [66659]=true, [66660]=true, [66662]=true, [66663]=true, [66664]=true, -- Epic gems
+    [28027]=true, [28028]=true, -- Prismatic and Void Spheres
+    [47280]=true, [62242]=true, -- Brilliant Glass and Icy Prism
+    [56005]=true, -- Glacial Bag
+    [60893]=true, [61177]=true, [61288]=true, -- Alchemy and Inscription research
+}
+
 -- Wrath includes the Rogue axe and Druid polearm proficiencies.
 client.rogueOneHandedAxes = true
 client.druidPolearms = true
@@ -42,7 +60,7 @@ function client.IsCraftingOpen()
     return TradeSkillFrame and TradeSkillFrame:IsShown()
 end
 
-function client.RecipeCooldowns(store)
+function client.RecipeCooldowns(tracked, store)
     if not client.IsCraftingOpen() then return end
     if IsTradeSkillLinked and IsTradeSkillLinked() then return end
     local profession = GetTradeSkillLine and GetTradeSkillLine()
@@ -51,7 +69,9 @@ function client.RecipeCooldowns(store)
         if kind ~= "header" and kind ~= "subheader" then
             local link = GetTradeSkillRecipeLink(index)
             local id = link and tonumber(link:match("enchant:(%d+)"))
-            if id then store(id, name, GetTradeSkillCooldown(index), profession) end
+            if id and (tracked[id] or client.recipeCooldownIDs[id]) then
+                store(id, name, GetTradeSkillCooldown(index), profession)
+            end
         end
     end
 end

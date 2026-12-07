@@ -3,6 +3,17 @@ local client = {recipeEvents={"TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE"},
     bankEvents={"BANK_TABS_CHANGED"}}
 WoWTools.modules.character_info.client = client
 
+-- Forever 1.60.1.71309 SkillLineAbility, SpellEffect and SpellCooldowns.
+-- Use recovery or category recovery, excluding the global cooldown and item-use spells.
+client.recipeCooldownIDs = {
+    [11479]=true, [11480]=true, -- Metal transmutes
+    [17559]=true, [17560]=true, [17561]=true, [17562]=true, -- Essence transmutes
+    [17563]=true, [17564]=true, [17565]=true, [17566]=true,
+    [22430]=true, -- Refined Scale of Onyxia
+    [25146]=true, -- Transmute: Elemental Fire
+    [1317279]=true, -- Transmute: Legionite
+}
+
 function client.CarriedBags()
     local bags = {}
     for id = 0, NUM_BAG_SLOTS or 4 do bags[#bags + 1] = id end
@@ -43,7 +54,7 @@ function client.IsCraftingOpen()
     return ProfessionsFrame and ProfessionsFrame:IsShown()
 end
 
-function client.RecipeCooldowns(store)
+function client.RecipeCooldowns(tracked, store)
     local api = C_TradeSkillUI
     if not client.IsCraftingOpen() or not api.IsTradeSkillReady() or api.IsTradeSkillLinked()
         or api.IsTradeSkillGuild() then return end
@@ -51,10 +62,12 @@ function client.RecipeCooldowns(store)
     local getRecipes = api.GetAllRecipeIDs or api.GetFilteredRecipeIDs
     if not getRecipes then return end
     for _, id in ipairs(getRecipes() or {}) do
-        local info = api.GetRecipeInfo(id)
+        local info = (tracked[id] or client.recipeCooldownIDs[id]) and api.GetRecipeInfo(id)
         if info and info.learned then
             local remaining, _, charges = api.GetRecipeCooldown(id)
-            if type(charges) == "number" and charges > 0 then remaining = 0 end
+            if not (issecretvalue and issecretvalue(charges)) and type(charges) == "number" and charges > 0 then
+                remaining = 0
+            end
             store(id, info.name, remaining, profession and profession.professionName)
         end
     end
