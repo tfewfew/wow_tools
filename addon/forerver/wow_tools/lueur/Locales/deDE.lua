@@ -358,21 +358,17 @@ L.SOUND_TOAST = "Hinweis"
 L.SOUND_COIN = "Münzen"
 L.SOUND_PAGE = "Seite"
 L.MSG_SOUNDS = "Klänge: %s. Aktiv: %s."
-L.NPC_PAUSE = "Lueur bei freundlichen NPCs pausieren"
-L.NPC_PAUSE_TIP = "Wenn das Spiel einen freundlichen Charakter für die Interaktion auswählt, gibt Lueur dir deine eigene Einstellung der Interaktionstaste zurück, bis du dich entfernst: Ein Zauber ohne Ziel trifft dann dich und nicht ihn."
 L.OTHER_READABLES = "Andere Objekte: nur Lesbares"
 L.OTHER_READABLES_TIP = "In der Kategorie Andere Objekte leuchten nur Bücher, Notizen und Schilder."
 L.NODE_SWITCH_REST = "Außer in Städten und Gasthäusern"
 L.NODE_SWITCH_REST_TIP = "In einem Erholungsgebiet wechselt die Suche nicht. Sie wechselt nie auf einem Flug mit dem Flugmeister, stehend auf einem Schiff, im Kampf, vor einem feindlichen Ziel oder während der globalen Abklingzeit."
-L.DEBUG_NPC_PAUSE = "%s: freundlicher Charakter, deine Interaktionstaste wird dir kurz zurückgegeben"
 L.DEBUG_NOT_READABLE = "%s → sonstiges, nicht lesbares Objekt: kein Effekt"
-L.MSG_CVAR_GIVEN = "%s wird ständig von %s geändert: Lueur setzt sie nicht mehr zurück. Schalte diese Option des anderen Addons ab, dann /lueur on."
+L.MSG_CVAR_GIVEN = "%s wird auch von %s verwaltet: Lueur überlässt sie diesem Addon, um einen Konflikt zu vermeiden. /lueur on holt sie zurück."
 L.MSG_INTERACT_OFF = "Die Interaktionstaste wurde in den Spieloptionen ausgeschaltet: Lueur schaltet sich ebenfalls aus, es braucht sie. /lueur on schaltet beides wieder ein."
 L.WRITER_UNKNOWN = "das Spiel oder ein unbekanntes Addon"
 L.STATUS_WRITER = "%s zuletzt geändert von %s, vor %d s"
 L.STATUS_GIVEN = "%s überlassen an %s"
 L.STATUS_GAMEPAD = "Controller-Oberfläche: %s (das Spiel stellt dann Interaktionstaste, Reichweite und Richtung selbst ein)"
-L.STATUS_NPC = "NPCs in Ruhe lassen: %s, gerade aktiv: %s"
 L.BINDING_TOGGLE = "Lueur ein- oder ausschalten"
 L.BINDING_SWITCH = "Wechsel der Suchen ein- oder ausschalten"
 L.BINDING_IGNORE = "Beleuchtetes Objekt ignorieren"
@@ -402,7 +398,6 @@ L.HELP = {
 	"/lueur profil [<Name>] — listet die Profile auf oder gibt diesem Charakter das mit diesem Namen",
 	"/lueur wechseln [<{nodeSwitchYards}>] — mit beiden Sammelberufen: wechselt beim Laufen zwischen Kräutersuche und Mineraliensuche; eine Zahl stellt die Strecke zwischen zwei Wechseln ein, in Metern (Standard {nodeSwitchYards=})",
 	"/lueur klang [kategorie] <name> | keine — Klang, wenn ein neues Objekt aufleuchtet; ohne Namen werden sie aufgelistet",
-	"/lueur npc — ob Lueur dir in der Nähe freundlicher NPCs kurz deine eigene Interaktionstaste zurückgibt, damit ein Zauber ohne Ziel dich trifft",
 	"/lueur bücher — ob von den sonstigen Objekten nur die lesbaren aufleuchten (Bücher, Schilder)",
 	"/lueur wechseln rast — ob die Suchen in Städten und Gasthäusern warten",
 	"/lueur ignorieren — ignoriert das Objekt, vor dem du stehst, und alle gleichnamigen (zweimal bei einem ignorierten Objekt: hebt das auf); ignorieren liste, ignorieren leeren, ignorieren <Name>",

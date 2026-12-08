@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("fr", [==[
 {
+    "waylaid_writs": {
+        "status": "Statut",
+        "active": "Accepté",
+        "active_summary": "Acceptés : %d   ·   Réputation de base à la remise : +%d",
+        "tab": "Writs",
+        "writ": "Commande",
+        "writ_price": "Prix de la commande",
+        "required_item": "Objet demandé",
+        "item_price": "Prix unitaire",
+        "reputation": "Rép.",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "Réputation par pièce d’or dépensée. Le coût estimé additionne le prix de la commande et le prix unitaire à l’hôtel des ventes multiplié par la quantité demandée."
+    },
+    "waylaid": {
+        "azeroth_commerce": "Administration commerciale d’Azeroth",
+        "durotar_supply": "Transports logistiques de Durotar",
+        "favor_name": "Faveur du marchand",
+        "reputation": "Réputation",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "Métier",
+        "price": "Prix",
+        "merchant": "Marchand",
+        "unknown_profession": "Inconnu",
+        "free": "Gratuit",
+        "empty": "Aucune recette pour le moment. Ouvrez un marchand Waylaid et saisissez /prr wrs.",
+        "scan_help": "Analyse les recettes et les prix du marchand ouvert.",
+        "open_merchant": "Ouvrez un marchand Waylaid avant de lancer l’analyse.",
+        "loading": "Les données du marchand sont en cours de chargement. Réessayez /prr wrs dans un instant.",
+        "no_recipes": "Ce marchand ne propose aucune recette.",
+        "scanned": "%d offres de recettes de %s enregistrées."
+    },
+    "waylaid_crates": {
+        "shopping": "Achats",
+        "shopping_create": "Crée ou actualise une liste Auctionator avec les caisses et le lot le moins cher.",
+        "crate": "Caisse",
+        "crate_price": "Prix caisse",
+        "bundle": "Lot le moins cher",
+        "bundle_price": "Prix du lot",
+        "total": "Total",
+        "favor": "Faveur",
+        "per_favor": "Coût / faveur",
+        "favor_hint": "Récompense de base en Merchant’s Favor",
+        "per_favor_hint": "Prix de la caisse plus celui du lot au prix connu le plus bas, divisé par la récompense en Merchant’s Favor.",
+        "bundle_options": "Lots acceptés",
+        "hint": "Estimation selon les prix unitaires connus. Survolez une ligne pour comparer les lots."
+    },
     "tooltip": {
         "recipe_reagents": "Composants :",
         "crafted_by": "Fabriqué par :",

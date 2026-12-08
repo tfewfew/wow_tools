@@ -11,9 +11,9 @@ local L = {
 
 	SHOW_ON = "3D portraits on",
 	UNITS = "Player, target, focus and pet",
-	UNITS_HELP = "Your own frame, your target, focus, pet and the target of your target, the portraits in the Character, Inspect, Dressing Room and PvP windows and yours in the Trade window.",
+	UNITS_HELP = "Your own frame, your target, focus, pet and the target of your target, the portraits in the Character, Inspect and Dressing Room windows, the ready check and yours in the Trade window.",
 	PARTY = "Party frames",
-	PARTY_HELP = "The portraits of your party members, also in the ready check.",
+	PARTY_HELP = "The portraits of your party members.",
 	NPC = "NPC windows",
 	NPC_HELP = "Quest givers, gossip, merchants, trainers, the bank, auction house, stable, tabard and guild windows, and your trade partner.",
 	BACKGROUND = "Dark background",
@@ -22,7 +22,7 @@ local L = {
 	CLASS_COLOR_HELP = "The background takes a dark shade of the player's class colour, or for an NPC the colour of its name: red hostile, yellow neutral, green friendly.",
 
 	SIZE = "Portrait size",
-	SIZE_HELP = "How much of the round frame the model fills. Bigger shows more of the face, smaller leaves a wider soft edge.",
+	SIZE_HELP = "How big the face is inside the round frame of a unit. Portraits in windows keep one size.",
 	SIZE_PCT = "%d%%",
 
 	RESET = "Reset settings",

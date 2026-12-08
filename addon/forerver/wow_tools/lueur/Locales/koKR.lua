@@ -351,21 +351,17 @@ L.SOUND_TOAST = "알림"
 L.SOUND_COIN = "동전"
 L.SOUND_PAGE = "책장"
 L.MSG_SOUNDS = "소리: %s. 현재: %s."
-L.NPC_PAUSE = "우호적인 NPC 근처에서 Lueur 일시 정지"
-L.NPC_PAUSE_TIP = "게임이 상호작용 대상으로 우호적인 캐릭터를 고르면, 멀어질 때까지 Lueur가 상호작용 키 설정을 원래대로 돌려줍니다. 대상 없이 시전한 주문이 그 캐릭터가 아니라 당신에게 걸립니다."
 L.OTHER_READABLES = "기타 사물: 읽을 수 있는 것만"
 L.OTHER_READABLES_TIP = "기타 사물 중 책, 쪽지, 표지판만 빛납니다."
 L.NODE_SWITCH_REST = "도시와 여관에서는 제외"
 L.NODE_SWITCH_REST_TIP = "휴식 지역에서는 찾기를 번갈아 켜지 않습니다. 비행 중, 배 위에 서 있을 때, 전투 중, 적대적인 대상 앞, 전역 재사용 대기시간 동안에도 번갈아 켜지 않습니다."
-L.DEBUG_NPC_PAUSE = "%s: 우호적인 캐릭터, 상호작용 키를 잠시 돌려줍니다"
 L.DEBUG_NOT_READABLE = "%s → 읽을 수 없는 기타 물체: 효과 없음"
-L.MSG_CVAR_GIVEN = "%s 값을 %s이(가) 계속 바꿉니다. Lueur가 더 이상 되돌리지 않습니다. 그 애드온의 해당 옵션을 끈 뒤 /lueur on."
+L.MSG_CVAR_GIVEN = "%s 값은 %s 애드온도 관리합니다. 충돌을 피하려고 Lueur가 그 애드온에 맡깁니다. /lueur on으로 되찾습니다."
 L.MSG_INTERACT_OFF = "게임 설정에서 상호작용 키가 꺼졌습니다. Lueur도 꺼집니다(이 키가 필요합니다). /lueur on으로 둘 다 다시 켭니다."
 L.WRITER_UNKNOWN = "게임 또는 알 수 없는 애드온"
 L.STATUS_WRITER = "%s 마지막 변경: %s, %d초 전"
 L.STATUS_GIVEN = "%s: %s에 맡김"
 L.STATUS_GAMEPAD = "게임패드 인터페이스: %s (이때 게임이 상호작용 키, 거리, 방향을 직접 정합니다)"
-L.STATUS_NPC = "NPC 건드리지 않기: %s, 진행 중: %s"
 L.BINDING_TOGGLE = "Lueur 켜기/끄기"
 L.BINDING_SWITCH = "찾기 번갈아 켜기 시작/중지"
 L.BINDING_IGNORE = "빛나는 사물 무시"
@@ -395,7 +391,6 @@ L.HELP = {
 	"/lueur profile [<이름>] — 프로필 목록을 표시하거나, 그 이름의 프로필을 이 캐릭터에 적용합니다",
 	"/lueur switch [<{nodeSwitchYards}>] — 채집 전문 기술이 둘일 때: 이동하는 동안 약초 찾기와 광물 찾기를 번갈아 켭니다; 숫자는 전환 간격을 미터 단위로 설정 (기본값 {nodeSwitchYards=})",
 	"/lueur sound [분류] <이름> | none — 새 물체가 빛날 때의 소리; 이름 없이 목록 표시",
-	"/lueur npc — 우호적인 NPC 근처에서 Lueur가 상호작용 키를 잠시 돌려줄지 여부 (대상 없는 주문이 당신에게 걸리도록)",
 	"/lueur books — 기타 물체 중 읽을 수 있는 것만 빛날지 여부 (책, 표지판)",
 	"/lueur switch rest — 도시와 여관에서 찾기 전환을 멈출지 여부",
 	"/lueur ignore — 마주 보고 있는 사물과 같은 이름의 사물을 무시합니다 (무시 중인 사물에서 두 번: 무시 해제); ignore list, ignore clear, ignore <이름>",

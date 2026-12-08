@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "plugin": "OpenMap",
+  "id": "texture-fade-steps",
+  "version": "v0.8.17",
+  "patch": "fix.patch",
+  "patchSha256": "1c84b4c097f6ffe0f87387901b9abc8c5dcc8708bebbfdd9301733afbee7045d",
+  "files": [
+    {
+      "path": "OpenMap/Map/Stitch.lua",
+      "originalSha256": "c0b58d782a799da1f8f041f26d55b30e5cadcc0933303242fbfe0cdf55fe6075",
+      "patchedSha256": "2a9e96cac073c78e69767b6d02af738807bf6225ef0b6169573c7910958482f4"
+    }
+  ],
+  "loadOrder": [
+    "Map/Stitch.lua",
+    "Map/WorldMap.lua"
+  ]
+}

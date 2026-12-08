@@ -24,7 +24,7 @@ L.COMMANDS = {
 	objectifs = "objectives", ["état"] = "status", aide = "help", touche = "key", aucune = "none", langue = "language",
 	alterner = "switch", profil = "profile", ["échanger"] = "swap",
 	seule = "glowonly",
-	son = "sound", pnj = "npc", livres = "books", repos = "rest",
+	son = "sound", livres = "books", repos = "rest",
 }
 
 ---------------------------------------------------------------------------
@@ -358,21 +358,17 @@ L.SOUND_TOAST = "Notification"
 L.SOUND_COIN = "Pièces"
 L.SOUND_PAGE = "Page"
 L.MSG_SOUNDS = "Sons : %s. En place : %s."
-L.NPC_PAUSE = "Mettre Lueur en pause près des PNJ amis"
-L.NPC_PAUSE_TIP = "Quand le jeu désigne un personnage ami pour l'interaction, Lueur se met en pause et te rend ton propre réglage de la touche d'interaction le temps que tu t'éloignes : un sort lancé sans cible part sur toi et non sur lui."
 L.OTHER_READABLES = "Autres objets : seulement ce qui se lit"
 L.OTHER_READABLES_TIP = "Dans la catégorie Autres objets, seuls s'allument les livres, les notes et les écriteaux."
 L.NODE_SWITCH_REST = "Sauf en ville et à l'auberge"
 L.NODE_SWITCH_REST_TIP = "Les pistages n'alternent pas dans une zone de repos. Ils n'alternent jamais en vol avec un maître de vol, debout sur un bateau, en combat, face à une cible hostile ni pendant le temps de recharge global."
-L.DEBUG_NPC_PAUSE = "%s : personnage ami, ta touche d'interaction t'est rendue un instant"
 L.DEBUG_NOT_READABLE = "%s → autre objet qui ne se lit pas : pas d'effet"
-L.MSG_CVAR_GIVEN = "%s est sans cesse changée par %s : Lueur cesse de la remettre. Coupe cette option de l'autre addon, puis /lueur on."
+L.MSG_CVAR_GIVEN = "%s est aussi gérée par %s : Lueur la lui laisse pour éviter un conflit. /lueur on pour la reprendre."
 L.MSG_INTERACT_OFF = "La touche d'interaction a été désactivée dans les options du jeu : Lueur s'éteint aussi, il en a besoin. /lueur on rallume les deux."
 L.WRITER_UNKNOWN = "le jeu ou un addon inconnu"
 L.STATUS_WRITER = "%s changée en dernier par %s, il y a %d s"
 L.STATUS_GIVEN = "%s laissée à %s"
 L.STATUS_GAMEPAD = "Interface manette : %s (le jeu règle alors lui-même la touche d'interaction, la portée et la direction)"
-L.STATUS_NPC = "Laisser les PNJ tranquilles : %s, en cours : %s"
 L.BINDING_TOGGLE = "Allumer ou éteindre Lueur"
 L.BINDING_SWITCH = "Lancer ou arrêter l'alternance des pistages"
 L.BINDING_IGNORE = "Ignorer l'objet éclairé"
@@ -402,7 +398,6 @@ L.HELP = {
 	"/lueur profil [<nom>] — liste les profils, ou donne à ce personnage celui qui porte ce nom",
 	"/lueur alterner [<{nodeSwitchYards}>] — avec les deux métiers de récolte : alterne le pistage des plantes et celui des minerais au fil de tes déplacements ; un nombre règle la distance entre deux bascules, en mètres (défaut {nodeSwitchYards=})",
 	"/lueur son [catégorie] <nom> | aucune — son joué quand un nouvel objet s'allume ; sans nom, les liste",
-	"/lueur pnj — si Lueur te rend un instant ta propre touche d'interaction près des PNJ amis, pour qu'un sort lancé sans cible parte sur toi",
 	"/lueur livres — si, parmi les autres objets, seuls ceux qui se lisent s'allument (livres, écriteaux)",
 	"/lueur alterner repos — si les pistages attendent en ville et à l'auberge",
 	"/lueur ignorer — ignore l'objet qui se trouve devant toi et ceux du même nom (deux fois sur un objet ignoré : cesse de l'ignorer) ; ignorer liste, ignorer vider, ignorer <nom>",

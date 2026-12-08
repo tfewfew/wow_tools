@@ -348,21 +348,17 @@ L.SOUND_TOAST = "通知"
 L.SOUND_COIN = "硬币"
 L.SOUND_PAGE = "翻页"
 L.MSG_SOUNDS = "声音：%s。当前：%s。"
-L.NPC_PAUSE = "在友方 NPC 附近暂停 Lueur"
-L.NPC_PAUSE_TIP = "当游戏选中友方角色作为互动目标时，Lueur 会暂时还原你自己的互动键设置，直到你走开：无目标施放的法术会落在你身上，而不是他身上。"
 L.OTHER_READABLES = "其他物体：仅可阅读的"
 L.OTHER_READABLES_TIP = "在“其他物体”类别中，只有书本、便条和告示牌会发光。"
 L.NODE_SWITCH_REST = "城市和旅店除外"
 L.NODE_SWITCH_REST_TIP = "在休息区域不交替追踪。乘坐飞行点、站在船上、战斗中、面对敌对目标或公共冷却期间也从不交替。"
-L.DEBUG_NPC_PAUSE = "%s：友方角色，暂时还原你的互动键"
 L.DEBUG_NOT_READABLE = "%s → 不可阅读的其他物体：无效果"
-L.MSG_CVAR_GIVEN = "%s 不断被 %s 改动：Lueur 不再恢复它。请关闭该插件的相应选项，然后 /lueur on。"
+L.MSG_CVAR_GIVEN = "%s 也由 %s 管理：为避免冲突，Lueur 将其交给该插件。/lueur on 可取回。"
 L.MSG_INTERACT_OFF = "互动键已在游戏选项中关闭：Lueur 也随之关闭，它需要这个键。/lueur on 可同时重新开启两者。"
 L.WRITER_UNKNOWN = "游戏或未知插件"
 L.STATUS_WRITER = "%s 最后由 %s 改动，%d 秒前"
 L.STATUS_GIVEN = "%s 已让给 %s"
 L.STATUS_GAMEPAD = "手柄界面：%s（此时游戏会自行设定互动键、距离和方向）"
-L.STATUS_NPC = "不干扰 NPC：%s，进行中：%s"
 L.BINDING_TOGGLE = "开启或关闭 Lueur"
 L.BINDING_SWITCH = "开启或关闭追踪交替"
 L.BINDING_IGNORE = "忽略发光的物体"
@@ -392,7 +388,6 @@ L.HELP = {
 	"/lueur profile [<名称>] — 列出配置文件，或让此角色使用该名称的配置文件",
 	"/lueur switch [<{nodeSwitchYards}>] — 同时拥有两个采集专业时：随着你的移动交替切换寻找草药和寻找矿物；数字用来设置切换间隔，单位为码（默认 {nodeSwitchYards=}）",
 	"/lueur sound [类别] <名称> | none — 新物体发光时的声音；不带名称则列出",
-	"/lueur npc — 在友方 NPC 附近是否暂时还原你的互动键，让无目标法术落在你身上",
 	"/lueur books — 其他物体中是否只让可阅读的发光（书本、告示牌）",
 	"/lueur switch rest — 在城市和旅店中是否暂停交替追踪",
 	"/lueur ignore — 忽略你面对的物体及同名物体（对已忽略的物体执行两次：取消忽略）；ignore list, ignore clear, ignore <名称>",

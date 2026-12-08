@@ -54,6 +54,17 @@
               }
             ],
             "checkedAt": "2026-12-04T13:29:30+00:00"
+          },
+          {
+            "version": "11.417",
+            "reason": "RollFrame.lua 仍逐项短路保护 EncounterLootDropRollState 枚举并提供默认值。UpdateRollBut 继续让无限服使用新版拾取事件，时光服沿用 C_LootHistory.GetItem 和 GetPlayerInfo。已与 11.417 官方包逐字节核对。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "7dc021827940f0dc78d251665980dbd7a79feb5e29b6e5b8e66bd9abc302f6d8"
+              }
+            ],
+            "checkedAt": "2026-12-08T13:38:10+00:00"
           }
         ]
       },

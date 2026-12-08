@@ -24,6 +24,9 @@
     <Script file="database\gathering.lua"/>
     <Script file="database\gathering_wowhead.lua"/>
     <Script file="database\trainers.lua"/>
+    <Script file="database\waylaid_crates.lua"/>
+    <Script file="database\waylaid_recipes.lua"/>
+    <Script file="database\waylaid_writs.lua"/>
     <Script file="database\recipe_details.lua"/>
     <Script file="utilities\recipe_sources.lua"/>
     <Script file="dataflows\item_names.lua"/>
@@ -31,12 +34,16 @@
     <Script file="dataflows\search_history.lua"/>
     <Script file="dataflows\favorites.lua"/>
     <Script file="dataflows\auction_prices.lua"/>
+    <Script file="dataflows\waylaid_crates.lua"/>
+    <Script file="dataflows\waylaid_recipes.lua"/>
+    <Script file="dataflows\waylaid_writs.lua"/>
     <Script file="dataflows\disenchant.lua"/>
     <Script file="dataflows\gathering.lua"/>
     <Script file="dataflows\craft_planner.lua"/>
     <Script file="dataflows\trainers.lua"/>
     <Script file="dataflows\skill_planner.lua"/>
     <Script file="services\recipe_scan_service.lua"/>
+    <Script file="services\waylaid_recipe_scan.lua"/>
     <Script file="services\item_name_warmup.lua"/>
     <Script file="services\recipe_fix_service.lua"/>
     <Script file="services\auction_scan_service.lua"/>
@@ -95,6 +102,10 @@
     <Script file="components\leveling_tab.lua"/>
     <Script file="components\enchant_target_window.lua"/>
     <Script file="components\trainers_tab.lua"/>
+    <Script file="components\waylaid_crates_tab.lua"/>
+    <Script file="components\waylaid_recipes_tab.lua"/>
+    <Script file="components\waylaid_writs_tab.lua"/>
+    <Script file="components\waylaid_tab.lua"/>
     <Script file="components\planner_window.lua"/>
     <Script file="components\item_window.lua"/>
     <Script file="components\link_dialog.lua"/>
@@ -102,6 +113,7 @@
     <Script file="core.lua"/>
     <Script file="commands\window.lua"/>
     <Script file="commands\scan.lua"/>
+    <Script file="commands\waylaid.lua"/>
     <Script file="commands\settings.lua"/>
     <Script file="commands\dev.lua"/>
     <Script file="events\addon_loaded.lua"/>

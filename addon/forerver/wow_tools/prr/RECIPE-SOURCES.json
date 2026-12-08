@@ -2,8 +2,8 @@
   "updatedAt": "2026-12-06",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
-    "adoptedVersion": "1.9.0",
-    "adoptedPackageSHA256": "9e63aea517b2308f8c22d0901e83e78af1617e7e413b8bd4532aa49f1bed9600",
+    "adoptedVersion": "1.10.0",
+    "adoptedPackageSHA256": "7bb01e5431a1f8ace8b07b83625908590ddd18c2424b9c507f394efe1a83b475",
     "addedSpellIDs": [
       424641,
       470349,

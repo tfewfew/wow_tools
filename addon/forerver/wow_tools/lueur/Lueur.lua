@@ -11,7 +11,7 @@ local L = ns.L
 local S, glow = ns.state, ns.glow
 local Print, SafeCall, IsSecret, CategoryName, StateName = ns.Print, ns.SafeCall, ns.IsSecret, ns.CategoryName, ns.StateName
 local GetCVarValue, WantedRange = ns.GetCVarValue, ns.WantedRange
-local ApplyCVars, ApplyRange, RestoreCVars, ReturnCVars = ns.ApplyCVars, ns.ApplyRange, ns.RestoreCVars, ns.ReturnCVars
+local ApplyCVars, RestoreCVars, ReturnCVars = ns.ApplyCVars, ns.RestoreCVars, ns.ReturnCVars
 local GuardCVars, CVarWriter = ns.GuardCVars, ns.CVarWriter
 local NameKey, questTexts, MatchQuestObjective, LearnFromTooltip = ns.NameKey, ns.questTexts, ns.MatchQuestObjective, ns.LearnFromTooltip
 local ReadLine, ReadCursor, ObjectID, MatchContainer, LearnContainers = ns.ReadLine, ns.ReadCursor, ns.ObjectID, ns.MatchContainer, ns.LearnContainers
@@ -25,6 +25,7 @@ ns.OnSettings(function(account, character) db, cdb = account, character end)
 
 local POLL_INTERVAL = 0.12   -- réévaluation de la cible et de son état (secondes)
 local GUARD_INTERVAL = 1     -- entre deux regards sur les CVars que Lueur tient (secondes)
+
 local inCombat = false       -- entre PLAYER_REGEN_DISABLED et PLAYER_REGEN_ENABLED
 local leaving = false        -- déconnexion en cours : les CVars sont rendues, plus rien ne doit y toucher
 
@@ -176,12 +177,13 @@ local function Evaluate()
 end
 Evaluate = ns.Timed("evaluate", Evaluate) -- (son coût, pour /lueur status)
 
--- Tant que la ligne de pêche est à l'eau, le jeu cherche le flotteur plus loin que la portée du réglage
+-- La ligne de pêche à l'eau ou relevée : avec debug, la portée que le client garde (un addon de pêche
+-- la relève le temps d'un lancer)
 local function WatchLine()
 	local out = db.enabled and cdb.categories.bobber and ReadLine() or false
 	if out == S.lineOut then return end
 	S.lineOut = out
-	if ApplyRange() and db.debug then
+	if db.debug then
 		Print((out and L.DEBUG_LINE_OUT or L.DEBUG_LINE_IN):format(WantedRange(), tostring(GetCVarValue("SoftTargetInteractRange"))))
 	end
 end
@@ -260,7 +262,6 @@ local function Recheck()
 		Report(L.DEBUG_CVARS_BACK:format(name, WriterName(name)))
 	elseif outcome == "given" then
 		Print(L.MSG_CVAR_GIVEN:format(name, WriterName(name)))
-
 	end
 end
 

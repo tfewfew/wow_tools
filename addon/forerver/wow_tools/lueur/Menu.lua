@@ -1126,10 +1126,9 @@ local function CreateMenu()
 			end
 		end },
 		-- ce à quoi l'on ne touche que lorsque quelque chose cloche : un autre addon sur la nameplate,
-		-- des sorts qui partent sur les PNJ, un objet mal reconnu
+		-- un objet mal reconnu
 		{ "HEADER_ADVANCED", function(column)
 			AddOption(column, "GLOW_ONLY", "glowOnly")
-
 			AddOption(column, "DEBUG", "debug")
 		end },
 		-- le profil du personnage (Settings.lua)

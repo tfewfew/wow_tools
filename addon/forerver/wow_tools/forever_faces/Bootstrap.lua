@@ -1,5 +1,5 @@
 local portraits = {
-    sourceVersion = "1.0.11",
+    sourceVersion = "1.0.13",
     sourceCommit = "20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4",
 }
 WoWTools.foreverFaces = portraits

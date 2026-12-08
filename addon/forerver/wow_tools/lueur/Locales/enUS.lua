@@ -355,21 +355,17 @@ L.SOUND_TOAST = "Toast"
 L.SOUND_COIN = "Coin"
 L.SOUND_PAGE = "Page"
 L.MSG_SOUNDS = "Sounds: %s. In place: %s."
-L.NPC_PAUSE = "Pause Lueur near friendly NPCs"
-L.NPC_PAUSE_TIP = "When the game targets a friendly character for interaction, Lueur pauses and gives you back your own Interact Key setting until you move away, so that a spell cast without a target lands on you rather than on them."
 L.OTHER_READABLES = "Other objects: only what can be read"
 L.OTHER_READABLES_TIP = "In the Other objects category, only books, notes and signs light up."
 L.NODE_SWITCH_REST = "Except in cities and inns"
 L.NODE_SWITCH_REST_TIP = "The trackings do not alternate in a rest area. They never alternate on a flight path, standing on a boat, in combat, facing a hostile target or during the global cooldown."
-L.DEBUG_NPC_PAUSE = "%s: friendly character, your Interact Key is given back to you for a moment"
 L.DEBUG_NOT_READABLE = "%s → other object that cannot be read: no effect"
-L.MSG_CVAR_GIVEN = "%s keeps being changed by %s: Lueur stops putting it back. Turn off that addon's option for it, then /lueur on."
+L.MSG_CVAR_GIVEN = "%s is also managed by %s: Lueur leaves it to that addon to avoid a conflict. /lueur on takes it back."
 L.MSG_INTERACT_OFF = "The Interact Key was turned off in the game options: Lueur is off too, as it needs the key. /lueur on turns both back on."
 L.WRITER_UNKNOWN = "the game or an unknown addon"
 L.STATUS_WRITER = "%s last changed by %s, %d s ago"
 L.STATUS_GIVEN = "%s left to %s"
 L.STATUS_GAMEPAD = "Gamepad interface: %s (the game then sets the interact key, range and direction itself)"
-L.STATUS_NPC = "Leave NPCs alone: %s, in progress: %s"
 L.BINDING_TOGGLE = "Turn Lueur on or off"
 L.BINDING_SWITCH = "Alternate the trackings on or off"
 L.BINDING_IGNORE = "Ignore the highlighted object"
@@ -399,7 +395,6 @@ L.HELP = {
 	"/lueur profile [<name>] — lists the profiles, or gives this character the one with that name",
 	"/lueur switch [<{nodeSwitchYards}>] — with both gathering professions: alternates Find Herbs and Find Minerals as you move; a number sets how far apart, in yards (default {nodeSwitchYards=})",
 	"/lueur sound [category] <name> | none — sound played when a new object lights up; without a name, lists them",
-	"/lueur npc — whether Lueur gives you back your own Interact Key for a moment near friendly NPCs, so that a spell cast without a target lands on you",
 	"/lueur books — whether, among other objects, only those you can read light up (books, signs)",
 	"/lueur switch rest — whether the trackings wait in cities and inns",
 	"/lueur ignore — ignores the object you are facing and those of the same name (twice on an ignored object: stops ignoring it); ignore list, ignore clear, ignore <name>",

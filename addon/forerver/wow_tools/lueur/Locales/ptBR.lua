@@ -351,21 +351,17 @@ L.SOUND_TOAST = "Aviso"
 L.SOUND_COIN = "Moedas"
 L.SOUND_PAGE = "Página"
 L.MSG_SOUNDS = "Sons: %s. Em uso: %s."
-L.NPC_PAUSE = "Pausar o Lueur perto de PNJs amigáveis"
-L.NPC_PAUSE_TIP = "Quando o jogo escolhe um personagem amigável para interação, o Lueur devolve sua própria configuração da tecla de interação até você se afastar: um feitiço lançado sem alvo cai em você e não nele."
 L.OTHER_READABLES = "Outros: só o que se lê"
 L.OTHER_READABLES_TIP = "Na categoria Outros, só acendem livros, bilhetes e placas."
 L.NODE_SWITCH_REST = "Exceto em cidades e estalagens"
 L.NODE_SWITCH_REST_TIP = "Os rastreamentos não alternam numa área de descanso. Nunca alternam em voo com mestre de voo, parado num barco, em combate, diante de um alvo hostil nem durante a recarga global."
-L.DEBUG_NPC_PAUSE = "%s: personagem amigável, sua tecla de interação é devolvida por um momento"
 L.DEBUG_NOT_READABLE = "%s → outro objeto que não se lê: sem efeito"
-L.MSG_CVAR_GIVEN = "%s é alterada sem parar por %s: o Lueur deixa de restaurá-la. Desligue essa opção do outro addon e depois /lueur on."
+L.MSG_CVAR_GIVEN = "%s também é gerenciada por %s: o Lueur a deixa para esse addon para evitar um conflito. /lueur on a retoma."
 L.MSG_INTERACT_OFF = "A tecla de interação foi desligada nas opções do jogo: o Lueur também se desliga, ele precisa dela. /lueur on religa os dois."
 L.WRITER_UNKNOWN = "o jogo ou um addon desconhecido"
 L.STATUS_WRITER = "%s alterada por último por %s, há %d s"
 L.STATUS_GIVEN = "%s deixada para %s"
 L.STATUS_GAMEPAD = "Interface de controle: %s (o jogo então define sozinho a tecla de interação, o alcance e a direção)"
-L.STATUS_NPC = "Deixar os PNJs em paz: %s, em curso: %s"
 L.BINDING_TOGGLE = "Ligar ou desligar o Lueur"
 L.BINDING_SWITCH = "Ligar ou desligar a alternância de rastreamentos"
 L.BINDING_IGNORE = "Ignorar o objeto iluminado"
@@ -395,7 +391,6 @@ L.HELP = {
 	"/lueur profile [<nome>] — lista os perfis, ou dá a este personagem o que tem esse nome",
 	"/lueur switch [<{nodeSwitchYards}>] — com as duas profissões de coleta: alterna Encontrar Ervas e Encontrar Minérios conforme você anda; um número define a distância entre trocas, em metros (padrão {nodeSwitchYards=})",
 	"/lueur sound [categoria] <nome> | none — som quando um novo objeto acende; sem nome, lista-os",
-	"/lueur npc — se o Lueur devolve por um momento sua própria tecla de interação perto de PNJs amigáveis, para que um feitiço sem alvo caia em você",
 	"/lueur books — se, entre os outros objetos, só acendem os legíveis (livros, placas)",
 	"/lueur switch rest — se os rastreamentos esperam em cidades e estalagens",
 	"/lueur ignore — ignora o objeto à sua frente e os de mesmo nome (duas vezes num objeto ignorado: deixa de ignorá-lo); ignore list, ignore clear, ignore <nome>",

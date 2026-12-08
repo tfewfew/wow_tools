@@ -15,3 +15,7 @@
 2026-12-05 核对「以玩家为中心，保持缩放」的主城缩放。滚轮按指针位置允许主城的 1.5 倍缩放上限，重开和同图重新布局却按视图中心重新限幅，中心落在城市矩形外便会缩小。恢复原视图、同一玩家地图上重新居中及同图重新布局时，恢复入口共用当前设置的主城上限。跨区域重新居中沿用目的地限幅，任务详情继续走现有地图规则。v0.8.16 已吸收此前的快速重开和同图刷新修复，其恢复入口仍按中心限幅。[v0.8.16 源码](https://github.com/openmap-world/openmap/blob/fa2df50540b31a25c8b4e5ae632e3edc444b2932/OpenMap/Map/WorldMap.lua#L1107)
 
 2026-12-05 奥格瑞玛交任务后重开偶尔显示贫瘠之地整区。原 ResetView 只在首帧或同一底图时查找保存视图，OnMapShown 的下一帧补恢复也只执行一次。若普通开图后底图再次切换，新底图会按整幅地图适配，也可能因底图 ID 未通过 SavedView 的目标地图判断而错过恢复。原生 HandleUserActionToggleSelf 标记普通开图，在原有底图跟随等待期内允许重置后再次恢复。重新取玩家坐标并将保存倍率应用到底图。指定地图的原生入口、鼠标操作和关闭会取消恢复。任务详情显示时暂缓，普通开图尚在恢复期时等详情收起再试。[无限服开图入口](https://github.com/Gethe/wow-ui-source/blob/d9c22e32cb240afb82bb2ecefbb78ef935333f59/Interface/AddOns/Blizzard_WorldMap/QuestLogOwnerMixin.lua#L23)
+
+2026-12-08 采用 [OpenMap v0.8.17 无限服发布包](https://www.curseforge.com/wow/addons/openmap/files/10052842)，ZIP SHA-256 为 475a4fd1e8409d91e769068452ed0053d74726df003b23534c064250e5afafee。沿用新版跟随模式、洞穴图层、训练师图标和窗口锁定。保留本机的中文名称数据及加载声明。
+
+Map/Extras.lua 的视野外标记队列与 8 毫秒刷新门槛、3 毫秒单帧放置预算由上游吸收，从 0.8.17 起停用 questie-map-refresh。瓦片淡入仍沿用原逐帧补丁。缩放补丁在新版跟随与洞穴视图入口中保留普通开图延迟换底图恢复及同一地图的主城缩放上限，支持官方包及当前中文副本。

@@ -275,11 +275,16 @@ local function OnScanProgress(done, total, found, isFinished)
     scanProgress = { done = done, total = total, found = found, isFinished = isFinished }
     ns.Components.AuctionPanel.OnScanProgress(done, total, isFinished)
     ns.Components.NoPricesBanner.Refresh()   -- the first prices: the banner of the plan goes
+    local shouldRefreshList = isFinished or done % Config.PLANNER_REFRESH_EVERY_ITEMS == 0
+    if shouldRefreshList then
+        ns.Components.WaylaidCratesTab.Refresh()
+        ns.Components.WaylaidWritsTab.Refresh()
+    end
     if not tab then return end
     PricesTab.ShowScanProgress(tab.progressBar, done, total, isFinished, RefreshControls)
     RefreshControls()
     -- the table follows the prices as they come, the whole of it at the end
-    if isFinished or done % Config.PLANNER_REFRESH_EVERY_ITEMS == 0 then
+    if shouldRefreshList then
         RefreshList()
     end
 end

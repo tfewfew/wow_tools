@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.2（整合包）",
+  "version": "1.60.1.3（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "6b8e7466470cd2daf4c8c647eb8f97f141caafb6",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.2",
-  "packageSHA256": "b99fcd0eff2834c140bc5c1969008cc06ccda2e7e1337c0145e129cff750c505",
-  "packageMD5": "7bddec785f5c31a7146b6570564c643e",
+  "upstreamCommit": "e021a78c231b00672343dca06e39c058333b9905",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.3",
+  "packageSHA256": "91bc664e5e5f548d3aaedd8741f97b02b828beeac2122289bddaa71c2b2bcd04",
+  "packageMD5": "4486f189de8786ad04b3c81d82720dd9",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -366,11 +366,11 @@
     },
     "Libs/Ace3/AceConfig-3.0/AceConfigDialog-3.0/AceConfigDialog-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceConfig-3.0/AceConfigDialog-3.0/AceConfigDialog-3.0.lua",
-      "sha256": "56f9cc0e8da69975296e22a1bfe0bc02b86c34a63c28bd5464e3d386fcdb523e"
+      "sha256": "bdcf98ae7a5556c2f691ef357c4921a2d723bab79a3e150c50bab9bb7aa9ef92"
     },
     "Libs/Ace3/AceConfig-3.0/AceConfigRegistry-3.0/AceConfigRegistry-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceConfig-3.0/AceConfigRegistry-3.0/AceConfigRegistry-3.0.lua",
-      "sha256": "dc0fa1aee9ac56690109078cd58045ae237635cf9dc7d80496242ab358e4d5fe"
+      "sha256": "641e286ab88f822ebe5b47ba1fa6c1164320e49d62ade9f79827f5c0f7bbdbb6"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-BlizOptionsGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-BlizOptionsGroup.lua",
@@ -378,7 +378,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-DropDownGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-DropDownGroup.lua",
-      "sha256": "ecf7743bd5fb9059d4226e35cd2374aa13282eca720938498f85d7f328f8c070"
+      "sha256": "ed51e7c636857bc6f3b2f86c49379379092d0636b91606d2b6505b0914f3426c"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-Frame.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-Frame.lua",
@@ -386,7 +386,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-InlineGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-InlineGroup.lua",
-      "sha256": "e9458bd6378d017994408618cbc6921ef7e6bbe152e9bbded199255c399468a5"
+      "sha256": "5b0dfbe26fd55f1676d598a591eae642a30bde41e38816df9cc037efc0ee4416"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-ScrollFrame.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-ScrollFrame.lua",
@@ -398,7 +398,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-TabGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-TabGroup.lua",
-      "sha256": "ad73ed3b619cba61778ec39b73206daac423bd1f539241f4a58ff623b0b0b687"
+      "sha256": "a5e967270eb72ba2123446a53e7bd9be522b03bb27e200a5be417a0f73723f02"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-TreeGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-TreeGroup.lua",
@@ -414,7 +414,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-CheckBox.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-CheckBox.lua",
-      "sha256": "81cef4bb6ddef3b8bc31360f292fe7b7a7916d675b9336a697545c9ba9adfd77"
+      "sha256": "48054a28c2e819b5acc427a4d535bed17b2d4f986b98568d27409f8aee108764"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-ColorPicker.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-ColorPicker.lua",
@@ -430,7 +430,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-EditBox.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-EditBox.lua",
-      "sha256": "24a7570e949647c67a0364a8b21d8904c7df812ce0a3d58a74413e473cd023e2"
+      "sha256": "3853eb69cd223cab89c836edd426cb4c82da686b899944b3509764498a1b0272"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua",
@@ -454,7 +454,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-MultiLineEditBox.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-MultiLineEditBox.lua",
-      "sha256": "ac67fd32a7a5642c0bebc5104ee4ac57088fb04e44b15cee64513b78e532e7cd"
+      "sha256": "8beaafcf65e4a14447f4f70b3d472c6c2a436dbaef0dac2e8f69a575db4014bf"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Slider.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Slider.lua",

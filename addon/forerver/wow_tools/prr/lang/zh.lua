@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("zh", [==[
 {
+    "waylaid_writs": {
+        "status": "状态",
+        "active": "已接取",
+        "active_summary": "已接取：%d   ·   交付基础声望：+%d",
+        "tab": "Writs",
+        "writ": "订单",
+        "writ_price": "订单价格",
+        "required_item": "所需物品",
+        "item_price": "物品单价",
+        "reputation": "声望",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "每花费 1 金币获得的声望。预估成本为订单价格加上拍卖行物品单价乘以所需数量。"
+    },
+    "waylaid": {
+        "azeroth_commerce": "艾泽拉斯商业管理局",
+        "durotar_supply": "杜隆塔尔供应与物流",
+        "favor_name": "商人青睐",
+        "reputation": "声望",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "专业",
+        "price": "价格",
+        "merchant": "商人",
+        "unknown_profession": "未知",
+        "free": "免费",
+        "empty": "暂无配方。打开 Waylaid 商人的窗口并输入 /prr wrs。",
+        "scan_help": "扫描当前商人出售的配方及价格。",
+        "open_merchant": "请先打开 Waylaid 商人的窗口。",
+        "loading": "商人数据仍在加载，请稍后再次输入 /prr wrs。",
+        "no_recipes": "此商人没有出售配方。",
+        "scanned": "已保存 %d 条配方报价，商人：%s。"
+    },
+    "waylaid_crates": {
+        "shopping": "购物",
+        "shopping_create": "创建或更新 Auctionator 购物清单，加入货箱和最便宜的材料组。",
+        "crate": "货箱",
+        "crate_price": "货箱价格",
+        "bundle": "最便宜的材料组",
+        "bundle_price": "材料组价格",
+        "total": "总价",
+        "favor": "商人青睐",
+        "per_favor": "每点青睐的成本",
+        "favor_hint": "Merchant’s Favor 基础奖励",
+        "per_favor_hint": "货箱价格加上已知价格中最便宜的材料组价格，再除以获得的 Merchant’s Favor。",
+        "bundle_options": "可用材料组",
+        "hint": "按已知的拍卖行单价估算。将鼠标悬停在行上可比较所有材料组。"
+    },
     "tooltip": {
         "recipe_reagents": "材料：",
         "crafted_by": "制作专业：",

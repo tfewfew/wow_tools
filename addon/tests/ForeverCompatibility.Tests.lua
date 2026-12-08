@@ -635,7 +635,7 @@ if flavor == "forerver" then
     end
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
-    assert(bestiary.sourceVersion == "2.4.16" and prr.sourceVersion == "1.9.0" and lueur.sourceVersion == "2.2.0",
+    assert(bestiary.sourceVersion == "2.4.16" and prr.sourceVersion == "1.10.0" and lueur.sourceVersion == "2.2.1",
         "Adopted source versions differ")
     if TEST_THIRD_PARTY_DISABLED then
         assert(not bestiary.db and not bestiary.BuildBestiary and not RaynnaBestiaryAPI,

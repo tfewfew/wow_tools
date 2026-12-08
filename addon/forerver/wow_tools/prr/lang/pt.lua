@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("pt", [==[
 {
+    "waylaid_writs": {
+        "status": "Estado",
+        "active": "Aceito",
+        "active_summary": "Aceitos: %d   ·   Reputação base ao entregar: +%d",
+        "tab": "Writs",
+        "writ": "Encomenda",
+        "writ_price": "Preço da encomenda",
+        "required_item": "Item exigido",
+        "item_price": "Preço unitário",
+        "reputation": "Rep.",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "Reputação por moeda de ouro gasta. O custo estimado soma o preço da encomenda ao preço unitário no leilão vezes a quantidade exigida."
+    },
+    "waylaid": {
+        "azeroth_commerce": "Autoridade Comercial de Azeroth",
+        "durotar_supply": "Suprimentos e Logística de Durotar",
+        "favor_name": "Favor do Mercador",
+        "reputation": "Reputação",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "Profissão",
+        "price": "Preço",
+        "merchant": "Mercador",
+        "unknown_profession": "Desconhecida",
+        "free": "Grátis",
+        "empty": "Ainda não há receitas. Abra um mercador Waylaid e digite /prr wrs.",
+        "scan_help": "Escaneia as receitas e os preços do mercador aberto.",
+        "open_merchant": "Abra um mercador Waylaid antes de escanear.",
+        "loading": "Os dados do mercador ainda estão carregando. Tente /prr wrs de novo em instantes.",
+        "no_recipes": "Esse mercador não oferece receitas.",
+        "scanned": "Foram salvas %d ofertas de receitas de %s."
+    },
+    "waylaid_crates": {
+        "shopping": "Compras",
+        "shopping_create": "Cria ou atualiza uma lista do Auctionator com as caixas e o lote mais barato.",
+        "crate": "Caixa",
+        "crate_price": "Preço da caixa",
+        "bundle": "Lote mais barato",
+        "bundle_price": "Preço do lote",
+        "total": "Total",
+        "favor": "Favor",
+        "per_favor": "Custo / favor",
+        "favor_hint": "Recompensa base em Merchant’s Favor",
+        "per_favor_hint": "Preço da caixa mais o do lote mais barato com preço conhecido, dividido pela recompensa em Merchant’s Favor.",
+        "bundle_options": "Lotes aceitos",
+        "hint": "Estimativa com preços unitários conhecidos. Passe o mouse sobre uma linha para comparar os lotes."
+    },
     "tooltip": {
         "recipe_reagents": "Reagentes:",
         "crafted_by": "Criado com:",

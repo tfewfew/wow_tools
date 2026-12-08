@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("ru", [==[
 {
+    "waylaid_writs": {
+        "status": "Статус",
+        "active": "Взят",
+        "active_summary": "Взято заказов: %d   ·   Базовая репутация за сдачу: +%d",
+        "tab": "Writs",
+        "writ": "Заказ",
+        "writ_price": "Цена заказа",
+        "required_item": "Нужный предмет",
+        "item_price": "Цена за штуку",
+        "reputation": "Реп.",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "Репутация за 1 золотой. Стоимость считается как цена заказа плюс цена предмета на аукционе, умноженная на нужное количество."
+    },
+    "waylaid": {
+        "azeroth_commerce": "Торговый союз Азерота",
+        "durotar_supply": "Снабжение и логистика Дуротара",
+        "favor_name": "Благосклонность торговца",
+        "reputation": "Репутация",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "Профессия",
+        "price": "Цена",
+        "merchant": "Торговец",
+        "unknown_profession": "Неизвестна",
+        "free": "Бесплатно",
+        "empty": "Рецептов пока нет. Открой торговца Waylaid и введи /prr wrs.",
+        "scan_help": "Сканировать рецепты и цены у открытого торговца.",
+        "open_merchant": "Открой окно торговца Waylaid перед сканированием.",
+        "loading": "Данные торговца ещё загружаются. Через секунду повтори /prr wrs.",
+        "no_recipes": "У этого торговца нет рецептов.",
+        "scanned": "Сохранено предложений с рецептами: %d. Торговец: %s."
+    },
+    "waylaid_crates": {
+        "shopping": "Покупки",
+        "shopping_create": "Создать или обновить список покупок Auctionator с ящиками и самым дешёвым комплектом.",
+        "crate": "Ящик",
+        "crate_price": "Цена ящика",
+        "bundle": "Дешёвый комплект",
+        "bundle_price": "Цена комплекта",
+        "total": "Итого",
+        "favor": "Жетоны",
+        "per_favor": "Цена за жетон",
+        "favor_hint": "Базовая награда Merchant’s Favor",
+        "per_favor_hint": "Цена ящика плюс цена самого дешёвого комплекта с известной ценой, делённые на награду Merchant’s Favor.",
+        "bundle_options": "Подходящие комплекты",
+        "hint": "Расчёт по известным ценам за штуку. Наведите на строку, чтобы сравнить комплекты."
+    },
     "tooltip": {
         "recipe_reagents": "Реагенты:",
         "crafted_by": "Создаётся:",

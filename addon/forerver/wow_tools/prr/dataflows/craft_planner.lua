@@ -78,7 +78,8 @@ end
 
 -- Every item to look up on the auction house for a profession (nil -- for
 -- every profession: the scan reads the whole house anyway): the reagents
--- and the results of its recipes, each once. onlyMissing -- just the items
+-- and the results of its recipes, each once. The shared scan also covers
+-- Waylaid Crates and their bundles, writs and their delivery items. onlyMissing -- just the items
 -- the auction house has not answered for yet (never scanned, or no answer);
 -- an item seen with none on sale is not missing, a full scan looks again.
 function CraftPlanner.ItemsToScan(profession, onlyMissing)
@@ -99,6 +100,14 @@ function CraftPlanner.ItemsToScan(profession, onlyMissing)
         Add(recipe.item)
         -- the pattern / plans: the plan buys the ones not learned, and marks those not on sale
         Add(recipe.recipeItem)
+    end
+    if not profession then
+        for _, itemID in ipairs(ns.Dataflows.WaylaidCrates.ItemIDs) do
+            Add(itemID)
+        end
+        for _, itemID in ipairs(ns.Dataflows.WaylaidWrits.ItemIDs) do
+            Add(itemID)
+        end
     end
     table.sort(items)
     return items

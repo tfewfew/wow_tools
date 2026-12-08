@@ -21,9 +21,12 @@ local db
 ns.OnSettings(function(account) db = account end)
 
 
--- Pêche : le flotteur tombe souvent au-delà des 15 m où s'arrête le réglage de portée. Tant que
--- la ligne est à l'eau, Lueur demande donc au jeu de chercher jusqu'à LINE_RANGE.
-local LINE_RANGE    = 60      -- mètres ; ni 25 ni 40 ne suffisaient toujours
+-- Pêche : le flotteur tombe souvent au-delà des 15 m où s'arrête le réglage de portée. Jusqu'à la 2.2.0,
+-- Lueur demandait au jeu de chercher jusqu'à 60 m tant que la ligne était à l'eau ; ce n'a jamais été vu
+-- servir, et les addons de pêche (FishFry, Forever Fishing) demandent eux-mêmes 40 et 30 m le temps d'un
+-- lancer : Lueur s'en tient à la portée du réglage depuis le 2026-12-06. La nameplate des objets reste
+-- montrée jusqu'à PLATE_RANGE, pour un flotteur que le jeu désigne plus loin.
+local PLATE_RANGE = 60 -- mètres
 
 -- CVars que Lueur modifie (valeurs d'origine sauvegardées puis restaurées par /lueur off). Chacune
 -- a été retirée une à une en jeu le 2026-11-30 (Forever 1.60.1, sur une herbe) : sans elle, plus de
@@ -33,10 +36,7 @@ local MANAGED_CVARS = {
 	"SoftTargetInteractRange", "SoftTargetInteractArc", "SoftTargetInteractOnlyInRange",
 	"SoftTargetIconGameObject", "nameplateGameObjectMaxDistance",
 }
--- Celles que Lueur écrivait jusqu'au 2026-11-30 et dont la même épreuve a montré qu'elles ne servent
--- pas : la nameplate d'un objet vient de SoftTargetIconGameObject seule, en combat aussi, et
--- SoftTargetNameplateInteract ne faisait que la donner en plus aux PNJ et aux cadavres (la « gate » du
--- mode exclusif, parti avec elles). Ce que Lueur en gardait est rendu une fois au joueur (ApplyCVars).
+-- Celles que Lueur n'écrit plus : ce qu'elle en gardait est rendu une fois au joueur (ApplyCVars)
 local RETIRED_CVARS = { "SoftTargetNameplateInteract", "SoftTargetIconInteract", "SoftTargetInteractRangeIsHard" }
 -- CVars que Lueur lit sans y toucher : /lueur status les montre. La nameplate dépend peut-être de la
 -- première ; les trois autres décident, d'après le client Classic 3.80.2 décompilé (ClassicAPI,
@@ -192,9 +192,9 @@ local function Holding()
 	return db.enabled and db.savedCVars ~= nil and not db.cvarsReturned
 end
 
--- Portée à demander au jeu : celle du réglage, ou celle qu'il faut pour atteindre le flotteur
+-- Portée à demander au jeu : celle du réglage
 local function WantedRange()
-	return S.lineOut and LINE_RANGE or db.range
+	return db.range
 end
 
 -- Valeur que Lueur veut pour chaque CVar qu'elle écrit en ce moment
@@ -209,7 +209,7 @@ local function Wanted()
 		SoftTargetInteractOnlyInRange = 0, -- détecter aussi hors de portée d'interaction
 		-- la lueur s'accroche à la nameplate de l'objet : le jeu doit la montrer aussi loin qu'il le
 		-- désigne, donc jusqu'au flotteur. Le joueur qui la montre plus loin encore garde sa valeur.
-		nameplateGameObjectMaxDistance = max(tonumber(saved and saved.nameplateGameObjectMaxDistance) or 0, LINE_RANGE),
+		nameplateGameObjectMaxDistance = max(tonumber(saved and saved.nameplateGameObjectMaxDistance) or 0, PLATE_RANGE),
 	}
 	if GamepadUI() then
 		for name in pairs(GAMEPAD_HELD) do wanted[name] = nil end
@@ -222,10 +222,24 @@ local function CVarsLookApplied()
 	local onlyInRange = GetCVarValue("SoftTargetInteractOnlyInRange")
 	local range = tonumber(GetCVarValue("SoftTargetInteractRange"))
 	return GetCVarValue("SoftTargetIconGameObject") == "1" and (onlyInRange == nil or onlyInRange == "0")
-		and (range == db.range or range == LINE_RANGE)
+		and range ~= nil and range >= db.range
 end
 
-local fights, given = {}, {} -- CVar -> moments où Lueur l'a reprise ; CVar -> addon devant qui elle a renoncé
+-- CVar -> addon -> moments où Lueur la lui a reprise ; CVar -> addon devant qui elle a renoncé
+local fights, given = {}, {}
+
+-- Cette CVar s'écarte-t-elle de ce que Lueur en veut ? Une valeur que le client a bornée à l'écriture
+-- ne s'en écarte pas : c'est celle qu'il garde. Une portée plus grande non plus : un addon de pêche la
+-- relève le temps d'un lancer, et la lueur n'y perd rien.
+local function Differs(name, wanted)
+	if wanted == nil then return false end
+	local kept = accepted[name]
+	if kept and kept.asked == wanted and kept.kept ~= nil then wanted = kept.kept end
+	local value = tonumber(GetCVarValue(name))
+	if value == nil then return false end
+	if name == "SoftTargetInteractRange" then return value < wanted end
+	return value ~= wanted
+end
 
 local function ApplyCVars()
 	if InCombatLockdown() then S.pendingCVars = "apply" return end
@@ -269,33 +283,48 @@ local function Drifted()
 	if not Holding() then return nil end
 	local all = Wanted()
 	for _, name in ipairs(MANAGED_CVARS) do
-		local wanted = all[name]
-		-- une valeur que le client a bornée à l'écriture n'a pas dérivé : c'est celle qu'il garde
-		local kept = accepted[name]
-		if wanted and kept and kept.asked == wanted and kept.kept ~= nil then wanted = kept.kept end
-		local value = GetCVarValue(name)
-		if wanted and not given[name] and value ~= nil and tonumber(value) ~= wanted then return name end
+		if not given[name] and Differs(name, all[name]) then return name end
 	end
 	return nil
 end
 
--- Reapply a managed CVar or yield it after repeated writes from another addon.
+-- Remet ce qui s'écarte de ce que Lueur veut, et rien d'autre : une portée qu'un addon de pêche a relevée
+-- reste la sienne même quand une autre CVar est remise (relecture du 2026-12-06)
+local function Reapply()
+	local all = Wanted()
+	for _, name in ipairs(MANAGED_CVARS) do
+		if not given[name] and Differs(name, all[name]) then
+			SetCVarValue(name, all[name])
+			accepted[name] = { asked = all[name], kept = tonumber(GetCVarValue(name)) }
+		end
+	end
+	ns.Evaluate()
+end
+
+-- Remet une CVar que quelque chose d'autre a changée. Renvoie ce qui s'est passé, pour que Lueur.lua le
+-- dise : "back" (remise), "given" (un autre addon la reprend sans cesse : Lueur cesse, une fois pour
+-- toutes jusqu'à /lueur on), "options" (le joueur a éteint la touche d'interaction dans les options du
+-- jeu : Lueur ne la lui rallume pas), ou nil ; puis le nom de la CVar.
 local function GuardCVars()
 	if S.cvarsWaiting and CVarsLoaded() and db.enabled and not InCombatLockdown() then ApplyCVars() end
 	if not Holding() or InCombatLockdown() or not CVarsLoaded() then return nil end
 	local name = Drifted()
 	if not name then return nil end
+	-- les reprises se comptent par addon : celui que Lueur nomme en renonçant est celui qui revient sans
+	-- cesse, pas le dernier venu (remarque de l'auteur de FishFry, 2026-12-06)
 	local writer = writers[name]
+	local by = writer and writer.by or "?"
 	local now = GetTime()
-	local list = fights[name] or {}
-	fights[name] = list
+	fights[name] = fights[name] or {}
+	local list = fights[name][by] or {}
+	fights[name][by] = list
 	while list[1] and now - list[1] > FIGHT_WINDOW do table.remove(list, 1) end
 	if #list >= FIGHT_LIMIT then
-		given[name] = writer and writer.by or "?"
+		given[name] = by
 		return "given", name
 	end
 	list[#list + 1] = now
-	ApplyCVars()
+	Reapply()
 	return "back", name
 end
 
@@ -309,34 +338,36 @@ local function GivenTo(name)
 	return given[name]
 end
 
--- La portée seule, quand la ligne de pêche entre dans l'eau ou en sort. Renvoie false quand il
--- n'y a rien à écrire, parce que Lueur ne tient pas les CVars du jeu : désactivé, ou pas encore
--- passé par ApplyCVars.
-local function ApplyRange()
-	if not Holding() then return false end
-	if InCombatLockdown() then
-		S.pendingCVars = S.pendingCVars or "apply"
-	elseif not Held("SoftTargetInteractRange") and not given.SoftTargetInteractRange then
-		SetCVarValue("SoftTargetInteractRange", WantedRange())
-	end
-	return true
-end
-
 ---------------------------------------------------------------------------
 -- Rendre
 ---------------------------------------------------------------------------
 
-local function RestoreManagedCVars()
-	for _, name in ipairs(MANAGED_CVARS) do
-		local value = db.savedCVars[name]
-		if value ~= nil and value ~= false and not Held(name) then SetCVarValue(name, value) end
+-- Rend au joueur ses valeurs, mais seulement celles que Lueur tient encore : une CVar qu'un autre addon
+-- ou le joueur a changée depuis, ou que Lueur lui a cédée, garde ce changement plus récent (comme le
+-- font FishFry et Forever Fishing).
+-- (comparée à ce que Lueur y a écrit en dernier, et non à ce qu'elle en voudrait maintenant : un réglage
+-- changé en combat n'a pas encore été écrit. Une valeur que la manette tient est rendue comme avant.)
+local function StillOurs(name, fallback)
+	if Held(name) then return true end
+	local last = accepted[name]
+	local target = last and (last.kept or last.asked) or fallback
+	local value = tonumber(GetCVarValue(name))
+	if target == nil or value == nil then return true end
+	if name == "SoftTargetInteractRange" then return value >= target end
+	return value == target
+end
+
+local function GiveBack()
+	local all = Wanted()
+	for name, value in pairs(db.savedCVars) do
+		if value ~= false and not given[name] and StillOurs(name, all[name]) then SetCVarValue(name, value) end
 	end
 end
 
 local function RestoreCVars()
 	if InCombatLockdown() then S.pendingCVars = "restore" return end
 	if not db.savedCVars then return end
-	RestoreManagedCVars()
+	GiveBack()
 	db.savedCVars = nil
 end
 
@@ -345,7 +376,7 @@ end
 -- cas où le client ne les enregistrerait pas (fermeture brutale).
 local function ReturnCVars()
 	if not db.enabled or not db.savedCVars or InCombatLockdown() then return end
-	RestoreManagedCVars()
+	GiveBack()
 	db.cvarsReturned = true
 end
 
@@ -368,6 +399,6 @@ end
 -- Ce dont les fichiers suivants se servent
 ns.MANAGED_CVARS, ns.WATCHED_CVARS = MANAGED_CVARS, WATCHED_CVARS
 ns.GetCVarValue, ns.WantedRange, ns.CVarsDrifted, ns.GamepadUI = GetCVarValue, WantedRange, Drifted, GamepadUI
-ns.ApplyCVars, ns.ApplyRange, ns.RestoreCVars, ns.ReturnCVars, ns.RepairSavedCVars = ApplyCVars, ApplyRange, RestoreCVars, ReturnCVars, RepairSavedCVars
+ns.ApplyCVars, ns.RestoreCVars, ns.ReturnCVars, ns.RepairSavedCVars = ApplyCVars, RestoreCVars, ReturnCVars, RepairSavedCVars
 ns.GuardCVars, ns.CVarChanged, ns.CVarWriter, ns.CVarGivenTo, ns.ForgetFights = GuardCVars, CVarChanged, WriterOf, GivenTo, ForgetFights
 end)

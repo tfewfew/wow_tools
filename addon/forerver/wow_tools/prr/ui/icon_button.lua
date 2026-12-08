@@ -50,13 +50,14 @@ function ns.UI.IconButton(parent, options)
         ns.Wowhead.SetHovered(nil)
     end)
     -- Shift+click with the chat open -- the link into the chat, else onClick
-    button:SetScript("OnClick", function(self, mouseButton)
+    function button:HandleClick(mouseButton)
         local isLinked = ns.Utilities.InsertChatLink("item", self.itemID)
             or (not self.itemID and ns.Utilities.InsertChatLink("spell", self.spellID))
         if not isLinked and options.onClick then
             options.onClick(self, mouseButton)
         end
-    end)
+    end
+    button:SetScript("OnClick", button.HandleClick)
 
     local function SetCount(count)
         if count and count > 1 then

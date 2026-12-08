@@ -4,8 +4,20 @@ WoWTools.prr.RegisterSource(function(...)
 -- the reagents to buy of the leveling plan follow; a skill went up: a plan
 -- from the current skill follows; the profession window shows its recipes:
 -- the learned ones are remembered (the plan opens them).
+-- Reputation and currency events update the Waylaid header.
 
 local ADDON, ns = ...
+
+ns.Events.On("UPDATE_FACTION", ns.Components.WaylaidTab.RefreshStatus)
+ns.Events.On("QUEST_LOG_UPDATE", function()
+    ns.Components.WaylaidWritsTab.Refresh()
+    ns.Components.WaylaidTab.RefreshStatus()
+end)
+ns.Events.On("CURRENCY_DISPLAY_UPDATE", function(currencyID)
+    if currencyID == nil or currencyID == ns.Constants.MERCHANT_FAVOR_CURRENCY_ID then
+        ns.Components.WaylaidTab.RefreshStatus()
+    end
+end)
 
 ns.Events.On("GET_ITEM_INFO_RECEIVED", function(itemID, isSuccess)
     if not ns.db then return end

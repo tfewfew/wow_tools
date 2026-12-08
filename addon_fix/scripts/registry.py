@@ -36,9 +36,10 @@ def read_toc(addon, interface):
 
 
 def version_parts(version):
-    if not re.fullmatch(r'\d+(?:\.\d+)*', version):
+    match = re.fullmatch(r'[vV]?(\d+(?:\.\d+)*)', version)
+    if not match:
         return None
-    parts = tuple(int(part) for part in version.split('.'))
+    parts = tuple(int(part) for part in match[1].split('.'))
     return parts + (0,) * (8 - len(parts))
 
 

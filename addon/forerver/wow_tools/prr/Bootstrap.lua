@@ -1,4 +1,4 @@
-local addon = { sourceVersion = "1.9.0", sources = {} }
+local addon = { sourceVersion = "1.10.0", sources = {} }
 WoWTools.prr = addon
 WoWTools.modules.prr = addon
 

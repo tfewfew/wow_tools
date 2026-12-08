@@ -29,7 +29,18 @@ local SIZE_MIN, SIZE_MAX, SIZE_DEFAULT = 0.70, 0.85, 80 -- size of the face in a
 -- it, and the dark edge between the model and the ring stays thin. A bigger
 -- face is shown by bringing the camera closer, not by a bigger square. On a
 -- window's portrait, which has no ring over it, the square stays at SIZE_MIN.
-local SQUARE = 0.85 -- the model square on a unit frame, whatever the face size: the dark edge starts at its sides
+-- The model square on a unit frame, whatever the face size. Its corners must
+-- end under the ring: on the target frame the ring's outer edge lies at about
+-- 0.57 of the portrait's width from the centre (measured on a screenshot), a
+-- corner of this square at 0.57. At 0.85 the corner came out past the ring
+-- wherever the model filled it (a wing, a crest of a big head).
+local SQUARE = 0.80
+-- Where the dark edge over the model starts on a unit frame. It is not tied to
+-- the square: a dark edge starting at the smaller square's sides is a thick
+-- inner frame (0.77 with the edge on it was too thick for the player). Between
+-- the square's side and this edge lies under a pixel of the model's cut, in
+-- the soft part of the fade.
+local EDGE = 0.85
 local FADE_EDGE = 0.70  -- media/fade.tga is fully opaque from this share of its radius out
 local CIRCLE = "Interface\\CharacterFrame\\TempPortraitAlphaMask"
 local FADE = "Interface\\AddOns\\wow_tools\\forever_faces\\media\\fade"
@@ -39,7 +50,8 @@ local LOAD_CHECK = 0.25 -- seconds; a cached model may never fire OnModelLoaded
 local RETRIES = 3        -- load checks, and retries of a failed load out of combat
 local RETRY_DELAY = 1    -- seconds between those retries
 local RECHECK = 0.5      -- seconds between looks at the portraits that stayed flat
-local RETRY_MODEL = 5    -- seconds between attempts to recover a missing model
+local RETRY_FLAT = 5     -- seconds between tries for one of them
+local REPAIRS = 3        -- reloads of a model that shows nothing, for one unit
 
 local entries = {} -- [texture] = { unit, guid, alpha, round, framed, model, back, cover, fade, shade, tint, ring, desat, r, g, b, dirty, loaded, checking, loadTime, shown, hiding, tinted, blocked, w, h }
 local Swapped -- defined with the events below
@@ -71,7 +83,8 @@ end
 local function Category(unit)
 	unit = unit:lower()
 	if unit == "npc" or unit == "questnpc" then return "npc" end
-	if unit:find("^party") or unit:find("^raid") then return "party" end
+	-- by the token's number: a player's name (the ready check passes one) can start with "party" or "raid" too
+	if unit:find("^party%d") or unit:find("^partypet%d") or unit:find("^raid%d") or unit:find("^raidpet%d") then return "party" end
 	return "units"
 end
 
@@ -86,12 +99,60 @@ local function BigEnough(texture)
 	return w and h and math.min(w, h) >= MIN_SIZE
 end
 
+-- Windows that draw a 3D scene of their own (the transmogrifier's preview of
+-- your character and the like). A unit frame's model lying under such a
+-- window shows through its scene as a black shape of the model's head,
+-- although the window is drawn above it. So while one of these windows lies
+-- over a unit frame's portrait the model is put away; the flat picture takes
+-- its place, out of sight under the window.
+local SCENES = { "TransmogFrame", "DressUpFrame", "SideDressUpFrame", "CharacterFrame", "InspectFrame",
+	"CollectionsJournal", "WardrobeFrame" }
+
+-- left, bottom, right, top on the screen; nothing when the game keeps them back
+local function Box(region)
+	local left, bottom, width, height
+	if region.GetScaledRect then
+		left, bottom, width, height = region:GetScaledRect()
+	elseif region.GetRect and region.GetEffectiveScale then
+		left, bottom, width, height = region:GetRect()
+		local scale = region:GetEffectiveScale()
+		if Secret(left) or Secret(bottom) or Secret(width) or Secret(height) or Secret(scale) then return end
+		if not (left and bottom and width and height and scale) then return end
+		left, bottom, width, height = left * scale, bottom * scale, width * scale, height * scale
+	end
+	if Secret(left) or Secret(bottom) or Secret(width) or Secret(height) then return end
+	if not (left and bottom and width and height) then return end
+	return left, bottom, left + width, bottom + height
+end
+
+local function Covered(texture)
+	local l, b, r, t
+	for _, name in ipairs(SCENES) do
+		local window = _G[name]
+		if window and window.IsVisible and not (window.IsForbidden and window:IsForbidden()) and window:IsVisible() then
+			if not l then
+				l, b, r, t = Box(texture)
+				if not l then return false end
+			end
+			local wl, wb, wr, wt = Box(window)
+			if wl and l < wr and r > wl and b < wt and t > wb then return true end
+		end
+	end
+	return false
+end
+
 local function Wanted(texture, e)
 	local db = DB()
 	if not db or not db.enabled or not e.unit then return false end
 	if not db[Category(e.unit)] then return false end
 	if not texture:IsShown() or not BigEnough(texture) then return false end
-	return UnitExists(e.unit) and UnitIsVisible(e.unit)
+	if not (UnitExists(e.unit) and UnitIsVisible(e.unit)) then return false end
+	-- a window's own portrait stays: only a unit frame can lie under a window
+	if e.framed and Covered(texture) then
+		e.covered = true
+		return false
+	end
+	return true
 end
 
 -- The game's tint on the picture (grey dead, blue ghost, red low health,
@@ -230,6 +291,23 @@ local function ModelLoaded(e, signal)
 	ns.style.Animate(e)
 end
 
+-- For the load check and the look at shown models below: the model is cleared
+-- before a new unit, so a file ID is the new unit's. A secret one can't be
+-- tested and counts as loaded.
+local function Loaded(model)
+	if not model.GetModelFileID then return true end
+	local id = model:GetModelFileID()
+	if Secret(id) then return true end
+	return id ~= nil and id ~= 0
+end
+
+-- the background and the soft edge over the model in the unit's colour (see BackColor)
+local function Paint(e)
+	local r, g, b = BackColor(e.unit)
+	e.disc:SetColorTexture(r, g, b, 1)
+	e.fade:SetVertexColor(r, g, b, 1)
+end
+
 -- Showing --------------------------------------------------------------------------
 
 local function Flat(texture)
@@ -261,11 +339,10 @@ local function Show3D(texture)
 	e.showing = false
 	e.model:SetAlpha(1)
 	e.back:SetShown(DB().background)
-	local r, g, b = BackColor(e.unit)
-	e.disc:SetColorTexture(r, g, b, 1)
-	e.fade:SetVertexColor(r, g, b, 1)
+	Paint(e)
 	e.cover:SetShown(e.round and DB().background)
-	if e.ring then e.ring:Show() end
+	-- the copied ring is for a window; a unit frame's own ring is already over the model
+	if e.ring then e.ring:SetShown(not e.framed) end
 	e.shown = true
 	ApplyTint(e)
 	e.hiding = true
@@ -327,8 +404,9 @@ local function Layout(texture, e)
 		-- The fade picture is opaque from FADE_EDGE of its radius out. It stays the
 		-- size of the portrait (a bigger picture runs past the game's mask, whose
 		-- edge pixels then smear outward as dark streaks) and is zoomed with
-		-- texture coordinates so its opaque edge lands on the model's edge.
-		local half = 0.5 * FADE_EDGE / square
+		-- texture coordinates so its opaque edge lands on the model's edge in a
+		-- window, on EDGE on a unit frame.
+		local half = 0.5 * FADE_EDGE / (e.framed and EDGE or square)
 		e.fade:SetTexCoord(0.5 - half, 0.5 + half, 0.5 - half, 0.5 + half)
 	else
 		model:SetAllPoints(texture)
@@ -604,18 +682,54 @@ Reload = function(texture)
 	if texture:IsVisible() then Refresh(texture) end
 end
 
+-- A window with a 3D scene came, went or moved (see SCENES): the models under
+-- it are put away, the ones it no longer covers are loaded again.
+local function Scenes()
+	for texture, e in pairs(entries) do
+		if e.framed and e.unit then
+			if e.shown then
+				if Covered(texture) then
+					e.covered = true
+					Flat(texture)
+				end
+			elseif e.covered and texture:IsVisible() and not Covered(texture) then
+				e.covered = nil
+				e.dirty = true
+				Refresh(texture)
+			end
+		end
+	end
+end
+
+-- Some of these windows are loaded on demand: each is hooked once it exists.
+local sceneHooked = {}
+local function HookScenes()
+	for _, name in ipairs(SCENES) do
+		local window = _G[name]
+		if window and not sceneHooked[name] and window.HookScript and not (window.IsForbidden and window:IsForbidden()) then
+			sceneHooked[name] = true
+			-- now, and once more when the game has placed the window
+			window:HookScript("OnShow", function()
+				Scenes()
+				C_Timer.After(0, Scenes)
+			end)
+			window:HookScript("OnHide", Scenes)
+		end
+	end
+end
+
 -- A target is loaded afresh with every new target, so nothing wrong lasts on
 -- it. A party member's portrait lasts for hours: whatever left it flat (the
 -- member out of sight when the group formed, a load that failed or never
 -- reported) would stay, and the game redraws nothing when the member comes
--- back into sight. So a portrait on a unit frame that should show a model and
--- doesn't is tried again. Also recover a target-of-target model that disappeared
--- while its 3D display was still active.
+-- back into sight. So a portrait that should show a model and doesn't is
+-- tried again, on a unit frame and in a window.
 local function Recheck()
 	local now = GetTime()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
-		if e.shown and IsTargetOfTarget(e.unit) and texture:IsVisible() and LostTargetModel(e) then
+		local visible = texture.IsVisible and texture:IsVisible()
+		if e.shown and IsTargetOfTarget(e.unit) and visible and LostTargetModel(e) then
 			Flat(texture)
 			e.dirty, e.loaded, e.loadSignal = true, false, nil
 		end
@@ -627,10 +741,28 @@ local function Recheck()
 				texture:SetAlpha(0)
 				e.hiding = false
 			end
+			if visible and e.unit and e.model then
+				-- a portrait the game colours every frame (the target of target) is
+				-- tinted only when the colour changes; the unit's own state is looked at here
+				if (e.desat or Tinted(e.unit)) ~= e.tinted then ApplyTint(e) end
+				-- a model that counts as shown but holds nothing (an empty circle):
+				-- its unit is loaded again, a few times for one unit at most
+				if not IsTargetOfTarget(e.unit) and not e.checking
+					and now - math.max(e.tried or 0, e.looked or 0) >= RETRY_FLAT then
+					e.looked = now
+					if Loaded(e.model) then
+						e.repairs = nil
+					elseif (e.repairs or 0) < REPAIRS then
+						e.repairs = (e.repairs or 0) + 1
+						e.tried = now
+						Reload(texture)
+					end
+				end
+			end
 		end
-		if e.unit and e.framed and not e.checking and not e.retrying
-			and now - (e.tried or 0) >= RETRY_MODEL and texture:IsVisible()
-			and not e.shown and Wanted(texture, e) then
+		-- a window's portrait too (a merchant whose model was slow to load)
+		if e.unit and not e.shown and not e.checking and not e.retrying
+			and now - (e.tried or 0) >= RETRY_FLAT and visible and Wanted(texture, e) then
 			e.tried = now
 			-- in combat a failed load waits for its end
 			if not (combat and (e.blocked or pending[texture])) then
@@ -640,6 +772,8 @@ local function Recheck()
 			end
 		end
 	end
+	-- a window with a 3D scene dragged over a unit frame, or off it
+	Scenes()
 end
 
 -- Hooks ---------------------------------------------------------------------------------
@@ -678,18 +812,21 @@ local function Hook(texture)
 		local e = entries[texture]
 		-- only unit frames tint their portrait to show a state
 		if not e or not e.framed then return end
-		e.desat = false
+		local desat = false
 		if texture.IsDesaturated then
 			local d = texture:IsDesaturated()
-			if not Secret(d) and d then e.desat = true end
+			if not Secret(d) and d then desat = true end
 		end
-		e.r, e.g, e.b = 1, 1, 1
+		local r, g, b = 1, 1, 1
 		if texture.GetVertexColor then
-			local r, g, b = texture:GetVertexColor()
-			if not (Secret(r) or Secret(g) or Secret(b)) and r and g and b then
-				e.r, e.g, e.b = r, g, b
+			local vr, vg, vb = texture:GetVertexColor()
+			if not (Secret(vr) or Secret(vg) or Secret(vb)) and vr and vg and vb then
+				r, g, b = vr, vg, vb
 			end
 		end
+		-- the target of target is coloured anew every frame: the same colour, nothing to do
+		if desat == e.desat and r == e.r and g == e.g and b == e.b then return end
+		e.desat, e.r, e.g, e.b = desat, r, g, b
 		ApplyTint(e)
 	end
 	-- A colour can come with an alpha: the party frame resets its portrait with
@@ -730,6 +867,8 @@ local function OnPortrait(texture, unit)
 	local parent = texture:GetParent()
 	if parent and parent.InitializeIconAnchoring then return end
 	if PaperDollSidebarTab1 and texture == PaperDollSidebarTab1.Icon then return end
+	-- nor on an action button: the gamepad bars draw a unit's portrait as a button's icon
+	if parent and parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 	local e = entries[texture]
 	if not e then
 		if not BigEnough(texture) then return end
@@ -755,7 +894,7 @@ local function OnPortrait(texture, unit)
 		e.unit, e.guid, e.events = unit, guid, nil
 		e.nativeTargetChain = IsNativeTargetChainPortrait(texture, unit)
 		e.retryUnitAt, e.modelUnit = nil, nil
-		e.dirty, e.blocked, e.retries = true, nil, nil
+		e.dirty, e.blocked, e.retries, e.repairs, e.looked = true, nil, nil, nil, nil
 	end
 	-- a party frame can draw its portrait before it is set up as a unit frame
 	if not e.framed and OnUnitFrame(texture) then
@@ -928,7 +1067,7 @@ Swapped = function(pattern)
 		-- not when the game's own update for this event loaded it fresh already
 		if e.unit and e.guid == nil and e.unit:find(pattern) and e.loadTime ~= GetTime() then
 			Flat(texture)
-			e.dirty, e.blocked = true, nil
+			e.dirty, e.blocked, e.repairs = true, nil, nil
 			Refresh(texture)
 		end
 	end
@@ -939,9 +1078,19 @@ end
 local function StateChanged(unit)
 	if not unit then return end
 	for texture, e in pairs(entries) do
-		if e.unit and e.model and Concerns(e, unit) and texture:IsVisible() then
+		-- on screen first: Concerns can ask the game about the unit
+		if e.unit and e.model and texture:IsVisible() and Concerns(e, unit) then
 			if (e.desat or Tinted(e.unit)) ~= e.tinted then ApplyTint(e) end
 		end
+	end
+end
+
+-- A unit turned hostile or friendly while on a portrait: a background in the
+-- unit's colour follows.
+local function ColorChanged(unit)
+	if not unit or not DB().classColor then return end
+	for texture, e in pairs(entries) do
+		if e.unit and e.shown and e.model and texture:IsVisible() and Concerns(e, unit) then Paint(e) end
 	end
 end
 
@@ -976,9 +1125,14 @@ function ns.InitPortraits()
 		"PARTY_MEMBER_ENABLE" }) do
 		watcher:RegisterEvent(event)
 	end
+	watcher:RegisterEvent("ADDON_LOADED")
+	HookScenes()
 	watcher:SetScript("OnEvent", function(_, event, unit)
-		if event == "UNIT_HEALTH" or event == "UNIT_FLAGS" or event == "UNIT_CONNECTION" or event == "UNIT_FACTION" then
+		if event == "ADDON_LOADED" then
+			HookScenes()
+		elseif event == "UNIT_HEALTH" or event == "UNIT_FLAGS" or event == "UNIT_CONNECTION" or event == "UNIT_FACTION" then
 			StateChanged(unit)
+			if event == "UNIT_FACTION" then ColorChanged(unit) end
 		elseif event == "PLAYER_TARGET_CHANGED" then
 			Swapped("^target")
 			QueueUnitPortraits()

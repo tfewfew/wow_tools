@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("de", [==[
 {
+    "waylaid_writs": {
+        "status": "Status",
+        "active": "Angenommen",
+        "active_summary": "Angenommen: %d   ·   Basisruf bei Abgabe: +%d",
+        "tab": "Writs",
+        "writ": "Auftrag",
+        "writ_price": "Auftragspreis",
+        "required_item": "Benötigter Gegenstand",
+        "item_price": "Stückpreis",
+        "reputation": "Ruf",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "Ruf pro ausgegebenem Gold. Die geschätzten Kosten sind der Auftragspreis plus Auktionsstückpreis mal benötigte Menge."
+    },
+    "waylaid": {
+        "azeroth_commerce": "Handelskommission von Azeroth",
+        "durotar_supply": "Versorgung und Logistik Durotar",
+        "favor_name": "Gunst des Händlers",
+        "reputation": "Ruf",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "Beruf",
+        "price": "Preis",
+        "merchant": "Händler",
+        "unknown_profession": "Unbekannt",
+        "free": "Kostenlos",
+        "empty": "Noch keine Rezepte. Öffne einen Waylaid-Händler und gib /prr wrs ein.",
+        "scan_help": "Rezepte und Preise des geöffneten Händlers einlesen.",
+        "open_merchant": "Öffne vor dem Scan einen Waylaid-Händler.",
+        "loading": "Die Händlerdaten werden noch geladen. Versuche /prr wrs gleich erneut.",
+        "no_recipes": "Dieser Händler bietet keine Rezepte an.",
+        "scanned": "%d Rezeptangebote von %s gespeichert."
+    },
+    "waylaid_crates": {
+        "shopping": "Einkauf",
+        "shopping_create": "Erstellt oder aktualisiert eine Auctionator-Einkaufsliste für diese Kisten und ihr günstigstes Bündel.",
+        "crate": "Kiste",
+        "crate_price": "Kistenpreis",
+        "bundle": "Günstigstes Bündel",
+        "bundle_price": "Bündelpreis",
+        "total": "Gesamt",
+        "favor": "Gunst",
+        "per_favor": "Preis / Gunst",
+        "favor_hint": "Grundbelohnung in Merchant’s Favor",
+        "per_favor_hint": "Kistenpreis plus Preis des günstigsten Bündels mit bekanntem Preis, geteilt durch die Belohnung in Merchant’s Favor.",
+        "bundle_options": "Passende Bündel",
+        "hint": "Schätzung anhand bekannter Stückpreise. Zeige auf eine Zeile, um alle Bündel zu vergleichen."
+    },
     "tooltip": {
         "recipe_reagents": "Reagenzien:",
         "crafted_by": "Hergestellt durch:",

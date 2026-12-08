@@ -21,6 +21,7 @@ ns.UI = ns.UI or {}
 local TITLE_HEIGHT = 22
 local LIST_TOP_GAP = 2
 local ICON_TEXT_GAP = 6
+local ITEM_TOOLTIP_GAP = 8
 local COLUMN_GAP = 12            -- between cells; a column tab sticks out by half of it
 local TAB_OUTSET = COLUMN_GAP / 2
 local TAB_TEXT_INSET = 8         -- the name title inside its tab
@@ -179,6 +180,8 @@ end
 -- onCreateRow(row) -- more regions for a row (optional); iconTop -- the icon
 -- at the top of the row instead of its middle (optional);
 -- onEnter(row), onLeave(row), onClick(row, mouseButton);
+-- itemNameTooltip -- put the item tooltip next to its name on name or icon hover;
+-- itemNameLink -- with itemNameTooltip, forward Shift+click on the name to the icon;
 -- sort -- { descendingFirst, state(), onSort(key, ascending) } of ns.UI.SortHeader
 -- for the columns with a key (optional); topPadding -- room above the first
 -- row (optional); plain -- just the rows in the well:
@@ -218,6 +221,45 @@ function ns.UI.ColumnList(parent, options)
         end
         local color = STRIPE_COLORS[parity]
         row.stripe:SetColorTexture(color[1], color[2], color[3], color[4])
+    end
+
+    local function UpdateNameHitWidth(row)
+        local width = math.min(row.name:GetStringWidth(), row.name:GetWidth())
+        row.nameHit:SetWidth(math.max(1, width))
+    end
+
+    local function AddItemNameTooltip(row)
+        local hit = CreateFrame(options.itemNameLink and "Button" or "Frame", nil, row)
+        hit:EnableMouse(true)
+        hit:SetHeight(options.rowHeight)
+        hit:SetPoint("LEFT", row.name, "LEFT")
+        row.nameHit = hit
+
+        local function ShowItemTooltip(owner)
+            if not row.icon.itemID then return end
+            GameTooltip:SetOwner(owner, "ANCHOR_NONE")
+            GameTooltip:SetPoint("BOTTOMLEFT", hit, "BOTTOMRIGHT", ITEM_TOOLTIP_GAP, 0)
+            GameTooltip:SetItemByID(row.icon.itemID)
+            ns.Wowhead.SetHovered("item", row.icon.itemID)
+            GameTooltip:Show()
+        end
+        hit:SetScript("OnEnter", ShowItemTooltip)
+        hit:SetScript("OnLeave", function()
+            GameTooltip:Hide()
+            ns.Wowhead.SetHovered(nil)
+        end)
+        if options.itemNameLink then
+            hit:SetFrameLevel(row:GetFrameLevel() + 2)
+            hit:RegisterForClicks("LeftButtonUp")
+            hit:SetScript("OnClick", function(_, mouseButton)
+                local icon = row.icon
+                if icon.itemID and IsModifiedClick("CHATLINK") then
+                    icon:HandleClick(mouseButton)
+                end
+            end)
+        end
+        row.icon:SetScript("OnEnter", ShowItemTooltip)
+        row:HookScript("OnSizeChanged", UpdateNameHitWidth)
     end
 
     local function CreateRow()
@@ -261,6 +303,9 @@ function ns.UI.ColumnList(parent, options)
         row.name:SetJustifyH("LEFT")
         row.name:SetWordWrap(false)
 
+        if options.itemNameTooltip then
+            AddItemNameTooltip(row)
+        end
         if options.onCreateRow then
             options.onCreateRow(row)
         end
@@ -301,6 +346,7 @@ function ns.UI.ColumnList(parent, options)
             row:SetPoint("TOPLEFT", area.content, "TOPLEFT", 0, -(topPadding + (index - 1) * options.rowHeight))
             row:SetPoint("RIGHT", area.content, "RIGHT", 0, 0)
             self.fill(row, index)
+            if options.itemNameTooltip then UpdateNameHitWidth(row) end
             row:Show()
         end
         for i = used + 1, #self.rows do

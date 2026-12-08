@@ -22,6 +22,13 @@ local PREPARE_PAUSE_SECONDS = 2   -- between two openings of the profession wind
 local ENCHANTING = 333
 
 local preparedAt = -PREPARE_PAUSE_SECONDS
+local pendingProfessionOpen = false
+
+function CraftService.TakeProfessionOpenRequest()
+    local requested = pendingProfessionOpen and GetTime() - preparedAt < PREPARE_PAUSE_SECONDS
+    pendingProfessionOpen = false
+    return requested
+end
 
 -- An enchant: a spell of Enchanting that makes no item.
 function CraftService.IsEnchant(recipe)
@@ -122,17 +129,24 @@ end
 -- game toggles the window. True -- it is opening.
 local function OpenProfession(recipe)
     local api = C_TradeSkillUI
-    if GetTime() - preparedAt < PREPARE_PAUSE_SECONDS then
+    local now = GetTime()
+    if now - preparedAt < PREPARE_PAUSE_SECONDS then
         return true
     end
     if C_AddOns and C_AddOns.LoadAddOn then
         pcall(C_AddOns.LoadAddOn, "Blizzard_Professions")
     end
-    local isOpened = api.OpenTradeSkill ~= nil and pcall(api.OpenTradeSkill, recipe.profession)
-    if isOpened then
-        preparedAt = GetTime()
+    if not api.OpenTradeSkill then return false end
+    -- TRADE_SKILL_SHOW can also be dispatched during OpenTradeSkill.
+    local previousPreparedAt = preparedAt
+    preparedAt = now
+    pendingProfessionOpen = true
+    if not pcall(api.OpenTradeSkill, recipe.profession) then
+        preparedAt = previousPreparedAt
+        pendingProfessionOpen = false
+        return false
     end
-    return isOpened
+    return true
 end
 
 -- Crafts count of a recipe (the crafts of a plan step); the result goes to the chat.

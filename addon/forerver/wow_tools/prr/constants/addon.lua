@@ -11,6 +11,8 @@ ns.Constants.ADDON_SHORT_TITLE = "PRR"
 ns.Constants.SETTINGS_ICON = "Interface\\AddOns\\" .. ADDON .. "\\prr\\textures\\icon_gear"
 -- the button that opens the leveling plan: white art of steps going up
 ns.Constants.PLANNER_ICON = "Interface\\AddOns\\" .. ADDON .. "\\prr\\textures\\icon_planner"
+ns.Constants.SHOPPING_ICON = "Interface\\AddOns\\" .. ADDON .. "\\prr\\textures\\icon_auction_gavel"
+ns.Constants.MERCHANT_FAVOR_CURRENCY_ID = 3402
 
 -- skill lines of the client that are not professions: their recipes are never
 -- listed (an in-game scan can still bring them); scripts/build_database.py drops them too

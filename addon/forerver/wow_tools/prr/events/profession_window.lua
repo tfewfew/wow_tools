@@ -42,7 +42,13 @@ end)
 
 SkillZones.Setup = Hook
 ns.Events.On("PLAYER_LOGIN", Hook)
-ns.Events.On("TRADE_SKILL_SHOW", Hook)
+ns.Events.On("TRADE_SKILL_SHOW", function()
+    Hook()
+    if ns.Services.CraftService.TakeProfessionOpenRequest() then
+        -- Blizzard's panel manager can raise the profession window during this event.
+        C_Timer.After(0, ns.Components.ItemWindow.RaiseLevelingPlan)
+    end
+end)
 
 local function Refresh()
     if not ns.db then return end

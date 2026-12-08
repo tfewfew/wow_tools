@@ -6,6 +6,54 @@ local ADDON, ns = ...
 
 ns.Localization.Add("en", [==[
 {
+    "waylaid_writs": {
+        "status": "Status",
+        "active": "Accepted",
+        "active_summary": "Accepted: %d   ·   Base rep on turn-in: +%d",
+        "tab": "Writs",
+        "writ": "Writ",
+        "writ_price": "Writ price",
+        "required_item": "Required item",
+        "item_price": "Item price each",
+        "reputation": "Rep",
+        "per_gold": "Rep per 1 gold",
+        "per_gold_hint": "Reputation per 1 gold spent. Estimated cost is the writ price plus the auction unit price multiplied by the required quantity."
+    },
+    "waylaid": {
+        "azeroth_commerce": "Azeroth Commerce Authority",
+        "durotar_supply": "Durotar Supply and Logistics",
+        "favor_name": "Merchant’s Favor",
+        "reputation": "Reputation",
+        "title": "Waylaid",
+        "crates": "Crates",
+        "recipes": "Recipes",
+        "profession": "Profession",
+        "price": "Price",
+        "merchant": "Merchant",
+        "unknown_profession": "Unknown",
+        "free": "Free",
+        "empty": "No recipes yet. Open a Waylaid merchant and type /prr wrs.",
+        "scan_help": "Scan recipes and prices from the open merchant.",
+        "open_merchant": "Open a Waylaid merchant before scanning.",
+        "loading": "The merchant's data is still loading. Try /prr wrs again in a moment.",
+        "no_recipes": "This merchant has no recipe offers.",
+        "scanned": "Saved %d recipe offers from %s."
+    },
+    "waylaid_crates": {
+        "shopping": "Shopping",
+        "shopping_create": "Create or update an Auctionator shopping list for these crates and their cheapest bundle.",
+        "crate": "Crate",
+        "crate_price": "Crate price",
+        "bundle": "Cheapest bundle",
+        "bundle_price": "Bundle price",
+        "total": "Total",
+        "favor": "Favor",
+        "per_favor": "Cost / Favor",
+        "favor_hint": "Base Merchant’s Favor reward",
+        "per_favor_hint": "Crate price plus the cheapest priced bundle, divided by the Merchant’s Favor reward.",
+        "bundle_options": "Accepted bundles",
+        "hint": "Estimates use known auction unit prices. Hover a row to compare all bundles."
+    },
     "tooltip": {
         "recipe_reagents": "Reagents:",
         "crafted_by": "Crafted by:",

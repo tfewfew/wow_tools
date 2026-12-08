@@ -127,6 +127,7 @@ Config.defaults = {
         planner = {
             profession = nil,   -- the skill line chosen in the planner
             tab = "prices",     -- the last planner tab of the item window: "prices" | "planner"
+            waylaidTab = "crates",
             layout = 1,         -- the layout of the plan tab (components/leveling_tab.lua LAYOUTS)
             fromSkill = 1,      -- the leveling plan: from this skill...
             fromCurrentSkill = false,   -- ...or from the skill the character has in the profession
@@ -161,6 +162,8 @@ Config.defaults = {
     -- [recipe spell id] = { item, profession, count, reagents = { itemID, count, itemID, count } }:
     -- recipes read from the client by the scan; scripts/build_database.py copies them into the base
     scanned = {},
+    -- Waylaid recipe offers by merchant NPC ID.
+    waylaidRecipes = {},
     -- items and searches of the item window, newest first (dataflows/search_history.lua)
     history = {},
     -- favorite item ids, newest first (dataflows/favorites.lua)

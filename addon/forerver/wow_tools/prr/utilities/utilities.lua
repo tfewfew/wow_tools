@@ -83,7 +83,7 @@ local function ItemLink(itemID)
         return link
     end
     -- not cached by the client yet: a link of the name this addon keeps
-    local name = ns.Dataflows.ItemNames.ItemName(itemID)
+    local name = ns.Dataflows.ItemNames.ItemPlainName(itemID)
     if not name then return nil end
     local quality = C_Item.GetItemQualityByID and C_Item.GetItemQualityByID(itemID)
     local color = quality and ITEM_QUALITY_COLORS and ITEM_QUALITY_COLORS[quality]
@@ -140,16 +140,21 @@ function Utilities.CreateAuctionatorShoppingList(listName, entries)
     return ok
 end
 
--- Shift+click (the game's "chat link" modifier): the link of the item / spell
+-- Shift+click (the game's "chat link" modifier): the link of the item, spell or currency
 -- goes into the open chat input -- and to whoever hooks the game's InsertLink,
--- as the Shopping tab of Auctionator does. kind -- "item" | "spell".
+-- as the Shopping tab of Auctionator does. kind -- "item" | "spell" | "currency".
 -- True when the click is used up: the link went into the chat, or Auctionator
 -- Shopping is shown (no second link for it, e.g. the spell after the item).
 function Utilities.InsertChatLink(kind, id)
     if not (id and IsModifiedClick and IsModifiedClick("CHATLINK")) then
         return false
     end
-    local link = kind == "item" and ItemLink(id) or SpellLink(id)
+    local link
+    if kind == "currency" then
+        link = C_CurrencyInfo and C_CurrencyInfo.GetCurrencyLink and C_CurrencyInfo.GetCurrencyLink(id)
+    else
+        link = kind == "item" and ItemLink(id) or SpellLink(id)
+    end
     if not link then return false end
     local isInserted = false
     -- the modern one first: Auctionator hooks it when it is there

@@ -49,7 +49,6 @@ local DEFAULTS = {
 	hideInInstance = false,  -- ni en donjon, en raid ou en champ de bataille
 	hideLocked     = false,  -- ni sur un objet que le jeu refuse pour l'instant
 	hideUntrained  = true,   -- ni sur une plante ou un filon quand le personnage n'a pas le métier qui les récolte
-	-- près d'un PNJ ami, le jeu lui donne la cible d'interaction, et un sort de soutien lancé sans cible
 	sound       = "none",   -- son joué quand un nouvel objet s'allume (SOUNDS) ; "none" : aucun
 	debug       = false,
 	language    = "auto",   -- langue des textes : "auto" (celle du client) ou le code d'une langue du dossier Locales

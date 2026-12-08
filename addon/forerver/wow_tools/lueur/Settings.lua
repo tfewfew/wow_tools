@@ -339,7 +339,6 @@ APPLY.arc = APPLY.range
 -- (le nom et l'icône de Lueur, sur la cible comme dans l'aperçu)
 APPLY.glowOnly = RefreshLabel
 
--- La touche d'interaction rendue au joueur près d'un PNJ lui est reprise si le réglage s'éteint
 function APPLY.debug()
 	S.lastReport = nil
 end

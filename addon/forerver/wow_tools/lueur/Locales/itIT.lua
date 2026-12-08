@@ -351,21 +351,17 @@ L.SOUND_TOAST = "Avviso"
 L.SOUND_COIN = "Monete"
 L.SOUND_PAGE = "Pagina"
 L.MSG_SOUNDS = "Suoni: %s. In uso: %s."
-L.NPC_PAUSE = "Metti in pausa Lueur vicino ai PNG amici"
-L.NPC_PAUSE_TIP = "Quando il gioco sceglie un personaggio amico per l'interazione, Lueur ti restituisce la tua impostazione del tasto di interazione finché non ti allontani: un incantesimo lanciato senza bersaglio colpisce te e non lui."
 L.OTHER_READABLES = "Altri oggetti: solo ciò che si legge"
 L.OTHER_READABLES_TIP = "Nella categoria Altri oggetti si illuminano solo libri, note e cartelli."
 L.NODE_SWITCH_REST = "Tranne in città e nelle locande"
 L.NODE_SWITCH_REST_TIP = "Le individuazioni non si alternano in una zona di riposo. Non si alternano mai in volo con un maestro di volo, fermi su una nave, in combattimento, davanti a un bersaglio ostile né durante il tempo di recupero globale."
-L.DEBUG_NPC_PAUSE = "%s: personaggio amico, il tasto di interazione ti viene restituito per un momento"
 L.DEBUG_NOT_READABLE = "%s → altro oggetto che non si legge: nessun effetto"
-L.MSG_CVAR_GIVEN = "%s viene cambiata di continuo da %s: Lueur smette di ripristinarla. Disattiva quell'opzione dell'altro addon, poi /lueur on."
+L.MSG_CVAR_GIVEN = "%s è gestita anche da %s: Lueur la lascia a quell'addon per evitare un conflitto. /lueur on la riprende."
 L.MSG_INTERACT_OFF = "Il tasto di interazione è stato disattivato nelle opzioni del gioco: anche Lueur si spegne, ne ha bisogno. /lueur on li riattiva entrambi."
 L.WRITER_UNKNOWN = "il gioco o un addon sconosciuto"
 L.STATUS_WRITER = "%s cambiata per ultimo da %s, %d s fa"
 L.STATUS_GIVEN = "%s lasciata a %s"
 L.STATUS_GAMEPAD = "Interfaccia controller: %s (il gioco imposta allora da sé tasto di interazione, portata e direzione)"
-L.STATUS_NPC = "Lascia stare i PNG: %s, in corso: %s"
 L.BINDING_TOGGLE = "Attiva o disattiva Lueur"
 L.BINDING_SWITCH = "Attiva o disattiva l'alternanza delle individuazioni"
 L.BINDING_IGNORE = "Ignora l'oggetto illuminato"
@@ -395,7 +391,6 @@ L.HELP = {
 	"/lueur profile [<nome>] — elenca i profili, o dà a questo personaggio quello con quel nome",
 	"/lueur switch [<{nodeSwitchYards}>] — con entrambe le professioni di raccolta: alterna Individuazione Erbe e Individuazione Minerali mentre ti sposti; un numero imposta la distanza tra due cambi, in metri (predefinito {nodeSwitchYards=})",
 	"/lueur sound [categoria] <nome> | none — suono quando si illumina un nuovo oggetto; senza nome, li elenca",
-	"/lueur npc — se Lueur ti restituisce per un momento il tuo tasto di interazione vicino ai PNG amici, perché un incantesimo senza bersaglio colpisca te",
 	"/lueur books — se, tra gli altri oggetti, si illuminano solo quelli leggibili (libri, cartelli)",
 	"/lueur switch rest — se le individuazioni aspettano in città e nelle locande",
 	"/lueur ignore — ignora l'oggetto che hai davanti e quelli con lo stesso nome (due volte su un oggetto ignorato: smette di ignorarlo); ignore list, ignore clear, ignore <nome>",

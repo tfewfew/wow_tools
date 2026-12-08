@@ -448,7 +448,6 @@ function COMMANDS.status()
 	end
 	print("  " .. L.STATUS_EXPECTED:format(WantedRange(), db.arc))
 	print("  " .. L.STATUS_GAMEPAD:format(Flag(ns.GamepadUI())))
-
 	print("  " .. L.STATUS_GLOW_ONLY:format(Flag(db.glowOnly), Flag(glow.Plumber())))
 	print("  " .. L.STATUS_SILHOUETTE:format(silhouette.failed and L.STATUS_UNAVAILABLE:format(SilhouetteFailure())
 		or Flag(db.silhouette)))

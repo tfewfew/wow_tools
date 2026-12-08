@@ -6,9 +6,9 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-11-16 | BF-01、BF-02、BF-03、BF-04 | 2026-12-01 官方最新正式包仍为 3.80.2.276，采用的聊天原文件指纹一致 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-08 | BF-01、BF-02、BF-03、BF-04 | 官方时光服整合包仍为 3.80.2.276，同步 6 个共用 Ace3 文件并保留本服设置控件基线 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
-| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.11 | 20eaf8fd29b03ba3d91f73a90ccbaf39b49f2af4 | 2026-12-01 | FF-01、FF-02、FF-03、FF-04 | 2026-12-01 原生目标链预建模型并保留职业图标重绘期间的单位绑定，清除停用的像素化快照设置 |
+| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
 
@@ -90,3 +90,10 @@
 - PetXPBarPlus 1.4.0 的发布包 SHA-256 为 `0bb348cf83a513da588e788710cad6cff1aa2b24e1f0184d84ca62db5b140182`。核对原版 TOC、Compat.lua、宠物 XP 事件和选项注册。官方 TOC 仍使用独立入口和 PetXPBarPlusDB，保留 PX-01 的宿主加载、统一中文设置、账号配置与旧配置迁移。沿用 PX-02 的本服等级上限、受限值检查及宠物经验接口。原版的 UIParent 定位已接入，既有 PetFrame 相对位置在原生框体显示后转换，并保留既有颜色、锁定和经验文字模式。
 - Clean Icons 官方最新包仍为 `12.1.5.70688-V5-1`，GitHub 发布文件 SHA-256 与锁定值一致。沿用本服已核对的安装范围。
 - Questie 12.18.0 保留职业面板关闭刷新及小地图「只显示任务标记」补丁。PIG 11.412 已在 RollFrame.lua 保护缺失的新版枚举，旧拾取补丁从 11.412 起停止，继续应用大脚小地图按钮排除。[补丁映射](../../addon_fix/titan/mapping.json)
+
+## 2026-12-08 正式版与补丁核对
+
+- Forever 3D Portraits 1.0.13 官方 ZIP 的 SHA-256 为 8932a54117c69e28e3c54501a13a6ab672e088d4c1c73d3b4642f0bd51c357b5。Portraits.lua 吸收窗口头像补载、空模型有限重试、手柄按钮过滤、幻化和试衣间遮挡处理。目标链继续使用本服模型就绪检查、公开 GUID、职业图标挂接和原生头像回退。上游 TOC 仍采用独立入口和配置，保留当前 FF 适配。
+- 大脚 1.60.1.3 的聊天和频道过滤文件与 1.60.1.2 的官方清单逐项一致。新版库差异来自 !!!Libs/Ace3，沿用宿主配置入口、客户端接口及旧配置迁移。Clean Icons 12.1.5.70688-V5-1 的官方资产 SHA-256 与锁定值一致。
+
+- 同步 AceConfigRegistry 和五个共用 AceGUI 文件。AceConfigDialog 与 CheckBox 沿用时光服各自的基线及宿主适配。PIG 11.417 的官方 RollFrame 仍有经典拾取分流和枚举保护，已追加原文件哈希，沿用 11.412 的停用边界。

@@ -26,6 +26,7 @@ local GameData = ns.GameData
 local ItemNames = ns.Dataflows.ItemNames
 local RecipeIndex = ns.Dataflows.RecipeIndex
 local CraftPlanner = ns.Dataflows.CraftPlanner
+local WaylaidCrates = ns.Dataflows.WaylaidCrates
 local Text = ns.Localization.Text
 
 local ItemTooltip = {}
@@ -181,6 +182,28 @@ local function AddDisenchant(tooltip, results, showPrice)
     end
 end
 
+local function CratePriceText(cost)
+    if cost then
+        return ns.Utilities.Money(cost) .. PRICE_END_GAP
+    end
+    return Config.COLOR_HINT .. Text("skill_zones.no_price") .. "|r"
+end
+
+function ItemTooltip.AddWaylaidCrate(tooltip, crate)
+    tooltip:AddDoubleLine(Config.COLOR_HEADER .. Text("waylaid_crates.bundle_options") .. "|r", ADDON_MARK)
+    for _, bundle in ipairs(crate.bundles) do
+        local name = ItemNames.ItemName(bundle.itemID) or LOADING_NAME
+        local label = INDENT .. Text("tooltip.reagent", bundle.count, name)
+        local price = CratePriceText(bundle.cost)
+        if bundle == crate.cheapest then
+            price = Config.COLOR_PROFIT .. price .. "|r"
+        end
+        tooltip:AddDoubleLine(label, price, 1, 1, 1, 1, 1, 1)
+    end
+    tooltip:AddDoubleLine(Text("waylaid_crates.favor_hint"), tostring(crate.favor), 1, 1, 1, 1, 1, 1)
+    tooltip:AddDoubleLine(Text("waylaid_crates.per_favor"), CratePriceText(crate.costPerFavor), 1, 1, 1, 1, 1, 1)
+end
+
 -- The recipes of the professions turned on in the settings; nil when none is left.
 local function ShownRecipes(recipes)
     if not recipes then return nil end
@@ -275,7 +298,8 @@ function ItemTooltip.Fill(tooltip, itemID)
     local taughtRecipes = RecipeIndex.TaughtBy(itemID)
     local teaches = (settings.showSkillLevels or settings.showCraftedBy) and ShownRecipes(taughtRecipes)
     local disenchant = settings.showDisenchant and ns.Dataflows.Disenchant.Results(itemID)
-    local hasDetails = craftedBy or reagentFor or teaches or disenchant
+    local crate = WaylaidCrates.ForItem(itemID)
+    local hasDetails = craftedBy or reagentFor or teaches or disenchant or crate
     local showAll = IsShiftKeyDown()
 
     if hasDetails then
@@ -292,6 +316,9 @@ function ItemTooltip.Fill(tooltip, itemID)
     end
     if disenchant then
         AddDisenchant(tooltip, disenchant, settings.showDisenchantPrice)
+    end
+    if crate then
+        ItemTooltip.AddWaylaidCrate(tooltip, crate)
     end
     -- Visible Crafted by entries already include their costs.
     if settings.showRecipeCost and craftedRecipes then

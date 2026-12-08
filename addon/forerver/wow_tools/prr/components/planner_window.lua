@@ -43,11 +43,13 @@ local NO_PRICE = "--"
 local REAGENT_ICON_SIZE = 18
 local REAGENT_ICON_GAP = 3
 local MAX_REAGENT_ICONS = 8
+local WAYLAID_CRATES_MIN_WIDTH = 1000
 
 local TABS = {
     { id = "prices", title = "planner.tab_prices", component = "PricesTab" },
     { id = "planner", title = "planner.tab_planner", component = "LevelingTab" },
     { id = "trainers", title = "planner.tab_trainers", component = "TrainersTab" },
+    { id = "waylaid_crates", title = "waylaid.title", component = "WaylaidTab" },
 }
 
 local frame = nil
@@ -96,6 +98,20 @@ function PlannerWindow.OpenItem(iconButton)
     if iconButton.itemID then
         ns.Components.ItemWindow.SetItem(iconButton.itemID)
     end
+end
+
+-- IconButton tries chat and Auctionator first. On Forever, fall back to the
+-- Blizzard buy tab's search field when the modified click was not consumed.
+function PlannerWindow.OpenOrSearchItem(button)
+    if IsModifiedClick("CHATLINK") then
+        local auctionHouse = AuctionHouseFrame
+        if auctionHouse and auctionHouse:IsVisible() and auctionHouse.SetSearchText then
+            local name = ItemNames.ItemPlainName(button.itemID)
+            if name then auctionHouse:SetSearchText(name) end
+        end
+        return
+    end
+    PlannerWindow.OpenItem(button)
 end
 
 -- The price of an item with the date it was read, for the tooltips.
@@ -167,7 +183,11 @@ end
 
 -- The item window is as wide as the layout of the plan tab needs on the planner tabs.
 function PlannerWindow.Width()
-    return Config.PLANNER_LAYOUT_WIDTHS[ns.db.settings.planner.layout] or Config.PLANNER_WIDTH
+    local width = Config.PLANNER_LAYOUT_WIDTHS[ns.db.settings.planner.layout] or Config.PLANNER_WIDTH
+    if ns.db.settings.window.tab == "waylaid_crates" then
+        return math.max(width, WAYLAID_CRATES_MIN_WIDTH)
+    end
+    return width
 end
 
 -- ... and as tall (layout 1: the plan and the reagents one over the other).
@@ -187,10 +207,17 @@ end
 
 local function RefreshTabs()
     local selected = SelectedTab()
+    local usesProfession = selected.id ~= "waylaid_crates"
+    local contentTop = usesProfession and HEADER_HEIGHT + PROFESSION_SELECT_HEIGHT + CONTENT_TOP_GAP
+        or HEADER_HEIGHT
+    frame.content:SetPoint("TOPLEFT", PADDING, -contentTop)
     for _, tab in ipairs(TABS) do
         frame.tabFrames[tab.id]:SetShown(tab == selected)
     end
-    frame.professionSelect:Refresh()
+    frame.professionSelect:SetShown(usesProfession)
+    if usesProfession then
+        frame.professionSelect:Refresh()
+    end
     frame.layoutSelect:SetShown(selected.id == "planner")
     frame.layoutSelect:Refresh()
     frame.algorithmSelect:SetShown(selected.id == "planner")
@@ -212,7 +239,10 @@ local function SetProfession(profession)
     end
     ns.db.settings.planner.profession = profession
     for _, tab in ipairs(TABS) do
-        ns.Components[tab.component].OnProfessionChanged()
+        local onProfessionChanged = ns.Components[tab.component].OnProfessionChanged
+        if onProfessionChanged then
+            onProfessionChanged()
+        end
     end
     RefreshTabs()
 end
@@ -288,6 +318,7 @@ local function Create(window)
     frame.algorithmSelect:SetPoint("RIGHT", frame.layoutSelect, "LEFT", -SELECT_GAP, 0)
 
     local content = CreateFrame("Frame", nil, frame)
+    frame.content = content
     content:SetPoint("TOPLEFT", PADDING, -(HEADER_HEIGHT + PROFESSION_SELECT_HEIGHT + CONTENT_TOP_GAP))
     content:SetPoint("BOTTOMRIGHT", -PADDING, PADDING)
 
@@ -314,7 +345,7 @@ function PlannerWindow.Tabs()
     return tabs
 end
 
--- The item window shows the page on a planner tab (id -- "prices" | "planner").
+-- The item window shows the page on the selected planner tab.
 function PlannerWindow.Show(window, id)
     ns.db.settings.planner.tab = id
     if not frame then

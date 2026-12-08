@@ -400,7 +400,7 @@ function CreateTabs()
     ApplyTab()
 end
 
--- Open the window on a tab: "recipes" | "prices" | "planner".
+-- Open the window on a tab.
 function ItemWindow.ShowTab(tab)
     ns.db.settings.window.tab = tab
     if not frame then
@@ -412,6 +412,12 @@ end
 
 function ItemWindow.IsShown()
     return frame ~= nil and frame:IsShown()
+end
+
+function ItemWindow.RaiseLevelingPlan()
+    if ItemWindow.IsShown() and ns.db.settings.window.tab == "planner" then
+        frame:Raise()
+    end
 end
 
 function ItemWindow.Toggle()
@@ -544,6 +550,9 @@ function ItemWindow.RefreshSoon()
     C_Timer.After(REFRESH_DELAY_SECONDS, function()
         refreshPending = false
         ItemWindow.Refresh(true)
+        ns.Components.WaylaidCratesTab.Refresh()
+        ns.Components.WaylaidRecipesTab.Refresh()
+        ns.Components.WaylaidWritsTab.Refresh()
         ns.Components.HistoryPanel.Refresh()
         ns.Components.FavoritesPanel.Refresh()
     end)

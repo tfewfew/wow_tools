@@ -25,7 +25,7 @@ L.COMMANDS = {
 	ninguna = "none", idioma = "language",
 	alternar = "switch", perfil = "profile", intercambiar = "swap",
 	sololuz = "glowonly",
-	sonido = "sound", pnj = "npc", libros = "books", descanso = "rest",
+	sonido = "sound", libros = "books", descanso = "rest",
 }
 
 ---------------------------------------------------------------------------
@@ -359,21 +359,17 @@ L.SOUND_TOAST = "Aviso"
 L.SOUND_COIN = "Monedas"
 L.SOUND_PAGE = "Página"
 L.MSG_SOUNDS = "Sonidos: %s. En uso: %s."
-L.NPC_PAUSE = "Pausar Lueur cerca de PNJ amistosos"
-L.NPC_PAUSE_TIP = "Cuando el juego elige a un personaje amistoso para interactuar, Lueur te devuelve tu propio ajuste de la tecla de interacción hasta que te alejas: un hechizo lanzado sin objetivo cae sobre ti y no sobre él."
 L.OTHER_READABLES = "Otros objetos: solo lo que se lee"
 L.OTHER_READABLES_TIP = "En la categoría Otros objetos, solo se iluminan libros, notas y carteles."
 L.NODE_SWITCH_REST = "Salvo en ciudades y posadas"
 L.NODE_SWITCH_REST_TIP = "Los rastreos no se alternan en una zona de descanso. Nunca se alternan en un vuelo con maestro de vuelo, de pie en un barco, en combate, frente a un objetivo hostil ni durante el tiempo de reutilización global."
-L.DEBUG_NPC_PAUSE = "%s: personaje amistoso, se te devuelve un momento tu tecla de interacción"
 L.DEBUG_NOT_READABLE = "%s → otro objeto que no se lee: sin efecto"
-L.MSG_CVAR_GIVEN = "%s es cambiada una y otra vez por %s: Lueur deja de restablecerla. Desactiva esa opción del otro addon y luego /lueur on."
+L.MSG_CVAR_GIVEN = "%s también la gestiona %s: Lueur se la deja a ese addon para evitar un conflicto. /lueur on la recupera."
 L.MSG_INTERACT_OFF = "La tecla de interacción se desactivó en las opciones del juego: Lueur también se apaga, la necesita. /lueur on vuelve a activar ambas."
 L.WRITER_UNKNOWN = "el juego o un addon desconocido"
 L.STATUS_WRITER = "%s cambiada por última vez por %s, hace %d s"
 L.STATUS_GIVEN = "%s cedida a %s"
 L.STATUS_GAMEPAD = "Interfaz de mando: %s (el juego ajusta entonces él mismo la tecla de interacción, el alcance y la dirección)"
-L.STATUS_NPC = "Dejar en paz a los PNJ: %s, en curso: %s"
 L.BINDING_TOGGLE = "Activar o desactivar Lueur"
 L.BINDING_SWITCH = "Activar o desactivar la alternancia de rastreos"
 L.BINDING_IGNORE = "Ignorar el objeto iluminado"
@@ -403,7 +399,6 @@ L.HELP = {
 	"/lueur perfil [<nombre>] — lista los perfiles, o da a este personaje el que lleva ese nombre",
 	"/lueur alternar [<{nodeSwitchYards}>] — con las dos profesiones de recolección: alterna el rastreo de hierbas y el de minerales mientras te desplazas; un número ajusta la distancia entre dos cambios, en metros (original {nodeSwitchYards=})",
 	"/lueur sonido [categoría] <nombre> | ninguna — sonido al iluminarse un objeto nuevo; sin nombre, los enumera",
-	"/lueur pnj — si Lueur te devuelve un momento tu propia tecla de interacción cerca de PNJ amistosos, para que un hechizo sin objetivo caiga sobre ti",
 	"/lueur libros — si, de los otros objetos, solo se iluminan los legibles (libros, carteles)",
 	"/lueur alternar descanso — si los rastreos esperan en ciudades y posadas",
 	"/lueur ignorar — ignora el objeto que tienes delante y los del mismo nombre (dos veces sobre un objeto ignorado: deja de ignorarlo); ignorar lista, ignorar vaciar, ignorar <nombre>",

@@ -59,7 +59,8 @@
           "background-scans/2.2.8/manifest.json",
           "background-scans/2.2.16/manifest.json",
           "background-scans/2.2.24/manifest.json",
-          "background-scans/2.2.34/manifest.json"
+          "background-scans/2.2.34/manifest.json",
+          "background-scans/2.2.36/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -162,7 +163,8 @@
           "texture-fade-steps/0.8.10-16-step-trial/manifest.json",
           "texture-fade-steps/0.8.12/manifest.json",
           "texture-fade-steps/0.8.13/manifest.json",
-          "texture-fade-steps/0.8.14/manifest.json"
+          "texture-fade-steps/0.8.14/manifest.json",
+          "texture-fade-steps/0.8.17/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -173,8 +175,20 @@
         "variants": [
           "questie-map-refresh/0.8.15/manifest.json"
         ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
+        "skipFromVersion": "v0.8.17",
+        "fixedEvidence": [
+          {
+            "version": "v0.8.17",
+            "reason": "Map/Extras.lua 已包括 PLACE_MS=8、LATE_MS=3、OnView、地图显示时恢复分帧队列，以及 provider.RefreshAllData 与 HandlePin 的放置控制。上游在保持视野内标记即时放置的同时按原补丁预算补绘视野外标记。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "e14dcca2ca14f61996d46d07de2334250d972dd1c06b128083cbfc2830c13a5c"
+              }
+            ],
+            "checkedAt": "2026-12-08T13:47:38+00:00"
+          }
+        ]
       },
       {
         "id": "remember-reopen-zoom",
@@ -182,7 +196,9 @@
         "variants": [
           "remember-reopen-zoom/0.8.15-cn-after-city-zoom-fix/manifest.json",
           "remember-reopen-zoom/0.8.15-cn/manifest.json",
-          "remember-reopen-zoom/0.8.15-cn-after-reopen-fix/manifest.json"
+          "remember-reopen-zoom/0.8.15-cn-after-reopen-fix/manifest.json",
+          "remember-reopen-zoom/0.8.17/manifest.json",
+          "remember-reopen-zoom/0.8.17-cn/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -281,7 +297,8 @@
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
           "hide-library-books/1.60.1.17/manifest.json",
-          "hide-library-books/1.60.1.18/manifest.json"
+          "hide-library-books/1.60.1.18/manifest.json",
+          "hide-library-books/1.60.1.19/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

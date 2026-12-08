@@ -27,7 +27,6 @@ local ROW_HIGHLIGHT_ALPHA = 0.35
 local MARK_HEIGHT = 2
 local REAGENT_STAR_SIZE = 10   -- the favorite star of the small icons
 local MARK_COLOR = { 0.25, 1, 0.25, 1 }
-local SHOPPING_ICON = "Interface\\AddOns\\wow_tools\\prr\\textures\\icon_auction_gavel"
 local SHOPPING_BUTTON_SIZE = 18
 local DEFAULT_CRAFT_COUNT = 1
 local CRAFT_COUNT_WIDTH = 36
@@ -154,7 +153,7 @@ local function CreateShoppingControls(row)
 
     local button = ns.UI.IconToolButton(controls, {
         size = SHOPPING_BUTTON_SIZE,
-        icon = SHOPPING_ICON,
+        icon = ns.Constants.SHOPPING_ICON,
         tooltip = Text("window.shopping_create"),
         onClick = function()
             local craftCount = NormalizeCraftCount(input)
