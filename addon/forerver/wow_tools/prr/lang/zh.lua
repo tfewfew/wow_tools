@@ -7,6 +7,16 @@ local ADDON, ns = ...
 ns.Localization.Add("zh", [==[
 {
     "waylaid_writs": {
+        "shopping": "加入购物清单",
+        "shopping_selection_title": "已选择：",
+        "shopping_summary": "%d 份订单，+%d 声望，总费用 %s",
+        "shopping_requires_auctionator": "需要 Auctionator。",
+        "shopping_select": "请选择要购买的订单。",
+        "shopping_hint": "创建 Auctionator 购物清单，包含选中的订单及交付所需的物品。",
+        "shopping_list_name": "%s: Writs",
+        "shopping_done": "已创建 Auctionator 购物清单「%s」。",
+        "completed": "已完成",
+        "destination": "交付地点",
         "status": "状态",
         "active": "已接取",
         "active_summary": "已接取：%d   ·   交付基础声望：+%d",

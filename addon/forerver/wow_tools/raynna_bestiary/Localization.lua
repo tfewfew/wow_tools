@@ -152,7 +152,8 @@ function Addon.EntityName(entity, id, fallback)
     if not cache or type(id) ~= "number" then return fallback end
     if cache[id] == nil then
         cache[id] = false
-        local provider = LibQuestieDB and LibQuestieDB[entity]
+        local database = WoWTools.GetQuestieDB()
+        local provider = database and database[entity]
         if provider and type(provider.Get) == "function" then
             local ok, name = pcall(provider.Get, id, "name")
             if ok and HasChinese(name) then cache[id] = name end

@@ -413,6 +413,14 @@ LibQuestieDB = {Npc = {Get = function(id, field)
     localizedNameReads = localizedNameReads + 1
     return id == 6 and "狗头人歹徒" or nil
 end}}
+if TEST_PLUGIN_LANGUAGE then
+    local namedQuestieDB = LibQuestieDB
+    LibQuestieDB = nil
+    function GetLibQuestieDB(contract, addonName)
+        assert(contract == 6 and addonName == "wow_tools", "Incorrect named QuestieDB contract")
+        return namedQuestieDB
+    end
+end
 function GetInventoryItemLink(unit, slot)
     assert(unit=="player" and slot==16)
     return pole and "fishing-pole" or "sword"
@@ -635,7 +643,7 @@ if flavor == "forerver" then
     end
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
-    assert(bestiary.sourceVersion == "2.4.16" and prr.sourceVersion == "1.10.0" and lueur.sourceVersion == "2.2.1",
+    assert(bestiary.sourceVersion == "2.4.17" and prr.sourceVersion == "1.10.1" and lueur.sourceVersion == "2.2.1",
         "Adopted source versions differ")
     if TEST_THIRD_PARTY_DISABLED then
         assert(not bestiary.db and not bestiary.BuildBestiary and not RaynnaBestiaryAPI,

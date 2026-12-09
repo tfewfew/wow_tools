@@ -45,6 +45,7 @@ end
 -- columns -- { [key] = font string } of the header;
 -- options:
 --   sortable      -- { key, ... } the columns that can be sorted by
+--   buttons       -- optional { [key] = button } for existing header hit areas
 --   descendingFirst -- { [key] = true } columns whose first click sorts from the
 --                   largest (numbers: DKP, level, date); others start from A
 --   state()       -- the current { key, ascending } or nil (the list's own order)
@@ -63,8 +64,11 @@ function ns.UI.SortHeader(columns, options)
 
     for _, key in ipairs(options.sortable) do
         local column = columns[key]
-        local button = CreateFrame("Button", nil, column:GetParent())
-        button:SetAllPoints(column)
+        local button = options.buttons and options.buttons[key]
+        if not button then
+            button = CreateFrame("Button", nil, column:GetParent())
+            button:SetAllPoints(column)
+        end
         button:SetScript("OnClick", function()
             local state = options.state()
             local ascending = not descendingFirst[key]
@@ -74,12 +78,12 @@ function ns.UI.SortHeader(columns, options)
             options.onSort(key, ascending)
             header:Refresh()
         end)
-        button:SetScript("OnEnter", function()
+        button:HookScript("OnEnter", function()
             if not IsActive(key) then
                 SetColor(column, HOVER_COLOR)
             end
         end)
-        button:SetScript("OnLeave", function()
+        button:HookScript("OnLeave", function()
             if not IsActive(key) then
                 SetColor(column, NORMAL_COLOR)
             end

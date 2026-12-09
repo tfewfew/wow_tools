@@ -25,8 +25,8 @@ local function newerInstalledProvider()
             break
         end
     end
-    if newer and type(LibQuestieDB) == 'table' then
-        return LibQuestieDB
+    if newer then
+        return WoWTools.GetQuestieDB()
     end
 end
 Addon.ReferenceMetadata = {}

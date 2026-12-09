@@ -60,7 +60,8 @@
           "background-scans/2.2.16/manifest.json",
           "background-scans/2.2.24/manifest.json",
           "background-scans/2.2.34/manifest.json",
-          "background-scans/2.2.36/manifest.json"
+          "background-scans/2.2.36/manifest.json",
+          "background-scans/2.2.41/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

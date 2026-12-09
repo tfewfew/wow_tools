@@ -53,8 +53,8 @@ local function CoordsTexture(parent, coords)
 end
 
 -- A column tab under a title: the left and right edges and the middle.
-local function CreateColumnTab(parent)
-    local tab = CreateFrame("Frame", nil, parent)
+local function CreateColumnTab(parent, isSortable)
+    local tab = CreateFrame(isSortable and "Button" or "Frame", nil, parent)
     tab:SetHeight(TITLE_HEIGHT)
     local left = CoordsTexture(tab, TAB_LEFT_COORDS)
     left:SetPoint("TOPLEFT")
@@ -127,20 +127,31 @@ local function CreateHeader(list, titles, options)
     titles:SetHeight(TITLE_HEIGHT)
     local titleCells = CreateCells(titles, options.columns, "GameFontNormalSmall")
     local nameTitle = titles:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
-    nameTitle:SetPoint("LEFT", TAB_TEXT_INSET, 0)
+    local leadingWidth = options.leadingWidth or 0
+    nameTitle:SetPoint("LEFT", leadingWidth + TAB_TEXT_INSET, 0)
     nameTitle:SetJustifyH("LEFT")
 
     -- the tabs: one over every column, the name tab up to the first column
     list.columnTabs = {}
+    local sortButtons = {}
     for i, cell in ipairs(titleCells) do
-        local tab = CreateColumnTab(titles)
+        local key = options.sort and options.columns[i].key
+        local tab = CreateColumnTab(titles, key ~= nil and key ~= false)
+        if key then
+            sortButtons[key] = tab
+        end
         list.columnTabs[i] = tab
         tab:SetPoint("LEFT", cell, "LEFT", -TAB_OUTSET, 0)
         tab:SetPoint("RIGHT", cell, "RIGHT", TAB_OUTSET, 0)
         AddColumnTooltip(tab, options.columns[i])
     end
-    local nameTab = CreateColumnTab(titles)
-    nameTab:SetPoint("LEFT", 0, 0)
+    local nameTab = CreateColumnTab(titles, options.sort and options.titleKey)
+    nameTab:SetPoint("LEFT", leadingWidth, 0)
+    if leadingWidth > 0 then
+        local leadingTab = CreateColumnTab(titles)
+        leadingTab:SetPoint("LEFT")
+        leadingTab:SetWidth(leadingWidth)
+    end
     if titleCells[1] then
         nameTab:SetPoint("RIGHT", titleCells[1], "LEFT", -TAB_OUTSET, 0)
         nameTitle:SetPoint("RIGHT", titleCells[1], "LEFT", -COLUMN_GAP, 0)
@@ -153,6 +164,7 @@ local function CreateHeader(list, titles, options)
     local sortable = {}
     if options.titleKey then
         sortColumns[options.titleKey] = nameTitle
+        sortButtons[options.titleKey] = nameTab
         table.insert(sortable, options.titleKey)
     end
     for i, column in ipairs(options.columns) do
@@ -165,6 +177,7 @@ local function CreateHeader(list, titles, options)
     if options.sort then
         list.sortHeader = ns.UI.SortHeader(sortColumns, {
             sortable = sortable,
+            buttons = sortButtons,
             descendingFirst = options.sort.descendingFirst,
             state = options.sort.state,
             onSort = options.sort.onSort,
@@ -176,6 +189,7 @@ end
 -- columns -- { { title, width, key, tooltip }, ... } (tooltip -- a hint on the
 -- hover of the column title, optional); rowHeight, iconSize,
 -- onIconClick(iconButton, mouseButton) -- a click on the icon (optional);
+-- leadingWidth -- room for a column to the left of the item icon (optional);
 -- nameRightInset -- room right of the name in a list without columns (optional);
 -- onCreateRow(row) -- more regions for a row (optional); iconTop -- the icon
 -- at the top of the row instead of its middle (optional);
@@ -282,9 +296,9 @@ function ns.UI.ColumnList(parent, options)
             onClick = options.onIconClick,
         })
         if options.iconTop then
-            row.icon:SetPoint("TOPLEFT", TAB_OUTSET, -2)
+            row.icon:SetPoint("TOPLEFT", (options.leadingWidth or 0) + TAB_OUTSET, -2)
         else
-            row.icon:SetPoint("LEFT", TAB_OUTSET, 0)
+            row.icon:SetPoint("LEFT", (options.leadingWidth or 0) + TAB_OUTSET, 0)
         end
 
         row.cells = CreateCells(row, options.columns, "GameFontHighlightSmall")

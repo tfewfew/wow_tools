@@ -176,6 +176,7 @@ local function CreateTab(header, index, view)
 
     button:SetScript("OnClick", function()
         ns.db.settings.planner.waylaidTab = view.id
+        ns.Components.ItemWindow.ApplySize()
         WaylaidTab.Refresh()
     end)
     return button

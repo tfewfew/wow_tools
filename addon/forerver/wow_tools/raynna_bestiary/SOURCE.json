@@ -1,8 +1,8 @@
 {
   "name": "Raynna's Bestiary",
-  "version": "2.4.16",
+  "version": "2.4.17",
   "files": {
-    "RaynnaBestiary/Bestiary.lua": "b5509e4cff883ec6d5a5142898bf3c3b76dbde6d752f5f14bb43e5b27c982a95",
+    "RaynnaBestiary/Bestiary.lua": "8bffb69a801867a8dd5c49d41b006ba8f1b45c74e6306bfd8b670f680cc9cff9",
     "RaynnaBestiary/Bindings.xml": "2e843955136f2fd7f1441e5cd0f249baebd1c6d433a58d861804501c4563b1a2",
     "RaynnaBestiary/Browser.lua": "7c7a570a5f29832fcb962352802f1325dfa2b9bae0b22e2d9d46516942820d61",
     "RaynnaBestiary/Controller.lua": "3354285e9dcc4cefa8a76402cb7882c09f971dd02a2ff344345d0c48d5fdd33b",
@@ -20,7 +20,7 @@
     "RaynnaBestiary/ItemsMap.lua": "9941c14144deb8af2e90a2435488b9e21e3c330abbafcd6c709c42e635a062f5",
     "RaynnaBestiary/ItemsRelationships.lua": "104a803d5813c8b5bcb2a89d12de78510ef6c24d98a9eb36c67bf1ec8ef9cac5",
     "RaynnaBestiary/ItemsTheme.lua": "77de59e1feb4ee62711cf8195a9eee7b90ecc334fd60d9b4f262a3dc0b83814e",
-    "RaynnaBestiary/ItemsUI.lua": "22b4f485f5e61be05f553cd1334e8ff2f83a4b900940757696a5b90c4b0321c0",
+    "RaynnaBestiary/ItemsUI.lua": "9fa7f8bb8700fa05bb257313204ee4ba44df82c8071f18b6e74609d056a50022",
     "RaynnaBestiary/LICENSE-ClassicDB.txt": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
     "RaynnaBestiary/LICENSE-ForeverRecipes.txt": "fe823475224007af3759d541e269041368b387103ee1fd1d8199f01815abee78",
     "RaynnaBestiary/LICENSE-QuestieDB.txt": "d9937e385c401d234ef416b91f00290f8ea8e517f39ed4359aed99115770d8c9",
@@ -40,7 +40,7 @@
     "RaynnaBestiary/Portraits.lua": "42de1fd779c1bd2a51d892578d91670b755bdef56147e4ee2d95c617eefa2bbc",
     "RaynnaBestiary/README.md": "08f640529f69e66ffa4b31ce72e53e74c2746c7dcb15eb9d6e2fd43da7e0ebf4",
     "RaynnaBestiary/REFERENCE-SOURCES.txt": "603b0956cb3a66a957ead10300729f6db5478742355f8454252003bcb1f6a2e7",
-    "RaynnaBestiary/RaynnaBestiary.toc": "845de7498f593151c7769219eebf9da828a44c7441b642bbbd3da6fbe2c9818a",
+    "RaynnaBestiary/RaynnaBestiary.toc": "01592d96cf3ddc5cfd1080d7a5c80c20ecde1c16f40924f68d348bb31978af2d",
     "RaynnaBestiary/Relations.lua": "ab30ebf8fa1daebc0dc6919e5605192818e3d48c5aef76b16525d0e78e8832c2",
     "RaynnaBestiary/Search/Creatures.lua": "c21d94a1d4bb145a7496f759d83484a6404c5c39593879a32c890d7d5fbda40e",
     "RaynnaBestiary/Settings.lua": "c15332e6266a3141e65999d0977a51075e66ecde423da07984b0fd49b78a253e",
@@ -53,10 +53,10 @@
   },
   "repository": "https://github.com/raynna/raynnabestiary",
   "upstreamCommit": null,
-  "source": "The official 2.4.16 package supplies the inspection and creature search changes. The host adapts them to its localized source window and retains the local source providers.",
+  "source": "The official 2.4.17 package supplies the native loot row tooltip fixes. The host applies them to its localized source window and retains the local source providers.",
   "license": "Bundled GPL-3.0 and data-source notices retained",
-  "release": "https://www.curseforge.com/wow/addons/beastiary/files/9947955",
-  "packageSHA256": "3a4680bfa0e5847bbb7b501f9dbba2d8e575d276ee36fcbf3f94ae30290b0c14",
+  "release": "https://www.curseforge.com/wow/addons/beastiary/files/10136758",
+  "packageSHA256": "6381a263948642c2f0d1064ebc7174c6c80e67110a3c102e05c68e5c86304bac",
   "data": {
     "QuestieDB": {
       "version": "1.1.10",

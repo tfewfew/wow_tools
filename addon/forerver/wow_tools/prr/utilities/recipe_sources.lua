@@ -16,7 +16,8 @@ function Sources.TrainerLocation(npcID)
             location = location .. string.format(" (%.1f, %.1f)", trainer.x * 100, trainer.y * 100)
         end
     end
-    local provider = LibQuestieDB and LibQuestieDB.Npc
+    local database = not location and WoWTools.GetQuestieDB()
+    local provider = database and database.Npc
     if not location and provider and type(provider.Get) == "function" and C_Map and C_Map.GetAreaInfo then
         local ok, zoneID = pcall(provider.Get, npcID, "zoneID")
         if ok and not (issecretvalue and issecretvalue(zoneID)) and type(zoneID) == "number" and zoneID > 0 then

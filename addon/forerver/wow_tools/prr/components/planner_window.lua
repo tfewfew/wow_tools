@@ -44,6 +44,7 @@ local REAGENT_ICON_SIZE = 18
 local REAGENT_ICON_GAP = 3
 local MAX_REAGENT_ICONS = 8
 local WAYLAID_CRATES_MIN_WIDTH = 1000
+local WAYLAID_WRITS_MIN_WIDTH = 1390
 
 local TABS = {
     { id = "prices", title = "planner.tab_prices", component = "PricesTab" },
@@ -185,6 +186,9 @@ end
 function PlannerWindow.Width()
     local width = Config.PLANNER_LAYOUT_WIDTHS[ns.db.settings.planner.layout] or Config.PLANNER_WIDTH
     if ns.db.settings.window.tab == "waylaid_crates" then
+        if ns.db.settings.planner.waylaidTab == "writs" then
+            return math.max(width, WAYLAID_WRITS_MIN_WIDTH)
+        end
         return math.max(width, WAYLAID_CRATES_MIN_WIDTH)
     end
     return width

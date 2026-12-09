@@ -5,22 +5,23 @@ WoWTools.raynnaBestiary.RegisterSource(function(...)
 local _, Addon = ...
 local T = Addon.Text
 local bestiaryFrame, selectedSubject, showingPreview, isPinned = nil, nil, false, false
-local sourceRows, requestedItems = {}, {}
+local requestedItems = {}
 local controllerColumn, controllerRow, highlightedRow
 local columns = { { rows = {}, offset = 0 }, { rows = {}, offset = 0 } }
 local itemLockedForInspect = false
-local rowTooltipLevel, rowTooltipStrata
+local tooltipRow, rowTooltipLevel, rowTooltipStrata
 
 -- Tooltip ownership and layering
-local function hideRowTooltip()
-    GameTooltip:Hide()
+local function hideRowTooltip(row)
+    if not tooltipRow or (row and row ~= tooltipRow) then return end
+    if GameTooltip:IsOwned(tooltipRow) then GameTooltip:Hide() end
     if rowTooltipLevel then
         GameTooltip:SetFrameLevel(rowTooltipLevel)
         if rowTooltipStrata then
             GameTooltip:SetFrameStrata(rowTooltipStrata)
         end
-        rowTooltipLevel, rowTooltipStrata = nil, nil
     end
+    tooltipRow, rowTooltipLevel, rowTooltipStrata = nil, nil, nil
 end
 
 local function prrItemWindow()
@@ -194,7 +195,10 @@ local function refreshWindow()
             row:ClearAllPoints()
             row:SetPoint('TOPLEFT', 10, -15 - (i - 1) * rowHeight)
             row.location:SetShown(not not selectedSubject.itemID)
-            row.entry = entries[column.offset + i]
+            local entry = entries[column.offset + i]
+            local refreshHover = tooltipRow == row and GameTooltip:IsOwned(row) and row.entry ~= entry
+            if refreshHover then hideRowTooltip(row) end
+            row.entry = entry
             row:SetShown(row.entry ~= nil)
             if row.entry then
                 local item, sourceRecord = row.entry.id, row.entry.drop
@@ -253,6 +257,7 @@ local function refreshWindow()
                     end
                 end
             end
+            if refreshHover and entry and row:IsMouseOver() then row:GetScript('OnEnter')(row) end
         end
     end
     bestiaryFrame:SetHeight(116 + questSpace + maximumRows * rowHeight)
@@ -287,10 +292,8 @@ local function ControllerInput(_, key)
         if column.rows[nextRow] and column.rows[nextRow].entry then
             SelectControllerRow(controllerColumn, nextRow)
         elseif nextRow < 1 or nextRow > #column.rows then
-            local previousOffset = column.offset
             column.offset = column.offset + delta
             refreshWindow()
-            if column.offset ~= previousOffset then hideRowTooltip() end
         end
     elseif key == 'PAD1' then
         highlightedRow:Click('LeftButton')
@@ -378,6 +381,8 @@ local function hoveredItemID()
 end
 
 local function showHoveredItem()
+    local owner = GameTooltip:GetOwner()
+    if owner and owner.raynnaBestiaryLootRow then return false end
     if Addon.db.bestiary.itemHover == false then
         return false
     end
@@ -510,7 +515,6 @@ function Addon.BuildBestiary()
         column.section = createLabel(column.frame, 9, 10, 0, 280)
         column.scrollbar = Addon.Scrollbar(column.frame, function(value)
             column.offset = value
-            hideRowTooltip()
             refreshWindow()
         end)
         column.scrollbar:SetPoint('TOPRIGHT', -3, -15)
@@ -518,13 +522,13 @@ function Addon.BuildBestiary()
         column.empty:SetWordWrap(true)
         column.frame:SetScript('OnMouseWheel', function(_, delta)
             column.offset = column.offset - delta
-            hideRowTooltip()
             refreshWindow()
         end)
 
         -- Source rows and their detailed tooltips
         for i = 1, 7 do
             local row = CreateFrame('Button', nil, column.frame)
+            row.raynnaBestiaryLootRow = true
             row:SetSize(278, 24)
             row:SetPoint('TOPLEFT', 10, -15 - (i - 1) * 24)
             row:SetHighlightTexture('Interface\\QuestFrame\\UI-QuestTitleHighlight', 'ADD')
@@ -570,6 +574,7 @@ function Addon.BuildBestiary()
                         rowTooltipLevel = GameTooltip:GetFrameLevel()
                         rowTooltipStrata = GameTooltip:GetFrameStrata()
                     end
+                    tooltipRow = self
                     GameTooltip:SetOwner(self, 'ANCHOR_RIGHT')
                     if selectedSubject.itemID then
                         GameTooltip:SetText(self.entry.drop.name)
@@ -648,7 +653,7 @@ function Addon.BuildBestiary()
                 end
             end)
             row:SetScript('OnLeave', hideRowTooltip)
-            sourceRows[#sourceRows + 1] = row
+            row:SetScript('OnHide', hideRowTooltip)
             column.rows[i] = row
         end
     end
@@ -670,7 +675,6 @@ function Addon.BuildBestiary()
     bestiaryFrame.skinningFooter:SetTextColor(0.65, 0.65, 0.55)
     bestiaryFrame:SetScript('OnMouseWheel', function(_, delta)
         columns[1].offset = columns[1].offset - delta
-        hideRowTooltip()
         refreshWindow()
     end)
     if bestiaryFrame.EnableGamePadButton then
@@ -680,13 +684,7 @@ function Addon.BuildBestiary()
         if bestiaryFrame.EnableGamePadButton then bestiaryFrame:EnableGamePadButton(false) end
         SelectControllerRow(nil, nil)
         isPinned, itemLockedForInspect = false, false
-        local owner = GameTooltip:GetOwner()
-        for _, row in ipairs(sourceRows) do
-            if owner == row then
-                hideRowTooltip()
-                break
-            end
-        end
+        hideRowTooltip()
     end)
 
     -- Lifetime rules and native tooltip hooks

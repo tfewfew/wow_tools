@@ -7,6 +7,16 @@ local ADDON, ns = ...
 ns.Localization.Add("pt", [==[
 {
     "waylaid_writs": {
+        "shopping": "Para a lista de compras",
+        "shopping_selection_title": "Selecionadas:",
+        "shopping_summary": "%d ordens, +%d reputação, %s no total",
+        "shopping_requires_auctionator": "Requer o Auctionator.",
+        "shopping_select": "Selecione as ordens que deseja comprar.",
+        "shopping_hint": "Cria uma lista de compras do Auctionator com as ordens selecionadas e os itens necessários para entregá-las.",
+        "shopping_list_name": "%s: Writs",
+        "shopping_done": "Lista de compras do Auctionator «%s» criada.",
+        "completed": "Concluído",
+        "destination": "Destino",
         "status": "Estado",
         "active": "Aceito",
         "active_summary": "Aceitos: %d   ·   Reputação base ao entregar: +%d",
