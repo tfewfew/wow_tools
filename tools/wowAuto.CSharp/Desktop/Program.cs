@@ -89,6 +89,7 @@ internal static class Program
             form.Enabled = false;
             try
             {
+                await form.RestoreDisplays();
                 await automation.DisposeAsync();
                 await pipe.DisposeAsync();
             }

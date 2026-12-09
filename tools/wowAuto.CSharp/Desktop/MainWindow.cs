@@ -9,6 +9,7 @@ internal sealed partial class MainWindow : GrayForm
     private readonly Automation automation;
     private readonly CommandProcessor commands;
     private readonly DesktopServices desktop;
+    private readonly DisplayPower displayPower = new();
     private readonly GrayTabs tabs = Ui.Tabs(112);
     private readonly FlowLayoutPanel list = new()
     {
@@ -37,8 +38,22 @@ internal sealed partial class MainWindow : GrayForm
         tabs.Size = ClientSize;
         tabs.Dock = DockStyle.Fill;
         Controls.Add(tabs);
-        var header = new Panel { Dock = DockStyle.Top, Height = Ui.Length(75) };
+        var header = new Panel { Dock = DockStyle.Top, Width = ClientSize.Width, Height = Ui.Length(75) };
         Ui.Title(header, "wowAuto", 20, 14, 230, 45, 23);
+        var displayButton = Ui.Button(header, "熄屏（键盘唤醒）", 1132, 20, 178, 35);
+        displayButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        displayButton.Click += async (_, _) =>
+        {
+            displayButton.Enabled = false;
+            try { await displayPower.TurnOffUntilKey(); }
+            catch (Exception error)
+            {
+                automation.Log(null, "error", error.Message);
+                if (Enabled)
+                    MessageBox.Show(this, error.Message, "熄屏", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally { displayButton.Enabled = true; }
+        };
         Controls.Add(header);
         BuildProcessPage();
         BuildCreationPage();
@@ -57,6 +72,8 @@ internal sealed partial class MainWindow : GrayForm
         timer.Interval = automation.Config.Effective.Operations.UiRefreshMs;
         timer.Tick += (_, _) => Render();
     }
+
+    public Task RestoreDisplays() => displayPower.Restore();
 
     private void BuildProcessPage()
     {
