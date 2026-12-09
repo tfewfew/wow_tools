@@ -318,6 +318,16 @@ class Processor:
                 raise ValueError("Source changed during processing")
             os.replace(copy, path)
 
+    def encode_candidate(self, source, candidate, processing):
+        processing = f"{processing},asetpts=N/SR/TB"
+        self.run_ffmpeg(
+            *self.input_args(source), "-map", "0:a:0",
+            "-af", processing,
+            "-map_metadata", "0", "-c:a", "libvorbis", "-q:a", VORBIS_QUALITY, "-threads", "1",
+            "-f", "ogg", "-y", candidate,
+        )
+        return self.inspect(candidate, reference=source, processing=processing)
+
     def render(self, item, result):
         source = item.path
         before, shaped = item.audio, item.after_eq
@@ -335,6 +345,7 @@ class Processor:
         gain_limit = limiter_ceiling - shaped.peak + MAX_LIMITER_REDUCTION
         gain = min(wanted, gain_limit)
         output_gain = 0.0
+        duration_tolerance_us = DURATION_TOLERANCE_MS * 1000
 
         with temp_file(self.cache.objects, ".partial") as candidate:
             for attempt in range(4):
@@ -344,15 +355,13 @@ class Processor:
                 )
                 processing = (
                     f"asetpts=N/SR/TB,{VOICE_EQ},volume={gain:.4f}dB,{limiter},"
-                    f"volume={output_gain:.4f}dB,asetpts=N/SR/TB"
+                    f"volume={output_gain:.4f}dB"
                 )
-                self.run_ffmpeg(
-                    *self.input_args(source), "-map", "0:a:0",
-                    "-af", processing,
-                    "-map_metadata", "0", "-c:a", "libvorbis", "-q:a", VORBIS_QUALITY, "-threads", "1",
-                    "-f", "ogg", "-y", candidate,
-                )
-                after, similarity = self.inspect(candidate, reference=source, processing=processing)
+                after, similarity = self.encode_candidate(source, candidate, processing)
+                if after.duration_us - before.duration_us > duration_tolerance_us:
+                    # A short final block can decode as a longer Vorbis tail. A small
+                    # silent pad can move the ending out of that block. Recheck the result.
+                    after, similarity = self.encode_candidate(source, candidate, f"{processing},apad=pad_len=128")
                 if after.peak is None:
                     raise ValueError("Encoded audio unexpectedly has no signal")
                 if after.peak > MAX_PEAK:
@@ -371,7 +380,7 @@ class Processor:
                 raise ValueError(f"Encoded true peak remains above {MAX_PEAK} dBTP")
             if (before.sample_rate, before.layout) != (after.sample_rate, after.layout):
                 raise ValueError("Sample rate or channel layout changed")
-            if abs(before.duration_us - after.duration_us) > DURATION_TOLERANCE_MS * 1000:
+            if abs(before.duration_us - after.duration_us) > duration_tolerance_us:
                 raise ValueError(f"Duration changed by more than {DURATION_TOLERANCE_MS} ms")
             if shaped.lufs is not None and after.lufs is None:
                 raise ValueError("Encoded audio has no measurable loudness")
