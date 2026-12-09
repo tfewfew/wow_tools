@@ -8,7 +8,7 @@ namespace WowAuto.Desktop;
 internal sealed class DisplayPower
 {
     private const byte PowerMode = 0xD6;
-    private const uint PowerOn = 0x01, PowerOff = 0x04;
+    private const uint PowerOn = 0x01, DpmsOff = 0x04, DisplayOff = 0x05;
     private KeyboardWake? keyboard;
     private Task? operation;
 
@@ -45,6 +45,7 @@ internal sealed class DisplayPower
             throw new InvalidOperationException("当前 Windows 会话没有可控制的显示器。");
 
         var groups = new List<PhysicalMonitor[]>();
+        var targets = new List<(PhysicalMonitor Display, uint OffValue)>();
         var changed = new List<PhysicalMonitor>();
         try
         {
@@ -62,19 +63,21 @@ internal sealed class DisplayPower
                 {
                     if (wake.IsCompleted)
                         return;
-                    if (!SupportsPowerControl(display.Handle))
+                    if (ReadPowerOffValue(display.Handle) is not uint offValue)
                         throw new InvalidOperationException($"显示器「{display.Description}」需要通过当前连接提供 DDC/CI 的熄屏和亮屏控制。");
+                    targets.Add((display, offValue));
                 }
             }
 
-            foreach (PhysicalMonitor display in groups.SelectMany(group => group))
+            foreach (var (display, offValue) in targets)
             {
                 if (wake.IsCompleted)
                     return;
                 // A DDC write can reach the monitor before the driver reports an error.
                 changed.Add(display);
-                if (!SetVCPFeature(display.Handle, PowerMode, PowerOff))
-                    throw new Win32Exception(Marshal.GetLastWin32Error(), $"无法关闭显示器「{display.Description}」。");
+                if (!SetVCPFeature(display.Handle, PowerMode, offValue))
+                    throw new Win32Exception(Marshal.GetLastWin32Error(),
+                        $"无法关闭显示器「{display.Description}」（DDC/CI D6={offValue:X2}）。");
             }
             await wake.ConfigureAwait(false);
         }
@@ -97,16 +100,26 @@ internal sealed class DisplayPower
         }
     }
 
-    private static bool SupportsPowerControl(nint monitor)
+    private static uint? ReadPowerOffValue(nint monitor)
     {
         if (!GetCapabilitiesStringLength(monitor, out uint length) || length == 0)
-            return false;
+            return null;
         var capabilities = new StringBuilder(checked((int)length));
         if (!CapabilitiesRequestAndCapabilitiesReply(monitor, capabilities, length))
-            return false;
-        Match power = Regex.Match(capabilities.ToString(), @"\bD6\s*\(([^()]*)\)", RegexOptions.IgnoreCase);
+            return null;
+        return SelectPowerOffValue(capabilities.ToString());
+    }
+
+    private static uint? SelectPowerOffValue(string capabilities)
+    {
+        Match power = Regex.Match(capabilities, @"\bD6\s*\(([^()]*)\)", RegexOptions.IgnoreCase);
         string[] values = power.Groups[1].Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        return values.Contains("01") && values.Contains("04");
+        if (!values.Contains("01"))
+            return null;
+        if (values.Contains("04"))
+            return DpmsOff;
+        // D6 also defines a write-only display-off command, advertised by monitors such as the XG32UCWG.
+        return values.Contains("05") ? DisplayOff : null;
     }
 
     private static async Task<bool> RestoreMonitor(nint monitor)
