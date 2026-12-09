@@ -1,7 +1,8 @@
 {
-  "default_client": "1.60.1.71139",
+  "default_client": "1.60.1.71346",
   "client_loudness_lufs": {
-    "1.60.1.71139": -19.4
+    "1.60.1.71139": -19.4,
+    "1.60.1.71346": -19.4
   },
   "cache_profile": "dialogue-q7-v1",
   "max_true_peak_dbtp": -5.0,
