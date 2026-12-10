@@ -61,7 +61,8 @@
           "background-scans/2.2.24/manifest.json",
           "background-scans/2.2.34/manifest.json",
           "background-scans/2.2.36/manifest.json",
-          "background-scans/2.2.41/manifest.json"
+          "background-scans/2.2.41/manifest.json",
+          "background-scans/2.2.47/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -118,7 +119,8 @@
           "background-scans/2.0.4-20261202/manifest.json",
           "background-scans/2.0.4-20261204/manifest.json",
           "background-scans/2.0.4-20261206/manifest.json",
-          "background-scans/2.0.4-20261207/manifest.json"
+          "background-scans/2.0.4-20261207/manifest.json",
+          "background-scans/2.0.4-20261210/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -230,7 +232,8 @@
           "profession-panel-close/12.12.0/manifest.json",
           "profession-panel-close/12.15.0/manifest.json",
           "profession-panel-close/12.16.0/manifest.json",
-          "profession-panel-close/12.18.0/manifest.json"
+          "profession-panel-close/12.18.0/manifest.json",
+          "profession-panel-close/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -242,7 +245,8 @@
           "quest-log-coalesce/12.11.1/manifest.json",
           "quest-log-coalesce/12.12.0/manifest.json",
           "quest-log-coalesce/12.14.0/manifest.json",
-          "quest-log-coalesce/12.15.0/manifest.json"
+          "quest-log-coalesce/12.15.0/manifest.json",
+          "quest-log-coalesce/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -256,7 +260,8 @@
           "tracker-details-on-open-map/12.14.0/manifest.json",
           "tracker-details-on-open-map/12.15.0/manifest.json",
           "tracker-details-on-open-map/12.16.0/manifest.json",
-          "tracker-details-on-open-map/12.18.0/manifest.json"
+          "tracker-details-on-open-map/12.18.0/manifest.json",
+          "tracker-details-on-open-map/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -266,7 +271,8 @@
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
           "minimap-quest-icons-only/12.17.1/manifest.json",
-          "minimap-quest-icons-only/12.18.0/manifest.json"
+          "minimap-quest-icons-only/12.18.0/manifest.json",
+          "minimap-quest-icons-only/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

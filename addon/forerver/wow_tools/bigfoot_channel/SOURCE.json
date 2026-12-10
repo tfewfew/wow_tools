@@ -326,7 +326,8 @@
     },
     "Libs/Ace3/AceDB-3.0/AceDB-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceDB-3.0/AceDB-3.0.lua",
-      "sha256": "9e755ea356454445dcbd3870768a0759e598fe89c220b05fde04d3b3ecded172"
+      "sha256": "656d1b203f5e8c136d4776dece11654de0364ffc87ee9bb7b17a1e8b7c8ea3ff",
+      "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277"
     },
     "Libs/Ace3/AceDBOptions-3.0/AceDBOptions-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceDBOptions-3.0/AceDBOptions-3.0.lua",
@@ -434,7 +435,8 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua",
-      "sha256": "43db0151f5ff7daaeb5bba3cb99d2aa6d8f0a0b8f5bf47477d274ee7b5d43773"
+      "sha256": "29875224180692b3d74ac31527e6769440dc881f2ee9d0f7a4482d17c326cd53",
+      "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Icon.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Icon.lua",

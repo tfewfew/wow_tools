@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "tracker-details-on-open-map",
+  "version": "12.19.0",
+  "patch": "fix.patch",
+  "patchSha256": "14607dcc82cd47bf3b32498a3437a7a1f5cae7cc6595d8dc7563ac6bf68d71ec",
+  "files": [
+    {
+      "path": "Questie/Modules/Tracker/TrackerUtils.lua",
+      "originalSha256": "3f894cd7720b7fcef94d92a37b2b3f78679b668a28a8ead2b890a8183f54af34",
+      "patchedSha256": "ec3e7e11b7dfb4b27024b134228789b897c3a7d5688d1a44bda88337b4670be9"
+    }
+  ],
+  "loadOrder": [
+    "Modules/TaintWatch/TaintWatch.lua",
+    "Modules/QuestieCompat.lua",
+    "Modules/Tracker/TrackerUtils.lua",
+    "Modules/Tracker/LinePool/TrackerMenu.lua",
+    "Modules/Tracker/LinePool/TrackerLine.lua"
+  ]
+}

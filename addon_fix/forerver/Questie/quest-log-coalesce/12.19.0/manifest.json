@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "quest-log-coalesce",
+  "version": "12.19.0",
+  "patch": "fix.patch",
+  "patchSha256": "6d433552caff3f2292673df213757f5c24a5c89d4a25b839d7fdc7ef85ae3729",
+  "files": [
+    {
+      "path": "Questie/Modules/EventHandler/QuestEventHandler.lua",
+      "originalSha256": "98ce96fe24835f9c637f41583af887258419981b2523fb115e7ddfbd3be5bf4c",
+      "patchedSha256": "2626454fc5f25294e000c2fbe6caa66bca58ccee41b45b1afd6fa10ce201cef4"
+    }
+  ],
+  "loadOrder": [
+    "Modules/EventHandler/EventHandler.lua",
+    "Modules/EventHandler/QuestEventHandler.lua",
+    "Modules/Quest/QuestLogCache.lua",
+    "Modules/Quest/QuestgiverFrame.lua"
+  ]
+}

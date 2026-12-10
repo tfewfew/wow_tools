@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.3（整合包） | e021a78c231b00672343dca06e39c058333b9905，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-08 | BF-01、BF-02、BF-03、BF-04 | 官方聊天和频道过滤源码一致，更新宿主使用的 8 个 Ace3 文件 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.3（整合包） | e021a78c231b00672343dca06e39c058333b9905，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 1.60.1.3 官方聊天和过滤源码一致，跨服同步 AceDB 及 Heading 控件兼容修复 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 拾取及收藏弹窗点击在首个角色银行栏位开通后才调用原生打开背包 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
@@ -170,3 +170,9 @@
 - 无限服 QuestieDB 1.1.12 的 发布文件按官方包核对。Raynna 的名称和关系查询及 PRR 的训练师位置查询优先使用 GetLibQuestieDB(6, "wow_tools")，旧版 QuestieDB 仍可提供旧全局入口。
 - DungeonsForever 2.2.41 的四个补丁目标与该版官方包一致，区域提示源文件有新增代码，依然在背包及任务事件后清空书籍缓存。继续复用限频和缓存补丁，并登记新哈希。
 - Clean Icons 12.1.5.70688-V5-1 的 GitHub 正式包版本及发布资产 SHA-256 与锁定值一致。沿用无限服适用范围。
+
+## 2026-12-10 正式版与补丁复核
+
+- 官方大脚 1.60.1.3 的版本及聊天源码基线一致。从时光服新版整合包同步两服共用的 AceDB 区域判断与 Heading 受限值检查，按本服设置入口核对。PRR、Raynna、Lueur、Better Vendor UI、PetXPBarPlus、3D 头像及 ls_Toasts 已对齐正式版，Clean Icons 官方资产指纹与锁定值一致。
+- Questie 12.19.0 的技能面板退出、地图任务详情和小地图过滤补丁可复用；任务日志补丁保留新版 JourneyWindow.Refresh，在同一批扫描后刷新任务对话并保留待补查标记。两服 Questie 均使用对应的 QuestieDB 1.1.12 包。
+- DungeonsForever 2.2.47 继续保留本地书籍缓存及巡检限频，Prof 2.0.4 同版源码保留 5 秒 HUD 与 0.25 秒悬停刷新。Explore、Spell、PIG 银行标签与 QuestieTrace 继续适用现有补丁。

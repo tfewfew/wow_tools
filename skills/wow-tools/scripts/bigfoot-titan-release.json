@@ -1,8 +1,8 @@
 {
-  "version": "3.80.2.276",
-  "upstreamCommit": "caae1533a5331d666c7b78d44544b6285c1a3424",
-  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.276/full-3.80.2.276.zip",
-  "packageSha256": "a623e68697220ce5ca55a08aaf3aea68be9c1eb1b62bf8d52746567ad3ed8aa3",
+  "version": "3.80.2.277",
+  "upstreamCommit": "06af6eef278b3aa8b424f9c5e95e3e6467b14594",
+  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277",
+  "packageSha256": "9cfed5a41463b5c43cd204d4dd646e34e5d29407c1f21090ac47d2a46dfc78b9",
   "modules": {
     "!!!Libs": [
       {
@@ -22,22 +22,14 @@
         "installedSha256": "72ee55a8d78fc4710269e7ebad07845133a8a34f8d379b49ef96b2f4070031ec"
       }
     ],
-    "BGLite": [
-      {
-        "path": "Core/function1.lua",
-        "originalSha256": [
-          "787a6ddbe9afa99a4c9b0159d07a59b4c4ec6fc6123c733a781d6d5923516ea4"
-        ],
-        "installedSha256": "a2d21b7f9050a21d483f358e6e070fd4670336c702af999f72cac87b1d5e8e83"
-      }
-    ],
     "BigFoot": [
       {
         "path": "Version.cn.lua",
         "originalSha256": [
-          "f10bd4f0aa4ec398459731a7766adf8c5aa7a31cf2958fb483da3d83a5b60738"
+          "f10bd4f0aa4ec398459731a7766adf8c5aa7a31cf2958fb483da3d83a5b60738",
+          "7663bec78199c1ec2c8928354dda691b4618383780af923f2c1285f82330d703"
         ],
-        "installedSha256": "7663bec78199c1ec2c8928354dda691b4618383780af923f2c1285f82330d703"
+        "installedSha256": "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99"
       }
     ],
     "HunterAssist": [
@@ -71,112 +63,126 @@
         "path": "classes/druid.lua",
         "originalSha256": [
           "2b6b4bb4d296c98f87240aff597715075264165e8b832b446162f86ada8a59aa",
-          "7fd0b99c42c22ba1e1a4c94c2eba644a736ccbd196e5af468721f8e02fa953fe"
+          "7fd0b99c42c22ba1e1a4c94c2eba644a736ccbd196e5af468721f8e02fa953fe",
+          "4ac1f8aac546ec0b18c8f1bdc38bb743c97a86e2d6e99457882f023f075f6d05"
         ],
-        "installedSha256": "4ac1f8aac546ec0b18c8f1bdc38bb743c97a86e2d6e99457882f023f075f6d05"
+        "installedSha256": "fcd6f3bed910493657cd5926da6476eee020ab7f2aa89f3dbd34bfc9ee3f446d"
       },
       {
         "path": "classes/hunter.lua",
         "originalSha256": [
           "9bdbf45942a94bfa6123bc1829b7c23fca1b433efe8b86868d6016b5ddf122f6",
-          "bb1972d8c635c49575b5712ac5ec5f620f54b8b099e9aa03ff4bf7693f6d4d51"
+          "bb1972d8c635c49575b5712ac5ec5f620f54b8b099e9aa03ff4bf7693f6d4d51",
+          "b89fa223170cfe73dacceadcb3d1d0a3e6b310db56db5c189facce82e1ddd0a7"
         ],
-        "installedSha256": "b89fa223170cfe73dacceadcb3d1d0a3e6b310db56db5c189facce82e1ddd0a7"
+        "installedSha256": "c20a9a33df8740dea8dd17ae3a8c81420e50b51c66ff2a72e8a74c3e2b219e2f"
       },
       {
         "path": "classes/mage.lua",
         "originalSha256": [
           "60790aa8367c1d18144d50eab561e35d1dd086355e3afe8b74605f5c03162e1a",
-          "e745cfe995f3a73d7447d5beb150bdf8c384981f515689b1b05445d6e16d5d66"
+          "e745cfe995f3a73d7447d5beb150bdf8c384981f515689b1b05445d6e16d5d66",
+          "07fa4e56891363a619eb8e1827a947d99c7caa9b86c2a97cef2c6eea48ff7afa"
         ],
-        "installedSha256": "07fa4e56891363a619eb8e1827a947d99c7caa9b86c2a97cef2c6eea48ff7afa"
+        "installedSha256": "03ff9481134046abb8fd1b73aad7a597be9fc5734c239b4b24b7afe9db6c716b"
       },
       {
         "path": "classes/paladin.lua",
         "originalSha256": [
           "98af50db09bb14f1d2c36a6b75e461b080c116240f25805577bee9eed2fd7769",
-          "ca35a9486b10af722778a31e12da32aee1746f609b4d35b7c4eb5ebcebd01455"
+          "ca35a9486b10af722778a31e12da32aee1746f609b4d35b7c4eb5ebcebd01455",
+          "4f29cbc2e5c9d4ac8c5957360bfed86b6b937b4eec89126619fe268a6c4362b2"
         ],
-        "installedSha256": "4f29cbc2e5c9d4ac8c5957360bfed86b6b937b4eec89126619fe268a6c4362b2"
+        "installedSha256": "73b0f43de8f77ec1e2ac2493bdfbefc61028d55fd7efae73d1d372e7f848081a"
       },
       {
         "path": "classes/priest.lua",
         "originalSha256": [
           "63b83b2d35156ef034885fb0c9507fc13bf161db07be8a29e366658a2ffb46f1",
-          "8691a9cace2d4d6dd365997348b5942e19e9e75b571cac74e7c3b4e71f0ab868"
+          "8691a9cace2d4d6dd365997348b5942e19e9e75b571cac74e7c3b4e71f0ab868",
+          "3eb419670d6666202d384ec44706f5300a8a6535d34543a8d0bde722858d9a20"
         ],
-        "installedSha256": "3eb419670d6666202d384ec44706f5300a8a6535d34543a8d0bde722858d9a20"
+        "installedSha256": "ac78f528adbcff05a892c4f945a35d347d9324cc614e7078bbcc76ef6db470cd"
       },
       {
         "path": "classes/rogue.lua",
         "originalSha256": [
           "7338ae81c4c15ef4789fa64272bfe9f9af14e80c011e2d63570d87ce157e200a",
-          "c354c48cae7cae7995b0023839ed64b892443eecd2d6400122a469e7e94a653b"
+          "c354c48cae7cae7995b0023839ed64b892443eecd2d6400122a469e7e94a653b",
+          "a337dd7e0672da89360cd0c5767f2053f0f77267ae92248d02d2c048c9aafffe"
         ],
-        "installedSha256": "a337dd7e0672da89360cd0c5767f2053f0f77267ae92248d02d2c048c9aafffe"
+        "installedSha256": "5384eca1c1c5f67c7e3eed5f818ff440a5c426be76a1a2c15b660351d1baa77b"
       },
       {
         "path": "classes/shaman.lua",
         "originalSha256": [
           "1ac4c117475b6033ffa955296fabcac364d5e2f5837123f35e6799a06b947736",
-          "840d00ea333a430cbdb0206bc0fe52d161d62351491a26c34d04480c5772c801"
+          "840d00ea333a430cbdb0206bc0fe52d161d62351491a26c34d04480c5772c801",
+          "5d9a07be2266370de25efd1b69964f2cfb217b9fb2c49d09f497887f15036093"
         ],
-        "installedSha256": "5d9a07be2266370de25efd1b69964f2cfb217b9fb2c49d09f497887f15036093"
+        "installedSha256": "14507914a8042d18a5980d1d879c70fa51add046acf741ac0e0f0cd4d0704a3a"
       },
       {
         "path": "classes/warlock.lua",
         "originalSha256": [
           "7204066afc067d358b1d8812564af22fd63107eb2f7c6128ef82d00f46c904ce",
-          "cf553478bd9853d0a084319ced7a1d9d0d3813a0ef8f73cc9fdafde75be6453c"
+          "cf553478bd9853d0a084319ced7a1d9d0d3813a0ef8f73cc9fdafde75be6453c",
+          "8fadb5be689c6a36c69c14101ee1a2bbf0477d637057365f47b3c003499badfe"
         ],
-        "installedSha256": "8fadb5be689c6a36c69c14101ee1a2bbf0477d637057365f47b3c003499badfe"
+        "installedSha256": "7ee032f6854de23b3ffb04d5fd314a8812c5dd09b62cae56476db8fc61bdbf39"
       },
       {
         "path": "classes/warrior.lua",
         "originalSha256": [
           "3562d5c2ddca7962f729f8760265744196d530ab68df5ff5055bc071d1cddf14",
-          "b2b2e78f65078a74609b061c40b27c17e0e82d4c77e0b93f0b2b188a5e4678f4"
+          "b2b2e78f65078a74609b061c40b27c17e0e82d4c77e0b93f0b2b188a5e4678f4",
+          "fd9293ad17fb0eb9c17973d1477994c27ed2a03a09d4318866fbe5988e281728"
         ],
-        "installedSha256": "fd9293ad17fb0eb9c17973d1477994c27ed2a03a09d4318866fbe5988e281728"
+        "installedSha256": "4780cd3ca4e42e3aa8acbe8918545ef6b0174b8d1725334534c61ca96e690fa8"
       },
       {
         "path": "components/aura.lua",
         "originalSha256": [
           "11ec18ebc36c4405447f8ba36d48200cb93229315a39192b246f8eea123400e6",
-          "96154a29e92b968f7d8d4150c8922aab8f0724e8ae887e0dcd12dbe523137baa"
+          "96154a29e92b968f7d8d4150c8922aab8f0724e8ae887e0dcd12dbe523137baa",
+          "c0b983ee2f1b53f89bc4bb998f2d63e189be435cfda8d5c5b0f46e8c65853999"
         ],
-        "installedSha256": "c0b983ee2f1b53f89bc4bb998f2d63e189be435cfda8d5c5b0f46e8c65853999"
+        "installedSha256": "7ca7b69bedca7c669b9bc010ffd3a8c50bda511e2ed8c37f48710d595129cdd1"
       },
       {
         "path": "components/auracontainer.lua",
         "originalSha256": [
-          null
+          null,
+          "58565be48ee5ee36202315405fa9818bda9c5a1d0623e7b4f6491779ef1912ce"
         ],
-        "installedSha256": "58565be48ee5ee36202315405fa9818bda9c5a1d0623e7b4f6491779ef1912ce"
+        "installedSha256": "856af149ed829a8cf9d95a4d2f5672e5b24d87b788c237c20ae0bfe7b54ca51f"
       },
       {
         "path": "components/bucket.lua",
         "originalSha256": [
           "f1a80be5b388f3750491c4ffe12a43383be7f7569c1c758467dcd8c05385a234",
-          "fcba11e5fe87b7b5a5f41cf43bd0ee0541aa2f775df1dc7b32a7c44d6200f404"
+          "fcba11e5fe87b7b5a5f41cf43bd0ee0541aa2f775df1dc7b32a7c44d6200f404",
+          "6ac5e18d8b9f8749984dca24a69e14f6ef3ba6be7a9a65f0bc063d6fe5a19661"
         ],
-        "installedSha256": "6ac5e18d8b9f8749984dca24a69e14f6ef3ba6be7a9a65f0bc063d6fe5a19661"
+        "installedSha256": "cb49d85d2c24b0c1265f0f9b96dbea18754af0088fa6d8e351d12a74759f737b"
       },
       {
         "path": "components/display.lua",
         "originalSha256": [
           "2d51091741e26e34e6ab6cb36b02b49b116ac03eb638b00a4f9dc613fd26fea7",
-          "f3422c46a9487c4f5072053bc87e1cc5f102123e0bceba7224beb2416305ef09"
+          "f3422c46a9487c4f5072053bc87e1cc5f102123e0bceba7224beb2416305ef09",
+          "b8459bdbcbe67d30908b67aa8973c2686007efa605d172e9a1caa776e1684056"
         ],
-        "installedSha256": "b8459bdbcbe67d30908b67aa8973c2686007efa605d172e9a1caa776e1684056"
+        "installedSha256": "915c38d01e1997d4018382e3dcc6d2844bdb710ce39ad694565c4928bb58a2ce"
       },
       {
         "path": "components/effect.lua",
         "originalSha256": [
           "38e677a9fb12ccdbb0ddfb6870df250026f4dcfada63bb457fb333c26ac9db11",
-          "7a628ee84a7d6ff800f1b944b2355c0da1a96d335467cf5c4b81cab69cdd1e98"
+          "7a628ee84a7d6ff800f1b944b2355c0da1a96d335467cf5c4b81cab69cdd1e98",
+          "9a9e3b2850498f7dfc19d4c15aa4eb7fe81aaf8c553cd8e2f930c90353d0d0a6"
         ],
-        "installedSha256": "9a9e3b2850498f7dfc19d4c15aa4eb7fe81aaf8c553cd8e2f930c90353d0d0a6"
+        "installedSha256": "f23473dd2cfd5fc81d36608293edd985033173f3d24157f65b504cfadc3c4611"
       },
       {
         "path": "components/events.lua",
@@ -198,41 +204,46 @@
         "path": "components/overlay.lua",
         "originalSha256": [
           "b916206312a35afc89a4423fc6d55552ec39e993140c092581b3ae12ad6291a4",
-          "c6d100d2719cca27daabcb5890b136580c425b050847c905befd6a8c64fe3fce"
+          "c6d100d2719cca27daabcb5890b136580c425b050847c905befd6a8c64fe3fce",
+          "33f688cdd1cd0164d4386cb22d971d6b4aeeb84744dab0c94faa7e87719c3859"
         ],
-        "installedSha256": "33f688cdd1cd0164d4386cb22d971d6b4aeeb84744dab0c94faa7e87719c3859"
+        "installedSha256": "12c8ddcd8f0ab8de6808a4c0a1006cc2453f9c4a3426cb11c3326eec68e3cdfa"
       },
       {
         "path": "components/project.lua",
         "originalSha256": [
           "5b789139c9adb7340572751f51b63bd8a1ed364f5117d36b591e2f11a6226d8e",
-          "c65919bbf486250e0d337c67a85c11471f25901e35f1389d2f7800a781df0966"
+          "c65919bbf486250e0d337c67a85c11471f25901e35f1389d2f7800a781df0966",
+          "a85eddab430d3351dc6b38276768270f221b19b1b7c1e189c8ed49c02bb17974"
         ],
-        "installedSha256": "a85eddab430d3351dc6b38276768270f221b19b1b7c1e189c8ed49c02bb17974"
+        "installedSha256": "ff2f5a1329f21e0c6062b78ac412fe25870cfec5d6ddd376e17c02f260c51506"
       },
       {
         "path": "components/sound.lua",
         "originalSha256": [
           "82636b0cae83557fd56510fa475404cb6f14f6d7985df1f3d0601606e5710341",
-          "e7b3af6dba1141afdfb6a9b8bb2ca40f80c483020858b3a0c8ed22aa198dc2bc"
+          "e7b3af6dba1141afdfb6a9b8bb2ca40f80c483020858b3a0c8ed22aa198dc2bc",
+          "7a385d037b6c1f3593aa8f8095cb266a80cdc374f29ae0d2706480e2da95492f"
         ],
-        "installedSha256": "7a385d037b6c1f3593aa8f8095cb266a80cdc374f29ae0d2706480e2da95492f"
+        "installedSha256": "78cd7fb36a208b91657355232fedcd27ea2a43d6186bb228aa6bb04b0c619b89"
       },
       {
         "path": "components/spell.lua",
         "originalSha256": [
           "34e0ea6c70a30fe4a7869daa3599814ab271a5441ee4b95ab2a6e4e1c1ae3e70",
-          "a31c67ed08cc30ef09b6c377b1a2b53e062adab6c1d0e17c8afdefdfe7b1ea40"
+          "a31c67ed08cc30ef09b6c377b1a2b53e062adab6c1d0e17c8afdefdfe7b1ea40",
+          "31e96653a6cef3538587c1d19ccab75e3775d02f1962a65f7313aa80cd57a506"
         ],
-        "installedSha256": "31e96653a6cef3538587c1d19ccab75e3775d02f1962a65f7313aa80cd57a506"
+        "installedSha256": "83f91a209adcd48a1aaea2bfe15116e8a8974122abea4fc3d788ec20006abb7c"
       },
       {
         "path": "components/tr.lua",
         "originalSha256": [
           "728930ec24bbeb7b73380224b79d7d7c4fee1b4d03dfca73a12b5c34a7663697",
-          "e261d0c86320310f026c911e06ad82b1295d7ef2111b6a59b8581235ec728721"
+          "e261d0c86320310f026c911e06ad82b1295d7ef2111b6a59b8581235ec728721",
+          "174cf4b1d87ceaebaa3b40c57bd9f2fb61b3bda395df66d60099556cb0d15b8b"
         ],
-        "installedSha256": "174cf4b1d87ceaebaa3b40c57bd9f2fb61b3bda395df66d60099556cb0d15b8b"
+        "installedSha256": "44db4a7a90fb393535d1c3c39c5d6e59c903701f7ce27ccc20e5e61e6769d44a"
       },
       {
         "path": "components/trigger.lua",
@@ -246,89 +257,100 @@
         "path": "components/util.lua",
         "originalSha256": [
           "24c2daadbaf22a6f589448ba4b225062c14a5c5081029daeb2b283db50b9bae4",
-          "b5bf71c22c8b429ac0c4a9ca88a8b69bc3d787cbdf21f6916d448f34030e5109"
+          "b5bf71c22c8b429ac0c4a9ca88a8b69bc3d787cbdf21f6916d448f34030e5109",
+          "a1d5cd635a89eab6dbcefee02b9e045c26d102abf3ae901f9b784037ff4a5c7b"
         ],
-        "installedSha256": "a1d5cd635a89eab6dbcefee02b9e045c26d102abf3ae901f9b784037ff4a5c7b"
+        "installedSha256": "b61c5dd375fff1630faa35bebcdd893a21777339b0a13e0b2011d799e0fe3e48"
       },
       {
         "path": "components/variable.lua",
         "originalSha256": [
           "2cf3e39e0f000aea7319ad4488209eed5ace3532f1137b0987e3cf4eaacff283",
-          "e61b503938693804605790bfb1f2268ade55036922a5e41dc976d40a5d2bb737"
+          "e61b503938693804605790bfb1f2268ade55036922a5e41dc976d40a5d2bb737",
+          "fb26678b7be2fe28b59fbef273dc341a73ac1656031244dbbc0e41dcd019120e"
         ],
-        "installedSha256": "fb26678b7be2fe28b59fbef273dc341a73ac1656031244dbbc0e41dcd019120e"
+        "installedSha256": "5dca6845323b983b68ef7b96b4f1e7637dc13a84bfcb28dee5d6893a139422c8"
       },
       {
         "path": "options/classoptions.lua",
         "originalSha256": [
           "15c3e73a3583b7d8aec543481a07957d077730f5aabf6ad7b9a6e505e41dae6f",
-          "747a072ad53f7774dcdf1e2a39434d06d26b0a95d99a66e7ab41d1f840b8c284"
+          "747a072ad53f7774dcdf1e2a39434d06d26b0a95d99a66e7ab41d1f840b8c284",
+          "e173b679a8213d00ea7395042eb7931175f180948ddd68047dc8f61fd8e27680"
         ],
-        "installedSha256": "e173b679a8213d00ea7395042eb7931175f180948ddd68047dc8f61fd8e27680"
+        "installedSha256": "d2fe136224c17579ddde3eb81c217c7232a8c608c064473c3148fab052bb7860"
       },
       {
         "path": "options/db.lua",
         "originalSha256": [
           "3070e04045a824f33a9b9f98414efce815a45e118790b04c5bb33bbd170ca047",
-          "c53f633171c27cdd14290ddef75c0f0f24b73535611f199d40503a8b31474537"
+          "c53f633171c27cdd14290ddef75c0f0f24b73535611f199d40503a8b31474537",
+          "95ad8c6687904f73894394711b61669e4b3ed22b3a7b5e9c6c270da8a34d019d"
         ],
-        "installedSha256": "95ad8c6687904f73894394711b61669e4b3ed22b3a7b5e9c6c270da8a34d019d"
+        "installedSha256": "8379f229725f03c8b7d16c562a5d9e787175d40db76f3025af3ed54cefc21840"
       },
       {
         "path": "options/defaults.lua",
         "originalSha256": [
           "7e3b171a3132cca80202b6d9194e0b62ea3cb785c688ffcba64f35fd97eeee99",
-          "f5d91e72cbcf60ebb5b0a8f363496905f4a1c31b831533d654007acd9515865c"
+          "f5d91e72cbcf60ebb5b0a8f363496905f4a1c31b831533d654007acd9515865c",
+          "d6f501baa415e741fd6a75902d73a5f956fe5c7566023953fb9cc843fbd5dc5b"
         ],
-        "installedSha256": "d6f501baa415e741fd6a75902d73a5f956fe5c7566023953fb9cc843fbd5dc5b"
+        "installedSha256": "fa62cd18ca5a47bbc14e31cd26a2cdae5e448d5db99463dcf4229da04897dbb9"
       },
       {
         "path": "options/glowoptions.lua",
         "originalSha256": [
           "32f4198a81a5f8d4f1341e08bff9c8115fc6eb56c31e40e6ec4307818994d393",
-          "a7332309651e775187467b993a0eaf88b0e409f7cb9e570fba9424d6746a7444"
+          "a7332309651e775187467b993a0eaf88b0e409f7cb9e570fba9424d6746a7444",
+          "3d3bb7a282a28f5b647f7badb9e124b805fbc6539a5bfa4a16eedbaf33de0048"
         ],
-        "installedSha256": "3d3bb7a282a28f5b647f7badb9e124b805fbc6539a5bfa4a16eedbaf33de0048"
+        "installedSha256": "c7a98ecc4258f5a8f8482fc85a75c3a2f35c7fd0f05389e6cf3f1ca73a2a5f45"
       },
       {
         "path": "options/InterfaceOptionsPanels.lua",
         "originalSha256": [
           "6ac3f78eccfde7b2161cdfb5657f945c6c7424e1715f7bcbd5c2d61f3dd5e2ec",
-          "f9a23beab390f7789d080c9e7e57fb6ce6e3f6c7926d046b162875ee4796c81e"
+          "f9a23beab390f7789d080c9e7e57fb6ce6e3f6c7926d046b162875ee4796c81e",
+          "ef82bc04e030f9d2d4e76c5763f9f608986f9d4ce435dacb6d7e178a1514b36c"
         ],
-        "installedSha256": "ef82bc04e030f9d2d4e76c5763f9f608986f9d4ce435dacb6d7e178a1514b36c"
+        "installedSha256": "49bd71adea488f37c27390b54d84dbd9a39bec45a63b4109bdae4406beedf1d7"
       },
       {
         "path": "options/InterfaceOptionsPanels.xml",
         "originalSha256": [
           "560957e708a4750bbb0dfdd02e8aaf06ba5cf15dc3987f005a76e564bbccfd9a",
-          "e06021b1907edb19de7ed9d9f7b79b05e83986d147e95566bf1863f4486380dc"
+          "e06021b1907edb19de7ed9d9f7b79b05e83986d147e95566bf1863f4486380dc",
+          "5d1c83784ed89cdcacb08fae5a6b7e9cdbe9bb60ad5eba2556d9f2ba53030a86"
         ],
-        "installedSha256": "5d1c83784ed89cdcacb08fae5a6b7e9cdbe9bb60ad5eba2556d9f2ba53030a86"
+        "installedSha256": "b942a10190576503ee3deb370c929bd7c32457506d3fea4aa1907e98c57dcd4d"
       },
       {
         "path": "options/overlayoptions.lua",
         "originalSha256": [
           "28487881e8dc236983f3d409362c107cd6c70ffce07e0cc132138f7515128ce0",
-          "4f75ce2eb3ccfd6981ef4c87b9b4e87842ef0fe059699b9b2f1ab80d62e2a17e"
+          "4f75ce2eb3ccfd6981ef4c87b9b4e87842ef0fe059699b9b2f1ab80d62e2a17e",
+          "2712050e2fd08a525ce1dd4a716514d2a374511bc7bae21e73f36aaff64d7140"
         ],
-        "installedSha256": "2712050e2fd08a525ce1dd4a716514d2a374511bc7bae21e73f36aaff64d7140"
+        "installedSha256": "7826c7908d8cc435899a70ed886339f3737df54c1df92d0948d58966bb9b388e"
       },
       {
         "path": "options/questions.lua",
         "originalSha256": [
           "9f89250a091de5a790136e0c5ff4edbc0ec91152e5b30af798dfbcf57aed8624",
-          "b84560e1157d76126e8b18304563a4ba16a499b311128b72255d2336891ed76e"
+          "b84560e1157d76126e8b18304563a4ba16a499b311128b72255d2336891ed76e",
+          "10f325d0eba3930d09479f207a526105998be7dfb86e30f902fde53d02067857"
         ],
-        "installedSha256": "10f325d0eba3930d09479f207a526105998be7dfb86e30f902fde53d02067857"
+        "installedSha256": "b86af46f2b07825570a7a397c4fa4c824a60250cf1e2aaadd57bb62a5fd2fe2f"
       },
       {
         "path": "options/variables.lua",
         "originalSha256": [
           "01787d969a81fc22875faf6548503b44019da57cb78760a154d67d5e023e5d36",
-          "c8377cfe808e37ecfa8948deab8ba761b12a2cb88261d8f665a222de880d6cd5"
+          "c8377cfe808e37ecfa8948deab8ba761b12a2cb88261d8f665a222de880d6cd5",
+          "4394580cc8debb47634a85c83e146a5f5543e5c0bbd72254defe407ec04aa821"
         ],
-        "installedSha256": "4394580cc8debb47634a85c83e146a5f5543e5c0bbd72254defe407ec04aa821"
+        "installedSha256": "7a5d7b59fb096059170edd9064bab311c2d1687645be3a926f9a3a4600e42b4d"
       },
       {
         "path": "options/variants.lua",
@@ -342,74 +364,83 @@
         "path": "SpellActivationOverlay.lua",
         "originalSha256": [
           "54163fbb127d68379217c9f4ee499741cdf3c21fcb7bb5c35492ddc7ea7675fb",
-          "769171b2889af7abdf3f459a415e5395e5c5de0d1936e1e23de5802154601b38"
+          "769171b2889af7abdf3f459a415e5395e5c5de0d1936e1e23de5802154601b38",
+          "72cb648d96ae50b1860643820d4262b1a5c9fe784f35930b49e83fdd23c6ebcc"
         ],
-        "installedSha256": "72cb648d96ae50b1860643820d4262b1a5c9fe784f35930b49e83fdd23c6ebcc"
+        "installedSha256": "312938f2d3c1eac1750d9e0e57560e0f094a5909e509fe953c0eb231e306fa20"
       },
       {
         "path": "SpellActivationOverlay.toc",
         "originalSha256": [
           "0db4ceb4a228568b12fd2b35adfa9355b03b87b06fc447392154c0b3e24437af",
-          "5ad87ca89be194d5bcd9525da09bcd580e66bd027d2817d2912299a5c83413d9"
+          "5ad87ca89be194d5bcd9525da09bcd580e66bd027d2817d2912299a5c83413d9",
+          "be709907141e402398c20e021d40255ee81c39c2b4cd8d385134efece209738f"
         ],
-        "installedSha256": "be709907141e402398c20e021d40255ee81c39c2b4cd8d385134efece209738f"
+        "installedSha256": "dfc2ccc59de10f6fa5d024055910d04767d3e06d739e59c1103ef7755027a4fd"
       },
       {
         "path": "SpellActivationOverlay.xml",
         "originalSha256": [
           "259a1752b4833205375ba6467ca16cf72f184294f3998c41cb616acabaea19e8",
-          "8ac137daba5088d8965d65ea936392397c0d91a22c303dc22e3f0706cc703d90"
+          "8ac137daba5088d8965d65ea936392397c0d91a22c303dc22e3f0706cc703d90",
+          "86f2d0938a657b634c2c2703de1c19f942f5a5b3758d0a46f14a0065459961ed"
         ],
-        "installedSha256": "86f2d0938a657b634c2c2703de1c19f942f5a5b3758d0a46f14a0065459961ed"
+        "installedSha256": "2e54e36fb2a80258e2f64b2dc639e3387be5f94bc3eed89e4d7f5b98245c8f21"
       },
       {
         "path": "textures/texname.lua",
         "originalSha256": [
           "486dbf336b253e7478df8d05e11217bb489a456c97042f3ea83ef6fe94d92b95",
-          "c98b0f6b6e35de4e5bc1c306a7349c5183e336a18c3da0e911cbcad3bf3bbfd0"
+          "c98b0f6b6e35de4e5bc1c306a7349c5183e336a18c3da0e911cbcad3bf3bbfd0",
+          "42afdc11d9bf74b06faef56e3b6cf50bc53a43e6ee1f5f471c78f6200b22a9fe"
         ],
-        "installedSha256": "42afdc11d9bf74b06faef56e3b6cf50bc53a43e6ee1f5f471c78f6200b22a9fe"
+        "installedSha256": "32e262be74daffb0cb3a76a3382750e6060c06784671503eedbc57331b1dba25"
       },
       {
         "path": "variables/actionusable.lua",
         "originalSha256": [
           "492df68b1740aeb936c47d58ef545f3bf51ff9352b2dbe87cf7e0d11935dc365",
-          "dd3d8dd8001078c866d62ac8f809c5cdf2e01b8d5922e2288b09f9162d986311"
+          "dd3d8dd8001078c866d62ac8f809c5cdf2e01b8d5922e2288b09f9162d986311",
+          "b198c38084eeaf409093002d6c3a861a4aa61ef1366ea01de0b17ed86f6fa12c"
         ],
-        "installedSha256": "b198c38084eeaf409093002d6c3a861a4aa61ef1366ea01de0b17ed86f6fa12c"
+        "installedSha256": "0a66b5d87f83b1f5585b03b7868a4e13043df4e23d2d53c93de73f56a4a3a5d5"
       },
       {
         "path": "variables/aurastacks.lua",
         "originalSha256": [
           "1b791f73c1c4f139e63c8931f44235362397b797dc4c7c946f5e2ee073a6c5ae",
-          "ac995c877e753fcd0ae8cbad56476447be2058f070edb0b24505ffb6a7c992ee"
+          "ac995c877e753fcd0ae8cbad56476447be2058f070edb0b24505ffb6a7c992ee",
+          "d44040b0c32e95082bd5bd741661e7e5b1af54723c7f32eef08893fd0c6317c0"
         ],
-        "installedSha256": "d44040b0c32e95082bd5bd741661e7e5b1af54723c7f32eef08893fd0c6317c0"
+        "installedSha256": "c61fbf13f0779f0fc93d50ad0698dd7ef7bf75ff0b0ecf66ccea0bbbb4fae085"
       },
       {
         "path": "variables/custom.lua",
         "originalSha256": [
           "e036f1ac1abe5ad8ed09f321dd15878eec9e2b10017e8ea0ab7f518dee9db535",
-          "99743303c6e89aa0a3c2599d407142da3dc3da8347a634be97c8fb3f2d46ee10"
+          "99743303c6e89aa0a3c2599d407142da3dc3da8347a634be97c8fb3f2d46ee10",
+          "75bee0f4f34563909707be399ad1ab409ad1520fa8fc39813a652a62f48521d3"
         ],
-        "installedSha256": "75bee0f4f34563909707be399ad1ab409ad1520fa8fc39813a652a62f48521d3",
+        "installedSha256": "c7150cf87d05d619f5ffe1db498dcaca16726f89e7d04b4f8c70e050e2d6f85d",
         "patch": "addon_fix/titan/SpellActivationOverlay/2.8.9-retain-custom-event-diagnostics.patch"
       },
       {
         "path": "variables/execute.lua",
         "originalSha256": [
           "33e34adbbbd6de4421780b61ad8756cce9df830b51e5b399fdb332fdf86b05ec",
-          "e195143746ee91656eba02ea52c45225ba8c6d34591229c98a405aeb6cb6b11f"
+          "e195143746ee91656eba02ea52c45225ba8c6d34591229c98a405aeb6cb6b11f",
+          "7bc0ed6e839430669ed6ba7019fd0e9ff821b5d1e6be798b96ef0ebf991946c0"
         ],
-        "installedSha256": "7bc0ed6e839430669ed6ba7019fd0e9ff821b5d1e6be798b96ef0ebf991946c0"
+        "installedSha256": "5c1364af85d942679619ba9d3cdd98f78791129a001298f868236ae6b698e97f"
       },
       {
         "path": "variables/itemset.lua",
         "originalSha256": [
           "cc3af039497094840055782315daa9e08d54d6c90bb824fc2ec65a8e99e35c12",
-          "e2869e695901edb254e465787d1c2e8e18ca8a5513cf1522db998d1e10c17fb6"
+          "e2869e695901edb254e465787d1c2e8e18ca8a5513cf1522db998d1e10c17fb6",
+          "cff8efb1c47aae6147df9aca9c54581386fef6a2cf2473d42f062ef568755bc8"
         ],
-        "installedSha256": "cff8efb1c47aae6147df9aca9c54581386fef6a2cf2473d42f062ef568755bc8"
+        "installedSha256": "6de89985e0e1cf3ef8dc2dafe884720839f6e0f180ea12b8be6a84f3860ac938"
       },
       {
         "path": "variables/stance.lua",
@@ -423,10 +454,72 @@
         "path": "variables/talent.lua",
         "originalSha256": [
           "44f52be57ede9435cbd3f91eb65d67e20cf1a2c79e42330e0e33508fcc54e686",
-          "c8a04e851623eca1281c931ff9070cc59306c9bda8db1b4ac5151397982d8e65"
+          "c8a04e851623eca1281c931ff9070cc59306c9bda8db1b4ac5151397982d8e65",
+          "0642e092f530efcb922f4e56f8b57efb66f69c02684ba596a294bc7436c40eae"
         ],
-        "installedSha256": "0642e092f530efcb922f4e56f8b57efb66f69c02684ba596a294bc7436c40eae"
+        "installedSha256": "b566ec424143d49bd902dfb7476b85aff3fc94c0ea623f94c052608928daad09"
+      },
+      {
+        "path": "LICENSE",
+        "originalSha256": [
+          "ca604eb4bff4f316a695a34bbb4e204b9260847566094ba4414068457b258a7b"
+        ],
+        "installedSha256": "91b3703be2e4ddede2aaf06d40f2e0f7f1b7d7ab60f501abf8649ac2a5f3814e"
+      },
+      {
+        "path": "changelog.md",
+        "originalSha256": [
+          "b4c73a8bd50334f973ca49678b87df069202598ce5f0ce1835ffa2f27d56e139"
+        ],
+        "installedSha256": "dbbb2328ba637f78b275f9e342a58dd55b2c75401b4c77fb6e4c9e95b387935c"
+      },
+      {
+        "path": "components/constants.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "749925a2f13d794538a0c3a4f11a08e5c4234e0452dc70fe34934379cc707bf6"
+      },
+      {
+        "path": "components/item.lua",
+        "originalSha256": [
+          "93cdf8a4735a85e71daf17e2c32f430818cf5bfec856f0c0523e1834a446d8f4"
+        ],
+        "installedSha256": "e21494852e7b57415b3fde0709b6215d2b121771642b7f70e05f98ba5404d248"
+      },
+      {
+        "path": "textures/maskh.blp",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "16018ef26f42dc1fb33ded8e3fa33011199e4a72086062c49a5b3f339db7bdc1"
+      },
+      {
+        "path": "textures/maskv.blp",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "ffb55fc52096efea398389e82750ac873fb7ffd2ca727dfa248d79a74f6c8280"
+      },
+      {
+        "path": "textures/white_tiger.blp",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "0111ebdcc789a8de4d683e4c97655e8cbb73d72160d9612bb4c9408de380bde3"
       }
     ]
-  }
+  },
+  "packageParts": [
+    {
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.277/full-3.80.2.277.zip.001",
+      "md5": "c5019a8f9ec0f3bbf178b89887462f50",
+      "size": 100000000
+    },
+    {
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.277/full-3.80.2.277.zip.002",
+      "md5": "3c46b244aa1fd2dddc249295904b09b4",
+      "size": 18603956
+    }
+  ]
 }

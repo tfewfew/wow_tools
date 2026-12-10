@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.276（整合包） | caae1533a5331d666c7b78d44544b6285c1a3424，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-08 | BF-01、BF-02、BF-03、BF-04 | 官方时光服整合包仍为 3.80.2.276，同步 6 个共用 Ace3 文件并保留本服设置控件基线 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.277（整合包） | 06af6eef278b3aa8b424f9c5e95e3e6467b14594，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 聊天及频道过滤源码相同，接入新版 AceDB 和 AceGUI，并同步已核对的整合组件 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -102,3 +102,10 @@
 
 - PIG 11.419 正式包 10158589 的 SHA-256 为 c98654c86a3bc494cdb2b07db8d009919aebb2b4246923d1d6eee97c143c9887。新版 RollFrame.lua 与 11.417 指纹一致，沿用旧拾取补丁停用边界。MiniBut.lua 的原始指纹继续匹配现有大脚按钮补丁，部署保留其修复结果及本机打包标记。
 - QuestieDB 采用 v1.1.12 Wrath 正式包，SHA-256 为 b0c5ac38bd55f3693fe2efb5032f457d2299ab049918f3630890a9673cbdcca6。升级前已将已安装的 1.1.11 文件与官方 Wrath 包逐项核对，新包保持时光服 TOC。Clean Icons 版本及 SHA-256 与锁定值一致，沿用本服资源范围。
+
+## 2026-12-10 正式版与补丁复核
+
+- 大脚时光服 3.80.2.277 的两段发布包分别按官方 MD5 核对，合并 ZIP 的 SHA-256 为 9cfed5a41463b5c43cd204d4dd646e34e5d29407c1f21090ac47d2a46dfc78b9。聊天及频道过滤文件清单与 3.80.2.276 一致。采用宿主 Ace3 同步及已核对的 BigFoot、SpellActivationOverlay 更新；已按独立渠道安装或基线不符的目录沿用各自来源。BGLite 现有副本有独立修改，继续使用现有本机副本。[发布包](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277)
+- AceDB 沿用两服原有设置入口并接入区域判断，Heading 接入上游受限值检查。时光服采用 AceConfigDialog 94 与 CheckBox 28，现有容器接入和 AceDBOptions 的多语言资源保留。
+- SpellActivationOverlay 采用 3.1.4 的包内文件，variables/custom.lua 保留自定义事件诊断。整个适配沿用同一补丁，并记录新文件指纹。
+- 独立版 Questie 12.19.0 采用 Wrath TOC 与 QuestieDB 1.1.12 契约，技能面板关闭刷新及小地图过滤按原生时光服接口重新适配。独立 PIG 11.420 仍含旧拾取枚举保护，现有大脚小地图按钮修复适用。Clean Icons 官方版本和资产哈希与锁定值一致。

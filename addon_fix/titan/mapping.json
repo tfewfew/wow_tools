@@ -21,7 +21,8 @@
           "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.8.0/manifest.json",
           "profession-panel-close/12.0.3/manifest.json",
-          "profession-panel-close/12.18.0/manifest.json"
+          "profession-panel-close/12.18.0/manifest.json",
+          "profession-panel-close/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -31,7 +32,8 @@
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
           "minimap-quest-icons-only/12.16.0/manifest.json",
-          "minimap-quest-icons-only/12.18.0/manifest.json"
+          "minimap-quest-icons-only/12.18.0/manifest.json",
+          "minimap-quest-icons-only/12.19.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -76,6 +78,17 @@
               }
             ],
             "checkedAt": "2026-12-09T14:14:00+00:00"
+          },
+          {
+            "version": "11.420",
+            "reason": "11.420 官方 RollFrame.lua 与已核对的 11.419 文件完全一致，继续保留时光服旧拾取接口及新版枚举保护。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "7dc021827940f0dc78d251665980dbd7a79feb5e29b6e5b8e66bd9abc302f6d8"
+              }
+            ],
+            "checkedAt": "2026-12-10T14:06:48+00:00"
           }
         ]
       },
