@@ -109,3 +109,7 @@
 - AceDB 沿用两服原有设置入口并接入区域判断，Heading 接入上游受限值检查。时光服采用 AceConfigDialog 94 与 CheckBox 28，现有容器接入和 AceDBOptions 的多语言资源保留。
 - SpellActivationOverlay 采用 3.1.4 的包内文件，variables/custom.lua 保留自定义事件诊断。整个适配沿用同一补丁，并记录新文件指纹。
 - 独立版 Questie 12.19.0 采用 Wrath TOC 与 QuestieDB 1.1.12 契约，技能面板关闭刷新及小地图过滤按原生时光服接口重新适配。独立 PIG 11.420 仍含旧拾取枚举保护，现有大脚小地图按钮修复适用。Clean Icons 官方版本和资产哈希与锁定值一致。
+
+## 2026-12-11 版本和安装核对
+
+- 大脚 3.80.2.277 仍为本服正式版。Questie 12.19.1 的两项现有补丁原始文件指纹继续适用。QuestieDB 1.1.13 Wrath 包的 76 个文件与本机一致，官方发布资产和本服 Clean Icons 锁定指纹一致。

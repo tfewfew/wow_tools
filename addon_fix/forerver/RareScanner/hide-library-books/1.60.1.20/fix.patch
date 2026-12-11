@@ -1,0 +1,72 @@
+diff --git a/RareScanner/Locales/RareScanner-enUS.lua b/RareScanner/Locales/RareScanner-enUS.lua
+index 7559b29..5a1e19a 100644
+--- a/RareScanner/Locales/RareScanner-enUS.lua
++++ b/RareScanner/Locales/RareScanner-enUS.lua
+@@ -1795,6 +1795,8 @@ AL["ENABLE_SCAN_CHAT"] = "Search for rare NPCs through chat messages"
+ AL["ENABLE_SCAN_CHAT_DESC"] = "When this is activated you will be warned visually and with a sound everytime a rare NPC yells or a chat message related with a rare NPCs is detected."
+ AL["ENABLE_SCAN_CONTAINERS"] = "Search for treasures or chests"
+ AL["ENABLE_SCAN_CONTAINERS_DESC"] = "When this is activated you will be warned visually and with a sound everytime a treasure or chest shows up in your minimap"
++AL["HIDE_LIBRARY_BOOKS"] = "Hide library books on maps"
++AL["HIDE_LIBRARY_BOOKS_DESC"] = "Hide RareScanner's library book pins in all zones."
+ AL["ENABLE_SCAN_EVENTS"] = "Search for events"
+ AL["ENABLE_SCAN_EVENTS_DESC"] = "When this is activated you will be warned visually and with a sound everytime an event shows up in your minimap"
+ AL["ENABLE_SCAN_GARRISON_CHEST"] = "Search for the garrison treasure"
+diff --git a/RareScanner/Locales/RareScanner-zhCN.lua b/RareScanner/Locales/RareScanner-zhCN.lua
+index b59d838..8cf5157 100644
+--- a/RareScanner/Locales/RareScanner-zhCN.lua
++++ b/RareScanner/Locales/RareScanner-zhCN.lua
+@@ -1793,6 +1793,8 @@ AL["ENABLE_SCAN_CHAT"] = "通过聊天信息搜寻稀有NPC"
+ AL["ENABLE_SCAN_CHAT_DESC"] = "启用后每当稀有 NPC 喊话或有其他聊天文字信息时会有视觉警告和声音提醒。"
+ AL["ENABLE_SCAN_CONTAINERS"] = "搜寻宝藏或宝箱"
+ AL["ENABLE_SCAN_CONTAINERS_DESC"] = "启用以后当每次你的小地图上有宝藏或宝箱出现时会有视觉警告与声音提醒"
++AL["HIDE_LIBRARY_BOOKS"] = "隐藏地图上的图书"
++AL["HIDE_LIBRARY_BOOKS_DESC"] = "隐藏所有区域的 RareScanner 图书馆藏书图标。"
+ AL["ENABLE_SCAN_EVENTS"] = "搜寻事件"
+ AL["ENABLE_SCAN_EVENTS_DESC"] = "启用以后当每次你的小地图上有事件出现时会有视觉警告与声音提醒"
+ AL["ENABLE_SCAN_GARRISON_CHEST"] = "寻找要塞宝箱"
+diff --git a/RareScanner/Locales/RareScanner-zhTW.lua b/RareScanner/Locales/RareScanner-zhTW.lua
+index 54d73d0..2d3e46f 100644
+--- a/RareScanner/Locales/RareScanner-zhTW.lua
++++ b/RareScanner/Locales/RareScanner-zhTW.lua
+@@ -1637,6 +1637,8 @@ AL["ENABLE_SCAN_CHAT"] = "切換是否透過聊天訊息搜尋稀有NPC"
+ AL["ENABLE_SCAN_CHAT_DESC"] = "啟用以後，每當稀有NPC大喊或是偵測到相關的聊天訊息時，將發出視覺以及聲音提醒。"
+ AL["ENABLE_SCAN_CONTAINERS"] = "搜尋寶藏或寶箱"
+ AL["ENABLE_SCAN_CONTAINERS_DESC"] = "啟用時，每當你的小地圖上有寶藏或寶箱出現，都會有視覺警告與聲音提醒。"
++AL["HIDE_LIBRARY_BOOKS"] = "隱藏地圖上的書籍"
++AL["HIDE_LIBRARY_BOOKS_DESC"] = "隱藏所有區域的 RareScanner 圖書館藏書圖示。"
+ AL["ENABLE_SCAN_EVENTS"] = "搜尋事件"
+ AL["ENABLE_SCAN_EVENTS_DESC"] = "啟用時，每當你的小地圖上有事件出現，都會有視覺警告與聲音提醒。"
+ AL["ENABLE_SCAN_GARRISON_CHEST"] = "搜尋要塞寶箱"
+diff --git a/RareScanner/Options/RSGeneralOptions.lua b/RareScanner/Options/RSGeneralOptions.lua
+index afc21e2..606aaf9 100644
+--- a/RareScanner/Options/RSGeneralOptions.lua
++++ b/RareScanner/Options/RSGeneralOptions.lua
+@@ -15,6 +15,8 @@ local RSConfigDB = private.ImportLib("RareScannerConfigDB")
+ 
+ -- RareScanner services
+ local RSMacro = private.ImportLib("RareScannerMacro")
++local RSMinimap = private.ImportLib("RareScannerMinimap")
++local RSProvider = private.ImportLib("RareScannerProvider")
+ local RSEventHandler = private.ImportLib("RareScannerEventHandler")
+ local RSWanted = private.ImportLib("RareScannerWanted")
+ 
+@@ -144,6 +146,19 @@ function RSGeneralOptions.GetGeneralOptions()
+ 					end,
+ 					width = "full",
+ 				},
++				hideLibraryBooks = {
++					order = 3.5,
++					name = AL["HIDE_LIBRARY_BOOKS"],
++					desc = AL["HIDE_LIBRARY_BOOKS_DESC"],
++					type = "toggle",
++					get = function() return RSConfigDB.IsMinieventFiltered(RSConstants.FACTION_LIBRARIAN_MINIEVENT) end,
++					set = function(_, value)
++						RSConfigDB.SetMinieventFiltered(RSConstants.FACTION_LIBRARIAN_MINIEVENT, value)
++						RSMinimap.RefreshAllData(true)
++						RSProvider.RefreshAllDataProviders()
++					end,
++					width = "full",
++				},
+ 				scanEvents = {
+ 					order = 4,
+ 					name = AL["ENABLE_SCAN_EVENTS"],

@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.3（整合包） | e021a78c231b00672343dca06e39c058333b9905，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 1.60.1.3 官方聊天和过滤源码一致，跨服同步 AceDB 及 Heading 控件兼容修复 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.4（整合包） | 196bc3fdbe21fe5aa6595bcda296057ff17be0c9，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 核对新版官方整包及 113 个收编输入，原文件指纹一致 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 拾取及收藏弹窗点击在首个角色银行栏位开通后才调用原生打开背包 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
@@ -176,3 +176,9 @@
 - 官方大脚 1.60.1.3 的版本及聊天源码基线一致。从时光服新版整合包同步两服共用的 AceDB 区域判断与 Heading 受限值检查，按本服设置入口核对。PRR、Raynna、Lueur、Better Vendor UI、PetXPBarPlus、3D 头像及 ls_Toasts 已对齐正式版，Clean Icons 官方资产指纹与锁定值一致。
 - Questie 12.19.0 的技能面板退出、地图任务详情和小地图过滤补丁可复用；任务日志补丁保留新版 JourneyWindow.Refresh，在同一批扫描后刷新任务对话并保留待补查标记。两服 Questie 均使用对应的 QuestieDB 1.1.12 包。
 - DungeonsForever 2.2.47 继续保留本地书籍缓存及巡检限频，Prof 2.0.4 同版源码保留 5 秒 HUD 与 0.25 秒悬停刷新。Explore、Spell、PIG 银行标签与 QuestieTrace 继续适用现有补丁。
+
+## 2026-12-11 版本和安装核对
+
+- 大脚 1.60.1.4 两段发布包及合并包均对照官方 MD5 校验。合并 ZIP 的 SHA-256 为 d97c3b21238f39dbb1880b14631c3ac57dc9282736c4eee85df4be9b2bd7352a。采用的聊天、过滤、素材与库输入共 113 条路径，发布清单和对应原始文件与 1.60.1.3 指纹一致。更新收编的整合包版本记录，保留宿主库及其适配。
+- Questie 12.19.1 的四项补丁以及 GatherLite 8.5.3 的两项补丁复用按哈希匹配的现有变体。QuestieDB 1.1.13 Forever 包的 68 个文件与本机一致。PRR、Raynna、Lueur、Better Vendor UI、PetXPBarPlus、3D 头像和 ls_Toasts 正式版已核对。Clean Icons 官方版本及资产哈希与锁定值一致。
+- DungeonsForever 升到 2.2.50，同步主插件、Class、Gear、Prof 和 Search 的发布差异，沿用本机支持界面和语言定制。新版仍保留高频手柄巡检及区域提示书籍扫描，更新主插件与 Prof 的归档。稀有扫描 1.60.1.20 使用现有藏书显示选项，追加新版原始和修复后指纹。

@@ -1,6 +1,6 @@
 -- Extracted from the Forever chat-only BigFoot installation, including embedded Ace3.
 local channel = {
-    sourceVersion = "1.60.1.3（整合包）",
+    sourceVersion = "1.60.1.4（整合包）",
     sourceCommit = "6b8e7466470cd2daf4c8c647eb8f97f141caafb6",
 }
 WoWTools.bigfootChannel = channel

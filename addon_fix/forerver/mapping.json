@@ -62,7 +62,9 @@
           "background-scans/2.2.34/manifest.json",
           "background-scans/2.2.36/manifest.json",
           "background-scans/2.2.41/manifest.json",
-          "background-scans/2.2.47/manifest.json"
+          "background-scans/2.2.47/manifest.json",
+          "background-scans/2.2.48/manifest.json",
+          "background-scans/2.2.50/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -120,7 +122,8 @@
           "background-scans/2.0.4-20261204/manifest.json",
           "background-scans/2.0.4-20261206/manifest.json",
           "background-scans/2.0.4-20261207/manifest.json",
-          "background-scans/2.0.4-20261210/manifest.json"
+          "background-scans/2.0.4-20261210/manifest.json",
+          "background-scans/2.0.4-20261211/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -305,7 +308,8 @@
         "variants": [
           "hide-library-books/1.60.1.17/manifest.json",
           "hide-library-books/1.60.1.18/manifest.json",
-          "hide-library-books/1.60.1.19/manifest.json"
+          "hide-library-books/1.60.1.19/manifest.json",
+          "hide-library-books/1.60.1.20/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
