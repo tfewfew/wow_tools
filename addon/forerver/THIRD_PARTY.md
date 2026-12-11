@@ -182,3 +182,10 @@
 - 大脚 1.60.1.4 两段发布包及合并包均对照官方 MD5 校验。合并 ZIP 的 SHA-256 为 d97c3b21238f39dbb1880b14631c3ac57dc9282736c4eee85df4be9b2bd7352a。采用的聊天、过滤、素材与库输入共 113 条路径，发布清单和对应原始文件与 1.60.1.3 指纹一致。更新收编的整合包版本记录，保留宿主库及其适配。
 - Questie 12.19.1 的四项补丁以及 GatherLite 8.5.3 的两项补丁复用按哈希匹配的现有变体。QuestieDB 1.1.13 Forever 包的 68 个文件与本机一致。PRR、Raynna、Lueur、Better Vendor UI、PetXPBarPlus、3D 头像和 ls_Toasts 正式版已核对。Clean Icons 官方版本及资产哈希与锁定值一致。
 - DungeonsForever 升到 2.2.50，同步主插件、Class、Gear、Prof 和 Search 的发布差异，沿用本机支持界面和语言定制。新版仍保留高频手柄巡检及区域提示书籍扫描，更新主插件与 Prof 的归档。稀有扫描 1.60.1.20 使用现有藏书显示选项，追加新版原始和修复后指纹。
+
+
+## 2026-12-11 独立插件与资源核对
+
+- 两服安装的 DBM 经典旧世团本模块由 r837 升至 r840。逐个核对两个正式包的差异，两服受影响的 10 个文件均与 r837 对应文件字节一致。r840 包声明支持 38002 与 16001，TOC 保留两服的 DBM-Core 依赖。更新只针对已安装的 DBM-Raids-Vanilla 目录。[官方发布包](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10205406) · [部署指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)
+
+- 大脚官方整合包仍为 1.60.1.4。DungeonsForever 主插件、Explore、Prof 和 Spell 核对版本和原始指纹后重新应用已有扫描补丁。

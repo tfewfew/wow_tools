@@ -1,8 +1,8 @@
 {
-  "version": "3.80.2.277",
-  "upstreamCommit": "06af6eef278b3aa8b424f9c5e95e3e6467b14594",
-  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277",
-  "packageSha256": "9cfed5a41463b5c43cd204d4dd646e34e5d29407c1f21090ac47d2a46dfc78b9",
+  "version": "3.80.2.278",
+  "upstreamCommit": "979e1952e6f6983661b092c0c76ff03ea15bcec8",
+  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278",
+  "packageSha256": "a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897",
   "modules": {
     "!!!Libs": [
       {
@@ -27,9 +27,10 @@
         "path": "Version.cn.lua",
         "originalSha256": [
           "f10bd4f0aa4ec398459731a7766adf8c5aa7a31cf2958fb483da3d83a5b60738",
-          "7663bec78199c1ec2c8928354dda691b4618383780af923f2c1285f82330d703"
+          "7663bec78199c1ec2c8928354dda691b4618383780af923f2c1285f82330d703",
+          "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99"
         ],
-        "installedSha256": "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99"
+        "installedSha256": "1dc549fd82a2aeb4052b9605d84c62bdf031ac2acf721f1f2c5172024cea740c"
       }
     ],
     "HunterAssist": [
@@ -508,6 +509,24 @@
         ],
         "installedSha256": "0111ebdcc789a8de4d683e4c97655e8cbb73d72160d9612bb4c9408de380bde3"
       }
+    ],
+    "Questie": [
+      {
+        "path": "Questie.lua",
+        "originalSha256": [
+          "bf87850c861824c15f3fe9b097221a884fb5ddc0a9f7de0931675d78e4bf253b"
+        ],
+        "installedSha256": "70f634378c7c8a483306c259942c6d39b907b4f6b40f38995d43f5f4dd37f1a7"
+      }
+    ],
+    "DBM-GUI": [
+      {
+        "path": "modules/options/timers/Appearance.lua",
+        "originalSha256": [
+          "3d8079986fd57e5e31721e389ccd6d2f4f106d21ebc8a96cf8f2913dce567941"
+        ],
+        "installedSha256": "cb145390a7604a7793b9f23e7f18bf214097490dc4bb02325eefb15c5bee477b"
+      }
     ]
   },
   "packageParts": [
@@ -521,5 +540,9 @@
       "md5": "3c46b244aa1fd2dddc249295904b09b4",
       "size": 18603956
     }
-  ]
+  ],
+  "flavors": [
+    "titan"
+  ],
+  "archivePrefix": "Interface/AddOns/"
 }

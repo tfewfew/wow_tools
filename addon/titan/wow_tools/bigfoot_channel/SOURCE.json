@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "3.80.2.277（整合包）",
+  "version": "3.80.2.278（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/classic_titan",
-  "upstreamCommit": "06af6eef278b3aa8b424f9c5e95e3e6467b14594",
-  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277",
-  "packageSHA256": "9cfed5a41463b5c43cd204d4dd646e34e5d29407c1f21090ac47d2a46dfc78b9",
-  "packageMD5": "6411558915315f1fee598a66d8fb5b1b",
+  "upstreamCommit": "979e1952e6f6983661b092c0c76ff03ea15bcec8",
+  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278",
+  "packageSHA256": "a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897",
+  "packageMD5": "697c63aa920fdf25dba30b67561a999f",
   "sourceFiles": {
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/ChannelFilter/ChannelFilter.lua",
@@ -334,7 +334,7 @@
     },
     "Libs/Ace3/AceDBOptions-3.0/AceDBOptions-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceDBOptions-3.0/AceDBOptions-3.0.lua",
-      "sha256": "698e58102030d4b66d7463ce2c2a7a23338584db7fe3eb28e7717f7e6143a766"
+      "sha256": "e379b88f1a787829007ef471c73350a95f25d3949f78bf48e5f5d6d6f995e1cf"
     },
     "Libs/Ace3/AceEvent-3.0/AceEvent-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceEvent-3.0/AceEvent-3.0.lua",
@@ -471,5 +471,5 @@
     "Restricted chat-value guards and on-demand report edit-box resolution",
     "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline"
   ],
-  "checkedAt": "2026-11-16"
+  "checkedAt": "2026-12-11"
 }

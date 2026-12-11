@@ -1,0 +1,84 @@
+{
+  "version": "r840",
+  "downloadUrl": "https://www.curseforge.com/wow/addons/dbm-vanilla/files/10205406",
+  "packageSha256": "328df2a047504af54790620689701a0f64e3f403e51be8b8439344c071c9032c",
+  "flavors": [
+    "titan",
+    "forerver"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "DBM-Raids-Vanilla": [
+      {
+        "path": "BlackrockDepths/TheSeven.lua",
+        "originalSha256": [
+          "1ddfd33a7d155b485d45caee6a2e4470f817b6bc05a187aa4e70403b98f2315c"
+        ],
+        "installedSha256": "329b07d83e64a03f7ef014c83ff795e173f1811781dbf0fd6b14825cc276ecdb"
+      },
+      {
+        "path": "CHANGELOG.md",
+        "originalSha256": [
+          "a0ac645da3693b55b25a4dfb3d5c6dd796b836a549dc28ce02d23df72bf731c9"
+        ],
+        "installedSha256": "be5b7bc881d316f73863f5090f933a05904307a7e57c7c2d0df730855037c0b3"
+      },
+      {
+        "path": "DBM-Raids-Vanilla.toc",
+        "originalSha256": [
+          "b656b377bf421b7b0bbb0d55013cd780f0083d4048a4b7307b7037e1c1b767a3"
+        ],
+        "installedSha256": "2907dc2136677b9d16526cacf6a3d0dad018699cbfaeeaccc80a22e0a200f2ea"
+      },
+      {
+        "path": "MC/Geddon.lua",
+        "originalSha256": [
+          "2a23f90de3668598bb5b5441a0d8047d3db05d639b41043b29d81fa6281614cc"
+        ],
+        "installedSha256": "d16c21d40c4a440b64fad1aa04eb4c2f304ce32f9ba17a99ad0f60ec1d2c0317"
+      },
+      {
+        "path": "MC/Gehennas.lua",
+        "originalSha256": [
+          "3457d246238270e71c904475b9cc402936c84c0c458bd1614bd18a744337b83a"
+        ],
+        "installedSha256": "c3f4a241ea2a809c38ff872e50380f899b8e303ccc2b8047dba2c2c6b262a829"
+      },
+      {
+        "path": "MC/Magmadar.lua",
+        "originalSha256": [
+          "336c6b3a07d692f7bab890edf6b971d5ab3f55f04c8cacf0c82aae8cdf54234f"
+        ],
+        "installedSha256": "5e6595189272450708a2b26aeacdf7dbfc2765106d1219052c6e212f1adaa910"
+      },
+      {
+        "path": "MC/Majordomo.lua",
+        "originalSha256": [
+          "ddca7b046e4e12372201c384adbc0b78f6e46a395b324815cfd3f91a41460dc6"
+        ],
+        "installedSha256": "c62931573c74b19e0a9bb820ee9dc70c8fd4ab4f0525ca70f3143f7151bb2c95"
+      },
+      {
+        "path": "MC/Shazzrah.lua",
+        "originalSha256": [
+          "d9f6c2162db11c6cdf0a2d570d175fc5e7cf0c3e8310ebf539364f6e8a2315f3"
+        ],
+        "installedSha256": "0f574bd32a1ff4ad12547ad38edae51fe114adf8070d356c6ee6c92a6dc50722"
+      },
+      {
+        "path": "README.md",
+        "originalSha256": [
+          "fb27576e7e5a9db8c07c42f18eaf94f9b7fb3d7f0df7036002a012c393c9c3c5"
+        ],
+        "installedSha256": "f5f48fee86b365f53506d543c389faa658d44ae91cb77a229afebb2cf354f956"
+      },
+      {
+        "path": "localization.kr.lua",
+        "originalSha256": [
+          "1cee1336df4520bbf5f9901dc87a227ef91f8e8e7cf0823c921e7e20c1cc8d88"
+        ],
+        "installedSha256": "b43dc680c714147db352b7f01e1c5e056504b95094953ea0679c20e970866d0b"
+      }
+    ]
+  }
+}

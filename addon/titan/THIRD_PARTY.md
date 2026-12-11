@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.277（整合包） | 06af6eef278b3aa8b424f9c5e95e3e6467b14594，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 聊天及频道过滤源码相同，接入新版 AceDB 和 AceGUI，并同步已核对的整合组件 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.278（整合包） | 979e1952e6f6983661b092c0c76ff03ea15bcec8，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-11 | BF-01、BF-02、BF-03、BF-04 | 114 个收编输入与 3.80.2.277 逐个比对一致，保留四项宿主适配 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -113,3 +113,10 @@
 ## 2026-12-11 版本和安装核对
 
 - 大脚 3.80.2.277 仍为本服正式版。Questie 12.19.1 的两项现有补丁原始文件指纹继续适用。QuestieDB 1.1.13 Wrath 包的 76 个文件与本机一致，官方发布资产和本服 Clean Icons 锁定指纹一致。
+
+
+## 2026-12-11 独立插件与资源核对
+
+- 两服安装的 DBM 经典旧世团本模块由 r837 升至 r840。逐个核对两个正式包的差异，两服受影响的 10 个文件均与 r837 对应文件字节一致。r840 包声明支持 38002 与 16001，TOC 保留两服的 DBM-Core 依赖。更新只针对已安装的 DBM-Raids-Vanilla 目录。[官方发布包](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10205406) · [部署指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)
+
+- 大脚 3.80.2.278 的两段 ZIP 及合并包均通过官方大小和 MD5 校验。合并包 SHA-256 为 `a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897`。时光服更新大脚核心版本、Questie 12.19.1 坐骑图标路径及 DBM-GUI 缺图的 Otravi 选项。本机 QuestieDB 1.1.13 和夏一可语音包 20 已与本次相关资源一致。拍卖助手本机 TOC 已有正确的本地分类，地图增强与战场助手安装副本各自保留现有加载声明。[大脚发布包](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278) · [部署指纹](../../skills/wow-tools/scripts/bigfoot-titan-release.json)
