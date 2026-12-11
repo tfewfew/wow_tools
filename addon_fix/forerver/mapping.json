@@ -68,6 +68,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "dungeon-loot-audit",
+        "description": "逐条核对无限服副本与团本掉落，修正已证实的来源、显示样本参考掉率并标注待核实物品。",
+        "variants": [
+          "dungeon-loot-audit/2.2.50/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "DungeonsForeverExplore": [
