@@ -780,10 +780,13 @@ local function PaintTextureColors(record, mode, palette)
         end
     end
 end
+local function CombatProtected(button)
+    return InCombatLockdown() and Read(button,"IsProtected") == true
+end
 local function SyncState(record, value)
     if not record.active or value.mode ~= "custom" then return true end
     local button = record.button
-    if Read(button,"IsForbidden") == true then return false end
+    if CombatProtected(button) or Read(button,"IsForbidden") == true then return false end
     local level = math.max(0,(Read(button,"GetFrameLevel") or 1)-1)
     if record.level ~= level then
         record.fill:SetFrameLevel(level)
@@ -934,6 +937,10 @@ local function TryPaint(record)
         record.deferred = true
         retryRecords[record] = nil
         return true
+    end
+    if CombatProtected(record.button) then
+        Retry(record)
+        return false
     end
     local ok,result = pcall(Paint,record,current)
     if ok and result then
