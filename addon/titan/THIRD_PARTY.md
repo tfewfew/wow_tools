@@ -29,7 +29,7 @@
 - FF-03 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 7014c309a25338905c41dc3799a93f9719ebb533 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   按本服原生 UnitFrame_Update 与 UnitFramePortrait_Update 核对受保护目标链框体和头像纹理。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
 - FF-04 将 3D 头像小地图图标默认设为隐藏。`forever_faces/Core.lua` 首次加载新版时更新既有账号的显隐值并记录迁移，后续按设置页保存的选择显示。`forever_faces/Minimap.lua` 继续通过 LibDBIcon 应用显隐。
-- FF-05 `Portraits.lua` 在首次绑定及尺寸变化时读取并缓存公开尺寸，尺寸受限时沿用上次尺寸并降低读取频率。按本服 `Recheck`、`Wanted` 和布局入口核对尺寸、可见性、单位查询及模型接口。
+- FF-05 `Portraits.lua` 在尺寸、可见性或 GUID 暂不可读时保留同一单位已显示的模型。原生目标与焦点、目标链、小队成员、首领分别按模板共用初始尺寸，尺寸变化后独立读取。按 7014c309a25338905c41dc3799a93f9719ebb533 的 Classic/TargetFrame.xml 和 Shared/PartyFrame.lua 核对各模板及小队框体池。
 - BF-01 保留收编宿主接入。`bigfoot_channel/Bootstrap.lua`、`core.lua`、`frame.xml` 将命名空间、媒体、加载事件及 Ace 设置接入 wow_tools，账号配置为 `wowDetectorDB.bigfootChannel`。插件开关在加载时控制初始化，旧命令进入统一设置。当前安装基线仍需这些接入。
 - BF-02 保留频道及原配置接入。`ChannelFilter.lua`、`WorldChannel.lua`、`Copy.lua` 使用宿主设置，部署脚本直接迁移 BigFootChat 与 ChannelFilter 配置并归档独立目录。时光服继续保留其他插件依赖的独立 BigFoot 与 !!!Libs，避免重复接管。依据为 0fc692a、a98c774。
 - LS-01 保留宿主隔离。`ls_toasts/Bootstrap.lua`、`Integration.lua` 及 XML 使用独立命名空间、内嵌媒体、宿主 Ace3、SharedMedia、LibEditMode 及统一设置，保存到 `wowDetectorDB.lsToasts.db`，停用时跳过业务初始化。直接迁移旧配置，兼容 `loot_items` 与旧锚点。当前上游基线使用独立插件加载和存储。

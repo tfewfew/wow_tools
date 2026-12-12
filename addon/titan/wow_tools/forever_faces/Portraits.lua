@@ -65,12 +65,15 @@ local function Secret(v)
 	return issecretvalue and issecretvalue(v)
 end
 
--- A test on a unit that may come back secret: a secret answer counts as no.
-local function Is(fn, unit)
+local function ReadFlag(fn, unit)
 	if not fn then return false end
 	local v = fn(unit)
-	if Secret(v) then return false end
+	if Secret(v) then return end
 	return v and true or false
+end
+
+local function Is(fn, unit)
+	return ReadFlag(fn, unit) == true
 end
 
 -- States the model is shown grey for, like the game's own picture (dead,
@@ -95,6 +98,7 @@ function ns.Size()
 end
 
 local sizeRetryAt = setmetatable({}, { __mode = "k" })
+local layoutSizes = {}
 local function PortraitSize(texture, e)
 	if e and not e.sizeDirty then return e.lastWidth, e.lastHeight end
 	local retryAt = sizeRetryAt[texture]
@@ -103,19 +107,28 @@ local function PortraitSize(texture, e)
 		return
 	end
 	local w, h = texture:GetSize()
-	if Secret(w) or Secret(h) or type(w) ~= "number" or type(h) ~= "number" then
+	if Secret(w) or Secret(h) or type(w) ~= "number" or type(h) ~= "number" or w <= 0 or h <= 0 then
 		sizeRetryAt[texture] = GetTime() + RETRY_FLAT
 		if e then return e.lastWidth, e.lastHeight end
 		return
 	end
 	sizeRetryAt[texture] = nil
-	if e then e.lastWidth, e.lastHeight, e.sizeDirty = w, h, nil end
+	if e then
+		if e.sizeLayout and (w ~= e.lastWidth or h ~= e.lastHeight) then
+			-- This layout has a size override. Measure new members individually.
+			layoutSizes[e.sizeLayout] = false
+			e.sizeLayout = nil
+		end
+		e.lastWidth, e.lastHeight, e.sizeDirty = w, h, nil
+	end
 	return w, h
 end
 
 local function UsablePortraitSize(texture, e)
 	local w, h = PortraitSize(texture, e)
-	if w and w >= MIN_SIZE and h >= MIN_SIZE then return w, h end
+	if not w then return end
+	if w < MIN_SIZE or h < MIN_SIZE then return false end
+	return w, h
 end
 
 -- Windows that draw a 3D scene of their own (the transmogrifier's preview of
@@ -160,18 +173,25 @@ local function Covered(texture)
 	return false
 end
 
+-- False means the model should be hidden. Nil leaves its current state alone.
 local function Wanted(texture, e)
 	local db = DB()
 	if not db or not db.enabled or not e.unit then return false end
 	if not db[Category(e.unit)] then return false end
-	if not Is(texture.IsShown, texture) then return false end
+	local shown = ReadFlag(texture.IsShown, texture)
+	if shown == false then return false end
 	local w, h = UsablePortraitSize(texture, e)
-	if not w or not Is(UnitExists, e.unit) or not Is(UnitIsVisible, e.unit) then return false end
+	if w == false then return false end
+	local exists = ReadFlag(UnitExists, e.unit)
+	if exists == false then return false end
+	local visible = ReadFlag(UnitIsVisible, e.unit)
+	if visible == false then return false end
 	-- a window's own portrait stays: only a unit frame can lie under a window
 	if e.framed and Covered(texture) then
 		e.covered = true
 		return false
 	end
+	if not (w and shown and exists and visible) then return end
 	return w, h
 end
 
@@ -248,11 +268,25 @@ local function IsTargetOfTarget(unit)
 	return unit == "targettarget" or unit == "focustarget"
 end
 
+local function IsFramePortrait(frame, texture)
+	return frame and (frame.portrait == texture or frame.Portrait == texture)
+end
+
 local function IsNativeTargetChainPortrait(texture, unit)
 	local frame
 	if unit == "targettarget" then frame = TargetFrameToT end
 	if unit == "focustarget" then frame = FocusFrameToT end
-	return frame and (frame.portrait == texture or frame.Portrait == texture)
+	return IsFramePortrait(frame, texture)
+end
+
+local function PortraitLayout(texture, unit, host)
+	if IsNativeTargetChainPortrait(texture, unit) then return "targetChain" end
+	if (unit == "target" and IsFramePortrait(TargetFrame, texture))
+		or (unit == "focus" and IsFramePortrait(FocusFrame, texture)) then return "target" end
+	if unit:match("^party[1-4]$") and PartyFrame and IsFramePortrait(host, texture)
+		and host:GetParent() == PartyFrame then return "party" end
+	local boss = unit:match("^boss(%d+)$")
+	if boss and IsFramePortrait(_G["Boss" .. boss .. "TargetFrame"], texture) then return "boss" end
 end
 
 -- nil means the client did not expose a readable status for this ID.
@@ -264,18 +298,18 @@ local function HasModelID(model, getter)
 end
 
 local function ModelLoadSignal(e)
-	local file = HasModelID(e.model, e.model.GetModelFileID)
+	local getFile = e.model.GetModelFileID
+	local getDisplay = e.checkDisplayID and e.model.GetDisplayInfo
+	local file = HasModelID(e.model, getFile)
 	if file then return "GetModelFileID" end
-	local display
-	if e.checkDisplayID then
-		display = HasModelID(e.model, e.model.GetDisplayInfo)
-		if display then return "GetDisplayInfo" end
-	end
-	return nil, file == false or display == false
+	local display = HasModelID(e.model, getDisplay)
+	if display then return "GetDisplayInfo" end
+	local empty = (getFile or getDisplay) and (not getFile or file == false) and (not getDisplay or display == false)
+	return nil, empty
 end
 
 local function LostTargetModel(e)
-	if not e.model:IsShown() then return true end
+	if ReadFlag(e.model.IsShown, e.model) == false then return true end
 	local signal, empty = ModelLoadSignal(e)
 	if signal then e.hadModelID = true end
 	return e.hadModelID and empty
@@ -283,10 +317,14 @@ end
 
 -- When the target-chain unit is the player, bind the stable player token.
 -- Compare public GUIDs so a hidden or unmatched unit keeps its own token.
+local function PublicGUID(unit)
+	local guid = UnitGUID(unit)
+	if not Secret(guid) and type(guid) == "string" then return guid end
+end
+
 local function PortraitModelUnit(e)
 	if e.guid then
-		local playerGUID = UnitGUID("player")
-		if not Secret(playerGUID) and playerGUID == e.guid and not Hidden("player") then
+		if PublicGUID("player") == e.guid and not Hidden("player") then
 			return "player"
 		end
 	end
@@ -567,7 +605,7 @@ local function Refresh(texture, force)
 	end
 	local w, h = Wanted(texture, e)
 	if not w then
-		Flat(texture)
+		if w == false then Flat(texture) end
 		return
 	end
 	local config = ns.style.Config()
@@ -596,15 +634,10 @@ local function Refresh(texture, force)
 	if e.shown and not e.dirty and not force and not resized and not styleChanged then return end
 
 	local targetChain = IsTargetOfTarget(e.unit)
-	-- Show the native picture during every target-chain rebind, including
-	-- updates to the same unit, where SetUnit can discard the previous model.
-	if targetChain and e.dirty then Flat(texture) end
-
-	-- no model for a hidden identity: the picture stays until the next swap
-	-- or the end of combat
+	-- Wait for a readable identity before trying a rebind.
 	if e.dirty and (e.blocked or Hidden(e.unit)) then
 		pending[texture] = true
-		Flat(texture)
+		if not e.shown then Flat(texture) end
 		-- out of combat a failed load may just have come too early: try again
 		if e.blocked and not InCombatLockdown() and not e.retrying and (e.retries or 0) < RETRIES then
 			e.retrying = true
@@ -625,6 +658,9 @@ local function Refresh(texture, force)
 
 	local loadingUnit = e.dirty and targetChain and ns.style.Source(e.unit) == "unit"
 	if loadingUnit and e.retryUnitAt and GetTime() < e.retryUnitAt then return end
+
+	-- SetUnit can discard the previous model once a rebind actually starts.
+	if targetChain and e.dirty then Flat(texture) end
 
 	if force or resized or styleChanged then
 		e.w, e.h = w, h
@@ -916,11 +952,20 @@ local function OnPortrait(texture, unit)
 	if parent and parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 	local e = entries[texture]
 	if not e then
-		local w, h = UsablePortraitSize(texture)
+		local layout = PortraitLayout(texture, unit, parent)
+		local cached = layout and layoutSizes[layout]
+		if cached == false then layout = nil end
+		local w, h
+		if cached then
+			w, h = cached.width, cached.height
+		else
+			w, h = UsablePortraitSize(texture)
+			if w and layout then layoutSizes[layout] = { width = w, height = h } end
+		end
 		if not w then return end
 		local alpha = texture:GetAlpha()
 		e = {
-			lastWidth = w, lastHeight = h,
+			lastWidth = w, lastHeight = h, sizeLayout = layout,
 			alpha = not Secret(alpha) and type(alpha) == "number" and alpha or 1,
 			-- the game's picture is always round; a square texture with no mask of
 			-- its own (the trade window's other player) gets the plain circle
@@ -933,16 +978,15 @@ local function OnPortrait(texture, unit)
 	-- the game redraws portraits all the time; load a model only for a new unit.
 	-- Until the new one is there the game's fresh flat picture shows, not the
 	-- previous unit's model.
-	local guid = UnitGUID(unit)
-	-- a hidden identity can't be compared; a new unit is then told by the
-	-- target / focus / group events instead (see Swapped)
-	if Secret(guid) then guid = nil end
-	if e.unit ~= unit or e.guid ~= guid then
+	local guid = PublicGUID(unit)
+	if e.unit ~= unit or (guid and e.guid and e.guid ~= guid) then
 		Flat(texture)
 		e.unit, e.guid, e.events = unit, guid, nil
 		e.nativeTargetChain = IsNativeTargetChainPortrait(texture, unit)
 		e.retryUnitAt, e.modelUnit = nil, nil
 		e.dirty, e.blocked, e.retries, e.repairs, e.looked = true, nil, nil, nil, nil
+	elseif guid then
+		e.guid = guid
 	end
 	-- a party frame can draw its portrait before it is set up as a unit frame
 	if not e.framed and OnUnitFrame(texture) then
@@ -1111,10 +1155,12 @@ end
 -- Another unit on a portrait whose identity is hidden (no GUID to compare):
 -- the flat picture first, then the new model.
 Swapped = function(pattern)
+	local now = GetTime()
 	for texture, e in pairs(entries) do
 		-- not when the game's own update for this event loaded it fresh already
-		if e.unit and e.guid == nil and e.unit:find(pattern) and e.loadTime ~= GetTime() then
+		if e.unit and e.unit:find(pattern) and e.loadTime ~= now and not PublicGUID(e.unit) then
 			Flat(texture)
+			e.guid = nil
 			e.dirty, e.blocked, e.repairs = true, nil, nil
 			Refresh(texture)
 		end
