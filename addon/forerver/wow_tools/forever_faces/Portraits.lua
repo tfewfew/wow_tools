@@ -94,14 +94,27 @@ function ns.Size()
 	return math.min(SIZE_MAX * 100, math.max(SIZE_MIN * 100, size))
 end
 
-local function PortraitSize(texture)
+local sizeRetryAt = setmetatable({}, { __mode = "k" })
+local function PortraitSize(texture, e)
+	if e and not e.sizeDirty then return e.lastWidth, e.lastHeight end
+	local retryAt = sizeRetryAt[texture]
+	if retryAt and GetTime() < retryAt then
+		if e then return e.lastWidth, e.lastHeight end
+		return
+	end
 	local w, h = texture:GetSize()
-	if Secret(w) or Secret(h) then return end
-	if type(w) == "number" and type(h) == "number" then return w, h end
+	if Secret(w) or Secret(h) or type(w) ~= "number" or type(h) ~= "number" then
+		sizeRetryAt[texture] = GetTime() + RETRY_FLAT
+		if e then return e.lastWidth, e.lastHeight end
+		return
+	end
+	sizeRetryAt[texture] = nil
+	if e then e.lastWidth, e.lastHeight, e.sizeDirty = w, h, nil end
+	return w, h
 end
 
-local function UsablePortraitSize(texture)
-	local w, h = PortraitSize(texture)
+local function UsablePortraitSize(texture, e)
+	local w, h = PortraitSize(texture, e)
 	if w and w >= MIN_SIZE and h >= MIN_SIZE then return w, h end
 end
 
@@ -152,7 +165,7 @@ local function Wanted(texture, e)
 	if not db or not db.enabled or not e.unit then return false end
 	if not db[Category(e.unit)] then return false end
 	if not Is(texture.IsShown, texture) then return false end
-	local w, h = UsablePortraitSize(texture)
+	local w, h = UsablePortraitSize(texture, e)
 	if not w or not Is(UnitExists, e.unit) or not Is(UnitIsVisible, e.unit) then return false end
 	-- a window's own portrait stays: only a unit frame can lie under a window
 	if e.framed and Covered(texture) then
@@ -545,7 +558,7 @@ local function Refresh(texture, force)
 	-- The protected target-chain frame can first appear during combat. Prepare
 	-- its model and anchors at login even if the native frame is still hidden.
 	if e.nativeTargetChain and not e.model and db and db.enabled and db.units then
-		local w, h = PortraitSize(texture)
+		local w, h = PortraitSize(texture, e)
 		if not w then return end
 		if not PrepareModel(texture, e) then return end
 		e.styleConfig = ns.style.Config()
@@ -737,6 +750,7 @@ local function Recheck()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
 		local visible = Is(texture.IsVisible, texture)
+		if visible and e.shown and e.sizeDirty and now >= (sizeRetryAt[texture] or 0) then Refresh(texture) end
 		if e.shown and IsTargetOfTarget(e.unit) and visible and LostTargetModel(e) then
 			Flat(texture)
 			e.dirty, e.loaded, e.loadSignal = true, false, nil
@@ -863,6 +877,29 @@ local function Hook(texture)
 	hooksecurefunc(texture, "Show", Sync)
 	hooksecurefunc(texture, "Hide", Sync)
 	hooksecurefunc(texture, "SetShown", Sync)
+
+	-- Redrawing a portrait can happen every frame without changing its size.
+	local function SizeChanged()
+		local e = entries[texture]
+		if e then e.sizeDirty = true end
+	end
+	if texture.HookScript and texture.HasScript and texture:HasScript("OnSizeChanged") then
+		texture:HookScript("OnSizeChanged", SizeChanged)
+	else
+		local host = texture:GetParent()
+		if host and host.HookScript then host:HookScript("OnSizeChanged", SizeChanged) end
+		local function SizeSet(_, w, h)
+			local e = entries[texture]
+			if e and (Secret(w) or Secret(h) or (w ~= nil and w ~= e.lastWidth) or (h ~= nil and h ~= e.lastHeight)) then
+				e.sizeDirty = true
+			end
+		end
+		if type(texture.SetSize) == "function" then hooksecurefunc(texture, "SetSize", SizeSet) end
+		if type(texture.SetWidth) == "function" then hooksecurefunc(texture, "SetWidth", SizeSet) end
+		if type(texture.SetHeight) == "function" then
+			hooksecurefunc(texture, "SetHeight", function(self, h) SizeSet(self, nil, h) end)
+		end
+	end
 end
 
 local function OnPortrait(texture, unit)
@@ -879,9 +916,11 @@ local function OnPortrait(texture, unit)
 	if parent and parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 	local e = entries[texture]
 	if not e then
-		if not UsablePortraitSize(texture) then return end
+		local w, h = UsablePortraitSize(texture)
+		if not w then return end
 		local alpha = texture:GetAlpha()
 		e = {
+			lastWidth = w, lastHeight = h,
 			alpha = not Secret(alpha) and type(alpha) == "number" and alpha or 1,
 			-- the game's picture is always round; a square texture with no mask of
 			-- its own (the trade window's other player) gets the plain circle

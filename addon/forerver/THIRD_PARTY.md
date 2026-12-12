@@ -44,7 +44,7 @@
 - FF-05 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 3d8abb1da73acd38e412e24fb3f99454a6392346 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   无限服本机快照记录 248 次同单位的纹理替换和重绑，抓取时尚未创建模型。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
 - FF-06 收编版从统一设置及 `/ff` 打开。停用的小地图图标脚本及该模块原有的 LibDataBroker / LibDBIcon 副本已清理。部署在校验备份后归档旧文件。
-- FF-07 `Portraits.lua` 在尺寸比较、缓存和模型布局前检查 `GetSize` 返回值。尺寸不可读时显示原生头像，尺寸可读后沿用原有重绘和复查路径。检查可见性及单位查询的受限返回值。依据为本服 16001 错误栈中的 `Recheck` → `Wanted` → `BigEnough`。
+- FF-07 `Portraits.lua` 读取并缓存每个头像的公开尺寸，首次绑定及尺寸变化后才重新读取。尺寸受限时沿用上次尺寸，读取失败按间隔重试。检查可见性及单位查询的受限返回值。依据为本服 16001 错误栈中的 `Recheck` → `Wanted` → `BigEnough`。
 - BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。
