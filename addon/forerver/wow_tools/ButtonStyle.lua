@@ -44,14 +44,17 @@ local function Copy(value)
 end
 local current = Copy(defaults)
 local materialPath = white
-local records, excluded = {}, setmetatable({}, {__mode="k"})
+local records, recordOrder, excluded = {}, {}, setmetatable({}, {__mode="k"})
 local seen = setmetatable({}, {__mode="k"})
-local scanRoots, scanAll = {}, false
-local knownFrameCount, scanCost = 0, 0
+local scanRoots, scanRequest, fullScan = {}, nil, nil
+local snapshotCost = 0
+local maxSnapshotChildren = 64
+local maxWorkItems, workMilliseconds = 64, 1
 local pendingRecords, retryRecords = {}, {}
-local flushQueued, applyRequested, discoverRequested = false, false, false
-local ScheduleFlush
-local initialized, queued, hookedCreate, mediaLibrary = false, false, false, nil
+local retryReady, retryFailed = false, false
+local workerScheduled, applyRequested, applyStatus = false, false, nil
+local ScheduleWork
+local initialized, mediaLibrary = false, nil
 local events = CreateFrame("Frame")
 local reference = CreateFrame("Button", nil, UIParent, "UIPanelButtonTemplate")
 local closeReference = CreateFrame("Button", nil, UIParent, "UIPanelCloseButtonNoScripts")
@@ -919,8 +922,11 @@ local function Paint(record, value)
 end
 local function Retry(record)
     record.layoutDirty,record.refreshNative = true,true
-    retryRecords[record] = true
-    events:RegisterEvent("PLAYER_REGEN_ENABLED")
+    -- Outside combat, retry at the next normal update of this button.
+    if InCombatLockdown() and not retryRecords[record] then
+        retryRecords[record] = true
+        events:RegisterEvent("PLAYER_REGEN_ENABLED")
+    end
 end
 local function TryPaint(record)
     pendingRecords[record] = nil
@@ -944,24 +950,7 @@ local function QueueRecord(record)
         and not Read(record.windowFill and record.windowFill.layer,"IsShown") then return end
     record.layoutDirty,record.refreshNative = true,true
     pendingRecords[record] = true
-    ScheduleFlush()
-end
-ScheduleFlush = function()
-    if flushQueued then return end
-    flushQueued = true
-    local function Run()
-        flushQueued = false
-        if applyRequested then
-            local discover = discoverRequested
-            applyRequested,discoverRequested = false,false
-            module.Apply(discover)
-        end
-        local work = pendingRecords
-        pendingRecords = {}
-        for record in pairs(work) do TryPaint(record) end
-        if not next(retryRecords) then events:UnregisterEvent("PLAYER_REGEN_ENABLED") end
-    end
-    if C_Timer and type(C_Timer.After) == "function" then C_Timer.After(0,Run) else Run() end
+    ScheduleWork()
 end
 local function Watch(record)
     local button = record.button
@@ -1022,6 +1011,7 @@ local function Track(button)
     if not suitable(button) then return end
     local record = {button=button,layoutDirty=true}
     records[button] = record
+    recordOrder[#recordOrder+1] = record
     Watch(record)
     return record
 end
@@ -1037,64 +1027,67 @@ function module.ApplyPreview(button, palette)
     return TryPaint(record)
 end
 module.previews = {}
-local function DiscoverAll(found)
-    if type(EnumerateFrames) ~= "function" then return end
+local function RequestScan(recheck)
+    if current.mode == "original" or type(EnumerateFrames) ~= "function" then return end
+    scanRequest = recheck and "all" or scanRequest or "new"
+    ScheduleWork()
+end
+local function BeginFullScan()
     ReadReference(reference,nativeFiles,nativeAtlases)
     ReadReference(closeReference,closeFiles,closeAtlases)
     ReadReference(dialogReference,nativeFiles,nativeAtlases,"dialog")
     ReadReference(windowReference.MaximizeButton,windowFiles,windowAtlases,"↗")
     ReadReference(windowReference.MinimizeButton,windowFiles,windowAtlases,"↙")
-    local frame,count = EnumerateFrames(),0
-    while frame do
-        count = count+1
-        seen[frame] = true
-        local record = Track(frame)
-        if record then found[#found+1] = record end
-        frame = EnumerateFrames(frame)
-    end
-    knownFrameCount = count
+    fullScan = { frame = EnumerateFrames(), recheck = scanRequest == "all" }
+    scanRequest = nil
 end
-local function DiscoverTree(frame, found, force)
-    if not frame or seen[frame] and not force or Read(frame,"IsForbidden") == true then return end
+local function Discover(frame)
     seen[frame] = true
     local record = Track(frame)
-    if record then found[#found+1] = record end
-    if type(frame.GetChildren) ~= "function" then return end
-    local ok, children = pcall(function() return {frame:GetChildren()} end)
-    if ok then
-        for _, child in ipairs(children) do DiscoverTree(child,found,false) end
+    if record then
+        record.refreshNative = true
+        pendingRecords[record] = true
     end
 end
-function module.Apply(discover)
-    local applied, failed, deferred = 0, 0, 0
+local function QueueChildren(parent)
+    local count = Read(parent,"GetNumChildren")
+    if not Finite(count) or snapshotCost + count > maxSnapshotChildren then return false end
+    if count == 0 then return true end
+    snapshotCost = snapshotCost + count
+    local ok, children = pcall(function() return {parent:GetChildren()} end)
+    if not ok then return false end
+    for _, child in ipairs(children) do
+        if not seen[child] and scanRoots[child] == nil then scanRoots[child] = false end
+    end
+    return true
+end
+local function BeginApply()
+    applyRequested = false
     local path,_,missing = module.ResolveMaterial(current.material)
     materialPath = path
-    if current.mode ~= "original" and discover then DiscoverAll({}) end
-    for _, record in pairs(records) do
-        local result = TryPaint(record)
-        if not result then failed=failed+1
-        elseif record.deferred then deferred=deferred+1
-        else applied=applied+1 end
+    applyStatus = { index=1, last=#recordOrder, applied=0, failed=0, deferred=0, outcomes={}, missing=missing }
+    if current.mode == "original" then
+        scanRoots, scanRequest, fullScan = {}, nil, nil
     end
-    if not next(retryRecords) then events:UnregisterEvent("PLAYER_REGEN_ENABLED") end
+end
+local function FinishApply(result)
     local status = {
         original="已使用原版红色按钮",
         blue="已使用原版蓝色按钮",
         gray="已使用灰色按钮",
-        custom="已保存，已应用 "..applied.." 个按钮",
+        custom="已应用 "..result.applied.." 个按钮",
     }
     local message = status[current.mode] or ("已使用配色「"..(PaletteName(current.mode) or "").."」")
-    module.lastStatus = message..(failed>0 and ("，"..failed.." 个待重试。") or "。")
-    if deferred > 0 then module.lastStatus=module.lastStatus.." "..deferred.." 个隐藏按钮将在显示时更新。" end
-    if missing and current.mode == "custom" then module.lastStatus=module.lastStatus.." 材质尚未加载，暂用纯色。" end
+    module.lastStatus = message..(result.failed>0 and ("，"..result.failed.." 个暂未更新。") or "。")
+    if result.deferred > 0 then module.lastStatus=module.lastStatus.." "..result.deferred.." 个隐藏按钮将在显示时更新。" end
+    if result.missing and current.mode == "custom" then module.lastStatus=module.lastStatus.." 材质尚未加载，暂用纯色。" end
     if module.RefreshSettings then module.RefreshSettings() end
-    return applied,failed
 end
 local function RequestApply(discover)
     applyRequested = true
-    discoverRequested = discoverRequested or discover
-    module.lastStatus = "已保存，正在更新按钮。"
-    ScheduleFlush()
+    if discover then RequestScan(true) end
+    module.lastStatus = "正在更新按钮。"
+    ScheduleWork()
     return module.lastStatus
 end
 local function StoreConfig(desired)
@@ -1144,52 +1137,111 @@ function module.Reset()
 end
 local function QueueScan(name, parent)
     if not initialized or current.mode == "original" then return end
-    if scanAll and queued then return end
     local root = type(name) == "string" and _G[name]
     if type(parent) == "string" then parent = _G[parent] end
-    if root then scanRoots[root] = true
-    elseif parent and type(parent.GetChildren) == "function" then
-        local count = Read(parent,"GetNumChildren")
-        if Finite(count) then scanCost=scanCost+count end
-        if knownFrameCount > 0 and scanCost > knownFrameCount then
-            -- Bound repeated sibling snapshots by one complete discovery pass.
-            scanAll = true
-        else
-            -- Pin anonymous roots before immediate reparenting by their callers.
-            local ok, children = pcall(function() return {parent:GetChildren()} end)
-            if ok then
-                for _, child in ipairs(children) do
-                    if not seen[child] then scanRoots[child] = true end
-                end
-            else scanAll = true end
-        end
-    else scanAll = true end
-    if queued then return end
-    queued = true
-    local function Run()
-        queued = false
-        local roots, all = scanRoots,scanAll
-        scanRoots,scanAll = {},false
-        scanCost = 0
-        if current.mode == "original" then return end
-        local found = {}
-        if all then DiscoverAll(found)
-        else
-            for frame in pairs(roots) do DiscoverTree(frame,found,true) end
-        end
-        for _, record in ipairs(found) do
-            record.refreshNative = true
-            TryPaint(record)
+    if root then
+        scanRoots[root] = true
+        ScheduleWork()
+    elseif not scanRequest then
+        -- Capture small anonymous roots before their callers can reparent them.
+        if not QueueChildren(parent) then RequestScan(false)
+        elseif next(scanRoots) then ScheduleWork() end
+    end
+end
+local function PaintPending(record)
+    local success = TryPaint(record)
+    if applyStatus then
+        local key = not success and "failed" or record.deferred and "deferred" or "applied"
+        local previous = applyStatus.outcomes[record]
+        if key ~= previous then
+            if previous then applyStatus[previous] = applyStatus[previous] - 1 end
+            applyStatus.outcomes[record] = key
+            applyStatus[key] = applyStatus[key] + 1
         end
     end
-    if C_Timer and type(C_Timer.After) == "function" then C_Timer.After(0,Run) else Run() end
+    return success
+end
+local function StepWork()
+    if retryReady then
+        if InCombatLockdown() then
+            retryReady = false
+            if next(retryRecords) then events:RegisterEvent("PLAYER_REGEN_ENABLED") end
+        else
+            local record = next(retryRecords)
+            if record then
+                retryRecords[record] = nil
+                if not PaintPending(record) then retryFailed = true end
+                return true
+            end
+            retryReady = false
+            if not applyStatus then
+                module.lastStatus = retryFailed and "部分按钮暂未更新。" or "脱战后的待更新按钮已处理。"
+                if module.RefreshSettings then module.RefreshSettings() end
+            end
+        end
+    end
+    local record = next(pendingRecords)
+    if record then
+        PaintPending(record)
+        return true
+    end
+    if applyStatus and applyStatus.index <= applyStatus.last then
+        record = recordOrder[applyStatus.index]
+        applyStatus.index = applyStatus.index + 1
+        if not applyStatus.outcomes[record] then PaintPending(record) end
+        return true
+    end
+    local frame, force = next(scanRoots)
+    if frame then
+        scanRoots[frame] = nil
+        if (force or not seen[frame]) and Read(frame,"IsForbidden") ~= true then
+            Discover(frame)
+            if not QueueChildren(frame) then RequestScan(false) end
+        end
+        return true
+    end
+    if not fullScan and scanRequest then BeginFullScan() end
+    if fullScan then
+        frame = fullScan.frame
+        if frame then
+            if fullScan.recheck or not seen[frame] then Discover(frame) end
+            fullScan.frame = EnumerateFrames(frame)
+        else
+            fullScan = nil
+        end
+        return true
+    end
+    return false
+end
+local function UpdateWork()
+    -- Discovery and repainting share one frame budget, including combat retries.
+    local deadline = debugprofilestop and debugprofilestop() + workMilliseconds
+    snapshotCost = 0
+    if applyRequested then BeginApply() end
+    for _ = 1, maxWorkItems do
+        if not StepWork() then
+            events:SetScript("OnUpdate",nil)
+            workerScheduled = false
+            if not next(retryRecords) then events:UnregisterEvent("PLAYER_REGEN_ENABLED") end
+            local result = applyStatus
+            applyStatus = nil
+            if result then FinishApply(result) end
+            return
+        end
+        if deadline and debugprofilestop() >= deadline then return end
+    end
+end
+ScheduleWork = function()
+    if workerScheduled then return end
+    workerScheduled = true
+    events:SetScript("OnUpdate",UpdateWork)
 end
 local function WatchMedia()
     local library = Media()
     if library and library ~= mediaLibrary and type(library.RegisterCallback) == "function" then
         mediaLibrary = library
         pcall(library.RegisterCallback,module,"LibSharedMedia_Registered",function(_,kind,name)
-            if kind == "statusbar" and current.material == "lsm:"..tostring(name) then module.Apply(false) end
+            if kind == "statusbar" and current.material == "lsm:"..tostring(name) then RequestApply(false) end
         end)
     end
 end
@@ -1213,29 +1265,22 @@ events:SetScript("OnEvent",function(_,event,name)
         current = Valid(saved) and Copy(saved) or Copy(defaults)
         module.configVersion = module.configVersion+1
         initialized = true
-    end
-    if not initialized then return end
-    if not hookedCreate and type(hooksecurefunc) == "function" then
-        hookedCreate = true
-        hooksecurefunc("CreateFrame",function(_,name,parent,templates)
-            -- XML frame templates can create close buttons without a separate Lua CreateFrame call.
-            if type(templates) == "string" then QueueScan(name,parent) end
-        end)
-    end
-    WatchMedia()
-    if event == "ADDON_LOADED" and name == "wow_tools" then
-        module.Apply(true)
+        if type(hooksecurefunc) == "function" then
+            hooksecurefunc("CreateFrame",function(_,name,parent,templates)
+                -- XML templates can create close buttons without a separate Lua CreateFrame call.
+                if type(templates) == "string" then QueueScan(name,parent) end
+            end)
+        end
+        WatchMedia()
+        RequestApply(true)
         return
     end
+    if not initialized then return end
     if event == "PLAYER_REGEN_ENABLED" then
         events:UnregisterEvent(event)
-        local work = retryRecords
-        retryRecords = {}
-        for record in pairs(work) do TryPaint(record) end
-        if next(work) then
-            module.lastStatus = next(retryRecords) and "部分按钮仍待重试。"
-                or current.mode ~= "original" and "待重试按钮已更新。" or "按钮原生外观已恢复。"
-            if module.RefreshSettings then module.RefreshSettings() end
+        if next(retryRecords) then
+            retryReady,retryFailed = true,false
+            ScheduleWork()
         end
         return
     end
@@ -1243,11 +1288,12 @@ events:SetScript("OnEvent",function(_,event,name)
         RefreshMetrics()
         for _,record in pairs(records) do record.layoutDirty=true end
         for _,record in pairs(module.previews) do QueueRecord(record) end
-        module.Apply(false)
+        RequestApply(false)
         return
     end
+    WatchMedia()
     local path = module.ResolveMaterial(current.material)
-    if path ~= materialPath then module.Apply(false) end
+    if path ~= materialPath then RequestApply(false) end
     if event == "PLAYER_ENTERING_WORLD" then events:UnregisterEvent(event) end
-    QueueScan()
+    RequestScan(false)
 end)
