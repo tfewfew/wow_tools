@@ -351,6 +351,17 @@
         "skipFromVersion": null,
         "fixedEvidence": []
       }
+    ],
+    "QuestEcho": [
+      {
+        "id": "quest-read-on-accept",
+        "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
+        "variants": [
+          "quest-read-on-accept/5.2.8/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
     ]
   }
 }
