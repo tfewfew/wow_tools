@@ -1410,9 +1410,15 @@ do
     assert(settings.selectedCategory == "utilities" and settings.tabs.macro_generator:GetParent() == settingsCanvas,
         "Macro generator settings category binding failed")
     local page = settings.pages.macro_generator.frame
-    local drop, open, third = page:GetChildren()
-    assert(not third and drop:GetText() == "拖放生成指向宏" and open:GetText() == "打开宏面板",
+    local drop, open, weaponGroup, extra = page:GetChildren()
+    assert(not extra and drop:GetText() == "拖放生成指向宏" and open:GetText() == "打开宏面板",
         "Macro generator must show the drop area and the native macro shortcut directly")
+    assert(weaponGroup and weaponGroup.template == "BackdropTemplate" and weaponGroup.point[2] == drop
+        and weaponGroup.point[3] == "BOTTOMLEFT" and weaponGroup.point[5] < 0,
+        "Weapon macro controls must share a bordered group below the spell drop area")
+    local normal, alt, generate, extraControl = weaponGroup:GetChildren()
+    assert(normal and alt and generate and not extraControl and generate:GetText() == "生成宏",
+        "Weapon macro group must contain two item drops and the generate button")
     local receive = assert(drop:GetScript("OnReceiveDrag"), "Spell drop handler is missing")
     local showMacroFrame, opened = ShowMacroFrame, false
     function ShowMacroFrame() opened = true end
@@ -1426,7 +1432,8 @@ do
     local savedAccountLimit, savedCharacterLimit = MAX_ACCOUNT_MACROS, MAX_CHARACTER_MACROS
     local savedBookType = BOOKTYPE_SPELL
     local name, spellID, slot = "真言术：盾", 17, 12
-    local cursor, createdBody = "spell"
+    local expectedBody = "#showtooltip\n/cast [@mouseover,exists][@target,exists][@focus,exists][@player,exists] " .. name
+    local cursor, cursorItemID, createdBody = "spell"
     if flavor == "forerver" then
         Constants = { MacroConsts = { MAX_ACCOUNT_MACROS = accountLimit, MAX_CHARACTER_MACROS = 30 } }
         Enum.SpellBookSpellBank = { Player = 0, Pet = 1 }
@@ -1443,7 +1450,7 @@ do
     end
     function GetCursorInfo()
         if cursor == "spell" then return cursor, slot, "spell", flavor == "titan" and spellID or nil end
-        return cursor
+        return cursor, cursorItemID
     end
     function GetNumMacros() return 0, createdBody and 1 or 0 end
     function GetMacroInfo(index)
@@ -1457,8 +1464,7 @@ do
     function CreateMacro(macroName, icon, body, perCharacter)
         assert(not createdBody, "An identical character macro must be reused")
         assert(macroName == name and icon == 134400 and perCharacter == true, "Invalid native CreateMacro signature")
-        assert(body == "#showtooltip\n/cast [@mouseover,exists][@target,exists][@focus,exists][@player,exists] " .. name,
-            "Unexpected macro target order")
+        assert(body == expectedBody, "Unexpected macro body")
         createdBody = body
         return accountLimit + 1
     end
@@ -1472,6 +1478,24 @@ do
     cursor = "spell"
     receive(drop)
     assert(cursor == "macro", "An identical character macro must also be picked up")
+
+    local savedGetItemInfo = C_Item.GetItemInfo
+    local names = { [2862] = "劣质磨刀石", [3239] = "劣质平衡石" }
+    C_Item.GetItemInfo = function(itemID)
+        return assert(names[itemID], "Item drop must query the cursor's item ID")
+    end
+    createdBody, name = nil, "武器道具"
+    expectedBody = "#showtooltip [mod:alt] 劣质平衡石; 劣质磨刀石\n"
+        .. "/use [mod:alt] 劣质平衡石; 劣质磨刀石\n/use [btn:1] 16; [btn:2] 17"
+    cursor, cursorItemID = "item", 2862
+    assert(normal:GetScript("OnReceiveDrag"), "Default item drop handler is missing")(normal)
+    assert(cursor == nil and normal:GetText() == names[2862], "Default item drop must record and return the item")
+    cursor, cursorItemID = "item", 3239
+    assert(alt:GetScript("OnReceiveDrag"), "Alt item drop handler is missing")(alt)
+    assert(cursor == nil and alt:GetText() == names[3239], "Alt item drop must record and return the item")
+    assert(generate:GetScript("OnClick"), "Weapon macro generate callback is missing")(generate)
+    assert(createdBody == expectedBody and cursor == "macro", "Weapon macro creation and pickup contract failed")
+    C_Item.GetItemInfo = savedGetItemInfo
 
     GetCursorInfo, GetNumMacros, GetMacroInfo, GetMacroIndexByName, CreateMacro, ClearCursor, PickupMacro = nil, nil, nil, nil, nil, nil, nil
     Constants, C_SpellBook, Enum.SpellBookSpellBank = savedConstants, savedSpellBook, savedBank
