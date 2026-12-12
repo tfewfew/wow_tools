@@ -2370,6 +2370,15 @@ do
         end
         CreateFrame = function(kind, ...)
             local frame = createFrame(kind, ...)
+            if kind == "PlayerModel" or kind == "Frame" then
+                for _, method in ipairs({"Show", "Hide", "SetShown"}) do
+                    local original = frame[method]
+                    frame[method] = function(self, ...)
+                        assert(not combat, "Prepared portrait must not toggle protected frames in combat")
+                        return original(self, ...)
+                    end
+                end
+            end
             if kind == "PlayerModel" then
                 assert(not combat, "The protected target chain must not allocate a model in combat")
                 model = frame
@@ -2427,8 +2436,8 @@ do
         end
         unitPortraitHook(unitFrame)
         hooksecurefunc = hook
-        assert(model and model:GetWidth() < 36 and not model:IsShown() and binds == 0,
-            "The native target-chain hook must prepare its hidden model and anchors before a unit exists")
+        assert(model and model:GetWidth() < 36 and model:IsShown() and model:GetAlpha() == 0 and binds == 0,
+            "The native target-chain hook must prepare a transparent model and anchors before a unit exists")
         combat, unitPresent = true, true
         unitFrame:Show()
         unitPortraitHook(unitFrame)
@@ -2490,8 +2499,12 @@ do
                 return combat
             end
             UnitIsVisible = UnitExists
-            UnitGUID = function(unit) if combat then return "test-" .. unit end end
+            UnitGUID = function(unit)
+                if unit == "targettarget" then return portraitGUID end
+                if combat then return "test-" .. unit end
+            end
             unitPortraitHook(TargetFrame)
+            local targetModel = model
             unitPortraitHook(FocusFrame)
             combat = true
             for _, frame in ipairs({TargetFrame, FocusFrame}) do
@@ -2499,6 +2512,27 @@ do
                 unitPortraitHook(frame)
                 assert(boundModelUnit == frame.unit, "Prepared native model must bind the public token with restricted IsShown")
             end
+            -- PLAYER_TARGET_CHANGED carries no unit argument on either client.
+            -- The canonical token is available even when the redraw hook cannot read frame.unit.
+            TargetFrame.unit, boundModelUnit = secret, nil
+            UnitGUID = function(unit)
+                if unit == "targettarget" then return portraitGUID end
+                if unit == "target" then return "test-new-target" end
+            end
+            UnitIsVisible = function() return secret end
+            portraitWatcher:GetScript("OnEvent")(portraitWatcher, "PLAYER_TARGET_CHANGED")
+            assert(boundModelUnit == "target", "A target-change event must bind the native target token independently")
+            targetModel:GetScript("OnModelLoaded")(targetModel)
+            assert(targetModel:GetAlpha() == 1 and TargetFrame.portrait:GetAlpha() == 0,
+                "Combat binding must expose a confirmed model through alpha alone")
+            local secrets = C_Secrets
+            C_Secrets = {ShouldUnitIdentityBeSecret = function(unit) return unit == "target" end}
+            UnitGUID = function(unit) return unit == "target" and secret or portraitGUID end
+            UnitIsVisible, boundModelUnit = UnitExists, nil
+            portraitWatcher:GetScript("OnEvent")(portraitWatcher, "PLAYER_TARGET_CHANGED")
+            assert(not boundModelUnit and targetModel:GetAlpha() == 0 and TargetFrame.portrait:GetAlpha() == 1,
+                "SetUnit requires a public identity and a restricted target cannot retain the old model")
+            C_Secrets = secrets
             combat = false
             TargetFrame, FocusFrame = oldTarget, oldFocus
         end

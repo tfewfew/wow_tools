@@ -58,6 +58,19 @@ local Swapped -- defined with the events below
 local Reload -- loads a portrait's unit again, defined after Refresh
 local pending = {} -- [texture] = true, waiting for combat to end
 local hooked = {}
+-- Session-only counts for the last combat with a target change. Do not
+-- retain identities, or query protected UI state after combat to infer them.
+local nativeTarget, sampledTarget, combatCounts, lastCombatCounts
+local function FinishTargetSample()
+	local e = sampledTarget
+	if not e then return end
+	sampledTarget = nil
+	local result = e.sampleShown and "shown" or e.identityBlocked and "restricted"
+		or not e.model and "unprepared" or e.modelError and "failed"
+		or e.loadedAt and not e.dirty and "loading" or "skipped"
+	combatCounts[result] = (combatCounts[result] or 0) + 1
+	e.sampleShown = nil
+end
 
 local function DB() return ns.DB() end
 
@@ -202,8 +215,21 @@ local function Wanted(texture, e)
 		e.covered = true
 		return false
 	end
-	if not (w and shown and exists and visible) then return end
+	-- For a fixed target slot, the public identity confirms a real unit.
+	-- A restricted flag must not veto binding it. Explicit negatives above
+	-- still win, and SetUnit always has its own identity check.
+	if not (shown and exists and visible) and not (e.keepShown and e.guid) then return end
 	return w, h
+end
+
+-- The native target frame already controls visibility through its parent.
+-- Its model and layers stay shown with zero alpha until a binding is ready.
+local function SetLayerVisible(e, frame, visible)
+	if e.keepShown then
+		frame:SetAlpha(visible and 1 or 0)
+	else
+		frame:SetShown(visible)
+	end
 end
 
 -- The game's tint on the picture (grey dead, blue ghost, red low health,
@@ -226,7 +252,7 @@ local function ApplyTint(e)
 			e.tint:SetColorTexture(r, g, b, 0.55)
 		end
 	end
-	e.shade:SetShown(colored and e.shown)
+	SetLayerVisible(e, e.shade, colored and e.shown)
 end
 
 -- The background's colour: dark, or (when the player asks for it) a dark shade
@@ -386,15 +412,15 @@ local function Flat(texture)
 	local e = entries[texture]
 	if not e then return end
 	-- already flat: the game redraws some portraits every frame
-	if not e.shown and not (e.model and Is(e.model.IsShown, e.model)) then return end
+	if not e.shown and (e.keepShown or not (e.model and Is(e.model.IsShown, e.model))) then return end
 	e.shown = false
 	e.away = nil
 	if e.model then
 		e.model:SetAlpha(0)
-		e.model:Hide()
-		e.back:Hide()
-		e.cover:Hide()
-		e.shade:Hide()
+		if not e.keepShown then e.model:Hide() end
+		SetLayerVisible(e, e.back, false)
+		SetLayerVisible(e, e.cover, false)
+		SetLayerVisible(e, e.shade, false)
 		if e.ring then e.ring:Hide() end
 	end
 	e.hiding = true
@@ -407,15 +433,16 @@ local function Show3D(texture)
 	if e.showing then return end
 	-- showing a model can fire its OnModelLoaded at once, which comes back here
 	e.showing = true
-	if not Is(e.model.IsShown, e.model) then e.model:Show() end
+	if not e.keepShown and not Is(e.model.IsShown, e.model) then e.model:Show() end
 	e.showing = false
 	e.model:SetAlpha(1)
-	e.back:SetShown(DB().background)
+	SetLayerVisible(e, e.back, DB().background)
 	Paint(e)
-	e.cover:SetShown(e.round and DB().background)
+	SetLayerVisible(e, e.cover, e.round and DB().background)
 	-- the copied ring is for a window; a unit frame's own ring is already over the model
 	if e.ring then e.ring:SetShown(not e.framed) end
 	e.shown, e.covered = true, nil
+	if e == sampledTarget then e.sampleShown = true end
 	ApplyTint(e)
 	e.hiding = true
 	texture:SetAlpha(0)
@@ -495,11 +522,11 @@ local function Build(texture, e)
 	local disc = back:CreateTexture(nil, "BACKGROUND")
 	disc:SetAllPoints()
 	disc:SetColorTexture(DARK[1], DARK[2], DARK[3], DARK[4])
-	back:Hide()
+	SetLayerVisible(e, back, false)
 
 	local model = CreateFrame("PlayerModel", nil, host)
 	model:SetAlpha(0)
-	model:Hide()
+	if not e.keepShown then model:Hide() end
 	model:SetScript("OnModelLoaded", function()
 		local entry = entries[texture]
 		if not entry or not entry.unit or entry.dirty then return end
@@ -535,7 +562,7 @@ local function Build(texture, e)
 	fade:SetAllPoints(texture)
 	fade:SetTexture(FADE)
 	fade:SetVertexColor(DARK[1], DARK[2], DARK[3], DARK[4])
-	cover:Hide()
+	SetLayerVisible(e, cover, false)
 
 	-- on top: the game's colour tint (grey tapped, red low health, blue ghost)
 	-- laid over the model (see ApplyTint)
@@ -544,7 +571,7 @@ local function Build(texture, e)
 	local tint = shade:CreateTexture(nil, "OVERLAY")
 	tint:SetAllPoints(texture)
 	tint:SetColorTexture(0, 0, 0, 0)
-	shade:Hide()
+	SetLayerVisible(e, shade, false)
 
 	-- A window can keep its ring art in the portrait's own frame (the trade
 	-- window's other player): our frames, children of that frame, would cover
@@ -654,7 +681,8 @@ local function Refresh(texture, force)
 
 	local targetChain = IsTargetOfTarget(e.unit)
 	-- Wait for a readable identity before trying a rebind.
-	if e.dirty and (e.blocked or Hidden(e.unit)) then
+	if e.dirty and not e.blocked then e.identityBlocked = Hidden(e.unit) end
+	if e.dirty and (e.blocked or e.identityBlocked) then
 		pending[texture] = true
 		if not e.shown then Flat(texture) end
 		-- out of combat a failed load may just have come too early: try again
@@ -694,7 +722,7 @@ local function Refresh(texture, force)
 	-- Keep the load marked dirty through ClearModel and Show.
 	local fresh = e.dirty and not e.shown
 	if fresh then model:ClearModel() end
-	if not Is(model.IsShown, model) then model:Show() end
+	if not e.keepShown and not Is(model.IsShown, model) then model:Show() end
 	if e.dirty then
 		e.dirty, e.loaded = false, false
 		e.checking, e.loadSignal, e.hadModelID = nil, nil, nil
@@ -980,12 +1008,13 @@ local function Hook(texture)
 end
 
 local function ChangeUnit(texture, e, unit, guid)
+	if sampledTarget == e then FinishTargetSample() end
 	Flat(texture)
 	pending[texture] = nil
 	e.unit, e.guid, e.events = unit, guid, nil
 	e.modelUnit, e.unitRetry, e.unitAttempts, e.checking = nil, nil, nil, nil
 	e.loaded, e.loadTime, e.tried, e.looked, e.retrying = false, nil, nil, nil, nil
-	e.modelError, e.loadSignal = nil, nil
+	e.modelError, e.loadSignal, e.identityBlocked, e.loadedAt = nil, nil, nil, nil
 	e.dirty, e.blocked, e.retries, e.repairs = true, nil, nil, nil
 end
 
@@ -1000,6 +1029,7 @@ local function OnPortrait(texture, unit)
 		if Unavailable(parent) or parent.InitializeIconAnchoring then return end
 		if parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 		local layout = PortraitLayout(texture, unit, parent)
+		local keepShown = layout == "target" or layout == "targetChain"
 		local native = layout ~= nil or IsFramePortrait(PlayerFrame, texture) or IsFramePortrait(PetFrame, texture)
 		local cached = layout and layoutSizes[layout]
 		if cached == false then layout = nil end
@@ -1019,9 +1049,11 @@ local function OnPortrait(texture, unit)
 			-- its own (the trade window's other player) gets the plain circle
 			round = true,
 			nativeUnit = native,
+			keepShown = keepShown,
 			framed = native or OnUnitFrame(texture),
 		}
 		entries[texture] = e
+		if keepShown and unit == "target" then nativeTarget = e end
 		Hook(texture)
 	end
 	-- the game redraws portraits all the time; load a model only for a new unit.
@@ -1050,21 +1082,27 @@ local function OnUnitPortrait(frame)
 	if texture then OnPortrait(texture, unit) end
 end
 
-local refreshQueued, prepareGroup = false, false
-local function QueueUnitPortraits(includeGroup)
-	prepareGroup = prepareGroup or includeGroup
+local refreshQueued, refreshAll, refreshTarget, refreshFocus
+local function QueueUnitPortraits(unit)
+	if unit == "target" then refreshTarget = true
+	elseif unit == "focus" then refreshFocus = true
+	else refreshAll = true end
 	if refreshQueued then return end
 	refreshQueued = true
 	C_Timer.After(0, function()
-		refreshQueued = false
-		OnUnitPortrait(PlayerFrame)
-		OnUnitPortrait(TargetFrame)
-		OnUnitPortrait(FocusFrame)
-		OnUnitPortrait(PetFrame)
-		OnUnitPortrait(TargetFrameToT)
-		OnUnitPortrait(FocusFrameToT)
-		if prepareGroup then
-			prepareGroup = false
+		local all, target, focus = refreshAll, refreshTarget, refreshFocus
+		refreshQueued, refreshAll, refreshTarget, refreshFocus = false, false, false, false
+		if all or target then
+			OnUnitPortrait(TargetFrame)
+			OnUnitPortrait(TargetFrameToT)
+		end
+		if all or focus then
+			OnUnitPortrait(FocusFrame)
+			OnUnitPortrait(FocusFrameToT)
+		end
+		if all then
+			OnUnitPortrait(PlayerFrame)
+			OnUnitPortrait(PetFrame)
 			for i = 1, MAX_PARTY_MEMBERS or 4 do
 				OnUnitPortrait(PartyFrame and PartyFrame["MemberFrame" .. i])
 			end
@@ -1135,11 +1173,17 @@ function ns.Debug()
 		end
 	end
 	if count == 0 then ns.Print("no 3D portraits on screen") end
+	local stats = lastCombatCounts
+	if stats then
+		ns.Print(("上次战斗切换目标：3D %d，身份受限 %d，未预建 %d，绑定失败 %d，加载未确认 %d，其他 %d"):format(
+			stats.shown or 0, stats.restricted or 0, stats.unprepared or 0, stats.failed or 0,
+			stats.loading or 0, stats.skipped or 0))
+	end
 end
 
 -- settings change the look; a part switched off and on again loads its models anew
 function ns.ApplyAll()
-	QueueUnitPortraits(true)
+	QueueUnitPortraits()
 	for texture, e in pairs(entries) do
 		e.w = nil -- laid out again
 		local visible = ReadFlag(texture.IsVisible, texture)
@@ -1217,15 +1261,20 @@ local function UnitChanged(unit, reload)
 	end
 end
 
--- Another unit on a portrait whose identity is hidden (no GUID to compare):
--- the flat picture first, then the new model.
+-- The change event is independent of the native portrait hook. In combat
+-- that hook may not supply a readable frame.unit. Rebind the known token
+-- directly, even when the new unit has a public GUID.
 Swapped = function(pattern)
 	local now = GetTime()
 	for texture, e in pairs(entries) do
-		-- not when the game's own update for this event loaded it fresh already
-		if e.unit and e.unit:find(pattern) and e.loadTime ~= now and not PublicGUID(e.unit) then
-			ChangeUnit(texture, e, e.unit, nil)
-			Refresh(texture)
+		if e.unit and e.unit:find(pattern) then
+			local guid = PublicGUID(e.unit)
+			if (guid and guid ~= e.guid) or (not guid and (e.guid or e.loadTime ~= now)) then
+				ChangeUnit(texture, e, e.unit, guid)
+				Refresh(texture)
+			elseif e.keepShown and e.dirty and not e.unitRetry then
+				Refresh(texture)
+			end
 		end
 	end
 end
@@ -1254,7 +1303,7 @@ end
 function ns.InitPortraits()
 	hooksecurefunc("SetPortraitTexture", OnPortrait)
 	hooksecurefunc("UnitFramePortrait_Update", OnUnitPortrait)
-	QueueUnitPortraits(true)
+	QueueUnitPortraits()
 
 	-- The Edit Mode party background sits at level 1 of the party frames'
 	-- strata, where the models (one strata down) would be under it. It is a
@@ -1292,13 +1341,25 @@ function ns.InitPortraits()
 			StateChanged(unit)
 			if event == "UNIT_FACTION" then ColorChanged(unit) end
 		elseif event == "PLAYER_TARGET_CHANGED" then
+			FinishTargetSample()
 			Swapped("^target")
-			QueueUnitPortraits()
+			local db = DB()
+			if InCombatLockdown() and db and db.enabled and db.units and Is(UnitExists, "target") then
+				combatCounts = combatCounts or {}
+				if nativeTarget then
+					sampledTarget = nativeTarget
+					sampledTarget.sampleShown = nativeTarget.shown
+					if not nativeTarget.guid then nativeTarget.identityBlocked = Hidden("target") end
+				else
+					combatCounts.unprepared = (combatCounts.unprepared or 0) + 1
+				end
+			end
+			QueueUnitPortraits("target")
 		elseif event == "PLAYER_FOCUS_CHANGED" then
 			Swapped("^focus")
-			QueueUnitPortraits()
+			QueueUnitPortraits("focus")
 		elseif event == "PLAYER_ENTERING_WORLD" then
-			QueueUnitPortraits(true)
+			QueueUnitPortraits()
 		elseif event == "UNIT_TARGET" then
 			if unit == "target" then Swapped("^targettarget$") end
 			if unit == "focus" then Swapped("^focustarget$") end
@@ -1312,6 +1373,8 @@ function ns.InitPortraits()
 				if e.unit and (not unit or Concerns(e, unit)) then e.tried = nil end
 			end
 		elseif event == "PLAYER_REGEN_ENABLED" then
+			FinishTargetSample()
+			if combatCounts then lastCombatCounts, combatCounts = combatCounts, nil end
 			-- a refresh may put a texture back on the list
 			local list = {}
 			for texture in pairs(pending) do list[#list + 1] = texture end
