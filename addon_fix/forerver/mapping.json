@@ -279,6 +279,15 @@
         "fixedEvidence": []
       },
       {
+        "id": "tracker-details-without-native-button",
+        "description": "任务追踪器优先通过原生任务按钮打开详情，按钮缺失时用原生详情窗显示对应任务。连续点击同一任务保留详情。",
+        "variants": [
+          "tracker-details-without-native-button/12.19.1/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
