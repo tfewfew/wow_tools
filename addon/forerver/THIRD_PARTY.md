@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.4（整合包） | 196bc3fdbe21fe5aa6595bcda296057ff17be0c9，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 核对新版官方整包及 113 个收编输入，原文件指纹一致 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 拾取及收藏弹窗点击在首个角色银行栏位开通后才调用原生打开背包 |
-| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
+| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
 | raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/10136758) | 2.4.17 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-09 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09、RB-10 | 采用原生掉落提示刷新和自身悬停过滤，接入 QuestieDB 1.1.12 契约 |
@@ -44,6 +44,7 @@
 - FF-05 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 3d8abb1da73acd38e412e24fb3f99454a6392346 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   无限服本机快照记录 248 次同单位的纹理替换和重绑，抓取时尚未创建模型。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
 - FF-06 收编版从统一设置及 `/ff` 打开。停用的小地图图标脚本及该模块原有的 LibDataBroker / LibDBIcon 副本已清理。部署在校验备份后归档旧文件。
+- FF-07 `Portraits.lua` 在尺寸比较、缓存和模型布局前检查 `GetSize` 返回值。尺寸不可读时显示原生头像，尺寸可读后沿用原有重绘和复查路径。检查可见性及单位查询的受限返回值。依据为本服 16001 错误栈中的 `Recheck` → `Wanted` → `BigEnough`。
 - BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。

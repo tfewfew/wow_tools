@@ -94,9 +94,15 @@ function ns.Size()
 	return math.min(SIZE_MAX * 100, math.max(SIZE_MIN * 100, size))
 end
 
-local function BigEnough(texture)
+local function PortraitSize(texture)
 	local w, h = texture:GetSize()
-	return w and h and math.min(w, h) >= MIN_SIZE
+	if Secret(w) or Secret(h) then return end
+	if type(w) == "number" and type(h) == "number" then return w, h end
+end
+
+local function UsablePortraitSize(texture)
+	local w, h = PortraitSize(texture)
+	if w and w >= MIN_SIZE and h >= MIN_SIZE then return w, h end
 end
 
 -- Windows that draw a 3D scene of their own (the transmogrifier's preview of
@@ -145,14 +151,15 @@ local function Wanted(texture, e)
 	local db = DB()
 	if not db or not db.enabled or not e.unit then return false end
 	if not db[Category(e.unit)] then return false end
-	if not texture:IsShown() or not BigEnough(texture) then return false end
-	if not (UnitExists(e.unit) and UnitIsVisible(e.unit)) then return false end
+	if not Is(texture.IsShown, texture) then return false end
+	local w, h = UsablePortraitSize(texture)
+	if not w or not Is(UnitExists, e.unit) or not Is(UnitIsVisible, e.unit) then return false end
 	-- a window's own portrait stays: only a unit frame can lie under a window
 	if e.framed and Covered(texture) then
 		e.covered = true
 		return false
 	end
-	return true
+	return w, h
 end
 
 -- The game's tint on the picture (grey dead, blue ghost, red low health,
@@ -386,11 +393,10 @@ local function Levels(texture, e)
 	if e.ring then e.ring:SetFrameLevel(level + 5) end
 end
 
-local function Layout(texture, e)
+local function Layout(texture, e, w, h)
 	local model = e.model
 	model:ClearAllPoints()
 	if e.round then
-		local w, h = texture:GetSize()
 		local d = math.min(w, h)
 		local fill = ns.Size() / 100
 		-- on top of a window's ring the model's corners must stay inside the circle
@@ -539,12 +545,15 @@ local function Refresh(texture, force)
 	-- The protected target-chain frame can first appear during combat. Prepare
 	-- its model and anchors at login even if the native frame is still hidden.
 	if e.nativeTargetChain and not e.model and db and db.enabled and db.units then
+		local w, h = PortraitSize(texture)
+		if not w then return end
 		if not PrepareModel(texture, e) then return end
 		e.styleConfig = ns.style.Config()
-		e.w, e.h = texture:GetSize()
-		Layout(texture, e)
+		e.w, e.h = w, h
+		Layout(texture, e, w, h)
 	end
-	if not Wanted(texture, e) then
+	local w, h = Wanted(texture, e)
+	if not w then
 		Flat(texture)
 		return
 	end
@@ -570,7 +579,6 @@ local function Refresh(texture, force)
 	end
 
 	-- the target of target is redrawn every frame: nothing new, nothing to do
-	local w, h = texture:GetSize()
 	local resized = w ~= e.w or h ~= e.h
 	if e.shown and not e.dirty and not force and not resized and not styleChanged then return end
 
@@ -607,7 +615,7 @@ local function Refresh(texture, force)
 
 	if force or resized or styleChanged then
 		e.w, e.h = w, h
-		Layout(texture, e)
+		Layout(texture, e, w, h)
 	end
 	local model = e.model
 	-- Drop stale files before loading while the native picture is visible.
@@ -728,7 +736,7 @@ local function Recheck()
 	local now = GetTime()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
-		local visible = texture.IsVisible and texture:IsVisible()
+		local visible = Is(texture.IsVisible, texture)
 		if e.shown and IsTargetOfTarget(e.unit) and visible and LostTargetModel(e) then
 			Flat(texture)
 			e.dirty, e.loaded, e.loadSignal = true, false, nil
@@ -858,7 +866,7 @@ local function Hook(texture)
 end
 
 local function OnPortrait(texture, unit)
-	if type(texture) ~= "table" or type(unit) ~= "string" or not texture.GetObjectType then return end
+	if Secret(unit) or type(texture) ~= "table" or type(unit) ~= "string" or not texture.GetObjectType then return end
 	if texture.IsForbidden and texture:IsForbidden() then return end
 	-- the character button of the game menu draws your portrait too; a model
 	-- there would not fade with a hidden menu bar
@@ -871,9 +879,10 @@ local function OnPortrait(texture, unit)
 	if parent and parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 	local e = entries[texture]
 	if not e then
-		if not BigEnough(texture) then return end
+		if not UsablePortraitSize(texture) then return end
+		local alpha = texture:GetAlpha()
 		e = {
-			alpha = texture:GetAlpha(),
+			alpha = not Secret(alpha) and type(alpha) == "number" and alpha or 1,
 			-- the game's picture is always round; a square texture with no mask of
 			-- its own (the trade window's other player) gets the plain circle
 			round = true,

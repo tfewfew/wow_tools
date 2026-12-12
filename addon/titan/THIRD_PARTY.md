@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.278（整合包） | 979e1952e6f6983661b092c0c76ff03ea15bcec8，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-11 | BF-01、BF-02、BF-03、BF-04 | 114 个收编输入与 3.80.2.277 逐个比对一致，保留四项宿主适配 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
-| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-08 | FF-01、FF-02、FF-03、FF-04 | 上游补齐空头像重试和遮挡检测，保留本服目标链预建与职业图标重绘挂接 |
+| forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
 
@@ -29,6 +29,7 @@
 - FF-03 目标的目标及焦点的目标通过公开 UnitGUID 确认为本地玩家时，优先绑定 player 标识，其余继续使用原目标链。重新绑定期间保留原生头像，OnModelLoaded 可独立确认就绪，缓存通过 FileID 或清除旧模型后新出现的 DisplayID 确认。模型未显示、或已确认的模型 ID 消失时恢复原生头像并重试；单位就绪预报用于诊断。/ff debug 记录绑定标识、加载信号、模型可见性、透明度和 DisplayID。依据为 1.0.11 的异步加载分支及本服原生基线 7014c309a25338905c41dc3799a93f9719ebb533 的 TargetOfTargetMixin:Update、Unit.UnitGUID、Unit.IsUnitModelReadyForUI、FrameAPICharacterModelBase.SetUnit、GetDisplayInfo 和 SimpleModelAPI.ClearModel、GetModelFileID。
   按本服原生 UnitFrame_Update 与 UnitFramePortrait_Update 核对受保护目标链框体和头像纹理。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
 - FF-04 将 3D 头像小地图图标默认设为隐藏。`forever_faces/Core.lua` 首次加载新版时更新既有账号的显隐值并记录迁移，后续按设置页保存的选择显示。`forever_faces/Minimap.lua` 继续通过 LibDBIcon 应用显隐。
+- FF-05 `Portraits.lua` 在尺寸比较、缓存和模型布局前检查 `GetSize` 返回值，尺寸不可读时显示原生头像。按本服 `Recheck`、`Wanted` 和布局入口核对尺寸、可见性、单位查询及模型接口。
 - BF-01 保留收编宿主接入。`bigfoot_channel/Bootstrap.lua`、`core.lua`、`frame.xml` 将命名空间、媒体、加载事件及 Ace 设置接入 wow_tools，账号配置为 `wowDetectorDB.bigfootChannel`。插件开关在加载时控制初始化，旧命令进入统一设置。当前安装基线仍需这些接入。
 - BF-02 保留频道及原配置接入。`ChannelFilter.lua`、`WorldChannel.lua`、`Copy.lua` 使用宿主设置，部署脚本直接迁移 BigFootChat 与 ChannelFilter 配置并归档独立目录。时光服继续保留其他插件依赖的独立 BigFoot 与 !!!Libs，避免重复接管。依据为 0fc692a、a98c774。
 - LS-01 保留宿主隔离。`ls_toasts/Bootstrap.lua`、`Integration.lua` 及 XML 使用独立命名空间、内嵌媒体、宿主 Ace3、SharedMedia、LibEditMode 及统一设置，保存到 `wowDetectorDB.lsToasts.db`，停用时跳过业务初始化。直接迁移旧配置，兼容 `loot_items` 与旧锚点。当前上游基线使用独立插件加载和存储。

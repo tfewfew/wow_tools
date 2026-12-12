@@ -755,13 +755,13 @@ local handlers = {
     GLYPH_UPDATED = function() Queue("equipment") end,
     ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
-    SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns", "recipes") end,
+    SKILL_LINES_CHANGED = function() Queue("cooldowns", "recipes") end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)
         if unit == "player" and (trackedCooldowns[id] or module.client.IsCraftingOpen()) then
             Queue("salt", "cooldowns")
         end
     end,
-    HEARTHSTONE_BOUND = function() Queue("profile", "overview") end,
+    HEARTHSTONE_BOUND = function() Queue("overview") end,
     ZONE_CHANGED = function() Queue("overview") end,
     ZONE_CHANGED_INDOORS = function() Queue("overview") end,
     ZONE_CHANGED_NEW_AREA = function() Queue("overview") end,

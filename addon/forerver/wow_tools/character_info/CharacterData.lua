@@ -875,7 +875,7 @@ local handlers = {
     GLYPH_UPDATED = function() Queue("equipment") end,
     ACTIVE_TALENT_GROUP_CHANGED = function() Queue("equipment") end,
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
-    SKILL_LINES_CHANGED = function() Queue("profile", "cooldowns", "recipes") end,
+    SKILL_LINES_CHANGED = function() Queue("cooldowns", "recipes") end,
     PLAYER_REGEN_ENABLED = function() Queue("studyCooldown") end,
     SPELLS_CHANGED = function() Queue("studyCooldown") end,
     SPELL_UPDATE_COOLDOWN = function(_, id, baseId, category)
@@ -898,7 +898,7 @@ local handlers = {
             Queue("salt", "cooldowns")
         end
     end,
-    HEARTHSTONE_BOUND = function() Queue("profile", "overview") end,
+    HEARTHSTONE_BOUND = function() Queue("overview") end,
     ZONE_CHANGED = function() Queue("overview") end,
     ZONE_CHANGED_INDOORS = function() Queue("overview") end,
     ZONE_CHANGED_NEW_AREA = function() Queue("overview") end,
