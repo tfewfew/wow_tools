@@ -280,9 +280,16 @@
       },
       {
         "id": "tracker-details-without-native-button",
-        "description": "任务追踪器优先通过原生任务按钮打开详情，按钮缺失时用原生详情窗显示对应任务。连续点击同一任务保留详情。",
+        "description": "任务追踪器优先通过原生任务按钮打开地图侧栏详情，按钮缺失时通过地图任务日志补开详情。连续点击同一任务保留详情。",
         "variants": [
-          "tracker-details-without-native-button/12.19.1/manifest.json"
+          "tracker-details-without-native-button/12.19.1/manifest.json",
+          "tracker-details-without-native-button/12.19.1/upgrade-map-details.json"
+        ],
+        "requires": [
+          {
+            "plugin": "Questie",
+            "patch": "tracker-details-on-open-map"
+          }
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

@@ -192,4 +192,4 @@
 
 ## 2026-12-12 Questie 追踪器任务详情
 
-- Questie 12.19.1 的 `TrackerQuestLogButton` 优先转发到地图任务标题或暴雪追踪器。任务组折叠或原生追踪器没有该条目时，旧入口仅打开地图。本次在缺少原生按钮时调用暴雪独立任务详情窗，并检查当前详情是否已经显示，避免连续点击重新打开或关闭它。新补丁保留地图侧栏的原生按钮入口和战斗、手柄限制。时光服使用独立的 `QuestLogFrame`，未启用该覆盖按钮。[补丁](../../addon_fix/forerver/Questie/tracker-details-without-native-button/12.19.1/fix.patch) · [无限服原生详情接口](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_UIPanels_Game/Mainline/QuestMapFrame.lua#L2594)
+- Questie 12.19.1 的 `TrackerQuestLogButton` 优先转发到地图任务标题或暴雪追踪器。任务组折叠或原生追踪器没有该条目时，复用 `TrackerUtils:ShowQuestLog`，在世界地图侧栏显示详情。侧栏收起时，原生任务日志入口会展开侧栏并打开所选任务。再次点击已显示的任务会保留当前页。修复保留战斗和手柄限制，兼容原包和已应用上一版补丁的安装。时光服走本服原生 `QuestLogFrame`。[补丁](../../addon_fix/forerver/Questie/tracker-details-without-native-button/12.19.1/fix.patch) · [无限服原生地图详情接口](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_UIPanels_Game/Mainline/QuestMapFrame.lua#L1179)

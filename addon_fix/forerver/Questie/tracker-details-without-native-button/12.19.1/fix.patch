@@ -1,29 +1,39 @@
 --- a/Questie/Modules/Tracker/LinePool/TrackerQuestLogButton.lua
 +++ b/Questie/Modules/Tracker/LinePool/TrackerQuestLogButton.lua
-@@ -54,7 +54,7 @@
+@@ -3,6 +3,8 @@
+ 
+ ---@type TrackerShortcuts
+ local TrackerShortcuts = QuestieLoader:ImportModule("TrackerShortcuts")
++---@type TrackerUtils
++local TrackerUtils = QuestieLoader:ImportModule("TrackerUtils")
+ ---@type TrackerBaseFrame
+ local TrackerBaseFrame = QuestieLoader:ImportModule("TrackerBaseFrame")
+ ---@type QuestieMenuBuilder
+@@ -53,8 +55,8 @@
+ local function _GetDetailsButton(questId)
      -- Clicking a title does not show a hidden quest log panel (collapsed, or the map is maximized), Blizzard's tracker
      -- block does.
-     local isPanelShown = (not QuestMapFrame) or QuestMapFrame:IsShown()
+-    local isPanelShown = (not QuestMapFrame) or QuestMapFrame:IsShown()
 -    local titleButton = isPanelShown and QuestLogQuests_GetQuestButton(questId)
++    local isPanelShown = QuestMapFrame and QuestMapFrame:IsVisible()
 +    local titleButton = isPanelShown and QuestLogQuests_GetQuestButton and QuestLogQuests_GetQuestButton(questId)
      if titleButton then
          return titleButton
      end
-@@ -74,44 +74,57 @@
+@@ -74,44 +76,53 @@
  local function _PreClick(self, button)
      local line = attachedLine
      self.opensQuestLog = false
-+    self.questDetailsFallbackID = nil
++    self.questDetailsFallback = nil
      self:SetAttribute("type", nil)
      self:SetAttribute("clickbutton", nil)
      -- A click bound to the quest log is bound to no other action (see TrackerShortcuts.Set), and Attach only covers
      -- lines when that shortcut can click Blizzard's title.
 -    if (not line) or (not line.Quest) or InCombatLockdown() or (not TrackerShortcuts.Matches("trackerbindOpenQuestLog", button)) then
-+    if (not line) or (not line.Quest) or InCombatLockdown() or _IsGamepadUI() or (not TrackerShortcuts.Matches("trackerbindOpenQuestLog", button)) then
-         return
-     end
- 
-     local questId = line.Quest.Id
+-        return
+-    end
+-
+-    local questId = line.Quest.Id
 -    local uiMapId = QuestieCompat.GetQuestUiMapID(questId) or C_Map.GetBestMapForUnit("player")
 -    -- Without a map there is nothing to open, but a tracker header can still show the details.
 -    local detailsButton
@@ -34,23 +44,28 @@
 -        end
 -    end
 -
++    if (not line) or (not line.Quest) or InCombatLockdown() or _IsGamepadUI() or (not TrackerShortcuts.Matches("trackerbindOpenQuestLog", button)) then
++        return
++    end
++
++    local quest = line.Quest
++    local questId = quest.Id
      if QuestieMenuBuilder.IsOpen() then
          QuestieMenuBuilder.Close()
      end
      self.opensQuestLog = true
 +
 +    local shownDetails = QuestMapFrame and QuestMapFrame.DetailsFrame
-+    local popup = QuestLogPopupDetailFrame
-+    if (shownDetails and shownDetails:IsVisible() and shownDetails.questID == questId)
-+        or (popup and popup:IsShowingQuest(questId)) then
++    if shownDetails and shownDetails:IsVisible() and shownDetails.questID == questId then
 +        return
 +    end
 +
      TaintWatch.Note("C_QuestLog.SetSelectedQuest", questId)
      C_QuestLog.SetSelectedQuest(questId)
 -
+-    if uiMapId then
 +    local uiMapId = QuestieCompat.GetQuestUiMapID(questId) or C_Map.GetBestMapForUnit("player")
-     if uiMapId then
++    if uiMapId or (C_Map.OpenWorldMap and WorldMapFrame and not WorldMapFrame:IsVisible()) then
          QuestieCompat.OpenWorldMap(uiMapId)
 -        -- Without such a button the click only opens the map.
 -        detailsButton = _GetDetailsButton(questId)
@@ -62,20 +77,17 @@
          self:SetAttribute("clickbutton", detailsButton)
          self:SetAttribute("type", "click")
 +    else
-+        self.questDetailsFallbackID = questId
++        self.questDetailsFallback = quest
      end
  end
  
  local function _PostClick(self, button)
-+    local questId = self.questDetailsFallbackID
-+    self.questDetailsFallbackID = nil
-+    if questId then
-+        -- A collapsed or unpopulated log may have no native button. The popup
-+        -- can show details without changing the map or refreshing its pins.
-+        local popup = QuestLogPopupDetailFrame
-+        if popup and not InCombatLockdown() and not _IsGamepadUI() and not popup:IsShowingQuest(questId) then
-+            popup:ShowQuest(questId)
-+        end
++    local quest = self.questDetailsFallback
++    self.questDetailsFallback = nil
++    if quest then
++        -- The map is already opened through the client. Reuse the map-log
++        -- entry point to show the details or expand the collapsed sidebar.
++        TrackerUtils:ShowQuestLog(quest)
 +        return
 +    end
 +
