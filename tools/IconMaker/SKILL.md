@@ -51,3 +51,15 @@ python .\tools\IconMaker\src\tool_soft\matte-clean-icons.py --flavor all
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\skills\wow-tools\scripts\sync-clean-icons.ps1 -Flavor forerver
 ```
+
+## tool_pixel
+
+使用安装了 Pillow 和 NumPy 的 Python 3.11+。按 Pixel Beads 的像素大小模式进行最近邻采样。默认将像素格以最近邻放回原图尺寸后输出 TGA。无限服 3 px 包使用原色，亮度、对比度和饱和度均为 0。
+
+从仓库根目录运行以下命令，可从锁定原包重建无限服 3 px ZIP。已有同名产物时指定新的输出文件名。
+
+```powershell
+python .\tools\IconMaker\src\tool_pixel\pixelize-icons.py .\tools\IconMaker\origin.zip .\tools\IconMaker\artifect\tool_pixel\forerver\CleanIcons-Forever-12.1.5.70688-V5-1-Pixel3px.zip --pixel-size 3
+```
+
+调整像素大小使用 `--pixel-size`。需要改变颜色时可传入 `--brightness`、`--contrast` 或 `--saturation`。使用单图输入时，加 `--native-png` 可导出 1× PNG 像素格并预览。产物和同名 `.zip.json` 校验记录归档到对应客户端目录。
