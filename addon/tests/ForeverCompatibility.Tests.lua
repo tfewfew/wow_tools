@@ -563,8 +563,22 @@ C_AddOns = setmetatable({IsAddOnLoaded=function(name)
     assert(name ~= "!Pig", "Character data queried !Pig's loaded state")
     return originalAddonAPI and originalAddonAPI.IsAddOnLoaded and originalAddonAPI.IsAddOnLoaded(name)
 end}, {__index=originalAddonAPI})
-for _, frame in ipairs(frames) do
-    if frame.events.ADDON_LOADED then frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools") end
+do
+    local showPanel, showButton = ShowUIPanel, UIPanelButton_OnShow
+    local showPopup, eachDialog = StaticPopup_Show, StaticPopup_ForEachShownDialog
+    ShowUIPanel, UIPanelButton_OnShow, StaticPopup_Show = function() end, function() end, function() end
+    StaticPopup_ForEachShownDialog = function(callback, ...)
+        assert(type(callback) == "function" and select("#", ...) == 0, "Expected one popup visitor")
+    end
+    for _, frame in ipairs(frames) do
+        if frame.events.ADDON_LOADED then frame.scripts.OnEvent(frame, "ADDON_LOADED", "wow_tools") end
+    end
+    for _, name in ipairs({"ShowUIPanel", "UIPanelButton_OnShow", "StaticPopup_Show"}) do
+        assert(type(chatMock.hooks[name]) == "function", "Missing button skin hook for " .. name)
+    end
+    chatMock.hooks.StaticPopup_Show("GENERIC_CONFIRMATION")
+    ShowUIPanel, UIPanelButton_OnShow = showPanel, showButton
+    StaticPopup_Show, StaticPopup_ForEachShownDialog = showPopup, eachDialog
 end
 assert(characterInfo.Database() == wowToolsCharacterInfoDB and not next(wowToolsCharacterInfoDB.characters),
     "Character data did not initialize its own empty database")
@@ -2457,6 +2471,37 @@ do
         assert(boundModelUnit == "player" and unitFrame.portrait:GetAlpha() == 1,
             "A matching direct model unit must bind without using player-only style overrides")
         wowDetectorDB.foreverFaces.db.style = savedStyle
+        do
+            local oldTarget, oldFocus = TargetFrame, FocusFrame
+            local function NativeFrame(unit)
+                local frame = CreateFrame("Button")
+                frame.unit, frame.portrait = unit, frame:CreateTexture()
+                function frame:IsProtected() return true end
+                function frame.portrait:IsShown() return combat and secret or true end
+                function frame.portrait:GetSize()
+                    assert(not combat and unit == "target", "Native target and focus share one public size")
+                    return 58, 58
+                end
+                return frame
+            end
+            TargetFrame, FocusFrame = NativeFrame("target"), NativeFrame("focus")
+            UnitExists = function(unit)
+                assert(unit == "target" or unit == "focus")
+                return combat
+            end
+            UnitIsVisible = UnitExists
+            UnitGUID = function(unit) if combat then return "test-" .. unit end end
+            unitPortraitHook(TargetFrame)
+            unitPortraitHook(FocusFrame)
+            combat = true
+            for _, frame in ipairs({TargetFrame, FocusFrame}) do
+                boundModelUnit = nil
+                unitPortraitHook(frame)
+                assert(boundModelUnit == frame.unit, "Prepared native model must bind the public token with restricted IsShown")
+            end
+            combat = false
+            TargetFrame, FocusFrame = oldTarget, oldFocus
+        end
         CreateFrame, UnitGUID, GetTime = createFrame, originalGUID, getTime
         UnitExists, UnitIsVisible, IsUnitModelReadyForUI = unitExists, unitVisible, unitReady
         InCombatLockdown, TargetFrameToT, C_Timer.After = oldLockdown, oldTargetFrameToT, after

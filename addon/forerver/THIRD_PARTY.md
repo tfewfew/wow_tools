@@ -45,6 +45,7 @@
   无限服本机快照记录 248 次同单位的纹理替换和重绑，抓取时尚未创建模型。 登录时在脱战阶段预建隐藏模型和布局，原生目标链保留职业图标重绘期间的 3D 绑定，真实单位和模型变化继续刷新。移除临时抓取命令和抓取记录。
 - FF-06 收编版从统一设置及 `/ff` 打开。停用的小地图图标脚本及该模块原有的 LibDataBroker / LibDBIcon 副本已清理。部署在校验备份后归档旧文件。
 - FF-07 `Portraits.lua` 在尺寸、可见性或 GUID 暂不可读时保留同一单位已显示的模型，仍处理明确隐藏及实际单位切换。原生目标与焦点、目标链、小队成员、首领分别按模板共用初始尺寸，尺寸变化后独立读取。依据为本服 16001 的头像错误栈，以及 3d8abb1da73acd38e412e24fb3f99454a6392346 的 Mainline/TargetFrame.xml 和 Shared/PartyFrame.lua。
+  原生单位框体在战斗前预建模型和锚点，切换时沿用纹理上次可读的显隐状态，清除旧单位的加载检查和重试。核对本服 Mainline/UnitFrame.lua、PartyMemberFrame.lua 及 FrameAPICharacterModelBase.SetUnit 的身份限制。单位身份受限时等待客户端允许绑定，正常返回 false 时最多短时重试三次。
 - BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。

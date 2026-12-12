@@ -76,6 +76,10 @@ local function Is(fn, unit)
 	return ReadFlag(fn, unit) == true
 end
 
+local function Unavailable(frame)
+	return Secret(frame) or not frame or ReadFlag(frame.IsForbidden, frame) ~= false
+end
+
 -- States the model is shown grey for, like the game's own picture (dead,
 -- ghost, tapped, offline); a dead mob's picture the game leaves untinted.
 local function Tinted(unit)
@@ -161,7 +165,7 @@ local function Covered(texture)
 	local l, b, r, t
 	for _, name in ipairs(SCENES) do
 		local window = _G[name]
-		if window and window.IsVisible and not (window.IsForbidden and window:IsForbidden()) and window:IsVisible() then
+		if window and not Unavailable(window) and Is(window.IsVisible, window) then
 			if not l then
 				l, b, r, t = Box(texture)
 				if not l then return false end
@@ -179,6 +183,13 @@ local function Wanted(texture, e)
 	if not db or not db.enabled or not e.unit then return false end
 	if not db[Category(e.unit)] then return false end
 	local shown = ReadFlag(texture.IsShown, texture)
+	if shown ~= nil then
+		e.textureShown = shown
+	elseif e.nativeUnit then
+		-- The texture belongs to the frame, not to the previous unit. Its
+		-- last public show state is still valid after a target switch.
+		shown = e.textureShown
+	end
 	if shown == false then return false end
 	local w, h = UsablePortraitSize(texture, e)
 	if w == false then return false end
@@ -186,8 +197,8 @@ local function Wanted(texture, e)
 	if exists == false then return false end
 	local visible = ReadFlag(UnitIsVisible, e.unit)
 	if visible == false then return false end
-	-- a window's own portrait stays: only a unit frame can lie under a window
-	if e.framed and Covered(texture) then
+	-- Scenes already watches shown models for window movement and visibility.
+	if e.framed and not e.shown and Covered(texture) then
 		e.covered = true
 		return false
 	end
@@ -257,8 +268,9 @@ end
 local function OnUnitFrame(texture)
 	local frame = texture:GetParent()
 	for _ = 1, 3 do
-		if not frame or (frame.IsForbidden and frame:IsForbidden()) then return false end
-		if frame.GetAttribute and frame:GetAttribute("unit") then return true end
+		if Unavailable(frame) then return false end
+		local unit = frame.GetAttribute and frame:GetAttribute("unit")
+		if not Secret(unit) and unit then return true end
 		frame = frame:GetParent()
 	end
 	return false
@@ -283,8 +295,10 @@ local function PortraitLayout(texture, unit, host)
 	if IsNativeTargetChainPortrait(texture, unit) then return "targetChain" end
 	if (unit == "target" and IsFramePortrait(TargetFrame, texture))
 		or (unit == "focus" and IsFramePortrait(FocusFrame, texture)) then return "target" end
-	if unit:match("^party[1-4]$") and PartyFrame and IsFramePortrait(host, texture)
-		and host:GetParent() == PartyFrame then return "party" end
+	if unit:match("^party[1-4]$") and PartyFrame and IsFramePortrait(host, texture) then
+		local parent = host:GetParent()
+		if not Secret(parent) and parent == PartyFrame then return "party" end
+	end
 	local boss = unit:match("^boss(%d+)$")
 	if boss and IsFramePortrait(_G["Boss" .. boss .. "TargetFrame"], texture) then return "boss" end
 end
@@ -338,10 +352,10 @@ local function SetPortraitCamera(e)
 end
 
 local function ModelLoaded(e, signal)
+	e.loadSignal = signal
 	if IsTargetOfTarget(e.unit) then
 		-- An assembled unit can report that it loaded without exposing a file ID.
 		e.hadModelID = e.hadModelID or ModelLoadSignal(e) ~= nil
-		e.loadSignal = signal
 		if e.model.SetModelAlpha then e.model:SetModelAlpha(1) end
 		SetPortraitCamera(e)
 	end
@@ -372,7 +386,7 @@ local function Flat(texture)
 	local e = entries[texture]
 	if not e then return end
 	-- already flat: the game redraws some portraits every frame
-	if not e.shown and not (e.model and e.model:IsShown()) then return end
+	if not e.shown and not (e.model and Is(e.model.IsShown, e.model)) then return end
 	e.shown = false
 	e.away = nil
 	if e.model then
@@ -393,7 +407,7 @@ local function Show3D(texture)
 	if e.showing then return end
 	-- showing a model can fire its OnModelLoaded at once, which comes back here
 	e.showing = true
-	if not e.model:IsShown() then e.model:Show() end
+	if not Is(e.model.IsShown, e.model) then e.model:Show() end
 	e.showing = false
 	e.model:SetAlpha(1)
 	e.back:SetShown(DB().background)
@@ -401,7 +415,7 @@ local function Show3D(texture)
 	e.cover:SetShown(e.round and DB().background)
 	-- the copied ring is for a window; a unit frame's own ring is already over the model
 	if e.ring then e.ring:SetShown(not e.framed) end
-	e.shown = true
+	e.shown, e.covered = true, nil
 	ApplyTint(e)
 	e.hiding = true
 	texture:SetAlpha(0)
@@ -425,7 +439,8 @@ local STRATA_BELOW = {
 local function Levels(texture, e)
 	local host = texture:GetParent()
 	local level = host:GetFrameLevel()
-	local below = STRATA_BELOW[host:GetFrameStrata()]
+	local strata = host:GetFrameStrata()
+	local below = not Secret(strata) and STRATA_BELOW[strata]
 	if below and e.framed then
 		e.back:SetFrameStrata(below)
 		e.model:SetFrameStrata(below)
@@ -437,6 +452,7 @@ local function Levels(texture, e)
 		e.shade:SetFrameLevel(4)
 		return
 	end
+	if Secret(level) or type(level) ~= "number" then return end
 	e.back:SetFrameLevel(level + 1)
 	e.model:SetFrameLevel(level + 2)
 	e.cover:SetFrameLevel(level + 3)
@@ -579,7 +595,8 @@ local function Build(texture, e)
 end
 
 local function PrepareModel(texture, e)
-	if InCombatLockdown() and texture:GetParent():IsProtected() then
+	local host = texture:GetParent()
+	if Unavailable(host) or (InCombatLockdown() and ReadFlag(host.IsProtected, host) ~= false) then
 		pending[texture] = true
 		return false
 	end
@@ -593,9 +610,9 @@ local function Refresh(texture, force)
 	local e = entries[texture]
 	if not e then return end
 	local db = DB()
-	-- The protected target-chain frame can first appear during combat. Prepare
-	-- its model and anchors at login even if the native frame is still hidden.
-	if e.nativeTargetChain and not e.model and db and db.enabled and db.units then
+	-- Prepare the fixed unit frames before combat, even with no current unit.
+	-- A switch then only needs to bind a model to the existing anchors.
+	if e.nativeUnit and not e.model and db and db.enabled and db[Category(e.unit)] then
 		local w, h = PortraitSize(texture, e)
 		if not w then return end
 		if not PrepareModel(texture, e) then return end
@@ -631,7 +648,9 @@ local function Refresh(texture, force)
 
 	-- the target of target is redrawn every frame: nothing new, nothing to do
 	local resized = w ~= e.w or h ~= e.h
-	if e.shown and not e.dirty and not force and not resized and not styleChanged then return end
+	local deferLayout = (force or resized) and e.nativeUnit and InCombatLockdown()
+	if deferLayout then pending[texture] = true end
+	if e.shown and not e.dirty and (deferLayout or not (force or resized or styleChanged)) then return end
 
 	local targetChain = IsTargetOfTarget(e.unit)
 	-- Wait for a readable identity before trying a rebind.
@@ -640,53 +659,65 @@ local function Refresh(texture, force)
 		if not e.shown then Flat(texture) end
 		-- out of combat a failed load may just have come too early: try again
 		if e.blocked and not InCombatLockdown() and not e.retrying and (e.retries or 0) < RETRIES then
-			e.retrying = true
 			e.retries = (e.retries or 0) + 1
-			C_Timer.After(RETRY_DELAY, function()
+			local function RetryBlocked()
 				local entry = entries[texture]
-				if not entry then return end
+				if not entry or entry.retrying ~= RetryBlocked then return end
 				entry.retrying = nil
 				if entry.blocked and not InCombatLockdown() then
 					entry.blocked = nil
 					pending[texture] = nil
 					Refresh(texture)
 				end
-			end)
+			end
+			e.retrying = RetryBlocked
+			C_Timer.After(RETRY_DELAY, RetryBlocked)
 		end
 		return
 	end
 
-	local loadingUnit = e.dirty and targetChain and ns.style.Source(e.unit) == "unit"
-	if loadingUnit and e.retryUnitAt and GetTime() < e.retryUnitAt then return end
+	local loadingUnit = e.dirty and (targetChain or e.nativeUnit) and ns.style.Source(e.unit) == "unit"
+	if loadingUnit and e.unitRetry then return end
 
 	-- SetUnit can discard the previous model once a rebind actually starts.
 	if targetChain and e.dirty then Flat(texture) end
 
-	if force or resized or styleChanged then
-		e.w, e.h = w, h
-		Layout(texture, e, w, h)
+	if not deferLayout then
+		pending[texture] = nil
+		if force or resized or styleChanged then
+			e.w, e.h = w, h
+			Layout(texture, e, w, h)
+		end
 	end
 	local model = e.model
 	-- Drop stale files before loading while the native picture is visible.
 	-- Keep the load marked dirty through ClearModel and Show.
 	local fresh = e.dirty and not e.shown
 	if fresh then model:ClearModel() end
-	if not model:IsShown() then model:Show() end
+	if not Is(model.IsShown, model) then model:Show() end
 	if e.dirty then
 		e.dirty, e.loaded = false, false
 		e.checking, e.loadSignal, e.hadModelID = nil, nil, nil
 		-- A cached unit may have a DisplayID but no FileID or callback.
 		-- Only count a DisplayID if ClearModel proved it wasn't left over.
-		e.checkDisplayID = loadingUnit and HasModelID(model, model.GetDisplayInfo) == false
-		e.modelUnit = loadingUnit and PortraitModelUnit(e) or nil
+		e.checkDisplayID = fresh and loadingUnit and HasModelID(model, model.GetDisplayInfo) == false
+		e.modelUnit = targetChain and loadingUnit and PortraitModelUnit(e) or nil
 		local ok, set = ns.style.Load(model, e.unit, e.modelUnit)
 		if not ok or (not Secret(set) and set == false) then
 			e.modelError = not ok and tostring(set) or "客户端拒绝加载该单位模型"
 			e.dirty = true
-			if loadingUnit and ok then
-				-- The same unit can become available after a native redraw.
+			if loadingUnit and ok and (e.unitAttempts or 0) < RETRIES then
+				-- A new token can exist before SetUnit is ready. Retry only a
+				-- normal false return, never an API error or a hidden identity.
 				Flat(texture)
-				e.retryUnitAt = GetTime() + RETRY_DELAY
+				e.unitAttempts = (e.unitAttempts or 0) + 1
+				local function RetryUnit()
+					if e.unitRetry ~= RetryUnit then return end
+					e.unitRetry = nil
+					if e.dirty and e.unit then Refresh(texture) end
+				end
+				e.unitRetry = RetryUnit
+				C_Timer.After(LOAD_CHECK * e.unitAttempts, RetryUnit)
 				return
 			end
 			e.blocked = true
@@ -695,15 +726,19 @@ local function Refresh(texture, force)
 			Flat(texture)
 			return
 		end
-		e.modelError, e.retryUnitAt = nil, nil
+		e.modelError, e.unitAttempts = nil, nil
 		-- the game's update and our event may both ask for the same new unit
 		if fresh then e.loadTime = GetTime() end
 		e.loads, e.loadedAt = (e.loads or 0) + 1, GetTime()
 		-- a load under way is given its time before Recheck tries again
 		e.tried = e.loadedAt
 		SetPortraitCamera(e)
-		-- SetUnit accepts a binding before the model is drawn. Wait for the
-		-- native callback or a populated model ID even when it returns true.
+		-- A cached unit may already be ready on return. Never accept an ID
+		-- from the previous binding or rely only on SetUnit's return value.
+		if fresh and loadingUnit and not e.loaded then
+			local signal = ModelLoadSignal(e)
+			if signal then ModelLoaded(e, signal) end
+		end
 	end
 
 	if e.loaded or e.shown then Show3D(texture) end
@@ -736,7 +771,7 @@ Reload = function(texture)
 	-- a hidden identity can't be loaded again: the model on screen stays
 	if e.shown and Hidden(e.unit) then return end
 	e.dirty = true
-	if texture:IsVisible() then Refresh(texture) end
+	if Is(texture.IsVisible, texture) then Refresh(texture) end
 end
 
 -- A window with a 3D scene came, went or moved (see SCENES): the models under
@@ -749,7 +784,7 @@ local function Scenes()
 					e.covered = true
 					Flat(texture)
 				end
-			elseif e.covered and texture:IsVisible() and not Covered(texture) then
+			elseif e.covered and Is(texture.IsVisible, texture) and not Covered(texture) then
 				e.covered = nil
 				e.dirty = true
 				Refresh(texture)
@@ -763,7 +798,7 @@ local sceneHooked = {}
 local function HookScenes()
 	for _, name in ipairs(SCENES) do
 		local window = _G[name]
-		if window and not sceneHooked[name] and window.HookScript and not (window.IsForbidden and window:IsForbidden()) then
+		if window and not sceneHooked[name] and window.HookScript and not Unavailable(window) then
 			sceneHooked[name] = true
 			-- now, and once more when the game has placed the window
 			window:HookScript("OnShow", function()
@@ -785,7 +820,8 @@ local function Recheck()
 	local now = GetTime()
 	local combat = InCombatLockdown()
 	for texture, e in pairs(entries) do
-		local visible = Is(texture.IsVisible, texture)
+		local visible = ReadFlag(texture.IsVisible, texture)
+		if visible == nil and e.nativeUnit then visible = e.textureShown end
 		if visible and e.shown and e.sizeDirty and now >= (sizeRetryAt[texture] or 0) then Refresh(texture) end
 		if e.shown and IsTargetOfTarget(e.unit) and visible and LostTargetModel(e) then
 			Flat(texture)
@@ -808,7 +844,7 @@ local function Recheck()
 				if not IsTargetOfTarget(e.unit) and not e.checking
 					and now - math.max(e.tried or 0, e.looked or 0) >= RETRY_FLAT then
 					e.looked = now
-					if Loaded(e.model) then
+					if Loaded(e.model) or (e.checkDisplayID and HasModelID(e.model, e.model.GetDisplayInfo)) then
 						e.repairs = nil
 					elseif (e.repairs or 0) < REPAIRS then
 						e.repairs = (e.repairs or 0) + 1
@@ -819,11 +855,13 @@ local function Recheck()
 			end
 		end
 		-- a window's portrait too (a merchant whose model was slow to load)
-		if e.unit and not e.shown and not e.checking and not e.retrying
+		if e.unit and not e.shown and not e.checking and not e.retrying and not e.unitRetry
 			and now - (e.tried or 0) >= RETRY_FLAT and visible and Wanted(texture, e) then
-			e.tried = now
-			-- in combat a failed load waits for its end
-			if not (combat and (e.blocked or pending[texture])) then
+			-- A prepared frame can bind as soon as its identity becomes public.
+			-- Allocation, style changes and hard failures still wait for combat end.
+			if not (combat and (e.blocked or e.styleDeferred or (pending[texture] and not e.model)))
+				and not Hidden(e.unit) then
+				e.tried = now
 				if not combat then e.blocked, e.retries = nil, nil end
 				e.dirty = true
 				Refresh(texture)
@@ -840,11 +878,11 @@ local function Hook(texture)
 	if hooked[texture] then return end
 	hooked[texture] = true
 
-	-- A book or buyback icon replaces the unit. A native target-chain
-	-- portrait owns its unit token, even when EasyFrames redraws its class icon.
+	-- A book or buyback icon replaces a window portrait. A native unit
+	-- frame keeps its unit token when the game or EasyFrames redraws its icon.
 	local function Picture()
 		local e = entries[texture]
-		if e and not e.nativeTargetChain then
+		if e and not e.nativeUnit then
 			e.unit = nil
 			Flat(texture)
 		end
@@ -909,9 +947,12 @@ local function Hook(texture)
 	if texture.SetDesaturated then hooksecurefunc(texture, "SetDesaturated", Tint) end
 	if texture.SetDesaturation then hooksecurefunc(texture, "SetDesaturation", Tint) end
 
-	local function Sync() Refresh(texture) end
-	hooksecurefunc(texture, "Show", Sync)
-	hooksecurefunc(texture, "Hide", Sync)
+	local function Sync(_, shown)
+		if not Secret(shown) and type(shown) == "boolean" then entries[texture].textureShown = shown end
+		Refresh(texture)
+	end
+	hooksecurefunc(texture, "Show", function(self) Sync(self, true) end)
+	hooksecurefunc(texture, "Hide", function(self) Sync(self, false) end)
 	hooksecurefunc(texture, "SetShown", Sync)
 
 	-- Redrawing a portrait can happen every frame without changing its size.
@@ -938,21 +979,28 @@ local function Hook(texture)
 	end
 end
 
+local function ChangeUnit(texture, e, unit, guid)
+	Flat(texture)
+	pending[texture] = nil
+	e.unit, e.guid, e.events = unit, guid, nil
+	e.modelUnit, e.unitRetry, e.unitAttempts, e.checking = nil, nil, nil, nil
+	e.loaded, e.loadTime, e.tried, e.looked, e.retrying = false, nil, nil, nil, nil
+	e.modelError, e.loadSignal = nil, nil
+	e.dirty, e.blocked, e.retries, e.repairs = true, nil, nil, nil
+end
+
 local function OnPortrait(texture, unit)
-	if Secret(unit) or type(texture) ~= "table" or type(unit) ~= "string" or not texture.GetObjectType then return end
-	if texture.IsForbidden and texture:IsForbidden() then return end
-	-- the character button of the game menu draws your portrait too; a model
-	-- there would not fade with a hidden menu bar
-	if CharacterMicroButton and texture == CharacterMicroButton.Portrait then return end
-	-- nor on the side tabs of the character and inspect windows, which are buttons
-	local parent = texture:GetParent()
-	if parent and parent.InitializeIconAnchoring then return end
-	if PaperDollSidebarTab1 and texture == PaperDollSidebarTab1.Icon then return end
-	-- nor on an action button: the gamepad bars draw a unit's portrait as a button's icon
-	if parent and parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
+	if Secret(unit) or type(unit) ~= "string" or type(texture) ~= "table" or Unavailable(texture) then return end
 	local e = entries[texture]
 	if not e then
+		-- Exclude menu, sidebar and gamepad button icons before tracking a texture.
+		if not texture.GetObjectType or (CharacterMicroButton and texture == CharacterMicroButton.Portrait) then return end
+		if PaperDollSidebarTab1 and texture == PaperDollSidebarTab1.Icon then return end
+		local parent = texture:GetParent()
+		if Unavailable(parent) or parent.InitializeIconAnchoring then return end
+		if parent.IsObjectType and parent:IsObjectType("CheckButton") then return end
 		local layout = PortraitLayout(texture, unit, parent)
+		local native = layout ~= nil or IsFramePortrait(PlayerFrame, texture) or IsFramePortrait(PetFrame, texture)
 		local cached = layout and layoutSizes[layout]
 		if cached == false then layout = nil end
 		local w, h
@@ -970,7 +1018,8 @@ local function OnPortrait(texture, unit)
 			-- the game's picture is always round; a square texture with no mask of
 			-- its own (the trade window's other player) gets the plain circle
 			round = true,
-			framed = OnUnitFrame(texture),
+			nativeUnit = native,
+			framed = native or OnUnitFrame(texture),
 		}
 		entries[texture] = e
 		Hook(texture)
@@ -979,14 +1028,8 @@ local function OnPortrait(texture, unit)
 	-- Until the new one is there the game's fresh flat picture shows, not the
 	-- previous unit's model.
 	local guid = PublicGUID(unit)
-	if e.unit ~= unit or (guid and e.guid and e.guid ~= guid) then
-		Flat(texture)
-		e.unit, e.guid, e.events = unit, guid, nil
-		e.nativeTargetChain = IsNativeTargetChainPortrait(texture, unit)
-		e.retryUnitAt, e.modelUnit = nil, nil
-		e.dirty, e.blocked, e.retries, e.repairs, e.looked = true, nil, nil, nil, nil
-	elseif guid then
-		e.guid = guid
+	if e.unit ~= unit or (guid and e.guid ~= guid) then
+		ChangeUnit(texture, e, unit, guid)
 	end
 	-- a party frame can draw its portrait before it is set up as a unit frame
 	if not e.framed and OnUnitFrame(texture) then
@@ -1000,15 +1043,16 @@ ns.OnPortrait = OnPortrait
 -- UnitFramePortrait_Update can finish with a class atlas, including EasyFrames'
 -- post-hook. Bind the unit frame after that update as well as the texture call.
 local function OnUnitPortrait(frame)
-	if not frame or (frame.IsForbidden and frame:IsForbidden()) then return end
+	if Unavailable(frame) then return end
 	local unit = frame.unit
 	if Secret(unit) or type(unit) ~= "string" then return end
 	local texture = frame.portrait or (IsTargetOfTarget(unit) and frame.Portrait)
 	if texture then OnPortrait(texture, unit) end
 end
 
-local refreshQueued = false
-local function QueueUnitPortraits()
+local refreshQueued, prepareGroup = false, false
+local function QueueUnitPortraits(includeGroup)
+	prepareGroup = prepareGroup or includeGroup
 	if refreshQueued then return end
 	refreshQueued = true
 	C_Timer.After(0, function()
@@ -1019,17 +1063,37 @@ local function QueueUnitPortraits()
 		OnUnitPortrait(PetFrame)
 		OnUnitPortrait(TargetFrameToT)
 		OnUnitPortrait(FocusFrameToT)
+		if prepareGroup then
+			prepareGroup = false
+			for i = 1, MAX_PARTY_MEMBERS or 4 do
+				OnUnitPortrait(PartyFrame and PartyFrame["MemberFrame" .. i])
+			end
+			for i = 1, MAX_BOSS_FRAMES or 5 do OnUnitPortrait(_G["Boss" .. i .. "TargetFrame"]) end
+		end
 	end)
 end
 
 -- /ff debug: the real numbers of every portrait, so the look can be tuned to
 -- the game's frames instead of guessed.
 function ns.Debug()
+	if InCombatLockdown() then
+		-- No geometry or hierarchy reads from protected portraits in combat.
+		for _, e in pairs(entries) do
+			if e.nativeUnit and e.unit and Is(UnitExists, e.unit) then
+				local status = e.shown and "3D" or Hidden(e.unit) and "单位身份受限"
+					or not e.model and "模型尚未预建" or e.styleDeferred and "等待应用设置"
+					or e.unitRetry and "等待重试" or e.modelError or e.checking and "模型加载中"
+					or e.covered and "被窗口遮挡" or "原生头像"
+				ns.Print(("%s  %s  %s"):format(e.unit, status, e.loadSignal or ""))
+			end
+		end
+		return
+	end
 	local function name(f) return f and (f.GetDebugName and f:GetDebugName() or f:GetName()) or "-" end
 	local function lvl(f) return f and (f:GetFrameStrata() .. " " .. f:GetFrameLevel()) or "-" end
 	local count = 0
 	for texture, e in pairs(entries) do
-		if e.unit and texture:IsVisible() then
+		if e.unit and Is(texture.IsVisible, texture) then
 			count = count + 1
 			local w, h = texture:GetSize()
 			ns.Print(("%s [%s] %.1fx%.1f round=%s shown=%s"):format(name(texture), e.unit, w, h, tostring(e.round), tostring(e.shown)))
@@ -1043,7 +1107,7 @@ function ns.Debug()
 			ns.Print(("  host %s %s, unit frame %s %s"):format(name(host), lvl(host), name(unitFrame), lvl(unitFrame)))
 			if unitFrame then
 				for _, child in ipairs({ unitFrame:GetChildren() }) do
-					if not (child.IsForbidden and child:IsForbidden()) then
+					if not Unavailable(child) then
 						ns.Print(("    sibling %s %s"):format(name(child), lvl(child)))
 					end
 				end
@@ -1075,12 +1139,13 @@ end
 
 -- settings change the look; a part switched off and on again loads its models anew
 function ns.ApplyAll()
-	QueueUnitPortraits()
+	QueueUnitPortraits(true)
 	for texture, e in pairs(entries) do
 		e.w = nil -- laid out again
-		if texture:IsVisible() then
+		local visible = ReadFlag(texture.IsVisible, texture)
+		if visible then
 			Refresh(texture, true)
-		else
+		elseif visible == false then
 			-- a closed window: the picture, and a new model once it is drawn again
 			Flat(texture)
 			e.dirty = true
@@ -1104,7 +1169,7 @@ end
 function ns.PortraitStyleStatus()
 	local lines = {}
 	for texture, e in pairs(entries) do
-		if e.unit and texture:IsVisible() and ns.style.Applies(e.unit) then
+		if e.unit and Is(texture.IsVisible, texture) and ns.style.Applies(e.unit) then
 			local state = e.modelError
 			if e.styleDeferred then state = "等待脱战应用" end
 			local id = e.model and e.model.GetModelFileID and e.model:GetModelFileID()
@@ -1147,7 +1212,7 @@ local function UnitChanged(unit, reload)
 		if e.unit and Concerns(e, unit) then
 			if reload then e.dirty = true end
 			-- a closed window loads it when it is drawn again
-			if texture:IsVisible() then Refresh(texture) end
+			if Is(texture.IsVisible, texture) then Refresh(texture) end
 		end
 	end
 end
@@ -1159,9 +1224,7 @@ Swapped = function(pattern)
 	for texture, e in pairs(entries) do
 		-- not when the game's own update for this event loaded it fresh already
 		if e.unit and e.unit:find(pattern) and e.loadTime ~= now and not PublicGUID(e.unit) then
-			Flat(texture)
-			e.guid = nil
-			e.dirty, e.blocked, e.repairs = true, nil, nil
+			ChangeUnit(texture, e, e.unit, nil)
 			Refresh(texture)
 		end
 	end
@@ -1173,7 +1236,7 @@ local function StateChanged(unit)
 	if not unit then return end
 	for texture, e in pairs(entries) do
 		-- on screen first: Concerns can ask the game about the unit
-		if e.unit and e.model and texture:IsVisible() and Concerns(e, unit) then
+		if e.unit and e.model and Is(texture.IsVisible, texture) and Concerns(e, unit) then
 			if (e.desat or Tinted(e.unit)) ~= e.tinted then ApplyTint(e) end
 		end
 	end
@@ -1184,26 +1247,26 @@ end
 local function ColorChanged(unit)
 	if not unit or not DB().classColor then return end
 	for texture, e in pairs(entries) do
-		if e.unit and e.shown and e.model and texture:IsVisible() and Concerns(e, unit) then Paint(e) end
+		if e.unit and e.shown and e.model and Is(texture.IsVisible, texture) and Concerns(e, unit) then Paint(e) end
 	end
 end
 
 function ns.InitPortraits()
 	hooksecurefunc("SetPortraitTexture", OnPortrait)
 	hooksecurefunc("UnitFramePortrait_Update", OnUnitPortrait)
-	QueueUnitPortraits()
+	QueueUnitPortraits(true)
 
 	-- The Edit Mode party background sits at level 1 of the party frames'
 	-- strata, where the models (one strata down) would be under it. It is a
 	-- plain backdrop, so it moves to the bottom instead, after the game has
 	-- placed it each time it shows.
 	local bg = PartyFrame and PartyFrame.Background
-	if bg and not (bg.IsProtected and bg:IsProtected()) then
+	if bg and ReadFlag(bg.IsProtected, bg) == false then
 		bg:HookScript("OnShow", function(self)
 			self:SetFrameStrata("BACKGROUND")
 			self:SetFrameLevel(0)
 		end)
-		if bg:IsShown() then
+		if Is(bg.IsShown, bg) then
 			bg:SetFrameStrata("BACKGROUND")
 			bg:SetFrameLevel(0)
 		end
@@ -1222,6 +1285,7 @@ function ns.InitPortraits()
 	watcher:RegisterEvent("ADDON_LOADED")
 	HookScenes()
 	watcher:SetScript("OnEvent", function(_, event, unit)
+		if Secret(unit) then return end
 		if event == "ADDON_LOADED" then
 			HookScenes()
 		elseif event == "UNIT_HEALTH" or event == "UNIT_FLAGS" or event == "UNIT_CONNECTION" or event == "UNIT_FACTION" then
@@ -1234,7 +1298,7 @@ function ns.InitPortraits()
 			Swapped("^focus")
 			QueueUnitPortraits()
 		elseif event == "PLAYER_ENTERING_WORLD" then
-			QueueUnitPortraits()
+			QueueUnitPortraits(true)
 		elseif event == "UNIT_TARGET" then
 			if unit == "target" then Swapped("^targettarget$") end
 			if unit == "focus" then Swapped("^focustarget$") end

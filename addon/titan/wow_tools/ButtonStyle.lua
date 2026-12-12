@@ -47,9 +47,10 @@ local materialPath = white
 local records, recordOrder, excluded = {}, {}, setmetatable({}, {__mode="k"})
 local seen = setmetatable({}, {__mode="k"})
 local scanRoots, scanRequest, fullScan = {}, nil, nil
+local shownRoots = {}
 local snapshotCost = 0
 local maxSnapshotChildren = 64
-local maxWorkItems, workMilliseconds = 64, 1
+local maxWorkItems, workMilliseconds = debugprofilestop and 512 or 64, 1
 local pendingRecords, retryRecords = {}, {}
 local retryReady, retryFailed = false, false
 local workerScheduled, applyRequested, applyStatus = false, false, nil
@@ -781,7 +782,7 @@ local function PaintTextureColors(record, mode, palette)
     end
 end
 local function CombatProtected(button)
-    return InCombatLockdown() and Read(button,"IsProtected") == true
+    return InCombatLockdown() and Read(button,"IsProtected") ~= false
 end
 local function SyncState(record, value)
     if not record.active or value.mode ~= "custom" then return true end
@@ -1050,23 +1051,45 @@ local function BeginFullScan()
 end
 local function Discover(frame)
     seen[frame] = true
+    -- Skip non-buttons before inspecting artwork or installing any hooks.
+    if type(frame.GetNormalTexture) ~= "function" then return end
     local record = Track(frame)
     if record then
         record.refreshNative = true
         pendingRecords[record] = true
     end
 end
-local function QueueChildren(parent)
+local function QueueChildren(parent, visibleOnly)
     local count = Read(parent,"GetNumChildren")
-    if not Finite(count) or snapshotCost + count > maxSnapshotChildren then return false end
+    if not Finite(count) then return false end
     if count == 0 then return true end
-    snapshotCost = snapshotCost + count
+    if visibleOnly then
+        -- Never snapshot UIParent or a large anonymous pool on the panel path.
+        if parent == UIParent or count > 256 then return false end
+    else
+        if snapshotCost + count > maxSnapshotChildren then return false end
+        snapshotCost = snapshotCost + count
+    end
     local ok, children = pcall(function() return {parent:GetChildren()} end)
     if not ok then return false end
     for _, child in ipairs(children) do
-        if not seen[child] and scanRoots[child] == nil then scanRoots[child] = false end
+        if not (issecretvalue and issecretvalue(child)) then
+            if visibleOnly then
+                shownRoots[child] = true
+            elseif not seen[child] and scanRoots[child] == nil then
+                scanRoots[child] = false
+            end
+        end
     end
     return true
+end
+local function QueueShown(frame)
+    if current.mode == "original" or (issecretvalue and issecretvalue(frame)) then return end
+    if type(frame) ~= "table" or frame == UIParent then return end
+    -- Once discovery has caught up, the buttons' own OnShow hooks suffice.
+    if seen[frame] and not (scanRequest or fullScan or next(scanRoots)) then return end
+    shownRoots[frame] = true
+    ScheduleWork()
 end
 local function BeginApply()
     applyRequested = false
@@ -1074,7 +1097,7 @@ local function BeginApply()
     materialPath = path
     applyStatus = { index=1, last=#recordOrder, applied=0, failed=0, deferred=0, outcomes={}, missing=missing }
     if current.mode == "original" then
-        scanRoots, scanRequest, fullScan = {}, nil, nil
+        shownRoots, scanRoots, scanRequest, fullScan = {}, {}, nil, nil
     end
 end
 local function FinishApply(result)
@@ -1144,14 +1167,17 @@ function module.Reset()
 end
 local function QueueScan(name, parent)
     if not initialized or current.mode == "original" then return end
+    if issecretvalue and (issecretvalue(name) or issecretvalue(parent)) then return end
     local root = type(name) == "string" and _G[name]
     if type(parent) == "string" then parent = _G[parent] end
     if root then
         scanRoots[root] = true
         ScheduleWork()
-    elseif not scanRequest then
+    else
         -- Capture small anonymous roots before their callers can reparent them.
-        if not QueueChildren(parent) then RequestScan(false)
+        if snapshotCost >= maxSnapshotChildren and scanRequest then return end
+        if not QueueChildren(parent) then
+            if not scanRequest then RequestScan(false) end
         elseif next(scanRoots) then ScheduleWork() end
     end
 end
@@ -1169,12 +1195,27 @@ local function PaintPending(record)
     return success
 end
 local function StepWork()
+    -- A just-shown panel must not wait behind a login scan or a theme change.
+    local record = next(pendingRecords)
+    if record then
+        PaintPending(record)
+        return true
+    end
+    local panel = next(shownRoots)
+    if panel then
+        shownRoots[panel] = nil
+        if Read(panel,"IsForbidden") ~= true and Read(panel,"IsVisible") == true then
+            if not records[panel] then Discover(panel) end
+            QueueChildren(panel,true)
+        end
+        return true
+    end
     if retryReady then
         if InCombatLockdown() then
             retryReady = false
             if next(retryRecords) then events:RegisterEvent("PLAYER_REGEN_ENABLED") end
         else
-            local record = next(retryRecords)
+            record = next(retryRecords)
             if record then
                 retryRecords[record] = nil
                 if not PaintPending(record) then retryFailed = true end
@@ -1186,11 +1227,6 @@ local function StepWork()
                 if module.RefreshSettings then module.RefreshSettings() end
             end
         end
-    end
-    local record = next(pendingRecords)
-    if record then
-        PaintPending(record)
-        return true
     end
     if applyStatus and applyStatus.index <= applyStatus.last then
         record = recordOrder[applyStatus.index]
@@ -1273,6 +1309,13 @@ events:SetScript("OnEvent",function(_,event,name)
         module.configVersion = module.configVersion+1
         initialized = true
         if type(hooksecurefunc) == "function" then
+            if type(ShowUIPanel) == "function" then hooksecurefunc("ShowUIPanel",QueueShown) end
+            if type(UIPanelButton_OnShow) == "function" then hooksecurefunc("UIPanelButton_OnShow",QueueShown) end
+            if type(StaticPopup_Show) == "function" and type(StaticPopup_ForEachShownDialog) == "function" then
+                hooksecurefunc("StaticPopup_Show",function()
+                    if current.mode ~= "original" then StaticPopup_ForEachShownDialog(QueueShown) end
+                end)
+            end
             hooksecurefunc("CreateFrame",function(_,name,parent,templates)
                 -- XML templates can create close buttons without a separate Lua CreateFrame call.
                 if type(templates) == "string" then QueueScan(name,parent) end
