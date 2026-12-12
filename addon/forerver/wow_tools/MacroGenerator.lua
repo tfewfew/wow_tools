@@ -81,13 +81,24 @@ local function OfferMacro(index, label, status)
 end
 
 local function CreateItemDrop(parent, label, status)
-    local slot = CreateFrame("Button", nil, parent, "UIPanelButtonTemplate")
-    slot:SetSize(158, 32)
-    slot:SetText("拖入道具")
-    slot:GetFontString():SetWordWrap(false)
+    local slot = CreateFrame("Button", nil, parent)
+    slot:SetSize(52, 52)
+    slot:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
 
-    local caption = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    caption:SetPoint("BOTTOM", slot, "TOP", 0, 2)
+    local background = slot:CreateTexture(nil, "BACKGROUND")
+    background:SetAllPoints()
+    background:SetTexture("Interface\\PaperDoll\\UI-Backpack-EmptySlot")
+
+    local icon = slot:CreateTexture(nil, "ARTWORK")
+    icon:SetPoint("TOPLEFT", 3, -3)
+    icon:SetPoint("BOTTOMRIGHT", -3, 3)
+
+    local prompt = slot:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    prompt:SetPoint("CENTER")
+    prompt:SetText("拖入\n道具")
+
+    local caption = slot:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    caption:SetPoint("TOP", slot, "BOTTOM", 0, -5)
     caption:SetText(label)
 
     local function ReceiveItem(self)
@@ -104,7 +115,8 @@ local function CreateItemDrop(parent, label, status)
         end
 
         self.itemID, self.itemName = itemID, name
-        self:SetText(name)
+        icon:SetTexture(C_Item.GetItemIconByID(itemID) or questionMarkIcon)
+        prompt:Hide()
         status:SetText("")
         ClearCursor()
     end
@@ -125,7 +137,7 @@ end
 
 local function BuildWeaponMacroGroup(page, anchor)
     local group = CreateFrame("Frame", nil, page, "BackdropTemplate")
-    group:SetSize(weaponGroupWidth, 116)
+    group:SetSize(weaponGroupWidth, 144)
     group:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -44)
     group:SetBackdrop({
         bgFile = "Interface\\Buttons\\WHITE8X8",
@@ -140,18 +152,18 @@ local function BuildWeaponMacroGroup(page, anchor)
     title:SetText("武器道具宏（左键主手，右键副手）")
 
     local status = group:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    status:SetPoint("TOPLEFT", group, "TOPLEFT", 12, -92)
-    status:SetPoint("TOPRIGHT", group, "TOPRIGHT", -12, -92)
+    status:SetPoint("TOPLEFT", group, "TOPLEFT", 12, -120)
+    status:SetPoint("TOPRIGHT", group, "TOPRIGHT", -12, -120)
     status:SetJustifyH("LEFT")
 
     local normal = CreateItemDrop(group, "默认道具", status)
-    normal:SetPoint("TOPLEFT", 12, -52)
+    normal:SetPoint("TOPLEFT", 52, -34)
     local alt = CreateItemDrop(group, "按住 Alt 时的道具", status)
-    alt:SetPoint("LEFT", normal, "RIGHT", 8, 0)
+    alt:SetPoint("LEFT", normal, "RIGHT", 80, 0)
 
     local generate = CreateFrame("Button", nil, group, "UIPanelButtonTemplate")
     generate:SetSize(100, 32)
-    generate:SetPoint("LEFT", alt, "RIGHT", 8, 0)
+    generate:SetPoint("LEFT", alt, "RIGHT", 68, 0)
     generate:SetText("生成宏")
     generate:SetScript("OnClick", function()
         if InCombatLockdown() then

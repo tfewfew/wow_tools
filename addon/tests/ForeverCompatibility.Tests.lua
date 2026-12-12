@@ -1419,6 +1419,15 @@ do
     local normal, alt, generate, extraControl = weaponGroup:GetChildren()
     assert(normal and alt and generate and not extraControl and generate:GetText() == "生成宏",
         "Weapon macro group must contain two item drops and the generate button")
+    local function CheckItemSlot(slot, label)
+        assert(slot:GetWidth() == slot:GetHeight(), "Weapon macro item slot must be square")
+        local _, icon, prompt, caption = slot:GetRegions()
+        assert(caption:GetText() == label and caption.point[2] == slot and caption.point[3] == "BOTTOM"
+            and caption.point[5] < 0, "Item slot caption must appear below the icon")
+        return icon, prompt
+    end
+    local normalIcon, normalPrompt = CheckItemSlot(normal, "默认道具")
+    local altIcon, altPrompt = CheckItemSlot(alt, "按住 Alt 时的道具")
     local receive = assert(drop:GetScript("OnReceiveDrag"), "Spell drop handler is missing")
     local showMacroFrame, opened = ShowMacroFrame, false
     function ShowMacroFrame() opened = true end
@@ -1479,23 +1488,27 @@ do
     receive(drop)
     assert(cursor == "macro", "An identical character macro must also be picked up")
 
-    local savedGetItemInfo = C_Item.GetItemInfo
+    local savedGetItemInfo, savedGetItemIcon = C_Item.GetItemInfo, C_Item.GetItemIconByID
     local names = { [2862] = "劣质磨刀石", [3239] = "劣质平衡石" }
+    local icons = { [2862] = 135248, [3239] = 135256 }
     C_Item.GetItemInfo = function(itemID)
         return assert(names[itemID], "Item drop must query the cursor's item ID")
     end
+    C_Item.GetItemIconByID = function(itemID) return icons[itemID] end
     createdBody, name = nil, "武器道具"
     expectedBody = "#showtooltip [mod:alt] 劣质平衡石; 劣质磨刀石\n"
         .. "/use [mod:alt] 劣质平衡石; 劣质磨刀石\n/use [btn:1] 16; [btn:2] 17"
     cursor, cursorItemID = "item", 2862
     assert(normal:GetScript("OnReceiveDrag"), "Default item drop handler is missing")(normal)
-    assert(cursor == nil and normal:GetText() == names[2862], "Default item drop must record and return the item")
+    assert(cursor == nil and normalIcon:GetTexture() == icons[2862] and not normalPrompt:IsShown(),
+        "Default item drop must display the item icon and return the item")
     cursor, cursorItemID = "item", 3239
     assert(alt:GetScript("OnReceiveDrag"), "Alt item drop handler is missing")(alt)
-    assert(cursor == nil and alt:GetText() == names[3239], "Alt item drop must record and return the item")
+    assert(cursor == nil and altIcon:GetTexture() == icons[3239] and not altPrompt:IsShown(),
+        "Alt item drop must display the item icon and return the item")
     assert(generate:GetScript("OnClick"), "Weapon macro generate callback is missing")(generate)
     assert(createdBody == expectedBody and cursor == "macro", "Weapon macro creation and pickup contract failed")
-    C_Item.GetItemInfo = savedGetItemInfo
+    C_Item.GetItemInfo, C_Item.GetItemIconByID = savedGetItemInfo, savedGetItemIcon
 
     GetCursorInfo, GetNumMacros, GetMacroInfo, GetMacroIndexByName, CreateMacro, ClearCursor, PickupMacro = nil, nil, nil, nil, nil, nil, nil
     Constants, C_SpellBook, Enum.SpellBookSpellBank = savedConstants, savedSpellBook, savedBank
