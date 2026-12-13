@@ -105,3 +105,8 @@
 
 - 核对正式包 [2.2.55](https://www.curseforge.com/wow/addons/dungeonsforever/files/10253398) 和 [2.2.58](https://www.curseforge.com/wow/addons/dungeonsforever/files/10255522)。手柄守护、地图巡检和区域提示的书籍扫描仍需限频。MapWindow 的 miniFollowTick 保留每帧跟随，仅将 MW.MiniSync 间隔调至 2 秒。Prof 2.0.4 的 HUD 和悬停同步仍分别调整到 5 秒及 0.25 秒，Explore 与 Spell 使用原归档。
 - 简中、繁中和英文表与 [2.2.50 的来源核查](dungeon-loot-audit/2.2.50/audit.json) 对比，38 个分区、431 个来源分组的键和顺序均一致。仅 barrow_deeps 和 hyjal_summit 的条目发生变化。继续按分区、分组及物品 ID 使用已有证据，新增且未获佐证的物品归入「来源待核实」，不推断掉率。两版在语言表之后、DungeonUI 初始化之前应用修正。
+
+## 2026-12-13 核对 2.2.60
+
+- [2.2.60](https://www.curseforge.com/wow/addons/dungeonsforever/files/10269488) 的基础掉落表与 2.2.58 相同，DungeonUI 的变化仅涉及服务器名接口，继续在语言表加载后应用来源核查。区域提示沿用新版 IsBookGot，移除收集时新增的即时扫描。
+- Explore 仍标为 2.0.3。新版 CountInBags 在有效计数为零时已结束查询，移除该段补丁，保留后备查询对全部普通包和银行包的遍历。保留 FoundBucket 的角色记录和新版地图筛选。初始化后每 5 秒刷新一次共享缓存，已完成的书籍任务可复用，背包中的书仍须复查，避免持有状态隔次消失。Prof 和 Spell 复用原有补丁。

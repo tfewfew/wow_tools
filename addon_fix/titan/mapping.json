@@ -133,7 +133,8 @@
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
           "quest-read-on-accept/5.2.8/manifest.json",
-          "quest-read-on-accept/5.3.0/manifest.json"
+          "quest-read-on-accept/5.3.0/manifest.json",
+          "quest-read-on-accept/5.3.1/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -144,8 +145,20 @@
         "variants": [
           "choice-labels/5.3.0/manifest.json"
         ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
+        "skipFromVersion": "5.3.1",
+        "fixedEvidence": [
+          {
+            "version": "5.3.1",
+            "reason": "5.3.1 的 QEFont:HookSetText 对面板 FontString 先清空再写回，PlainText 登记后通过 QueueRelayout 重排，RegisterUIRoot 经 HookShow 在打开窗口时调用 RelayoutAll。选项卡片和勾选文字均进入这条链路，旧补丁会提前返回并跳过上游面板字体处理。",
+            "files": [
+              {
+                "path": "QuestEcho/QEFont.lua",
+                "sha256": "8dd449782686531154bf836bf6da9142a4301449896bc6e3bf89bc0aaff7081f"
+              }
+            ],
+            "checkedAt": "2026-12-13T08:43:42+00:00"
+          }
+        ]
       }
     ]
   }

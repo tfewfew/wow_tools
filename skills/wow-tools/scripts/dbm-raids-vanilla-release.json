@@ -1,7 +1,7 @@
 {
-  "version": "r841",
-  "downloadUrl": "https://www.curseforge.com/wow/addons/dbm-vanilla/files/10239613",
-  "packageSha256": "dea0368273c4bbd0525caed6d562081d095421e7b62cb1d21eac68bb13fff272",
+  "version": "r842",
+  "downloadUrl": "https://www.curseforge.com/wow/addons/dbm-vanilla/files/10265465",
+  "packageSha256": "765fbf4941665214ec01b9314bcca30c034e5dac32d3fb4300762d736c7dc169",
   "flavors": [
     "titan",
     "forerver"
@@ -12,23 +12,23 @@
       {
         "path": "CHANGELOG.md",
         "originalSha256": [
-          "be5b7bc881d316f73863f5090f933a05904307a7e57c7c2d0df730855037c0b3"
+          "3034c26f21395b7046edd45366761df4111c10a27d92dbc817b46071d6646a3c"
         ],
-        "installedSha256": "3034c26f21395b7046edd45366761df4111c10a27d92dbc817b46071d6646a3c"
+        "installedSha256": "7be6d947a0abe1cb1d8356fb304ddd7ceb9b65b2d52c4b896094b29823f0508f"
       },
       {
         "path": "DBM-Raids-Vanilla.toc",
         "originalSha256": [
-          "2907dc2136677b9d16526cacf6a3d0dad018699cbfaeeaccc80a22e0a200f2ea"
+          "21757d16dc1ed62c4a3dc00995a7f5be3b87a634d17b4873cf9fc4a9e7c03be0"
         ],
-        "installedSha256": "21757d16dc1ed62c4a3dc00995a7f5be3b87a634d17b4873cf9fc4a9e7c03be0"
+        "installedSha256": "f1e2e8d08998a7ea7ec309525961b20c5987911083699375efa9ecc607dd8f0c"
       },
       {
         "path": "VanillaOnyxia/Onyxia.lua",
         "originalSha256": [
-          "789d047087f8f7bd174c9234095ede90f8cb4dfbdf1a041f6d6ffeea5e51e86c"
+          "73a712005439727cf23e1c243122dce412e7b8d693a02949608a5b2d29bffb0b"
         ],
-        "installedSha256": "73a712005439727cf23e1c243122dce412e7b8d693a02949608a5b2d29bffb0b"
+        "installedSha256": "8545e53d599e2f10c40d8b42734c2b42a3892724796d7a4f4be03e56e62b8687"
       }
     ]
   }
