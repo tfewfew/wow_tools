@@ -384,6 +384,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "choice-labels",
+        "description": "为台词显示、外观卡片和勾选项单独绘制文字，中文客户端保留原生字体和主题配色。",
+        "variants": [
+          "choice-labels/5.3.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ]
   }

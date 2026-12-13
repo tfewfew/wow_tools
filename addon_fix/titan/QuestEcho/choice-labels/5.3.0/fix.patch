@@ -1,0 +1,57 @@
+diff --git a/QuestEcho/QEFont.lua b/QuestEcho/QEFont.lua
+--- a/QuestEcho/QEFont.lua
++++ b/QuestEcho/QEFont.lua
+@@ -265,6 +265,34 @@
+     end
+ end
+ 
++-- MakeCheck and the mode/theme tiles draw their own labels on bare buttons.
++-- Put their text above the button art without taking mouse input or replacing
++-- the FontStrings registered for theme and language changes.
++local function PrepareChoiceLabel(fs)
++    if not fs.IsObjectType or not fs:IsObjectType("FontString") then return end
++    local button = fs:GetParent()
++    if not button or not (button.qeMark or button.edgeList or button.edge)
++        or not button:IsObjectType("Button") then return end
++
++    local layer = button._qeChoiceTextLayer
++    if not layer then
++        layer = CreateFrame("Frame", nil, button)
++        layer:SetAllPoints(button)
++        layer:EnableMouse(false)
++        button._qeChoiceTextLayer = layer
++    end
++    fs:SetParent(layer)
++    fs:SetDrawLayer("OVERLAY")
++    if button.qeMark then
++        -- Check labels are positioned before PlainText, tile labels afterwards.
++        fs:ClearAllPoints()
++        fs:SetPoint("LEFT", button, "RIGHT", 4, 0)
++    end
++    -- Chinese GameFont templates cover both UI languages. Keep the binding
++    -- through SetText and theme refresh instead of detaching it for SetFont.
++    fs._qeNativeChoiceFont = ChineseClient()
++end
++
+ -- 面板文字：明暗两套主题都用插件自带的同一套 Regular 字体（宝典早就是这么做的）。
+ --
+ -- 为什么不再「暗色恢复客户端原字体」：
+@@ -279,6 +307,10 @@
+ -- 投影按主题分流：亮色关，暗色按主题重上托底。
+ function F:PanelTextPlain(fs, plain)
+     if not fs then return end
++    if fs._qeNativeChoiceFont then
++        QuestEcho.Theme.Shadow(fs)
++        return
++    end
+     -- 打标记：让字幕链路的 Apply 认出这是面板文字，不再换成客户端原生字体
+     -- （否则英文标签落回缺中文字形的字体 → 方块 + 字体不统一，12-12 反馈）。
+     fs._qeIsPanel = true
+@@ -365,6 +397,7 @@
+ -- 建出 FontString 后直接调它，不用管控件挂在哪个窗口。
+ function F:PlainText(fs)
+     if not fs then return end
++    PrepareChoiceLabel(fs)
+     self:PanelTextPlain(fs, self:IsPlain())
+     local n = table.getn(panelTexts)
+     local i = 1

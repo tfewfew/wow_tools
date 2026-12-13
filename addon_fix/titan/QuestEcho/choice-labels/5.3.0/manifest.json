@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "plugin": "QuestEcho",
+  "id": "choice-labels",
+  "version": "5.3.0",
+  "patch": "fix.patch",
+  "patchSha256": "1139ad534ac96d4583f389a58e644f5ba8877d06f6f8dc18a35fbccbcfb6a9ad",
+  "files": [
+    {
+      "path": "QuestEcho/QEFont.lua",
+      "originalSha256": "306ae11612af299b9af51461886427def7c9bb5d5786ebd11bf17bed74ad325e",
+      "patchedSha256": "2b30033cf569dbd09a9879146f1a48f30284c7f640154fc415588ee1db11bae7"
+    }
+  ],
+  "loadOrder": [
+    "QETheme.lua",
+    "Core.lua",
+    "QESkin.lua",
+    "QEFont.lua",
+    "OptionsUI.lua",
+    "Welcome.lua"
+  ]
+}
