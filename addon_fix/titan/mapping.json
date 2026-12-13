@@ -19,8 +19,6 @@
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
           "profession-panel-close/12.16.0/manifest.json",
-          "profession-panel-close/12.8.0/manifest.json",
-          "profession-panel-close/12.0.3/manifest.json",
           "profession-panel-close/12.18.0/manifest.json",
           "profession-panel-close/12.19.0/manifest.json"
         ],
@@ -31,7 +29,6 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.16.0/manifest.json",
           "minimap-quest-icons-only/12.18.0/manifest.json",
           "minimap-quest-icons-only/12.19.0/manifest.json",
           "minimap-quest-icons-only/12.20.0/manifest.json"

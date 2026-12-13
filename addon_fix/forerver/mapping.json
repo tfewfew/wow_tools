@@ -40,31 +40,6 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.1.95/manifest.json",
-          "background-scans/2.1.96/manifest.json",
-          "background-scans/2.1.99/manifest.json",
-          "background-scans/2.1.102/manifest.json",
-          "background-scans/2.1.104/manifest.json",
-          "background-scans/2.1.109/manifest.json",
-          "background-scans/2.1.112/manifest.json",
-          "background-scans/2.1.117/manifest.json",
-          "background-scans/2.1.122/manifest.json",
-          "background-scans/2.1.126/manifest.json",
-          "background-scans/2.1.132/manifest.json",
-          "background-scans/2.1.133/manifest.json",
-          "background-scans/2.1.136/manifest.json",
-          "background-scans/2.1.141/manifest.json",
-          "background-scans/2.1.142/manifest.json",
-          "background-scans/2.2.4/manifest.json",
-          "background-scans/2.2.8/manifest.json",
-          "background-scans/2.2.16/manifest.json",
-          "background-scans/2.2.24/manifest.json",
-          "background-scans/2.2.34/manifest.json",
-          "background-scans/2.2.36/manifest.json",
-          "background-scans/2.2.41/manifest.json",
-          "background-scans/2.2.47/manifest.json",
-          "background-scans/2.2.48/manifest.json",
-          "background-scans/2.2.50/manifest.json",
           "background-scans/2.2.55/manifest.json",
           "background-scans/2.2.58/manifest.json",
           "background-scans/2.2.60/manifest.json"
@@ -96,16 +71,6 @@
           }
         ],
         "variants": [
-          "background-scans/2.0.3/manifest.json",
-          "background-scans/2.0.3-20261114/manifest.json",
-          "background-scans/2.0.3-20261116/manifest.json",
-          "background-scans/2.0.3-20261117/manifest.json",
-          "background-scans/2.0.3-20261118/manifest.json",
-          "background-scans/2.0.3-20261119/manifest.json",
-          "background-scans/2.0.3-20261122/manifest.json",
-          "background-scans/2.0.3-20261123/manifest.json",
-          "background-scans/2.0.3-20261126/manifest.json",
-          "background-scans/2.0.3-20261129/manifest.json",
           "background-scans/2.0.3-20261206/manifest.json",
           "background-scans/2.0.3-20261207/manifest.json",
           "background-scans/2.0.3-20261213/manifest.json"
@@ -119,25 +84,6 @@
         "id": "background-scans",
         "description": "专业跟随HUD每5秒更新，专业页悬停同步0.25秒。",
         "variants": [
-          "background-scans/2.0.3/manifest.json",
-          "background-scans/2.0.3-20261114/manifest.json",
-          "background-scans/2.0.3-20261115/manifest.json",
-          "background-scans/2.0.3-20261116/manifest.json",
-          "background-scans/2.0.3-20261117/manifest.json",
-          "background-scans/2.0.3-20261118/manifest.json",
-          "background-scans/2.0.3-20261119/manifest.json",
-          "background-scans/2.0.3-20261120/manifest.json",
-          "background-scans/2.0.3-20261122/manifest.json",
-          "background-scans/2.0.3-20261123/manifest.json",
-          "background-scans/2.0.3-20261124/manifest.json",
-          "background-scans/2.0.3-20261126/manifest.json",
-          "background-scans/2.0.3-20261129/manifest.json",
-          "background-scans/2.0.3-20261129-b/manifest.json",
-          "background-scans/2.0.4/manifest.json",
-          "background-scans/2.0.4-20261202/manifest.json",
-          "background-scans/2.0.4-20261204/manifest.json",
-          "background-scans/2.0.4-20261206/manifest.json",
-          "background-scans/2.0.4-20261207/manifest.json",
           "background-scans/2.0.4-20261210/manifest.json",
           "background-scans/2.0.4-20261211/manifest.json",
           "background-scans/2.0.4-20261213/manifest.json"
@@ -151,9 +97,6 @@
         "id": "background-scans",
         "description": "法术书状态检查1秒，技能等级入口战斗0.5秒、脱战2秒，进入战斗事件即时更新安全显示。",
         "variants": [
-          "background-scans/2.3.12/manifest.json",
-          "background-scans/2.3.12-20261115/manifest.json",
-          "background-scans/2.3.12-20261116/manifest.json",
           "background-scans/2.3.12-20261118/manifest.json",
           "background-scans/2.3.12-20261119/manifest.json",
           "background-scans/2.3.12-20261122/manifest.json"
@@ -167,8 +110,6 @@
         "id": "cursor-repair-hook",
         "description": "移除 CursorHasItem 全局修理状态钩子及对应回调，减少光标物品查询附带的修理检查。",
         "variants": [
-          "cursor-repair-hook/2.30.03/manifest.json",
-          "cursor-repair-hook/2.30.05/manifest.json",
           "cursor-repair-hook/2.30.07/manifest.json",
           "cursor-repair-hook/2.30.08/manifest.json",
           "cursor-repair-hook/2.31.01/manifest.json"
@@ -184,8 +125,6 @@
         "variants": [
           "texture-fade-steps/0.8.10/manifest.json",
           "texture-fade-steps/0.8.10-16-step-trial/manifest.json",
-          "texture-fade-steps/0.8.12/manifest.json",
-          "texture-fade-steps/0.8.13/manifest.json",
           "texture-fade-steps/0.8.14/manifest.json",
           "texture-fade-steps/0.8.17/manifest.json",
           "texture-fade-steps/0.8.18/manifest.json"
@@ -262,9 +201,6 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
-          "profession-panel-close/12.10.0/manifest.json",
-          "profession-panel-close/12.12.0/manifest.json",
-          "profession-panel-close/12.15.0/manifest.json",
           "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.18.0/manifest.json",
           "profession-panel-close/12.19.0/manifest.json"
@@ -276,8 +212,6 @@
         "id": "quest-log-coalesce",
         "description": "全量任务日志扫描统一由一秒定时任务触发，同一秒内的请求合并并保留补查标记。",
         "variants": [
-          "quest-log-coalesce/12.11.1/manifest.json",
-          "quest-log-coalesce/12.12.0/manifest.json",
           "quest-log-coalesce/12.14.0/manifest.json",
           "quest-log-coalesce/12.15.0/manifest.json",
           "quest-log-coalesce/12.19.0/manifest.json"
@@ -291,9 +225,6 @@
         "variants": [
           "tracker-details-on-open-map/12.13.0/manifest.json",
           "tracker-details-on-open-map/12.13.0/upgrade-popup.json",
-          "tracker-details-on-open-map/12.14.0/manifest.json",
-          "tracker-details-on-open-map/12.15.0/manifest.json",
-          "tracker-details-on-open-map/12.16.0/manifest.json",
           "tracker-details-on-open-map/12.18.0/manifest.json",
           "tracker-details-on-open-map/12.19.0/manifest.json",
           "tracker-details-on-open-map/12.20.0/manifest.json"
@@ -321,7 +252,6 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.17.1/manifest.json",
           "minimap-quest-icons-only/12.18.0/manifest.json",
           "minimap-quest-icons-only/12.19.0/manifest.json",
           "minimap-quest-icons-only/12.20.0/manifest.json"
@@ -355,8 +285,6 @@
         "id": "hide-library-books",
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.17/manifest.json",
-          "hide-library-books/1.60.1.18/manifest.json",
           "hide-library-books/1.60.1.19/manifest.json",
           "hide-library-books/1.60.1.20/manifest.json",
           "hide-library-books/1.60.1.21/manifest.json"

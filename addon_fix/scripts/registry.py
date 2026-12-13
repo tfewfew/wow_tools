@@ -104,6 +104,33 @@ def load_mapping(flavor):
     return mapping
 
 
+def older_baselines(plugin_root, variants, selected):
+    """Report old, ordinary baselines only. Never modify the patch archive here."""
+    builds = {}
+    protected = set()
+    current = None
+    for path, manifest, _, unknown in variants:
+        version = version_parts(manifest['version'])
+        if version is None:
+            continue
+        # Some modules publish multiple different sources with the same TOC version.
+        match = re.fullmatch(r'[vV]?(\d+(?:\.\d+)*)(?:-(\d{8})(?:-([a-z]))?)?', path.parent.name)
+        standard = match and version_parts(match[1]) == version
+        key = (version, match[2] or '', match[3] or '') if standard else (version, '', '')
+        if path == selected:
+            current = key
+        # Preserve all matching inputs, alternate packages, upgrade paths and their base.
+        if (not unknown or not standard or key in builds or path.name != 'manifest.json'
+                or manifest['patch'] != 'fix.patch' or (path.parent / 'audit.json').exists()):
+            protected.add(key)
+        builds[key] = path
+    if current is None:
+        return []
+    older = sorted((key for key in builds if key < current), reverse=True)
+    return [builds[key].relative_to(plugin_root).as_posix()
+            for key in older[2:] if key not in protected]
+
+
 def inspect(flavor, addons_root):
     mapping = load_mapping(flavor)
     inventory = {}
@@ -137,6 +164,12 @@ def inspect(flavor, addons_root):
                 verified = any(evidence_matches(addons_root, record) for record in evidence)
                 result.update(status='retired' if verified else 'review', skipFromVersion=threshold,
                               reason='Recorded fix evidence matches.' if verified else 'Source changed since the recorded fix. Review the current implementation.')
+                if verified and patch['variants']:
+                    # Three records merit review. Confirm release continuity against upstream.
+                    versions = {version_parts(e['version']) for e in evidence
+                                if at_or_after(e['version'], threshold) and at_or_after(installed['version'], e['version'])}
+                    if len(versions - {None}) >= 3 and version_parts(installed['version']) in versions:
+                        result['retirementReview'] = True
                 continue
             variants = []
             for relative in patch['variants']:
@@ -158,6 +191,9 @@ def inspect(flavor, addons_root):
                 manifest_path, manifest, pending, _ = compatible
                 result.update(status='applicable' if pending else 'applied', manifest=str(manifest_path),
                               baselineVersion=manifest['version'], pendingFiles=pending)
+                candidates = older_baselines(ROOT / flavor / plugin, variants, manifest_path)
+                if candidates:
+                    result['archiveCandidates'] = candidates
                 if not installed['version']:
                     result['version'] = manifest['version']
             else:
@@ -171,6 +207,7 @@ def inspect(flavor, addons_root):
             for requirement in result['requires']:
                 dependency = indexed[(requirement['plugin'], requirement['patch'])]
                 if dependency['status'] not in ('applied', 'applicable', 'retired'):
+                    result.pop('archiveCandidates', None)
                     result.update(status='review', reason=f'Required repair {dependency["plugin"]}/{dependency["patch"]} needs resolution first.')
                     break
     return {'client': flavor, 'addonsRoot': str(addons_root), 'installed': inventory, 'patches': results}

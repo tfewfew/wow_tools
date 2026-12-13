@@ -48,6 +48,12 @@ try {
         $operations = @()
         foreach ($result in $report.patches) {
             Write-Output "$($profile.Flavor)/$($result.plugin)/$($result.patch): $($result.status) (version $($result.version))."
+            if ($result.archiveCandidates) {
+                Write-Output "  Older baselines for review: $($result.archiveCandidates -join ', ')"
+            }
+            if ($result.retirementReview) {
+                Write-Output '  Check three consecutive upstream releases before removing retired patch files.'
+            }
             $selected = -not $Plugin -or $result.plugin -eq $Plugin
             if ($selected) { $matchedPlugin = $true }
             if ($result.status -eq 'review') {
