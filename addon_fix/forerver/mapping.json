@@ -64,7 +64,9 @@
           "background-scans/2.2.41/manifest.json",
           "background-scans/2.2.47/manifest.json",
           "background-scans/2.2.48/manifest.json",
-          "background-scans/2.2.50/manifest.json"
+          "background-scans/2.2.50/manifest.json",
+          "background-scans/2.2.55/manifest.json",
+          "background-scans/2.2.58/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -73,7 +75,9 @@
         "id": "dungeon-loot-audit",
         "description": "逐条核对无限服副本与团本掉落，修正已证实的来源、显示样本参考掉率并标注待核实物品。",
         "variants": [
-          "dungeon-loot-audit/2.2.50/manifest.json"
+          "dungeon-loot-audit/2.2.50/manifest.json",
+          "dungeon-loot-audit/2.2.55/manifest.json",
+          "dungeon-loot-audit/2.2.58/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -132,7 +136,8 @@
           "background-scans/2.0.4-20261206/manifest.json",
           "background-scans/2.0.4-20261207/manifest.json",
           "background-scans/2.0.4-20261210/manifest.json",
-          "background-scans/2.0.4-20261211/manifest.json"
+          "background-scans/2.0.4-20261211/manifest.json",
+          "background-scans/2.0.4-20261213/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -179,7 +184,8 @@
           "texture-fade-steps/0.8.12/manifest.json",
           "texture-fade-steps/0.8.13/manifest.json",
           "texture-fade-steps/0.8.14/manifest.json",
-          "texture-fade-steps/0.8.17/manifest.json"
+          "texture-fade-steps/0.8.17/manifest.json",
+          "texture-fade-steps/0.8.18/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -202,6 +208,17 @@
               }
             ],
             "checkedAt": "2026-12-08T13:47:38+00:00"
+          },
+          {
+            "version": "v0.8.18",
+            "reason": "v0.8.18 修改了贴图预热和回收。RefreshAllData 与 HandlePin 仍在刷新超过 PLACE_MS = 8 时只延后 OnView 之外的邻区图标，地图显示后按 LATE_MS = 3 分帧放置。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "04df5ecbb5e234a69ee6e170cb63a801a0e6adf26571c6ff421598e6f82982cb"
+              }
+            ],
+            "checkedAt": "2026-12-13T00:34:17+00:00"
           }
         ]
       },
@@ -213,7 +230,9 @@
           "remember-reopen-zoom/0.8.15-cn/manifest.json",
           "remember-reopen-zoom/0.8.15-cn-after-reopen-fix/manifest.json",
           "remember-reopen-zoom/0.8.17/manifest.json",
-          "remember-reopen-zoom/0.8.17-cn/manifest.json"
+          "remember-reopen-zoom/0.8.17-cn/manifest.json",
+          "remember-reopen-zoom/0.8.18/manifest.json",
+          "remember-reopen-zoom/0.8.18-cn/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -273,7 +292,8 @@
           "tracker-details-on-open-map/12.15.0/manifest.json",
           "tracker-details-on-open-map/12.16.0/manifest.json",
           "tracker-details-on-open-map/12.18.0/manifest.json",
-          "tracker-details-on-open-map/12.19.0/manifest.json"
+          "tracker-details-on-open-map/12.19.0/manifest.json",
+          "tracker-details-on-open-map/12.20.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -300,7 +320,8 @@
         "variants": [
           "minimap-quest-icons-only/12.17.1/manifest.json",
           "minimap-quest-icons-only/12.18.0/manifest.json",
-          "minimap-quest-icons-only/12.19.0/manifest.json"
+          "minimap-quest-icons-only/12.19.0/manifest.json",
+          "minimap-quest-icons-only/12.20.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -334,7 +355,8 @@
           "hide-library-books/1.60.1.17/manifest.json",
           "hide-library-books/1.60.1.18/manifest.json",
           "hide-library-books/1.60.1.19/manifest.json",
-          "hide-library-books/1.60.1.20/manifest.json"
+          "hide-library-books/1.60.1.20/manifest.json",
+          "hide-library-books/1.60.1.21/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -357,7 +379,8 @@
         "id": "quest-read-on-accept",
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
-          "quest-read-on-accept/5.2.8/manifest.json"
+          "quest-read-on-accept/5.2.8/manifest.json",
+          "quest-read-on-accept/5.3.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

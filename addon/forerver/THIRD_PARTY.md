@@ -196,3 +196,13 @@
 ## 2026-12-12 Questie 追踪器任务详情
 
 - Questie 12.19.1 的 `TrackerQuestLogButton` 优先转发到地图任务标题或暴雪追踪器。任务组折叠或原生追踪器没有该条目时，复用 `TrackerUtils:ShowQuestLog`，在世界地图侧栏显示详情。侧栏收起时，原生任务日志入口会展开侧栏并打开所选任务。再次点击已显示的任务会保留当前页。修复保留战斗和手柄限制，兼容原包和已应用上一版补丁的安装。时光服走本服原生 `QuestLogFrame`。[补丁](../../addon_fix/forerver/Questie/tracker-details-without-native-button/12.19.1/fix.patch) · [无限服原生地图详情接口](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_UIPanels_Game/Mainline/QuestMapFrame.lua#L1179)
+
+## 2026-12-13 独立插件更新与收编版本核对
+
+- [DBM-Core 12.1.28](https://github.com/DeadlyBossMods/DeadlyBossMods/releases/tag/12.1.28) 和 [DBM-Dungeons r274](https://github.com/DeadlyBossMods/DBM-Dungeons/releases/tag/r274) 的发布包分别与 GitHub 的 SHA-256 及 CurseForge 文件 10239585、10155878 的指纹一致。同步已安装模块的差异，随核心更新 DBM-VPVEM 到 d27dbf5。经典旧世团本模块采用 [r841](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10239613)，对照 r840 更新奥妮克希亚、TOC 和日志。[部署指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)
+- [Questie 12.20.0](https://www.curseforge.com/wow/addons/questie/files/10255185) 的 QuestieDB 契约仍为 6。新版改动了任务分类查询及默认设置，手动标记的创建、显隐和设置入口仍需「只显示任务标记」补丁。保留技能面板关闭刷新。
+- [QuestEcho 5.3.0](https://www.curseforge.com/wow/addons/questecho/files/10247936) 仍在打开任务时朗读正文。重新接入接取时机选项、队列去重和关窗保留，沿用现有 QuestEchoDB。
+- [QuestieDB 1.1.14 Forever](https://github.com/Questie/QuestieDB/releases/tag/v1.1.14) 的 16001 文件与安装副本一致。Questie 的 TrackerUtils 仍只选中任务并开地图，保留已开地图时展开详情和追踪器缺少原生按钮时的回退。任务日志合并及 QuestieTrace 只读采集沿用已核对的变体。
+- [OpenMap v0.8.18](https://github.com/openmap-world/openmap/releases/tag/v0.8.18) 采用 Forever 包，SHA-256 `bae08d22093c0520b62635580614db363ed22ba8801942453e8b2c1af763d367`。保留 NameCN 的加载、搜索及副本显示。原版和中文副本分别登记重开缩放补丁，逐帧淡入继续适用。Extras.lua 仍自带分帧刷新，保持 v0.8.17 停用边界。
+- [DungeonsForever 2.2.58](https://www.curseforge.com/wow/addons/dungeonsforever/files/10255522) 与 2.2.55 的 9 个文件差异按原包核对，保留本机支持页面和语言配置。[扫描和掉落核对](../../addon_fix/forerver/DungeonsForever/notes.md)。[RareScanner 1.60.1.21](https://www.curseforge.com/wow/addons/rarescanner/files/10243238) 修改了英文文本，沿用图书过滤和刷新入口。!Pig 11.423 银行标签、JTCM 1.0.25 两项修复均匹配现有归档。
+- 大脚 1.60.1.4 官方清单与收编 commit 和整包 MD5 一致。ls_Toasts、Forever 3D Portraits、PetXPBarPlus 的发布标签所指提交和 Better Vendor UI、Raynna、PRR、Lueur 的正式包 SHA-256 均匹配。Clean Icons 仍为包含 Forever 1.60.1 图标的锁定版本，资产指纹一致，保留本机图标效果。

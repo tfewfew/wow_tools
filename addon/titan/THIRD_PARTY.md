@@ -123,3 +123,12 @@
 - 两服安装的 DBM 经典旧世团本模块由 r837 升至 r840。逐个核对两个正式包的差异，两服受影响的 10 个文件均与 r837 对应文件字节一致。r840 包声明支持 38002 与 16001，TOC 保留两服的 DBM-Core 依赖。更新只针对已安装的 DBM-Raids-Vanilla 目录。[官方发布包](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10205406) · [部署指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)
 
 - 大脚 3.80.2.278 的两段 ZIP 及合并包均通过官方大小和 MD5 校验。合并包 SHA-256 为 `a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897`。时光服更新大脚核心版本、Questie 12.19.1 坐骑图标路径及 DBM-GUI 缺图的 Otravi 选项。本机 QuestieDB 1.1.13 和夏一可语音包 20 已与本次相关资源一致。拍卖助手本机 TOC 已有正确的本地分类，地图增强与战场助手安装副本各自保留现有加载声明。[大脚发布包](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278) · [部署指纹](../../skills/wow-tools/scripts/bigfoot-titan-release.json)
+
+## 2026-12-13 独立插件更新与收编版本核对
+
+- [DBM-Core 12.1.28](https://github.com/DeadlyBossMods/DeadlyBossMods/releases/tag/12.1.28) 和 [DBM-Dungeons r274](https://github.com/DeadlyBossMods/DBM-Dungeons/releases/tag/r274) 的发布包分别与 GitHub 的 SHA-256 及 CurseForge 文件 10239585、10155878 的指纹一致。同步已安装模块的差异，随核心更新 DBM-VPVEM 到 d27dbf5。经典旧世团本模块采用 [r841](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10239613)，对照 r840 更新奥妮克希亚、TOC 和日志。[部署指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)
+- [Questie 12.20.0](https://www.curseforge.com/wow/addons/questie/files/10255185) 的 QuestieDB 契约仍为 6。新版改动了任务分类查询及默认设置，手动标记的创建、显隐和设置入口仍需「只显示任务标记」补丁。保留技能面板关闭刷新。
+- [QuestEcho 5.3.0](https://www.curseforge.com/wow/addons/questecho/files/10247936) 仍在打开任务时朗读正文。重新接入接取时机选项、队列去重和关窗保留，沿用现有 QuestEchoDB。
+- [!Pig 11.423](https://www.curseforge.com/wow/addons/pig/files/10248592) 沿用大脚按钮补丁，RollFrame.lua 与 11.420 一致，继续从 11.412 停用拾取兼容补丁。QuestieDB 采用 [1.1.14 Wrath](https://github.com/Questie/QuestieDB/releases/tag/v1.1.14)，核对 38002 与发布包 SHA-256 `dc813c92bf5122e11cb41cb284ccb1d2c8c1da78c174718a21478cd7b9056439`。
+- [燃烧远征 r22](https://www.curseforge.com/wow/addons/deadly-boss-mods-tbc/files/9354274) 和 [巫妖王之怒 r354](https://www.curseforge.com/wow/addons/deadly-boss-mods-wotlk/files/9182185) 按原包 r18 和 r351 逐文件比对，保留大脚的中文标题、分类、语言文件范围及本服 38002 加载声明。DBM-GUI 接入新版 VarianceEnabled3，继续移除缺少贴图的 Otravi 选项。
+- 大脚 3.80.2.278 的官方清单与收编 commit 和整包 MD5 一致。ls_Toasts、Forever 3D Portraits、PetXPBarPlus 的发布标签所指提交和 Better Vendor UI 的发布包 SHA-256 与表中基线一致。Clean Icons 版本及资产指纹无变化，保留本机图标效果。

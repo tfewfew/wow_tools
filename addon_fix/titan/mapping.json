@@ -33,7 +33,8 @@
         "variants": [
           "minimap-quest-icons-only/12.16.0/manifest.json",
           "minimap-quest-icons-only/12.18.0/manifest.json",
-          "minimap-quest-icons-only/12.19.0/manifest.json"
+          "minimap-quest-icons-only/12.19.0/manifest.json",
+          "minimap-quest-icons-only/12.20.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -89,6 +90,17 @@
               }
             ],
             "checkedAt": "2026-12-10T14:06:48+00:00"
+          },
+          {
+            "version": "11.423",
+            "reason": "11.423 正式包与 11.420 的 RollFrame.lua 字节相同，六个 EncounterLootDropRollState 枚举均短路保护，经典分支保留 C_LootHistory.GetItem 和 GetPlayerInfo。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "7dc021827940f0dc78d251665980dbd7a79feb5e29b6e5b8e66bd9abc302f6d8"
+              }
+            ],
+            "checkedAt": "2026-12-13T00:34:16+00:00"
           }
         ]
       },
@@ -120,7 +132,8 @@
         "id": "quest-read-on-accept",
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
-          "quest-read-on-accept/5.2.8/manifest.json"
+          "quest-read-on-accept/5.2.8/manifest.json",
+          "quest-read-on-accept/5.3.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
