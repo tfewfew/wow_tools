@@ -540,12 +540,9 @@ do
         GameTooltip.primaryInfo = {tooltipData={type=Enum.TooltipDataType.Item, id=2231}}
     end
     local function mockScale(frame, base)
-        function frame:GetScale() return self.tooltipScale or base end
-        function frame:GetEffectiveScale() return scale * self:GetScale() end
-        function frame:SetScale(value)
-            assert(type(value) == "number" and value > 0)
-            self.tooltipScale = value
-        end
+        function frame:GetScale() return base end
+        function frame:GetEffectiveScale() return scale * base end
+        function frame:SetScale() error("Item comparison must not change the configured tooltip scale") end
     end
     local getScale, effectiveScale, setScale = GameTooltip.GetScale, GameTooltip.GetEffectiveScale, GameTooltip.SetScale
     mockScale(GameTooltip, 1)
@@ -557,7 +554,13 @@ do
         self.leftInset, self.rightInset, self.topInset, self.bottomInset = left, right, top, bottom
     end
     for _, tip in ipairs(GameTooltip.shoppingTooltips) do
-        tip.GetClampRectInsets, tip.SetClampRectInsets = GameTooltip.GetClampRectInsets, GameTooltip.SetClampRectInsets
+        tip.GetClampRectInsets = GameTooltip.GetClampRectInsets
+        function tip:SetClampRectInsets() error("Equipped tooltips must not have independent screen positions") end
+        function tip:IsClampedToScreen() return self.clamped ~= false end
+        function tip:SetClampedToScreen(value)
+            assert(type(value) == "boolean")
+            self.clamped = value
+        end
         tip.IsForbidden, tip.IsOwned, tip.owner = GameTooltip.IsForbidden, GameTooltip.IsOwned, GameTooltip
         -- Different effective scales must be converted before binding the anchor offsets.
         function tip:GetPoint(index)
@@ -593,8 +596,11 @@ do
         {kind="reward", x=120, right=true}, {kind="choice", x=1260},
         {kind="bag", x=1100}, -- main alone fits on the right, the row does not
         {kind="link", x=100, right=true, dual=true}, {kind="reward", x=1160, dual=true},
-        {kind="choice", x=175, right=true, dual=true, viewport=600},
-        {kind="choice", x=245, dual=true, viewport=600},
+        {kind="choice", x=175, right=true, dual=true, viewport=600, shift=true},
+        {kind="choice", x=245, dual=true, viewport=600, shift=true},
+        {kind="bag", x=200, viewport=600, right=true, shift=true},
+        {kind="bag", x=220, viewport=600, shift=true},
+        {kind="bag", x=840, right=true, grow=true},
         {kind="panel", x=300, right=true}, {kind="panel", x=1230, single=true, right=true},
         {kind="panel", x=1250, single=true},
     }
@@ -628,32 +634,48 @@ do
         if not case.single then columns[#columns+1] = tip end
         if case.dual then columns[#columns+1] = second end
         columns[#columns+1] = GameTooltip
-        local first = columns[1]
-        local x = -first.leftInset * first:GetEffectiveScale()
-        local last = (GameTooltip:GetWidth() - GameTooltip.leftInset) * GameTooltip:GetEffectiveScale()
-        assert(x >= gap - 0.01 and last <= UIParent:GetWidth() * scale - gap + 0.01, "Item row clipped")
-        if case.right then
-            assert(math.abs(x - case.x - offset) < 0.01, "Whole row must start to the right of the cursor at " .. case.x)
-        else
-            assert(math.abs(last - case.x + offset) < 0.01, "Whole row must end to the left of the cursor at " .. case.x)
-        end
-        local factor = GameTooltip:GetScale()
-        if case.viewport then assert(factor < 1) else assert(factor == 1) end
-        for _, frame in ipairs(columns) do
-            checkPosition(frame, x, y)
-            if frame ~= GameTooltip then
-                local point, relative, target, px, py = frame:GetPoint(1)
+        local mainX = -GameTooltip.leftInset * GameTooltip:GetEffectiveScale()
+        local last = mainX + GameTooltip:GetWidth() * GameTooltip:GetEffectiveScale()
+        local function checkLinkedEdges()
+            local x = -GameTooltip.leftInset * GameTooltip:GetEffectiveScale()
+            for i = #columns - 1, 1, -1 do
+                local frame = columns[i]
+                local point, relative, target, dx, dy = frame:GetPoint(1)
+                assert(point == "TOPRIGHT" and relative == columns[i+1] and target == "TOPLEFT",
+                    "Each equipped item must be anchored directly to the next tooltip")
+                assert(not frame:IsClampedToScreen(), "Independent clamping could push equipped items onto the main item")
                 local units = frame:GetEffectiveScale()
-                assert(point == "TOPLEFT" and relative == UIParent and target == "BOTTOMLEFT")
-                assert(math.abs(units - factor) < 0.01, "The whole row must use the same reduction")
-                assert(math.abs(px * units - x) < 0.01 and math.abs(py * units - y) < 0.01)
+                assert(math.abs(dx * units + gap) < 0.01 and dy == 0, "Incorrect edge gap")
+                x = x + dx * units - frame:GetWidth() * units
             end
-            x = x + frame:GetWidth() * frame:GetEffectiveScale() + gap
+            return x
+        end
+        checkPosition(GameTooltip, mainX, y)
+        local x = checkLinkedEdges()
+        assert(x >= gap - 0.01 and last <= UIParent:GetWidth() * scale - gap + 0.01, "Item row clipped")
+        if case.shift then
+            local edge = case.right and UIParent:GetWidth() * scale - last or x
+            assert(math.abs(edge - gap) < 0.01, "An oversized group must slide as one row at full size")
+        elseif case.right then
+            assert(math.abs(x - case.x - offset) < 0.01, "Whole row must start to the right of the cursor")
+        else
+            assert(math.abs(last - case.x + offset) < 0.01, "Whole row must end to the left of the cursor")
         end
         local after, setOwner = C_Timer.After, GameTooltip.SetOwner
         function C_Timer.After() error("Locked comparison requested another layout") end
         function GetCursorPosition() error("Locked comparison read the cursor again") end
         function GameTooltip:SetOwner() error("Same item reset the tooltip owner") end
+        if case.grow then
+            -- Additional bag text changes both widths. The common edge stays fixed.
+            local original = tip:GetWidth()
+            tip:SetWidth(original + 95)
+            tip.scripts.OnSizeChanged(tip, tip:GetWidth(), tip:GetHeight())
+            GameTooltip:SetWidth(240)
+            GameTooltip.scripts.OnSizeChanged(GameTooltip, 240, GameTooltip:GetHeight())
+            checkPosition(GameTooltip, mainX, y)
+            assert(math.abs(checkLinkedEdges() - (x - 95)) < 0.01)
+            tip.width, GameTooltip.width = nil, nil
+        end
         if case.kind == "panel" then
             assert(style.BeginItemTooltip(owner) == GameTooltip)
             style.ShowItemTooltip()
@@ -667,7 +689,8 @@ do
             assert(owner.scripts.OnLeave and owner.scripts.OnHide)
             owner.scripts[case.dual and "OnHide" or "OnLeave"](owner)
         end
-        for _, frame in ipairs(columns) do checkRestored(frame) end
+        checkRestored(GameTooltip)
+        assert(tip:IsClampedToScreen() and second:IsClampedToScreen(), "Original screen clamping was not restored")
         assert(GameTooltip:GetScale() == 1 and tip:GetScale() == 1 / scale and second:GetScale() == 1 / scale)
         tip:Hide()
         second:Hide()

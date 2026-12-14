@@ -1,39 +1,32 @@
 -- One row per hover: equipped items first, hovered item last. Only the row moves sides.
 local style = WoWTools.modules.character_info.panelStyle
 local hover
-local savedInsets, savedScales = {}, {}
+local savedInsets
+local unclamped = {}
 local watchedButtons = setmetatable({}, {__mode="k"})
 
 local function ReadNumber(value)
     if not (issecretvalue and issecretvalue(value)) and type(value) == "number" then return value end
 end
 
-local function RestoreInsets(frame)
-    local original = savedInsets[frame]
-    if not original then return end
-    if not frame:IsForbidden() then frame:SetClampRectInsets(unpack(original)) end
-    savedInsets[frame] = nil
-end
-
-local function Clamp(frame, left, right, top, bottom)
-    local l, r, t, b = frame:GetClampRectInsets()
+-- Only the hovered item is constrained to screen coordinates. Independent
+-- screen clamps would push an equipped item back over its neighbour.
+local function ClampMain(left, right, top, bottom)
+    local l, r, t, b = GameTooltip:GetClampRectInsets()
     if math.abs(left - l) > 0.01 or math.abs(right - r) > 0.01
         or math.abs(top - t) > 0.01 or math.abs(bottom - b) > 0.01 then
-        savedInsets[frame] = savedInsets[frame] or {l, r, t, b}
-        frame:SetClampRectInsets(left, right, top, bottom)
-    end
-end
-
-local function RestoreScale(frame)
-    if savedScales[frame] then
-        if not frame:IsForbidden() then frame:SetScale(savedScales[frame]) end
-        savedScales[frame] = nil
+        savedInsets = savedInsets or {l, r, t, b}
+        GameTooltip:SetClampRectInsets(left, right, top, bottom)
     end
 end
 
 local function RestoreFrames()
-    for frame in pairs(savedInsets) do RestoreInsets(frame) end
-    for frame in pairs(savedScales) do RestoreScale(frame) end
+    if savedInsets and not GameTooltip:IsForbidden() then GameTooltip:SetClampRectInsets(unpack(savedInsets)) end
+    savedInsets = nil
+    for frame in pairs(unclamped) do
+        if not frame:IsForbidden() then frame:SetClampedToScreen(true) end
+        unclamped[frame] = nil
+    end
 end
 
 local function Reset()
@@ -50,7 +43,8 @@ local function Measure(frame)
     local scale = ReadNumber(frame:GetEffectiveScale())
     local w, h = ReadNumber(frame:GetWidth()), ReadNumber(frame:GetHeight())
     if not scale or scale <= 0 or not w or not h or w <= 0 or h <= 0 then return end
-    local header = select(3, frame:GetClampRectInsets()) * scale
+    local inset = frame == GameTooltip and savedInsets and savedInsets[3] or select(3, frame:GetClampRectInsets())
+    local header = inset * scale
     local label = frame.CompareHeader
     if label and label:IsShown() then
         header = math.max(header, label:GetHeight() * label:GetEffectiveScale())
@@ -58,37 +52,29 @@ local function Measure(frame)
     return {frame=frame, width=w * scale, height=h * scale, header=header, scale=scale}
 end
 
--- Work in physical pixels using the cursor captured at the start of this
--- hover. Side selection determines the row's origin, never its column order.
-local function PlaceRow(current, boxes)
-    local uiScale = UIParent:GetEffectiveScale()
-    local width, height = UIParent:GetWidth() * uiScale, UIParent:GetHeight() * uiScale
-    local margin, offset, gap = 8 * uiScale, 14 * uiScale, 8 * uiScale
-    local gaps = (#boxes - 1) * gap
-    local total, tallest, header = 0, 0, 0
-    for _, box in ipairs(boxes) do
-        total = total + box.width
-        tallest = math.max(tallest, box.height)
-        header = math.max(header, box.header)
+-- Pin the junction between the two items. Their outer edges can grow as
+-- addons append lines. Reserve the largest extents seen during this hover
+-- so a partial rebuild cannot move the row back towards the cursor.
+local function PositionRow(current, main)
+    local row = current.fixed
+    local left = 0
+    for _, box in ipairs(row.items) do left = left + box.width + row.gap end
+    local total = left + row.mainWidth
+    local margin = math.max(0, math.min(row.gap, (row.width - total) / 2))
+    if not row.x then
+        local roomRight = row.width - margin - current.x - row.offset
+        local roomLeft = current.x - row.offset - margin
+        local right = total <= roomRight or (total > roomLeft and roomRight >= roomLeft)
+        row.x = right and current.x + row.offset + left or current.x - row.offset - row.mainWidth
+        row.y = current.y - row.offset
     end
-    local roomRight = width - margin - current.x - offset
-    local roomLeft = current.x - offset - margin
-    local right = total + gaps <= roomRight or (total + gaps > roomLeft and roomRight >= roomLeft)
-    local room = right and roomRight or roomLeft
-    local factor = math.min(1, (room - gaps) / total, (height - 2 * margin) / (tallest + header))
-    if factor <= 0 then return end
-    local rowWidth = total * factor + gaps
-    local x = right and current.x + offset or current.x - offset - rowWidth
-    local top = math.min(height - margin - header * factor, math.max(margin + tallest * factor, current.y - offset))
-    local row = {width=width, height=height, margin=margin}
-    for _, box in ipairs(boxes) do
-        local column = box.width * factor
-        -- The last column may grow into unused space, but never across the pointer.
-        local available = right and box.frame == GameTooltip and column + math.max(0, room - rowWidth) or column
-        row[box.frame] = {x=x, y=top, room=available, limit=box.scale * factor}
-        x = x + column + gap
-    end
-    return row
+    -- When neither side fits, move the entire row inwards at native size.
+    -- For a row wider than the screen, keep the hovered item visible.
+    row.x = math.min(row.width - margin - row.mainWidth, math.max(margin + left, row.x))
+    row.y = math.min(row.height - row.gap - row.header, math.max(row.gap + row.tallest, row.y))
+    local scale = main.scale
+    ClampMain(-row.x / scale, (row.width - row.x - main.width) / scale,
+        (row.height - row.y) / scale, (main.height - row.y) / scale)
 end
 
 local function ApplyAnchor(frame, anchor)
@@ -127,61 +113,78 @@ local function IsReward(owner)
     return owner.objectType == "item" and (owner.type == "reward" or owner.type == "choice")
 end
 
--- The client can clear points and resize a tooltip on every UpdateTooltip.
--- Only translate the stored top-left into frame units. Neither the cursor
--- nor the changing bounds of a sibling can affect this position.
-local function HoldPosition(current, frame, bind)
-    local fixed = current.fixed
-    local pos = fixed and fixed[frame]
-    if not pos or frame:IsForbidden() or not frame:IsShown() then return end
-    if frame ~= GameTooltip and not frame:IsOwned(GameTooltip) then return end
-    local scale = ReadNumber(frame:GetEffectiveScale())
-    local w, h = ReadNumber(frame:GetWidth()), ReadNumber(frame:GetHeight())
-    if not scale or scale <= 0 or not w or not h or w <= 0 or h <= 0 then return end
-    -- Late addon lines can grow past the next column. Fit only this frame
-    -- inside the existing space and keep that scale through partial rebuilds.
-    local limit = math.min(pos.room / w, (pos.y - fixed.margin) / h, pos.limit)
-    if limit > 0 and scale > limit + 0.0001 then
-        local actual = ReadNumber(frame:GetScale())
-        if not actual or actual <= 0 then return end
-        savedScales[frame] = savedScales[frame] or actual
-        pos.limit = limit
-        frame:SetScale(actual * limit / scale)
-        scale = limit
-    end
-    local x, y = pos.x / scale, pos.y / scale
-    Clamp(frame, -x, (fixed.width - pos.x) / scale - w, (fixed.height - pos.y) / scale, h - y)
-    if bind and (frame ~= GameTooltip or current.panel) then
-        ApplyAnchor(frame, {point="TOPLEFT", relative=UIParent, target="BOTTOMLEFT", x=x, y=y})
+local function IsComparison(frame)
+    return not frame:IsForbidden() and frame:IsShown() and frame:IsOwned(GameTooltip)
+end
+
+-- Anchor the right edge of each equipped tooltip to the left edge of the
+-- next one, ending at GameTooltip. The gap follows the child's UI units.
+local function BindEquipped(row)
+    local neighbour = GameTooltip
+    for i = #row.items, 1, -1 do
+        local frame = row.items[i].frame
+        if IsComparison(frame) then
+            if frame:IsClampedToScreen() then
+                unclamped[frame] = true
+                frame:SetClampedToScreen(false)
+            end
+            ApplyAnchor(frame, {point="TOPRIGHT", relative=neighbour, target="TOPLEFT",
+                x=-row.gap / row.items[i].scale, y=0})
+            neighbour = frame
+        end
     end
 end
 
-local function BindRow(current)
-    HoldPosition(current, GameTooltip, true)
-    for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-        HoldPosition(current, frame, true)
+local function BindRow(current, bind)
+    local row = current.fixed
+    if row.updating or GameTooltip:IsForbidden() or not GameTooltip:IsShown()
+        or not GameTooltip:IsOwned(current.owner) then return end
+    local main = Measure(GameTooltip)
+    if not main then return end
+    row.updating = true
+    row.mainWidth = math.max(row.mainWidth, main.width)
+    row.header = math.max(row.header, main.header)
+    row.tallest = math.max(row.tallest, main.height)
+    for _, box in ipairs(row.items) do
+        local measured = IsComparison(box.frame) and Measure(box.frame)
+        if measured then
+            box.width = math.max(box.width, measured.width)
+            box.scale = measured.scale
+            row.header = math.max(row.header, measured.header)
+            row.tallest = math.max(row.tallest, measured.height)
+        end
     end
+    PositionRow(current, main)
+    if current.panel then
+        ApplyAnchor(GameTooltip, {point="TOPLEFT", relative=UIParent, target="BOTTOMLEFT",
+            x=row.x / main.scale, y=row.y / main.scale})
+    end
+    if bind then BindEquipped(row) end
+    row.updating = nil
 end
 
 local function Layout(current)
     if current.fixed or GameTooltip:IsForbidden() or not GameTooltip:IsShown()
         or not GameTooltip:IsOwned(current.owner) then return end
-
-    local boxes = {}
-    -- ShoppingTooltip1/2 contain the equipped items on both clients.
+    local items = {}
     for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-        if not frame:IsForbidden() and frame:IsShown() and frame:IsOwned(GameTooltip) then
+        if IsComparison(frame) then
             local box = Measure(frame)
             if not box then return end
-            boxes[#boxes + 1] = box
+            items[#items + 1] = box
         end
     end
-    if #boxes == 0 and not current.panel then return end
+    if #items == 0 and not current.panel then return end
     local main = Measure(GameTooltip)
     if not main then return end
-    boxes[#boxes + 1] = main
-    current.fixed = PlaceRow(current, boxes)
-    if current.fixed then BindRow(current) end
+    local uiScale = UIParent:GetEffectiveScale()
+    current.fixed = {
+        items=items, mainWidth=main.width, tallest=main.height, header=main.header,
+        width=UIParent:GetWidth() * uiScale, height=UIParent:GetHeight() * uiScale,
+        gap=8 * uiScale, offset=14 * uiScale,
+    }
+    for _, box in ipairs(items) do current.fixed[box.frame] = box end
+    BindRow(current, true)
 end
 
 -- Retry only if the client has not supplied visible, measurable frames yet.
@@ -201,7 +204,7 @@ end
 local function ShowRow(current)
     if not current or current.building then return end
     if current.fixed then
-        BindRow(current)
+        BindRow(current, true)
     else
         Layout(current)
         if not current.fixed then QueueLayout() end
@@ -229,7 +232,7 @@ local function OnComparison()
         -- A newly enabled comparison can add a column to a single-item
         -- tooltip. Retain the original cursor even when that group changes.
         for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-            if not hover.fixed[frame] and not frame:IsForbidden() and frame:IsShown() and frame:IsOwned(GameTooltip) then
+            if not hover.fixed[frame] and IsComparison(frame) then
                 hover.fixed = nil
                 RestoreFrames()
                 break
@@ -239,14 +242,8 @@ local function OnComparison()
     ShowRow(hover)
 end
 
-local function OnResize(frame)
-    if hover and hover.fixed then
-        if not GameTooltip:IsForbidden() and GameTooltip:IsOwned(hover.owner) then
-            HoldPosition(hover, frame, false)
-        end
-        return
-    end
-    QueueLayout()
+local function OnResize()
+    if hover and hover.fixed then BindRow(hover, false) else QueueLayout() end
 end
 
 GameTooltip:HookScript("OnHide", function()
@@ -257,7 +254,7 @@ end)
 GameTooltip:HookScript("OnShow", function()
     if not hover or GameTooltip:IsForbidden() then return end
     if not GameTooltip:IsOwned(hover.owner) then Reset()
-    elseif hover.fixed then OnResize(GameTooltip)
+    elseif hover.fixed then OnResize()
     else ShowRow(hover) end
 end)
 GameTooltip:HookScript("OnSizeChanged", OnResize)
@@ -285,11 +282,8 @@ function style.BeginItemTooltip(owner)
     end
     hover.building = true
     GameTooltip:SetOwner(owner, "ANCHOR_NONE")
-    if hover.fixed then
-        HoldPosition(hover, GameTooltip, true)
-    else
-        PositionPanelTooltip(hover.x, hover.y, GameTooltip:GetEffectiveScale())
-    end
+    local row = hover.fixed or hover
+    PositionPanelTooltip(row.x, row.y, GameTooltip:GetEffectiveScale())
     return GameTooltip
 end
 
