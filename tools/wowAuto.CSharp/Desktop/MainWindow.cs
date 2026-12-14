@@ -40,7 +40,7 @@ internal sealed partial class MainWindow : GrayForm
         Controls.Add(tabs);
         var header = new Panel { Dock = DockStyle.Top, Width = ClientSize.Width, Height = Ui.Length(75) };
         Ui.Title(header, "wowAuto", 20, 14, 230, 45, 23);
-        var displayButton = Ui.Button(header, "熄屏（键盘唤醒）", 1132, 20, 178, 35);
+        var displayButton = Ui.Button(header, "飞利浦熄屏（键盘唤醒）", 1090, 20, 220, 35);
         displayButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         displayButton.Click += async (_, _) =>
         {

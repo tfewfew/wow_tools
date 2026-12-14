@@ -8,7 +8,9 @@ namespace WowAuto.Desktop;
 internal sealed class DisplayPower
 {
     private const byte PowerMode = 0xD6;
-    private const uint PowerOn = 0x01, DpmsOff = 0x04, DisplayOff = 0x05;
+    private const uint PowerOn = 0x01, DpmsOff = 0x04;
+    // The Philips 32M2N5800 enumerates as "Generic PnP Monitor" on this connection.
+    private const string PhilipsDeviceId = @"MONITOR\PHLC400\";
     private KeyboardWake? keyboard;
     private Task? operation;
 
@@ -16,11 +18,15 @@ internal sealed class DisplayPower
     {
         if (operation is not null)
             return;
+        // Filter by Windows hardware ID before registering input or opening any DDC/CI handles.
+        nint monitor = FindPhilipsMonitor();
+        if (monitor == 0)
+            return;
         using var wake = new KeyboardWake();
         keyboard = wake;
         try
         {
-            operation = Task.Run(() => PowerCycle(wake.Requested));
+            operation = Task.Run(() => PowerCycle(monitor, wake.Requested));
             await operation;
         }
         finally
@@ -38,88 +44,81 @@ internal sealed class DisplayPower
             await pending.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
     }
 
-    private static async Task PowerCycle(Task wake)
+    private static async Task PowerCycle(nint monitor, Task wake)
     {
-        var logical = new List<nint>();
-        if (!EnumDisplayMonitors(0, 0, (monitor, _, _, _) => { logical.Add(monitor); return true; }, 0) || logical.Count == 0)
-            throw new InvalidOperationException("当前 Windows 会话没有可控制的显示器。");
-
-        var groups = new List<PhysicalMonitor[]>();
-        var targets = new List<(PhysicalMonitor Display, uint OffValue)>();
-        var changed = new List<PhysicalMonitor>();
+        if (wake.IsCompleted || !IsPhilips(monitor))
+            return;
+        if (!GetNumberOfPhysicalMonitorsFromHMONITOR(monitor, out uint count) || count != 1)
+            throw new InvalidOperationException("无法单独控制飞利浦 32M2N5800，已跳过熄屏。");
+        var physical = new PhysicalMonitor[count];
+        if (!GetPhysicalMonitorsFromHMONITOR(monitor, count, physical))
+            throw new Win32Exception(Marshal.GetLastWin32Error(), "无法打开飞利浦 32M2N5800 的 DDC/CI 接口。");
         try
         {
-            foreach (nint monitor in logical)
-            {
-                if (wake.IsCompleted)
-                    return;
-                if (!GetNumberOfPhysicalMonitorsFromHMONITOR(monitor, out uint count) || count == 0)
-                    throw new InvalidOperationException("当前连接无法访问显示器的 DDC/CI 电源接口。");
-                var physical = new PhysicalMonitor[count];
-                if (!GetPhysicalMonitorsFromHMONITOR(monitor, count, physical))
-                    throw new Win32Exception(Marshal.GetLastWin32Error(), "无法打开显示器的 DDC/CI 接口。");
-                groups.Add(physical);
-                foreach (PhysicalMonitor display in physical)
-                {
-                    if (wake.IsCompleted)
-                        return;
-                    if (ReadPowerOffValue(display.Handle) is not uint offValue)
-                        throw new InvalidOperationException($"显示器「{display.Description}」需要通过当前连接提供 DDC/CI 的熄屏和亮屏控制。");
-                    targets.Add((display, offValue));
-                }
-            }
-
-            foreach (var (display, offValue) in targets)
-            {
-                if (wake.IsCompleted)
-                    return;
-                // A DDC write can reach the monitor before the driver reports an error.
-                changed.Add(display);
-                if (!SetVCPFeature(display.Handle, PowerMode, offValue))
-                    throw new Win32Exception(Marshal.GetLastWin32Error(),
-                        $"无法关闭显示器「{display.Description}」（DDC/CI D6={offValue:X2}）。");
-            }
-            await wake.ConfigureAwait(false);
-        }
-        finally
-        {
-            var failed = new List<string>();
+            nint handle = physical[0].Handle;
+            if (!SupportsDpms(handle))
+                throw new InvalidOperationException("飞利浦 32M2N5800 未提供 DDC/CI 待机和唤醒控制。");
+            // The capabilities request can take seconds. Recheck the target before writing.
+            if (wake.IsCompleted || !IsPhilips(monitor))
+                return;
             try
             {
-                foreach (PhysicalMonitor display in changed)
-                    if (!await RestoreMonitor(display.Handle).ConfigureAwait(false))
-                        failed.Add(display.Description);
+                if (!SetVCPFeature(handle, PowerMode, DpmsOff))
+                    throw new Win32Exception(Marshal.GetLastWin32Error(), "无法关闭飞利浦 32M2N5800（DDC/CI D6=04）。");
+                await wake.ConfigureAwait(false);
             }
             finally
             {
-                foreach (PhysicalMonitor[] group in groups)
-                    _ = DestroyPhysicalMonitors((uint)group.Length, group);
+                // A DDC write can reach the monitor before the driver reports an error.
+                if (!await RestoreMonitor(handle).ConfigureAwait(false))
+                    throw new InvalidOperationException("无法通过 DDC/CI 唤醒飞利浦 32M2N5800。请按显示器的电源键恢复画面。");
             }
-            if (failed.Count > 0)
-                throw new InvalidOperationException($"无法通过 DDC/CI 唤醒显示器「{string.Join("、", failed)}」。请按显示器的电源键恢复画面。");
+        }
+        finally
+        {
+            _ = DestroyPhysicalMonitors(count, physical);
         }
     }
 
-    private static uint? ReadPowerOffValue(nint monitor)
+    private static nint FindPhilipsMonitor()
     {
-        if (!GetCapabilitiesStringLength(monitor, out uint length) || length == 0)
-            return null;
-        var capabilities = new StringBuilder(checked((int)length));
-        if (!CapabilitiesRequestAndCapabilitiesReply(monitor, capabilities, length))
-            return null;
-        return SelectPowerOffValue(capabilities.ToString());
+        var logical = new List<nint>();
+        if (!EnumDisplayMonitors(0, 0, (monitor, _, _, _) => { logical.Add(monitor); return true; }, 0))
+            return 0;
+        return logical.FirstOrDefault(IsPhilips);
     }
 
-    private static uint? SelectPowerOffValue(string capabilities)
+    private static bool IsPhilips(nint monitor)
     {
-        Match power = Regex.Match(capabilities, @"\bD6\s*\(([^()]*)\)", RegexOptions.IgnoreCase);
+        var info = new MonitorInfo { Size = (uint)Marshal.SizeOf<MonitorInfo>() };
+        if (!GetMonitorInfo(monitor, ref info))
+            return false;
+
+        const uint Active = 1;
+        bool found = false;
+        var device = new DisplayDevice { Size = (uint)Marshal.SizeOf<DisplayDevice>() };
+        for (uint i = 0; EnumDisplayDevices(info.Device, i, ref device, 0); i++)
+        {
+            if ((device.StateFlags & Active) == 0)
+                continue;
+            // Skip mirrored outputs when the physical target would be ambiguous.
+            if (found || !device.DeviceId.StartsWith(PhilipsDeviceId, StringComparison.OrdinalIgnoreCase))
+                return false;
+            found = true;
+        }
+        return found;
+    }
+
+    private static bool SupportsDpms(nint monitor)
+    {
+        if (!GetCapabilitiesStringLength(monitor, out uint length) || length == 0)
+            return false;
+        var capabilities = new StringBuilder(checked((int)length));
+        if (!CapabilitiesRequestAndCapabilitiesReply(monitor, capabilities, length))
+            return false;
+        Match power = Regex.Match(capabilities.ToString(), @"\bD6\s*\(([^()]*)\)", RegexOptions.IgnoreCase);
         string[] values = power.Groups[1].Value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
-        if (!values.Contains("01"))
-            return null;
-        if (values.Contains("04"))
-            return DpmsOff;
-        // D6 also defines a write-only display-off command, advertised by monitors such as the XG32UCWG.
-        return values.Contains("05") ? DisplayOff : null;
+        return values.Contains("01") && values.Contains("04");
     }
 
     private static async Task<bool> RestoreMonitor(nint monitor)
@@ -201,6 +200,32 @@ internal sealed class DisplayPower
                 1, (uint)Marshal.SizeOf<RawInputDevice>());
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativeRect
+    {
+        public int Left, Top, Right, Bottom;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct MonitorInfo
+    {
+        public uint Size;
+        public NativeRect Monitor, Work;
+        public uint Flags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Device;
+    }
+
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+    private struct DisplayDevice
+    {
+        public uint Size;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Name;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string Description;
+        public uint StateFlags;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceId;
+        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+    }
+
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     private struct PhysicalMonitor
     {
@@ -233,6 +258,8 @@ internal sealed class DisplayPower
 
     private delegate bool MonitorCallback(nint monitor, nint deviceContext, nint rect, nint data);
     [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(nint dc, nint clip, MonitorCallback callback, nint data);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetMonitorInfo(nint monitor, ref MonitorInfo info);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool EnumDisplayDevices(string device, uint index, ref DisplayDevice display, uint flags);
     [DllImport("dxva2.dll")] private static extern bool GetNumberOfPhysicalMonitorsFromHMONITOR(nint monitor, out uint count);
     [DllImport("dxva2.dll", SetLastError = true)] private static extern bool GetPhysicalMonitorsFromHMONITOR(nint monitor, uint count, [Out] PhysicalMonitor[] displays);
     [DllImport("dxva2.dll")] private static extern bool DestroyPhysicalMonitors(uint count, PhysicalMonitor[] displays);
