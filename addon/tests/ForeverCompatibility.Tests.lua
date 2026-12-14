@@ -532,19 +532,23 @@ do
     local compare = assert(chatMock.hooks[flavor == "forerver" and "AnchorShoppingTooltips" or "GameTooltip_ShowCompareItem"])
     local style = WoWTools.modules.character_info.panelStyle
     assert(type(style.BeginItemTooltip) == "function" and type(style.ShowItemTooltip) == "function")
-    local owner, previousWidth, previousHeight = widget(), UIParent.width, UIParent.height
+    local previousWidth, previousHeight, cursor = UIParent.width, UIParent.height, GetCursorPosition
     UIParent.width, UIParent.height = 1920, 1080
     if flavor == "titan" then
         function GameTooltip:GetItem() return "Item", "|Hitem:2231:0|h[Item]|h" end
     else
         GameTooltip.primaryInfo = {tooltipData={type=Enum.TooltipDataType.Item, id=2231}}
     end
-    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
-    function GameTooltip:GetAnchorType() return self.anchor end
-    function GameTooltip:GetScale() return 1 end
-    function GameTooltip:GetLeft() return 1450 end
-    function GameTooltip:GetTop() return 880 end
-    function GameTooltip:GetRight() return self:GetLeft() + self:GetWidth() end
+    local function mockScale(frame, base)
+        function frame:GetScale() return self.tooltipScale or base end
+        function frame:GetEffectiveScale() return scale * self:GetScale() end
+        function frame:SetScale(value)
+            assert(type(value) == "number" and value > 0)
+            self.tooltipScale = value
+        end
+    end
+    local getScale, effectiveScale, setScale = GameTooltip.GetScale, GameTooltip.GetEffectiveScale, GameTooltip.SetScale
+    mockScale(GameTooltip, 1)
     function GameTooltip:GetClampRectInsets()
         return self.leftInset or 0, self.rightInset or 0, self.topInset or 25, self.bottomInset or 0
     end
@@ -560,21 +564,13 @@ do
             assert(index == 1 and self.point)
             return unpack(self.point)
         end
-        function tip:GetScale() return 1 / scale end
-        function tip:GetEffectiveScale() return 1 end
+        mockScale(tip, 1 / scale)
         assert(tip.scripts.OnShow and tip.scripts.OnHide and tip.scripts.OnSizeChanged)
-    end
-    if flavor == "forerver" then compare(TooltipComparisonManager, true, true) else compare(GameTooltip) end
-    for _, tip in ipairs(GameTooltip.shoppingTooltips) do
-        local point, relative, target, x, y = unpack(assert(tip.point))
-        assert(relative == GameTooltip and type(x) == "number" and type(y) == "number")
-        assert(point == "TOPRIGHT" and target == "TOPLEFT" and x < 0, "Expected a left-facing anchor in comparison units")
-        tip:Hide()
     end
     local function checkPosition(frame, x, y)
         local left, right, top, bottom = frame:GetClampRectInsets()
         local units = frame:GetEffectiveScale()
-        assert(math.abs(left * units + x) < 0.01, "Wrong left limit for a quest tooltip")
+        assert(math.abs(left * units + x) < 0.01, "Wrong horizontal position for the item row")
         assert(math.abs((right + frame:GetWidth()) * units + x - UIParent:GetWidth() * scale) < 0.01,
             "Horizontal clamp must allow exactly one position in the frame's own units")
         assert(math.abs(top * units + y - UIParent:GetHeight() * scale) < 0.01
@@ -586,79 +582,98 @@ do
         assert(left == 0 and right == 0 and top == 25 and bottom == 0, "Tooltip clamp insets were not restored")
     end
     local function checkInitialLayout(callback)
-        local after, layout = C_Timer.After
-        C_Timer.After = function(delay, fn)
-            assert(delay == 0 and type(fn) == "function" and not layout, "Expected one icon layout callback")
-            layout = fn
-        end
+        local after = C_Timer.After
+        function C_Timer.After() error("A complete item row must be positioned before the first paint") end
         callback()
         C_Timer.After = after
-        assert(layout, "Missing initial icon measurement")()
     end
-    -- QuestInfo buttons on both clients. Use a different origin from GameTooltip's
-    -- native (possibly slid) position and include a button against the screen edge.
+    -- In all cases the equipped column(s) precede the hovered item. The
+    -- origin is the pointer in physical pixels, independent of anchor type.
     local cases = {
-        {kind="reward", x=1400, right=true}, {kind="choice", x=1650}, {kind="reward", x=1900},
-        {kind="choice", x=250, dual=true, viewport=600}, -- only the entire row fits
-        {kind="bag", x=1450, right=true},
+        {kind="reward", x=120, right=true}, {kind="choice", x=1260},
+        {kind="bag", x=1100}, -- main alone fits on the right, the row does not
+        {kind="link", x=100, right=true, dual=true}, {kind="reward", x=1160, dual=true},
+        {kind="choice", x=175, right=true, dual=true, viewport=600},
+        {kind="choice", x=245, dual=true, viewport=600},
+        {kind="panel", x=300, right=true}, {kind="panel", x=1230, single=true, right=true},
+        {kind="panel", x=1250, single=true},
     }
+    local tip, second = unpack(GameTooltip.shoppingTooltips)
+    second:SetWidth(110)
+    local gap, offset = 8 * scale, 14 * scale
     for _, case in ipairs(cases) do
+        local owner = widget()
         UIParent.width = case.viewport or 1920
-        local reward = widget()
-        reward.type, reward.objectType = case.kind, "item"
-        function reward:IsObjectType(kind) return kind == "Button" end
-        function reward:GetRight() return case.x end
-        function reward:GetTop() return 740 end
-        GameTooltip:SetOwner(reward, "ANCHOR_RIGHT")
-        local tip, second = unpack(GameTooltip.shoppingTooltips)
-        tip:Show()
+        owner.type, owner.objectType = case.kind, "item"
+        function owner:IsObjectType(kind) return kind == "Button" and case.kind ~= "link" end
+        function GetCursorPosition() return case.x, 500 end
+        tip:SetShown(not case.single)
         second:SetShown(case.dual or false)
         local function showComparison()
             if flavor == "forerver" then compare(TooltipComparisonManager, true, case.dual or false) else compare(GameTooltip) end
         end
-        checkInitialLayout(showComparison)
-        local point, relative, target, x, y = tip:GetPoint(1)
-        assert(point == "TOPLEFT" and relative == UIParent and target == "BOTTOMLEFT")
-        local mainX = math.min(case.x, UIParent:GetWidth() - 8 - GameTooltip:GetWidth()) * scale
-        if case.dual then
-            mainX = 3 * 8 * scale + tip:GetWidth() + second:GetWidth()
-            checkPosition(second, 8 * scale, 880 * scale)
+        checkInitialLayout(function()
+            if case.kind == "panel" then
+                owner.item = {id=2231}
+                assert(style.BeginItemTooltip(owner) == GameTooltip)
+                style.ShowItemTooltip()
+            else
+                GameTooltip:SetOwner(owner, case.right and "ANCHOR_LEFT" or "ANCHOR_RIGHT")
+                GameTooltip:Show()
+                showComparison()
+            end
+        end)
+        local y = 500 - offset
+        local columns = {}
+        if not case.single then columns[#columns+1] = tip end
+        if case.dual then columns[#columns+1] = second end
+        columns[#columns+1] = GameTooltip
+        local first = columns[1]
+        local x = -first.leftInset * first:GetEffectiveScale()
+        local last = (GameTooltip:GetWidth() - GameTooltip.leftInset) * GameTooltip:GetEffectiveScale()
+        assert(x >= gap - 0.01 and last <= UIParent:GetWidth() * scale - gap + 0.01, "Item row clipped")
+        if case.right then
+            assert(math.abs(x - case.x - offset) < 0.01, "Whole row must start to the right of the cursor at " .. case.x)
+        else
+            assert(math.abs(last - case.x + offset) < 0.01, "Whole row must end to the left of the cursor at " .. case.x)
         end
-        local tipX = case.right and mainX + (GameTooltip:GetWidth() + 8) * scale or mainX - 8 * scale - tip:GetWidth()
-        assert(math.abs(x - tipX) < 0.01 and math.abs(y - 880 * scale) < 0.01,
-            "Reward anchor must be expressed in the comparison's effective units")
-        checkPosition(GameTooltip, mainX, y)
-        checkPosition(tip, tipX, y)
-        assert(reward.scripts.OnLeave and reward.scripts.OnHide)
-        -- A bound icon must not query its origin or schedule another layout.
-        local after, getTop = C_Timer.After, GameTooltip.GetTop
+        local factor = GameTooltip:GetScale()
+        if case.viewport then assert(factor < 1) else assert(factor == 1) end
+        for _, frame in ipairs(columns) do
+            checkPosition(frame, x, y)
+            if frame ~= GameTooltip then
+                local point, relative, target, px, py = frame:GetPoint(1)
+                local units = frame:GetEffectiveScale()
+                assert(point == "TOPLEFT" and relative == UIParent and target == "BOTTOMLEFT")
+                assert(math.abs(units - factor) < 0.01, "The whole row must use the same reduction")
+                assert(math.abs(px * units - x) < 0.01 and math.abs(py * units - y) < 0.01)
+            end
+            x = x + frame:GetWidth() * frame:GetEffectiveScale() + gap
+        end
+        local after, setOwner = C_Timer.After, GameTooltip.SetOwner
         function C_Timer.After() error("Locked comparison requested another layout") end
-        function GameTooltip:GetTop() error("Locked comparison read a live origin") end
-        showComparison()
-        C_Timer.After, GameTooltip.GetTop = after, getTop
-        reward.scripts[case.dual and "OnHide" or "OnLeave"](reward)
-        checkRestored(GameTooltip)
-        checkRestored(tip)
-        if case.dual then checkRestored(second) end
+        function GetCursorPosition() error("Locked comparison read the cursor again") end
+        function GameTooltip:SetOwner() error("Same item reset the tooltip owner") end
+        if case.kind == "panel" then
+            assert(style.BeginItemTooltip(owner) == GameTooltip)
+            style.ShowItemTooltip()
+        else
+            showComparison()
+        end
+        C_Timer.After, GameTooltip.SetOwner = after, setOwner
+        if case.kind == "link" then
+            GameTooltip:Hide()
+        else
+            assert(owner.scripts.OnLeave and owner.scripts.OnHide)
+            owner.scripts[case.dual and "OnHide" or "OnLeave"](owner)
+        end
+        for _, frame in ipairs(columns) do checkRestored(frame) end
+        assert(GameTooltip:GetScale() == 1 and tip:GetScale() == 1 / scale and second:GetScale() == 1 / scale)
         tip:Hide()
         second:Hide()
     end
-    local row, cursor = widget(), GetCursorPosition
-    row.item = {id=2231}
-    function GetCursorPosition() return 300, 500 end
-    checkInitialLayout(function()
-        assert(style.BeginItemTooltip(row) == GameTooltip)
-        style.ShowItemTooltip()
-    end)
-    function GetCursorPosition() error("Same panel icon read the cursor again") end
-    local setOwner = GameTooltip.SetOwner
-    function GameTooltip:SetOwner() error("Same panel icon reset the tooltip owner") end
-    assert(style.BeginItemTooltip(row) == GameTooltip)
-    style.ShowItemTooltip()
-    GameTooltip.SetOwner = setOwner
-    checkPosition(GameTooltip, 300 + 14 * scale, 500 - 14 * scale)
-    row.scripts.OnLeave(row)
-    checkRestored(GameTooltip)
+    second.width = nil
+    GameTooltip.GetScale, GameTooltip.GetEffectiveScale, GameTooltip.SetScale = getScale, effectiveScale, setScale
     GetCursorPosition = cursor
     GameTooltip:Hide()
     if flavor == "titan" then GameTooltip.GetItem = nil else GameTooltip.primaryInfo = nil end
