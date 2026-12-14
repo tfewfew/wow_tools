@@ -1,4 +1,4 @@
--- One row per hover: equipped items first, hovered item last. Only the row moves sides.
+-- One row per hover: hovered item first, equipped items to its right.
 local style = WoWTools.modules.character_info.panelStyle
 local hover
 local savedInsets
@@ -52,25 +52,27 @@ local function Measure(frame)
     return {frame=frame, width=w * scale, height=h * scale, header=header, scale=scale}
 end
 
--- Pin the junction between the two items. Their outer edges can grow as
--- addons append lines. Reserve the largest extents seen during this hover
--- so a partial rebuild cannot move the row back towards the cursor.
+-- Pin the edge nearest the initial cursor position. Reserve the largest
+-- widths seen during this hover so partial rebuilds cannot flip the row.
 local function PositionRow(current, main)
     local row = current.fixed
-    local left = 0
-    for _, box in ipairs(row.items) do left = left + box.width + row.gap end
-    local total = left + row.mainWidth
+    local total = row.mainWidth
+    for _, box in ipairs(row.items) do total = total + row.gap + box.width end
     local margin = math.max(0, math.min(row.gap, (row.width - total) / 2))
     if not row.x then
         local roomRight = row.width - margin - current.x - row.offset
         local roomLeft = current.x - row.offset - margin
-        local right = total <= roomRight or (total > roomLeft and roomRight >= roomLeft)
-        row.x = right and current.x + row.offset + left or current.x - row.offset - row.mainWidth
+        if total <= roomRight or (total > roomLeft and roomRight >= roomLeft) then
+            row.startX = current.x + row.offset
+        else
+            row.endX = current.x - row.offset
+        end
         row.y = current.y - row.offset
     end
     -- When neither side fits, move the entire row inwards at native size.
     -- For a row wider than the screen, keep the hovered item visible.
-    row.x = math.min(row.width - margin - row.mainWidth, math.max(margin + left, row.x))
+    local x = row.startX or (row.endX - total)
+    row.x = math.max(margin, math.min(row.width - margin - total, x))
     row.y = math.min(row.height - row.gap - row.header, math.max(row.gap + row.tallest, row.y))
     local scale = main.scale
     ClampMain(-row.x / scale, (row.width - row.x - main.width) / scale,
@@ -117,21 +119,20 @@ local function IsComparison(frame)
     return not frame:IsForbidden() and frame:IsShown() and frame:IsOwned(GameTooltip)
 end
 
--- Anchor the right edge of each equipped tooltip to the left edge of the
--- next one, ending at GameTooltip. The gap follows the child's UI units.
+-- Chain equipped tooltips from the right edge of GameTooltip in slot order.
 local function BindEquipped(row)
     if row.binding then return end
     row.binding = true
     local neighbour = GameTooltip
-    for i = #row.items, 1, -1 do
-        local frame = row.items[i].frame
+    for _, box in ipairs(row.items) do
+        local frame = box.frame
         if IsComparison(frame) then
             if frame:IsClampedToScreen() then
                 unclamped[frame] = true
                 frame:SetClampedToScreen(false)
             end
-            ApplyAnchor(frame, {point="TOPRIGHT", relative=neighbour, target="TOPLEFT",
-                x=-row.gap / row.items[i].scale, y=0})
+            ApplyAnchor(frame, {point="TOPLEFT", relative=neighbour, target="TOPRIGHT",
+                x=row.gap / box.scale, y=0})
             neighbour = frame
         end
     end

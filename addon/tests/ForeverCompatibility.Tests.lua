@@ -594,12 +594,12 @@ do
         callback()
         C_Timer.After = after
     end
-    -- In all cases the equipped column(s) precede the hovered item. The
+    -- In all cases the hovered item precedes the equipped column(s). The
     -- origin is the pointer in physical pixels, independent of anchor type.
     local cases = {
         {kind="reward", x=120, right=true}, {kind="choice", x=1260},
         {kind="choice", x=160, right=true, nativePoints=true},
-        {kind="bag", x=1100}, -- main alone fits on the right, the row does not
+        {kind="bag", x=1100, grow=true}, -- main alone fits on the right, the row does not
         {kind="link", x=100, right=true, dual=true}, {kind="reward", x=1160, dual=true},
         {kind="choice", x=175, right=true, dual=true, viewport=600, shift=true},
         {kind="choice", x=245, dual=true, viewport=600, shift=true},
@@ -635,28 +635,26 @@ do
             end
         end)
         local y = 500 - offset
-        local columns = {}
+        local columns = {GameTooltip}
         if not case.single then columns[#columns+1] = tip end
         if case.dual then columns[#columns+1] = second end
-        columns[#columns+1] = GameTooltip
-        local mainX = -GameTooltip.leftInset * GameTooltip:GetEffectiveScale()
-        local last = mainX + GameTooltip:GetWidth() * GameTooltip:GetEffectiveScale()
+        local x = -GameTooltip.leftInset * GameTooltip:GetEffectiveScale()
         local function checkLinkedEdges()
-            local x = -GameTooltip.leftInset * GameTooltip:GetEffectiveScale()
-            for i = #columns - 1, 1, -1 do
+            local edge = (GameTooltip:GetWidth() - GameTooltip.leftInset) * GameTooltip:GetEffectiveScale()
+            for i = 2, #columns do
                 local frame = columns[i]
                 local point, relative, target, dx, dy = frame:GetPoint(1)
-                assert(point == "TOPRIGHT" and relative == columns[i+1] and target == "TOPLEFT",
-                    "Each equipped item must be anchored directly to the next tooltip")
+                assert(point == "TOPLEFT" and relative == columns[i-1] and target == "TOPRIGHT",
+                    "Each equipped item must attach to the right edge of the previous tooltip")
                 assert(not frame:IsClampedToScreen(), "Independent clamping could push equipped items onto the main item")
                 local units = frame:GetEffectiveScale()
-                assert(math.abs(dx * units + gap) < 0.01 and dy == 0, "Incorrect edge gap")
-                x = x + dx * units - frame:GetWidth() * units
+                assert(math.abs(dx * units - gap) < 0.01 and dy == 0, "Incorrect edge gap")
+                edge = edge + (dx + frame:GetWidth()) * units
             end
-            return x
+            return edge
         end
-        checkPosition(GameTooltip, mainX, y)
-        local x = checkLinkedEdges()
+        checkPosition(GameTooltip, x, y)
+        local last = checkLinkedEdges()
         assert(x >= gap - 0.01 and last <= UIParent:GetWidth() * scale - gap + 0.01, "Item row clipped")
         if case.shift then
             local edge = case.right and UIParent:GetWidth() * scale - last or x
@@ -671,31 +669,32 @@ do
         function GetCursorPosition() error("Locked comparison read the cursor again") end
         function GameTooltip:SetOwner() error("Same item reset the tooltip owner") end
         if case.nativePoints then
-            -- QuestInfo can leave the native right-hand points in place when
+            -- QuestInfo can leave the native left-hand points in place when
             -- GameTooltip becomes visible. Its OnShow must recover the link.
-            tip.point = {"LEFT", GameTooltip, "RIGHT", 0, 0}
+            tip.point = {"RIGHT", GameTooltip, "LEFT", 0, 0}
             GameTooltip.scripts.OnShow(GameTooltip)
-            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01,
-                "Quest tooltip reserved a blank column next to the pointer")
+            assert(math.abs(checkLinkedEdges() - last) < 0.01,
+                "Quest tooltip moved the equipped column")
             -- Native comparison code can write the points after OnShow as well.
             tip:SetPoint("TOP", GameTooltip, 0, 0)
-            tip:SetPoint("LEFT", GameTooltip, "RIGHT", 0, 0)
-            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01,
+            tip:SetPoint("RIGHT", GameTooltip, "LEFT", 0, 0)
+            assert(math.abs(checkLinkedEdges() - last) < 0.01,
                 "A late native anchor changed the distance to the pointer")
-            tip.point = {"TOPLEFT", GameTooltip, "TOPRIGHT", 0, 0}
+            tip.point = {"TOPRIGHT", GameTooltip, "TOPLEFT", 0, 0}
             tip.scripts.OnShow(tip)
-            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01)
-            checkPosition(GameTooltip, mainX, y)
+            assert(math.abs(checkLinkedEdges() - last) < 0.01)
+            checkPosition(GameTooltip, case.x + offset, y)
         end
         if case.grow then
-            -- Additional bag text changes both widths. The common edge stays fixed.
-            local original = tip:GetWidth()
+            -- Additional bag text changes both widths. The cursor-side edge stays fixed.
+            local original, mainWidth = tip:GetWidth(), GameTooltip:GetWidth()
             tip:SetWidth(original + 95)
             tip.scripts.OnSizeChanged(tip, tip:GetWidth(), tip:GetHeight())
             GameTooltip:SetWidth(240)
             GameTooltip.scripts.OnSizeChanged(GameTooltip, 240, GameTooltip:GetHeight())
-            checkPosition(GameTooltip, mainX, y)
-            assert(math.abs(checkLinkedEdges() - (x - 95)) < 0.01)
+            local growth = 95 * tip:GetEffectiveScale() + (240 - mainWidth) * GameTooltip:GetEffectiveScale()
+            checkPosition(GameTooltip, case.right and x or x - growth, y)
+            assert(math.abs(checkLinkedEdges() - (case.right and last + growth or last)) < 0.01)
             tip.width, GameTooltip.width = nil, nil
         end
         if case.kind == "panel" then
