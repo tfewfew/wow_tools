@@ -120,6 +120,8 @@ end
 -- Anchor the right edge of each equipped tooltip to the left edge of the
 -- next one, ending at GameTooltip. The gap follows the child's UI units.
 local function BindEquipped(row)
+    if row.binding then return end
+    row.binding = true
     local neighbour = GameTooltip
     for i = #row.items, 1, -1 do
         local frame = row.items[i].frame
@@ -133,14 +135,41 @@ local function BindEquipped(row)
             neighbour = frame
         end
     end
+    row.binding = nil
+end
+
+-- The client may replace our points after the comparison callback. Repair
+-- the link only, keeping the cursor snapshot and the row position intact.
+local function OnComparisonPoint(frame, point, relative)
+    local row = hover and hover.fixed
+    if not row or row.binding or row.updating or not row[frame] or GameTooltip:IsForbidden()
+        or not GameTooltip:IsOwned(hover.owner) or not IsComparison(frame) then return end
+    if issecretvalue and (issecretvalue(point) or issecretvalue(relative)) then return end
+    -- Blizzard first sets TOP, then attaches each column. Never reverse a
+    -- partially built pair: wait for the final inter-tooltip point.
+    if point == "TOP" then return end
+    if relative == GameTooltip then
+        if #row.items ~= 1 then return end
+        for _, other in ipairs(GameTooltip.shoppingTooltips) do
+            if other ~= frame and IsComparison(other) then return end
+        end
+    elseif not row[relative] or (point ~= "TOPLEFT" and point ~= "TOPRIGHT") then
+        return
+    end
+    BindEquipped(row)
 end
 
 local function BindRow(current, bind)
     local row = current.fixed
-    if row.updating or GameTooltip:IsForbidden() or not GameTooltip:IsShown()
+    if row.updating or row.binding or GameTooltip:IsForbidden()
         or not GameTooltip:IsOwned(current.owner) then return end
-    local main = Measure(GameTooltip)
-    if not main then return end
+    -- QuestInfo can request comparisons before GameTooltip:Show(). Its
+    -- refresh just cleared every child point, even for the same item.
+    local main = GameTooltip:IsShown() and Measure(GameTooltip)
+    if not main then
+        if bind then BindEquipped(row) end
+        return
+    end
     row.updating = true
     row.mainWidth = math.max(row.mainWidth, main.width)
     row.header = math.max(row.header, main.header)
@@ -154,12 +183,12 @@ local function BindRow(current, bind)
             row.tallest = math.max(row.tallest, measured.height)
         end
     end
+    if bind then BindEquipped(row) end
     PositionRow(current, main)
     if current.panel then
         ApplyAnchor(GameTooltip, {point="TOPLEFT", relative=UIParent, target="BOTTOMLEFT",
             x=row.x / main.scale, y=row.y / main.scale})
     end
-    if bind then BindEquipped(row) end
     row.updating = nil
 end
 
@@ -266,12 +295,20 @@ end)
 GameTooltip:HookScript("OnShow", function()
     if not hover or GameTooltip:IsForbidden() then return end
     if not GameTooltip:IsOwned(hover.owner) then Reset()
-    elseif hover.fixed then OnResize()
     else ShowRow(hover) end
 end)
 GameTooltip:HookScript("OnSizeChanged", OnResize)
 for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-    frame:HookScript("OnShow", OnResize)
+    hooksecurefunc(frame, "SetPoint", OnComparisonPoint)
+    frame:HookScript("OnShow", function(tip)
+        -- A frame can receive its final point while still hidden.
+        local row = hover and hover.fixed
+        if row and row[tip] and #row.items == 1 and not tip:IsForbidden() and tip:GetNumPoints() > 0 then
+            BindRow(hover, true)
+        else
+            OnResize()
+        end
+    end)
     frame:HookScript("OnSizeChanged", OnResize)
     frame:HookScript("OnHide", QueueLayout)
 end

@@ -485,6 +485,10 @@ function hooksecurefunc(target, method, callback)
     if method == "AnchorShoppingTooltips" then
         assert(flavor == "forerver" and target == TooltipComparisonManager and type(target[method]) == "function")
         chatMock.hooks[method] = callback
+    elseif method == "SetPoint" and (target == GameTooltip.shoppingTooltips[1] or target == GameTooltip.shoppingTooltips[2]) then
+        local original = target.SetPoint
+        assert(type(original) == "function" and type(callback) == "function")
+        target.SetPoint = function(...) original(...); callback(...) end
     elseif type(target) == "table" and (method == "SetBarText" or method == "Init" or method == "Invalidate") then
         local original = target[method]
         assert(type(original) == "function", "Post-hooks require a native method")
@@ -594,6 +598,7 @@ do
     -- origin is the pointer in physical pixels, independent of anchor type.
     local cases = {
         {kind="reward", x=120, right=true}, {kind="choice", x=1260},
+        {kind="choice", x=160, right=true, nativePoints=true},
         {kind="bag", x=1100}, -- main alone fits on the right, the row does not
         {kind="link", x=100, right=true, dual=true}, {kind="reward", x=1160, dual=true},
         {kind="choice", x=175, right=true, dual=true, viewport=600, shift=true},
@@ -665,6 +670,23 @@ do
         function C_Timer.After() error("Locked comparison requested another layout") end
         function GetCursorPosition() error("Locked comparison read the cursor again") end
         function GameTooltip:SetOwner() error("Same item reset the tooltip owner") end
+        if case.nativePoints then
+            -- QuestInfo can leave the native right-hand points in place when
+            -- GameTooltip becomes visible. Its OnShow must recover the link.
+            tip.point = {"LEFT", GameTooltip, "RIGHT", 0, 0}
+            GameTooltip.scripts.OnShow(GameTooltip)
+            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01,
+                "Quest tooltip reserved a blank column next to the pointer")
+            -- Native comparison code can write the points after OnShow as well.
+            tip:SetPoint("TOP", GameTooltip, 0, 0)
+            tip:SetPoint("LEFT", GameTooltip, "RIGHT", 0, 0)
+            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01,
+                "A late native anchor changed the distance to the pointer")
+            tip.point = {"TOPLEFT", GameTooltip, "TOPRIGHT", 0, 0}
+            tip.scripts.OnShow(tip)
+            assert(math.abs(checkLinkedEdges() - case.x - offset) < 0.01)
+            checkPosition(GameTooltip, mainX, y)
+        end
         if case.grow then
             -- Additional bag text changes both widths. The common edge stays fixed.
             local original = tip:GetWidth()
