@@ -307,6 +307,10 @@ function CreateRadioButtonGroup()
 end
 UIParent, Minimap, FramerateFrame, GameTooltip = widget(), widget(), widget(), widget()
 ItemRefTooltip = widget()
+GameTooltip.shoppingTooltips = {widget(), widget()}
+if flavor == "forerver" then
+    TooltipComparisonManager = {tooltip=GameTooltip, anchorFrame=GameTooltip, AnchorShoppingTooltips=function() end}
+end
 FramerateLabel = flavor=="titan" and widget() or nil
 function GameTooltip:SetOwner(owner, anchor)
     self.owner, self.anchor, self.lines = owner, anchor, {}
@@ -478,7 +482,10 @@ function C_Timer.NewTicker(seconds, callback)
 end
 local originalHook = hooksecurefunc
 function hooksecurefunc(target, method, callback)
-    if type(target) == "table" and (method == "SetBarText" or method == "Init" or method == "Invalidate") then
+    if method == "AnchorShoppingTooltips" then
+        assert(flavor == "forerver" and target == TooltipComparisonManager and type(target[method]) == "function")
+        chatMock.hooks[method] = callback
+    elseif type(target) == "table" and (method == "SetBarText" or method == "Init" or method == "Invalidate") then
         local original = target[method]
         assert(type(original) == "function", "Post-hooks require a native method")
         target[method] = function(...) original(...); callback(...) end
@@ -520,6 +527,38 @@ for line in io.lines(addon .. "wow_tools.toc") do
     if line:match("%.lua%s*$") or line:match("%.xml%s*$") then
         chatMock.LoadAddonFile(addon .. line:gsub("\\", "/"):gsub("%s+$", ""))
     end
+end
+do
+    local compare = assert(chatMock.hooks[flavor == "forerver" and "AnchorShoppingTooltips" or "GameTooltip_ShowCompareItem"])
+    local style = WoWTools.modules.character_info.panelStyle
+    assert(type(style.BeginItemTooltip) == "function" and type(style.ShowItemTooltip) == "function")
+    local owner, previousWidth = widget(), UIParent.width
+    UIParent.width = 1920
+    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    function GameTooltip:GetAnchorType() return self.anchor end
+    function GameTooltip:GetScale() return 1 end
+    function GameTooltip:GetLeft() return 1450 end
+    function GameTooltip:GetRight() return self:GetLeft() + self:GetWidth() end
+    function GameTooltip:GetClampRectInsets() return 0, 0, 25, 0 end
+    function GameTooltip:SetClampRectInsets(left, right, top, bottom)
+        assert(type(left) == "number" and type(right) == "number" and top == 25 and bottom == 0)
+    end
+    for _, tip in ipairs(GameTooltip.shoppingTooltips) do
+        tip.IsForbidden, tip.IsOwned, tip.owner = GameTooltip.IsForbidden, GameTooltip.IsOwned, GameTooltip
+        -- Different effective scales must be converted before binding the anchor offsets.
+        function tip:GetScale() return 1 / scale end
+        function tip:GetEffectiveScale() return 1 end
+        assert(tip.scripts.OnShow and tip.scripts.OnHide and tip.scripts.OnSizeChanged)
+    end
+    if flavor == "forerver" then compare(TooltipComparisonManager, true, true) else compare(GameTooltip) end
+    for _, tip in ipairs(GameTooltip.shoppingTooltips) do
+        local point, relative, target, x, y = unpack(assert(tip.point))
+        assert(relative == GameTooltip and type(x) == "number" and type(y) == "number")
+        assert(point == "TOPRIGHT" and target == "TOPLEFT" and x < 0, "Expected a left-facing anchor in comparison units")
+        tip:Hide()
+    end
+    GameTooltip:Hide()
+    UIParent.width = previousWidth
 end
 function GameTooltip:SetText(text) self.text = text end
 EventRegistry = EventRegistry or {}
