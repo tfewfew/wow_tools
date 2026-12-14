@@ -7,7 +7,7 @@
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.278（整合包） | 979e1952e6f6983661b092c0c76ff03ea15bcec8，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-11 | BF-01、BF-02、BF-03、BF-04 | 114 个收编输入与 3.80.2.277 逐个比对一致，保留四项宿主适配 |
-| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 2026-11-30 合入简繁中文及拾取掷骰获胜提示，显式绑定拾取弹窗悬停并补充提示回退 |
+| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
@@ -132,3 +132,10 @@
 - [!Pig 11.423](https://www.curseforge.com/wow/addons/pig/files/10248592) 沿用大脚按钮补丁，RollFrame.lua 与 11.420 一致，继续从 11.412 停用拾取兼容补丁。QuestieDB 采用 [1.1.14 Wrath](https://github.com/Questie/QuestieDB/releases/tag/v1.1.14)，核对 38002 与发布包 SHA-256 `dc813c92bf5122e11cb41cb284ccb1d2c8c1da78c174718a21478cd7b9056439`。
 - [燃烧远征 r22](https://www.curseforge.com/wow/addons/deadly-boss-mods-tbc/files/9354274) 和 [巫妖王之怒 r354](https://www.curseforge.com/wow/addons/deadly-boss-mods-wotlk/files/9182185) 按原包 r18 和 r351 逐文件比对，保留大脚的中文标题、分类、语言文件范围及本服 38002 加载声明。DBM-GUI 接入新版 VarianceEnabled3，继续移除缺少贴图的 Otravi 选项。
 - 大脚 3.80.2.278 的官方清单与收编 commit 和整包 MD5 一致。ls_Toasts、Forever 3D Portraits、PetXPBarPlus 的发布标签所指提交和 Better Vendor UI 的发布包 SHA-256 与表中基线一致。Clean Icons 版本及资产指纹无变化，保留本机图标效果。
+
+## 2026-12-14 弹窗布局与独立插件更新
+
+- [ls_Toasts 120107.01](https://github.com/ls-/ls_Toasts/releases/tag/120107.01) 的 ZIP SHA-256 为 `04cac1db17514d4d04af3782916d75769779978e2496ac15d11baadffdc32ca2`。布局复制、删除、改名回调移至 defaults.lua，两个默认锚点入口都使用一位小数。内嵌的 LibEditMode 20 仍使用独立命名空间。核对 [本服 3.80.2.71312 的编辑模式](https://github.com/Gethe/wow-ui-source/tree/921149ecd55f8bf93e090e93d548772b0ba1783f/Interface/AddOns/Blizzard_EditMode) 中的 EditModeSystemMixin、GetMagneticFrameInfos 和 GetPreviewLineAnchors。
+- 本版没有吸收表中的 LS 适配。保留内嵌媒体路径、宿主配置和迁移、动画与队列优化、拾取合并、金币设置及背包提示。本服继续复用宿主 Ace3 和 SharedMedia。上游包的 Ace 配置控件扩展及 WAV 注册变更不影响现用字体接口。
+- [DBM 经典旧世团本 r844](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10291826) 的 DBM-Raids-Vanilla 与 r842 相比仅更新 TOC 和变更记录。已核对 DBM-Core 依赖及客户端接口，按[发布指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)仅更新已安装模块。Clean Icons 的版本和发布包 SHA-256 与锁定记录一致。
+- 大脚 3.80.2.278、3D 头像、Better Vendor UI 和 PetXPBarPlus 的正式版本与表中基线一致。时光服保留 TitanReforged 身份和物品等级接口。

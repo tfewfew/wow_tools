@@ -114,3 +114,8 @@
 
 - [2.2.60](https://www.curseforge.com/wow/addons/dungeonsforever/files/10269488) 的基础掉落表与 2.2.58 相同，DungeonUI 的变化仅涉及服务器名接口，继续在语言表加载后应用来源核查。区域提示沿用新版 IsBookGot，移除收集时新增的即时扫描。
 - Explore 仍标为 2.0.3。新版 CountInBags 在有效计数为零时已结束查询，移除该段补丁，保留后备查询对全部普通包和银行包的遍历。保留 FoundBucket 的角色记录和新版地图筛选。初始化后每 5 秒刷新一次共享缓存，已完成的书籍任务可复用，背包中的书仍须复查，避免持有状态隔次消失。Prof 和 Spell 复用原有补丁。
+
+## 2026-12-14 核对 2.2.63
+
+- [正式包](https://www.curseforge.com/wow/addons/dungeonsforever/files/10302582) 的 ZIP SHA-256 为 `85a0d625edb90c43af85906c677b5a32b3bf8a627a210fc6ac00d40a5e7e5fcf`。保留本机支持页面及语言定制。新版区域提示会在背包和任务事件中强制扫描书籍、持久化并刷新地图，改为沿用 5 秒共享缓存，区域提示仍合并刷新。Explore 2.0.3 保留新地图标缩放和暗月日期检查，移除渲染中的扫描，Prof 和 Spell 复用现有修复。
+- 简中、繁中和英文掉落表与 2.2.60 的 38 个分区和 431 个来源分组逐个比对，键与顺序一致，三个语言版本的物品 ID 排列一致。barrow_deeps 和 hyjal_summit 合计净增 41 个条目。DungeonUI 增加团本任务分组，仍在语言表加载完毕后按[现有来源证据](dungeon-loot-audit/2.2.50/audit.json)标注，未获佐证的条目归入来源待核实。
