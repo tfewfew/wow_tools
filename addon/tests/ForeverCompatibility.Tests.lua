@@ -540,11 +540,15 @@ do
     function GameTooltip:GetLeft() return 1450 end
     function GameTooltip:GetTop() return 880 end
     function GameTooltip:GetRight() return self:GetLeft() + self:GetWidth() end
-    function GameTooltip:GetClampRectInsets() return 0, 0, 25, 0 end
+    function GameTooltip:GetClampRectInsets()
+        return self.leftInset or 0, self.rightInset or 0, 25, 0
+    end
     function GameTooltip:SetClampRectInsets(left, right, top, bottom)
         assert(type(left) == "number" and type(right) == "number" and top == 25 and bottom == 0)
+        self.leftInset, self.rightInset = left, right
     end
     for _, tip in ipairs(GameTooltip.shoppingTooltips) do
+        tip.GetClampRectInsets, tip.SetClampRectInsets = GameTooltip.GetClampRectInsets, GameTooltip.SetClampRectInsets
         tip.IsForbidden, tip.IsOwned, tip.owner = GameTooltip.IsForbidden, GameTooltip.IsOwned, GameTooltip
         -- Different effective scales must be converted before binding the anchor offsets.
         function tip:GetPoint(index)
@@ -562,21 +566,48 @@ do
         assert(point == "TOPRIGHT" and target == "TOPLEFT" and x < 0, "Expected a left-facing anchor in comparison units")
         tip:Hide()
     end
-    -- Each client's QuestInfo item buttons supply the same type and objectType fields.
-    for _, kind in ipairs({"reward", "choice"}) do
+    local function checkColumn(frame, x)
+        local left, right = frame:GetClampRectInsets()
+        local units = frame:GetEffectiveScale()
+        assert(math.abs(left * units + x) < 0.01, "Wrong left limit for a quest tooltip")
+        assert(math.abs((right + frame:GetWidth()) * units + x - UIParent:GetWidth() * scale) < 0.01,
+            "Horizontal clamp must allow exactly one position in the frame's own units")
+    end
+    -- QuestInfo buttons on both clients. Use a different origin from GameTooltip's
+    -- native (possibly slid) position and include a button against the screen edge.
+    local cases = {
+        {kind="reward", x=1400, right=true}, {kind="choice", x=1650}, {kind="reward", x=1900},
+        {kind="choice", x=250, dual=true, viewport=600}, -- only the entire row fits
+    }
+    for _, case in ipairs(cases) do
+        UIParent.width = case.viewport or 1920
         local reward = widget()
-        reward.type, reward.objectType = kind, "item"
-        function reward:GetRight() return 1450 end
+        reward.type, reward.objectType = case.kind, "item"
+        function reward:GetRight() return case.x end
         function reward:GetTop() return 740 end
         GameTooltip:SetOwner(reward, "ANCHOR_RIGHT")
-        local tip = GameTooltip.shoppingTooltips[1]
+        local tip, second = unpack(GameTooltip.shoppingTooltips)
         tip:Show()
-        if flavor == "forerver" then compare(TooltipComparisonManager, true, false) else compare(GameTooltip) end
+        second:SetShown(case.dual or false)
+        if flavor == "forerver" then compare(TooltipComparisonManager, true, case.dual or false) else compare(GameTooltip) end
         local point, relative, target, x, y = tip:GetPoint(1)
         assert(point == "TOPLEFT" and relative == UIParent and target == "BOTTOMLEFT")
-        assert(math.abs(x - (GameTooltip:GetRight() + 8) * scale) < 0.01 and math.abs(y - 880 * scale) < 0.01,
+        local mainX = math.min(case.x, UIParent:GetWidth() - 8 - GameTooltip:GetWidth()) * scale
+        if case.dual then
+            mainX = 3 * 8 * scale + tip:GetWidth() + second:GetWidth()
+            checkColumn(second, 8 * scale)
+        end
+        local tipX = case.right and mainX + (GameTooltip:GetWidth() + 8) * scale or mainX - 8 * scale - tip:GetWidth()
+        assert(math.abs(x - tipX) < 0.01 and math.abs(y - 880 * scale) < 0.01,
             "Reward anchor must be expressed in the comparison's effective units")
+        checkColumn(GameTooltip, mainX)
+        checkColumn(tip, tipX)
+        assert(reward.scripts.OnLeave and reward.scripts.OnHide)
+        reward.scripts[case.dual and "OnHide" or "OnLeave"](reward)
+        assert(GameTooltip.leftInset == 0 and GameTooltip.rightInset == 0 and tip.leftInset == 0 and tip.rightInset == 0)
+        if case.dual then assert(second.leftInset == 0 and second.rightInset == 0) end
         tip:Hide()
+        second:Hide()
     end
     GameTooltip:Hide()
     UIParent.width = previousWidth
