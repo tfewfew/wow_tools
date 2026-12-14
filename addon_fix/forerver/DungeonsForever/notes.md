@@ -119,3 +119,22 @@
 
 - [正式包](https://www.curseforge.com/wow/addons/dungeonsforever/files/10302582) 的 ZIP SHA-256 为 `85a0d625edb90c43af85906c677b5a32b3bf8a627a210fc6ac00d40a5e7e5fcf`。保留本机支持页面及语言定制。新版区域提示会在背包和任务事件中强制扫描书籍、持久化并刷新地图，改为沿用 5 秒共享缓存，区域提示仍合并刷新。Explore 2.0.3 保留新地图标缩放和暗月日期检查，移除渲染中的扫描，Prof 和 Spell 复用现有修复。
 - 简中、繁中和英文掉落表与 2.2.60 的 38 个分区和 431 个来源分组逐个比对，键与顺序一致，三个语言版本的物品 ID 排列一致。barrow_deeps 和 hyjal_summit 合计净增 41 个条目。DungeonUI 增加团本任务分组，仍在语言表加载完毕后按[现有来源证据](dungeon-loot-audit/2.2.50/audit.json)标注，未获佐证的条目归入来源待核实。
+
+## 2026-12-15 复核全部待核实掉落，适配 2.2.65
+
+[作者发布的 2.2.65](https://github.com/ayuanbro/DungeonsForever/commit/305a1dc4c2ccfdb06be98202f2b9d137c880a905) 与 2.2.63 的基础掉落表、繁中和英文表及 DungeonUI 源文件均相同。沿用 2.2.63 目录，分别提供[原版安装](dungeon-loot-audit/2.2.63/manifest.json)和[已应用旧补丁的升级](dungeon-loot-audit/2.2.63/upgrade-20261215.json)，两条路径生成相同文件。2.2.65 更新了地图和路线，保留本机语言及支持页面定制。核对 MapOnWorld、MapWindow、Core 和 ZoneHint 后沿用巡检间隔及共享书籍缓存，普通后台扫描基线保留 2.2.60、2.2.63、2.2.65。
+
+三语表共 38 个分区、431 个来源组、4,593 行。旧补丁下的 2,033 行候选按分区和物品 ID 去重为 1,164 项，涉及 784 个不同物品。逐项比对 Wowhead Forever、ForeverDB、Efficient Games、Everloot、QuestieDB Forever、专业模块及其他无限服资料库。共享地图按具体 NPC、物件和分区核对。
+
+| 复核结果 | 项数 | 手册显示 |
+| --- | ---: | --- |
+| 有具名提示或拾取记录 | 361 | 按来源归组。仅 69 条新增来源有可用参考掉率，标为 `≈` |
+| 仅有资料库依据 | 614 | 列表和卡片的掉率栏显示“资料库”。只知道区域时归入“副本掉落” |
+| 撤下原归属 | 133 | 115 项只在其他分区查到对应来源。其余涉及商人、任务奖励、制作或其他地点。撤下不代表掉率为零 |
+| [仍待核实](dungeon-loot-audit/2.2.63/pending.md) | 56 | 各分区内按物品去重，不标掉率 |
+
+血色预备兵 6575 的战斗位置与赫洛德所在的武器库重合，外科止血带手册 255730 从墓地移到武器库。血色十字军钥匙 7146 归入杜安的保险箱，萨弗隆之锤设计图 18592 对应任务 7604。另补齐诺莫瑞根、海加尔峰、黑石塔下层和斯坦索姆正门共 5 项来源，不计入原候选数。
+
+[逐项记录](dungeon-loot-audit/2.2.63/audit.json) 的 `review` 按分区列出物品 ID、名称、原候选组号、结论和依据。组号从 1 开始，对应 `groups`。新增物件和区域组排在原分组之后。每项归属可有多条来源，优先采用能定位的拾取记录。资料库的参考数值、旧世与测试服掉率均不作为无限服实测值。[前次核查](dungeon-loot-audit/2.2.50/audit.json) 保留原始记录。
+
+拾取数据来自 [Efficient Games](https://efficient.games)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），筛选正式服非共享拾取、遭遇掷骰和战斗位置。[Everloot](https://everloot.app) 的来源核对结果按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供，仅选取至少三名报告者且公开确认的 NPC 与物品关联，未采用其掉率。

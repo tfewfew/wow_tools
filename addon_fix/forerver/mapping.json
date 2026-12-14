@@ -41,21 +41,22 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.58/manifest.json",
           "background-scans/2.2.60/manifest.json",
-          "background-scans/2.2.63/manifest.json"
+          "background-scans/2.2.63/manifest.json",
+          "background-scans/2.2.65/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
       },
       {
         "id": "dungeon-loot-audit",
-        "description": "逐条核对无限服副本与团本掉落，修正已证实的来源、显示样本参考掉率并标注待核实物品。",
+        "description": "逐项核对无限服副本和团本掉落，区分拾取样本、资料库来源和待核实物品，标注参考掉率。",
         "variants": [
           "dungeon-loot-audit/2.2.50/manifest.json",
           "dungeon-loot-audit/2.2.58/manifest.json",
           "dungeon-loot-audit/2.2.60/manifest.json",
-          "dungeon-loot-audit/2.2.63/manifest.json"
+          "dungeon-loot-audit/2.2.63/manifest.json",
+          "dungeon-loot-audit/2.2.63/upgrade-20261215.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
