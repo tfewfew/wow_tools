@@ -139,3 +139,8 @@
 - 本版没有吸收表中的 LS 适配。保留内嵌媒体路径、宿主配置和迁移、动画与队列优化、拾取合并、金币设置及背包提示。本服继续复用宿主 Ace3 和 SharedMedia。上游包的 Ace 配置控件扩展及 WAV 注册变更不影响现用字体接口。
 - [DBM 经典旧世团本 r844](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10291826) 的 DBM-Raids-Vanilla 与 r842 相比仅更新 TOC 和变更记录。已核对 DBM-Core 依赖及客户端接口，按[发布指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)仅更新已安装模块。Clean Icons 的版本和发布包 SHA-256 与锁定记录一致。
 - 大脚 3.80.2.278、3D 头像、Better Vendor UI 和 PetXPBarPlus 的正式版本与表中基线一致。时光服保留 TitanReforged 身份和物品等级接口。
+
+## 2026-12-14 装备比较提示与 TitanBistooltip
+
+- [TitanBistooltip 4.20](https://www.curseforge.com/wow/addons/titanbistooltip/files/10214014) 正式包 SHA-256 为 `d5f54158240e4abe754b3ecedea49175f8a351df112d5a04d2ea22e8732ab2f1`。核心原为 [3.66](https://www.curseforge.com/wow/addons/titanbistooltip/files/9003116)，已装扩展的程序和数据逐文件匹配 3.66、3.99 或 4.20 的上游输入。仅更新已安装的九个目录，保留原保存变量，未新增可选 DropQuery 模块。
+- 4.20 的 `hexin/Core.lua` 在开启智能定位后，由两个比较框的 OnShow 各自延迟按屏宽比例选边，未计算实际占宽。`ItemTooltips.lua` 在原生比较入口之后再核对主框和两个比较框的缩放与间距，不改写独立插件设置。

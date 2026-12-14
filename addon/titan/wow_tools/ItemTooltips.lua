@@ -162,10 +162,10 @@ local function OnComparison()
     if GameTooltip:IsForbidden() then return end
     local owner = GameTooltip:GetOwner()
     if (issecretvalue and issecretvalue(owner)) or not owner then return end
-    if not hover or hover.owner ~= owner then
-        Reset()
-        hover = {owner=owner}
-    end
+    if hover and hover.owner ~= owner then Reset() end
+    -- OnShow handlers can queue their own anchors. Supersede any earlier size callback
+    -- so the final pass runs after those handlers, including TitanBistooltip's.
+    hover = {owner=owner, x=hover and hover.x, y=hover and hover.y}
     Layout(hover)
     QueueLayout()
 end
