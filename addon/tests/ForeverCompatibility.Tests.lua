@@ -538,6 +538,7 @@ do
     function GameTooltip:GetAnchorType() return self.anchor end
     function GameTooltip:GetScale() return 1 end
     function GameTooltip:GetLeft() return 1450 end
+    function GameTooltip:GetTop() return 880 end
     function GameTooltip:GetRight() return self:GetLeft() + self:GetWidth() end
     function GameTooltip:GetClampRectInsets() return 0, 0, 25, 0 end
     function GameTooltip:SetClampRectInsets(left, right, top, bottom)
@@ -546,6 +547,10 @@ do
     for _, tip in ipairs(GameTooltip.shoppingTooltips) do
         tip.IsForbidden, tip.IsOwned, tip.owner = GameTooltip.IsForbidden, GameTooltip.IsOwned, GameTooltip
         -- Different effective scales must be converted before binding the anchor offsets.
+        function tip:GetPoint(index)
+            assert(index == 1 and self.point)
+            return unpack(self.point)
+        end
         function tip:GetScale() return 1 / scale end
         function tip:GetEffectiveScale() return 1 end
         assert(tip.scripts.OnShow and tip.scripts.OnHide and tip.scripts.OnSizeChanged)
@@ -555,6 +560,22 @@ do
         local point, relative, target, x, y = unpack(assert(tip.point))
         assert(relative == GameTooltip and type(x) == "number" and type(y) == "number")
         assert(point == "TOPRIGHT" and target == "TOPLEFT" and x < 0, "Expected a left-facing anchor in comparison units")
+        tip:Hide()
+    end
+    -- Each client's QuestInfo item buttons supply the same type and objectType fields.
+    for _, kind in ipairs({"reward", "choice"}) do
+        local reward = widget()
+        reward.type, reward.objectType = kind, "item"
+        function reward:GetRight() return 1450 end
+        function reward:GetTop() return 740 end
+        GameTooltip:SetOwner(reward, "ANCHOR_RIGHT")
+        local tip = GameTooltip.shoppingTooltips[1]
+        tip:Show()
+        if flavor == "forerver" then compare(TooltipComparisonManager, true, false) else compare(GameTooltip) end
+        local point, relative, target, x, y = tip:GetPoint(1)
+        assert(point == "TOPLEFT" and relative == UIParent and target == "BOTTOMLEFT")
+        assert(math.abs(x - (GameTooltip:GetRight() + 8) * scale) < 0.01 and math.abs(y - 880 * scale) < 0.01,
+            "Reward anchor must be expressed in the comparison's effective units")
         tip:Hide()
     end
     GameTooltip:Hide()

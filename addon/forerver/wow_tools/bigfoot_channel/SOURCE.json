@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.4（整合包）",
+  "version": "1.60.1.5（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "196bc3fdbe21fe5aa6595bcda296057ff17be0c9",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.4",
-  "packageSHA256": "d97c3b21238f39dbb1880b14631c3ac57dc9282736c4eee85df4be9b2bd7352a",
-  "packageMD5": "7a820a25a6c81321b0fec3a8f9c75178",
+  "upstreamCommit": "5c33f01d2f5dc05e0ab456a13f61922bc947a339",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.5",
+  "packageSHA256": "cc877aa23cd455db1885a5b2a882cd39900f9d88576f630f26c26aa250b4891d",
+  "packageMD5": "800e0361ff8ff2ab4bda650b07bd8e99",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -326,7 +326,7 @@
     },
     "Libs/Ace3/AceDB-3.0/AceDB-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceDB-3.0/AceDB-3.0.lua",
-      "sha256": "656d1b203f5e8c136d4776dece11654de0364ffc87ee9bb7b17a1e8b7c8ea3ff",
+      "sha256": "9e755ea356454445dcbd3870768a0759e598fe89c220b05fde04d3b3ecded172",
       "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277"
     },
     "Libs/Ace3/AceDBOptions-3.0/AceDBOptions-3.0.lua": {
@@ -435,7 +435,7 @@
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Heading.lua",
-      "sha256": "29875224180692b3d74ac31527e6769440dc881f2ee9d0f7a4482d17c326cd53",
+      "sha256": "43db0151f5ff7daaeb5bba3cb99d2aa6d8f0a0b8f5bf47477d274ee7b5d43773",
       "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.277"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Icon.lua": {
@@ -467,7 +467,8 @@
     "Host namespace, settings, load switches, media and saved-variable migration",
     "World channel and ChannelFilter retained from the adopted installation",
     "Restricted chat-value guards and on-demand report edit-box resolution",
-    "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline"
+    "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline",
+    "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading"
   ],
-  "checkedAt": "2026-11-16"
+  "checkedAt": "2026-12-14"
 }

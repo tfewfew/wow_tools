@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.4（整合包） | 196bc3fdbe21fe5aa6595bcda296057ff17be0c9，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 核对新版官方整包及 113 个收编输入，原文件指纹一致 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.5（整合包） | 5c33f01d2f5dc05e0ab456a13f61922bc947a339，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-14 | BF-01、BF-02、BF-03、BF-04 | 113 个输入中 111 个相同，AceDB 与 AceGUI 标题控件保留接口存在性检查 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
@@ -215,3 +215,8 @@
 - 大脚 1.60.1.4、3D 头像、Better Vendor UI、PetXPBarPlus、Raynna、PRR 和 Lueur 的正式版本与表中基线一致。保留角色银行首次开通前的背包保护。
 - [JTCM 1.0.26](https://www.curseforge.com/wow/addons/jtcm/files/10271109) 的 ZIP SHA-256 为 `133f8e571e74fad6f3179e0999503b60b0cbf10e73c0a453cec79faf1ac70766`。RuntimeWidgets 新建的 dualAuraMiniBar 与进度条共用显隐父框，保留角色独立开关和布局编辑可见性。RuntimeCore 仍会开启原生冷却管理器，保留首次默认关闭与停用恢复。GatherLite 8.5.4 复用追踪菜单和专业等级修复。
 - [OpenMap v0.8.19](../../addon_fix/forerver/OpenMap/notes.md) 保留中文搜索及缩放，分帧刷新已由上游连续三版提供。[DungeonsForever 2.2.63](../../addon_fix/forerver/DungeonsForever/notes.md) 已核对三种语言的掉落来源和共享缓存。DialogueUI 1.0.7 d 的发布文件与本机一致，官方 TOC 内仍写 1.0.7 c。
+
+## 2026-12-14 大脚无限服 1.60.1.5
+
+- [官方发布包](https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.5) 声明接口 16001，两个分段、合并包和 files.json 均通过 manifest 大小与 MD5 核对。合并包 SHA-256 为 `cc877aa23cd455db1885a5b2a882cd39900f9d88576f630f26c26aa250b4891d`。
+- 逐个核对 113 个收编输入。聊天、频道和战报入口未变，保留 BF-01 至 BF-03。两个 Ace3 文件仅移除了调用前的接口存在性检查，BF-04 继续在 AceDB 和 AceGUI 的 Heading 中分别检查 GetCurrentRegionName 和 issecretvalue。原始文件指纹已更新，宿主配置与加载入口沿用现有适配。
