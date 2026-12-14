@@ -1,8 +1,8 @@
--- Character panels choose a cursor position. Native hovers keep their owner and anchor.
+-- Item buttons keep one placement per hover. Other owners retain their native anchors.
 local style = WoWTools.modules.character_info.panelStyle
 local hover
 local savedInsets, savedScales = {}, {}
-local rewardButtons = setmetatable({}, {__mode="k"})
+local watchedButtons = setmetatable({}, {__mode="k"})
 
 local function ReadNumber(value)
     if not (issecretvalue and issecretvalue(value)) and type(value) == "number" then return value end
@@ -15,21 +15,14 @@ local function RestoreInsets(frame)
     savedInsets[frame] = nil
 end
 
-local function ClampHorizontal(frame, left, right)
-    local l, r, top, bottom = frame:GetClampRectInsets()
-    if math.abs(left - l) > 0.01 or math.abs(right - r) > 0.01 then
-        savedInsets[frame] = savedInsets[frame] or {l, r, top, bottom}
+local function Clamp(frame, left, right, top, bottom)
+    local l, r, t, b = frame:GetClampRectInsets()
+    top, bottom = top or t, bottom or b
+    if math.abs(left - l) > 0.01 or math.abs(right - r) > 0.01
+        or math.abs(top - t) > 0.01 or math.abs(bottom - b) > 0.01 then
+        savedInsets[frame] = savedInsets[frame] or {l, r, t, b}
         frame:SetClampRectInsets(left, right, top, bottom)
     end
-end
-
--- Both clients clamp these tooltips to the screen. Limit each to its own
--- horizontal position, even while native code is changing its anchor.
-local function PinColumn(reward, frame, x)
-    local scale, width = ReadNumber(frame:GetEffectiveScale()), ReadNumber(frame:GetWidth())
-    if not scale or scale <= 0 or not width or width <= 0 then return end
-    reward.columns[frame] = x
-    ClampHorizontal(frame, -x / scale, (reward.width - x) / scale - width)
 end
 
 local function RestoreScale(frame)
@@ -50,25 +43,29 @@ local function PositionPanelTooltip(x, y, scale)
     GameTooltip:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x / scale, y / scale)
 end
 
-local function PositionPanel(current, boxes, factor, main, needed, screen)
-    local width, scale = main.width, main.scale
+local function RowTop(preferred, main, boxes, factor, screen)
+    local scale, margin = main.scale, screen.margin
+    local tallest = GameTooltip:GetHeight() * scale
+    local header = math.max(margin, select(3, GameTooltip:GetClampRectInsets()) * scale)
+    for _, box in ipairs(boxes) do
+        local label = box.frame.CompareHeader
+        tallest = math.max(tallest, box.frame:GetHeight() * box.scale * factor)
+        header = math.max(header, select(3, box.frame:GetClampRectInsets()) * box.scale * factor)
+        if label and label:IsShown() then
+            header = math.max(header, margin + label:GetHeight() * label:GetEffectiveScale())
+        end
+    end
+    return math.min(screen.height - header, math.max(margin + tallest, preferred))
+end
+
+local function PositionPanel(current, main, needed, screen)
+    local row = main.width + needed
     local margin, gap = screen.margin, screen.gap
-    local row = width + needed
     local roomRight, roomLeft = screen.width - margin - current.x - gap, current.x - margin - gap
     local right = row <= roomRight or (row > roomLeft and roomRight >= roomLeft)
     local left = right and current.x + gap or current.x - gap - row
     left = math.max(margin, math.min(screen.width - margin - row, left))
-    local tallest, header = GameTooltip:GetHeight() * scale, 0
-    for _, box in ipairs(boxes) do
-        local label = box.frame.CompareHeader
-        tallest = math.max(tallest, box.frame:GetHeight() * box.scale * factor)
-        if label and label:IsShown() then
-            header = math.max(header, label:GetHeight() * label:GetEffectiveScale())
-        end
-    end
-    local top = math.min(screen.height - margin - header, math.max(margin + tallest, current.y - gap))
-    PositionPanelTooltip(right and left or left + needed, top, scale)
-    return right
+    return right, right and left or left + needed, current.y - gap
 end
 
 local function ReserveComparisonSide(current, needed, scale, screen)
@@ -91,7 +88,7 @@ local function ReserveComparisonSide(current, needed, scale, screen)
     if savedInsets[GameTooltip] or needed > math.max(roomLeft, roomRight) then
         local insets = savedInsets[GameTooltip] or {GameTooltip:GetClampRectInsets()}
         local inset = (needed + margin) / scale
-        ClampHorizontal(GameTooltip, right and insets[1] or math.min(insets[1], -inset),
+        Clamp(GameTooltip, right and insets[1] or math.min(insets[1], -inset),
             right and math.max(insets[2], inset) or insets[2])
     end
     return right
@@ -119,63 +116,88 @@ local function ApplyAnchor(frame, anchor)
     frame:SetPoint(anchor.point, anchor.relative, anchor.target, anchor.x, anchor.y)
 end
 
-local function EndReward(owner)
+local function EndIcon(owner)
     if hover and hover.owner == owner then Reset() end
 end
 
+local function WatchIcon(current)
+    current.icon = true
+    local owner = current.owner
+    if not watchedButtons[owner] then
+        owner:HookScript("OnLeave", EndIcon)
+        owner:HookScript("OnHide", EndIcon)
+        watchedButtons[owner] = true
+    end
+end
+
+local function ItemID()
+    local _, link = GameTooltip:GetItem()
+    if issecretvalue and issecretvalue(link) then return end
+    if type(link) == "string" then return tonumber(link:match("item:(%d+)")) end
+end
+
 local function IsReward(owner)
-    if owner.IsForbidden and owner:IsForbidden() then return false end
     if issecretvalue and (issecretvalue(owner.objectType) or issecretvalue(owner.type)) then return false end
     return owner.objectType == "item" and (owner.type == "reward" or owner.type == "choice")
 end
 
--- QuestInfo repeats OnEnter from UpdateTooltip. Native SetAnchorType may
--- slide the main tooltip, so use the button's right edge as the only origin.
-local function MeasureReward(current, main, screen)
+-- Read the origin once. QuestInfo's ANCHOR_RIGHT may already have been
+-- displaced by the native comparison, so use the reward button itself.
+local function PositionIcon(current, main, needed, screen)
+    if current.x then return PositionPanel(current, main, needed, screen) end
     local owner = current.owner
     if owner.IsForbidden and owner:IsForbidden() then return end
-    local x, y = ReadNumber(owner:GetRight()), ReadNumber(owner:GetTop())
-    local scale, top = ReadNumber(owner:GetEffectiveScale()), ReadNumber(GameTooltip:GetTop())
-    if not x or not y or not scale or not top then return end
-    x, y = math.floor(x * scale + 0.5), math.floor(y * scale + 0.5)
-    local reward = current.reward
-    if reward.x ~= x or reward.width ~= screen.width or reward.height ~= screen.height
-        or reward.margin ~= screen.margin then
-        reward = {x=x, width=screen.width, height=screen.height, margin=screen.margin, widths={}, columns={}}
-        current.reward = reward
+    local x, scale
+    if current.reward then
+        x, scale = ReadNumber(owner:GetRight()), ReadNumber(owner:GetEffectiveScale())
+    else
+        x, scale = ReadNumber(GameTooltip:GetLeft()), main.scale
     end
-    -- Lines appended by other addons can be missing during each rebuild.
-    -- Retain the space they occupied, including the outer comparison column.
-    reward.top = math.max(reward.y == y and reward.top or 0, top * main.scale)
-    reward.y = y
-    reward.mainWidth = math.max(reward.mainWidth or 0, main.width)
-    main.width = reward.mainWidth
-    return reward
+    local top = ReadNumber(GameTooltip:GetTop())
+    if not x or not scale or not top then return end
+    local margin, limit = screen.margin, screen.width - screen.margin - main.width
+    x = math.max(margin, math.min(math.floor(x * scale + 0.5), limit))
+    local roomLeft, roomRight = x - margin, limit - x
+    local anchor = GameTooltip:GetAnchorType() or ""
+    local right = current.reward or not anchor:find("LEFT", 1, true)
+    if needed > (right and roomRight or roomLeft) then right = roomRight >= roomLeft end
+    x = right and math.min(x, limit - needed) or math.max(x, margin + needed)
+    return right, x, top * main.scale
 end
 
-local function PositionReward(reward, main, needed, screen)
-    local margin, limit = screen.margin, screen.width - screen.margin - main.width
-    local x = math.max(margin, math.min(reward.x, limit))
-    local roomLeft, roomRight = x - margin, limit - x
-    if reward.right == nil then
-        reward.right = needed <= roomRight or (needed > roomLeft and roomRight >= roomLeft)
-    elseif reward.right and needed > roomRight + 1 and roomLeft > roomRight + 1 then
-        -- Allow one correction for late lines. Never jump back on a partial refresh.
-        reward.right = false
+-- The client can clear points and resize a tooltip on every UpdateTooltip.
+-- Only translate the stored top-left into frame units. Neither the cursor
+-- nor the changing bounds of a sibling can affect this position.
+local function HoldPosition(current, frame, bind)
+    local fixed = current.fixed
+    local pos = fixed and fixed[frame]
+    if not pos or frame:IsForbidden() or not frame:IsShown() then return end
+    if frame ~= GameTooltip and not frame:IsOwned(GameTooltip) then return end
+    local scale = ReadNumber(frame:GetEffectiveScale())
+    local w, h = ReadNumber(frame:GetWidth()), ReadNumber(frame:GetHeight())
+    if not scale or scale <= 0 or not w or not h or w <= 0 or h <= 0 then return end
+    -- Late addon lines can grow past the next column. Fit only this frame
+    -- inside the existing space and keep that scale through partial rebuilds.
+    local limit = math.min(pos.room / w, (pos.y - fixed.margin) / h, pos.limit or scale)
+    if limit > 0 and scale > limit + 0.0001 then
+        local actual = ReadNumber(frame:GetScale())
+        if not actual or actual <= 0 then return end
+        savedScales[frame] = savedScales[frame] or actual
+        pos.limit = limit
+        frame:SetScale(actual * limit / scale)
+        scale = limit
     end
-    -- If neither side fits, shift the row just enough to clear the screen edge.
-    x = reward.right and math.min(x, limit - needed) or math.max(x, margin + needed)
-    PinColumn(reward, GameTooltip, x)
-    return reward.right, reward.right and x + main.width or x, reward.top
+    local x, y = pos.x / scale, pos.y / scale
+    Clamp(frame, -x, (fixed.width - pos.x) / scale - w, (fixed.height - pos.y) / scale, h - y)
+    if bind and (frame ~= GameTooltip or current.x) then
+        ApplyAnchor(frame, {point="TOPLEFT", relative=UIParent, target="BOTTOMLEFT", x=x, y=y})
+    end
 end
 
 local function Layout(current)
-    if not current then return end
-    -- Temporary hides are part of a native reward refresh. The button's
-    -- OnLeave/OnHide or a new tooltip owner ends that hover.
-    if current.reward and not GameTooltip:IsForbidden() and not GameTooltip:IsShown() then return end
+    if not current or current.fixed then return end
     if GameTooltip:IsForbidden() or not GameTooltip:IsShown() or not GameTooltip:IsOwned(current.owner) then
-        Reset()
+        if not current.icon then Reset() end
         return
     end
 
@@ -186,29 +208,20 @@ local function Layout(current)
         width=UIParent:GetWidth() * uiScale, height=UIParent:GetHeight() * uiScale,
         margin=8 * uiScale, gap=(current.x and 14 or 8) * uiScale,
     }
-    local reward = current.reward and MeasureReward(current, main, screen)
-    if current.reward and not reward then return end
-    local boxes, total, count = {}, 0, 0
+    local boxes, total = {}, 0
     for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-        local box
         if not frame:IsForbidden() and frame:IsShown() and frame:IsOwned(GameTooltip) then
-            box = Measure(frame)
+            local box = Measure(frame)
             if not box then return end
-            if reward then
-                box.width = math.max(reward.widths[frame] or 0, box.width)
-                reward.widths[frame] = box.width
-            end
             boxes[#boxes + 1] = box
-        elseif not reward or (not frame:IsForbidden() and not frame:IsOwned(GameTooltip)) then
-            RestoreInsets(frame)
+            total = total + box.width
+        else
             RestoreScale(frame)
         end
-        -- Keep the second slot reserved while the client rebuilds its contents.
-        local width = box and box.width or reward and reward.widths[frame]
-        if width then total, count = total + width, count + 1 end
     end
-    if #boxes == 0 and not current.x then
-        if not reward then Reset() end
+    local count = #boxes
+    if count == 0 and not current.x then
+        if not current.icon then Reset() end
         return
     end
     -- Only reduce comparisons when the entire row exceeds the screen, even after shifting.
@@ -216,22 +229,23 @@ local function Layout(current)
     if available <= 0 then return end
     local factor = total > available and available / total or 1
     local needed = total * factor + count * screen.gap
-    local right, edge, top
-    if current.x then
-        right = PositionPanel(current, boxes, factor, main, needed, screen)
-    elseif reward then
-        right, edge, top = PositionReward(reward, main, needed, screen)
+    local right, x, top, edge
+    if current.icon then
+        right, x, top = PositionIcon(current, main, needed, screen)
+        if right == nil then return end
+        top = RowTop(top, main, boxes, factor, screen)
+        edge = right and x + main.width or x
+        local room = right and count > 0 and main.width or screen.width - screen.margin - x
+        current.fixed = {width=screen.width, height=screen.height, margin=screen.margin,
+            [GameTooltip]={x=x, y=top, room=room}}
+        HoldPosition(current, GameTooltip, true)
     else
         right = ReserveComparisonSide(current, needed, main.scale, screen)
         if right == nil then return end
+        current.anchors = {}
     end
-
     current.right = right
-    if not reward then current.anchors = {} end
     local distance = screen.gap
-    if reward and right and #boxes < count then
-        distance = needed - boxes[1].width * factor
-    end
     for i = 1, #boxes do
         -- Native dual-slot comparisons keep the primary item on the left.
         local box = boxes[right and not current.x and #boxes + 1 - i or i]
@@ -244,27 +258,27 @@ local function Layout(current)
             RestoreScale(frame)
         end
         local scale = box.scale * factor
-        local anchor
-        if reward then
-            -- Pin the text's left edge even for a comparison on the left.
-            local x = right and edge + distance or edge - distance - box.width * factor
-            PinColumn(reward, frame, x)
-            anchor = {point="TOPLEFT", relative=UIParent, target="BOTTOMLEFT", x=x / scale, y=top / scale}
+        if current.fixed then
+            local left = right and edge + distance or edge - distance - box.width * factor
+            local room = right and i == count and screen.width - screen.margin - left or box.width * factor
+            current.fixed[frame] = {x=left, y=top, room=room}
+            HoldPosition(current, frame, true)
         else
-            anchor = {
+            local anchor = {
                 point=right and "TOPLEFT" or "TOPRIGHT", relative=GameTooltip,
                 target=right and "TOPRIGHT" or "TOPLEFT", x=(right and distance or -distance) / scale, y=0,
             }
+            current.anchors[frame] = anchor
+            ApplyAnchor(frame, anchor)
         end
-        if not reward then current.anchors[frame] = anchor end
-        ApplyAnchor(frame, anchor)
         distance = distance + box.width * factor + screen.gap
     end
 end
 
 local function QueueLayout(afterComparison)
     local current = hover
-    if not current or (current.pending and afterComparison ~= true) then return end
+    if not current or current.fixed then return end
+    if current.pending and (current.icon or afterComparison ~= true) then return end
     -- A native comparison runs after OnShow, which may enqueue other addons' anchors.
     -- Supersede the earlier size callback but keep the same hover and its last placement.
     local function settle()
@@ -281,19 +295,29 @@ local function OnComparison()
     local owner = GameTooltip:GetOwner()
     if (issecretvalue and issecretvalue(owner)) or not owner then return end
     if hover and hover.owner ~= owner then Reset() end
-    if not hover then
-        hover = {owner=owner}
-        if IsReward(owner) then
-            hover.reward = {}
-            if not rewardButtons[owner] then
-                owner:HookScript("OnLeave", EndReward)
-                owner:HookScript("OnHide", EndReward)
-                rewardButtons[owner] = true
-            end
-        end
+    if owner.IsForbidden and owner:IsForbidden() then return end
+    if not hover or not hover.x then
+        local reward = IsReward(owner)
+        local button = reward or (owner.IsObjectType and owner:IsObjectType("Button"))
+        local id = button and ItemID()
+        -- Buttons can be reused for another item without an intervening leave.
+        -- An empty tooltip during a rebuild is not a change of item.
+        if hover and id and hover.id and hover.id ~= id then Reset() end
+        hover = hover or {owner=owner, reward=reward}
+        if id then hover.id = id end
+        if not hover.icon and (reward or id) then WatchIcon(hover) end
     end
-    if hover.reward then
-        Layout(hover)
+    if hover.fixed then
+        HoldPosition(hover, GameTooltip, true)
+        for _, frame in ipairs(GameTooltip.shoppingTooltips) do
+            HoldPosition(hover, frame, true)
+        end
+        return
+    elseif hover.icon then
+        -- Allow the native tooltip and item post-calls to finish populating
+        -- the row before taking its single measurement.
+        QueueLayout()
+        return
     elseif hover.anchors then
         -- Blizzard has just cleared and rebound the points. Restore the last settled
         -- position synchronously instead of selecting a side from incomplete data.
@@ -308,14 +332,12 @@ local function OnComparison()
     QueueLayout(true)
 end
 
--- A changing width would let the native anchor slide inside the old limits
--- for one frame. Adjust the limits immediately, without choosing a side again.
-local function OnSizeChanged(frame)
-    local reward = hover and hover.reward
-    local x = reward and reward.columns and reward.columns[frame]
-    if x and not frame:IsForbidden() and not GameTooltip:IsForbidden() and GameTooltip:IsOwned(hover.owner)
-        and (frame == GameTooltip or frame:IsOwned(GameTooltip)) then
-        PinColumn(reward, frame, x)
+local function OnResize(frame)
+    if hover and hover.fixed then
+        if not GameTooltip:IsForbidden() and GameTooltip:IsOwned(hover.owner) then
+            HoldPosition(hover, frame, false)
+        end
+        return
     end
     QueueLayout()
 end
@@ -324,12 +346,12 @@ GameTooltip:HookScript("OnHide", QueueLayout)
 GameTooltip:HookScript("OnShow", function()
     if not hover or GameTooltip:IsForbidden() then return end
     if not GameTooltip:IsOwned(hover.owner) then Reset()
-    elseif hover.reward then Layout(hover) end
+    elseif hover.icon then OnResize(GameTooltip) end
 end)
-GameTooltip:HookScript("OnSizeChanged", OnSizeChanged)
+GameTooltip:HookScript("OnSizeChanged", OnResize)
 for _, frame in ipairs(GameTooltip.shoppingTooltips) do
-    frame:HookScript("OnShow", QueueLayout)
-    frame:HookScript("OnSizeChanged", OnSizeChanged)
+    frame:HookScript("OnShow", OnResize)
+    frame:HookScript("OnSizeChanged", OnResize)
     frame:HookScript("OnHide", QueueLayout)
 end
 
@@ -343,16 +365,27 @@ end)
 
 function style.BeginItemTooltip(owner)
     if GameTooltip:IsForbidden() then return nil end
-    Reset()
+    local item = owner.item or owner.entry
+    local key = item and (item.link or item.id or item.recipeID or item.name)
+    local sameIcon = hover and hover.x and hover.owner == owner and hover.key == key
+    if sameIcon and GameTooltip:IsOwned(owner) then return GameTooltip end
+    if not sameIcon then
+        Reset()
+        local x, y = GetCursorPosition()
+        hover = {owner=owner, key=key, x=x, y=y}
+        WatchIcon(hover)
+    end
     GameTooltip:SetOwner(owner, "ANCHOR_NONE")
-    local x, y = GetCursorPosition()
-    hover = {owner=owner, x=x, y=y}
-    PositionPanelTooltip(x, y, GameTooltip:GetEffectiveScale())
+    if hover.fixed then
+        HoldPosition(hover, GameTooltip, true)
+    else
+        PositionPanelTooltip(hover.x, hover.y, GameTooltip:GetEffectiveScale())
+    end
     return GameTooltip
 end
 
 function style.ShowItemTooltip()
     GameTooltip:Show()
-    Layout(hover)
-    QueueLayout()
+    if hover and hover.fixed then HoldPosition(hover, GameTooltip, true)
+    else QueueLayout() end
 end
