@@ -7,7 +7,7 @@
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.4（整合包） | 196bc3fdbe21fe5aa6595bcda296057ff17be0c9，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-10 | BF-01、BF-02、BF-03、BF-04 | 核对新版官方整包及 113 个收编输入，原文件指纹一致 |
-| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120105.08 | c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d | 2026-12-01 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 拾取及收藏弹窗点击在首个角色银行栏位开通后才调用原生打开背包 |
+| ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
@@ -206,3 +206,12 @@
 - [OpenMap v0.8.18](https://github.com/openmap-world/openmap/releases/tag/v0.8.18) 采用 Forever 包，SHA-256 `bae08d22093c0520b62635580614db363ed22ba8801942453e8b2c1af763d367`。保留 NameCN 的加载、搜索及副本显示。原版和中文副本分别登记重开缩放补丁，逐帧淡入继续适用。Extras.lua 仍自带分帧刷新，保持 v0.8.17 停用边界。
 - [DungeonsForever 2.2.58](https://www.curseforge.com/wow/addons/dungeonsforever/files/10255522) 与 2.2.55 的 9 个文件差异按原包核对，保留本机支持页面和语言配置。[扫描和掉落核对](../../addon_fix/forerver/DungeonsForever/notes.md)。[RareScanner 1.60.1.21](https://www.curseforge.com/wow/addons/rarescanner/files/10243238) 修改了英文文本，沿用图书过滤和刷新入口。!Pig 11.423 银行标签、JTCM 1.0.25 两项修复均匹配现有归档。
 - 大脚 1.60.1.4 官方清单与收编 commit 和整包 MD5 一致。ls_Toasts、Forever 3D Portraits、PetXPBarPlus 的发布标签所指提交和 Better Vendor UI、Raynna、PRR、Lueur 的正式包 SHA-256 均匹配。Clean Icons 仍为包含 Forever 1.60.1 图标的锁定版本，资产指纹一致，保留本机图标效果。
+
+## 2026-12-14 弹窗布局与独立插件更新
+
+- [ls_Toasts 120107.01](https://github.com/ls-/ls_Toasts/releases/tag/120107.01) 的 ZIP SHA-256 为 `04cac1db17514d4d04af3782916d75769779978e2496ac15d11baadffdc32ca2`。布局复制、删除、改名回调移至 defaults.lua，两个默认锚点入口都使用一位小数。内嵌的 LibEditMode 20 仍使用独立命名空间。核对 [本服 1.60.1.71346 的编辑模式](https://github.com/Gethe/wow-ui-source/tree/733304ddcbc8d5253be566457fd2e95f59985d76/Interface/AddOns/Blizzard_EditMode) 中的 EditModeSystemMixin、GetMagneticFrameInfos 和 GetPreviewLineAnchors。
+- 本版没有吸收表中的 LS 适配。保留内嵌媒体路径、宿主配置和迁移、动画与队列优化、拾取合并、金币设置及背包提示。本服继续复用宿主 Ace3 和 SharedMedia。上游包的 Ace 配置控件扩展及 WAV 注册变更不影响现用字体接口。
+- [DBM 经典旧世团本 r844](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10291826) 的 DBM-Raids-Vanilla 与 r842 相比仅更新 TOC 和变更记录。已核对 DBM-Core 依赖及客户端接口，按[发布指纹](../../skills/wow-tools/scripts/dbm-raids-vanilla-release.json)仅更新已安装模块。Clean Icons 的版本和发布包 SHA-256 与锁定记录一致。
+- 大脚 1.60.1.4、3D 头像、Better Vendor UI、PetXPBarPlus、Raynna、PRR 和 Lueur 的正式版本与表中基线一致。保留角色银行首次开通前的背包保护。
+- [JTCM 1.0.26](https://www.curseforge.com/wow/addons/jtcm/files/10271109) 的 ZIP SHA-256 为 `133f8e571e74fad6f3179e0999503b60b0cbf10e73c0a453cec79faf1ac70766`。RuntimeWidgets 新建的 dualAuraMiniBar 与进度条共用显隐父框，保留角色独立开关和布局编辑可见性。RuntimeCore 仍会开启原生冷却管理器，保留首次默认关闭与停用恢复。GatherLite 8.5.4 复用追踪菜单和专业等级修复。
+- [OpenMap v0.8.19](../../addon_fix/forerver/OpenMap/notes.md) 保留中文搜索及缩放，分帧刷新已由上游连续三版提供。[DungeonsForever 2.2.63](../../addon_fix/forerver/DungeonsForever/notes.md) 已核对三种语言的掉落来源和共享缓存。DialogueUI 1.0.7 d 的发布文件与本机一致，官方 TOC 内仍写 1.0.7 c。

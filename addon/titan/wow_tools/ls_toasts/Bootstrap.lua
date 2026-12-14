@@ -1,7 +1,7 @@
 local _, addon = ...
 addon = addon or {}
-addon.sourceVersion = "120105.08"
-addon.sourceCommit = "c1a0ec40e75790815a318e0ab2a1ff3be1b9cd4d"
+addon.sourceVersion = "120107.01"
+addon.sourceCommit = "8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a"
 WoWTools.lsToasts = addon
 
 function addon.GetSettings()

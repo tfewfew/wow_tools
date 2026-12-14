@@ -21,6 +21,19 @@ CopyTable=Copy
 EventRegistry={RegisterCallback=function() end,RegisterFrameEventAndCallback=function() end}
 EditModeManagerFrame=CreateFrame("Frame")
 EditModeManagerFrame.HookScript=function() end
+-- Both clients load Blizzard_EditMode/Shared/EditModeSystemTemplates.lua globally.
+-- LibEditMode copies these methods while loading. This test only checks bindings.
+local function geometryOnly(self, systemFrame)
+    error("Edit mode geometry requires the client")
+end
+EditModeSystemMixin=setmetatable({
+    GetFrameMagneticEligibility=geometryOnly,
+    IsToTheLeftOfFrame=geometryOnly, IsToTheRightOfFrame=geometryOnly,
+    IsAboveFrame=geometryOnly, IsBelowFrame=geometryOnly,
+    IsVerticallyAlignedWithFrame=geometryOnly, IsHorizontallyAlignedWithFrame=geometryOnly,
+}, {__index=function(_, key) error("Unknown EditModeSystemMixin method: "..key) end})
+EditModeMagnetismManager={magneticFrames={}}
+DefaultTooltipMixin={OnLeave=function(self) error("Tooltip interaction requires the client") end}
 EditModeSystemSettingsDialog=CreateFrame("Frame")
 EditModeSystemSettingsDialog.HookScript=function() end
 CreateUnsecuredObjectPool=function(create)
@@ -44,6 +57,9 @@ assert(gui.WidgetRegistry.LSM30_Font,"Toast font widget missing")
 assert(gui.WidgetRegistry.LSM30_Sound,"Toast sound widget missing")
 assert(namespace.LibEditMode.AddFrame and namespace.LibEditMode.SettingType.ColorPicker,
     "Real edit-mode dependency did not initialize")
+assert(type(namespace.LibEditMode.internal.GetFramePrecision)=="function"
+    and type(namespace.LibEditMode.internal.RoundPosition)=="function",
+    "Edit mode position interfaces missing")
 print("PASS: " .. flavor .. " embedded SharedMedia, font/sound/item widgets and LibEditMode interfaces.")
 if flavor == "titan" then
     local directory = root .. "/addon/" .. flavor .. "/wow_tools/forever_faces/Libs/"

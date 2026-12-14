@@ -18,9 +18,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.22/manifest.json",
           "combat-only-display/1.0.23/manifest.json",
-          "combat-only-display/1.0.25/manifest.json"
+          "combat-only-display/1.0.25/manifest.json",
+          "combat-only-display/1.0.26/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -29,7 +29,8 @@
         "id": "restore-cooldown-viewer",
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
-          "restore-cooldown-viewer/1.0.22/manifest.json"
+          "restore-cooldown-viewer/1.0.22/manifest.json",
+          "restore-cooldown-viewer/1.0.26/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -40,9 +41,9 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.55/manifest.json",
           "background-scans/2.2.58/manifest.json",
-          "background-scans/2.2.60/manifest.json"
+          "background-scans/2.2.60/manifest.json",
+          "background-scans/2.2.63/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -52,9 +53,9 @@
         "description": "逐条核对无限服副本与团本掉落，修正已证实的来源、显示样本参考掉率并标注待核实物品。",
         "variants": [
           "dungeon-loot-audit/2.2.50/manifest.json",
-          "dungeon-loot-audit/2.2.55/manifest.json",
           "dungeon-loot-audit/2.2.58/manifest.json",
-          "dungeon-loot-audit/2.2.60/manifest.json"
+          "dungeon-loot-audit/2.2.60/manifest.json",
+          "dungeon-loot-audit/2.2.63/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -71,9 +72,9 @@
           }
         ],
         "variants": [
-          "background-scans/2.0.3-20261206/manifest.json",
           "background-scans/2.0.3-20261207/manifest.json",
-          "background-scans/2.0.3-20261213/manifest.json"
+          "background-scans/2.0.3-20261213/manifest.json",
+          "background-scans/2.0.3-20261214/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -135,9 +136,7 @@
       {
         "id": "questie-map-refresh",
         "description": "移植 OpenMap PR #529，在地图刷新超过 8 毫秒后分帧放置 OpenMap 补绘的视野外邻区图标，每帧最多处理约 3 毫秒，当前视野内图标即时显示。",
-        "variants": [
-          "questie-map-refresh/0.8.15/manifest.json"
-        ],
+        "variants": [],
         "skipFromVersion": "v0.8.17",
         "fixedEvidence": [
           {
@@ -161,6 +160,17 @@
               }
             ],
             "checkedAt": "2026-12-13T00:34:17+00:00"
+          },
+          {
+            "version": "v0.8.19",
+            "reason": "Forever 正式包 Map/Extras.lua 与 v0.8.18 字节一致。RefreshAllData 和 HandlePin 在超过 PLACE_MS = 8 时仅将 OnView 之外的邻区图标入队，地图显示后按 LATE_MS = 3 逐帧补绘。v0.8.17 到 v0.8.19 连续三版已内置此修复。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "04df5ecbb5e234a69ee6e170cb63a801a0e6adf26571c6ff421598e6f82982cb"
+              }
+            ],
+            "checkedAt": "2026-12-14T13:48:30+00:00"
           }
         ]
       },
@@ -174,7 +184,9 @@
           "remember-reopen-zoom/0.8.17/manifest.json",
           "remember-reopen-zoom/0.8.17-cn/manifest.json",
           "remember-reopen-zoom/0.8.18/manifest.json",
-          "remember-reopen-zoom/0.8.18-cn/manifest.json"
+          "remember-reopen-zoom/0.8.18-cn/manifest.json",
+          "remember-reopen-zoom/0.8.19/manifest.json",
+          "remember-reopen-zoom/0.8.19-cn/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
