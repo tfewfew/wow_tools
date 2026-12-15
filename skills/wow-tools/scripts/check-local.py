@@ -12,6 +12,7 @@ def main():
     parser.add_argument('--lua-module-root', type=Path)
     parser.add_argument('--addon-fix-addons-root', '--dungeons-forever-addons-root', dest='addon_fix_addons_root', type=Path)
     parser.add_argument('--addon-fix-flavor', choices=['titan', 'forerver'], default='forerver')
+    parser.add_argument('--installed-client', action='append', nargs=2, default=[], metavar=('FLAVOR', 'ADDONS'))
     args = parser.parse_args()
     repo = Path(__file__).resolve().parents[3]
     if args.lua_module_root:
@@ -42,25 +43,33 @@ def main():
     end''')
     sys.path.insert(0, str(repo / 'addon_fix/scripts'))
     import registry as addon_fix_registry
-    for flavor in ('titan', 'forerver'):
-        addon_fix_registry.load_mapping(flavor)
-    print('PASS: addon_fix server mappings, plugin ownership and patch hashes.')
+    import upstream
+    upstream.validate_sources()
     if args.addon_fix_addons_root:
-        count = addon_fix_registry.validate_installed(args.addon_fix_flavor, args.addon_fix_addons_root.resolve(), compiler)
-        print(f'PASS: addon_fix installed Lua syntax, TOC dependencies and {args.addon_fix_flavor} interfaces ({count} files).')
-        questie = args.addon_fix_addons_root.resolve() / 'Questie'
+        args.installed_client.append((args.addon_fix_flavor, args.addon_fix_addons_root))
+    # validate_installed loads the registry for its own client.
+    for flavor in addon_fix_registry.INTERFACES.keys() - {client for client, _ in args.installed_client}:
+        addon_fix_registry.load_mapping(flavor)
+    for flavor, directory in args.installed_client:
+        root = Path(directory).resolve()
+        if flavor not in addon_fix_registry.INTERFACES or not root.is_dir():
+            parser.error(f'Invalid installed client: {flavor} {root}')
+        count = addon_fix_registry.validate_installed(flavor, root, compiler)
+        print(f'PASS: addon_fix installed Lua syntax, TOC dependencies and {flavor} interfaces ({count} files).')
+        questie = root / 'Questie'
         if (questie / 'Modules/QuestieProfessions.lua').is_file():
             runtime = LuaRuntime()
             runtime.globals().TEST_QUESTIE_ROOT = questie.as_posix()
-            runtime.globals().TEST_FLAVOR = args.addon_fix_flavor
+            runtime.globals().TEST_FLAVOR = flavor
             fixture = repo / 'addon/tests/QuestieProfessions.Interfaces.lua'
             runtime.execute(fixture.read_text(encoding='utf-8-sig'), name='@' + str(fixture))
-        questie_trace = args.addon_fix_addons_root.resolve() / 'QuestieTrace'
-        if args.addon_fix_flavor == 'forerver' and (questie_trace / 'Modules/Trackers/SkillLines.lua').is_file():
+        questie_trace = root / 'QuestieTrace'
+        if flavor == 'forerver' and (questie_trace / 'Modules/Trackers/SkillLines.lua').is_file():
             runtime = LuaRuntime()
             runtime.globals().TEST_QUESTIETRACE_ROOT = questie_trace.as_posix()
             fixture = repo / 'addon/tests/QuestieTraceSkills.Interfaces.lua'
             runtime.execute(fixture.read_text(encoding='utf-8-sig'), name='@' + str(fixture))
+    print('PASS: addon_fix source bindings, server mappings, plugin ownership and patch hashes.')
     lua_count = xml_count = inline_count = 0
     for flavor, interface in [('titan', '38002'), ('forerver', '16001')]:
         addon = repo / 'addon' / flavor / 'wow_tools'

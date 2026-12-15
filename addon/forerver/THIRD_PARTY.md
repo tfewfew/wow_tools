@@ -220,3 +220,10 @@
 
 - [官方发布包](https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.5) 声明接口 16001，两个分段、合并包和 files.json 均通过 manifest 大小与 MD5 核对。合并包 SHA-256 为 `cc877aa23cd455db1885a5b2a882cd39900f9d88576f630f26c26aa250b4891d`。
 - 逐个核对 113 个收编输入。聊天、频道和战报入口未变，保留 BF-01 至 BF-03。两个 Ace3 文件仅移除了调用前的接口存在性检查，BF-04 继续在 AceDB 和 AceGUI 的 Heading 中分别检查 GetCurrentRegionName 和 issecretvalue。原始文件指纹已更新，宿主配置与加载入口沿用现有适配。
+
+## 2026-12-15 插件更新与补丁复查
+
+- [DBM-Core 12.1.30](https://github.com/DeadlyBossMods/DeadlyBossMods/releases/tag/12.1.30) 更新复合单位标识过滤和设置界面。按[发布包与文件指纹](../../skills/wow-tools/scripts/dbm-core-release.json)核对 12.1.29 到 12.1.30 的 23 个差异文件，保留本机其他文件。DBM-Dungeons r275、经典团本 r844、Questie 12.20.0、QuestEcho 5.3.1、ls_Toasts、3D 头像、Better Vendor UI、PetXPBarPlus 和 Clean Icons 已核对正式版本及适用客户端。
+- [JTCM 1.0.27](https://www.curseforge.com/wow/addons/jtcm/files/10313074) 的 ZIP SHA-256 为 `ef30b07676197aa9d78413f3200f55e79b3c983664c08340733ac0332549e5ee`。RuntimeLayout、RuntimeWidgets 仍直接以 UIParent 创建显示框，RuntimeCore 仍可能打开原生冷却管理器。保留角色级仅战斗显示、编辑可见、首次默认关闭和停用时恢复原状态。
+- [Accountant Classic v2.32.00](https://www.curseforge.com/wow/addons/accountant-classic/files/10321461) 的 ZIP SHA-256 为 `bfdfef7136b3a84f95e49004bda1e9865cfa6add0f742a25218da6fc9ff5a488`。OnEnable 仍挂接 CursorHasItem，继续移除该钩子和回调，保留 RepairAllItems、修理模式判断及新增 Analysis 文件的加载顺序。
+- QuestieDB 1.1.15 Forever 与官方包逐个文件一致。大脚 1.60.1.5 官方清单、PRR、Raynna、Lueur、GatherLite 8.5.4、RareScanner 1.60.1.22、OpenMap v0.8.19 和作者发布的 DungeonsForever 2.2.65 均已复核。

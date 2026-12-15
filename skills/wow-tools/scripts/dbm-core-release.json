@@ -1,0 +1,185 @@
+{
+  "version": "12.1.30",
+  "downloadUrl": "https://github.com/DeadlyBossMods/DeadlyBossMods/releases/download/12.1.30/DBM-Core-12.1.30.zip",
+  "packageSha256": "7cf9b0a0b6cde5804b8fe8b3e9a4db0e450042d591ce44b6c0f7d206093e50e3",
+  "flavors": [
+    "titan",
+    "forerver"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "DBM-Core": [
+      {
+        "path": "CHANGELOG.md",
+        "originalSha256": [
+          "892be9d9b9716b5212de4a737afa7fdd31e55e190d9884acd05eb5b56d78e814"
+        ],
+        "installedSha256": "1b073554fb74a57d33355bced49e2b45aac0c05f0ba22a105887b61a03ee48a7"
+      },
+      {
+        "path": "DBM-Core.lua",
+        "originalSha256": [
+          "bc728694177484837009660106882456799d59af2ffdddc12dbe635c11f5ee6e"
+        ],
+        "installedSha256": "b260528610dd2a4ef20d222609d3e6771ab24661d0fded1b740f7dfee824132a"
+      },
+      {
+        "path": "DBM-Core.toc",
+        "originalSha256": [
+          "f594302db588aaefe6060a1d5457e554a3ff0b884d366a10655536470294b1e3"
+        ],
+        "installedSha256": "b1b03b5c4c32754ad111d1b7b639f6ad5df58500b08d112208993fd03bcf42e1"
+      },
+      {
+        "path": "localization.kr.lua",
+        "originalSha256": [
+          "fefe51ac2d2189d319e9665802435ceb2fc7f5c1ffbd3710cc32321d45eaa937"
+        ],
+        "installedSha256": "314cc5409d11713567e18e0c00780117d4030484133d741456659a170fb7d1ae"
+      },
+      {
+        "path": "modules/DevTools.lua",
+        "originalSha256": [
+          "35bbf0453c0ef741993c06122d53282e766a9c875e018eec687fbe12fc037fc1"
+        ],
+        "installedSha256": "9d8824f672f023b95c2210c424ad456a3fc49027ce21f60e75d1ab83f603c7de"
+      },
+      {
+        "path": "modules/GenericTrash.lua",
+        "originalSha256": [
+          "c9092b2030609151fdb87a5b027c2ac605a6c62a3f8c70e5885c53b28f9d11d2"
+        ],
+        "installedSha256": "9637787f7d4d3955901895a3f3e85b776c94d89eebe6277e2c0d069e15be5b2d"
+      },
+      {
+        "path": "modules/objects/CoreOptions.lua",
+        "originalSha256": [
+          "430e0ef50b8eb402f0983627ffe11f79211e9888608488422816eeed87ba3846"
+        ],
+        "installedSha256": "44faf5aaa8363a803171bc027a2c55be4860a7a1ea6a9ccaa319bf1917c24b68"
+      }
+    ],
+    "DBM-GUI": [
+      {
+        "path": "DBM-GUI.lua",
+        "originalSha256": [
+          "72e72031110c86a051776825b2505881a267fbfa799828d62181f593ff838dd8"
+        ],
+        "installedSha256": "e4b6c7616fd47fec0db4bf43eec41a1fa05690950e5b56bfa57102fc7e3769c1"
+      },
+      {
+        "path": "DBM-GUI.toc",
+        "originalSha256": [
+          "2fe9c0deafa1129b605369219eb36f6ed2c77046d2439954f63093d9122eb02b"
+        ],
+        "installedSha256": "4d60997a474e5c7225ffa85b243f28c6814e512d88e262a23e12df94e86842e3"
+      },
+      {
+        "path": "localization.br.lua",
+        "originalSha256": [
+          "b10a5a47d22615d5f674018c5516745a5fdab186d7b3fdd6a1b0c22d279b7f98"
+        ],
+        "installedSha256": "a2674be4a793c00999eff9f842cd6f60d49187c6214d3d1dc2e175b13a2aa849"
+      },
+      {
+        "path": "localization.cn.lua",
+        "originalSha256": [
+          "2ba1470f933048a62a73b916fe23d065c8cbce8815ecd214e2097133cbbef7e3"
+        ],
+        "installedSha256": "d4a0445d883f976ead0810a64cdcc7d889bd9637905f42fc4342928da2348b45"
+      },
+      {
+        "path": "localization.de.lua",
+        "originalSha256": [
+          "ba2201a4f5e3ba7ef852bd1570c44805b2d4a79393629e52b5151a9f8dcf76ef"
+        ],
+        "installedSha256": "ca57b0c47d8e1164d0bf1da584bd133b1f30c1238e96086b08f74ef35e504416"
+      },
+      {
+        "path": "localization.en.lua",
+        "originalSha256": [
+          "47e7e49b7f0680122093d63e44515696577c0e8e0fd0e894aa6353602f931a02"
+        ],
+        "installedSha256": "6ce491928c2fc7492a652f82dc4d94b168ea114a7aac1f821abbfbc56a4dc647"
+      },
+      {
+        "path": "localization.es.lua",
+        "originalSha256": [
+          "0e15db4a0cb3cc33de1d73bf565280e80ade6789d7efab3610f5bc0d2a3b38b8"
+        ],
+        "installedSha256": "7846bdd907895ceae1bb49ec9c8566cf63a6faaeda086b82be3d1105797569fe"
+      },
+      {
+        "path": "localization.fr.lua",
+        "originalSha256": [
+          "2ec636d2324042fc31f494767dc13e1ef453b427d9d0a6367aebf2649fa7c612"
+        ],
+        "installedSha256": "14d918eb4a1e7dec45d63e511ff049e0f4d3d080e07a72134ae0f7261df2781f"
+      },
+      {
+        "path": "localization.it.lua",
+        "originalSha256": [
+          "4fb6e9870a4a484f73e3a7fbca67f979df42c2783446821807cf9b2beef68595"
+        ],
+        "installedSha256": "c538cc115412a574aac800aec08a3fad6e04711fadb80ab5f49ed422330d4a3e"
+      },
+      {
+        "path": "localization.kr.lua",
+        "originalSha256": [
+          "f54e1451b4d6897035d06eeb1ac1e8d16663281693ce5ca6f55d14824d224f1f"
+        ],
+        "installedSha256": "c1ab655ceee401ed4ca5471a0f35c968826c640d7231edae907173f238f1cee3"
+      },
+      {
+        "path": "localization.ru.lua",
+        "originalSha256": [
+          "72cf24cb9115f044cd68cb9674d576638a91e2ba7547ad74f89a76f591ec7b1e"
+        ],
+        "installedSha256": "f78a4a981e167863897121f8075692b5fb3da978c0edf82ceae025c135485fc0"
+      },
+      {
+        "path": "localization.tw.lua",
+        "originalSha256": [
+          "f8923074fa6dc84bd0ce2cc6c52cffb12afb2a04bac5eb10281bd9bb8499cc81"
+        ],
+        "installedSha256": "f45bac1f298a31a9b73981942d3f338b7c354a8d00c64174ff345b94243507d0"
+      }
+    ],
+    "DBM-Lairs-Midnight": [
+      {
+        "path": "DBM-Lairs-Midnight.toc",
+        "originalSha256": [
+          "08b42fd4b39bc4d27178f04297c94721aeb5b5c7d6c6c5b7902621ecfa2eff6e"
+        ],
+        "installedSha256": "29f97f5fa544b98382dcae1c5400280b34286570c11e68d90d8f392459ad5fe3"
+      }
+    ],
+    "DBM-Midnight": [
+      {
+        "path": "DBM-Midnight.toc",
+        "originalSha256": [
+          "734d6308c19c27e0e64d8cd29bd366d3dacee6acf93f3c8d2e5d462a782ad77f"
+        ],
+        "installedSha256": "f0d60a2e0ddcd363a871f015e7804f1d9e603b298ec0acab216b0940aacf75ff"
+      }
+    ],
+    "DBM-Raids-Midnight": [
+      {
+        "path": "DBM-Raids-Midnight.toc",
+        "originalSha256": [
+          "52ebf8a378d67254244a5a659065942ae54f5fc4db1abd212091528559b44c66"
+        ],
+        "installedSha256": "dcb68f6ce3e0d857f5640b67e288a3cdcf93f31bcf8995dfe09ac17bbfaec257"
+      }
+    ],
+    "DBM-StatusBarTimers": [
+      {
+        "path": "DBM-StatusBarTimers.toc",
+        "originalSha256": [
+          "5d04ef164fa67713293cf8c9eadc5435ca1cd3488bf3c94b2bb5bf19231b614f"
+        ],
+        "installedSha256": "f2ceb4844079ee44bb4ed8b7d4fcaae5fb6473bbf6342e9e8b282da3e4627e07"
+      }
+    ]
+  }
+}

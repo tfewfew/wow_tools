@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "3.80.2.278（整合包）",
+  "version": "3.80.2.279（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/classic_titan",
-  "upstreamCommit": "979e1952e6f6983661b092c0c76ff03ea15bcec8",
-  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278",
-  "packageSHA256": "a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897",
-  "packageMD5": "697c63aa920fdf25dba30b67561a999f",
+  "upstreamCommit": "4fa6dd690a581e9dceee2e368afa9f217eac989d",
+  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.279",
+  "packageSHA256": "627af47c6c8826943d817031849e355f903a3ad92a13b8dd1d79e445cdfaf568",
+  "packageMD5": "47bc127cf9f963859d8af1fc8f9f65cc",
   "sourceFiles": {
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/ChannelFilter/ChannelFilter.lua",
@@ -471,5 +471,5 @@
     "Restricted chat-value guards and on-demand report edit-box resolution",
     "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline"
   ],
-  "checkedAt": "2026-12-11"
+  "checkedAt": "2026-12-15"
 }

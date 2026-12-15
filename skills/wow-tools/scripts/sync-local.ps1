@@ -64,6 +64,12 @@ foreach ($entry in $migrations) {
 }
 
 function Copy-Verified([string]$Source, [string]$Destination, [string]$BackupName) {
+    # An addon-only refresh still verifies every file. Back up only files it will replace.
+    if ($AddonFilesOnly -and [IO.File]::Exists($Destination) -and
+        (Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash -eq
+        (Get-FileHash -LiteralPath $Destination -Algorithm SHA256).Hash) {
+        return
+    }
     New-Item -ItemType Directory -Path (Split-Path $Destination -Parent) -Force | Out-Null
     if (Test-Path -LiteralPath $Destination) {
         New-Item -ItemType Directory -Path (Split-Path (Join-Path $backup $BackupName) -Parent) -Force | Out-Null

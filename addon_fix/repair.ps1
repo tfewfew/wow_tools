@@ -6,6 +6,7 @@ param(
     [string]$Python,
     [string]$ReportPath,
     [switch]$CheckOnly,
+    [switch]$LocalOnly,
     [ValidateNotNullOrEmpty()][string]$Plugin
 )
 $ErrorActionPreference = 'Stop'
@@ -164,6 +165,36 @@ try {
         }
     }
     if (-not $matchedPlugin) { throw "No mapped repairs for $Plugin in the selected clients." }
+    # Only send the inventory to the local helper. Its endpoints are fixed public projects.
+    $inventories = @($reports | Where-Object { $_.installed } | Select-Object client, installed)
+    if (-not $LocalOnly -and $inventories.Count) {
+        $previousEncoding = $OutputEncoding
+        try {
+            $OutputEncoding = [Text.UTF8Encoding]::new($false)
+            $json = ConvertTo-Json -InputObject $inventories -Depth 6 -Compress
+            $result = $json | & $Python -B (Join-Path $PSScriptRoot 'scripts\upstream.py')
+            if ($LASTEXITCODE -ne 0) { throw 'Third-party release check failed.' }
+            $upstream = $result | ConvertFrom-Json
+        } finally {
+            $OutputEncoding = $previousEncoding
+        }
+        foreach ($report in $reports) {
+            if (-not $report.installed) { continue }
+            $overview = $upstream.($report.client)
+            $report | Add-Member -NotePropertyName upstream -NotePropertyValue $overview
+            foreach ($item in $overview.entries.PSObject.Properties) {
+                $entry = $item.Value
+                if ($entry.status -eq 'compare') {
+                    Write-Output "$($report.client)/$($item.Name): compare $($entry.installed) with $($entry.version) $($entry.url)"
+                } elseif ($entry.status -eq 'unverified') {
+                    Write-Warning "$($report.client)/$($item.Name): $($entry.error)"
+                }
+            }
+            $groups = $overview.entries.PSObject.Properties.Value | Group-Object status
+            $counts = ($groups | ForEach-Object { "$($_.Name)=$($_.Count)" }) -join ', '
+            Write-Output "$($report.client) third-party releases: $counts"
+        }
+    }
     if ($ReportPath) {
         [IO.File]::WriteAllText([IO.Path]::GetFullPath($ReportPath), (ConvertTo-Json -InputObject $reports -Depth 20), [Text.UTF8Encoding]::new($false))
     }

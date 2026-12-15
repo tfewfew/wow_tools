@@ -133,6 +133,9 @@ def older_baselines(plugin_root, variants, selected):
 
 def inspect(flavor, addons_root):
     mapping = load_mapping(flavor)
+    # A single installed file often appears in several historical manifests.
+    # Never reuse file observations across inspections or deployment writes.
+    installed_hashes = {}
     inventory = {}
     if addons_root.is_dir():
         for addon in sorted(addons_root.iterdir()):
@@ -178,8 +181,11 @@ def inspect(flavor, addons_root):
                 pending = []
                 unknown = []
                 for entry in manifest['files']:
-                    path = contained(addons_root, entry['path'])
-                    actual = sha256(path) if path.is_file() else None
+                    relative_file = entry['path']
+                    if relative_file not in installed_hashes:
+                        path = contained(addons_root, relative_file)
+                        installed_hashes[relative_file] = sha256(path) if path.is_file() else None
+                    actual = installed_hashes[relative_file]
                     if actual == entry['originalSha256']:
                         pending.append(entry)
                     elif actual != entry['patchedSha256']:

@@ -1,0 +1,48 @@
+{
+  "version": "1.1.15",
+  "downloadUrl": "https://github.com/Questie/QuestieDB/releases/download/v1.1.15/QuestieDB-1.1.15-Wrath.zip",
+  "packageSha256": "02f98abe3f9eb7fa211e4e600a74fe12ce8da58af1b6e3f9913bfde82f81d6dc",
+  "flavors": [
+    "titan"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "QuestieDB": [
+      {
+        "path": "CHANGELOG.md",
+        "originalSha256": [
+          "6636f66d7a6be2a693c71a1fa937e0f617cc979b9e8f39e08ee3c236400576ca"
+        ],
+        "installedSha256": "9c3a4e66b7bbd10c54ef3b60a2c8d46336d06d376194e2c277e2a7733ad31b12"
+      },
+      {
+        "path": "QuestieDB_Wrath.toc",
+        "originalSha256": [
+          "25c5d86cadb15f9fe39ccb3fb0dde3b99ecf59665f0e2a0cd8fc691f26586d11"
+        ],
+        "installedSha256": "efbf73d827f998ca6c69b59e2e38cf38587ce042ddb7e7fca890edd2c1909e0e"
+      },
+      {
+        "path": "src/corrections/Era/classicQuestFixes.lua",
+        "originalSha256": [
+          "6d76e1d899b194841b7a4401eb2f105bcd6f3bce83a2373fd5223b0e9d02ed44"
+        ],
+        "installedSha256": "38151986ceea52fbf001642022f91db60a171e8dac570f9944bef55200177583"
+      },
+      {
+        "path": "src/corrections/enum/factions.lua",
+        "originalSha256": [
+          "256f44abf848233f994fcd6e2f36f89f08e15c117ba69e18cbe7883f2271acfc"
+        ],
+        "installedSha256": "8f0369ce22de708758db500454aeb2aa3b12c50faeec35fd959db6b5ee16dc66"
+      },
+      {
+        "path": "support/Zones/subZoneToParentZone.lua",
+        "originalSha256": [
+          "aeb2014cd176fbfdeeaafb3200012e96dd493468698b1d4cb899ba02e44717d7"
+        ],
+        "installedSha256": "5f4526bbde0b5c3d73bfc99f4864fecab3b8ba8d02f95c956e84deb0b18e0fc2"
+      }
+    ]
+  }
+}

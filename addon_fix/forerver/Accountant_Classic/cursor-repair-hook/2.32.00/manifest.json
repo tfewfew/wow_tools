@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Accountant_Classic",
+  "id": "cursor-repair-hook",
+  "version": "v2.32.00",
+  "patch": "fix.patch",
+  "patchSha256": "df920b43e7109151aa5ce4fb6b4127a7a65aa8a2e6fa05eca83427e66d5c7830",
+  "files": [
+    {
+      "path": "Accountant_Classic/Core/Core.lua",
+      "originalSha256": "c198c42aaa47f3dc054505947ff4b09985cef06dfc235002e004dc62ed744673",
+      "patchedSha256": "d3a6d8841fef12d731a2efb19fb1a4e16629465819919fc10a9ca254c4543a66"
+    }
+  ],
+  "loadOrder": [
+    "Core/Constants.lua",
+    "Core/Core.lua",
+    "Core/MoneyFrame.lua",
+    "Core/Config.lua",
+    "Core/Analysis.lua"
+  ]
+}

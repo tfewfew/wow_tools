@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.278（整合包） | 979e1952e6f6983661b092c0c76ff03ea15bcec8，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-11 | BF-01、BF-02、BF-03、BF-04 | 114 个收编输入与 3.80.2.277 逐个比对一致，保留四项宿主适配 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.279（整合包） | 4fa6dd690a581e9dceee2e368afa9f217eac989d，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-15 | BF-01、BF-02、BF-03、BF-04 | 114 个收编输入与上版完全一致，保留宿主设置、频道、聊天保护和 Ace3 接口适配 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -144,3 +144,10 @@
 
 - [TitanBistooltip 4.20](https://www.curseforge.com/wow/addons/titanbistooltip/files/10214014) 正式包 SHA-256 为 `d5f54158240e4abe754b3ecedea49175f8a351df112d5a04d2ea22e8732ab2f1`。核心原为 [3.66](https://www.curseforge.com/wow/addons/titanbistooltip/files/9003116)，已装扩展的程序和数据逐文件匹配 3.66、3.99 或 4.20 的上游输入。仅更新已安装的九个目录，保留原保存变量，未新增可选 DropQuery 模块。
 - 4.20 的 `hexin/Core.lua` 在开启智能定位后，由两个比较框的 OnShow 各自延迟按屏宽比例选边，未计算实际占宽。`ItemTooltips.lua` 在原生比较入口之后再核对主框和两个比较框的缩放与间距，不改写独立插件设置。
+
+## 2026-12-15 插件更新与补丁复查
+
+- [DBM-Core 12.1.30](https://github.com/DeadlyBossMods/DeadlyBossMods/releases/tag/12.1.30) 更新复合单位标识过滤和设置界面。按[发布包与文件指纹](../../skills/wow-tools/scripts/dbm-core-release.json)核对 12.1.29 到 12.1.30 的 23 个差异文件，保留本机其他文件。DBM-Dungeons r275、经典团本 r844、Questie 12.20.0、QuestEcho 5.3.1、ls_Toasts、3D 头像、Better Vendor UI、PetXPBarPlus 和 Clean Icons 已核对正式版本及适用客户端。
+- [大脚 3.80.2.279](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.279) 两段压缩包和合并包通过大小及 MD5 核对，SHA-256 为 `627af47c6c8826943d817031849e355f903a3ad92a13b8dd1d79e445cdfaf568`。与 .278 的 114 个收编输入逐一比对，BF-01 至 BF-04 均未被上游吸收。保留宿主配置、受限值检查、频道入口、战报编辑框和现有 Ace3。沿用 SpellActivationOverlay 事件诊断及 DBM 计时条材质修正。
+- [大脚独立组件](../../skills/wow-tools/scripts/bigfoot-titan-release.json) 采用本服 DBM-FlightTimers r4、MailMod 菜单、共享地图按钮、BGLite 数据引用及模板和匹配原版的 TOC 更新。WhisperPop 5.55 继续使用 WhisperPopDB，语言与 Broker 文件由 38002 的 TOC 通过 BigFoot5 子目录加载，避免覆盖原有 Wrath 定制文件。保留独立 BGLite 依赖、AtlasLoot 快捷按钮联动、MeetingHorn 4.2.9、独立客户端加载声明和 Questie 设置。
+- [QuestieDB 1.1.15 Wrath](https://github.com/Questie/QuestieDB/releases/tag/v1.1.15) 的 38002 接口与契约 6 均已核对，按[发布指纹](../../skills/wow-tools/scripts/questiedb-wrath-release.json)更新 5 个文件。

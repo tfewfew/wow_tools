@@ -1,0 +1,23 @@
+diff --git a/WhisperPop/WhisperPop.toc b/WhisperPop/WhisperPop.toc
+--- a/WhisperPop/WhisperPop.toc
++++ b/WhisperPop/WhisperPop.toc
+@@ -19,9 +19,9 @@
+ ## OptionalDeps: LibDataBroker-1.1
+ ## SavedVariables: WhisperPopDB
+ 
+-Locales\enUS.lua
+-Locales\zhCN.lua
+-Locales\zhTW.lua
++BigFoot5\Locales\enUS.lua
++BigFoot5\Locales\zhCN.lua
++BigFoot5\Locales\zhTW.lua
+ 
+ Core\AddonShell.lua
+ UI\List.lua
+@@ -34,5 +34,5 @@
+ UI\Appearance.lua
+ UI\NotifyButton.lua
+ 
+-Broker\Embeds.xml
++BigFoot5\Broker\Embeds.xml
+ BigFoot.lua

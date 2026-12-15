@@ -1,8 +1,8 @@
 {
-  "version": "3.80.2.278",
-  "upstreamCommit": "979e1952e6f6983661b092c0c76ff03ea15bcec8",
-  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.278",
-  "packageSha256": "a178e6d07fbe29745b16698aebfac70394f6ee26b12ecada995545cfffea4897",
+  "version": "3.80.2.279",
+  "upstreamCommit": "4fa6dd690a581e9dceee2e368afa9f217eac989d",
+  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.279",
+  "packageSha256": "627af47c6c8826943d817031849e355f903a3ad92a13b8dd1d79e445cdfaf568",
   "modules": {
     "!!!Libs": [
       {
@@ -20,6 +20,20 @@
           "d221447589df0efbf9a70f4124adfed6d59072f2be27f69e46ef5967fe942f14"
         ],
         "installedSha256": "72ee55a8d78fc4710269e7ebad07845133a8a34f8d379b49ef96b2f4070031ec"
+      },
+      {
+        "path": "Krowi_WorldMapButtons/Krowi_WorldMapButtons-1.4.lua",
+        "originalSha256": [
+          "934d748807b78316fe90d1b751dae47ae215d54c1ab22e57f76a826934fea2f0"
+        ],
+        "installedSha256": "1b9cf4a471f657bada86709e0cf95a311768b6ec15d45eea0c4d4887c13c8f06"
+      },
+      {
+        "path": "Krowi_WorldMapButtons/LICENSE",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "9665ffe066f629eb3a94d0fadf897df704dbd042e43e26675433566d7da63e12"
       }
     ],
     "BigFoot": [
@@ -28,9 +42,10 @@
         "originalSha256": [
           "f10bd4f0aa4ec398459731a7766adf8c5aa7a31cf2958fb483da3d83a5b60738",
           "7663bec78199c1ec2c8928354dda691b4618383780af923f2c1285f82330d703",
-          "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99"
+          "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99",
+          "1dc549fd82a2aeb4052b9605d84c62bdf031ac2acf721f1f2c5172024cea740c"
         ],
-        "installedSha256": "1dc549fd82a2aeb4052b9605d84c62bdf031ac2acf721f1f2c5172024cea740c"
+        "installedSha256": "117183f631d7249ff88ce1f1dc6e5839aca0adecff1049caa23041f840e2d8ff"
       }
     ],
     "HunterAssist": [
@@ -375,9 +390,10 @@
         "originalSha256": [
           "0db4ceb4a228568b12fd2b35adfa9355b03b87b06fc447392154c0b3e24437af",
           "5ad87ca89be194d5bcd9525da09bcd580e66bd027d2817d2912299a5c83413d9",
-          "be709907141e402398c20e021d40255ee81c39c2b4cd8d385134efece209738f"
+          "be709907141e402398c20e021d40255ee81c39c2b4cd8d385134efece209738f",
+          "dfc2ccc59de10f6fa5d024055910d04767d3e06d739e59c1103ef7755027a4fd"
         ],
-        "installedSha256": "dfc2ccc59de10f6fa5d024055910d04767d3e06d739e59c1103ef7755027a4fd"
+        "installedSha256": "a62a80ad32bcde924b369e06a932fa2d6c84fd8f32456eaa48f562b4944fa89a"
       },
       {
         "path": "SpellActivationOverlay.xml",
@@ -523,22 +539,383 @@
       {
         "path": "modules/options/timers/Appearance.lua",
         "originalSha256": [
-          "3d8079986fd57e5e31721e389ccd6d2f4f106d21ebc8a96cf8f2913dce567941"
+          "3d8079986fd57e5e31721e389ccd6d2f4f106d21ebc8a96cf8f2913dce567941",
+          "cb145390a7604a7793b9f23e7f18bf214097490dc4bb02325eefb15c5bee477b"
         ],
-        "installedSha256": "cb145390a7604a7793b9f23e7f18bf214097490dc4bb02325eefb15c5bee477b"
+        "installedSha256": "1e7755bd4b4906a23012dcfef924782828b6a4e3d0debb3de3c381a45cb9090b"
+      }
+    ],
+    "BGLite": [
+      {
+        "path": "Core/DB/DB.xml",
+        "originalSha256": [
+          "575a3ec9c22d090add20ef25014b98361c9e026e6699af57f63aec0ad1ba1b1b"
+        ],
+        "installedSha256": "4185abddb1e0bc90099f0d36fbd6bdc12902c2b813c2094002d0e7ee21ce1957"
+      },
+      {
+        "path": "Templates.xml",
+        "originalSha256": [
+          "1720e2665acbf2b27dd60d8e9aae32c424fc94f0e0b278aa1ccd62dea793ec5f"
+        ],
+        "installedSha256": "a333ae5c466ddb6e375e7a139b7b8b3157b2f93593f1aca89069e2183505a851"
+      }
+    ],
+    "DBM-FlightTimers": [
+      {
+        "path": "CHANGELOG.md",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "f9c90d053fbb860f07e702f4fd95dacc05281672dc9535bb8f234cc83e6a7519"
+      },
+      {
+        "path": "Data/Classic-WotLK.lua",
+        "originalSha256": [
+          "a7ff03d7e40bb0ce3b7d9556d00e1b5e40179e67dfb992de147d64149f27dbba"
+        ],
+        "installedSha256": "a6ef28ecd8189d2c71fb2b5e0c5bf58f62146d551975f64854b6da54f951580b"
+      },
+      {
+        "path": "FlightCalculator.lua",
+        "originalSha256": [
+          "5cc66772c81319f4cae411a12f4fec3c01afcbe49242ff9ac3eab07a6d6d629a"
+        ],
+        "installedSha256": "3fee9c623fd94d6f9254d11db3c8b706ec61386ff77491c535941bf053d8748b"
+      },
+      {
+        "path": "FlightTimers.lua",
+        "originalSha256": [
+          "6f48248c8e8d52e340a9b73665f07c07153161dbc425eaab62957b2b24739550"
+        ],
+        "installedSha256": "c086087b708b6c850c6e01021551614d3f598001c006809722d4d411a0461d4c"
+      },
+      {
+        "path": "README.md",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "693369cb7b83141987b873b5c38407d3774fd036580e8eb7a9b10108ed72051e"
+      },
+      {
+        "path": "localization.en.lua",
+        "originalSha256": [
+          "1ae042a6f09d291e3c4a546c0f3cbb8898c6aad90855e56c1dd318dc106720e1"
+        ],
+        "installedSha256": "8142f98c45fcb64ae06bf5a254c9b237aea6f5d5a58f99a0ee2ea57b11898bdc"
+      },
+      {
+        "path": "DBM-FlightTimers.toc",
+        "originalSha256": [
+          "4f952155ccc3ec651c8aa7748fe6b316f7b804f167b54da4c64782a17c69dcac"
+        ],
+        "installedSha256": "c06bc17e1a75a5e781850b1ce615b8ec7074d648fbd4e919294e93e937222eef"
+      }
+    ],
+    "MailMod": [
+      {
+        "path": "MailMod.lua",
+        "originalSha256": [
+          "54e35743ebb69f0881cef4efb3277b02ae40e112bb34a17ab53afa828f87a0c6"
+        ],
+        "installedSha256": "b4f6afb0683638b72617fff44f1943fbb9cce83df6d45ea65252d3b5dd8d9f38"
+      },
+      {
+        "path": "MailMod.xml",
+        "originalSha256": [
+          "df8a8d48f64e84c5c3485c27b0b84f3a590b3156f064f40cf207f237e86bf7ec"
+        ],
+        "installedSha256": "4b05dd007646afb33f5636f27d82b3cb10db67d7c30a9b4ff5780da9d6d27bac"
+      }
+    ],
+    "WhisperPop": [
+      {
+        "path": "BigFoot.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "10ab1eebd11ae86f7c44c06a5dfef5b72ba9058de2f3fc6d6759a5db3950110a"
+      },
+      {
+        "path": "BigFoot5/Broker/Embeds.xml",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "ff1bf09766ba9bba1d82afae514035895746994296fe7e9ae0f102c1e3799202",
+        "archivePath": "Broker/Embeds.xml"
+      },
+      {
+        "path": "BigFoot5/Broker/WhisperPop.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "fe867d38a1845fa938a7ba1c905d0d289086fb246be983292ab721fc0a9688f3",
+        "archivePath": "Broker/WhisperPop.lua"
+      },
+      {
+        "path": "Core/AddonShell.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "d4bcea09a627ddd106fe2299cae0720260a73f96584da3fc25d92ce70a59e45a"
+      },
+      {
+        "path": "Core/Core.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "674c7f4f1792679dc449043ea8c59a2857280d6c884e7c4fe668e404ae96f0ea"
+      },
+      {
+        "path": "LICENSE.txt",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "4688084bf3b84f0a76c15cf33b53fd85f8fdfc75488941b2b28a395842ecccff"
+      },
+      {
+        "path": "BigFoot5/Locales/enUS.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "8ba0ee7ca6664a4c652995e9c5acc1e5cda44a0f8582b92a1d1d21d8b237a6e0",
+        "archivePath": "Locales/enUS.lua"
+      },
+      {
+        "path": "BigFoot5/Locales/zhCN.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "091fd5bc10b44e0e984abad908a5992112336c137afeb9949a8e6dc0e4bcf304",
+        "archivePath": "Locales/zhCN.lua"
+      },
+      {
+        "path": "BigFoot5/Locales/zhTW.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "13670896fc7c50037275a9c93b01eb1283e2125c65d7df88e35d1315aa5ad188",
+        "archivePath": "Locales/zhTW.lua"
+      },
+      {
+        "path": "Media/Sounds/wp_preset1.ogg",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "f9fb883287fd837632f364b4f8d8126498fa5fd4c65b02ee93c1bf345fe1602d"
+      },
+      {
+        "path": "Media/Sounds/wp_preset2.ogg",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "7eb5b69e5cc85ea9244646a2b264a4c03bb526b6eb45e02a85ac600aab1f85d3"
+      },
+      {
+        "path": "Media/Sounds/wp_preset3.ogg",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "ac0b2748a52b124bef055d623bd0b1d92b47c14eeccb0008a17898ed4da627e8"
+      },
+      {
+        "path": "Media/Sounds/wp_preset4.ogg",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "094ad39a76f380ee4c633d0e69dbc7c62d9b728104c6431fc1abb41320c0bf58"
+      },
+      {
+        "path": "Media/Sounds/wp_preset5.ogg",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "81beb56d4a8c648b3bc60a5c6f11648cf1f9c465faca955c1a84e9a5abb0b5df"
+      },
+      {
+        "path": "UI/Appearance.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "f8eab5bc3b273a460dca369dd82c32b9fe698ac413c867b97b84de9336f3f322"
+      },
+      {
+        "path": "UI/HeaderTools.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "dcf845f2a62de92ba81fe8c55469e90fa4b3f74caf07715e4abfbd9ded676ece"
+      },
+      {
+        "path": "UI/List.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "11c1f9bd19241752140dac3288dbf1cb57d1496184be58191a7097bfe040d75f"
+      },
+      {
+        "path": "UI/MainFrame.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "2f1ecc33794f202053f8f34026d5008a3dd379f4f304e7c43785010edfdcc185"
+      },
+      {
+        "path": "UI/MessageFrame.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "a9c909b5f5d6523917519b2c7f002604529afbb92f9dc290316b08dbb3ffcc1c"
+      },
+      {
+        "path": "UI/NotifyButton.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "50512915c14333b5a00bd6a3739569864f1e5bd1670a6f2812addd552c6f3810"
+      },
+      {
+        "path": "UI/Options.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "efe833c7e85c9931252cedc47ee42aeb9e39284eb58cb764cdeb4ad830b29b5e"
+      },
+      {
+        "path": "UI/Templates.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "199fc70d6ba223663de13fef98728c3450394327daee25b60aa6a16dc645fb77"
+      },
+      {
+        "path": "WhisperPop.toc",
+        "originalSha256": [
+          "6c8d39e0183694fbd868ef7c579921ed3540c2531ec7a49f3ad313e201c64320"
+        ],
+        "installedSha256": "916cbb38fd423593e6ccb36c7d93c86fc22012eadc495592c70fc10e2fbba0f1",
+        "patch": "addon_fix/titan/WhisperPop/5.55-separate-wrath-files.patch"
+      }
+    ],
+    "AtlasMY_BurningCrusade": [
+      {
+        "path": "AtlasMY_BurningCrusade.toc",
+        "originalSha256": [
+          "75dca4cc8754a649e4356e7718a6ccfff8577a527b50e646ee1d31ffa93078b6"
+        ],
+        "installedSha256": "f77bb634b2270e8be854677cdc0bb00d366e4cf8b49233483953c3d869ac6ce0"
+      }
+    ],
+    "AtlasMY_ClassicWoW": [
+      {
+        "path": "AtlasMY_ClassicWoW.toc",
+        "originalSha256": [
+          "036d7ebe0bc0e1737c2e6f08ec069c58ba7781b71aa4f7b5a33883873cbd37b0"
+        ],
+        "installedSha256": "72f4a46d323657207143f7524fe50764cee879a39d3bf1815858803c927b4d5f"
+      }
+    ],
+    "AtlasMY_WrathoftheLichKing": [
+      {
+        "path": "AtlasMY_WrathoftheLichKing.toc",
+        "originalSha256": [
+          "a409a53eae6923bfcd64483290078654ef981b66354e60ade6adff378e15ec5c"
+        ],
+        "installedSha256": "1b5ec7121093b0b3fee4cf68edaa70f66e2bdf61119eda05e85b617b7374b652"
+      }
+    ],
+    "BFClassMods": [
+      {
+        "path": "BFClassMods.toc",
+        "originalSha256": [
+          "25461588c55cb59cb06399e0e52b5aab057a665f00012351154be9a41bf6bff9"
+        ],
+        "installedSha256": "bfc7e316c3bf1545ee8c132a5a0b41d9b53817134016aa6e47097d55bec1fcdd"
+      }
+    ],
+    "BattleGroundEnemies": [
+      {
+        "path": "BattleGroundEnemies.toc",
+        "originalSha256": [
+          "faa7f50fcc18d41444f301954992491cbeb30b027862a353cfa8661edc9966d3"
+        ],
+        "installedSha256": "c411d9a9ede5b088252dc3e19ab6f9ac3f2e4df40c39edcfef9d67512e7c39d6"
+      }
+    ],
+    "CharacterStatsWrath": [
+      {
+        "path": "CharacterStatsWrath.toc",
+        "originalSha256": [
+          "74075372dbeedfd6610d9fbf46345417879b8633c2aaf06c1c5e1213800ab169"
+        ],
+        "installedSha256": "437e5f5c72019fc4aca89206025db4d687e103783d268ae6eedcfceeb5c75ffd"
+      }
+    ],
+    "EasyFrames": [
+      {
+        "path": "EasyFrames.toc",
+        "originalSha256": [
+          "315ae35b0b81a7b478835e1812bad13b7a65eb91c028ca85b3b1375619a0279b"
+        ],
+        "installedSha256": "97774e40981d4eb8366c7d519afecc1905d447ea07d6c71cc05dec4b2ca0a89a"
+      }
+    ],
+    "HandyNotes_DungeonLocations (Classic)": [
+      {
+        "path": "HandyNotes_DungeonLocations (Classic).toc",
+        "originalSha256": [
+          "8aa332bba83b3cfd3f56572ac5c545b713e6552d3b30faafca4052da4824d27d"
+        ],
+        "installedSha256": "e8da64fea24cd4e974b6fda8df587ffba8717247f790871827fa734ae71d234c"
+      }
+    ],
+    "NugRunning": [
+      {
+        "path": "NugRunning.toc",
+        "originalSha256": [
+          "a92325c065adb6a40bb6511d375ce8fdcd58c5e0d018128e05a92300aca74510"
+        ],
+        "installedSha256": "ac920bea0aa7a528130a159ee9d14593725817889776082a03c84b6888d3ccf7"
+      }
+    ],
+    "NugRunningOptions": [
+      {
+        "path": "NugRunningOptions.toc",
+        "originalSha256": [
+          "49c28b1fa3d3a2d022e395f6a5f0a2c56ad298eae90d2a0e074c6cbae8935ef4"
+        ],
+        "installedSha256": "8c9e265980db390d8c09715e1b46528648b6c696506aaa2ec27939be72f1e1ce"
+      }
+    ],
+    "RangeDisplay": [
+      {
+        "path": "RangeDisplay.toc",
+        "originalSha256": [
+          "e5ebc05100da2cd24932e72e1b276a91e807b81b45a7c2dd026e537576ea22b7"
+        ],
+        "installedSha256": "d55e23152f0316c9a78d1eca83f9c941ce089cfe47409b778c95d8f9bfbad977"
+      }
+    ],
+    "RangeDisplay_Options": [
+      {
+        "path": "RangeDisplay_Options.toc",
+        "originalSha256": [
+          "01271cfcc3d7d147aff627ab79ae0930875a7956d133a031420be560f3fe51ee"
+        ],
+        "installedSha256": "d934e767852d962b63546d201ab7ffbff0af6b1f2beff4558eb2b75a3aff8d96"
       }
     ]
   },
   "packageParts": [
     {
-      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.277/full-3.80.2.277.zip.001",
-      "md5": "c5019a8f9ec0f3bbf178b89887462f50",
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.279/full-3.80.2.279.zip.001",
+      "md5": "6182105688e33b865cd8846202faba74",
       "size": 100000000
     },
     {
-      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.277/full-3.80.2.277.zip.002",
-      "md5": "3c46b244aa1fd2dddc249295904b09b4",
-      "size": 18603956
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.279/full-3.80.2.279.zip.002",
+      "md5": "2e5ae272ea6ebf74d1958c15a2b9476f",
+      "size": 10702000
     }
   ],
   "flavors": [

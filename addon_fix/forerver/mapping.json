@@ -18,9 +18,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.23/manifest.json",
           "combat-only-display/1.0.25/manifest.json",
-          "combat-only-display/1.0.26/manifest.json"
+          "combat-only-display/1.0.26/manifest.json",
+          "combat-only-display/1.0.27/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -30,7 +30,8 @@
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
           "restore-cooldown-viewer/1.0.22/manifest.json",
-          "restore-cooldown-viewer/1.0.26/manifest.json"
+          "restore-cooldown-viewer/1.0.26/manifest.json",
+          "restore-cooldown-viewer/1.0.27/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -112,9 +113,9 @@
         "id": "cursor-repair-hook",
         "description": "移除 CursorHasItem 全局修理状态钩子及对应回调，减少光标物品查询附带的修理检查。",
         "variants": [
-          "cursor-repair-hook/2.30.07/manifest.json",
           "cursor-repair-hook/2.30.08/manifest.json",
-          "cursor-repair-hook/2.31.01/manifest.json"
+          "cursor-repair-hook/2.31.01/manifest.json",
+          "cursor-repair-hook/2.32.00/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

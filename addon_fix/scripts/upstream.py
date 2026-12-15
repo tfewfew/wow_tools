@@ -1,0 +1,214 @@
+"""Read stable release metadata once per source for a repair batch. Never install packages."""
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from urllib.parse import unquote
+
+SCRIPTS = Path(__file__).resolve().parents[2] / 'skills/wow-tools/scripts'
+sys.path.insert(0, str(SCRIPTS))
+from third_party_catalog import read_catalog
+
+CLIENTS = {'titan': ('classic_titan', '3.80.2'), 'forerver': ('forever', '1.60.1')}
+# Requests are limited to maintained public projects. Never send local directory names.
+GITHUB = {
+    'Clean Icons': 'AcidWeb/Clean-Icons-Mechagnome-Edition',
+    'ls_toasts': 'ls-/ls_Toasts', 'forever_faces': 'sorrow8/forever-3d-portraits',
+    'pet_xp_bar': 'DustinChecketts/PetXPBarPlus',
+    'DBM-Core': 'DeadlyBossMods/DeadlyBossMods', 'DBM-Party-Vanilla': 'DeadlyBossMods/DBM-Dungeons',
+    'DBM-FlightTimers': 'DeadlyBossMods/DBM-FlightTimers', 'DBM-PvP': 'DeadlyBossMods/DBM-PvP',
+    'DBM-Raids-BC': 'DeadlyBossMods/DBM-BurningCrusade', 'DBM-Raids-WoTLK': 'DeadlyBossMods/DBM-WotLK',
+    'QuestieDB': 'Questie/QuestieDB', 'QuestieTrace': 'Questie/QuestieTrace',
+    'OpenMap': 'openmap-world/openmap', 'TinyTooltip': 'notBrian2/TinyTooltip-Forever',
+    'WeakAuras': 'WeakAuras/WeakAuras2',
+}
+CURSE = {
+    'prr': 'prr', 'raynna_bestiary': '1801816', 'better_vendor_ui': 'better-vendor-ui', 'lueur': 'lueur',
+    'Questie': 'questie', 'QuestEcho': 'questecho', '!Pig': 'pig', 'JTCM': 'jtcm',
+    'DBM-Raids-Vanilla': 'dbm-vanilla', 'DungeonsForever': 'dungeonsforever',
+    'GatherLite': 'gatherlite', 'RareScanner': 'rarescanner', 'Accountant_Classic': 'accountant-classic',
+    'Plater': 'plater-nameplates', 'DialogueUI': 'dialogueui', 'EasyFrames': 'easy-frames',
+    'SpeedyAutoLoot': 'speedyautoloot', 'GoodRange': '1740353', 'ForeverBestiary': '1712376',
+    'WhisperMessenger': '1494311', 'TotemTimers': '6384', 'XanDurability': '28561',
+    'TitanBistooltip': 'titanbistooltip', 'GatherMate2': '405809', 'Auctionator': 'auctionator',
+    'ClassicItemBorders': 'classic-item-borders', 'CandyBuckets': 'candy-buckets',
+}
+# Module names belonging to the same distribution share its release, not a second query.
+FAMILIES = {
+    'DungeonsForever': ('DungeonsForever', 'DF_CNLocale'), 'ForeverBestiary': ('ForeverBestiary',),
+    'DBM-Core': ('DBM-GUI', 'DBM-StatusBarTimers', 'DBM-VPVEM', 'DBM-Midnight', 'DBM-Lairs-Midnight',
+                 'DBM-Raids-Midnight', 'DBM-Delves-', 'DBM-Brawlers', 'DBM-Challenges'),
+    'DBM-Party-Vanilla': ('DBM-Party-',), 'DBM-Raids-BC': ('DBM-Outlands',),
+    'TitanBistooltip': ('TitanBistooltip_',), 'WeakAuras': ('WeakAuras',),
+    'NoWCL': ('NoWCL_History',), 'Combuctor': ('Combuctor_Config',),
+}
+
+
+def request(url, *, redirect=False):
+    # Use the public release redirect even when anonymous GitHub API quota is exhausted.
+    args = ['curl.exe', '-q', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
+            '--connect-timeout', '4', '--max-time', '12', '--max-filesize', '16777216']
+    if redirect:
+        args += ['--head', '--output', 'NUL', '--write-out', '%{url_effective}']
+    return subprocess.check_output(args + [url], stderr=subprocess.PIPE, timeout=15)
+
+
+def github(project):
+    base = f'https://github.com/{project}/releases/'
+    url = request(base + 'latest', redirect=True).decode()
+    if not url.startswith(base + 'tag/'):
+        raise ValueError('No stable release tag')
+    tag = url[len(base + 'tag/'):]
+    result = {'version': unquote(tag), 'url': url}
+    if project == GITHUB['Clean Icons']:
+        assets = request(base + 'expanded_assets/' + tag).decode()
+        hashes = set(re.findall(r'sha256:([a-f0-9]{64})', assets))
+        if len(hashes) != 1:
+            raise ValueError('Verify icon archive digest manually')
+        result['sha256'] = hashes.pop()
+    return result
+
+
+def bigfoot(branch):
+    base = f'https://gitee.com/bigfoot-wow/{branch}/releases'
+    page = request(base).decode()
+    version = re.search(r'/releases/tag/([0-9.]+)["\']', page)
+    if not version:
+        raise ValueError('Missing BigFoot release')
+    tag = version[1]
+    prefix = f'{base}/download/{tag}/'
+    data = json.loads(request(prefix + 'manifest.json'))
+    if data['flavor'] != branch or data['version'] != tag:
+        raise ValueError('Unexpected BigFoot release or client')
+    files = request(prefix + 'files.json')
+    if len(files) != data['files']['size'] or hashlib.md5(files).hexdigest() != data['files']['md5']:
+        raise ValueError('Invalid BigFoot inventory digest')
+    modules = {p.split('/')[2] for p in json.loads(files)['files'] if p.startswith('Interface/AddOns/')}
+    return {'version': tag, 'url': base + '/tag/' + tag, 'commit': data['commit'],
+            'md5': data['full']['md5'], 'modules': sorted(modules)}
+
+
+def curse(project):
+    path = project if project.isdigit() else 'wow/addons/' + project
+    data = json.loads(request('https://api.cfwidget.com/' + path))
+    releases = [f for f in data['files'] if f['type'] == 'release']
+    return sorted(releases, key=lambda f: f['uploaded_at'], reverse=True)
+
+
+def author_toc(project):
+    # The author can publish ahead of the CurseForge mirror. Surface both for source review.
+    url = f'https://raw.githubusercontent.com/{project}/master/DungeonsForever/DungeonsForever.toc'
+    text = request(url).decode('utf-8-sig')
+    version = re.search(r'(?m)^## Version:\s*(\d+\.\d+\.\d+)\s*$', text)
+    if not version or not re.search(r'(?m)^## Interface:.*\b16001\b', text):
+        raise ValueError('Check the author TOC and supported clients')
+    return {'version': version[1], 'url': url}
+
+
+def fetch(source):
+    provider, project = source
+    try:
+        return {'github': github, 'bigfoot': bigfoot, 'curse': curse, 'toc': author_toc}[provider](project)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError) as exc:
+        return {'error': str(exc)[:300]}
+
+
+def resolve(name, flavor):
+    if name == 'bigfoot_channel':
+        return 'bigfoot', CLIENTS[flavor][0]
+    if name in GITHUB and not (name == 'TinyTooltip' and flavor == 'titan'):
+        return 'github', GITHUB[name]
+    if name in CURSE:
+        return 'curse', CURSE[name]
+    return None
+
+
+def validate_sources():
+    """Validate the catalog-to-provider bindings without querying the network."""
+    for flavor in CLIENTS:
+        table = SCRIPTS.parents[2] / 'addon' / flavor / 'THIRD_PARTY.md'
+        for name in read_catalog(table):
+            if not resolve(name, flavor):
+                raise ValueError(f'Missing third-party source for {flavor}/{name}')
+
+
+def release_for(result, flavor, embedded):
+    if not isinstance(result, list):
+        return result
+    client = CLIENTS[flavor][1]
+    # Adopted components can target another client upstream. The host port still needs review.
+    item = next((f for f in result if embedded or client in f['versions']), None)
+    if item is None:
+        return {'error': f'No matching stable release for {client}'}
+    return {'version': item['display'], 'url': item['url'], 'fileId': item['id'],
+            'filename': item['name'], 'clients': item['versions']}
+
+
+def check(reports):
+    plans = {}
+    sources = set()
+    for report in reports:
+        flavor = report['client']
+        root = SCRIPTS.parents[2] / 'addon' / flavor
+        catalog = read_catalog(root / 'THIRD_PARTY.md')
+        icons = json.loads((SCRIPTS / 'clean-icons-release.json').read_bytes())
+        versions = {k: v['version'] for k, v in report['installed'].items() if k != 'wow_tools'}
+        versions.update({k: v['version'] for k, v in catalog.items()})
+        versions['Clean Icons'] = icons['version']
+        lookup = {name: resolve(name, flavor) for name in versions}
+        plans[flavor] = (versions, catalog, lookup, icons, root)
+        sources.update(filter(None, lookup.values()))
+        if flavor == 'forerver' and 'DungeonsForever' in versions:
+            sources.add(('toc', 'ayuanbro/DungeonsForever'))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        ordered = sorted(sources)
+        results = dict(zip(ordered, pool.map(fetch, ordered)))
+    output = {}
+    for flavor, (versions, catalog, lookup, icons, root) in plans.items():
+        modules = results[lookup['bigfoot_channel']].get('modules', [])
+        entries = {}
+        for name, current in versions.items():
+            source = lookup[name]
+            if not source:
+                owner = next((k for k, prefixes in FAMILIES.items()
+                              if k in versions and name.startswith(prefixes)), None)
+                if not owner and name in modules:
+                    owner = 'bigfoot_channel'
+                entries[name] = {'installed': current, 'package': owner,
+                                 'status': 'component' if owner else 'unmapped'}
+                continue
+            release = release_for(results[source], flavor, name in catalog)
+            entry = {k: v for k, v in release.items() if k != 'modules'}
+            if name == 'DungeonsForever' and flavor == 'forerver':
+                entry['author'] = results['toc', 'ayuanbro/DungeonsForever']
+            if name in modules:
+                entry['alsoPackagedBy'] = 'bigfoot_channel'
+            entry['installed'] = current
+            if 'error' in entry:
+                entry['status'] = 'unverified'
+            else:
+                latest = entry['version']
+                label = (current or '').split('（')[0].split(' [')[0].lstrip('vV')
+                same = bool(label and re.search(r'(?<![\d.])' + re.escape(label) + r'(?![\da-zA-Z]|\.\d)', latest))
+                if 'author' in entry:
+                    same = same and label == entry['author'].get('version')
+                if name == 'Clean Icons':
+                    same = same and icons['sha256'] == entry['sha256']
+                if name == 'bigfoot_channel':
+                    metadata = json.loads((root / 'wow_tools/bigfoot_channel/SOURCE.json').read_bytes())
+                    same = same and (metadata['upstreamCommit'], metadata['packageMD5']) == (entry['commit'], entry['md5'])
+                if name in catalog and source[0] == 'curse':
+                    metadata = json.loads((root / 'wow_tools' / name / 'SOURCE.json').read_bytes())
+                    same = same and metadata['release'].endswith('/' + str(entry['fileId']))
+                entry['status'] = 'version-match' if same else 'compare'
+            entries[name] = entry
+        output[flavor] = {'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'entries': entries}
+    return output
+
+
+if __name__ == '__main__':
+    print(json.dumps(check(json.loads(sys.stdin.buffer.read().decode('utf-8-sig'))), ensure_ascii=True))

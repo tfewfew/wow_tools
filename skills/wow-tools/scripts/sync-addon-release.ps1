@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$ArchivePath,
-    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-raids-vanilla')][string]$ReleaseName,
+    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-core','dbm-raids-vanilla','questiedb-wrath')][string]$ReleaseName,
     [Parameter(Mandatory=$true)][ValidateSet('titan','forerver')][string]$Flavor,
     [switch]$CheckOnly
 )
@@ -51,7 +51,9 @@ try {
             if ($file.originalSha256 -notcontains $before) {
                 throw "Unrecognized baseline for $relative. Verify the installed module before updating it."
             }
-            $entry = $archive.GetEntry("$($release.archivePrefix)$relative")
+            # A packaged module can share a directory with a client-specific edition.
+            $sourceRelative = if ($file.archivePath) { "$($module.Name)/$($file.archivePath)" } else { $relative }
+            $entry = $archive.GetEntry("$($release.archivePrefix)$sourceRelative")
             if (-not $entry) { throw "Archive entry missing: $relative" }
             $prepared = Join-Path $stage $relative
             New-Item -ItemType Directory -Path (Split-Path $prepared -Parent) -Force | Out-Null
@@ -91,6 +93,9 @@ try {
     foreach ($plan in $plans) {
         $replacement = $plan.Target + '.wow-tools-' + [guid]::NewGuid().ToString('N')
         try {
+            if (-not $plan.Before) {
+                [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($plan.Target))
+            }
             Copy-Item -LiteralPath $plan.Prepared -Destination $replacement
             if ($plan.Before) {
                 if ((Get-FileHash -LiteralPath $plan.Target -Algorithm SHA256).Hash -ne $plan.Before) {
