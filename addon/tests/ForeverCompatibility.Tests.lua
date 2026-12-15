@@ -1626,7 +1626,7 @@ do
     assert(settings.selectedCategory == "utilities" and settings.tabs.macro_generator:GetParent() == settingsCanvas,
         "Macro generator settings category binding failed")
     local page = settings.pages.macro_generator.frame
-    local drop, open, weaponGroup, extra = page:GetChildren()
+    local drop, open, weaponGroup, sequenceGroup, extra = page:GetChildren()
     assert(not extra and drop:GetText() == "拖放生成指向宏" and open:GetText() == "打开宏面板",
         "Macro generator must show the drop area and the native macro shortcut directly")
     assert(weaponGroup and weaponGroup.template == "BackdropTemplate" and weaponGroup.point[2] == drop
@@ -1644,6 +1644,27 @@ do
     end
     local normalIcon, normalPrompt = CheckItemSlot(normal, "默认道具")
     local altIcon, altPrompt = CheckItemSlot(alt, "按住 Alt 时的道具")
+    assert(sequenceGroup and sequenceGroup.template == "BackdropTemplate" and sequenceGroup.point[2] == weaponGroup
+        and sequenceGroup.point[3] == "BOTTOMLEFT" and sequenceGroup.point[5] < 0,
+        "Sequence macro controls must share a separate bordered group below the weapon macro")
+    local sequence = { sequenceGroup:GetChildren() }
+    assert(#sequence == 10, "Expected five spells, three resets, a time input and a generate button")
+    for index = 1, 5 do
+        local field = sequence[index]
+        assert(field.kind == "Button" and field:GetWidth() == field:GetHeight()
+            and field:GetScript("OnReceiveDrag") and field:GetScript("OnClick"), "Missing sequence spell drop binding")
+    end
+    for index, label in ipairs({"切换目标", "脱离战斗", "时间"}) do
+        local check = sequence[index + 5]
+        assert(check.template == "UICheckButtonTemplate" and check.Text:GetText() == label and not check:GetChecked(),
+            "Missing sequence reset checkbox " .. label)
+    end
+    assert(sequence[8]:GetScript("OnClick") and sequence[9].template == "InputBoxTemplate"
+        and sequence[9].numeric and not sequence[9]:IsEnabled()
+        and sequence[9].point[2] == sequence[8] and sequence[9].point[3] == "RIGHT",
+        "Sequence timeout needs a numeric input next to the time checkbox")
+    assert(sequence[10]:GetText() == "生成宏" and sequence[10]:GetScript("OnClick"),
+        "Missing sequence macro generator binding")
     local receive = assert(drop:GetScript("OnReceiveDrag"), "Spell drop handler is missing")
     local showMacroFrame, opened = ShowMacroFrame, false
     function ShowMacroFrame() opened = true end
@@ -1703,6 +1724,31 @@ do
     cursor = "spell"
     receive(drop)
     assert(cursor == "macro", "An identical character macro must also be picked up")
+
+    do
+        local getTexture = C_Spell.GetSpellTexture
+        function C_Spell.GetSpellTexture(identifier)
+            assert(identifier == (flavor == "titan" and spellID or name), "Invalid cursor spell identifier")
+            return 135940
+        end
+        cursor, createdBody = "spell", nil
+        sequence[1]:GetScript("OnReceiveDrag")(sequence[1])
+        local _, icon = sequence[1]:GetRegions()
+        assert(icon:GetTexture() == 135940 and not cursor, "Sequence spell icon must use the client spell API")
+        C_Spell.GetSpellTexture = getTexture
+        sequence[3].spellName, sequence[5].spellName = "恢复", name
+        name = "序列"
+        expectedBody = "#showtooltip\n/castsequence 真言术：盾, 恢复, 真言术：盾"
+        sequence[10]:GetScript("OnClick")(sequence[10])
+        assert(createdBody == expectedBody and cursor == "macro", "Unexpected default cast sequence clause")
+
+        cursor, createdBody = nil, nil
+        expectedBody = "#showtooltip\n/castsequence reset=8/target/combat 真言术：盾, 恢复, 真言术：盾"
+        for index = 6, 8 do sequence[index]:SetChecked(true) end
+        sequence[9]:SetText("8")
+        sequence[10]:GetScript("OnClick")(sequence[10])
+        assert(createdBody == expectedBody and cursor == "macro", "Invalid native cast sequence macro contract")
+    end
 
     local savedGetItemInfo, savedGetItemIcon = C_Item.GetItemInfo, C_Item.GetItemIconByID
     local names = { [2862] = "劣质磨刀石", [3239] = "劣质平衡石" }
