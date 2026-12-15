@@ -50,6 +50,15 @@
         "fixedEvidence": []
       },
       {
+        "id": "tooltip-score-lines",
+        "description": "专精评分就绪后更新物品说明缓存，按原生顺序重建提示框，换装及切换物品时丢弃旧评分。",
+        "variants": [
+          "tooltip-score-lines/2.2.65/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
         "id": "dungeon-loot-audit",
         "description": "逐项核对无限服副本和团本掉落，区分拾取样本、资料库来源和待核实物品，标注参考掉率。",
         "variants": [
@@ -77,6 +86,23 @@
           "background-scans/2.0.3-20261207/manifest.json",
           "background-scans/2.0.3-20261213/manifest.json",
           "background-scans/2.0.3-20261214/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
+    ],
+    "DungeonsForeverGear": [
+      {
+        "id": "tooltip-equipped-reference",
+        "description": "一对一比较时，以当前悬停物品为基准计算已装备栏的专精变化，沿用原有评分和取整规则。",
+        "requires": [
+          {
+            "plugin": "DungeonsForever",
+            "patch": "tooltip-score-lines"
+          }
+        ],
+        "variants": [
+          "tooltip-equipped-reference/2.0.3-20261215/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

@@ -1,3 +1,12 @@
+## 无限服物品比较的专精评分（2026-12-15）
+
+以穴居人节杖（272996）和已装备法杖（251534）为例，核对作者版 [2.2.65](https://github.com/ayuanbro/DungeonsForever/tree/305a1dc4c2ccfdb06be98202f2b9d137c880a905) 的 `TipLines.lua` 与装备模块 2.0.3 的 `BisUI.lua`。首次生成说明时装备模块或物品属性可能尚未就绪。原代码缓存了缺行的结果，延迟回调只把评分写到当时的框底，背包下一次刷新又读回缺行的缓存。换装后，原先的评分也可能留在已装备栏。
+
+- [提示框补丁](tooltip-score-lines/2.2.65/manifest.json) 将迟到的评分写回正常行序，放在手册的等级、来源和已有 BIS 信息之后。缓存区分物品链接、参照链接及评分方案，换装时清空。旧回调在提示框清空或切换物品后失效。主框通过 `RefreshData` 重建，比较框通过原生比较入口重建，保留原生属性差值和其他插件的物品行。
+- [装备模块补丁](../DungeonsForeverGear/tooltip-equipped-reference/2.0.3-20261215/manifest.json) 仅为原生单件比较的已装备栏提供反向参照。用当前悬停物品作分母，沿用 `ScorePct` 的下限和舍入规则。两侧百分比的绝对值可以不同。戒指、饰品和多件组合沿用原有计算路径。
+
+原生接口依据为无限服 [TooltipDataHandler](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua) 的 `InternalProcessInfo`、`RebuildFromTooltipInfo` 和 [TooltipComparisonManager](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipComparisonManager.lua) 的 `SetItemTooltip`。时光服未安装这两个模块。实际悬停和换装显示由用户在游戏内确认。
+
 ## 历史补丁归档（2026-12-13）
 
 主插件、Explore、Prof 和 Spell 的后台扫描补丁各保留当前匹配及最近两个历史基线。较早的版本见[清理前的完整归档](https://github.com/tfewfew/wow_tools/tree/b3c38875c6bf93d446e684032ce4bba0e630983a/addon_fix/forerver)。掉落核查保留 2.2.50 的原始记录、对应补丁及清单。
