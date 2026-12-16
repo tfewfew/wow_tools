@@ -166,7 +166,7 @@ local function createIconFrame()
     local callOutButton = _G.BFCIconFrameCalloutButton
     local iconFrame = _G.BFCIconFrame
     callOutButton:SetScript("OnClick", function()
-        if not iconFrame then
+        if not iconFrame or BFChat:IsChatRestricted() then
             return
         end
         if iconFrame:IsShown() then
@@ -233,28 +233,9 @@ function BFChatIconFrame:Refresh()
     BFCIconFrameRollButton:SetShown(enabled and BFChat.db.profile.enableRollButton)
     BFCIconFrameReportButton:SetShown(enabled and BFChat.db.profile.enableReportButton)
     createRaidersFrame()
-end
-local function NormalizeEmoteText(self)
-    if not BFChatIconFrame:IsEnabled() then
-        return
-    end
-    local current = self:GetText()
-    if type(current) ~= "string" or (issecretvalue and issecretvalue(current)) then
-        return
-    end
-    local text, changed = BFChat:ParseLocalText(current)
-    if changed then
-        self:SetText(text)
-    end
+    BFChat:RefreshRestrictedButtons()
 end
 function BFChatIconFrame:OnEnable()
-    for i = 1, NUM_CHAT_WINDOWS do
-        local editBox = _G["ChatFrame" .. i .. "EditBox"]
-        if editBox and not editBox.wowToolsEmoteHook then
-            editBox.wowToolsEmoteHook = true
-            editBox:HookScript("OnTextChanged", NormalizeEmoteText)
-        end
-    end
     createIconFrame()
     createRollFrame()
     createReportFrame()
@@ -350,4 +331,33 @@ function changeBGTexture(self, switch)
     else
         texture:SetTexture("Interface\\AddOns\\wow_tools\\bigfoot_channel\\icon\\text_nor_frame")
     end
+end
+
+local function setButtonAvailable(button, available)
+    -- 禁用按钮不会自动解除自定义的按压和拖拽脚本。
+    if available then
+        BFC_RegisterForDrag(button)
+    else
+        if BFCChatFrame.isMoving == button then StopMoving(button) end
+        button:SetScript("OnMouseDown", nil)
+        button:SetScript("OnMouseUp", nil)
+        if GameTooltip and GameTooltip:IsOwned(button) then GameTooltip:Hide() end
+    end
+    button:SetEnabled(available)
+    button:EnableMouse(available)
+    button:SetAlpha(available and 0.8 or 0.4)
+    local disabled = button:GetDisabledTexture()
+    if disabled then disabled:SetDesaturated(true) end
+    local background = _G[button:GetName() .. "BG"]
+    if background then background:SetDesaturated(not available) end
+end
+
+function BFChat:RefreshRestrictedButtons()
+    local restricted = self:IsChatRestricted()
+    if restricted then
+        if GameTooltip and GameTooltip:IsOwned(BFCIconFrame) then GameTooltip:Hide() end
+        BFCIconFrame:Hide()
+    end
+    setButtonAvailable(BFCIconFrameCalloutButton, not restricted)
+    setButtonAvailable(BFCIconFrameReportButton, not self:IsReportRestricted())
 end

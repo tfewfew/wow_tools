@@ -2,6 +2,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("WoWToolsBigFootChannel", "zhCN", t
 if not L then
     return
 end
+L["Chat input restricted"] = "当前无法自动填入，请在聊天框中手动输入：%s"
 
 L["BFChatTitle"] = "大脚聊天"
 L["BFChat"] = "大脚聊天"

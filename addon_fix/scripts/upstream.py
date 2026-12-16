@@ -36,13 +36,15 @@ CURSE = {
     'WhisperMessenger': '1494311', 'TotemTimers': '6384', 'XanDurability': '28561',
     'TitanBistooltip': 'titanbistooltip', 'GatherMate2': '405809', 'Auctionator': 'auctionator',
     'ClassicItemBorders': 'classic-item-borders', 'CandyBuckets': 'candy-buckets',
+    'GatherBot': '487909',
 }
 # Module names belonging to the same distribution share its release, not a second query.
 FAMILIES = {
     'DungeonsForever': ('DungeonsForever', 'DF_CNLocale'), 'ForeverBestiary': ('ForeverBestiary',),
     'DBM-Core': ('DBM-GUI', 'DBM-StatusBarTimers', 'DBM-VPVEM', 'DBM-Midnight', 'DBM-Lairs-Midnight',
-                 'DBM-Raids-Midnight', 'DBM-Delves-', 'DBM-Brawlers', 'DBM-Challenges'),
-    'DBM-Party-Vanilla': ('DBM-Party-',), 'DBM-Raids-BC': ('DBM-Outlands',),
+                 'DBM-Raids-Midnight', 'DBM-Brawlers'),
+    'DBM-Party-Vanilla': ('DBM-Party-', 'DBM-WorldEvents', 'DBM-Delves-', 'DBM-Challenges'),
+    'DBM-Raids-BC': ('DBM-Outlands',),
     'TitanBistooltip': ('TitanBistooltip_',), 'WeakAuras': ('WeakAuras',),
     'NoWCL': ('NoWCL_History',), 'Combuctor': ('Combuctor_Config',),
 }
@@ -71,6 +73,33 @@ def github(project):
             raise ValueError('Verify icon archive digest manually')
         result['sha256'] = hashes.pop()
     return result
+
+
+def mandarin_audio(project):
+    # Audio-only releases have separate tags. The main addon's latest tag omits them.
+    base = f'https://github.com/{project}/releases'
+    page = request(base).decode()
+    tags = re.findall(r'/releases/tag/zhcn-(\d{8})["\']', page)
+    if not tags:
+        raise ValueError('Check the QuestEcho Mandarin audio releases manually')
+    tag = 'zhcn-' + max(tags)
+    version = datetime.strptime(tag, 'zhcn-%Y%m%d').strftime('%Y.%m.%d')
+    assets = request(f'{base}/expanded_assets/{tag}').decode()
+    prefix = f'/{project}/releases/download/{tag}/QuestEchoData-zhCN-{version}.zip'
+    parts = []
+    for entry in assets.split('href="')[1:]:
+        path = entry.partition('"')[0]
+        if not re.fullmatch(re.escape(prefix) + r'(?:\.\d{3})?', path):
+            continue
+        digest = re.search(r'sha256:([a-f0-9]{64})', entry)
+        if not digest:
+            raise ValueError('Missing QuestEcho audio digest')
+        parts.append({'url': 'https://github.com' + path, 'sha256': digest[1]})
+    parts.sort(key=lambda item: item['url'])
+    suffixes = [part['url'].split('.zip')[-1] for part in parts]
+    if not parts or (suffixes != [''] and suffixes != [f'.{n+1:03d}' for n in range(len(parts))]):
+        raise ValueError('Check the QuestEcho Mandarin archive parts')
+    return {'version': version, 'url': f'{base}/tag/{tag}', 'parts': parts}
 
 
 def bigfoot(branch):
@@ -112,12 +141,15 @@ def author_toc(project):
 def fetch(source):
     provider, project = source
     try:
-        return {'github': github, 'bigfoot': bigfoot, 'curse': curse, 'toc': author_toc}[provider](project)
+        return {'github': github, 'bigfoot': bigfoot, 'curse': curse, 'toc': author_toc,
+                'mandarin': mandarin_audio}[provider](project)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError) as exc:
         return {'error': str(exc)[:300]}
 
 
 def resolve(name, flavor):
+    if name == 'QuestEchoData-zhCN':
+        return 'mandarin', 'LeySure/QuestEcho-Forever'
     if name == 'bigfoot_channel':
         return 'bigfoot', CLIENTS[flavor][0]
     if name in GITHUB and not (name == 'TinyTooltip' and flavor == 'titan'):

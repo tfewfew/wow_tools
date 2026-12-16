@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "3.80.2.279（整合包）",
+  "version": "3.80.2.280（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/classic_titan",
-  "upstreamCommit": "4fa6dd690a581e9dceee2e368afa9f217eac989d",
-  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.279",
-  "packageSHA256": "627af47c6c8826943d817031849e355f903a3ad92a13b8dd1d79e445cdfaf568",
-  "packageMD5": "47bc127cf9f963859d8af1fc8f9f65cc",
+  "upstreamCommit": "c6e0bf3db39639f4cd0d1abae9f3c25c59d982f5",
+  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.280",
+  "packageSHA256": "68d3025c45b8f7ff53389661b22d3094313066d53936ed447fcbadf4f7f37ccc",
+  "packageMD5": "7a469cf593ea0aa0160fdaf21d027872",
   "sourceFiles": {
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/ChannelFilter/ChannelFilter.lua",
@@ -14,7 +14,7 @@
     },
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
-      "sha256": "044e34bf0aeab9b1bbb8a8b0744ea9dfc7b01b7da5742a781bd32efde7bdbc33"
+      "sha256": "bf7d0d54bd874177d688c4f626ceaad62db31278af81e4fbe370bcb85ac819a1"
     },
     "config.lua": {
       "path": "Interface/AddOns/BigFootChat/config.lua",
@@ -22,23 +22,23 @@
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "c1c38a921a0c4054707d616e4e4afd58e6e4db498fbe732664c1cb5e6d678d01"
+      "sha256": "ad5c7f880961d496f78503e48c2e2a96d2a16b6ead0a03918ddd7114ddb8b7a0"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
-      "sha256": "02801c35bcffb7c3f1fbd3f47d4040c60124f06df8c2670e76c5bba4419afd21"
+      "sha256": "73dc3d9d9a60ac930f3073054fd78da0c9dda0ab6e01a1887df6c13df5b800ea"
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
-      "sha256": "3d06d0802823e08d59d340081652ff44725ceeffa5bffd89bd1f8c8b5ea554bf"
+      "sha256": "997435754334fb23eb7452d7db556a124792f1ba660c86a5a9b7f06712d995bd"
     },
     "raidersFrame.lua": {
       "path": "Interface/AddOns/BigFootChat/raidersFrame.lua",
-      "sha256": "76a205b19ee0e99151dbf6e3bd6a08c07d43aaca9bb2c7e4b1476672f7cbad42"
+      "sha256": "f8e2971ade06259a8e6240260e5afc1d8ebf6d291e7613a1142cb5b8c8f0c993"
     },
     "statReport.lua": {
       "path": "Interface/AddOns/BigFootChat/statReport.lua",
-      "sha256": "382d9d7b8c0fc4da7e46a34bfd341b56416dfeb3e64a6d3b8b507088d31d2740"
+      "sha256": "ba4cb5b91b957192908044f4b62b70b48909eb59427776b44be2c082eb718da1"
     },
     "icon/angel.tga": {
       "path": "Interface/AddOns/BigFootChat/icon/angel.tga",
@@ -286,15 +286,15 @@
     },
     "locale/locale.cn.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.cn.lua",
-      "sha256": "caf929b209aeade6b60e63c944c40104d9924d97a1e7c80b075297fef29629b8"
+      "sha256": "f643c40ded769e66a3368f2171ab756e46c22e604b1f8b8541a499a19e33c2be"
     },
     "locale/locale.en.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.en.lua",
-      "sha256": "8f4c2e17f2647d629ec2b0d00b5bb0b292553da18e94a99a27bcce0b22447a85"
+      "sha256": "0b3b7d0816aa13e531302f4231b8bd153f6a29888f3084e631ff1adc43fc828a"
     },
     "locale/locale.tw.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.tw.lua",
-      "sha256": "9e1a9a88819d4914c8103dbe9c687f1c8fba856af9ef8f4e7e5f5436ac59be11"
+      "sha256": "a69695c0bc06398a64053a6e5f6603d4c0ddf007b7850ec3602f91107ea100f8"
     },
     "Media/bigfoot.tga": {
       "path": "Interface/AddOns/BigFoot/Media/bigfoot.tga",
@@ -468,8 +468,8 @@
   "localOverlays": [
     "Host namespace, settings, load switches, media and saved-variable migration",
     "World channel and ChannelFilter retained from the adopted installation",
-    "Restricted chat-value guards and on-demand report edit-box resolution",
+    "Host channel and chat filters, client-specific talent APIs and guarded report insertion. Upstream now resolves the active chat box on demand.",
     "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline"
   ],
-  "checkedAt": "2026-12-15"
+  "checkedAt": "2026-12-16"
 }

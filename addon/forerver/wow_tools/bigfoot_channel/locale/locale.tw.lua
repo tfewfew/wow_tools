@@ -2,6 +2,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("WoWToolsBigFootChannel", "zhTW")
 if not L then
     return
 end
+L["Chat input restricted"] = "目前無法自動填入，請在聊天框中手動輸入：%s"
 
 L["BFChatTitle"] = "大腳聊天"
 L["BFChat"] = "大腳聊天"
@@ -105,7 +106,7 @@ L["WhisperFromShort"] = "密"
 L["GeneralShort"] = "綜"
 L["TradeShort"] = "交"
 L["LocalDefenseShort"] = "本"
-L["LFGChannel"] = "尋"
+L["LFGChannelShort"] = "尋"
 L["WorldDefenseShort"] = "世"
 --- emo icons
 L.Angel = "天使"

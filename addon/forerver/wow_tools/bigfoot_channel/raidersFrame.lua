@@ -50,7 +50,7 @@ end
 local function SendPreview(link)
     local index = tonumber(link:match("^wowtoolsraider:(%d+)$"))
     local boss = previews[index]
-    if not boss then
+    if not boss or BFChat:IsChatRestricted() then
         return
     end
     local destination = "SAY"

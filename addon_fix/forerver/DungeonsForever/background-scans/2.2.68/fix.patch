@@ -13,7 +13,7 @@ diff --git a/DungeonsForever/Core/Core.lua b/DungeonsForever/Core/Core.lua
 diff --git a/DungeonsForever/Core/MapOnWorld.lua b/DungeonsForever/Core/MapOnWorld.lua
 --- a/DungeonsForever/Core/MapOnWorld.lua
 +++ b/DungeonsForever/Core/MapOnWorld.lua
-@@ -3610,7 +3610,7 @@
+@@ -3568,7 +3568,7 @@
  
  local function watchUpdate(_, dt)
      since = (since or 0) + dt
@@ -34,7 +34,7 @@ diff --git a/DungeonsForever/Core/MapWindow.lua b/DungeonsForever/Core/MapWindow
          self.__t = 0
          MW.TickSync()
      end)
-@@ -1895,7 +1895,7 @@
+@@ -1904,7 +1904,7 @@
      mv:SetScript("OnUpdate", function(self, dt)
          miniFollowTick(self, dt)
          self.__t = (self.__t or 0) + dt
@@ -46,7 +46,7 @@ diff --git a/DungeonsForever/Core/MapWindow.lua b/DungeonsForever/Core/MapWindow
 diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.lua
 --- a/DungeonsForever/Core/ZoneHint.lua
 +++ b/DungeonsForever/Core/ZoneHint.lua
-@@ -269,10 +269,13 @@
+@@ -270,10 +270,13 @@
  end
  
  local softRes = { key = nil, t = 0 }
@@ -61,7 +61,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local ctx = Z.Context()
      local nowT = (GetTime and GetTime()) or 0
      local key = Z.Key(ctx)
-@@ -300,7 +303,6 @@
+@@ -301,7 +304,6 @@
      end
      if tentShown then return end
      local now = (GetTime and GetTime()) or 0
@@ -69,7 +69,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local busy = (type(InCombatLockdown) == "function") and InCombatLockdown()
      if busy or not c.on then return end
      if Z.IsBlocked(res.key) or Z.IsSessionSkipped(res.key) then return end
-@@ -324,12 +326,7 @@
+@@ -325,12 +327,7 @@
      end
      if softQueued then return end
      softQueued = true
@@ -83,7 +83,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local function fire()
          softQueued = false
          if inCombatNow() then
-@@ -494,7 +491,6 @@
+@@ -495,7 +492,6 @@
  local function BookRows(ctx)
      local EG = ns.ExploreModule
      if not (EG and EG.IsBookFound) then return nil end
@@ -91,7 +91,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local Got = EG.IsBookGot or EG.IsBookFound
      local books = ns.ExploreBooks
      if type(books) ~= "table" then return nil end
-@@ -559,9 +555,8 @@
+@@ -560,9 +556,8 @@
  
  local function TurnInRows(ctx)
      local EG = ns.ExploreModule
@@ -102,7 +102,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local auto = EG._auto or {}
      local books = ns.ExploreBooks
      if type(books) ~= "table" then return nil end
-@@ -752,7 +747,6 @@
+@@ -753,7 +748,6 @@
      if not (c.book or c.bag or c.torch or c.banner) then return nil end
      local EG = ns.ExploreModule
      if not EG then return nil end
@@ -110,7 +110,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local list, keys = {}, {}
      local function Add(rows)
          if type(rows) ~= "table" then return end
-@@ -3038,7 +3032,7 @@
+@@ -3039,7 +3033,7 @@
      if zoneTimer then return end
      zoneTimer = true
      if type(C_Timer) == "table" and type(C_Timer.After) == "function" then
@@ -119,12 +119,16 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
              zoneTimer = false
              Z.Check("zone", 0)
          end)
-@@ -3123,11 +3117,9 @@
+@@ -3124,15 +3118,9 @@
                  Z.ScheduleSoft(0.4)
              end
          elseif event == "BAG_UPDATE_DELAYED" or event == "QUEST_LOG_UPDATE" then
 -            local EG = ns.ExploreModule
--            if EG then EG._auto = nil end
+-            if EG then
+-                if EG.ScanAuto then pcall(EG.ScanAuto, true) end
+-                if EG.PersistAutoFound then pcall(EG.PersistAutoFound) end
+-            end
+-            if ns.ExploreMapRefresh then pcall(ns.ExploreMapRefresh) end
              questCache.t = -1e9
              qscan = nil
 -            Z.ScheduleSoft(0.6, true)

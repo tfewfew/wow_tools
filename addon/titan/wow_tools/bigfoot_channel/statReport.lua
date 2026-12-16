@@ -2,7 +2,6 @@ local _
 local BFChat = LibStub("AceAddon-3.0"):GetAddon("WoWToolsBigFootChannel")
 local L = LibStub("AceLocale-3.0"):GetLocale("WoWToolsBigFootChannel")
 local MyData = {}
-BFC_CurEB = ChatFrame1EditBox
 local function StatReport_Print(msg)
     if DEFAULT_CHAT_FRAME then
         DEFAULT_CHAT_FRAME:AddMessage(StatReport_Preview, 1, 0.9, 0.4)
@@ -10,19 +9,12 @@ local function StatReport_Print(msg)
     end
 end
 local function StatReport_ChatFrameEditBoxMSG(msg)
-    -- Resolve the destination when inserting a report, including menu actions.
-    for i = 1, NUM_CHAT_WINDOWS do
-        local editBox = _G["ChatFrame" .. i .. "EditBox"]
-        if editBox and editBox:GetAlpha() == 1 and editBox:IsShown() then
-            BFC_CurEB = editBox
-            break
-        end
+    local editBox = BFChat:GetActiveChatBox()
+    if editBox and editBox:IsShown() then
+        local ok, inserted = pcall(editBox.Insert, editBox, msg)
+        if ok and inserted ~= false then return end
     end
-    if BFC_CurEB and BFC_CurEB:IsShown() then
-        BFC_CurEB:Insert(msg)
-    else
-        StatReport_Print(msg)
-    end
+    StatReport_Print(msg)
 end
 local function StatReport_TalentData()
     local group = GetActiveTalentGroup(false, false)
@@ -122,7 +114,7 @@ function createReportFrame()
     end)
 end
 function BFCIconFrameReportButton_OnClick(self, button)
-    if button == "LeftButton" then
+    if button == "LeftButton" and self:IsEnabled() and not BFChat:IsReportRestricted() then
         wipe(MyData)
         local ok = pcall(StatReport_UpdateMyData)
         if not ok then

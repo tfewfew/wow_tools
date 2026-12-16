@@ -50,6 +50,12 @@ def sync_catalogs(repo, write=False):
             version = re.search(r'sourceVersion\s*=\s*"([^"]+)"', source)
             if version and version.group(1) != metadata['version']:
                 raise ValueError(f'{bootstrap}: version differs from maintenance table')
+            manifest = bootstrap.with_name('SOURCE.json')
+            if manifest.exists():
+                upstream = json.loads(manifest.read_bytes()).get('upstreamCommit')
+                commit = re.search(r'sourceCommit\s*=\s*"([^"]+)"', source)
+                if upstream and (not commit or commit[1] != upstream):
+                    raise ValueError(f'{bootstrap}: sourceCommit differs from {manifest}')
         expected = render_catalog(records)
         target = root / 'wow_tools' / 'ThirdPartyCatalog.lua'
         if write:

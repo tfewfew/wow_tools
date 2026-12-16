@@ -1,0 +1,28 @@
+--- a/DungeonsForever/Locales/enUS.lua
++++ b/DungeonsForever/Locales/enUS.lua
+@@ -1772,7 +1772,6 @@
+ L["手动选书"] = "Manual pick"
+ L["手套"] = "Gloves"
+ L["手指"] = "Finger"
+-L["手机微信扫一扫"] = "Scan with WeChat"
+ L["手机扫码填写 · 电脑点击复制链接"] = "Scan on phone or click to copy the link"
+ L["手柄模式提醒"] = "Gamepad mode notice"
+ L["手续费 %d%%"] = "Fee %d%%"
+@@ -3126,7 +3125,6 @@
+ L["资料待补"] = "Learning data incomplete"
+ L["资料或价格不完整"] = "Incomplete recipe or price data"
+ L["资料来源暂时无法访问"] = "The data source could not be accessed"
+-L["赞赏"] = "Tip"
+ L["赢得 10 场决斗"] = "Win 10 duels"
+ L["赢得一场任意战场战斗"] = "Win any battleground match"
+ L["走法"] = "Route"
+--- a/DungeonsForever/Locales/zhTW.lua
++++ b/DungeonsForever/Locales/zhTW.lua
+@@ -50,7 +50,6 @@
+ L["感谢名单"] = "感謝名單"
+ L["没在名单里出现的朋友，\n你们的反馈和建议同样让本插件变得更好。"] = "沒在名單裏出現的朋友，\n你們的反饋和建議同樣讓本插件變得更好。"
+ L["还没有记录"] = "還沒有記錄"
+-L["手机微信扫一扫"] = "手機微信掃一掃"
+ L["点击空白处或按 Esc 关闭"] = "點擊空白處或按 Esc 關閉"
+ L["大佬，打扰一下，请问可以蹭下帐篷吗？"] = "大佬，打擾一下，請問可以蹭下帳篷嗎？"
+ L["请问帐篷方便蹭一下吗？"] = "請問帳篷方便蹭一下嗎？"

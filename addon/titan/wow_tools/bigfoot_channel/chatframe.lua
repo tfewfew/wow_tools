@@ -2,19 +2,19 @@ local BFChat = LibStub("AceAddon-3.0"):GetAddon("WoWToolsBigFootChannel")
 local L = LibStub("AceLocale-3.0"):GetLocale("WoWToolsBigFootChannel")
 local MODNAME = "CHATFRAME"
 local BFChatFrame = BFChat:NewModule(MODNAME)
-local chatchannelframe = {}
-local db
 local defaults = { profile = { enablechatchannel = false, enablechatchannelmove = false } }
-local BFC_TABS = {
-    { text = L.Say, tabtype = "/s ", texture = "say", tooltip = L["SayTooltip"] },
-    { text = L.PartyShort, tabtype = "/p ", texture = "party", tooltip = L["PartyTooltip"] },
-    { text = L.RaidShort, tabtype = "/raid ", texture = "raid", tooltip = L["RaidTooltip"] },
-    { text = L.BattleGroundShort, tabtype = "/i ", texture = "battleground", tooltip = L["BGTooltip"] },
-    { text = L.GuildShort, tabtype = "/g ", texture = "guild", tooltip = L["GuildTooltip"] },
-    { text = L.YellShort, tabtype = "/y ", texture = "yell", tooltip = L["YellTooltip"] },
-    { text = L.WhisperToShort, tabtype = "/w ", texture = "whisper", tooltip = L["WhisperTooltip"] },
-    { text = L.OfficerShort, tabtype = "/o ", texture = "officer", tooltip = L["OfficerTooltip"] },
-    { text = L.BigFootShort, tabtype = nil, texture = nil, tooltip = L["BigFootTooltip"] },
+local db
+local buttons = {}
+local tabs = {
+    { text = L.Say, command = "/s ", tooltip = L.SayTooltip },
+    { text = L.PartyShort, command = "/p ", tooltip = L.PartyTooltip },
+    { text = L.RaidShort, command = "/raid ", tooltip = L.RaidTooltip },
+    { text = L.BattleGroundShort, command = "/i ", tooltip = L.BGTooltip },
+    { text = L.GuildShort, command = "/g ", tooltip = L.GuildTooltip },
+    { text = L.YellShort, command = "/y ", tooltip = L.YellTooltip },
+    { text = L.WhisperToShort, command = "/w ", tooltip = L.WhisperTooltip },
+    { text = L.OfficerShort, command = "/o ", tooltip = L.OfficerTooltip },
+    { text = L.BigFootShort, tooltip = L.BigFootTooltip },
 }
 local optGetter, optSetter
 do
@@ -109,57 +109,141 @@ local getOptions = function()
     end
     return options
 end
+local isSecret = issecretvalue or function() return false end
+local getActive = ChatFrameUtil and ChatFrameUtil.GetActiveWindow or ChatEdit_GetActiveWindow
+local chooseBox = ChatFrameUtil and ChatFrameUtil.ChooseBoxForSend or ChatEdit_ChooseBoxForSend
+local activate = ChatFrameUtil and ChatFrameUtil.ActivateChat or ChatEdit_ActivateChat
+
+local function activeChatBox()
+    if BFChat:IsChatRestricted() or not getActive or not chooseBox then return end
+    local active = getActive()
+    local box = active or chooseBox(SELECTED_CHAT_FRAME)
+    if not box or (box.IsForbidden and box:IsForbidden()) or box.disableActivate then return end
+    if not active and (not activate or not pcall(activate, box) or getActive() ~= box) then return end
+    return box
+end
+
+local function findChannel(wanted, alternate)
+    local channels = { GetChannelList() }
+    for i = 1, #channels, 3 do
+        local id, name = channels[i], channels[i + 1]
+        if not isSecret(id) and not isSecret(name) and type(id) == "number" and id > 0 then
+            if id == wanted or name == wanted or (alternate and name == alternate) then
+                return id
+            end
+        end
+    end
+end
+
 function getBigFootChannel()
-    local channelList = { GetChannelList() }
-    for i, channel in pairs(channelList) do
-        if channel == L.BigFootChannel then
-            return channelList[i - 1]
-        end
-    end
+    return findChannel(L.BigFootChannel, BFChat.nextChannel)
 end
-function BFC_SetChatType(chatType)
-    local editBox = ChatFrameUtil.ChooseBoxForSend(SELECTED_CHAT_FRAME)
-    local existing = editBox:GetText()
-    if type(existing) ~= "string" or (issecretvalue and issecretvalue(existing)) then
-        existing = ""
-    end
-    existing = existing:gsub("^/%S+%s*", "")
-    if not chatType then
-        local number = getBigFootChannel()
-        if not number then
-            return
-        end
-        chatType = "/" .. number .. " "
-    end
-    ChatFrameEditBoxMixin.HandleChatType(editBox, "", chatType)
-    editBox:Show()
-    editBox:SetFocus()
-    editBox:SetText(chatType .. existing)
+
+local chatTypes = {
+    s = "SAY", p = "PARTY", raid = "RAID", i = "INSTANCE_CHAT", bg = "INSTANCE_CHAT",
+    g = "GUILD", y = "YELL", o = "OFFICER", w = "WHISPER",
+}
+
+-- nil 代表大脚世界频道，数字 1 代表寻求组队，"/1 " 代表频道编号。
+local function resolveChannel(command)
+    if command == nil then return "CHANNEL", getBigFootChannel() end
+    if command == 1 then return "CHANNEL", findChannel(L.LFGChannel) end
+    if type(command) ~= "string" then return end
+    local token = command:match("^/(%w+)%s*$")
+    if not token then return end
+    if token:match("^%d+$") then return "CHANNEL", findChannel(tonumber(token)) end
+    return chatTypes[token:lower()]
 end
-local function createChatTab(label, chatType, texture, tooltip, index)
-    local chatTab = _G["BFCChatTab" .. index]
-    if not chatTab then
-        chatTab = CreateFrame("Button", "BFCChatTab" .. index, UIParent, "BFCChatTabTemplate")
+
+-- 只在原生光标处插入，不读取或重写草稿，发送交给玩家按回车完成。
+local function insertText(box, text)
+    if box and box:IsShown() then
+        local ok, result = pcall(box.Insert, box, text)
+        if ok and result ~= false then return end
     end
-    chatTab.type = chatType
-    chatTab.text = label
-    _G[chatTab:GetName() .. "Text"]:SetText(chatTab.text)
-    if index == 1 then
-        chatTab:SetPoint("LEFT", _G.BFCIconFrameCalloutButton, "RIGHT", 1, 0)
+    BFC_Print(string.format(L["Chat input restricted"], text))
+end
+
+function BFChat:InsertChatIcon(text)
+    if isSecret(text) or type(text) ~= "string" or text == "" then return end
+    if self:IsChatRestricted() then return end
+    insertText(activeChatBox(), text)
+end
+
+function BFC_SetChatType(command)
+    if BFChat:IsChatRestricted() then return end
+    local chatType, channel = resolveChannel(command)
+    if not chatType or (chatType == "CHANNEL" and not channel) then return end
+    if chatType == "WHISPER" then
+        -- 不猜测密语对象，也不把已有草稿的第一个词当作收件人。
+        if not BFChat:CanPrefillChat("/w ") then return end
+        local box = activeChatBox()
+        local length = box and box:GetNumLetters()
+        if isSecret(length) or length ~= 0 then box = nil end
+        insertText(box, "/w ")
+        return
+    end
+
+    local box = activeChatBox()
+    if not box then return end
+    if box.SetChatType and box.UpdateHeader and (not channel or box.SetChannelTarget) then
+        if channel then box:SetChannelTarget(channel) end
+        box:SetChatType(chatType)
+        box:UpdateHeader()
     else
-        chatTab:SetPoint("LEFT", _G["BFCChatTab" .. (index - 1)], "RIGHT", 1, 0)
+        if channel then box:SetAttribute("channelTarget", channel) end
+        box:SetAttribute("chatType", chatType)
+        if box.UpdateHeader then box:UpdateHeader() elseif ChatEdit_UpdateHeader then ChatEdit_UpdateHeader(box) end
     end
-    chatTab:Show()
-    if tooltip then
-        chatTab:SetScript("OnEnter", function()
-            BigFoot_ShowNewbieTooltip(tooltip)
-        end)
-        chatTab:SetScript("OnLeave", function()
-            BigFoot_HideNewbieTooltip()
-        end)
-    end
-    return chatTab
 end
+
+local function showTab(index, text, command, tooltip)
+    local button = buttons[index]
+    if not button then
+        local name = "BFCChatTab" .. index
+        button = _G[name] or CreateFrame("Button", name, UIParent, "BFCChatTabTemplate")
+        buttons[index] = button
+        button:SetScript("OnEnter", function(self) BigFoot_ShowNewbieTooltip(self.tooltip) end)
+        button:SetScript("OnLeave", function() BigFoot_HideNewbieTooltip() end)
+    end
+    button.text, button.type, button.tooltip = text, command, tooltip
+    _G[button:GetName() .. "Text"]:SetText(text)
+    button:SetPoint("LEFT", buttons[index - 1] or BFCIconFrameCalloutButton, "RIGHT", 1, 0)
+    button:Show()
+end
+
+local function positionEditBoxes(offset)
+    for i = 1, 10 do
+        local frame = _G["ChatFrame" .. i]
+        local box = _G["ChatFrame" .. i .. "EditBox"]
+        if box then
+            box:SetPoint("TOPLEFT", frame, "BOTTOMLEFT", -5, offset)
+            box:SetPoint("TOPRIGHT", frame, "BOTTOMRIGHT", 5, offset)
+        end
+    end
+end
+
+local function updateChannels()
+    local count = #tabs
+    local channels = { GetChannelList() }
+    for i = 1, #channels, 3 do
+        local id, name = channels[i], channels[i + 1]
+        if count == 21 then break end
+        if not isSecret(id) and not isSecret(name) and type(id) == "number" and id > 5 then
+            count = count + 1
+            showTab(count, tostring(id), "/" .. id .. " ", name)
+        end
+    end
+    for i = count + 1, #buttons do buttons[i]:Hide() end
+    BFChatFrame_CheckNumber = count
+    BFCIconFrameRollButton:SetPoint("LEFT", buttons[count], "RIGHT", 1, 0)
+    BFCIconFrameReportButton:SetPoint("LEFT", BFCIconFrameRollButton, "RIGHT", 1, 0)
+    BFCIconFrameRaidersButton:SetPoint("LEFT", BFCIconFrameReportButton, "RIGHT", 1, 0)
+end
+
+local channelEvents = CreateFrame("Frame")
+channelEvents:SetScript("OnEvent", updateChannels)
+
 function BFChatFrame:OnInitialize()
     if not WoWTools.thirdParty.IsActive("bigfoot_channel") then
         self:SetEnabledState(false)
@@ -170,93 +254,27 @@ function BFChatFrame:OnInitialize()
     self:SetEnabledState(BFChat:GetModuleEnabled(MODNAME))
     BFChat:RegisterModuleOptions(MODNAME, getOptions, L["ChatFrame"])
 end
-local function PlaceEditBoxesBelowToolbar()
-    for i = 1, 10 do
-        local editBox = _G["ChatFrame" .. i .. "EditBox"]
-        if editBox then
-            editBox:SetPoint("TOPLEFT", _G["ChatFrame" .. i], "BOTTOMLEFT", -5, -24)
-            editBox:SetPoint("TOPRIGHT", _G["ChatFrame" .. i], "BOTTOMRIGHT", 5, -24)
-        end
-    end
+
+function BFChatFrame:Refresh()
 end
-local function RestoreEditBoxPositions()
-    for i = 1, 10 do
-        local editBox = _G["ChatFrame" .. i .. "EditBox"]
-        if editBox then
-            editBox:SetPoint("TOPLEFT", _G["ChatFrame" .. i], "BOTTOMLEFT", -5, -2)
-            editBox:SetPoint("TOPRIGHT", _G["ChatFrame" .. i], "BOTTOMRIGHT", 5, -2)
-        end
-    end
-end
-function BFChatFrame:Refresh() end
-function BFChatFrame:GetChannelListTab(...)
-    return { ... }
-end
-function BFChatFrame:AddNewChanel()
-    local CheckNumber = 9
-    local chatTab
-    for i = 10, 21 do
-        chatTab = _G["BFCChatTab" .. i]
-        if chatTab then
-            chatTab:Hide()
-        end
-    end
-    local ChannelList = BFChatFrame:GetChannelListTab(GetChannelList())
-    for k, v in pairs(ChannelList) do
-        if mod(k, 3) == 1 and CheckNumber < 21 then
-            if tonumber(v) and tonumber(v) > 5 then
-                CheckNumber = CheckNumber + 1
-                chatchannelframe[CheckNumber] = createChatTab(
-                    tostring(v),
-                    "/" .. tostring(v) .. " ",
-                    tostring(v),
-                    tostring(ChannelList[k + 1]),
-                    CheckNumber
-                )
-            end
-        end
-    end
-    BFChatFrame_CheckNumber = CheckNumber
-end
-function BFChatFrame:UpdataChanelList()
-    if not self:IsEnabled() then
-        return
-    end
-    BFChatFrame:AddNewChanel()
-    local rollButton = _G.BFCIconFrameRollButton
-    rollButton:SetPoint("LEFT", _G["BFCChatTab" .. BFChatFrame_CheckNumber], "RIGHT", 1, 0)
-    local reportButton = _G.BFCIconFrameReportButton
-    if BFChatFrame_CheckNumber then
-        reportButton:SetPoint("LEFT", _G.BFCIconFrameRollButton, "RIGHT", 1, 0)
-    end
-    local raidersButton = _G.BFCIconFrameRaidersButton
-    if BFChatFrame_CheckNumber then
-        raidersButton:SetPoint("LEFT", _G.BFCIconFrameReportButton, "RIGHT", 1, 0)
-    end
-end
-local f = CreateFrame("Frame")
-f:SetScript("OnEvent", function(self, event, ...)
-    BFChatFrame:UpdataChanelList()
-end)
+
 function BFChatFrame:OnEnable()
-    f:RegisterEvent("CHANNEL_UI_UPDATE")
-    chatchannelframe = {}
-    local i = 0
-    for index, entry in pairs(BFC_TABS) do
-        i = i + 1
-        tinsert(chatchannelframe, createChatTab(entry.text, entry.tabtype, entry.texture, entry.tooltip, i))
+    for i, tab in ipairs(tabs) do
+        showTab(i, tab.text, tab.command, tab.tooltip)
     end
-    BFChatFrame:AddNewChanel()
-    PlaceEditBoxesBelowToolbar()
+    channelEvents:RegisterEvent("CHANNEL_UI_UPDATE")
+    updateChannels()
+    positionEditBoxes(-24)
     BFCChatFrame:Show()
     self:Refresh()
 end
+
 function BFChatFrame:OnDisable()
-    f:UnregisterEvent("CHANNEL_UI_UPDATE")
-    RestoreEditBoxPositions()
-    for index, entry in pairs(chatchannelframe) do
-        entry:ClearAllPoints()
-        entry:Hide()
+    channelEvents:UnregisterEvent("CHANNEL_UI_UPDATE")
+    positionEditBoxes(-2)
+    for _, button in ipairs(buttons) do
+        button:ClearAllPoints()
+        button:Hide()
     end
     self:Refresh()
 end

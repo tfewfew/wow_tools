@@ -20,10 +20,7 @@
 		</Anchors>
 		<Scripts>
 			<OnClick>
-				local editBox = ChatFrameUtil.ChooseBoxForSend(SELECTED_CHAT_FRAME)
-				editBox:Show();
-				editBox:SetFocus();
-				editBox:Insert(self.text)
+				WoWTools.bigfootChannel.addon:InsertChatIcon(self.text)
 				BFCIconFrame:Hide()
 			</OnClick>
 			<OnEnter>
@@ -72,6 +69,7 @@
 		<Size>
 			<AbsDimension x="24" y="24"/>
 		</Size>
+		<DisabledTexture file="Interface\AddOns\wow_tools\bigfoot_channel\icon\text_nor_icon"/>
 		<NormalTexture file="Interface\AddOns\wow_tools\bigfoot_channel\icon\text_nor_icon"/>
 		<PushedTexture file="Interface\AddOns\wow_tools\bigfoot_channel\icon\text_push_icon"/>
 		<HighlightTexture file="Interface\Buttons\UI-Common-MouseHilight" alphaMode="ADD"/>
@@ -154,6 +152,18 @@
 				<Texture name="$parentBG" file="Interface\AddOns\wow_tools\bigfoot_channel\icon\text_nor_frame" setAllPoints="true"/>
 			</Layer>
 		</Layers>
+		<DisabledTexture file="Interface\AddOns\wow_tools\bigfoot_channel\icon\report">
+			<Size>
+				<AbsDimension x="17" y="17"/>
+			</Size>
+			<Anchors>
+				<Anchor point="CENTER">
+					<Offset>
+						<AbsDimension x="0" y="-1"/>
+					</Offset>
+				</Anchor>
+			</Anchors>
+		</DisabledTexture>
 		<NormalTexture file="Interface\AddOns\wow_tools\bigfoot_channel\icon\report">
 			<Size>
 				<AbsDimension x="17" y="17"/>
@@ -195,15 +205,7 @@
 				self:SetAlpha(0.8);
 				BFC_RegisterForDrag(self);
 			</OnLoad>
-			<OnClick>
-				BFCIconFrameReportButton_OnClick(self,button);
-			</OnClick>
-			<OnMouseUp>
-				changeBGTexture(self);
-			</OnMouseUp>
-			<OnMouseDown>
-				changeBGTexture(self,1);
-			</OnMouseDown>
+			<OnClick function="BFCIconFrameReportButton_OnClick"/>
 		</Scripts>
 	</Button>
 

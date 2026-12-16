@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$ArchivePath,
-    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-core','dbm-raids-vanilla','questiedb-wrath')][string]$ReleaseName,
+    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-core','dbm-dungeons','dbm-raids-vanilla','dungeons-forever','questiedb-wrath')][string]$ReleaseName,
     [Parameter(Mandatory=$true)][ValidateSet('titan','forerver')][string]$Flavor,
     [switch]$CheckOnly
 )
@@ -61,7 +61,8 @@ try {
             if ($file.patch) {
                 $patch = Join-Path $repo $file.patch
                 $patchPaths += $patch
-                & git -c core.autocrlf=false -C $stage apply --whitespace=nowarn $patch
+                # A registry patch may cover several files. Apply only this staged entry.
+                & git -c core.autocrlf=false -C $stage apply --whitespace=nowarn "--include=$relative" $patch
                 if ($LASTEXITCODE -ne 0) { throw "Cannot apply the local adaptation for $relative." }
             }
             if ((Get-FileHash -LiteralPath $prepared -Algorithm SHA256).Hash -ne $file.installedSha256) {

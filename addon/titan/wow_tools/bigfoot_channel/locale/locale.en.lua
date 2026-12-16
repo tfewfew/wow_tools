@@ -2,6 +2,7 @@ local L = LibStub("AceLocale-3.0"):NewLocale("WoWToolsBigFootChannel", "enUS")
 if not L then
     return
 end
+L["Chat input restricted"] = "Chat autofill is unavailable. Type this in the chat box: %s"
 StatReport_Strings_COMMA = ", "
 StatReport_Strings_END = "."
 StatReport_Strings_LV = "Lvl"

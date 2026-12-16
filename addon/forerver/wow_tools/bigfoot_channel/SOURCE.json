@@ -1,16 +1,16 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.5（整合包）",
+  "version": "1.60.1.6（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "5c33f01d2f5dc05e0ab456a13f61922bc947a339",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.5",
-  "packageSHA256": "cc877aa23cd455db1885a5b2a882cd39900f9d88576f630f26c26aa250b4891d",
-  "packageMD5": "800e0361ff8ff2ab4bda650b07bd8e99",
+  "upstreamCommit": "e8848813361a34923cb2df8661e57268c6c22ea6",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.6",
+  "packageSHA256": "ba0f124862f1afd84f5a270f5fc5a96c5731f826581eb2db92d6b8ee86cf18db",
+  "packageMD5": "572b58369f3abf2748e786ed8fa49048",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
-      "sha256": "852fe0c4e2bd7df0d20b9a3781cc6fab5803c032c7a477323ff501d5d5443e00"
+      "sha256": "bf7d0d54bd874177d688c4f626ceaad62db31278af81e4fbe370bcb85ac819a1"
     },
     "config.lua": {
       "path": "Interface/AddOns/BigFootChat/config.lua",
@@ -18,23 +18,23 @@
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "017927fd63b48c53e475ae599aa39452a8495ce7ce8d7a873310878bb4cb33a0"
+      "sha256": "ad5c7f880961d496f78503e48c2e2a96d2a16b6ead0a03918ddd7114ddb8b7a0"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
-      "sha256": "69b1175f70426e27878a35f967df8a3f1a62da572bb6cf4187f630c18f2f8bca"
+      "sha256": "73dc3d9d9a60ac930f3073054fd78da0c9dda0ab6e01a1887df6c13df5b800ea"
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
-      "sha256": "3d06d0802823e08d59d340081652ff44725ceeffa5bffd89bd1f8c8b5ea554bf"
+      "sha256": "997435754334fb23eb7452d7db556a124792f1ba660c86a5a9b7f06712d995bd"
     },
     "raidersFrame.lua": {
       "path": "Interface/AddOns/BigFootChat/raidersFrame.lua",
-      "sha256": "d347d7baa01b204218ceda2398d76cb56a87e5280ed920a6458ee5d7af49d05f"
+      "sha256": "f8e2971ade06259a8e6240260e5afc1d8ebf6d291e7613a1142cb5b8c8f0c993"
     },
     "statReport.lua": {
       "path": "Interface/AddOns/BigFootChat/statReport.lua",
-      "sha256": "fb401666070af96c81c690bee1825144dab9a857ecf9d0166ad4968193c9f04e"
+      "sha256": "ba4cb5b91b957192908044f4b62b70b48909eb59427776b44be2c082eb718da1"
     },
     "icon/angel.tga": {
       "path": "Interface/AddOns/BigFootChat/icon/angel.tga",
@@ -282,15 +282,15 @@
     },
     "locale/locale.cn.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.cn.lua",
-      "sha256": "08364c8298bc2ed3c6f2640354d87faf4a2f96e03495c67c10eff7abcfe9fa5f"
+      "sha256": "f643c40ded769e66a3368f2171ab756e46c22e604b1f8b8541a499a19e33c2be"
     },
     "locale/locale.en.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.en.lua",
-      "sha256": "8f4c2e17f2647d629ec2b0d00b5bb0b292553da18e94a99a27bcce0b22447a85"
+      "sha256": "0b3b7d0816aa13e531302f4231b8bd153f6a29888f3084e631ff1adc43fc828a"
     },
     "locale/locale.tw.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.tw.lua",
-      "sha256": "f8b80aa3ac0f52fda31ab76c737ab5cd9c087a3d688bf21ef4e3d6630ae03d75"
+      "sha256": "a69695c0bc06398a64053a6e5f6603d4c0ddf007b7850ec3602f91107ea100f8"
     },
     "Media/bigfoot.tga": {
       "path": "Interface/AddOns/BigFoot/Media/bigfoot.tga",
@@ -466,9 +466,9 @@
   "localOverlays": [
     "Host namespace, settings, load switches, media and saved-variable migration",
     "World channel and ChannelFilter retained from the adopted installation",
-    "Restricted chat-value guards and on-demand report edit-box resolution",
+    "Host channel and chat filters, client-specific talent APIs and guarded report insertion. Upstream now resolves the active chat box on demand.",
     "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline",
     "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading"
   ],
-  "checkedAt": "2026-12-14"
+  "checkedAt": "2026-12-16"
 }

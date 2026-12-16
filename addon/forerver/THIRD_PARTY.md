@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.5（整合包） | 5c33f01d2f5dc05e0ab456a13f61922bc947a339，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-14 | BF-01、BF-02、BF-03、BF-04 | 113 个输入中 111 个相同，AceDB 与 AceGUI 标题控件保留接口存在性检查 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.6（整合包） | e8848813361a34923cb2df8661e57268c6c22ea6，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-16 | BF-01、BF-02、BF-03、BF-04 | 113 个输入中 9 个发生变化。上游已按需获取战报编辑框，保留宿主设置、频道入口、消息校验和本服天赋接口 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
@@ -103,7 +103,7 @@
 ## 2026-11-16 正式版更新核对
 
 - 大脚按官方发布 manifest 的 commit、完整包 MD5、原始文件指纹核对。时光服聊天业务源与原采用安装副本在去除 BOM 和换行差异后相同。无限服新版 core.lua 的频道加入和消息值处理，以及 statReport.lua / frame.xml 的逐帧编辑框查找，由现有 BF-02 / BF-03 适配覆盖。
-- BF-03 保留聊天受限值校验、频道名称与索引类型检查，使用宿主世界频道加入入口。战报发送时定位当前编辑框，移除逐帧查找编辑框的 OnUpdate 绑定。对应 core.lua、statReport.lua、frame.xml 和 WorldChannel.lua 的本地处理在本次目标上游仍需应用。
+- BF-03 保留频道名称与索引类型检查、宿主世界频道入口和本服天赋接口。聊天和战报遵循当前客户端的受限状态，发送战报前检查插入结果，失败时仅本地预览。
 - BF-04 复用宿主 Ace3 与 LibStub，保留统一 Ace 配置容器和两服接口适配。时光服官方整合包中的 AceConfigDialog 为较早基线，采用现有宿主与无限服官方包同版本运行库并保留本地接口修改。各来源文件与包指纹记录在 SOURCE.json。
 - ls_Toasts 采用 120105.06，新增默认皮肤 SLUG 字体标记。3D头像采用 1.0.11，吸收上游队伍动画、显示恢复、失败模型重试与原头像透明度处理，重新应用宿主挂接和像素风设置。现有独立适配的调用链继续适用，当前清单逐项保留。
 - PetXPBarPlus 官方最新正式版为 1.3.1，采用的 tag commit 已匹配。Better Vendor UI 最新正式包仍为 1.3.1 / 9436965，下载 SHA256 与已采用发布包一致。其余模块按本服表内官方文件和指纹核对。
@@ -227,3 +227,10 @@
 - [JTCM 1.0.27](https://www.curseforge.com/wow/addons/jtcm/files/10313074) 的 ZIP SHA-256 为 `ef30b07676197aa9d78413f3200f55e79b3c983664c08340733ac0332549e5ee`。RuntimeLayout、RuntimeWidgets 仍直接以 UIParent 创建显示框，RuntimeCore 仍可能打开原生冷却管理器。保留角色级仅战斗显示、编辑可见、首次默认关闭和停用时恢复原状态。
 - [Accountant Classic v2.32.00](https://www.curseforge.com/wow/addons/accountant-classic/files/10321461) 的 ZIP SHA-256 为 `bfdfef7136b3a84f95e49004bda1e9865cfa6add0f742a25218da6fc9ff5a488`。OnEnable 仍挂接 CursorHasItem，继续移除该钩子和回调，保留 RepairAllItems、修理模式判断及新增 Analysis 文件的加载顺序。
 - QuestieDB 1.1.15 Forever 与官方包逐个文件一致。大脚 1.60.1.5 官方清单、PRR、Raynna、Lueur、GatherLite 8.5.4、RareScanner 1.60.1.22、OpenMap v0.8.19 和作者发布的 DungeonsForever 2.2.65 均已复核。
+
+## 2026-12-16 聊天和插件更新
+
+- [大脚 1.60.1.6](https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.6) 两个分卷和整包通过官方 MD5 及大小校验，整包 SHA-256 为 `ba0f124862f1afd84f5a270f5fc5a96c5731f826581eb2db92d6b8ee86cf18db`。核对聊天、频道过滤、素材和库的 113 个输入。BF-01、BF-02、BF-04 仍需宿主接入。
+- BF-03 部分由本版吸收。上游 `frame.xml` 已移除战报 OnUpdate，`statReport.lua` 的 displayReport 在点击时经 GetActiveChatBox 取编辑框。采用新版限制检查、频道切换和回复频道恢复逻辑，保留聊天过滤及本服战报适配。表情使用原生光标插入，移除旧的草稿重写钩子。
+- 无限服继续使用 C_SpecializationInfo。独立插件 [DungeonsForever 2.2.68](https://www.curseforge.com/wow/addons/dungeonsforever/files/10350692) 保留新版按需计算评分、换装失效和配方收藏兼容，按本服加载顺序适配后台扫描、掉落核查和单件装备比较。
+- [QuestEcho 普通话 2026.12.12](https://github.com/LeySure/QuestEcho-Forever/releases/tag/zhcn-20261212) 官方两分卷的 25,212 条路径、大小和 CRC 与本服安装清单一致，保留已有归一化音频。

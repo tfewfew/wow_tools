@@ -1,0 +1,640 @@
+{
+  "version": "r275",
+  "downloadUrl": "https://github.com/DeadlyBossMods/DBM-Dungeons/releases/download/r275/DBM-Dungeons-r275.zip",
+  "packageSha256": "b890dc831db0f2b33cef5146786706f343c34e59236f1944246927ca43cd0861",
+  "flavors": [
+    "titan"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "DBM-Challenges": [
+      {
+        "path": "DBM-Challenges.toc",
+        "originalSha256": [
+          "6e13f7f776c38e148866df235b306174ceb02476e723a12a217d4e0225ade5b0"
+        ],
+        "installedSha256": "f0c5d398c9c04323a266e7b307f9d444abb784745f6c9396ebb6a7098e538c1e"
+      }
+    ],
+    "DBM-Delves-Midnight": [
+      {
+        "path": "DBM-Delves-Midnight.toc",
+        "originalSha256": [
+          "1f2fcd2fa332e6a45bb7f1ddd1f80bf3394b2d22204a7e4a3f2467510efecc9a"
+        ],
+        "installedSha256": "7f2ad1e11cbc66b6933f556c0adbc2b9cdc6fe11c9a6082bd5f04eb1a3e9afbe"
+      }
+    ],
+    "DBM-Delves-WarWithin": [
+      {
+        "path": "DBM-Delves-WarWithin.toc",
+        "originalSha256": [
+          "7bee0f80d617f6721f96de69176b6252141e9470b815dc053c96bc254d2cd73d"
+        ],
+        "installedSha256": "cd30852329734c775051c245e17065e4ba68b3d9bd6b9b23cc903c145ee27664"
+      }
+    ],
+    "DBM-Party-BC": [
+      {
+        "path": "DBM-Party-BC.toc",
+        "originalSha256": [
+          "36be9bb99f73e1f253354f99f1df285b0a2f08d647f5f0c04af85f2e0833a527"
+        ],
+        "installedSha256": "ec2a3f1eefd91b755210a30e69b9e4f7b0b8ede0da5013024376a3db45d45ac8"
+      }
+    ],
+    "DBM-Party-BfA": [
+      {
+        "path": "DBM-Party-BfA.toc",
+        "originalSha256": [
+          "f0d24ff4eb7da9dbc7d1ae14e037028b1ab0350db41c92c4fda57f1a7ab4990f"
+        ],
+        "installedSha256": "0a95043ad6079eb21e33c761dba0b1e77f14ed2a64c18c029331170bc2ca8b8d"
+      },
+      {
+        "path": "TheUnderrot/ElderLeaxa.lua",
+        "originalSha256": [
+          "46368595b901842743fde78dc32dc4a91740cb45ef4e8c780cd0398a563a0946"
+        ],
+        "installedSha256": "e72230943cb339786c813e7ce4285ed511341553b56c1ce063d7a5b681395a4f"
+      },
+      {
+        "path": "TheUnderrot/InfestedCrawg.lua",
+        "originalSha256": [
+          "2347fe385739d72fd3bb3856c6fbc771ed3c44c1fbf3def20bf8561b963a8e35"
+        ],
+        "installedSha256": "7e5c881f948d8e6e24f380e164e0ed7939bd6534b3415450899414b6a62f6dc1"
+      },
+      {
+        "path": "TheUnderrot/SporecallerZancha.lua",
+        "originalSha256": [
+          "b0a9cff7870f9083fc4748f7df60190471255cc0fc847e3ed6d5508491c34002"
+        ],
+        "installedSha256": "f129f224eadb74c5c9ea8e11ec0e0719689a19b10f5eed16a12c2c9ee1cf2bc5"
+      },
+      {
+        "path": "TheUnderrot/Unbound.lua",
+        "originalSha256": [
+          "97b910f75ee155333ef8bc7310f1499c9d72d7e0679ff3cd31f4069968973a3f"
+        ],
+        "installedSha256": "809c186b7ef3c900a9ab35ad30de8492595dd9bc008910d39eb6dbfcb0f1a8be"
+      },
+      {
+        "path": "TheUnderrot/UnderrotTrash.lua",
+        "originalSha256": [
+          "e7fe7fe4a7fcbe22631165469838430026c327c0b6276344923b0653e638bb22"
+        ],
+        "installedSha256": "ed4b9bd3f305528ba4f8e685daa893ee95ce3c4191fee70331ca286ef775a101"
+      }
+    ],
+    "DBM-Party-Cataclysm": [
+      {
+        "path": "DBM-Party-Cataclysm.toc",
+        "originalSha256": [
+          "2ea47279a5aa1543b151f88a6aec97783eedc6ce1aca2e9d379757b2ac9aa9b5"
+        ],
+        "installedSha256": "4477a76c7c20bfec82958d06947e6ccd53f54ca0deaf4d023a1705e6892b70be"
+      },
+      {
+        "path": "TheStonecore/Corborus.lua",
+        "originalSha256": [
+          "fcc054b79912167916188e4e0e72c43e3491542774c9639cb56bf794999b6018"
+        ],
+        "installedSha256": "7f4bc2df3b8892100ddc62954930933bdd27d60146585eee394b393a23646d89"
+      },
+      {
+        "path": "TheStonecore/HighPriestessAzil.lua",
+        "originalSha256": [
+          "cb060208c4acd98b13fd07232b846fd5bf42cadce5b25491c576c5414baed5cd"
+        ],
+        "installedSha256": "c92767423f5bc07ac365607418aa244cae398533d039500cdfe6b0393c82588f"
+      },
+      {
+        "path": "TheStonecore/Ozruk.lua",
+        "originalSha256": [
+          "df98a741e36cf482bb18f1174e569336c65cf15472838f5a3af52f43f9569be0"
+        ],
+        "installedSha256": "a3bc40d56ca01fc2fb4f99ccb6be3be4d10194c6937a31bb1bc8b042b2c81bd3"
+      },
+      {
+        "path": "TheStonecore/Slabhide.lua",
+        "originalSha256": [
+          "06b2337eb5f1bcb39ec71200f3c0f08aa0928758d41f1447412aa502515ca636"
+        ],
+        "installedSha256": "504277dc417715145bf22598a8a9aa258cfeb202ee3bc8f87556e049309dd547"
+      },
+      {
+        "path": "TheStonecore/StonecoreTrash.lua",
+        "originalSha256": [
+          "9ff0a19781608d9e98caa8bd60ecf6e03ece0e7409988e495ec234ad0ced5444"
+        ],
+        "installedSha256": "ecd589d200ceb1912e0017bcf94974f115bc18f39a2296cb31e85fd8f032a1cf"
+      }
+    ],
+    "DBM-Party-Dragonflight": [
+      {
+        "path": "DBM-Party-Dragonflight.toc",
+        "originalSha256": [
+          "194ec300485c39242a6a1fcc16747635a4422456f0b7cc7a820f7c0d0832a777"
+        ],
+        "installedSha256": "f4fdd61a677b66e09c40cabf11a2872c10dfee422e36fbd5f806bd518e2cb947"
+      },
+      {
+        "path": "UldamanLegacyofTyr/Bromach.lua",
+        "originalSha256": [
+          "36e8cbe2364683e574ef0df5c199a81b032662aef9e23dda2fd80a7e45f3643e"
+        ],
+        "installedSha256": "c2809b317206b1ab7aa603221ec42555b8c352f947249ce133facf0b9ab165cb"
+      },
+      {
+        "path": "UldamanLegacyofTyr/ChronoLordDeios.lua",
+        "originalSha256": [
+          "abd75f2cdf8c03aa5ada96647a31065fa871e31b9293d7239ba3886625e9f5d1"
+        ],
+        "installedSha256": "812a5a1001f732a576c0cc357d07b295f9f9c79cf6b2b3fc7bc5f8e1c0539667"
+      },
+      {
+        "path": "UldamanLegacyofTyr/Emberon.lua",
+        "originalSha256": [
+          "f4eccf119f3bcf250bba728afa2ad9d3631752df97f1fa1ecf1a606bfa7d1e59"
+        ],
+        "installedSha256": "acbf4f4aed288ff20177a31f42792f2c8998061752d7e60ec67a895c6c1eb844"
+      },
+      {
+        "path": "UldamanLegacyofTyr/SentinelTalondras.lua",
+        "originalSha256": [
+          "bbdb3c015b6e0faf1e08fe689e50ad0759851028073502025b11d8e1876e719f"
+        ],
+        "installedSha256": "bb27c620ecada608bdaa0142066ec6072e319b39f29f7592c7fc9fa1ca66d404"
+      },
+      {
+        "path": "UldamanLegacyofTyr/TheLostDwarves.lua",
+        "originalSha256": [
+          "3abccdb32b454ed615e4671f6d07109d2385b789e9cd8ba00ae18f10b06acd2d"
+        ],
+        "installedSha256": "38fbaa39d6a43f7950dc7dd861a17d9f6feaf95b712a782cfd63d66c2a92e307"
+      },
+      {
+        "path": "UldamanLegacyofTyr/UldamanLegacyofTyrTrash.lua",
+        "originalSha256": [
+          "fb3b90b0b93d82c4442bf1998b6535205d8e92b703c2a2725c5a26a693058c2a"
+        ],
+        "installedSha256": "c96408d18bf459b80a91975bc81c3412735fb430827294aa650160ff117e8dd4"
+      }
+    ],
+    "DBM-Party-Forever": [
+      {
+        "path": "DBM-Party-Forever.toc",
+        "originalSha256": [
+          "85092c0b122f886a5e43592e62b7f9dd06befec51d515e298c20b4c3d4b95f8e"
+        ],
+        "installedSha256": "4c990a26c0628e5e9a47bc6594e90c14e473650b558bac47d976f27ee3ce2a67"
+      }
+    ],
+    "DBM-Party-Legion": [
+      {
+        "path": "CourtofStars/CoSTrash.lua",
+        "originalSha256": [
+          "f357893972f1755d1ab2f3f5511b3e8648fe47e6d81ef994ffa051f4e2f9488c"
+        ],
+        "installedSha256": "fbe8ee3b61886aff1846824fd72bcd8debf3b9a84c4a40edb83e08fcb022241a"
+      },
+      {
+        "path": "DBM-Party-Legion.toc",
+        "originalSha256": [
+          "eed4f5b71e23f780733236fead8cbf4daf47ae8dda491caa55d717c1250b6738"
+        ],
+        "installedSha256": "40dd1a89e5a1d33bec2f730d0d1519c8dace972b5f558dc1b519d85f1fb30de0"
+      }
+    ],
+    "DBM-Party-Midnight": [
+      {
+        "path": "DBM-Party-Midnight.toc",
+        "originalSha256": [
+          "e7358f8e9998da5a628d1f593fd2b4dfe9e85cfddb03e0932f9571cf4c66ff13"
+        ],
+        "installedSha256": "ea4c340075d5a043ddb25df6d92d622a65c83dd075934c5a52df6a6198f36ea1"
+      },
+      {
+        "path": "MagistersTerrace/ArcanotronCustos.lua",
+        "originalSha256": [
+          "c6383279f1f77a2bc72719123f9dafc947f2844d2c3c8c2f48636ce18da064af"
+        ],
+        "installedSha256": "9ddf95df8b84f3409fedb8516d403874a40a18769cfe7fefcb91968ec597fcfd"
+      },
+      {
+        "path": "MagistersTerrace/Degentrius.lua",
+        "originalSha256": [
+          "d7328290438d3f6763feacf4ff87f45cc8013f1b15c30c50cbe51fbccbab8ffb"
+        ],
+        "installedSha256": "9dce1f34caff9f0f9e8b0778032aef628e9a32661f5f44342c98ebd095c9a67a"
+      },
+      {
+        "path": "MagistersTerrace/Gemellus.lua",
+        "originalSha256": [
+          "4daea7e62891124d42d549676eb3f76077d3605a5a7e455221c30ccc868c008f"
+        ],
+        "installedSha256": "38c40f15c8b9b43a5916fc6cb302e996bd860080f20ab748c701842e6e811fc1"
+      },
+      {
+        "path": "MagistersTerrace/MagistersTerraceTrash.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "f548635b4038dae7df2d6b39a8c9de70816560cc209225487a68a644651f1f9f"
+      },
+      {
+        "path": "MagistersTerrace/SeranelSunlash.lua",
+        "originalSha256": [
+          "350e1d2b19b532c19ade204f0c6d752593849cfda78d393871027973f0ae6b4b"
+        ],
+        "installedSha256": "c38552a79ab90609a36a1f6bfa96001253c43ddee4d9223f3e73475a0b34cb76"
+      },
+      {
+        "path": "MaisaraCaverns/MaisaraCavernsTrash.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "bde09e2017e079eb328c3d0e9364f5a19340b9a14f1a20bfdfd401e4bac6c52f"
+      },
+      {
+        "path": "MaisaraCaverns/MurojinandNekraxx.lua",
+        "originalSha256": [
+          "289fb302291f704dcad24daac10698395fc0c068c52e487d429527b7e05d67b7"
+        ],
+        "installedSha256": "0422aafaf452c91f2ba02be30fa6c3799ee356a69a3251d1a2a541e0c6399ed3"
+      },
+      {
+        "path": "MaisaraCaverns/Raktul.lua",
+        "originalSha256": [
+          "6cf7f3412ac06e216d87ee2c994ba0c347cc99ff08be4f0f572929c78b0fd3d2"
+        ],
+        "installedSha256": "f70c5e3ea97c6ed253a32968dfa084e19f9cb780e7a27f18ec45ef367302474a"
+      },
+      {
+        "path": "MaisaraCaverns/Vordaza.lua",
+        "originalSha256": [
+          "754b193eefaef3c458d87745e3f8c3e72577681c566b81675e751f18596c95fd"
+        ],
+        "installedSha256": "5a7ca9657cf5ea73ce18d5f4d4d2f4dd0f702caf5d3d2845e906dd458906d1ed"
+      },
+      {
+        "path": "ThraegarsStand/DeepskarForemen.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "71204793d87fbd33a72aa6d5d3d5725497c7755ddcfbddfccda0ae80319720f9"
+      },
+      {
+        "path": "ThraegarsStand/Monokk.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "62df4c3c847e259226a1ced109ef76057e98a8317716513f06ea341e085d87ff"
+      },
+      {
+        "path": "ThraegarsStand/Stenvarg.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "5a9abe483dd991211576582e5a7a198134d49a841bb5c53b0f73fa2643999492"
+      },
+      {
+        "path": "ThraegarsStand/ThraegarsStandTrash.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "8f663bfdbc1ea9b630fafbf44abe287ce237f5d0075248fa8db16116e2b6207b"
+      },
+      {
+        "path": "localization.en.lua",
+        "originalSha256": [
+          "c250f1f242b43e8ff5625e5eb01b3b6133696f5cddab0890f327fff08bfff59f"
+        ],
+        "installedSha256": "beb648d4b2e2a6515cd6f1a60e86b9047dafec06ef488ab729d7b5093bca9531"
+      },
+      {
+        "path": "localization.kr.lua",
+        "originalSha256": [
+          "df8860721d7ed1e57060dbf659d3898d78d3655528451b886528af963a874267"
+        ],
+        "installedSha256": "ffcf7da24ca1ea55d7ecf5e05f6b83bd3b112102f9879fd172b84a7f5a60edd4"
+      },
+      {
+        "path": "localization.ru.lua",
+        "originalSha256": [
+          "587a001608e0c084e2fded3415dee146510adc46ab63ef5030f4a59bfc0e5737"
+        ],
+        "installedSha256": "6a702f403d660ab135180272a806741fe77309c784bbf63ba25e20a147c83988"
+      }
+    ],
+    "DBM-Party-MoP": [
+      {
+        "path": "DBM-Party-MoP.toc",
+        "originalSha256": [
+          "0f1129f426dc609925f74c4c453abffbae4d2cfcf739a7a6e08b9cb9f48812e8"
+        ],
+        "installedSha256": "365b161a617af4e93e7b4bfcdc46742d6989346a9a711556cdc5303aba5f6773"
+      }
+    ],
+    "DBM-Party-Shadowlands": [
+      {
+        "path": "DBM-Party-Shadowlands.toc",
+        "originalSha256": [
+          "8a4a1051c5dee8eb5cb7de8627ea393eafe99a92f4a3d83a0e111b59eecace69"
+        ],
+        "installedSha256": "ea633fb180c10d64878f8fde207a25b225bb19dfbffe062ae590e674adbcdeb1"
+      },
+      {
+        "path": "SanguineDepths/ExecutorTarvold.lua",
+        "originalSha256": [
+          "777e14f18a4711b8abf24392b6fa34023ae7bd8ac2803765be0182a3bf223cc3"
+        ],
+        "installedSha256": "b7d8e8bcd76c3f9f630823131326b50ce0b7c68ec677548b20e09d339def7c48"
+      },
+      {
+        "path": "SanguineDepths/GeneralKaal.lua",
+        "originalSha256": [
+          "7e619dd7ea170289f4a68d772e0045899e372f52f5074e0a57a8b27dcc81f215"
+        ],
+        "installedSha256": "8b88739e09ace2c1fb4386c8e70fadd98e34dc471d5cf38804450b5d3d886d1d"
+      },
+      {
+        "path": "SanguineDepths/GrandProctorBeryllia.lua",
+        "originalSha256": [
+          "f0f8e51acbce21b8f630ee55789ee1ff7d49a2f89530ca1ebe0dfae4fafcb678"
+        ],
+        "installedSha256": "8017c8b4f2a90bad7ac9749c74cf3bb2b453cb3feb1d4b594f808ba90b151bb3"
+      },
+      {
+        "path": "SanguineDepths/Kryxis.lua",
+        "originalSha256": [
+          "1e3defc282b1358f434ef29194e3640d5ea4601eb3c82d75e792688c7750e6fb"
+        ],
+        "installedSha256": "5b989858a34ed11f9c20e770b96fc92f9e6351d791375bf6b4435964565b61d7"
+      },
+      {
+        "path": "SanguineDepths/SanguineDepthsTrash.lua",
+        "originalSha256": [
+          "4764b804865c619a944aa97a183c0d4dfa37ea53663c0fd6489b0536922c99a9"
+        ],
+        "installedSha256": "df4ea89151bf52b21f6244bd632054810aa2af9c0e0a01bb672d1735bfcfcbf7"
+      }
+    ],
+    "DBM-Party-Vanilla": [
+      {
+        "path": "CHANGELOG.md",
+        "originalSha256": [
+          "46fdbaae1ce20797e3330459ad05f92c338a4f138db7e2070c349e78cb6fb528"
+        ],
+        "installedSha256": "f7a8b650db69450068bb02f9838e77e27d988f09517d161f0ebb1b466e1e0567"
+      },
+      {
+        "path": "Classic/localization.br.lua",
+        "originalSha256": [
+          "8a06543220e2d2fe9e2b86921125ca697101b93b1fb0eef93c83f1bf2bde89db"
+        ],
+        "installedSha256": "b012e9545ef2ac73ecd5168b59b3b115760c1339e8cbdb98d17e635f4b53e308"
+      },
+      {
+        "path": "Classic/localization.cn.lua",
+        "originalSha256": [
+          "c92cc2d539fba1282e59878ba86828842b04011dc34b9f03943336e6b0e18745"
+        ],
+        "installedSha256": "211d7be36685379b1efb17c54a44ab92c8811b6ba0bc143f35852e6d1a8cbe5d"
+      },
+      {
+        "path": "Classic/localization.de.lua",
+        "originalSha256": [
+          "014be59459530a1367ad28ee703ce9d147d6ed282615f021b3550931a20b318d"
+        ],
+        "installedSha256": "4c03c85b47a6e0ac66ab4f08131057cbd79aed61e18722610975083222df9471"
+      },
+      {
+        "path": "Classic/localization.en.lua",
+        "originalSha256": [
+          "72f8e38f7cdfe599c20adcccd1889350f6f8b8f9d721c534bfed8fb1c05d6f59"
+        ],
+        "installedSha256": "018ddc045637f19e3ab40a014f13feb2618aad5fbf591c2ef91ecc38f6ae1a86"
+      },
+      {
+        "path": "Classic/localization.es.lua",
+        "originalSha256": [
+          "ec0b4cfb6da1aa8d858aa02cc99f6d8600662b5f3db42fdebe5164fab5f640c1"
+        ],
+        "installedSha256": "a0d048a586ab515ec4bea3dbc9b3fbdc34a512fd1482f8ef752d8bcd9cf2fa70"
+      },
+      {
+        "path": "Classic/localization.fr.lua",
+        "originalSha256": [
+          "aa7f86790a63a7b7ebf3cfc44ff5a52788171daa451482c899f44d3d52cbc3d3"
+        ],
+        "installedSha256": "838466e92c87ff249ad3d3afad732ccbe37f21f40c8b5fa10f3a1d0faaeb32b8"
+      },
+      {
+        "path": "Classic/localization.kr.lua",
+        "originalSha256": [
+          "63caed9185ddf4876abbf345c8a8822b2a6673c7769a68ef1bcab7f7dc09564b"
+        ],
+        "installedSha256": "2b088dcf6a7f257e1cf5a59c53d040bfeee93357f50d20837e55f3082e5a2379"
+      },
+      {
+        "path": "Classic/localization.mx.lua",
+        "originalSha256": [
+          "4ea531610d7596092fd9c18e3987716fab65bb4183d740f9fb7ccfc344790b99"
+        ],
+        "installedSha256": "3708f161c6a36ba9fca9985ab0ea96c48a0e54e16f757225ac228a118c41dd12"
+      },
+      {
+        "path": "Classic/localization.ru.lua",
+        "originalSha256": [
+          "827cab4b247bb077ecdce4c18fec538d349b64551a16a054ff43ef72f6f53d28"
+        ],
+        "installedSha256": "adf83488ac7445efd3f024467979feb89d250b9443eb6e826ea70445dc9953e4"
+      },
+      {
+        "path": "Classic/localization.tw.lua",
+        "originalSha256": [
+          "a8e54c398c73684c4e9ad6953f7788318e1c1538b294dfa564e65f7c74869ba6"
+        ],
+        "installedSha256": "be3cad374185178f9c7b29b7f91e845b0076c4cd0484396f81900d4588a5387e"
+      },
+      {
+        "path": "DBM-Party-Vanilla.toc",
+        "originalSha256": [
+          "22331b0ca51129fdfaac0f4b0dec61453490b08111a2ab958f933a8ff666a933"
+        ],
+        "installedSha256": "00882807254c10de415e6675c36c52c726e9a2cd552d9d9ec5535bbe1ffdea1b"
+      },
+      {
+        "path": "Shared/BlackrockDepths/Theldren.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "d7a22fca8c8df5fc6787659fc4467802b673fcdd3029ddcdc1fb7e82652de6bd"
+      },
+      {
+        "path": "Shared/DireMaul/Isalien.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "3de6f54aeacf5e61a4b8d785933ae318f52aebb1468fcb346dfe90ac050d50ea"
+      },
+      {
+        "path": "Shared/LowerBlackrockSpire/MorGrayhoof.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "17aabfa6e8ff7ba1dbb9114423c40afe924419478021c84ca8b30076c4c2c2a7"
+      },
+      {
+        "path": "Shared/ScarletMonastery_Old/Herod.lua",
+        "originalSha256": [
+          "f68ed424b5b3db917f6c89c4831eb11206dfb41d694a1ac977f907979f32013d"
+        ],
+        "installedSha256": "c9302aeb6666e4a4d65e496efd3827a2f0a67b6e236a93e5c7104783dd43c293"
+      },
+      {
+        "path": "Shared/Stratholme/JarienandSothos.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "343edae0af5058c79280476be50f23242ae4abdc53ea61e69aa7460a22921dde"
+      }
+    ],
+    "DBM-Party-WarWithin": [
+      {
+        "path": "DBM-Party-WarWithin.toc",
+        "originalSha256": [
+          "36252e36732ba75419d16300a128cfb4260693e545aa33bbbddba1d9f803c0d8"
+        ],
+        "installedSha256": "7f8617d6f0aca91a314cd55ffcd6757b2631758355d63823c8061239e2b5b63e"
+      }
+    ],
+    "DBM-Party-WoD": [
+      {
+        "path": "DBM-Party-WoD.toc",
+        "originalSha256": [
+          "807be222a6d26a5a59b52923b26e792815cf93808aabf3d8ad3bdec0aedc41ea"
+        ],
+        "installedSha256": "346b74ddb80b5441a78d67bcb25d5eae4a4ab8572f341e0e194af8d3fec23f75"
+      },
+      {
+        "path": "IronDocks/GrimrailEnforcers.lua",
+        "originalSha256": [
+          "d11e9560170b5ebefe263798402f87a8ad90899d40f01f8edac814b7a1fb1d30"
+        ],
+        "installedSha256": "6a4645a48d050509babfd59c279b9dfff497dcb48ec83161a5b1661012267543"
+      },
+      {
+        "path": "IronDocks/IronDocksTrash.lua",
+        "originalSha256": [
+          null
+        ],
+        "installedSha256": "0d16023ab3cff651646b33031c9482c8ef33ab054eec7b52b25ab5ee7906679f"
+      },
+      {
+        "path": "IronDocks/Nokgar.lua",
+        "originalSha256": [
+          "2ed759c5b1028a6b857994ba35b34fbee00fcb6df12451afbbba7a265c9c9997"
+        ],
+        "installedSha256": "e1bed5999208839cc6ae60fbd428d73167d270a58b06ff010f206fd44d0a0053"
+      },
+      {
+        "path": "IronDocks/Oshir.lua",
+        "originalSha256": [
+          "358ce15120960aed158aa41ffcd1ba6c35a8b4af5b38b5ee620391b664cae617"
+        ],
+        "installedSha256": "77f6904de55fa39a49ca4dbd877a9bd609ff36f8be2a73bddce27c761f0587cc"
+      },
+      {
+        "path": "IronDocks/Skulloc.lua",
+        "originalSha256": [
+          "16dbe353e5bc4fa2b3e9e7ca8c177d723c0662ffecf79310c3365d48fedb768b"
+        ],
+        "installedSha256": "6ae9390a3742d1e7e3938edb4230fdd64414be7ffc74e30de58b76a409bac182"
+      },
+      {
+        "path": "localization.br.lua",
+        "originalSha256": [
+          "fce782cfbf18a3d2a7ceaa21a54bbbb0fcefade455bb45e872c3f8dd8d261306"
+        ],
+        "installedSha256": "e8744e640e1a039bb386728bdfd20172facd520a9f044a12529033f79b67e163"
+      },
+      {
+        "path": "localization.cn.lua",
+        "originalSha256": [
+          "97019c4c3b45530d794876f5278a61112e728f3b3871e6e8785e4c6b552b3930"
+        ],
+        "installedSha256": "0cc2a9291c0858ca356c5c845ea4549566bee89f3c71a9f8ff1bfd71d65f8f85"
+      },
+      {
+        "path": "localization.de.lua",
+        "originalSha256": [
+          "906f264117871d4fff07c00764e3c0f0cf3309f227c82466a555d685f1de81ed"
+        ],
+        "installedSha256": "a5890b7a9b3f1b5c9d940ca7ee5c585cb2fe40a94e6c1f86fb250011b8db33be"
+      },
+      {
+        "path": "localization.en.lua",
+        "originalSha256": [
+          "a4ae039d48111fbd5e08c9706f3e96610267bce7e6cc3990f333b7189b68dcaf"
+        ],
+        "installedSha256": "9f09491d45e150b45a86eb7af7733692a5d539dc2f28614cbc9564b4acc043a8"
+      },
+      {
+        "path": "localization.es.lua",
+        "originalSha256": [
+          "eec8547b81619ddaee531434db196409e0d4be7a399e59b44169d42165d3bfde"
+        ],
+        "installedSha256": "7c05c79a2c98b7c7590bbc07e0fff74924028a64c12071039a8efd085527792e"
+      },
+      {
+        "path": "localization.fr.lua",
+        "originalSha256": [
+          "43b63312485feafa99822c5ccc68a840a47201a65846badc4883e34cf1ed2ceb"
+        ],
+        "installedSha256": "678e3b610ec7625319d56a48a119b187e568bc86fcac34387fcd4faa50713426"
+      },
+      {
+        "path": "localization.kr.lua",
+        "originalSha256": [
+          "f8ca5a3822be9f226d54eedd79fafe7a4993c329eeae79884a5b68df48c6684f"
+        ],
+        "installedSha256": "cb3f8749da9be9595ca8d91d702c25fd30a66dd568351742485255fb8cd04647"
+      },
+      {
+        "path": "localization.ru.lua",
+        "originalSha256": [
+          "670a7f4ee2541296fe1708b6d51fec676273f5559a7df7a679d71324d513a8ca"
+        ],
+        "installedSha256": "1ae0462af8cdb4729655c896ed49ed9a881ef45747a8fa851c450aafdf6facdb"
+      },
+      {
+        "path": "localization.tw.lua",
+        "originalSha256": [
+          "c256b50b48eab1d7cebed39cc566024ba0ed96873afcd122c48a581e25b418ab"
+        ],
+        "installedSha256": "4a8d715bcf75fe27f18138b1cdbb84656204c90d0cacc3b99e3c1ac228f3500d"
+      }
+    ],
+    "DBM-Party-WotLK": [
+      {
+        "path": "DBM-Party-WotLK.toc",
+        "originalSha256": [
+          "13eca24167bc13fa270b5dd704ff979be110c268263b0589a7ef01752c54a797"
+        ],
+        "installedSha256": "6080bbf9546abf77eaabcf81541d9a886bda78ae7bd071820ae64fc437856727"
+      }
+    ],
+    "DBM-WorldEvents": [
+      {
+        "path": "DBM-WorldEvents.toc",
+        "originalSha256": [
+          "18f08d2c0a597721a229f4b3eb36292d4e9eaa36bbe9ed68ccf1dabf6e0dbdf9"
+        ],
+        "installedSha256": "4c10bfe29e8b9f7b382fccf936a44990abfaa18ef4b3378cd5a1bf251261ad5c"
+      }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official classic_titan 3.80.2.276 with host integration.
+-- BigFootChat by Terry, rebased on official classic_titan 3.80.2.280 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end
@@ -28,6 +28,63 @@ local defaults = {
         modules = { ["ICONFRAME"] = true, ["CHATFRAME"] = true },
     },
 }
+local types = Enum and Enum.AddOnRestrictionType
+local states = Enum and Enum.AddOnRestrictionState
+local getState = C_RestrictedActions and C_RestrictedActions.GetAddOnRestrictionState
+local chatRestricted, combatRestricted = false, false
+local inCombat = InCombatLockdown()
+
+local function isChatRestricted()
+    return chatRestricted or (C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown()) or false
+end
+
+function BFChatAddOn:IsChatRestricted()
+    return isChatRestricted()
+end
+
+function BFChatAddOn:IsReportRestricted()
+    return inCombat or combatRestricted or InCombatLockdown() or isChatRestricted()
+end
+
+local function refreshRestrictions(_, eventName, changedType, changedState)
+    if eventName == "PLAYER_REGEN_DISABLED" then
+        inCombat = true
+    elseif eventName == "PLAYER_REGEN_ENABLED" then
+        inCombat = false
+    elseif eventName == "PLAYER_ENTERING_WORLD" or not eventName then
+        inCombat = InCombatLockdown()
+    end
+
+    if types and states and getState then
+        -- 限制开始前就会派发事件，Activating 阶段也要立即停用。
+        local function restricted(kind)
+            if not kind then return false end
+            local state = eventName == "ADDON_RESTRICTION_STATE_CHANGED" and changedType == kind and changedState or getState(kind)
+            return state ~= states.Inactive
+        end
+        chatRestricted = restricted(types.Encounter) or restricted(types.ChallengeMode) or restricted(types.PvPMatch) or restricted(types.Chat)
+        combatRestricted = restricted(types.Combat)
+    end
+    BFChatAddOn:RefreshRestrictedButtons()
+end
+
+local restrictionEvents = CreateFrame("Frame")
+restrictionEvents:SetScript("OnEvent", refreshRestrictions)
+
+function BFChatAddOn:CanPrefillChat(text)
+    -- Insert 成功后，客户端仍可能在玩家按回车时拦截这条消息。
+    if not InCombatLockdown() and not isChatRestricted() then return true end
+    BFC_Print(string.format(L["Chat input restricted"], text))
+    return false
+end
+
+function BFChatAddOn:GetActiveChatBox()
+    if isChatRestricted() then return end
+    local active = ChatFrameUtil and ChatFrameUtil.GetActiveWindow or ChatEdit_GetActiveWindow
+    local box = active and active()
+    if box and not (box.IsForbidden and box:IsForbidden()) then return box end
+end
+
 local function generateIconMap()
     for index, entry in pairs(BFC_IconTable) do
         BFC_IconTableMap[entry[1]] = entry[2]
@@ -70,15 +127,6 @@ function BFCChatFrame_SavePos(self)
     db.frameposition =
         setpoint(point, rel, relp, xoff + self.endx - self.startx, yoff + self.endy - self.starty)
     self:SetPoint(getpoint(db.frameposition))
-end
-function BFChatAddOn:ParseLocalText(text)
-    for tag in string.gmatch(text, "|T([^:]+):%d+|t") do
-        if BFC_ReverseIconTableMap[tag] then
-            text = string.gsub(text, "|T[^:]+:%d+|t", BFC_ReverseIconTableMap[tag], 1)
-            return text, true
-        end
-    end
-    return text, false
 end
 local function parseText(text)
     if not isTextProcessable(text) then
@@ -161,44 +209,64 @@ function BFChatAddOn:OnInitialize()
     self:SetupOptions()
     generateIconMap()
 end
-local function SetWhisperMode(editbox)
-    editbox:SetAttribute("bfwhispermode", "true")
+-- Keep reply state outside Blizzard's edit boxes. Never inspect the outgoing message.
+local replyChannels = {}
+local function isWhisper(channel)
+    return channel == "WHISPER" or channel == "BN_WHISPER"
 end
-local function ClearWhisperMode(editbox)
-    editbox:SetAttribute("bfwhispermode", nil)
+
+local function getChatType(editBox)
+    if editBox.GetChatType then return editBox:GetChatType() end
+    return editBox:GetAttribute("chatType")
 end
-local function RestoreChatType(editbox, name, val)
-    if name == "bfwhispermode" then
-        if not editbox.bfChatType then
-            editbox.bfChatType = "SAY"
-        end
-        if not val then
-            editbox:SetAttribute("chatType", editbox.bfChatType)
-            ChatFrameEditBoxMixin.UpdateHeader(editbox)
-        end
+
+local function restoreReplyChannel(editBox)
+    local previous = replyChannels[editBox]
+    if not previous then return end
+    replyChannels[editBox] = nil
+    if not db.enableOldChatFrameStyle or isChatRestricted() then return end
+    local channel = getChatType(editBox)
+    if issecretvalue(channel) or not isWhisper(channel) then return end
+    if editBox.SetStickyType and editBox.SetChatType and editBox.UpdateHeader then
+        editBox:SetStickyType(previous)
+        editBox:SetChatType(previous)
+        editBox:UpdateHeader()
+    else
+        editBox:SetAttribute("stickyType", previous)
+        editBox:SetAttribute("chatType", previous)
+        if editBox.UpdateHeader then editBox:UpdateHeader() elseif ChatEdit_UpdateHeader then ChatEdit_UpdateHeader(editBox) end
     end
 end
+
+local function rememberReplyChannel()
+    if not db.enableOldChatFrameStyle then return end
+    local editBox = BFChatAddOn:GetActiveChatBox()
+    if not editBox then return end
+    local channel = getChatType(editBox)
+    if issecretvalue(channel) or not isWhisper(channel) then return end
+    local previous
+    if editBox.GetStickyType then previous = editBox:GetStickyType() else previous = editBox:GetAttribute("stickyType") end
+    if issecretvalue(previous) or not previous or isWhisper(previous) then return end
+    replyChannels[editBox] = previous
+    if editBox.ClearChat then
+        if not BFChatAddOn:IsHooked(editBox, "ClearChat") then
+            BFChatAddOn:SecureHook(editBox, "ClearChat", restoreReplyChannel)
+        end
+    elseif ChatEdit_ClearChat and not BFChatAddOn:IsHooked("ChatEdit_ClearChat") then
+        BFChatAddOn:SecureHook("ChatEdit_ClearChat", restoreReplyChannel)
+    end
+end
+
 function BFChatAddOn:EnableOldStyleReply()
-    hooksecurefunc(ChatFrameEditBoxMixin, "SendText", function(editBox)
-        local chatType = editBox:GetAttribute("chatType")
-        if chatType ~= "WHISPER" and chatType ~= "BN_WHISPER" then
-            editBox.bfChatType = chatType
+    for _, name in ipairs({"ReplyTell", "ReplyTell2"}) do
+        if ChatFrameUtil and ChatFrameUtil[name] then
+            self:SecureHook(ChatFrameUtil, name, rememberReplyChannel)
+        elseif _G["ChatFrame_" .. name] then
+            self:SecureHook("ChatFrame_" .. name, rememberReplyChannel)
         end
-    end)
-    hooksecurefunc(ChatFrameEditBoxMixin, "ClearChat", function(editBox)
-        ClearWhisperMode(editBox)
-    end)
-    ChatFrame1EditBox:HookScript("OnAttributeChanged", function(...)
-        if db.enableOldChatFrameStyle then
-            RestoreChatType(...)
-        end
-    end)
-    for _, name in ipairs({ "ReplyTell", "ReplyTell2" }) do
-        hooksecurefunc(ChatFrameUtil, name, function(chatFrame)
-            SetWhisperMode(ChatFrameUtil.ChooseBoxForSend(chatFrame))
-        end)
     end
 end
+
 function BFChatAddOn:FCF_FadeInChatFrame(chatFrame)
     BFChannelMuteButton:Show()
     UIFrameFadeIn(BFChannelMuteButton, CHAT_FRAME_FADE_TIME, 0.5, 1)
@@ -243,7 +311,8 @@ local function shortenChannelName(
     ...
 )
     if
-        not db.useshortname
+        isChatRestricted()
+        or not db.useshortname
         or not isTextProcessable(channelName)
         or not isTextProcessable(channelBaseName)
         or issecretvalue(zoneChannelID)
@@ -299,7 +368,8 @@ end
 
 local function filter(chatFrame, event, message, ...)
     if
-        not BFChatAddOn:GetModuleEnabled("ICONFRAME")
+        isChatRestricted()
+        or not BFChatAddOn:GetModuleEnabled("ICONFRAME")
         or not isTextProcessable(message)
         or not message:find("{", 1, true)
     then
@@ -311,26 +381,32 @@ local function filter(chatFrame, event, message, ...)
     end
     return false
 end
+local filterEvents = {
+    "CHAT_MSG_CHANNEL",
+    "CHAT_MSG_SAY",
+    "CHAT_MSG_YELL",
+    "CHAT_MSG_RAID",
+    "CHAT_MSG_RAID_LEADER",
+    "CHAT_MSG_PARTY",
+    "CHAT_MSG_PARTY_LEADER",
+    "CHAT_MSG_GUILD",
+    "CHAT_MSG_AFK",
+    "CHAT_MSG_DND",
+    "CHAT_MSG_INSTANCE_CHAT",
+    "CHAT_MSG_INSTANCE_CHAT_LEADER",
+    "CHAT_MSG_WHISPER",
+    "CHAT_MSG_WHISPER_INFORM",
+}
 function BFChatAddOn:OnEnable()
-    if self:IsHooked(ChatFrame1, "MessageEventHandler") then
-        self:Unhook(ChatFrame1, "MessageEventHandler")
+    restrictionEvents:RegisterEvent("PLAYER_ENTERING_WORLD")
+    restrictionEvents:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+    restrictionEvents:RegisterEvent("PLAYER_REGEN_DISABLED")
+    restrictionEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
+    if types and states and getState
+        and (not C_EventUtils or not C_EventUtils.IsEventValid or C_EventUtils.IsEventValid("ADDON_RESTRICTION_STATE_CHANGED")) then
+        restrictionEvents:RegisterEvent("ADDON_RESTRICTION_STATE_CHANGED")
     end
-    local filterEvents = {
-        "CHAT_MSG_CHANNEL",
-        "CHAT_MSG_SAY",
-        "CHAT_MSG_YELL",
-        "CHAT_MSG_RAID",
-        "CHAT_MSG_RAID_LEADER",
-        "CHAT_MSG_PARTY",
-        "CHAT_MSG_PARTY_LEADER",
-        "CHAT_MSG_GUILD",
-        "CHAT_MSG_AFK",
-        "CHAT_MSG_DND",
-        "CHAT_MSG_INSTANCE_CHAT",
-        "CHAT_MSG_INSTANCE_CHAT_LEADER",
-        "CHAT_MSG_WHISPER",
-        "CHAT_MSG_WHISPER_INFORM",
-    }
+    refreshRestrictions()
     for _, event in ipairs(filterEvents) do
         ChatFrameUtil.AddMessageEventFilter(event, filter)
     end
@@ -341,9 +417,13 @@ function BFChatAddOn:OnEnable()
     BFChannel_RefreshMuteButton()
 end
 function BFChatAddOn:OnDisable()
-    if self:IsHooked(ChatFrame1, "MessageEventHandler") then
-        self:Unhook(ChatFrame1, "MessageEventHandler")
+    restrictionEvents:UnregisterAllEvents()
+    wipe(replyChannels)
+    for _, event in ipairs(filterEvents) do
+        ChatFrameUtil.RemoveMessageEventFilter(event, filter)
     end
+    ChatFrameUtil.RemoveMessageEventFilter("CHAT_MSG_CHANNEL", shortenChannelName)
+    self:UnhookAll()
     self:UnhookEvents()
 end
 function BFChatAddOn:GetModuleEnabled(module)
