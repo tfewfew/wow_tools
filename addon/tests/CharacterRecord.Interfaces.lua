@@ -206,6 +206,7 @@ db.characters = {
         [18560]={name="月布", expires=env.time()-1},
     }},
     B={name="Beta", classId=8, cooldowns={
+        [19566]={name="筛盐", expires=env.time()+4294967+32580},
         [11479]={name="转化：点铁\r\n成金", expires=env.time()},
         [3859]={name="碧蓝丝质外衣", expires=env.time()},
         [1229504]={name="阵营旗帜", expires=env.time()},
@@ -229,6 +230,8 @@ assert(cooldowns[18560].expires == env.time()+60 and cooldowns[11479].expires ==
 assert(not cooldowns[3859] and not cooldowns[11480], "Ordinary recipes and a transient GCD must stay out of the record")
 assert(not db.characters.B.cooldowns[3859] and not db.characters.B.cooldowns[1229504],
     "Previously unverified cooldowns on offline characters must be removed before displaying notices")
+assert(db.characters.B.cooldowns[19566].expires == env.time()+32580,
+    "An offline Salt Shaker deadline must not include the unsigned millisecond cycle")
 assert(not scheduled and #messages == 1 and messages[1] == "|cffc79c6eAlpha|r 的 奥金锭 CD 已经抵达")
 for _, expected in ipairs({"|cffc79c6eAlpha|r 的 筛盐 CD 已经抵达", "|cff3fc7ebBeta|r 的 转化：点铁 成金 CD 已经抵达"}) do
     button:OnClick()
@@ -240,6 +243,39 @@ end
 popup:Hide()
 assert(#messages == 3 and not scheduled)
 print("PASS: " .. flavor .. " recipe cooldown interfaces, legacy record filtering and class-colored popup text.")
+
+do
+    local sample = assert(FindUpvalue(frame.OnEvent, "collect")).salt
+    local stamp, clock = 1700000000, 50000
+    env.GetServerTime = function() return stamp end
+    env.GetTime = function() return clock end
+    local function ReadSalt(start, duration, enabled, count, spell)
+        env.C_Container.GetItemCooldown = function(id)
+            assert(id == 15846)
+            return start, duration, enabled
+        end
+        env.C_Item = {GetItemCount=function(id) assert(id == 15846); return count end}
+        env.C_Spell = {GetSpellCooldown=function(id) assert(id == 19566); return spell end}
+        local record = {cooldowns={[19566]={expires=stamp+600}}}
+        sample(record)
+        return record.cooldowns[19566].expires
+    end
+    -- 71 hours total, 9h 3m remaining. Both raw start values represent the same instant.
+    local wrapped = 4294967.296 - 173020.25
+    local fallback = {startTime=wrapped, duration=255600, isEnabled=true}
+    assert(ReadSalt(wrapped, 255600, 1) == stamp+32580)
+    assert(ReadSalt(-173020.25, 255600, 1) == stamp+32580)
+    assert(ReadSalt(clock-30, 3600, 1, 1, fallback) == stamp+3570)
+    assert(ReadSalt(nil, nil, nil, nil, fallback) == stamp+32580)
+    assert(ReadSalt(0, 0, 1, 1, fallback) == 0)
+    assert(ReadSalt(0, 0, 1, 0) == stamp+600)
+    assert(ReadSalt(0, 0, 0, 1) == stamp+600)
+    assert(ReadSalt(secret, 255600, 1) == stamp+600)
+    assert(ReadSalt(clock+300, 255600, 1) == stamp+600)
+    assert(ReadSalt(clock, 1.5, 1) == stamp+600)
+    env.GetServerTime, env.GetTime, env.C_Container.GetItemCooldown, env.C_Item, env.C_Spell = nil, nil, nil, nil, nil
+    print("PASS: " .. flavor .. " Salt Shaker item/spell clock, availability and restricted value contracts.")
+end
 
 chunk = assert(loadfile(source .. "CharacterData.Library.lua"))
 setfenv(chunk, env)

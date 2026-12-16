@@ -5,8 +5,9 @@ local currentKey, changed, bankOpen, mailboxOpen, auctionOpen, inWorld
 local pending = {}
 local lastRestSample
 local queued, scanningRecipes
+local saltSpellID, saltItemID = 19566, 15846
+local cooldownClockPeriod = 2^32 / 1000
 local trackedCooldowns = {
-    [19566] = {name="筛盐", profession="制皮"},
     [17187] = {name="奥金锭", profession="炼金术"},
     [18560] = {name="月布", profession="裁缝"},
 }
@@ -355,8 +356,12 @@ local function SaveCooldown(record, id, name, remaining, profession)
     if not Number(id) or duration == nil then return end
     record.cooldowns = record.cooldowns or {}
     local existing = record.cooldowns[id]
-    -- Zero means available. Keep a recorded expiry so it can still be found at login.
-    if duration == 0 and (existing or not name) then return end
+    -- Preserve elapsed deadlines for login notices, but trust a ready Salt Shaker over a future deadline.
+    if duration == 0 then
+        if not name then return end
+        if existing and existing.expires ~= nil and
+            (id ~= saltSpellID or not Number(existing.expires) or existing.expires <= Now()) then return end
+    end
     local expires = duration > 0 and Now() + math.ceil(duration) or 0
     if not existing or existing.expires ~= expires then
         record.cooldowns[id] = {name=name, expires=expires, profession=profession}
@@ -364,10 +369,16 @@ local function SaveCooldown(record, id, name, remaining, profession)
     end
 end
 
-local function RemoveUntrackedCooldowns()
+local function NormalizeSavedCooldowns()
     for _, role in pairs(Database().characters) do
-        for id in pairs(role.cooldowns or {}) do
-            if not trackedCooldowns[id] and not module.client.recipeCooldownIDs[id] then
+        for id, cooldown in pairs(role.cooldowns or {}) do
+            if id == saltSpellID or trackedCooldowns[id] then
+                -- These short profession timers used raw start times. Repair old records even for offline alts.
+                local expires = Number(cooldown.expires)
+                if expires and math.abs(expires - Now() - cooldownClockPeriod) < cooldownClockPeriod / 2 then
+                    cooldown.expires = math.ceil(expires - cooldownClockPeriod)
+                end
+            elseif not module.client.recipeCooldownIDs[id] then
                 role.cooldowns[id] = nil
             end
         end
@@ -468,30 +479,48 @@ local function ShowCooldownNotice()
     ShowCooldownLines(lines)
 end
 
-function collect.salt(record)
-    if not C_Container or not C_Container.GetItemCooldown then return end
-    local start, duration = C_Container.GetItemCooldown(15846)
-    if Plain(start) and Plain(duration) and type(start) == "number" and type(duration) == "number" then
-        local remaining = start + duration - GetTime()
-        if duration > 2 and remaining > 0 then
-            SaveCooldown(record, 19566, "筛盐", remaining, "制皮")
-        elseif start == 0 and duration == 0 then
-            local count = Number(Safe(C_Item and C_Item.GetItemCount or GetItemCount, 15846))
-            if count and count > 0 then SaveCooldown(record, 19566, "筛盐", 0, "制皮") end
-        end
+-- A cooldown started before boot can have a start time one unsigned millisecond cycle ahead.
+local function CooldownRemaining(start, duration)
+    if not Plain(start) or type(start) ~= "number" or not Number(duration) then return end
+    if start == 0 and duration == 0 then return 0 end
+    if duration <= 2 or duration >= cooldownClockPeriod / 2 then return end
+    local elapsed = (GetTime() - start) % cooldownClockPeriod
+    if elapsed < duration then return duration - elapsed end
+end
+
+local function SpellCooldownRemaining(id)
+    local cooldown = Safe(C_Spell and C_Spell.GetSpellCooldown, id)
+    if type(cooldown) ~= "table" or not Plain(cooldown.isEnabled) or cooldown.isEnabled == false then return end
+    return CooldownRemaining(cooldown.startTime, cooldown.duration)
+end
+
+local function SaltItemRemaining()
+    local getCooldown = C_Container and C_Container.GetItemCooldown
+    if not getCooldown then return end
+    local ok, start, duration, enabled = pcall(getCooldown, saltItemID)
+    if not ok or not Plain(enabled) or enabled ~= 1 then return end
+    local remaining = CooldownRemaining(start, duration)
+    if remaining == 0 then
+        local count = Number(Safe(C_Item and C_Item.GetItemCount or GetItemCount, saltItemID))
+        if not count or count == 0 then return end
     end
+    return remaining
+end
+
+function collect.salt(record)
+    -- Only the carried item can confirm readiness. A spell lookup may report zero even during the item CD.
+    local remaining = SaltItemRemaining()
+    if remaining == nil then
+        remaining = SpellCooldownRemaining(saltSpellID)
+        if not remaining or remaining <= 0 then return end
+    end
+    SaveCooldown(record, saltSpellID, "筛盐", remaining, "制皮")
 end
 
 function collect.cooldowns(record)
     for id, entry in pairs(trackedCooldowns) do
-        local cooldown = Safe(C_Spell and C_Spell.GetSpellCooldown, id)
-        if type(cooldown) == "table" then
-            local start, duration = Number(cooldown.startTime), Number(cooldown.duration)
-            if start and duration and duration > 2 then
-                local remaining = start + duration - GetTime()
-                if remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
-            end
-        end
+        local remaining = SpellCooldownRemaining(id)
+        if remaining and remaining > 0 then SaveCooldown(record, id, entry.name, remaining, entry.profession) end
     end
     module.client.RecipeCooldowns(trackedCooldowns, function(id, name, remaining, profession)
         local entry = trackedCooldowns[id]
@@ -757,7 +786,7 @@ local handlers = {
     RUNE_UPDATED = function() if module.client.Runes then Queue("equipment") end end,
     SKILL_LINES_CHANGED = function() Queue("cooldowns", "recipes") end,
     UNIT_SPELLCAST_SUCCEEDED = function(_, unit, _, id)
-        if unit == "player" and (trackedCooldowns[id] or module.client.IsCraftingOpen()) then
+        if unit == "player" and (id == saltSpellID or trackedCooldowns[id] or module.client.IsCraftingOpen()) then
             Queue("salt", "cooldowns")
         end
     end,
@@ -847,7 +876,7 @@ events:SetScript("OnEvent", function(self, event, addon, ...)
         if addon ~= "wow_tools" then return end
         self:UnregisterEvent("ADDON_LOADED")
         self:RegisterEvent("LOADING_SCREEN_DISABLED")
-        RemoveUntrackedCooldowns()
+        NormalizeSavedCooldowns()
         local preferences = module.Preferences()
         local oldSwitches = type(wowDetectorDB) == "table" and wowDetectorDB.thirdPartyAddons
         if preferences.recordingPaused == nil and type(oldSwitches) == "table" and oldSwitches.character_info == false then
