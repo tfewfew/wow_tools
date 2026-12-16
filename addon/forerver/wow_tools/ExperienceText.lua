@@ -1,4 +1,4 @@
--- Forever 16001: append optional XP details through each native experience bar's text setter.
+-- Forever 16001: optional XP details for the native experience bars and chat messages.
 local module = {}
 WoWTools.experienceText = module
 
@@ -40,6 +40,11 @@ function module.IsJourneyEnabled()
     return type(config) == "table" and config.showXPJourney == true
 end
 
+function module.IsGainPercentEnabled()
+    local config = wowDetectorDB and wowDetectorDB.displayFonts
+    return type(config) == "table" and config.showXPGainPercent == true
+end
+
 local function IsActive()
     return module.IsEnabled() or module.IsPercentEnabled() or module.IsJourneyEnabled()
 end
@@ -52,6 +57,48 @@ local function RequiredXP()
         return nil
     end
     return maximum
+end
+
+local gainPatterns = {}
+local function AddGainPattern(template)
+    if type(template) ~= "string" then return end
+    -- The first sentence contains the total. Keep any rested/group breakdown intact.
+    local sentence = template:match("^(.-)。") or template:match("^(.-)%.") or template
+    local pattern = sentence:gsub("([%^%$%(%)%.%[%]%*%+%-%?])", "%%%1")
+    pattern = pattern:gsub("%%s", ".-"):gsub("%%d", "([%%d,]+)", 1)
+    gainPatterns[#gainPatterns + 1] = "^" .. pattern
+end
+AddGainPattern(ERR_QUEST_REWARD_EXP_I)
+AddGainPattern(ERR_ZONE_EXPLORED_XP)
+-- Named and unnamed zhCN gains each use both “获得” and “获得了”.
+AddGainPattern(COMBATLOG_XPGAIN_FIRSTPERSON)
+AddGainPattern(COMBATLOG_XPGAIN_FIRSTPERSON_GROUP)
+AddGainPattern(COMBATLOG_XPGAIN_FIRSTPERSON_UNNAMED)
+AddGainPattern(COMBATLOG_XPGAIN_FIRSTPERSON_UNNAMED_RAID)
+
+local function FilterXPGain(_, _, message, ...)
+    if (issecretvalue and issecretvalue(message)) or type(message) ~= "string" then return false end
+    for _, pattern in ipairs(gainPatterns) do
+        local _, last, digits = message:find(pattern)
+        if digits then
+            local gained = tonumber((digits:gsub(",", "")))
+            local maximum = RequiredXP()
+            if not gained or gained <= 0 or not maximum then return false end
+            local percent = string.format("（%.2f%%）", gained * 100 / maximum)
+            return false, message:sub(1, last) .. percent .. message:sub(last + 1), ...
+        end
+    end
+    return false
+end
+
+local filteringGains = false
+local function UpdateGainFilters()
+    local enabled = module.IsGainPercentEnabled()
+    if enabled == filteringGains then return end
+    local update = enabled and ChatFrameUtil.AddMessageEventFilter or ChatFrameUtil.RemoveMessageEventFilter
+    update("CHAT_MSG_COMBAT_XP_GAIN", FilterXPGain)
+    update("CHAT_MSG_SYSTEM", FilterXPGain)
+    filteringGains = enabled
 end
 
 local function RemainingXP(maximum)
@@ -158,8 +205,12 @@ local function SetOption(key, enabled)
     if type(wowDetectorDB) ~= "table" then return false, "插件尚未初始化。" end
     if type(wowDetectorDB.displayFonts) ~= "table" then wowDetectorDB.displayFonts = {} end
     wowDetectorDB.displayFonts[key] = enabled == true
-    UpdateEvents()
-    Refresh()
+    if key == "showXPGainPercent" then
+        UpdateGainFilters()
+    else
+        UpdateEvents()
+        Refresh()
+    end
     return true, enabled and "已开启并自动保存。" or "已关闭并自动保存。"
 end
 
@@ -175,10 +226,17 @@ function module.SetJourneyEnabled(enabled)
     return SetOption("showXPJourney", enabled)
 end
 
+function module.SetGainPercentEnabled(enabled)
+    return SetOption("showXPGainPercent", enabled)
+end
+
 events:RegisterEvent("PLAYER_ENTERING_WORLD")
 events:SetScript("OnEvent", function(_, event, unit)
     if event == "PLAYER_XP_UPDATE" and ((issecretvalue and issecretvalue(unit)) or unit ~= "player") then return end
-    if event == "PLAYER_ENTERING_WORLD" then UpdateEvents() end
+    if event == "PLAYER_ENTERING_WORLD" then
+        UpdateGainFilters()
+        UpdateEvents()
+    end
     Refresh()
     if event == "PLAYER_LEVEL_UP" then
         -- Read the new level's XP requirement again after the level-up event finishes.

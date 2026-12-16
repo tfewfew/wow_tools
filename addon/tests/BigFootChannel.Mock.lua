@@ -73,6 +73,15 @@ ChatFrameUtil = {
         mock.filters[event] = mock.filters[event] or {}
         table.insert(mock.filters[event], callback)
     end,
+    RemoveMessageEventFilter = function(event, callback)
+        for index, registered in ipairs(mock.filters[event] or {}) do
+            if registered == callback then
+                table.remove(mock.filters[event], index)
+                return
+            end
+        end
+        error("Unregistered chat filter for " .. event)
+    end,
     ChooseBoxForSend = function() return ChatFrame1EditBox end,
     AddChannel = function() mock.attached = true end,
     ReplyTell = Noop, ReplyTell2 = Noop,

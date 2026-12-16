@@ -527,6 +527,13 @@ StatusTrackingBarManager = {barContainers = {{bars = {[4] = xpBar}}}}
 function GetXPExhaustion() return 12345 end
 function UnitXP(unit) assert(unit == "player"); return 100 end
 function UnitXPMax(unit) assert(unit == "player"); return 1000 end
+-- zhCN GlobalStrings, Titan 3.80.2.71312 and Forever 1.60.1.71427.
+ERR_QUEST_REWARD_EXP_I = "获得经验值：%d"
+ERR_ZONE_EXPLORED_XP = "发现%s：获得%d点经验值"
+COMBATLOG_XPGAIN_FIRSTPERSON = "%s死亡，你获得%d点经验值。"
+COMBATLOG_XPGAIN_FIRSTPERSON_GROUP = "%s死亡，你获得了%d点经验值。（+%d点组队奖励）"
+COMBATLOG_XPGAIN_FIRSTPERSON_UNNAMED = "你获得了%d点经验值。"
+COMBATLOG_XPGAIN_FIRSTPERSON_UNNAMED_RAID = "你获得%d点经验值。（-%d点团队惩罚）"
 for line in io.lines(addon .. "wow_tools.toc") do
     if line:match("%.lua%s*$") or line:match("%.xml%s*$") then
         chatMock.LoadAddonFile(addon .. line:gsub("\\", "/"):gsub("%s+$", ""))
@@ -1359,7 +1366,7 @@ end
 assert(hoverControl and framerateControl and hoverControl:GetParent() == framerateControl:GetParent(),
     "Chat item hover must share the UI interface tab")
 do
-    local keys = {xpPercent = true, restedXP = true, xpJourney = true}
+    local keys = {xpPercent = true, restedXP = true, xpJourney = true, xpGainPercent = true}
     local xpControls = {}
     for _, frame in ipairs(frames) do
         local key = frame.definition and frame.definition.key
@@ -1403,6 +1410,31 @@ do
     journey.scripts.OnClick(journey)
     assert(wowDetectorDB.displayFonts.showXPJourney == false and not xpEvents.events.PLAYER_XP_UPDATE
         and xpText:GetText() == "100 / 1000", "Disabling the last XP option must restore native text")
+
+    local gain = assert(xpControls.xpGainPercent, "Missing XP gain percentage checkbox").definition
+    assert(not gain.isEnabled() and gain.setEnabled(true) and wowDetectorDB.displayFonts.showXPGainPercent)
+    local combat = assert(chatMock.filters.CHAT_MSG_COMBAT_XP_GAIN)
+    local system = assert(chatMock.filters.CHAT_MSG_SYSTEM)
+    assert(#combat == 1 and #system == 1 and not xpEvents.events.PLAYER_XP_UPDATE,
+        "XP gain filters must be independent of bar updates and third-party chat addons")
+    local originalMax = UnitXPMax
+    function UnitXPMax(unit) assert(unit == "player"); return 3000 end
+    local discard, text, sender, unused, id = combat[1](ChatFrame1, "CHAT_MSG_COMBAT_XP_GAIN",
+        COMBATLOG_XPGAIN_FIRSTPERSON_GROUP:format("7号目标", 38, 5), "sender", nil, 42)
+    assert(discard == false and text == "7号目标死亡，你获得了38点经验值（1.27%）。（+5点组队奖励）"
+        and sender == "sender" and unused == nil and id == 42, "XP filter must preserve the chat event tuple")
+    local function SystemText(message)
+        local blocked, replacement = system[1](ChatFrame1, "CHAT_MSG_SYSTEM", message)
+        assert(blocked == false)
+        return replacement
+    end
+    assert(SystemText(ERR_QUEST_REWARD_EXP_I:format(375)) == "获得经验值：375（12.50%）")
+    assert(SystemText(ERR_ZONE_EXPLORED_XP:format("第9区", 30)) == "发现第9区：获得30点经验值（1.00%）")
+    assert(not SystemText(secret) and not SystemText("你获得了15点公会经验。"))
+    function UnitXPMax() return 0 end
+    assert(not SystemText(ERR_QUEST_REWARD_EXP_I:format(375)))
+    UnitXPMax = originalMax
+    assert(gain.setEnabled(false) and not gain.isEnabled() and #combat == 0 and #system == 0)
 end
 assert(hoverControl.template == "UICheckButtonTemplate" and not hoverControl:GetChecked(),
     "Chat item hover must initially be optional")
