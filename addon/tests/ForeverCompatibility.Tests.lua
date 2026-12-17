@@ -3003,10 +3003,16 @@ do
     if flavor == "titan" then
         assert(overlay.events.UNIT_POWER_FREQUENT and overlay.events.UNIT_SPELLCAST_SUCCEEDED)
     end
-    local values = {}
+    local values, anchors = {}, {}
     for _, region in ipairs({overlay:GetRegions()}) do
-        if region.kind == "FontString" then values[#values + 1] = region:GetText() end
+        if region.kind == "FontString" then
+            values[#values + 1] = region:GetText()
+            anchors[#anchors + 1] = region.point
+        end
     end
+    assert(anchors[1][5] == anchors[2][5] and anchors[3][5] == anchors[4][5]
+        and anchors[1][5] > anchors[3][5] and anchors[1][4] == anchors[3][4] and anchors[2][4] == anchors[4][4],
+        "Live stats must anchor each value beside its label, with MP5 above speed")
     local mp5 = flavor == "titan" and "87" or "17"
     assert(values[1] == "五回" and values[2] == (TEST_THIRD_PARTY_DISABLED and "—" or mp5)
         and values[3] == "移速" and values[4] == (TEST_THIRD_PARTY_DISABLED and "—" or "150%"),

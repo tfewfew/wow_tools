@@ -3,7 +3,7 @@ WoWTools.liveStats = stats
 
 local frame = CreateFrame("Frame", nil, UIParent)
 frame:Hide()
-frame:SetSize(196, 28)
+frame:SetSize(100, 48)
 frame:SetClampedToScreen(true)
 frame:SetMovable(true)
 frame:EnableMouse(true)
@@ -13,22 +13,22 @@ local background = frame:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints()
 background:SetColorTexture(0.04, 0.06, 0.09, 0.82)
 local divider = frame:CreateTexture(nil, "ARTWORK")
-divider:SetSize(1, 14)
+divider:SetSize(80, 1)
 divider:SetPoint("CENTER")
-divider:SetColorTexture(1, 1, 1, 0.28)
+divider:SetColorTexture(1, 1, 1, 0.2)
 
-local function AddStat(label, offset, r, g, b)
+local function AddStat(label, y, r, g, b)
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    title:SetPoint("LEFT", frame, "LEFT", offset + 10, 0)
+    title:SetPoint("LEFT", frame, "LEFT", 10, y)
     title:SetText(label)
     title:SetTextColor(r, g, b)
     local value = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    value:SetPoint("RIGHT", frame, "LEFT", offset + 88, 0)
+    value:SetPoint("RIGHT", frame, "RIGHT", -10, y)
     return value
 end
 
-local manaText = AddStat("五回", 0, 0.47, 0.78, 1)
-local speedText = AddStat("移速", 98, 0.45, 0.94, 0.73)
+local manaText = AddStat("五回", 12, 0.47, 0.78, 1)
+local speedText = AddStat("移速", -12, 0.45, 0.94, 0.73)
 
 local function Place()
     local pos = wowDetectorDB.liveStatsPosition
