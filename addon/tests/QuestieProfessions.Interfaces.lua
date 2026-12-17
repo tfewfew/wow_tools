@@ -5,14 +5,14 @@ local modules = {
     QuestieCompat = {IsSpellKnown = function() return false end},
     QuestieQuest = {ResetAutoblacklistCategory = function(category) assert(category == "skill") end},
     QuestieLib = {AddonPath = "Interface\\AddOns\\Questie\\"},
-    Expansions = {Current = flavor == "titan" and 2 or 0, Wotlk = 2, MoP = 4},
     l10n = {translations = setmetatable({}, {__index = function(_, name) return {[name] = true} end})},
     QuestieCombatQueue = {Queue = function(_, callback) assert(type(callback) == "function") end},
     AvailableQuests = {CalculateAndDrawAll = function() end},
 }
 local createdModules = {}
 local env = setmetatable({
-    Questie = {Debug = function() end, db = {profile = {townsfolkKnownProfessions = false}}},
+    WOW_PROJECT_WRATH_CLASSIC = 11, WOW_PROJECT_CAMELOT = 18,
+    Questie = {IsForever = flavor == "forerver", Debug = function() end, db = {profile = {townsfolkKnownProfessions = false}}},
     ERR_QUEST_ACCEPTED_S = "Accepted %s", ERR_QUEST_COMPLETE_S = "Completed %s",
 }, {__index = _G})
 env.QuestieLoader = {
@@ -47,6 +47,12 @@ env.C_SkillInfo = {
     GetNumSkillLines = function() return count end,
     GetSkillLineInfoByID = function(id) return records[id] end,
 }
+-- ProfessionStations indexes its data by the expansion constants from this client.
+env.WOW_PROJECT_ID = env.Questie.IsForever and env.WOW_PROJECT_CAMELOT or env.WOW_PROJECT_WRATH_CLASSIC
+Load("Modules/Expansions.lua")
+local expansions = modules.Expansions
+assert(expansions.Current and expansions.Current == (env.Questie.IsForever and expansions.Era or expansions.Wotlk),
+    "Questie expansion mapping does not match the client")
 Load("Modules/QuestieProfessions.lua")
 local professions = modules.QuestieProfessions
 professions:Init()

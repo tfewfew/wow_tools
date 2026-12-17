@@ -19,6 +19,7 @@
   ],
   "loadOrder": [
     "Modules/QuestieCompat.lua",
+    "Modules/Expansions.lua",
     "Modules/QuestieProfessions.lua",
     "Modules/EventHandler/EventHandler.lua",
     "Modules/Map/ProfessionStations.lua"
