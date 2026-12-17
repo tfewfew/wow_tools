@@ -25,3 +25,9 @@ Map/Extras.lua 的视野外标记队列与 8 毫秒刷新门槛、3 毫秒单帧
 [Forever 正式包](https://github.com/openmap-world/openmap/releases/tag/v0.8.19) 的 ZIP SHA-256 为 `d38b5c9333a774394f3fae0a4e52d93767b39af466efc8a7d4a0570603bd3fe3`。WorldMap 的城市归属判断和视图尺寸重试仍未覆盖普通开图换底图后的倍率恢复。按原版和中文搜索副本分别登记缩放修复，保留 NameCN、导航搜索和副本中文显示。Stitch 与 v0.8.18 相同，沿用逐帧淡入。
 
 Extras 的刷新预算与 v0.8.18 一致。v0.8.17、v0.8.18 和 v0.8.19 均已内置视野外图标队列，移除 v0.8.15 的分帧刷新补丁，保留停止版本和三次源码核对记录。
+
+## 2026-12-17 更新至 v0.8.19.1
+
+[Forever 正式包](https://github.com/openmap-world/openmap/releases/tag/v0.8.19.1) 的 ZIP SHA-256 为 `57a8c4f2671d6dc1f88b548e54bc8ac032e3a94a0d989c99027c449592ab829c`，TOC 声明 16001。相对 v0.8.19 仅更新 8 个文件。使用 `sync-addon-release.ps1 -ReleaseName openmap-forever -Flavor forerver -ArchivePath <ZIP>` 校验版本、指纹及中文 TOC，再备份和更新。保留 NameCN、导航搜索、副本中文显示、WorldMap 缩放及 Stitch 淡入修复。
+
+新版在 Extras 后加载 QuestieLayer。Questie 12.21.0 提供图标枚举、坐标变换、视口及图标层级接口，支持共享图层。Extras 继续按 8 毫秒阈值和每帧 3 毫秒预算补绘视野外图标，维持 v0.8.17 起的停用边界。

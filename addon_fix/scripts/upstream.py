@@ -36,7 +36,7 @@ CURSE = {
     'WhisperMessenger': '1494311', 'TotemTimers': '6384', 'XanDurability': '28561',
     'TitanBistooltip': 'titanbistooltip', 'GatherMate2': '405809', 'Auctionator': 'auctionator',
     'ClassicItemBorders': 'classic-item-borders', 'CandyBuckets': 'candy-buckets',
-    'GatherBot': '487909',
+    'GatherBot': '487909', 'NoWCL': 'nowcl',
 }
 # Module names belonging to the same distribution share its release, not a second query.
 FAMILIES = {

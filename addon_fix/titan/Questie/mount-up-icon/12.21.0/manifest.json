@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "mount-up-icon",
+  "version": "12.21.0",
+  "patch": "fix.patch",
+  "patchSha256": "dc158212027919fb17d63327fb70a0b375c009cecff89c9ef6f0d511c33eb7f0",
+  "files": [
+    {
+      "path": "Questie/Questie.lua",
+      "originalSha256": "bf87850c861824c15f3fe9b097221a884fb5ddc0a9f7de0931675d78e4bf253b",
+      "patchedSha256": "70f634378c7c8a483306c259942c6d39b907b4f6b40f38995d43f5f4dd37f1a7"
+    }
+  ],
+  "loadOrder": [
+    "Modules/QuestieNameplate.lua",
+    "Questie.lua"
+  ]
+}

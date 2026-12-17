@@ -201,6 +201,21 @@
               }
             ],
             "checkedAt": "2026-12-14T13:48:30+00:00"
+          },
+          {
+            "version": "v0.8.19.1",
+            "reason": "RefreshAllData 和 HandlePin 仍以 PLACE_MS = 8 为阈值，将 OnView 之外的邻区图标按 LATE_MS = 3 分帧放置。QuestieShared 分支改用 SetUpQuestieLayer 共享图层，避免重复绘制。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "5b8ec9551306238ce975aa71872a28140461a8278654c1179e6b9f0043454c86"
+              },
+              {
+                "path": "OpenMap/Map/QuestieLayer.lua",
+                "sha256": "85179c7541fdf494d5a713f613e0f996299df311769bdaf632ca93e47e29302b"
+              }
+            ],
+            "checkedAt": "2026-12-17T00:01:27+00:00"
           }
         ]
       },
@@ -243,9 +258,9 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
-          "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.18.0/manifest.json",
-          "profession-panel-close/12.19.0/manifest.json"
+          "profession-panel-close/12.19.0/manifest.json",
+          "profession-panel-close/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -254,9 +269,9 @@
         "id": "quest-log-coalesce",
         "description": "全量任务日志扫描统一由一秒定时任务触发，同一秒内的请求合并并保留补查标记。",
         "variants": [
-          "quest-log-coalesce/12.14.0/manifest.json",
           "quest-log-coalesce/12.15.0/manifest.json",
-          "quest-log-coalesce/12.19.0/manifest.json"
+          "quest-log-coalesce/12.19.0/manifest.json",
+          "quest-log-coalesce/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -267,9 +282,9 @@
         "variants": [
           "tracker-details-on-open-map/12.13.0/manifest.json",
           "tracker-details-on-open-map/12.13.0/upgrade-popup.json",
-          "tracker-details-on-open-map/12.18.0/manifest.json",
           "tracker-details-on-open-map/12.19.0/manifest.json",
-          "tracker-details-on-open-map/12.20.0/manifest.json"
+          "tracker-details-on-open-map/12.20.0/manifest.json",
+          "tracker-details-on-open-map/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -279,7 +294,8 @@
         "description": "任务追踪器优先通过原生任务按钮打开地图侧栏详情，按钮缺失时通过地图任务日志补开详情。连续点击同一任务保留详情。",
         "variants": [
           "tracker-details-without-native-button/12.19.1/manifest.json",
-          "tracker-details-without-native-button/12.19.1/upgrade-map-details.json"
+          "tracker-details-without-native-button/12.19.1/upgrade-map-details.json",
+          "tracker-details-without-native-button/12.21.0/manifest.json"
         ],
         "requires": [
           {
@@ -294,9 +310,18 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.18.0/manifest.json",
           "minimap-quest-icons-only/12.19.0/manifest.json",
-          "minimap-quest-icons-only/12.20.0/manifest.json"
+          "minimap-quest-icons-only/12.20.0/manifest.json",
+          "minimap-quest-icons-only/12.21.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "mount-up-icon",
+        "description": "让任务图标及姓名板使用安装包内的 Icons/mount_up.tga，修正指向缺失的 .blp 文件的路径。",
+        "variants": [
+          "mount-up-icon/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -327,9 +352,9 @@
         "id": "hide-library-books",
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.19/manifest.json",
           "hide-library-books/1.60.1.20/manifest.json",
-          "hide-library-books/1.60.1.21/manifest.json"
+          "hide-library-books/1.60.1.21/manifest.json",
+          "hide-library-books/1.60.1.23/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

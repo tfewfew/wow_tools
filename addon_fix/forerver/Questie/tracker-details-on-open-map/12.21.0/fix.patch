@@ -1,8 +1,7 @@
 diff --git a/Questie/Modules/Tracker/TrackerUtils.lua b/Questie/Modules/Tracker/TrackerUtils.lua
-index fa9e0f5..94c9346 100644
 --- a/Questie/Modules/Tracker/TrackerUtils.lua
 +++ b/Questie/Modules/Tracker/TrackerUtils.lua
-@@ -83,15 +83,25 @@ function TrackerUtils:ShowQuestLog(quest)
+@@ -77,14 +77,24 @@
          return
      end
  
@@ -15,7 +14,7 @@ index fa9e0f5..94c9346 100644
          if InCombatLockdown() then
              Questie:Print(l10n("Can't open Quest Log while in combat. Open it manually."))
              return
-         end
++        end
 +        if WorldMapFrame and WorldMapFrame:IsVisible() then
 +            local questLog = WorldMapFrame.QuestLog
 +            if questLog and questLog:IsVisible() and QuestMapFrame_ShowQuestDetails then
@@ -28,7 +27,6 @@ index fa9e0f5..94c9346 100644
 +                QuestMapFrame_OpenToQuestDetails(quest.Id)
 +                return
 +            end
-+        end
+         end
          TaintWatch.Note("C_QuestLog.SetSelectedQuest", quest.Id)
          C_QuestLog.SetSelectedQuest(quest.Id)
-         -- Quests without a map (e.g. some writs) still open the map, on the player's zone

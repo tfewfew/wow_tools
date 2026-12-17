@@ -1,8 +1,7 @@
 diff --git a/Questie/Modules/Options/QuestieOptionsDefaults.lua b/Questie/Modules/Options/QuestieOptionsDefaults.lua
-index 8f3d051..51317f8 100644
 --- a/Questie/Modules/Options/QuestieOptionsDefaults.lua
 +++ b/Questie/Modules/Options/QuestieOptionsDefaults.lua
-@@ -85,6 +85,7 @@ function QuestieOptionsDefaults:Load()
+@@ -85,6 +85,7 @@
              enableTooltipDroprates = true,
              enableMapIcons = true,
              enableMiniMapIcons = true,
@@ -11,13 +10,14 @@ index 8f3d051..51317f8 100644
              bugWorkarounds = true,
              hideIconsOnContinents = false,
 diff --git a/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua b/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua
-index f2a772c..e924cbf 100644
 --- a/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua
 +++ b/Questie/Modules/Options/NativeOptions/NativeOptionsIcons.lua
-@@ -532,6 +532,22 @@ function QuestieOptionsEngine.tabs.icons:Initialize()
+@@ -530,6 +530,22 @@
+                         set = function(_, value)
+                             Questie.db.profile.enableMiniMapIcons = value
                              QuestieQuest:ToggleNotes(value)
-                         end,
-                     },
++                        end,
++                    },
 +                    minimapQuestIconsOnly = {
 +                        type = "checkbox",
 +                        order = 4.15,
@@ -32,16 +32,13 @@ index f2a772c..e924cbf 100644
 +                            else
 +                                MapIconVisibility.ShowManualIcons(true)
 +                            end
-+                        end,
-+                    },
+                         end,
+                     },
                      alwaysGlowMinimap = {
-                         type = "checkbox",
-                         order = 4.2,
 diff --git a/Questie/Modules/Map/MapIconVisibility.lua b/Questie/Modules/Map/MapIconVisibility.lua
-index ca097cf..1aded36 100644
 --- a/Questie/Modules/Map/MapIconVisibility.lua
 +++ b/Questie/Modules/Map/MapIconVisibility.lua
-@@ -115,17 +115,18 @@ local function _ShouldShowManualIcon(icon)
+@@ -115,17 +115,18 @@
      end
  
      if icon.miniMapIcon then
@@ -63,7 +60,7 @@ index ca097cf..1aded36 100644
                      icon:FakeShow()
                  end
              end
-@@ -133,12 +134,13 @@ function MapIconVisibility.ShowManualIcons()
+@@ -133,12 +134,13 @@
      end
  end
  
@@ -80,10 +77,9 @@ index ca097cf..1aded36 100644
                  end
              end
 diff --git a/Questie/Modules/Map/QuestieMap.lua b/Questie/Modules/Map/QuestieMap.lua
-index f40e73f..23ac3d4 100644
 --- a/Questie/Modules/Map/QuestieMap.lua
 +++ b/Questie/Modules/Map/QuestieMap.lua
-@@ -631,7 +631,7 @@ function QuestieMap:DrawManualIcon(data, areaID, x, y, typ)
+@@ -651,7 +651,7 @@
          if isUnexplored or (not Questie.db.profile.enableMapIcons) then
              icon:FakeHide()
          end
@@ -93,10 +89,9 @@ index f40e73f..23ac3d4 100644
          end
      end
 diff --git a/Questie/Localization/Translations/Options/Icons.lua b/Questie/Localization/Translations/Options/Icons.lua
-index d8b2e06..c6eb271 100644
 --- a/Questie/Localization/Translations/Options/Icons.lua
 +++ b/Questie/Localization/Translations/Options/Icons.lua
-@@ -146,6 +146,11 @@ local iconOptionsLocales = {
+@@ -146,6 +146,11 @@
          ["zhCN"] = "启用或停用小地图上的所有图标",
          ["zhTW"] = "顯示/隱藏小地圖上的所有圖示",
      },

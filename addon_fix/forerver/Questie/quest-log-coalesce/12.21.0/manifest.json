@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "plugin": "Questie",
   "id": "quest-log-coalesce",
-  "version": "12.14.0",
+  "version": "12.21.0",
   "patch": "fix.patch",
-  "patchSha256": "987fe656445d23b039d1d20278a0ed51763f06bba6b97320f81873b198b71f76",
+  "patchSha256": "c4bda5c33a356ab8549474ff1237eb6b5f500b89e7c3f3d1818f47e730c6e5a2",
   "files": [
     {
       "path": "Questie/Modules/EventHandler/QuestEventHandler.lua",
-      "originalSha256": "8938998c272403a21c1e69fa2c360461f2d9d0b3b01ec221e210205683a489b7",
-      "patchedSha256": "221393d1fe415eabddfb2106f12c78511a8544bdb51e962bf233e16ed1d12e63"
+      "originalSha256": "1682be170c8d08e08a23a4f70e8fe6b6c2e8ae960bbee4198505cde8f71cd973",
+      "patchedSha256": "d41c53c724ba7b6e46768da93620572cb85353cc7168066c2cc214cf180f44af"
     }
   ],
   "loadOrder": [

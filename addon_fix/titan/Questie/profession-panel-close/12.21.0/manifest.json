@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "plugin": "Questie",
   "id": "profession-panel-close",
-  "version": "12.16.0",
+  "version": "12.21.0",
   "patch": "fix.patch",
-  "patchSha256": "e2847c5ef2a540c2a7a26e63d30156d603ffc41300f5b628d48633d9f1044169",
+  "patchSha256": "bc6ec88e1612f9664bf62a548b7852660c91403bb939c287a57aa8d2fb92ae3a",
   "files": [
     {
       "path": "Questie/Modules/QuestieProfessions.lua",
@@ -13,8 +13,8 @@
     },
     {
       "path": "Questie/Modules/EventHandler/EventHandler.lua",
-      "originalSha256": "239f0b88fa83b33367e19203cf08487d622603d151679d99eed5799d99fdd833",
-      "patchedSha256": "e7d3166f505ee5403b769e422035907ed7c76d805e361c6a36466b8da010dd76"
+      "originalSha256": "425d7f69a2849b278b0be7b4bcc4662e9723fc155bed097f276f0141450b30af",
+      "patchedSha256": "89d0a0391eca7fc65716d4595f5d6cfa19506aae1f15f737ab8e4e615bd0f787"
     }
   ],
   "loadOrder": [

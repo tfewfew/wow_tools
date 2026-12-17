@@ -1,3 +1,4 @@
+diff --git a/Questie/Modules/QuestieProfessions.lua b/Questie/Modules/QuestieProfessions.lua
 --- a/Questie/Modules/QuestieProfessions.lua
 +++ b/Questie/Modules/QuestieProfessions.lua
 @@ -36,6 +36,77 @@
@@ -108,6 +109,7 @@
  
      for professionId, _ in pairs(temporaryPlayerProfessions) do
          if not playerProfessions[professionId] then
+diff --git a/Questie/Modules/EventHandler/EventHandler.lua b/Questie/Modules/EventHandler/EventHandler.lua
 --- a/Questie/Modules/EventHandler/EventHandler.lua
 +++ b/Questie/Modules/EventHandler/EventHandler.lua
 @@ -4,6 +4,17 @@
@@ -128,7 +130,7 @@
  
  -------------------------
  --Import modules.
-@@ -130,22 +141,14 @@
+@@ -132,22 +143,14 @@
          QuestieTracker.HandleZoneChanged()
      end)
  
@@ -159,7 +161,7 @@
      Questie:RegisterBucketEvent("CHAT_MSG_COMBAT_FACTION_CHANGE", 2, function()
          QuestEventHandler.ReputationChange()
          _EventHandler:ChatMsgCompatFactionChange()
-@@ -590,7 +593,7 @@
+@@ -595,7 +598,7 @@
      end
  end
  

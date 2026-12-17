@@ -18,9 +18,9 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
-          "profession-panel-close/12.16.0/manifest.json",
           "profession-panel-close/12.18.0/manifest.json",
-          "profession-panel-close/12.19.0/manifest.json"
+          "profession-panel-close/12.19.0/manifest.json",
+          "profession-panel-close/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -29,9 +29,18 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.18.0/manifest.json",
           "minimap-quest-icons-only/12.19.0/manifest.json",
-          "minimap-quest-icons-only/12.20.0/manifest.json"
+          "minimap-quest-icons-only/12.20.0/manifest.json",
+          "minimap-quest-icons-only/12.21.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "mount-up-icon",
+        "description": "让任务图标及姓名板使用安装包内的 Icons/mount_up.tga，修正指向缺失的 .blp 文件的路径。",
+        "variants": [
+          "mount-up-icon/12.21.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -98,6 +107,17 @@
               }
             ],
             "checkedAt": "2026-12-13T00:34:16+00:00"
+          },
+          {
+            "version": "11.425",
+            "reason": "11.425 的 RollFrame.lua 新增主拾取人检查，六个 EncounterLootDropRollState 枚举仍逐项短路保护并提供默认值。经典拾取分支继续调用 C_LootHistory.GetItem 和 GetPlayerInfo。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "65c7c7334b14d177dbd669d1451e47ac919b7d4446a380104bd10a1dca6d8070"
+              }
+            ],
+            "checkedAt": "2026-12-17T00:01:27+00:00"
           }
         ]
       },

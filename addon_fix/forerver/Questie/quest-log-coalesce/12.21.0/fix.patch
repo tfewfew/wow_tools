@@ -1,8 +1,7 @@
 diff --git a/Questie/Modules/EventHandler/QuestEventHandler.lua b/Questie/Modules/EventHandler/QuestEventHandler.lua
-index c382c95..4f952c3 100644
 --- a/Questie/Modules/EventHandler/QuestEventHandler.lua
 +++ b/Questie/Modules/EventHandler/QuestEventHandler.lua
-@@ -12,6 +12,8 @@ local TaintWatch = QuestieLoader:ImportModule("TaintWatch")
+@@ -12,6 +12,8 @@
  QuestEventHandler.private = QuestEventHandler.private or {}
  ---@type QuestLogCache
  local QuestLogCache = QuestieLoader:ImportModule("QuestLogCache")
@@ -11,7 +10,7 @@ index c382c95..4f952c3 100644
  ---@type QuestieQuest
  local QuestieQuest = QuestieLoader:ImportModule("QuestieQuest")
  ---@type QuestieJourney
-@@ -69,6 +71,8 @@ local deletedQuestItem = false
+@@ -73,6 +75,8 @@
  local lastMarkerQuestEventTime = 0
  local MARKER_EVENT_TIMEFRAME = 20 -- seconds
  local questLogRetryTimer
@@ -20,7 +19,7 @@ index c382c95..4f952c3 100644
  -- The fallback doubles its delay each time it fires without resolving loading, so a quest that never
  -- loads costs one scan every few minutes instead of every 20s for the whole session.
  local QUEST_LOG_RETRY_MAX_DELAY = 320 -- seconds; 20, 40, 80, 160, then 320
-@@ -571,8 +575,8 @@ end
+@@ -587,8 +591,8 @@
  
  --- Does a full scan of the quest log and updates every quest that is in the QUEST_ACCEPTED state and which hash changed
  --- since the last check
@@ -31,7 +30,7 @@ index c382c95..4f952c3 100644
      Questie.Debug(Questie.DEBUG_INFO, "Running full questlog check")
      -- Cancel only when a scan actually runs. Cancelling on every incoming event would lose recovery when
      -- QuestLogUpdate skips the scan because its marker expired. This also covers scans started by other callers.
-@@ -647,6 +651,11 @@ function _QuestEventHandler:UpdateAllQuests(doRetryWithoutChanges)
+@@ -663,6 +667,11 @@
  
              QuestieAPI.PropagateQuestUpdate(questId, objIds, QuestieAPI.Enums.QuestUpdateTriggerReason.QUEST_UPDATED)
          end
@@ -40,13 +39,13 @@ index c382c95..4f952c3 100644
 +            QuestgiverFrame.RecheckGreeting()
 +            QuestgiverFrame.RecheckGossip()
 +        end
-         QuestieCombatQueue:Queue(function()
-             C_Timer.After(1.0, function()
-                 -- Don't update tracker if we're in a pet battle
-@@ -667,6 +676,24 @@ function _QuestEventHandler:UpdateAllQuests(doRetryWithoutChanges)
+         JourneyWindow.Refresh() -- A quest can be ready to turn in now
+         _QuestEventHandler.QueueTrackerUpdate()
+     else
+@@ -674,6 +683,24 @@
+         lastMarkerQuestEventTime = GetTime()
      end
  end
- 
 +--- Merges full-scan requests into one scan one second after the first request.
 +---@param doRetryWithoutChanges boolean
 +function _QuestEventHandler:UpdateAllQuests(doRetryWithoutChanges)
@@ -65,6 +64,6 @@ index c382c95..4f952c3 100644
 +    end)
 +end
 +
+ 
  local lastTimeQuestRelatedFrameClosedEvent = -1
  --- Blizzard does not fire any event when quest items are received or retrieved from sources other than looting.
- --- So we hook events which fires once or twice after closing certain frames and do a full quest log check.

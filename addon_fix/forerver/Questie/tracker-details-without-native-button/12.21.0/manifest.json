@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "tracker-details-without-native-button",
+  "version": "12.21.0",
+  "patch": "fix.patch",
+  "patchSha256": "fecfe8b9d1c60b228a81d15b56256d690cd56fa3069003d3611a25f2cdc10911",
+  "files": [
+    {
+      "path": "Questie/Modules/Tracker/LinePool/TrackerQuestLogButton.lua",
+      "originalSha256": "8ca7c246abe73723b39b02ed1dc64b14d2c87b9a3a5340118cfeea044e20fdd1",
+      "patchedSha256": "938b997cb8f6243641d166cc3047d548bfb2010c95fa4caddac6cfaffb8e8af2"
+    }
+  ],
+  "loadOrder": [
+    "Modules/TaintWatch/TaintWatch.lua",
+    "Modules/QuestieCompat.lua",
+    "Modules/Tracker/TrackerUtils.lua",
+    "Modules/Tracker/TrackerShortcuts.lua",
+    "Modules/Tracker/LinePool/TrackerQuestLogButton.lua",
+    "Modules/Tracker/LinePool/TrackerLine.lua"
+  ]
+}

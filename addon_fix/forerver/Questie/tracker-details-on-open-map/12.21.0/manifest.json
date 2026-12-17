@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "plugin": "Questie",
   "id": "tracker-details-on-open-map",
-  "version": "12.18.0",
+  "version": "12.21.0",
   "patch": "fix.patch",
-  "patchSha256": "4bc575a50e9e589a837b4f6917c774e8ec3d13b52713fd92c6b4b3d372e39955",
+  "patchSha256": "0b132b0f21f983ca2ab829fb463640c7b3b78c1eadce7888c6027011210f381b",
   "files": [
     {
       "path": "Questie/Modules/Tracker/TrackerUtils.lua",
-      "originalSha256": "3a694863aac6700090f406e40bb3b8a0bfca2fb048791873c62a763c1c445026",
-      "patchedSha256": "4af3f658761b8a3e46ad647988b30d233c9374cd4d1aab9dc51778dcc53f76db"
+      "originalSha256": "713f790df01d211f46f02ee766af91432556d725acce83a28d04dde21661c134",
+      "patchedSha256": "a19a8352b017964700e8e6edb06d756dea3aa9dc68a3a7ea1fc84b864fbdd8e2"
     }
   ],
   "loadOrder": [
