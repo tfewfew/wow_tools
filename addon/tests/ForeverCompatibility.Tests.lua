@@ -2956,5 +2956,61 @@ do
             and specs[2].nodes[1].edges[1].target == 21, "Trait selection or prerequisite binding failed")
     end
 end
+do
+    local control, overlay
+    for _, frame in ipairs(frames) do
+        if frame.definition and frame.definition.key == "liveStats" then
+            assert(not control and frame.template == "UICheckButtonTemplate"
+                and frame:GetParent() == framerateControl:GetParent(), "Live stats requires one Interface checkbox")
+            control = frame.definition
+        end
+        local login = frame.scripts.OnEvent
+        if frame.events.PLAYER_LOGIN and login and debug.getinfo(login, "S").source:match("LiveStats%.lua$") then
+            overlay = frame
+        end
+    end
+    assert(control and control.isEnabled == WoWTools.liveStats.IsEnabled
+        and control.setEnabled == WoWTools.liveStats.SetEnabled and not control.isEnabled())
+    assert(overlay and overlay:GetParent() == UIParent and overlay.scripts.OnDragStart and overlay.scripts.OnDragStop)
+
+    -- Initialize the saved setting against the native power and movement return tuples.
+    Enum.PowerType = {Mana = 0}
+    function GetUnitSpeed(unit)
+        assert(unit == "player")
+        if TEST_THIRD_PARTY_DISABLED then return secret, secret, secret, secret end
+        return 10.5, 7, 14, 4.72
+    end
+    function GetManaRegen(...)
+        assert(select("#", ...) == 0)
+        if TEST_THIRD_PARTY_DISABLED then return secret, secret end
+        return 17.5, 3.5
+    end
+    if flavor == "titan" then
+        function UnitHasMana(unit) assert(unit == "player"); return 1 end
+        function UnitPower(unit, power) assert(unit == "player" and power == 0); return 250 end
+        function GetTime() return 100 end
+        function overlay:RegisterUnitEvent(event, unit)
+            assert(unit == "player" and (event == "UNIT_POWER_FREQUENT" or event == "UNIT_SPELLCAST_SUCCEEDED"))
+            self.events[event] = true
+        end
+    else
+        function UnitPowerMax(unit, power) assert(unit == "player" and power == 0); return 500 end
+        function UnitAffectingCombat(unit) assert(unit == "player"); return true end
+    end
+    wowDetectorDB.showLiveStats = true
+    overlay.scripts.OnEvent(overlay, "PLAYER_LOGIN")
+    assert(control.isEnabled() and overlay.scripts.OnUpdate and overlay.scripts.OnHide)
+    if flavor == "titan" then
+        assert(overlay.events.UNIT_POWER_FREQUENT and overlay.events.UNIT_SPELLCAST_SUCCEEDED)
+    end
+    local values = {}
+    for _, region in ipairs({overlay:GetRegions()}) do
+        if region.kind == "FontString" then values[#values + 1] = region:GetText() end
+    end
+    local mp5 = flavor == "titan" and "87" or "17"
+    assert(values[1] == "五回" and values[2] == (TEST_THIRD_PARTY_DISABLED and "—" or mp5)
+        and values[3] == "移速" and values[4] == (TEST_THIRD_PARTY_DISABLED and "—" or "150%"),
+        "Expected client MP5 and current speed, respecting restricted stats")
+end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")
     .. " module exports, native templates and typed UI/API compatibility.")
