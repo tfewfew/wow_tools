@@ -1,0 +1,70 @@
+{
+  "version": "11.426",
+  "downloadUrl": "https://www.curseforge.com/wow/addons/pig/files/10378967",
+  "packageSha256": "04c821aadac24edf6f8cc2556d21ffef20f2401bcec89016406c3e5e7c62df2a",
+  "flavors": [
+    "titan",
+    "forerver"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "!Pig": [
+      {
+        "path": "!Pig.toc",
+        "originalSha256": [
+          "74721ac9ca77d7f2e4104a150d2a4ef7d1dc67d225c57dbcada652a4c3537d7f"
+        ],
+        "installedSha256": "a0064d2b2a31aa0954a77af925f6411efaaf7a1924eb091a627de84cb0322f91"
+      },
+      {
+        "path": "!Pig_Forever.toc",
+        "originalSha256": [
+          "10db3676c712e5421904a8d1046cff9387dd8102edc00b5aa9cbae97c1a8d1aa"
+        ],
+        "installedSha256": "c8471e8b6d305bfadf00ab55ef201cb1a92cdb6e5379a36209c67e4d58936870"
+      },
+      {
+        "path": "!Pig_Mainline.toc",
+        "originalSha256": [
+          "cb43877cd84706cb15c3122c833e6bb92714fd8b12ab28616a95f92c40471e55"
+        ],
+        "installedSha256": "b185457db540f73e9b94643030bbc44ac56f58acd12077d43247bd8fe052b3f9"
+      },
+      {
+        "path": "BagBank/fun.lua",
+        "originalSha256": [
+          "9acb84f68c05e21c63e374bce897f65b5c313868350eadb5f85b76a2bb5cdef1"
+        ],
+        "installedSha256": "f4692456eed3570a70790c9c141e6fdad2b2ee0f82c32529318db68f3fbff213"
+      },
+      {
+        "path": "Chat/Options.lua",
+        "originalSha256": [
+          "c89f4a4ed2963e3188c3c98d22c31ef730031b086246ebcba7dcaa5cd8a053b6"
+        ],
+        "installedSha256": "c2c5f148b3e047766afa71a59bc5bdc3f5e9fccdf75d468746153b8feb4e35f0"
+      },
+      {
+        "path": "Chat/QuickChat_Keyword.lua",
+        "originalSha256": [
+          "c48816d51e66dfe564aa4849c1dd7c801dd13fd517b3b9395b1dd2cf6010f8d4"
+        ],
+        "installedSha256": "b3fc0bf23ce569e462fff9067f4a866a7a97087265b0ff77b0447c59c3e6c9aa"
+      },
+      {
+        "path": "Shared/ActionFun.lua",
+        "originalSha256": [
+          "82ff19c248dff5248e2fed0e30c17df0385fb9cd3a7b9413bc3bba7441587329"
+        ],
+        "installedSha256": "5b81825bfa3f4a4f55704d4d7cb9bedff898c9308c1eeee01d4fb9fab3f6bc7d"
+      },
+      {
+        "path": "Tooltip/Tooltip.lua",
+        "originalSha256": [
+          "c7cfce399adcf159ed21d1c9272134d62a847bd6e999683b9736ffa831b336e9"
+        ],
+        "installedSha256": "af47624f5c477b67c51b109420e3ede7a0ae5f6055ca86f2687c946cd70d3fe0"
+      }
+    ]
+  }
+}

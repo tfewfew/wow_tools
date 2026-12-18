@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory=$true)][string]$ArchivePath,
-    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-core','dbm-dungeons','dbm-raids-vanilla','dungeons-forever','openmap-forever','questiedb-wrath')][string]$ReleaseName,
+    [Parameter(Mandatory=$true)][ValidateSet('bigfoot-titan','dbm-core','dbm-dungeons','dbm-raids-vanilla','dungeons-forever','openmap-forever','pig','questiedb-wrath','titan-bis-tooltip')][string]$ReleaseName,
     [Parameter(Mandatory=$true)][ValidateSet('titan','forerver')][string]$Flavor,
     [switch]$CheckOnly
 )

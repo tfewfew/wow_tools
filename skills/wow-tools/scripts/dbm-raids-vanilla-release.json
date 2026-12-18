@@ -1,7 +1,7 @@
 {
-  "version": "r844",
-  "downloadUrl": "https://www.curseforge.com/wow/addons/dbm-vanilla/files/10291826",
-  "packageSha256": "1b0e1ba8ed19913bf6e8bc491591ff5d91b7b9a7c74a3e5913261d774f993c04",
+  "version": "r845",
+  "downloadUrl": "https://www.curseforge.com/wow/addons/dbm-vanilla/files/10396064",
+  "packageSha256": "5f6c62a76e13474469dd6db944ea4e9ff204ca2f1c37222a50742e54443197a0",
   "flavors": [
     "titan",
     "forerver"
@@ -12,16 +12,16 @@
       {
         "path": "CHANGELOG.md",
         "originalSha256": [
-          "7be6d947a0abe1cb1d8356fb304ddd7ceb9b65b2d52c4b896094b29823f0508f"
+          "08357eae45f9953492068bb3b214139dcbb86778a0acef91ebe07853edb31bd5"
         ],
-        "installedSha256": "08357eae45f9953492068bb3b214139dcbb86778a0acef91ebe07853edb31bd5"
+        "installedSha256": "eb12fb9889916aaaa2ffd6e22c28842bb679bf83a5231a76c5c859d1051c6005"
       },
       {
         "path": "DBM-Raids-Vanilla.toc",
         "originalSha256": [
-          "f1e2e8d08998a7ea7ec309525961b20c5987911083699375efa9ecc607dd8f0c"
+          "2d6fe7c547db856a8a402bca0611a4df6a8c6dba49be7e1d560fe63b0089c26f"
         ],
-        "installedSha256": "2d6fe7c547db856a8a402bca0611a4df6a8c6dba49be7e1d560fe63b0089c26f"
+        "installedSha256": "5985f5361f3cebc56227daaac814983c88fa6dc89a5aefd9cf6caaadfcd0dba2"
       }
     ]
   }

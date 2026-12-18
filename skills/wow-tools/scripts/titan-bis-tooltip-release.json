@@ -1,0 +1,302 @@
+{
+  "version": "4.28",
+  "downloadUrl": "https://www.curseforge.com/wow/addons/titanbistooltip/files/10405830",
+  "packageSha256": "0ed3f4fa455e69a81705e9cd1f669cd41baca5f2356e4d29353cd318fd29f923",
+  "flavors": [
+    "titan"
+  ],
+  "archivePrefix": "",
+  "modules": {
+    "TitanBistooltip": [
+      {
+        "path": "TitanBistooltip.toc",
+        "originalSha256": [
+          "9b286b7ffaa499344bb2e8e77e252e9330d60135c98f4eb54c82c1303355eb84"
+        ],
+        "installedSha256": "5550a21a9cebca968eb12275e8b7e57d029fea74ec83cb0ffc6ffbe61accd4d5"
+      },
+      {
+        "path": "hexin/Core.lua",
+        "originalSha256": [
+          "bf981e15a5ddc711d160561da5050b527c87d80d13148839951c6c62ecbd4006"
+        ],
+        "installedSha256": "76c12cf4bea266b6ae76981062a2bb1520dc8dd178698ccc01094b636f233d1a"
+      },
+      {
+        "path": "shuju/bis/Death knight/Blood dps.lua",
+        "originalSha256": [
+          "4e536ef5983d5f5b0b942cf75a62f39a2b4560c0635df33560f698ce38d0fc50"
+        ],
+        "installedSha256": "28be1893e8aaa508c7362f82a9df990518368b376dcced602a721dfef176d385"
+      },
+      {
+        "path": "shuju/bis/Death knight/Blood tank.lua",
+        "originalSha256": [
+          "753164e7036ccd80d6241e2535c2db7193005dddcf887036c14c84be98f52047"
+        ],
+        "installedSha256": "28e0b1a2fe48496ce3d830c37db1d37eb72133af0beba153e78f71b126895f9c"
+      },
+      {
+        "path": "shuju/bis/Death knight/Frost.lua",
+        "originalSha256": [
+          "913097f863183a45d32700c112422f4496a69f52b7d546fa374087d025ea1f44"
+        ],
+        "installedSha256": "7750e700e003ff4348a1ec2f75a707a401c4a05f08d631ac423dca69e825ccd9"
+      },
+      {
+        "path": "shuju/bis/Death knight/Unholy.lua",
+        "originalSha256": [
+          "f730b41a74bac0cf7e81ffdcf5ca6a44e9090bbd333bc755d4c0a90b31eeaac6"
+        ],
+        "installedSha256": "2021b73bcd0e3045284a0d938ac125750c8c71066caeb17d1302f096f1336686"
+      },
+      {
+        "path": "shuju/bis/Druid/Balance.lua",
+        "originalSha256": [
+          "4869f3117f9eba272eaf7d9ceee09090362c9b9a25caf4169bd74ab63b9ad279"
+        ],
+        "installedSha256": "f88926ed32c1b484a9b41fb7c8b66cd8a8d7b6caf37984cbdf411d215d96f4b7"
+      },
+      {
+        "path": "shuju/bis/Druid/Feral dps.lua",
+        "originalSha256": [
+          "0d0f1cf7a0362bed7f719f60a9ad9726cede842aeb26064b3c8d6cff3a88f0df"
+        ],
+        "installedSha256": "e4c9ae3b7721dd046c9674af7c18a499f209f3de7f66e20c6f244efdfdf31bb8"
+      },
+      {
+        "path": "shuju/bis/Druid/Feral tank.lua",
+        "originalSha256": [
+          "f7ac330e2c4013adcd79feb9d743fae9b44ec039fdbad18712d53f972d1bce45"
+        ],
+        "installedSha256": "e1b51fbaeb35c07556b8d0a80d81b8fa813a6a519d37edc89ec5568e0833930e"
+      },
+      {
+        "path": "shuju/bis/Druid/Restoration.lua",
+        "originalSha256": [
+          "e95a991223e934b6966750d1ea618491559d3521b3fa2c3fb61546e128aab75b"
+        ],
+        "installedSha256": "1f0a9e176170ff776b4c8353c5e6687b559ae980ca062113d61cda0ae646de85"
+      },
+      {
+        "path": "shuju/bis/Hunter/Beast mastery.lua",
+        "originalSha256": [
+          "0225eec07c0f52b36ed832fa874d3d764f449e18cb0a4eb1c2ff93236bf5af04"
+        ],
+        "installedSha256": "c5570e61727f2da162ff50142eb49c575f5d50e220a1cfbbb20042f9312da629"
+      },
+      {
+        "path": "shuju/bis/Hunter/Marksmanship.lua",
+        "originalSha256": [
+          "c6967a31220a951624f3df1e04930a7d014579ec5acf75974b764371b70bc0cf"
+        ],
+        "installedSha256": "26da1b81632760755a5df1737335d43174f73339e7ed52e42be669acb1055c09"
+      },
+      {
+        "path": "shuju/bis/Hunter/Survival.lua",
+        "originalSha256": [
+          "04f1d88561bffe28cf45110cb54835259d7a201fa30945bc1b2715e69e9d34ce"
+        ],
+        "installedSha256": "2d9a6f72fd1dbf2b413b2ae30b7b48ca3e2bf882f3f16747f0a93ca0d9e2c15d"
+      },
+      {
+        "path": "shuju/bis/Mage/Arcane.lua",
+        "originalSha256": [
+          "81ee9764de0a7d6809ec0b98116824be7c3aeddea419c78640e66a3639fd1c42"
+        ],
+        "installedSha256": "7c0b5c155f36c12bf011ceed454437cf32fc8acf4da3a87148467c1f0fcbada9"
+      },
+      {
+        "path": "shuju/bis/Mage/Fire.lua",
+        "originalSha256": [
+          "52830f7dc8fac752df3d46431610f9666885dfc7dbe6e4f9ada77e6e6a036916"
+        ],
+        "installedSha256": "e78b4d4f74fe634864566d5c5033ad37329f16af31ef4b866af9b25e67986b12"
+      },
+      {
+        "path": "shuju/bis/Mage/Frost.lua",
+        "originalSha256": [
+          "ed276d18bde3b899c45f7b61dafb4aacba17d9ff7fa9dd4d09110b879bf5c57a"
+        ],
+        "installedSha256": "e7bdeeab35791417b4c976942fa9cd7c4aafd11b8ee660c416751e98e3bc13da"
+      },
+      {
+        "path": "shuju/bis/Paladin/Holy.lua",
+        "originalSha256": [
+          "9454ba1ee0188ce847f24d99e3fa86086fef35e1c05fd23f19ce00b441179826"
+        ],
+        "installedSha256": "4c537aa710a9ced90176e2e34b18f7b7ec37b1571d303683291f2ff74b1e0807"
+      },
+      {
+        "path": "shuju/bis/Paladin/Protection.lua",
+        "originalSha256": [
+          "d22faf26fc645bd804f65bc09e7c46e5c1cfb4cb35259caa0a2f163393bb9671"
+        ],
+        "installedSha256": "6f49ab15276d9af9381b231333028b0799c0d0e7200d8d3317b61dc062767d17"
+      },
+      {
+        "path": "shuju/bis/Paladin/Retribution.lua",
+        "originalSha256": [
+          "1f69a8f3a59b139de728a2f36d64c193fa19e1382bb5c53e136893ae70dea223"
+        ],
+        "installedSha256": "3493b01871a2a09f5aa4b1bf1244378b066f211ae2f8ea8770f028f0d1c4ff51"
+      },
+      {
+        "path": "shuju/bis/Priest/Discipline.lua",
+        "originalSha256": [
+          "00924a9ee8139d5535143ccecc9874713f7483c3bb06c52c376e3840a2669ac0"
+        ],
+        "installedSha256": "0eeb028fb47a8167234a0d1cbfc1dd9b0dbb5bf015bfd4240cda134e3ddbf16f"
+      },
+      {
+        "path": "shuju/bis/Priest/Holy.lua",
+        "originalSha256": [
+          "b5ada0dd96013e1b891377223627287087727fb40c153eb321812589c8355e39"
+        ],
+        "installedSha256": "41237a96a0838cbf54e96c2a5105f6127985ff7b2cca1f3249dd5f1d8143f06c"
+      },
+      {
+        "path": "shuju/bis/Priest/Shadow.lua",
+        "originalSha256": [
+          "d0f5e5b6c5f0a40de2fe09b5e7417c9a668bd50f96aa511335a9dbd0b3192f3d"
+        ],
+        "installedSha256": "6a16b5ebe4d24c193adb47eaa35dd7df723060657d373b8ef4f8a524aec4efee"
+      },
+      {
+        "path": "shuju/bis/Rogue/Assassination.lua",
+        "originalSha256": [
+          "2eb89a8a0de3e28cfa8fe976abe645caf95ddcfdccbab5aeb33ac372f1f8941c"
+        ],
+        "installedSha256": "3d11c7e947a55aa0e2545632330c0629fa415790f3a6ea9e07d972d3b64852a4"
+      },
+      {
+        "path": "shuju/bis/Rogue/Combat.lua",
+        "originalSha256": [
+          "7ce81c658cd9070ddf2593a70c3d68267a9cb0fc7836a516f5237a5702f1683f"
+        ],
+        "installedSha256": "b3dbb568993830b112a0eccc9923df8cd91d750e8942b7182abd46a89bce7916"
+      },
+      {
+        "path": "shuju/bis/Rogue/Subtlety.lua",
+        "originalSha256": [
+          "6ab0291a48e52e9fb28a7c550b1141a5c571ed2be8875a8cc44e4010aaf2d1f2"
+        ],
+        "installedSha256": "8411d05d7fcb87eb9363f87f7de08232e04b649f64d19316c0af42b2e20b496e"
+      },
+      {
+        "path": "shuju/bis/Shaman/Elemental.lua",
+        "originalSha256": [
+          "12b0ec240ee494bc67b86907a92a23e109b80969568f6106d021387c39527f9a"
+        ],
+        "installedSha256": "fbb1072a7dcbc24705284e4662700b0ec765079ebf98183b48a702514e7945cc"
+      },
+      {
+        "path": "shuju/bis/Shaman/Enhancement.lua",
+        "originalSha256": [
+          "50f3b79531a396087792ef5f165f89626c532742f7384eac764e26f49cc1e660"
+        ],
+        "installedSha256": "9cd4ac2cbbab7cf55978c9b69ebf081d2bc270a8db7e548e9fb2ea5b50a2ff5c"
+      },
+      {
+        "path": "shuju/bis/Shaman/Restoration.lua",
+        "originalSha256": [
+          "f64616aa7effcfdbef3a423e3998a864a2439d80eb9d6b85569ef55d0cd51e7f"
+        ],
+        "installedSha256": "7b48f3646750d6e85ea725b32c3f4022e37ca28c731961a051b47ad7efd0ea80"
+      },
+      {
+        "path": "shuju/bis/Warlock/Affliction.lua",
+        "originalSha256": [
+          "6694bcce2a695146e64dee74910df8d5db96fab0cf68e4fcb2b292c6d90fba2e"
+        ],
+        "installedSha256": "36d3b4070fb07cd68d74eca51df273e8bdbefca2fd89388d7bb802de3310856a"
+      },
+      {
+        "path": "shuju/bis/Warlock/Demonology.lua",
+        "originalSha256": [
+          "33613fe27703c7a516ff6c40424880dfc6c557114648d3ec53b4c305d7d852ba"
+        ],
+        "installedSha256": "ddc0d5f6249eef51a022fe821cadda774c2eb757741746a2313bac8a4e0d15f2"
+      },
+      {
+        "path": "shuju/bis/Warlock/Destruction.lua",
+        "originalSha256": [
+          "c521f543d10c296736e35bb35e3b4e232967baa14223f33f375676539ce7cbed"
+        ],
+        "installedSha256": "8932fb8d39c50d694a44da790eea66355e731629343fbfa0d2e46d1d33784a79"
+      },
+      {
+        "path": "shuju/bis/Warrior/Arms.lua",
+        "originalSha256": [
+          "d04ae7c0db46958df2dcefad739dc5c24b2706e3c63062fd12702ae31b687bf0"
+        ],
+        "installedSha256": "21790a01208906152b8d087b3fa4474dd5eb0a8c2823c0eff7221e8a8f413753"
+      },
+      {
+        "path": "shuju/bis/Warrior/Fury.lua",
+        "originalSha256": [
+          "e0f53fd846cb0052abcb78ebcea4e0cdf07db1923853031cf36fba0cb9bde733"
+        ],
+        "installedSha256": "66ae1309ebe0cec558375303c1ce83cca6a6aaac4e664e6a6e536d62bbf18c51"
+      },
+      {
+        "path": "shuju/bis/Warrior/Protection.lua",
+        "originalSha256": [
+          "82782bd83281f122a02a43cd3e802311b61a2ff421c9ee352b63d0b9363b9fd4"
+        ],
+        "installedSha256": "f0d1f43ba471f1a2041c1dfa89e5e7470345c17367efbc3fb31911147bf86b07"
+      },
+      {
+        "path": "wendang/CHANGELOG.txt",
+        "originalSha256": [
+          "b4582e4b24396b0b0a5ce3cdc15eb4060fdc5a7f2ff6c816b0415ea0dc278105"
+        ],
+        "installedSha256": "d4c615f5d7ddbe058d12e25fc6a4ffd188da0af58227130bb6063a44df56476b"
+      }
+    ],
+    "TitanBistooltip_WS": [
+      {
+        "path": "KP_EnhPlan.lua",
+        "originalSha256": [
+          "97853bdc6d93d5d7141255c40e010eb6ceaa0da80de8bbe334575a3d24a63fe6"
+        ],
+        "installedSha256": "6e661e66dcf4850c4d77cdddca7d5f22e147bf701953fb35d899fa22dea37d4f"
+      },
+      {
+        "path": "KP_WS.lua",
+        "originalSha256": [
+          "b992f270cbc520a9e91a3c02ca1ff9890aa804b3b08334970ecd3ebc1b4f7ac9"
+        ],
+        "installedSha256": "fae237ec4ebdd0b6063fd8f969ab636fa8c97b11173ea6b62527f3a65de9b1af"
+      },
+      {
+        "path": "TitanBistooltip_WS.toc",
+        "originalSha256": [
+          "337409f5dff1918659f791ebc3930c3788bf834372fa08dcf95432d015511a04"
+        ],
+        "installedSha256": "2eca5973df5bf390049ee36faf83fce4d24463cea5ea3b1d68a0350a89842a06"
+      },
+      {
+        "path": "WSRank.lua",
+        "originalSha256": [
+          "0fdc7b86ad2b06027840de24efb9f9065c177269cc0230d2cda0c7ea4297ee06"
+        ],
+        "installedSha256": "922096404688a2d3734a86f5c24531c6a4732c2aa2257cbda55f876b1d058e7b"
+      },
+      {
+        "path": "kp_equipeffect.lua",
+        "originalSha256": [
+          "eaa50eede6d0a41bc4d515e2247187458660e7fcd10e5e72d6d25168996cef67"
+        ],
+        "installedSha256": "bd84b667587a21fc3cd00f5408281ce2fd73680718cc9ba205b6c04370d13b15"
+      },
+      {
+        "path": "ws_equips.lua",
+        "originalSha256": [
+          "52640c05278f540c3a6fc9a32e05ee552a60d64d62e57a772cc53b09796f8024"
+        ],
+        "installedSha256": "c879f4c1ab76e92e0cbd8f7ef11a163a791f2dc999b52f7740d752546cd8c468"
+      }
+    ]
+  }
+}

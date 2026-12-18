@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official forever 1.60.1.6 with host integration.
+-- BigFootChat by Terry, rebased on official forever 1.60.1.7 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end
@@ -33,6 +33,7 @@ local states = Enum and Enum.AddOnRestrictionState
 local getState = C_RestrictedActions and C_RestrictedActions.GetAddOnRestrictionState
 local chatRestricted, combatRestricted = false, false
 local inCombat = InCombatLockdown()
+local pendingChannelSync, announceChannelSync = false, false
 
 local function isChatRestricted()
     return chatRestricted or (C_ChatInfo and C_ChatInfo.InChatMessagingLockdown and C_ChatInfo.InChatMessagingLockdown()) or false
@@ -66,6 +67,13 @@ local function refreshRestrictions(_, eventName, changedType, changedState)
         combatRestricted = restricted(types.Combat)
     end
     BFChatAddOn:RefreshRestrictedButtons()
+    if not BFChatAddOn:IsReportRestricted() then
+        if pendingChannelSync then
+            BFChatAddOn:ApplyWorldChannelMute(db.mute, announceChannelSync)
+        end
+        local resume = WoWTools.bigfootChannel.ResumeWorldChannel
+        if resume then resume() end
+    end
 end
 
 local restrictionEvents = CreateFrame("Frame")
@@ -171,7 +179,9 @@ function BFChatAddOn:UnhookEvents()
     self:UnregisterAllEvents()
 end
 function BFChatAddOn:Refresh()
+    local previous = db
     db = self.db.profile
+    if previous and previous ~= db then self:ApplyWorldChannelMute(db.mute) end
     BFCChatFrame:SetMovable(db.enablechatchannelmove)
     if WoWTools.bigfootChannel.RefreshCopy then
         WoWTools.bigfootChannel.RefreshCopy()
@@ -415,9 +425,14 @@ function BFChatAddOn:OnEnable()
     self:SecureHook("FCF_FadeOutChatFrame")
     self:EnableOldStyleReply()
     BFChannel_RefreshMuteButton()
+    if db.mute then self:ApplyWorldChannelMute(true) end
 end
 function BFChatAddOn:OnDisable()
     restrictionEvents:UnregisterAllEvents()
+    if db.mute and not self:IsReportRestricted() then
+        self:ApplyWorldChannelMute(false)
+    end
+    pendingChannelSync, announceChannelSync = false, false
     wipe(replyChannels)
     for _, event in ipairs(filterEvents) do
         ChatFrameUtil.RemoveMessageEventFilter(event, filter)
@@ -446,15 +461,62 @@ function BFChannel_RefreshMuteButton()
     else
         BFChannelMuteButtonMute:Hide()
     end
-    ChatFrame1:SetChannelEnabled(L["BigFootChannel"], not db.mute)
 end
-function BFChannelMuteButton_OnClick()
-    db.mute = not db.mute
-    if db.mute then
-        BFC_Print(L["BigFoot Channel has been blocked"])
-    else
-        BFC_Print(L["BigFoot Channel has been unblocked"])
+local function primaryHasChannel(chat, channel)
+    local contains = chat.ContainsChannel or ChatFrame_ContainsChannel
+    if not contains then return nil end
+    local subscribed = contains(chat, channel)
+    if not issecretvalue(subscribed) and type(subscribed) == "boolean" then
+        return subscribed
     end
+end
+
+-- Only the primary window changes. Keep membership and other tabs intact.
+function BFChatAddOn:ApplyWorldChannelMute(muted, announce)
+    pendingChannelSync = self:IsReportRestricted()
+    if pendingChannelSync then
+        announceChannelSync = announce or false
+        return
+    end
+    announceChannelSync = false
+    local chat, channel = ChatFrame1, L["BigFootChannel"]
+    if not chat or not channel then return end
+    local id = GetChannelName(channel)
+    if issecretvalue(id) or type(id) ~= "number" or id <= 0 then return end
+    local enabled = not muted
+    if primaryHasChannel(chat, channel) == enabled then return end
+    if chat.SetChannelEnabled then
+        chat:SetChannelEnabled(channel, enabled)
+    else
+        local add = (ChatFrameUtil and ChatFrameUtil.AddChannel) or ChatFrame_AddChannel
+        local remove = (ChatFrameUtil and ChatFrameUtil.RemoveChannel) or ChatFrame_RemoveChannel
+        local toggle = add
+        if muted then toggle = remove end
+        if not toggle then return end
+        toggle(chat, channel)
+    end
+    if announce then
+        BFC_Print(muted and L["BigFoot Channel has been blocked"] or L["BigFoot Channel has been unblocked"])
+    end
+    if ChatConfigChannelSettings and ChatConfigChannelSettings:IsVisible()
+        and FCF_GetCurrentChatFrame and FCF_GetCurrentChatFrame() == chat then
+        local refresh = ChatConfigChannelSettings_UpdateCheckboxes or ChatConfigChannelSettings_OnShow
+        if refresh then refresh() end
+    end
+end
+
+function BFChannelMuteButton_OnClick()
+    local subscribed
+    if ChatFrame1 and not pendingChannelSync and not BFChatAddOn:IsReportRestricted() then
+        local channel = L["BigFootChannel"]
+        local id = GetChannelName(channel)
+        if not issecretvalue(id) and type(id) == "number" and id > 0 then
+            subscribed = primaryHasChannel(ChatFrame1, channel)
+        end
+    end
+    if subscribed == nil then subscribed = not db.mute end
+    db.mute = subscribed
+    BFChatAddOn:ApplyWorldChannelMute(db.mute, true)
     BFChannel_RefreshMuteButton()
 end
 function BFChatAddOn:BFChannelRollButton_OnClick()

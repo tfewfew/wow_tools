@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForeverGear",
+  "id": "tooltip-equipped-reference",
+  "version": "2.0.3",
+  "patch": "fix.patch",
+  "patchSha256": "cb2546ccbc57e8028fca27c04d20404e622ff59b10577b384fb783c98ba9c2aa",
+  "files": [
+    {
+      "path": "DungeonsForeverGear/Core/BisUI.lua",
+      "originalSha256": "635bf5986f301702ce56fe60e8d7b71c4bfb202bd12404ef76344a8dbe08c611",
+      "patchedSha256": "093f69f4b73e84159072f7685bf17fbf9c9b5a06c2e1858a64323bf7b5831b66"
+    }
+  ],
+  "loadOrder": [
+    "Core/BisProgress.lua",
+    "Core/BisUI.lua",
+    "Core/BagArrow.lua"
+  ]
+}

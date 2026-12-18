@@ -13,7 +13,7 @@ diff --git a/DungeonsForever/Core/Core.lua b/DungeonsForever/Core/Core.lua
 diff --git a/DungeonsForever/Core/MapOnWorld.lua b/DungeonsForever/Core/MapOnWorld.lua
 --- a/DungeonsForever/Core/MapOnWorld.lua
 +++ b/DungeonsForever/Core/MapOnWorld.lua
-@@ -3610,7 +3610,7 @@
+@@ -3568,7 +3568,7 @@
  
  local function watchUpdate(_, dt)
      since = (since or 0) + dt
@@ -34,7 +34,7 @@ diff --git a/DungeonsForever/Core/MapWindow.lua b/DungeonsForever/Core/MapWindow
          self.__t = 0
          MW.TickSync()
      end)
-@@ -1895,7 +1895,7 @@
+@@ -1904,7 +1904,7 @@
      mv:SetScript("OnUpdate", function(self, dt)
          miniFollowTick(self, dt)
          self.__t = (self.__t or 0) + dt
@@ -46,13 +46,17 @@ diff --git a/DungeonsForever/Core/MapWindow.lua b/DungeonsForever/Core/MapWindow
 diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.lua
 --- a/DungeonsForever/Core/ZoneHint.lua
 +++ b/DungeonsForever/Core/ZoneHint.lua
-@@ -270,10 +270,13 @@
+@@ -271,7 +271,7 @@
  end
  
  local softRes = { key = nil, t = 0 }
 -local SOFT_MIN = 1.0
 +local SOFT_MIN = 2
  local kindCache = {}
+ 
+ function Z.ClearKind(kind)
+@@ -283,6 +283,9 @@
+ end
  
  function Z.RefreshSoft(force, dirty)
 +    local c = CFG()
@@ -61,7 +65,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local ctx = Z.Context()
      local nowT = (GetTime and GetTime()) or 0
      local key = Z.Key(ctx)
-@@ -301,7 +304,6 @@
+@@ -310,7 +313,6 @@
      end
      if tentShown then return end
      local now = (GetTime and GetTime()) or 0
@@ -69,7 +73,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local busy = (type(InCombatLockdown) == "function") and InCombatLockdown()
      if busy or not c.on then return end
      if Z.IsBlocked(res.key) or Z.IsSessionSkipped(res.key) then return end
-@@ -325,12 +327,7 @@
+@@ -334,12 +336,7 @@
      end
      if softQueued then return end
      softQueued = true
@@ -83,7 +87,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local function fire()
          softQueued = false
          if inCombatNow() then
-@@ -495,7 +492,6 @@
+@@ -504,7 +501,6 @@
  local function BookRows(ctx)
      local EG = ns.ExploreModule
      if not (EG and EG.IsBookFound) then return nil end
@@ -91,7 +95,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local Got = EG.IsBookGot or EG.IsBookFound
      local books = ns.ExploreBooks
      if type(books) ~= "table" then return nil end
-@@ -560,9 +556,8 @@
+@@ -569,9 +565,8 @@
  
  local function TurnInRows(ctx)
      local EG = ns.ExploreModule
@@ -102,7 +106,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local auto = EG._auto or {}
      local books = ns.ExploreBooks
      if type(books) ~= "table" then return nil end
-@@ -753,7 +748,6 @@
+@@ -762,7 +757,6 @@
      if not (c.book or c.bag or c.torch or c.banner) then return nil end
      local EG = ns.ExploreModule
      if not EG then return nil end
@@ -110,7 +114,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
      local list, keys = {}, {}
      local function Add(rows)
          if type(rows) ~= "table" then return end
-@@ -3039,7 +3033,7 @@
+@@ -3181,7 +3175,7 @@
      if zoneTimer then return end
      zoneTimer = true
      if type(C_Timer) == "table" and type(C_Timer.After) == "function" then
@@ -119,7 +123,7 @@ diff --git a/DungeonsForever/Core/ZoneHint.lua b/DungeonsForever/Core/ZoneHint.l
              zoneTimer = false
              Z.Check("zone", 0)
          end)
-@@ -3124,15 +3118,9 @@
+@@ -3268,15 +3262,9 @@
                  Z.ScheduleSoft(0.4)
              end
          elseif event == "BAG_UPDATE_DELAYED" or event == "QUEST_LOG_UPDATE" then

@@ -156,3 +156,11 @@
 [逐项记录](dungeon-loot-audit/2.2.63/audit.json) 的 `review` 按分区列出物品 ID、名称、原候选组号、结论和依据。组号从 1 开始，对应 `groups`。新增物件和区域组排在原分组之后。每项归属可有多条来源，优先采用能定位的拾取记录。资料库的参考数值、旧世与测试服掉率均不作为无限服实测值。[前次核查](dungeon-loot-audit/2.2.50/audit.json) 保留原始记录。
 
 拾取数据来自 [Efficient Games](https://efficient.games)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)），筛选正式服非共享拾取、遭遇掷骰和战斗位置。[Everloot](https://everloot.app) 的来源核对结果按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 提供，仅选取至少三名报告者且公开确认的 NPC 与物品关联，未采用其掉率。
+
+## 2026-12-18 核对 2.2.69
+
+[正式包](https://www.curseforge.com/wow/addons/dungeonsforever/files/10388836) 的 SHA-256 为 `9e6f0da273fd7b29d500787aab6dff39eaff539b0d5ef27764cd491d01cd58d4`。保留本机支持页面和语言定制。
+
+- Core 的模块初始化改为分帧，ZoneHint 增加 ClearKind。区域提示仍会在背包和任务事件强制扫描。保留新版分类缓存失效入口，沿用共享书籍缓存和巡检间隔。Explore、Prof、Spell 的相关文件与上一版相同。
+- TipLines 新增 PvP 来源，Gear 仍标为 2.0.3。保留新版来源与职业判断，在单槽对比时把悬停物品传给 ScoreVsBisAll，双槽沿用原查询。
+- 三语掉落表的 38 个分区和 431 个来源组键及顺序保持一致，三个语言版本的物品 ID 顺序相同。barrow_deeps 增加 29 行，hyjal_summit 增加 24 行。保留[来源核查数据](dungeon-loot-audit/2.2.63/audit.json)，无佐证项不标参考掉率。

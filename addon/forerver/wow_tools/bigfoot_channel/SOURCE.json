@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.6（整合包）",
+  "version": "1.60.1.7（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "e8848813361a34923cb2df8661e57268c6c22ea6",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.6",
-  "packageSHA256": "ba0f124862f1afd84f5a270f5fc5a96c5731f826581eb2db92d6b8ee86cf18db",
-  "packageMD5": "572b58369f3abf2748e786ed8fa49048",
+  "upstreamCommit": "204ab92a442a7a33a71decf777c7d4fcec930fbb",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.7",
+  "packageSHA256": "0e7eb71e89d5bc51eda54375c098a972bbd23220e5a05856c43535dd327d2846",
+  "packageMD5": "b5dd57fc81e42b55ccc40d338e0f7258",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -14,11 +14,11 @@
     },
     "config.lua": {
       "path": "Interface/AddOns/BigFootChat/config.lua",
-      "sha256": "23764fbd1c6b337f8901b259b8220129a8b007ed02ddb2740d80efb8e333b179"
+      "sha256": "5c38131532f39117b6c60c20f798aa8af5752886f655eb3b46a2405f4b478f57"
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "ad5c7f880961d496f78503e48c2e2a96d2a16b6ead0a03918ddd7114ddb8b7a0"
+      "sha256": "81f7492bd1344effa6f58a8c1b3d25a621c4147fd5e650dcf665073ab7f8876e"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
@@ -26,15 +26,15 @@
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
-      "sha256": "997435754334fb23eb7452d7db556a124792f1ba660c86a5a9b7f06712d995bd"
+      "sha256": "e860aef69062ed0f713fc9193bc38be3c696f827b2181e6e99938d60cf073bf2"
     },
     "raidersFrame.lua": {
       "path": "Interface/AddOns/BigFootChat/raidersFrame.lua",
-      "sha256": "f8e2971ade06259a8e6240260e5afc1d8ebf6d291e7613a1142cb5b8c8f0c993"
+      "sha256": "d3d50ba9b3051d3b4a9ba4346166ea0c8918e3116423dac7ed3f142f52f6cee7"
     },
     "statReport.lua": {
       "path": "Interface/AddOns/BigFootChat/statReport.lua",
-      "sha256": "ba4cb5b91b957192908044f4b62b70b48909eb59427776b44be2c082eb718da1"
+      "sha256": "4f7d91173676baf4fda8524b8e41a0bdeac7c2c0798bc55f72f0d448b9fcc8e3"
     },
     "icon/angel.tga": {
       "path": "Interface/AddOns/BigFootChat/icon/angel.tga",
@@ -278,7 +278,7 @@
     },
     "Libs/embeds.xml": {
       "path": "Interface/AddOns/!!!Libs/embeds.xml",
-      "sha256": "3cd06788ecc9537f181bdf6ff287bc50f6c13442435a3ff5818806f0f367e5ff"
+      "sha256": "d248a1d8b876435193e8e57420655bd2af127d8100e17b21a399eeafc76e358e"
     },
     "locale/locale.cn.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.cn.lua",
@@ -468,7 +468,8 @@
     "World channel and ChannelFilter retained from the adopted installation",
     "Host channel and chat filters, client-specific talent APIs and guarded report insertion. Upstream now resolves the active chat box on demand.",
     "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline",
-    "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading"
+    "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading",
+    "Use the primary-window mute guard from upstream with host settings and deferred world-channel join retries."
   ],
-  "checkedAt": "2026-12-16"
+  "checkedAt": "2026-12-18"
 }

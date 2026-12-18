@@ -2534,6 +2534,10 @@ if TEST_THIRD_PARTY_DISABLED then
     assert(not WoWTools.bigfootChannel.addon.db, "Disabled chat addon initialized its database")
 else
     assert(WoWTools.lsToasts.C.db and WoWTools.bigfootChannel.addon.db, "Enabled addons failed to initialize")
+    assert(type(WoWTools.bigfootChannel.addon.ApplyWorldChannelMute) == "function"
+        and type(WoWTools.bigfootChannel.addon.IsReportRestricted) == "function"
+        and type(WoWTools.bigfootChannel.ResumeWorldChannel) == "function",
+        "BigFoot channel subscription and restriction interfaces must load together")
 end
 do
     assert(WoWTools.foreverFaces ~= WoWTools.lsToasts, "Portrait and toast namespaces overlap")

@@ -1,0 +1,28 @@
+diff --git a/DungeonsForeverGear/Core/BisUI.lua b/DungeonsForeverGear/Core/BisUI.lua
+--- a/DungeonsForeverGear/Core/BisUI.lua
++++ b/DungeonsForeverGear/Core/BisUI.lua
+@@ -9217,7 +9217,7 @@
+ BG.ScoreVsBis = ScoreVsBis
+ BG.SlotOfAny = SlotOfAny
+ 
+-function BG.ScoreVsBisAll(id, link)
++function BG.ScoreVsBisAll(id, link, referenceID, referenceLink)
+     if type(id) ~= "number" then return nil end
+     local slot = SlotOfAny(id)
+     if type(slot) ~= "string" then return nil end
+@@ -9234,7 +9234,14 @@
+     end
+     if not bisUsable(id) then return nil end
+     local bases, blinks = {}, {}
+-    if PAIR_SLOT[slot] then
++    if referenceID and not PAIR_SLOT[slot] then
++        -- A single equipped comparison uses the hovered item as its baseline.
++        -- Keep the normal inventory lookup for bags, paired slots and BIS pages.
++        local name = INV_SLOT_NAME[slot]
++        if not name or referenceID == id or not bisUsable(referenceID)
++            or INV_SLOT_NAME[SlotOfAny(referenceID)] ~= name or InvIdOf(name) ~= id then return nil end
++        bases[1], blinks[1] = referenceID, referenceLink
++    elseif PAIR_SLOT[slot] then
+         local b1, l1 = InvIdOf(INV_SLOT_NAME[slot])
+         local b2, l2 = InvIdOf(INV_SLOT_NAME[PAIR_SLOT[slot]])
+         if b1 == id or b2 == id then return nil end

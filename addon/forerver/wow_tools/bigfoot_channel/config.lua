@@ -141,6 +141,7 @@ local function getOptions()
                     end,
                     set = function(_, value)
                         BFC.db.profile.mute = value
+                        BFC:ApplyWorldChannelMute(value)
                         BFChannel_RefreshMuteButton()
                     end,
                 },

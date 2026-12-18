@@ -6,6 +6,7 @@ local module = WoWTools.bigfootChannel
 module.worldChannel = frame
 local generation = 0
 local started = false
+local waitingForAccess = false
 local maxAttempts = 6
 frame.state = "waiting"
 frame.attempts = 0
@@ -38,24 +39,13 @@ local function attachToChat()
     if channelID() == 0 then
         return false
     end
-    local chat = ChatFrame1 or DEFAULT_CHAT_FRAME
-    if not chat then
-        return false
-    end
+    if not ChatFrame1 then return false end
     local muted = isMuted()
-    if not muted then
-        if ChatFrameUtil and ChatFrameUtil.AddChannel then
-            ChatFrameUtil.AddChannel(chat, channel)
-        elseif ChatFrame_AddChannel then
-            ChatFrame_AddChannel(chat, channel)
-        end
-    end
-    if chat.SetChannelEnabled then
-        chat:SetChannelEnabled(channel, not muted)
-    end
+    -- A subscription change may itself dispatch CHANNEL_UI_UPDATE.
+    frame.active = false
+    module.addon:ApplyWorldChannelMute(muted)
     frame.state = muted and "muted" or "joined"
     frame.lastError = nil
-    frame.active = false
     generation = generation + 1
     return true
 end
@@ -69,9 +59,13 @@ local function finishFailure(message)
 end
 
 local function attemptJoin()
-    if not frame.active or attachToChat() then
+    if not frame.active then return end
+    if module.addon:IsReportRestricted() then
+        waitingForAccess = true
         return
     end
+    waitingForAccess = false
+    if attachToChat() then return end
     if frame.attempts >= maxAttempts then
         finishFailure("自动加入" .. channel .. "未成功")
         return
@@ -83,9 +77,12 @@ local function attemptJoin()
     end
     frame.attempts = frame.attempts + 1
     frame.state = "joining"
-    local chat = ChatFrame1 or DEFAULT_CHAT_FRAME
-    local id = chat and chat:GetID() or 1
-    local ok, err = pcall(join, channel, nil, id)
+    local ok, err
+    if isMuted() then
+        ok, err = pcall(join, channel)
+    else
+        ok, err = pcall(join, channel, nil, ChatFrame1 and ChatFrame1:GetID() or 1)
+    end
     if not ok then
         frame.lastError = tostring(err)
     end
@@ -109,6 +106,7 @@ local function start()
         return
     end
     generation = generation + 1
+    waitingForAccess = false
     frame.active = true
     frame.attempts = 0
     frame.lastError = nil
@@ -119,6 +117,9 @@ local function start()
             attemptJoin()
         end
     end)
+end
+module.ResumeWorldChannel = function()
+    if frame.active and waitingForAccess then attemptJoin() end
 end
 module.StartWorldChannel = start
 module.StopWorldChannel = function()
@@ -160,7 +161,7 @@ frame:SetScript("OnEvent", function(self, event, ...)
             end
             self:UnregisterEvent("PLAYER_ENTERING_WORLD")
         end
-    elseif self.active then
+    elseif self.active and not module.addon:IsReportRestricted() then
         if event == "CHAT_MSG_CHANNEL_NOTICE" then
             local notice, _, _, name, _, _, _, _, baseName = ...
             if

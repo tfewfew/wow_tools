@@ -42,9 +42,9 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.63/manifest.json",
           "background-scans/2.2.65/manifest.json",
-          "background-scans/2.2.68/manifest.json"
+          "background-scans/2.2.68/manifest.json",
+          "background-scans/2.2.69/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -54,7 +54,8 @@
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
           "tooltip-score-lines/2.2.65/manifest.json",
-          "tooltip-score-lines/2.2.68/manifest.json"
+          "tooltip-score-lines/2.2.68/manifest.json",
+          "tooltip-score-lines/2.2.69/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -64,10 +65,10 @@
         "description": "逐项核对无限服副本和团本掉落，区分拾取样本、资料库来源和待核实物品，标注参考掉率。",
         "variants": [
           "dungeon-loot-audit/2.2.50/manifest.json",
-          "dungeon-loot-audit/2.2.60/manifest.json",
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
-          "dungeon-loot-audit/2.2.68/manifest.json"
+          "dungeon-loot-audit/2.2.68/manifest.json",
+          "dungeon-loot-audit/2.2.69/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -104,7 +105,8 @@
         ],
         "variants": [
           "tooltip-equipped-reference/2.0.3-20261215/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261216/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261216/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261218/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

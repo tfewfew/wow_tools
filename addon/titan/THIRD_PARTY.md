@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.280（整合包） | c6e0bf3db39639f4cd0d1abae9f3c25c59d982f5，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-16 | BF-01、BF-02、BF-03、BF-04 | 114 个输入中 9 个发生变化。上游已按需获取战报编辑框，保留宿主设置、频道入口、消息校验和本服天赋接口 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.281（整合包） | 73449dc9f59fcd263293b3bdd4fde8ad58d24d6c，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-18 | BF-01、BF-02、BF-03、BF-04 | 114 个输入中 6 个发生变化。采用主聊天窗口的屏蔽状态检查与延迟同步，保留宿主设置、频道重试及本服天赋接口 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -158,3 +158,11 @@
 - BF-03 部分由本版吸收。上游 `frame.xml` 已移除战报 OnUpdate，`statReport.lua` 的 displayReport 在点击时经 GetActiveChatBox 取编辑框。采用新版限制检查、频道切换和回复频道恢复逻辑，保留聊天过滤及本服战报适配。表情使用原生光标插入，移除旧的草稿重写钩子。
 - 时光服沿用天赋树查询。更新死亡骑士符文条、窗体移动、密语管理和大脚错误处理，保留 WhisperPop 的 Wrath 文件。DBM 采用独立发布包，保留原有更新提醒。地下城模块按 [r275](https://github.com/DeadlyBossMods/DBM-Dungeons/releases/tag/r275) 的 38002 清单核对。
 - [QuestEcho 普通话 2026.12.12](https://github.com/LeySure/QuestEcho-Forever/releases/tag/zhcn-20261212) 声明 38002 和 16001。两个分卷的 SHA-256 分别为 `6ff1477e65fdd3c4901c70f5a44fd01d08862ec90705aaa7e45a5228f522effb` 和 `db7696189bc01a07f7e08666c19a35a30b0f36c18ebcd871236e0aed8b47dba9`。时光服沿用官方原声和本服清单。
+
+## 2026-12-18 大脚聊天
+
+- [官方整合包 3.80.2.281](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.281) 已核对版本、提交、大小和 MD5，整包 SHA-256 为 `98767a3c2d839395a34f85807922ae96ee1642c9d6c770a0cf5418dc69e3e743`。频道过滤、设置、图标、攻略和战报文件的 Lua 5.1 编译结果除调试信息外均未变。时光服继续沿用独立 BigFoot 和 !!!Libs。
+- 上游 `core.lua` 的 `ApplyWorldChannelMute` 限定主聊天窗口，战斗或聊天受限时延后同步。按钮根据原生订阅状态切换，设置页和自动加入共用同一入口。限制解除后重试加入，保留宿主频道设置及原有重试次数。
+- BF-01 至 BF-04 仍需宿主适配。上游未接入 wowDetectorDB、统一设置、宿主频道过滤、战报检查或本服 Ace3 加载清单。
+- 本机配套更新 Auctionator 360、Leatrix Maps 3.80.32、BGLite P7 记录容量、MailMod 和飞行计时事件保护。保留现用 Combuctor、Bagnon_Forever 及配套 BigFoot.toc、Config 和 Util 下的 BagManagement.lua，继续加载原 BagIntegration.lua，避免同时启用 Bagnonium。独立 Questie、DBM 和 wow_tools 的小地图修复分别按本机基线核对。
+- [!Pig 11.426](https://www.curseforge.com/wow/addons/pig/files/10378967) 保留小地图补丁。[DBM 团本 r845](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10396064) 只更新时光服已安装的 Vanilla 模块。[TitanBistooltip 4.28](https://www.curseforge.com/wow/addons/titanbistooltip/files/10405830) 保留本机渠道标记。

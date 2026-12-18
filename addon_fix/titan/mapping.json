@@ -118,6 +118,17 @@
               }
             ],
             "checkedAt": "2026-12-17T00:01:27+00:00"
+          },
+          {
+            "version": "11.426",
+            "reason": "11.426 正式包的 RollFrame.lua 与 11.425 一致。经典分支继续使用 C_LootHistory，六个 EncounterLootDropRollState 值均有短路保护。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "65c7c7334b14d177dbd669d1451e47ac919b7d4446a380104bd10a1dca6d8070"
+              }
+            ],
+            "checkedAt": "2026-12-18T11:26:07+00:00"
           }
         ]
       },
