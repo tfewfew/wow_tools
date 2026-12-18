@@ -476,6 +476,13 @@ else
     function GetMaxPlayerLevel() return 60 end
 end
 local chatMock = dofile(root .. "/addon/tests/BigFootChannel.Mock.lua")
+local groupFinderLoader
+EventUtil = {}
+function EventUtil.ContinueOnAddOnLoaded(name, callback)
+    assert(name == "Blizzard_GroupFinder_VanillaStyle" and type(callback) == "function")
+    assert(not groupFinderLoader)
+    groupFinderLoader = callback
+end
 function C_Timer.NewTicker(seconds, callback)
     assert(type(seconds) == "number" and seconds > 0 and type(callback) == "function")
     return {Cancel = function() end}
@@ -3045,6 +3052,62 @@ do
     maximum = 0
     overlay.scripts.OnShow(overlay)
     assert(fields[2]:GetText() == "—", "A player without mana must retain the unavailable marker")
+end
+do
+    -- Vanilla-style browse frame in Titan 71312 and Forever 71542. The native
+    -- list owns row construction, using a linear provider or tree respectively.
+    local updateHook, timer, rendered, sorted
+    local browse = widget()
+    LFGBrowseFrame = browse
+    browse.IsForbidden = GameTooltip.IsForbidden
+    browse.SearchingSpinner, browse.RefreshButton, browse.NoResultsFound = widget(), widget(), widget()
+    browse.ActivityDropdown = {selectedValues = TEST_THIRD_PARTY_DISABLED and {} or {9}}
+    function browse.ActivityDropdown:ValueIsSelected(id)
+        assert(self == browse.ActivityDropdown and type(id) == "number")
+        return self.selectedValues[1] == id
+    end
+    browse.CategoryDropdown = {GetValue = function() return 2 end}
+    browse.ScrollBox = {GetDataProvider = function() return nil end}
+    browse.results, browse.searching, browse.searchFailed = {}, true, false
+    function browse:UpdateResults()
+        assert(self == browse and self.totalResults == 1 and self.results[1] == 42)
+        rendered = true
+    end
+    function hooksecurefunc(frame, method, callback)
+        assert(frame == browse and method == "UpdateResults" and type(callback) == "function")
+        updateHook = callback
+    end
+    function C_Timer.After(seconds, callback)
+        assert(type(seconds) == "number" and type(callback) == "function")
+        timer = callback
+    end
+    C_ChatInfo.InChatMessagingLockdown = flavor == "forerver" and function() return false end or nil
+    function LFGBrowseUtil_SortSearchResults(ids)
+        assert(#ids == 1 and ids[1] == 42)
+        sorted = true
+    end
+    C_LFGList = {
+        GetFilteredSearchResults = function() return 3, {41, 42, 43} end,
+        GetSearchResultInfo = function(id)
+            assert(id == 41 or id == 42 or id == 43)
+            if id ~= 41 then return {activityIDs = {id == 42 and 9 or 10}, isDelisted = false} end
+        end,
+        GetActivityInfoTable = function(id)
+            assert(#browse.ActivityDropdown.selectedValues == 0)
+            return {categoryID = id == 9 and 2 or 3}
+        end,
+    }
+    assert(groupFinderLoader, "Missing group finder TOC entry or load callback")()
+    assert(updateHook and timer, "Missing browse update or timer binding")
+    local listener
+    for _, frame in ipairs(frames) do
+        if frame.events.LFG_LIST_SEARCH_RESULTS_RECEIVED and frame.events.LFG_LIST_SEARCH_FAILED then
+            listener = frame.scripts.OnEvent
+        end
+    end
+    assert(type(listener) == "function", "Missing native search event bindings")
+    timer()
+    assert(sorted and rendered, "Native sorting and display require valid, matching result IDs")
 end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")
     .. " module exports, native templates and typed UI/API compatibility.")
