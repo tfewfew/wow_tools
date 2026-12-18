@@ -3,7 +3,7 @@ WoWTools.liveStats = stats
 
 local frame = CreateFrame("Frame", nil, UIParent)
 frame:Hide()
-frame:SetSize(100, 48)
+frame:SetSize(128, 48)
 frame:SetClampedToScreen(true)
 frame:SetMovable(true)
 frame:EnableMouse(true)
@@ -13,22 +13,22 @@ local background = frame:CreateTexture(nil, "BACKGROUND")
 background:SetAllPoints()
 background:SetColorTexture(0.04, 0.06, 0.09, 0.82)
 local divider = frame:CreateTexture(nil, "ARTWORK")
-divider:SetSize(80, 1)
+divider:SetSize(108, 1)
 divider:SetPoint("CENTER")
 divider:SetColorTexture(1, 1, 1, 0.2)
 
-local function AddStat(label, y, r, g, b)
+local function AddStat(label, format, y, r, g, b)
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     title:SetPoint("LEFT", frame, "LEFT", 10, y)
     title:SetText(label)
     title:SetTextColor(r, g, b)
     local value = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     value:SetPoint("RIGHT", frame, "RIGHT", -10, y)
-    return {title = title, value = value}
+    return {value = value, format = format}
 end
 
-local mana = AddStat("五回", 12, 0.47, 0.78, 1)
-local speed = AddStat("移速", -12, 0.45, 0.94, 0.73)
+local mana = AddStat("回蓝", "%.1f 点/秒", 12, 0.47, 0.78, 1)
+local speed = AddStat("移速", "%.1f 码/秒", -12, 0.45, 0.94, 0.73)
 
 local function Place()
     local pos = wowDetectorDB.liveStatsPosition
@@ -64,11 +64,6 @@ local function IsSecret(value)
     return issecretvalue and issecretvalue(value)
 end
 
-local function ReadNumber(value)
-    if IsSecret(value) then return nil, true end
-    if type(value) == "number" and value >= 0 and value < math.huge then return value end
-end
-
 local function HasMana()
     local maximum = UnitPowerMax("player", Enum.PowerType.Mana)
     if not IsSecret(maximum) then return maximum and maximum > 0 end
@@ -86,65 +81,20 @@ local function ManaRate()
     return base
 end
 
--- Only probe with public constants. Some client builds reject fractional divisors.
-local function DisplayOptions(divisor, suffix, sample, expected)
-    local options = {breakpointData = {{
-        breakpoint = 0, significandDivisor = divisor, fractionDivisor = 1,
-        abbreviation = suffix, abbreviationIsGlobal = false,
-    }}}
-    if not AbbreviateNumbers then return false end
-    local ok, preview = pcall(AbbreviateNumbers, sample, options)
-    if ok and not IsSecret(preview) and preview == expected then return options end
-    return false
-end
-
-local function DisplayRestricted(stat, raw)
-    if stat.options == nil then
-        if stat == mana then
-            stat.options = DisplayOptions(1 / 5, "", 3.2, "16")
-        else
-            -- Avoid truncating a normal run to 99% in the native formatter.
-            stat.options = DisplayOptions(7 / 100 - 0.00000001, "%", 10.5, "150%")
-        end
-    end
-    if stat.options then
-        local ok, text = pcall(AbbreviateNumbers, raw, stat.options)
-        if ok and (IsSecret(text) or type(text) == "string" and text ~= "") then
-            stat.value:SetText(text)
+local function UpdateStat(stat, rate)
+    if IsSecret(rate) then
+        -- Let the native font string display restricted rates without comparing or storing them.
+        stat.last = false
+    else
+        if not (type(rate) == "number" and rate >= 0 and rate < math.huge) then rate = nil end
+        if stat.last == rate then return end
+        stat.last = rate
+        if rate == nil then
+            stat.value:SetText("—")
             return
         end
-        stat.options = false
     end
-    -- Pass the unscaled rate directly to the native font string with its real unit.
-    if stat == mana then
-        if not stat.perSecond then
-            stat.title:SetText("回蓝")
-            stat.perSecond = true
-        end
-        stat.value:SetFormattedText("%.1f/s", raw)
-    else
-        stat.value:SetFormattedText("%.1f码/s", raw)
-    end
-end
-
-local function UpdateStat(stat, raw)
-    local value, restricted = ReadNumber(raw)
-    if restricted then
-        -- Never compare or cache a restricted value or its formatted string.
-        stat.last = false
-        DisplayRestricted(stat, raw)
-        return
-    end
-    if stat.perSecond then
-        stat.title:SetText("五回")
-        stat.perSecond = nil
-    end
-    if value then
-        value = stat == mana and math.floor(value * 5) or math.floor(value / 7 * 100 + 0.5)
-    end
-    if stat.last == value then return end
-    stat.value:SetText(value and (tostring(value) .. (stat == speed and "%" or "")) or "—")
-    stat.last = value
+    stat.value:SetFormattedText(stat.format, rate)
 end
 
 local function Refresh()

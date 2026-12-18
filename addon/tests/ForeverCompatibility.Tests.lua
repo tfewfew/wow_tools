@@ -2969,7 +2969,7 @@ do
             overlay = frame
         end
     end
-    assert(control and control.isEnabled == WoWTools.liveStats.IsEnabled
+    assert(control and control.label == "显示实时回蓝和移速贴片" and control.isEnabled == WoWTools.liveStats.IsEnabled
         and control.setEnabled == WoWTools.liveStats.SetEnabled and not control.isEnabled())
     assert(overlay and overlay:GetParent() == UIParent and overlay.scripts.OnDragStart and overlay.scripts.OnDragStop)
 
@@ -3013,37 +3013,31 @@ do
     end
     assert(anchors[1][5] == anchors[2][5] and anchors[3][5] == anchors[4][5]
         and anchors[1][5] > anchors[3][5] and anchors[1][4] == anchors[3][4] and anchors[2][4] == anchors[4][4],
-        "Live stats must anchor each value beside its label, with MP5 above speed")
-    local mp5 = flavor == "titan" and "87" or "17"
-    assert(fields[1]:GetText() == "五回" and fields[2]:GetText() == mp5
-        and fields[3]:GetText() == "移速" and fields[4]:GetText() == "150%")
+        "Live stats must anchor each value beside its label, with mana regen above speed")
+    local manaRate = flavor == "titan" and "17.5 点/秒" or "3.5 点/秒"
+    assert(fields[1]:GetText() == "回蓝" and fields[2]:GetText() == manaRate
+        and fields[3]:GetText() == "移速" and fields[4]:GetText() == "10.5 码/秒")
 
-    -- Opaque numbers and their formatted results must go straight to native display sinks.
-    function AbbreviateNumbers(value, options)
-        local rule = options.breakpointData[1]
-        assert(rule.breakpoint == 0 and rule.fractionDivisor == 1 and rule.abbreviationIsGlobal == false)
-        local divisor = rule.abbreviation == "%" and 0.07 or 0.2
-        assert(math.abs(rule.significandDivisor - divisor) < 0.000001)
-        if issecretvalue(value) then return secret end
-        return math.floor(value / rule.significandDivisor) .. rule.abbreviation
-    end
-    maximum, rate, current = secret, secret, secret
-    overlay.scripts.OnShow(overlay)
-    assert(issecretvalue(fields[2]:GetText()) and issecretvalue(fields[4]:GetText()),
-        "Restricted rates must reach both font strings even when maximum mana is restricted")
-
-    function AbbreviateNumbers() error("Client rejects custom divisors") end
+    -- Both public and restricted numbers use the native formatter with the same units.
     local function CheckNativeUnits(self, format, value)
-        assert(issecretvalue(value))
-        self.nativeFormat = format
+        assert(format == (self == fields[2] and "%.1f 点/秒" or "%.1f 码/秒"))
+        if issecretvalue(value) then
+            self:SetText("native")
+        else
+            self:SetText(string.format(format, value))
+        end
     end
     fields[2].SetFormattedText, fields[4].SetFormattedText = CheckNativeUnits, CheckNativeUnits
+    maximum, rate, current = secret, secret, secret
+    overlay.scripts.OnShow(overlay)
+    assert(fields[2]:GetText() == "native" and fields[4]:GetText() == "native",
+        "Restricted rates must reach both font strings even when maximum mana is restricted")
     current = 0
     overlay.scripts.OnShow(overlay)
-    assert(fields[1]:GetText() == "回蓝" and fields[2].nativeFormat == "%.1f/s" and fields[4]:GetText() == "0%")
+    assert(fields[2]:GetText() == "native" and fields[4]:GetText() == "0.0 码/秒")
     rate, current = 4, secret
     overlay.scripts.OnShow(overlay)
-    assert(fields[1]:GetText() == "五回" and fields[2]:GetText() == "20" and fields[4].nativeFormat == "%.1f码/s")
+    assert(fields[1]:GetText() == "回蓝" and fields[2]:GetText() == "4.0 点/秒" and fields[4]:GetText() == "native")
     maximum = 0
     overlay.scripts.OnShow(overlay)
     assert(fields[2]:GetText() == "—", "A player without mana must retain the unavailable marker")
