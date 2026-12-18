@@ -2975,18 +2975,19 @@ do
 
     -- Initialize the saved setting against the native power and movement return tuples.
     Enum.PowerType = {Mana = 0}
+    local rate, current, maximum = 17.5, 10.5, 500
+    function UnitClass(unit) assert(unit == "player"); return "法师", "MAGE", 8 end
+    function UnitPowerMax(unit, power) assert(unit == "player" and power == 0); return maximum end
     function GetUnitSpeed(unit)
         assert(unit == "player")
-        if TEST_THIRD_PARTY_DISABLED then return secret, secret, secret, secret end
-        return 10.5, 7, 14, 4.72
+        return current, 7, 14, 4.72
     end
     function GetManaRegen(...)
         assert(select("#", ...) == 0)
-        if TEST_THIRD_PARTY_DISABLED then return secret, secret end
-        return 17.5, 3.5
+        if flavor == "titan" then return rate, 3.5 end
+        return 17.5, rate
     end
     if flavor == "titan" then
-        function UnitHasMana(unit) assert(unit == "player"); return 1 end
         function UnitPower(unit, power) assert(unit == "player" and power == 0); return 250 end
         function GetTime() return 100 end
         function overlay:RegisterUnitEvent(event, unit)
@@ -2994,7 +2995,7 @@ do
             self.events[event] = true
         end
     else
-        function UnitPowerMax(unit, power) assert(unit == "player" and power == 0); return 500 end
+        rate = 3.5
         function UnitAffectingCombat(unit) assert(unit == "player"); return true end
     end
     wowDetectorDB.showLiveStats = true
@@ -3003,10 +3004,10 @@ do
     if flavor == "titan" then
         assert(overlay.events.UNIT_POWER_FREQUENT and overlay.events.UNIT_SPELLCAST_SUCCEEDED)
     end
-    local values, anchors = {}, {}
+    local fields, anchors = {}, {}
     for _, region in ipairs({overlay:GetRegions()}) do
         if region.kind == "FontString" then
-            values[#values + 1] = region:GetText()
+            fields[#fields + 1] = region
             anchors[#anchors + 1] = region.point
         end
     end
@@ -3014,9 +3015,38 @@ do
         and anchors[1][5] > anchors[3][5] and anchors[1][4] == anchors[3][4] and anchors[2][4] == anchors[4][4],
         "Live stats must anchor each value beside its label, with MP5 above speed")
     local mp5 = flavor == "titan" and "87" or "17"
-    assert(values[1] == "五回" and values[2] == (TEST_THIRD_PARTY_DISABLED and "—" or mp5)
-        and values[3] == "移速" and values[4] == (TEST_THIRD_PARTY_DISABLED and "—" or "150%"),
-        "Expected client MP5 and current speed, respecting restricted stats")
+    assert(fields[1]:GetText() == "五回" and fields[2]:GetText() == mp5
+        and fields[3]:GetText() == "移速" and fields[4]:GetText() == "150%")
+
+    -- Opaque numbers and their formatted results must go straight to native display sinks.
+    function AbbreviateNumbers(value, options)
+        local rule = options.breakpointData[1]
+        assert(rule.breakpoint == 0 and rule.fractionDivisor == 1 and rule.abbreviationIsGlobal == false)
+        local divisor = rule.abbreviation == "%" and 0.07 or 0.2
+        assert(math.abs(rule.significandDivisor - divisor) < 0.000001)
+        if issecretvalue(value) then return secret end
+        return math.floor(value / rule.significandDivisor) .. rule.abbreviation
+    end
+    maximum, rate, current = secret, secret, secret
+    overlay.scripts.OnShow(overlay)
+    assert(issecretvalue(fields[2]:GetText()) and issecretvalue(fields[4]:GetText()),
+        "Restricted rates must reach both font strings even when maximum mana is restricted")
+
+    function AbbreviateNumbers() error("Client rejects custom divisors") end
+    local function CheckNativeUnits(self, format, value)
+        assert(issecretvalue(value))
+        self.nativeFormat = format
+    end
+    fields[2].SetFormattedText, fields[4].SetFormattedText = CheckNativeUnits, CheckNativeUnits
+    current = 0
+    overlay.scripts.OnShow(overlay)
+    assert(fields[1]:GetText() == "回蓝" and fields[2].nativeFormat == "%.1f/s" and fields[4]:GetText() == "0%")
+    rate, current = 4, secret
+    overlay.scripts.OnShow(overlay)
+    assert(fields[1]:GetText() == "五回" and fields[2]:GetText() == "20" and fields[4].nativeFormat == "%.1f码/s")
+    maximum = 0
+    overlay.scripts.OnShow(overlay)
+    assert(fields[2]:GetText() == "—", "A player without mana must retain the unavailable marker")
 end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")
     .. " module exports, native templates and typed UI/API compatibility.")
