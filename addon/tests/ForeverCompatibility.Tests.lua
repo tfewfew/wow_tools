@@ -2980,7 +2980,7 @@ do
             overlay = frame
         end
     end
-    assert(control and control.label == "显示实时回蓝和移速贴片" and control.isEnabled == WoWTools.liveStats.IsEnabled
+    assert(control and control.label == "显示实时回蓝、移速和命中贴片" and control.isEnabled == WoWTools.liveStats.IsEnabled
         and control.setEnabled == WoWTools.liveStats.SetEnabled and not control.isEnabled())
     assert(overlay and overlay:GetParent() == UIParent and overlay.scripts.OnDragStart and overlay.scripts.OnDragStop)
 
@@ -2998,7 +2998,28 @@ do
         if flavor == "titan" then return rate, 3.5 end
         return 17.5, rate
     end
+    local targetLevel, dual, hidden = nil, false, false
+    function UnitExists(unit) assert(unit == "target"); return targetLevel ~= nil end
+    function UnitLevel(unit)
+        if unit == "player" then return 60 end
+        assert(unit == "target" and targetLevel, "Without a target use the player's level")
+        return targetLevel
+    end
+    function UnitIsPlayer(unit) assert(unit == "target"); return false end
+    C_PaperDollInfo = {OffhandHasWeapon = function() return dual end}
+    function HasDualWieldPenalty() return dual end
+    function GetCombatRatingBonus(index)
+        assert(index == 6 or index == 8)
+        if hidden then return secret end
+        return index == 6 and 1.25 or 1.5
+    end
+    function GetHitModifier() return hidden and secret or 0.75 end
+    function GetSpellHitModifier() return hidden and secret or 0.5 end
     if flavor == "titan" then
+        function UnitAttackBothHands(unit)
+            assert(unit == "player")
+            return 299, 1, 294, 1
+        end
         function UnitPower(unit, power) assert(unit == "player" and power == 0); return 250 end
         function GetTime() return 100 end
         function overlay:RegisterUnitEvent(event, unit)
@@ -3008,10 +3029,26 @@ do
     else
         rate = 3.5
         function UnitAffectingCombat(unit) assert(unit == "player"); return true end
+        function GetOffhandHitModifier() return hidden and secret or 1.75 end
+        function GetInventoryItemID(unit, slot)
+            assert(unit == "player" and (slot == 16 or (dual and slot == 17)))
+            return slot == 16 and 1001 or 1002
+        end
+        function GetShapeshiftForm() return 0 end
+        Enum.ItemClass = {Weapon = 2}
+        function C_Item.GetItemInfoInstant(id)
+            assert(id == 1001 or id == 1002)
+            return id, "Weapon", "", "INVTYPE_WEAPON", 123, 2, id == 1001 and 7 or 15
+        end
+        C_SkillInfo = {GetSkillLineInfoByID = function(id)
+            assert(id == 43 or id == 173)
+            return {rank = 299, modifier = 1}
+        end}
     end
     wowDetectorDB.showLiveStats = true
     overlay.scripts.OnEvent(overlay, "PLAYER_LOGIN")
     assert(control.isEnabled() and overlay.scripts.OnUpdate and overlay.scripts.OnHide)
+    assert(overlay.events.PLAYER_EQUIPMENT_CHANGED, "Invalidate hit bonuses after gear changes")
     if flavor == "titan" then
         assert(overlay.events.UNIT_POWER_FREQUENT and overlay.events.UNIT_SPELLCAST_SUCCEEDED)
     end
@@ -3022,12 +3059,30 @@ do
             anchors[#anchors + 1] = region.point
         end
     end
-    assert(anchors[1][5] == anchors[2][5] and anchors[3][5] == anchors[4][5]
-        and anchors[1][5] > anchors[3][5] and anchors[1][4] == anchors[3][4] and anchors[2][4] == anchors[4][4],
-        "Live stats must anchor each value beside its label, with mana regen above speed")
+    assert(#fields == 8)
+    for i = 1, 7, 2 do
+        assert(anchors[i][5] == anchors[i + 1][5] and (i == 1 or anchors[i - 2][5] > anchors[i][5])
+            and anchors[i][4] == anchors[1][4] and anchors[i + 1][4] == anchors[2][4],
+            "Live stats must anchor four aligned label and value pairs")
+    end
     local manaRate = flavor == "titan" and "17.5 点/秒" or "3.5 点/秒"
     assert(fields[1]:GetText() == "回蓝" and fields[2]:GetText() == manaRate
         and fields[3]:GetText() == "移速" and fields[4]:GetText() == "10.5 码/秒")
+    assert(fields[5]:GetText() == "主手命中" and fields[6]:GetText() == "97.00%"
+        and fields[7]:GetText() == "法术命中" and fields[8]:GetText() == "98.00%")
+    targetLevel = -1
+    overlay.scripts.OnShow(overlay)
+    assert(fields[6]:GetText() == "94.00%" and fields[8]:GetText() == "85.00%")
+    dual, targetLevel = true, 63
+    overlay.scripts.OnShow(overlay)
+    assert(fields[6]:GetText() == "75.00%" and fields[7]:GetText() == "副手命中"
+        and fields[8]:GetText() == (flavor == "titan" and "73.00%" or "76.00%"),
+        "Use the client's hand-specific skill and hit modifier tuples")
+    hidden, dual, targetLevel = true, false, 61
+    overlay.scripts.OnShow(overlay)
+    assert(fields[6]:GetText() == (flavor == "titan" and "≈96.50%" or "≈96.80%")
+        and fields[7]:GetText() == "法术命中" and fields[8]:GetText() == "≈97.00%",
+        "Recompute against the current target level without arithmetic on restricted hit values")
 
     -- Both public and restricted numbers use the native formatter with the same units.
     local function CheckNativeUnits(self, format, value)
