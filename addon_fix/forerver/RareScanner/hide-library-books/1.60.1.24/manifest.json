@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "plugin": "RareScanner",
   "id": "hide-library-books",
-  "version": "1.60.1.20",
+  "version": "1.60.1.24",
   "patch": "fix.patch",
-  "patchSha256": "3d20967fca239d9b4c89b464106ad9dd90579d18365670c05cda236d33331bd8",
+  "patchSha256": "d559510b37f0a7a14cc7d72c75cb0e226a90f2e66cfecc14787fe06235f61022",
   "files": [
     {
       "path": "RareScanner/Options/RSGeneralOptions.lua",
@@ -13,8 +13,8 @@
     },
     {
       "path": "RareScanner/Locales/RareScanner-enUS.lua",
-      "originalSha256": "6dd64f2b4b16c0f3361e7e9a6b558b6a05bbb03df351df23931ca436c6c3ea8c",
-      "patchedSha256": "34f9e17063424e4d4de66b332ae0ada7122eebb289e0dc681ff2404f335f9caf"
+      "originalSha256": "64d0ec8939261da99ba8cab918aebfb49db4e92d3981a53a025062597e98af37",
+      "patchedSha256": "84daad033ce76d47e460fa0fa9c8d8821e2c7f4c42dad7fe1057f120e9a7c17b"
     },
     {
       "path": "RareScanner/Locales/RareScanner-zhCN.lua",

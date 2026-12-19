@@ -18,9 +18,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.25/manifest.json",
           "combat-only-display/1.0.26/manifest.json",
-          "combat-only-display/1.0.27/manifest.json"
+          "combat-only-display/1.0.27/manifest.json",
+          "combat-only-display/1.0.28/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -29,9 +29,9 @@
         "id": "restore-cooldown-viewer",
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
-          "restore-cooldown-viewer/1.0.22/manifest.json",
           "restore-cooldown-viewer/1.0.26/manifest.json",
-          "restore-cooldown-viewer/1.0.27/manifest.json"
+          "restore-cooldown-viewer/1.0.27/manifest.json",
+          "restore-cooldown-viewer/1.0.28/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -42,9 +42,9 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.65/manifest.json",
           "background-scans/2.2.68/manifest.json",
-          "background-scans/2.2.69/manifest.json"
+          "background-scans/2.2.69/manifest.json",
+          "background-scans/2.2.70/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -53,9 +53,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.65/manifest.json",
           "tooltip-score-lines/2.2.68/manifest.json",
-          "tooltip-score-lines/2.2.69/manifest.json"
+          "tooltip-score-lines/2.2.69/manifest.json",
+          "tooltip-score-lines/2.2.70/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -68,7 +68,8 @@
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
           "dungeon-loot-audit/2.2.68/manifest.json",
-          "dungeon-loot-audit/2.2.69/manifest.json"
+          "dungeon-loot-audit/2.2.69/manifest.json",
+          "dungeon-loot-audit/2.2.70/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -117,9 +118,9 @@
         "id": "background-scans",
         "description": "专业跟随HUD每5秒更新，专业页悬停同步0.25秒。",
         "variants": [
-          "background-scans/2.0.4-20261211/manifest.json",
           "background-scans/2.0.4-20261213/manifest.json",
-          "background-scans/2.0.4-20261216/manifest.json"
+          "background-scans/2.0.4-20261216/manifest.json",
+          "background-scans/2.0.4-20261219/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -143,9 +144,9 @@
         "id": "cursor-repair-hook",
         "description": "移除 CursorHasItem 全局修理状态钩子及对应回调，减少光标物品查询附带的修理检查。",
         "variants": [
-          "cursor-repair-hook/2.30.08/manifest.json",
           "cursor-repair-hook/2.31.01/manifest.json",
-          "cursor-repair-hook/2.32.00/manifest.json"
+          "cursor-repair-hook/2.32.00/manifest.json",
+          "cursor-repair-hook/2.33.00/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -218,6 +219,21 @@
               }
             ],
             "checkedAt": "2026-12-17T00:01:27+00:00"
+          },
+          {
+            "version": "v0.8.19.2",
+            "reason": "Extras 的 RefreshAllData 与 HandlePin 仍按 PLACE_MS = 8、LATE_MS = 3 分帧补绘 OnView 外的邻区图标。共享图层由 SetUpQuestieLayer 通过 Questie.API 设置区域变换、视口和层级，不再读取或移动 Questie 自有图标。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "6af461c1d93aecbbca0e991da33ca2b6b33774f4ddfb2efab7046b6c2f7798ea"
+              },
+              {
+                "path": "OpenMap/Map/QuestieLayer.lua",
+                "sha256": "e5fb04476400070f2c3344de3877794bd275deb30d58ec2a4e1a95b1764463b9"
+              }
+            ],
+            "checkedAt": "2026-12-19T00:01:07+00:00"
           }
         ]
       },
@@ -354,9 +370,9 @@
         "id": "hide-library-books",
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.20/manifest.json",
           "hide-library-books/1.60.1.21/manifest.json",
-          "hide-library-books/1.60.1.23/manifest.json"
+          "hide-library-books/1.60.1.23/manifest.json",
+          "hide-library-books/1.60.1.24/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

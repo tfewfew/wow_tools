@@ -1,7 +1,9 @@
 diff --git a/JTCM/CombatMonitor/RuntimeConfig.lua b/JTCM/CombatMonitor/RuntimeConfig.lua
 --- a/JTCM/CombatMonitor/RuntimeConfig.lua
 +++ b/JTCM/CombatMonitor/RuntimeConfig.lua
-@@ -7,2 +7,45 @@
+@@ -5,6 +5,49 @@
+ if not (Monitor and Runtime) then return end
+ 
  Runtime.Scheme = {}
 +
 +if ns.isCamelot then
@@ -47,11 +49,17 @@ diff --git a/JTCM/CombatMonitor/RuntimeConfig.lua b/JTCM/CombatMonitor/RuntimeCo
 +    end
 +end
  
+ local DEFAULT_CONFIG = ns.Defaults and ns.Defaults.Profile and ns.Defaults.Profile.combatMonitor
+ 
 diff --git a/JTCM/Data/Defaults.lua b/JTCM/Data/Defaults.lua
 --- a/JTCM/Data/Defaults.lua
 +++ b/JTCM/Data/Defaults.lua
-@@ -314,3 +314,3 @@
+@@ -329,7 +329,7 @@
+         },
+     },
      combatMonitor = {
 -        enabled = true,
 +        enabled = not ns.isCamelot,
          formSwitchEnabled = false,
+         formLayouts = {},
+         hideBlizzardCDM = true,

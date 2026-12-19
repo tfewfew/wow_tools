@@ -1,7 +1,7 @@
 diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.lua
 --- a/DungeonsForever/Core/TipLines.lua
 +++ b/DungeonsForever/Core/TipLines.lua
-@@ -848,10 +848,15 @@
+@@ -849,10 +849,15 @@
      return out
  end
  
@@ -19,69 +19,16 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
      if type(all) ~= "table" or #all == 0 then return nil end
      local rows = {}
      for _, r in ipairs(all) do
-@@ -1444,9 +1449,14 @@
-     return table.concat(t)
- end
- 
--local function CacheKey(id, title, opts)
-+local function SvbVersion(BG)
-+    return table.concat({ BG and BG.wGen or 0, BG and BG.cls or "", BG and BG.spec or "", BG and BG.tspec or "" }, "|")
-+end
-+
-+local function CacheKey(id, link, title, opts)
-     local skipCraft = type(opts) == "table" and opts.skipCraftPrice == true
--    return id .. "\0" .. tostring(title or "") .. "\0" .. (skipCraft and "1" or "0") .. "\0" .. CfgStamp(Cfg())
-+    return table.concat({ id, tostring(title or ""), skipCraft and "1" or "0", CfgStamp(Cfg()),
-+        link or "", opts and opts.referenceLink or "", SvbVersion(ns.BisModule) }, "\0")
- end
- 
- function TL.InvalidateLines(id)
-@@ -1465,9 +1475,15 @@
- 
- function TL.Lines(id, link, title, opts)
-     if type(id) ~= "number" then return nil end
--    local key = CacheKey(id, title, opts)
-+    local key = CacheKey(id, link, title, opts)
-     local hit = lineCache[key]
--    if hit then
-+    -- The gear module and item stats may load after the first build. Promote
-+    -- a partial entry to a complete one at the normal score insertion point.
-+    local readyRows
-+    if hit and hit.scoreN == 0 and Cfg().bisScore and TL.CanScore(id) then
-+        readyRows = ScoreRows(id, link, opts)
-+    end
-+    if hit and not readyRows then
-         if hit.lines then
-             local cp = {}
-             for i = 1, #hit.lines do
-@@ -1478,7 +1494,7 @@
-         end
-         return nil, hit.scoreN
-     end
--    local out, scoreN = TL.LinesCompute(id, link, title, opts)
-+    local out, scoreN = TL.LinesCompute(id, link, title, opts, readyRows)
-     lineCacheTick = lineCacheTick + 1
-     if lineCacheTick > 512 then
-         lineCache, lineCacheTick = {}, 0
-@@ -1487,7 +1503,7 @@
-     return out, scoreN
- end
- 
--function TL.LinesCompute(id, link, title, opts)
-+function TL.LinesCompute(id, link, title, opts, readyRows)
-     if type(id) ~= "number" then return nil end
-     local cfg = Cfg()
-     local out
-@@ -1564,7 +1580,7 @@
+@@ -1572,7 +1577,7 @@
          end
      end
      if cfg.bisScore then
 -        local rows = ScoreRows(id, link)
-+        local rows = readyRows or ScoreRows(id, link, opts)
++        local rows = ScoreRows(id, link, opts)
          if rows then
              scoreN = #rows
              for i = 1, #rows do
-@@ -1715,14 +1731,15 @@
+@@ -1723,14 +1728,15 @@
      return PackRows(rows, 0)
  end
  
@@ -99,7 +46,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  }
  local COMPARE_TIPS = {
      "ShoppingTooltip1", "ShoppingTooltip2",
-@@ -1756,8 +1773,18 @@
+@@ -1764,8 +1770,18 @@
      return nil
  end
  
@@ -119,7 +66,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
      if tt.__dfOwn then return end
      local DG = ns.DungeonModule
      if DG and DG.__tipBusy then return end
-@@ -1766,54 +1793,56 @@
+@@ -1774,54 +1790,56 @@
      local cfg = Cfg()
      if not cfg.global then return end
      local id, link = TipItemID(tt)
@@ -198,8 +145,8 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
 +            if not current or current.referenceLink ~= opts.referenceLink
 +                or not TooltipComparisonManager.tooltip:IsShown() then return end
 +        end
-+        local _, count = TL.TipLines(id, link, title, opts)
-+        if count and count > 0 then
++        local rows = ScoreRows(id, link, opts)
++        if rows and #rows > 0 then
 +            -- Only Blizzard can recreate the shopping header and delta lines.
 +            if opts then
 +                GameTooltip_ShowCompareItem(TooltipComparisonManager.tooltip, TooltipComparisonManager.anchorFrame)
@@ -217,7 +164,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  end
  
  local function HookTip(tt, withSetItem)
-@@ -1825,7 +1854,7 @@
+@@ -1833,7 +1851,7 @@
          self.__dfAugId = nil
          self.__dfAugN = nil
          self.__dfScoreN = nil
@@ -226,16 +173,3 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
          self.__dfScoreShown = nil
      end)
      if withSetItem ~= false then
-@@ -1931,11 +1960,8 @@
- svbFrame:SetScript("OnEvent", function()
-     svbHit = {}
-     svbN = 0
-+    TL.InvalidateLines()
- end)
--
--local function SvbVersion(BG)
--    return table.concat({ BG and BG.wGen or 0, BG and BG.cls or "", BG and BG.spec or "", BG and BG.tspec or "" }, "|")
--end
- 
- local function SampleStamp(cfg)
-     local GM = ns.GearModule

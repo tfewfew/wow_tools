@@ -31,3 +31,9 @@ Extras 的刷新预算与 v0.8.18 一致。v0.8.17、v0.8.18 和 v0.8.19 均已�
 [Forever 正式包](https://github.com/openmap-world/openmap/releases/tag/v0.8.19.1) 的 ZIP SHA-256 为 `57a8c4f2671d6dc1f88b548e54bc8ac032e3a94a0d989c99027c449592ab829c`，TOC 声明 16001。相对 v0.8.19 仅更新 8 个文件。使用 `sync-addon-release.ps1 -ReleaseName openmap-forever -Flavor forerver -ArchivePath <ZIP>` 校验版本、指纹及中文 TOC，再备份和更新。保留 NameCN、导航搜索、副本中文显示、WorldMap 缩放及 Stitch 淡入修复。
 
 新版在 Extras 后加载 QuestieLayer。Questie 12.21.0 提供图标枚举、坐标变换、视口及图标层级接口，支持共享图层。Extras 继续按 8 毫秒阈值和每帧 3 毫秒预算补绘视野外图标，维持 v0.8.17 起的停用边界。
+
+## 2026-12-19 更新至 v0.8.19.2
+
+[Forever 正式包](https://github.com/openmap-world/openmap/releases/tag/v0.8.19.2) 的 SHA-256 为 `c92e6148282f5e78794d8a0c396f19d0c2732885e881b68f962d50c4f5a6fe17`。相对 v0.8.19.1 更新 6 个文件，TOC 仍声明 16001。沿用[中文加载项](toc-cn.patch)，保留中文搜索和副本名称、重开缩放和逐帧淡入。
+
+Extras 仍按 8 毫秒阈值和每帧 3 毫秒预算补绘视野外图标。共享图层改用 Questie.API，已核对 Questie 12.21.0 的 WorldMapIcons.lua。OpenMap 的战斗独立视图和手柄视图暂不显示共享图层的任务图标，普通世界地图继续通过公开接口设置坐标、视口和图层。

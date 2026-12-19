@@ -11,7 +11,7 @@
 
 以穴居人节杖（272996）和已装备法杖（251534）为例，核对作者版 [2.2.65](https://github.com/ayuanbro/DungeonsForever/tree/305a1dc4c2ccfdb06be98202f2b9d137c880a905) 的 `TipLines.lua` 与装备模块 2.0.3 的 `BisUI.lua`。首次生成说明时装备模块或物品属性可能尚未就绪。原代码缓存了缺行的结果，延迟回调只把评分写到当时的框底，背包下一次刷新又读回缺行的缓存。换装后，原先的评分也可能留在已装备栏。
 
-- [提示框补丁](tooltip-score-lines/2.2.65/manifest.json) 将迟到的评分写回正常行序，放在手册的等级、来源和已有 BIS 信息之后。缓存区分物品链接、参照链接及评分方案，换装时清空。旧回调在提示框清空或切换物品后失效。主框通过 `RefreshData` 重建，比较框通过原生比较入口重建，保留原生属性差值和其他插件的物品行。
+- [提示框补丁](https://github.com/tfewfew/wow_tools/blob/dd9e3aef310af0b841fb9e36ecfe4b74b4205668/addon_fix/forerver/DungeonsForever/tooltip-score-lines/2.2.65/manifest.json) 将迟到的评分写回正常行序，放在手册的等级、来源和已有 BIS 信息之后。缓存区分物品链接、参照链接及评分方案，换装时清空。旧回调在提示框清空或切换物品后失效。主框通过 `RefreshData` 重建，比较框通过原生比较入口重建，保留原生属性差值和其他插件的物品行。
 - [装备模块补丁](../DungeonsForeverGear/tooltip-equipped-reference/2.0.3-20261215/manifest.json) 仅为原生单件比较的已装备栏提供反向参照。用当前悬停物品作分母，沿用 `ScorePct` 的下限和舍入规则。两侧百分比的绝对值可以不同。戒指、饰品和多件组合沿用原有计算路径。
 
 原生接口依据为无限服 [TooltipDataHandler](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua) 的 `InternalProcessInfo`、`RebuildFromTooltipInfo` 和 [TooltipComparisonManager](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipComparisonManager.lua) 的 `SetItemTooltip`。时光服未安装这两个模块。实际悬停和换装显示由用户在游戏内确认。
@@ -164,3 +164,11 @@
 - Core 的模块初始化改为分帧，ZoneHint 增加 ClearKind。区域提示仍会在背包和任务事件强制扫描。保留新版分类缓存失效入口，沿用共享书籍缓存和巡检间隔。Explore、Prof、Spell 的相关文件与上一版相同。
 - TipLines 新增 PvP 来源，Gear 仍标为 2.0.3。保留新版来源与职业判断，在单槽对比时把悬停物品传给 ScoreVsBisAll，双槽沿用原查询。
 - 三语掉落表的 38 个分区和 431 个来源组键及顺序保持一致，三个语言版本的物品 ID 顺序相同。barrow_deeps 增加 29 行，hyjal_summit 增加 24 行。保留[来源核查数据](dungeon-loot-audit/2.2.63/audit.json)，无佐证项不标参考掉率。
+
+## 2026-12-19 核对 2.2.70
+
+[正式包 10414897](https://www.curseforge.com/wow/addons/dungeonsforever/files/10414897) 的 SHA-256 为 `79801fc807cbcf3875fd58df957654616ba1798c2006bfa0b7cdf3ac4338ae2e`。作者 TOC 与本机均为 2.2.70，包含 16001。保留本机的支持页面和语言差异。
+
+- 新版加入路径数据和职业传奇页。主地图、独立地图巡检和专业页悬停同步仍使用原有短周期，继续应用对应的间隔调整。Explore、Gear 和 Spell 的补丁文件指纹仍匹配。
+- TipLines 新增仅附魔专业显示分解信息的条件。保留该分支及换装刷新，在专精评分就绪后重建提示框，单槽比较继续传入悬停物品作为参照。
+- 三语掉落表的 38 个分区、431 个来源组及组序保持一致，各语言的物品 ID 顺序相同。对比 2.2.69 新增 43 行、删除 5 行。保留[逐项核查](dungeon-loot-audit/2.2.63/audit.json)中已有独立依据的归属和参考数值，其他新增候选继续列为待核实。

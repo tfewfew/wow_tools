@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "plugin": "JTCM",
+  "id": "restore-cooldown-viewer",
+  "version": "1.0.28",
+  "patch": "fix.patch",
+  "patchSha256": "7db3104fa1eaae5a9e964d9cdd2782f1e775393927ecc2a6bfe5db7ce651fd69",
+  "files": [
+    {
+      "path": "JTCM/CombatMonitor/RuntimeConfig.lua",
+      "originalSha256": "1b5e8e1aa91fd4d82257d1b97112905038040a6922eb98507be5b92922d35e94",
+      "patchedSha256": "61cc42916c270f749ee6a1b63c1695174c840cfe1cea8cad649690bb8f153aa5"
+    },
+    {
+      "path": "JTCM/Data/Defaults.lua",
+      "originalSha256": "0285faad1b008b75ff2e60be908fc970b35b57bff18be8bdb47ba1995d042f64",
+      "patchedSha256": "f622720d77e28bad047016684596ad3e8e33f71f297ca04ab81c40836d22a7b2"
+    }
+  ],
+  "loadOrder": [
+    "Core/Utils.lua",
+    "Data/Defaults.lua",
+    "CombatMonitor/RuntimeCore.lua",
+    "CombatMonitor/RuntimeConfig.lua",
+    "CombatMonitor/Runtime.lua",
+    "Core/Persistence.lua",
+    "Core/JTCM.lua"
+  ]
+}

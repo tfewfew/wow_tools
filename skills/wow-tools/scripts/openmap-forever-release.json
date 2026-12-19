@@ -1,7 +1,7 @@
 {
-  "version": "v0.8.19.1",
-  "downloadUrl": "https://github.com/openmap-world/openmap/releases/download/v0.8.19.1/OpenMap-v0.8.19.1-forever.zip",
-  "packageSha256": "57a8c4f2671d6dc1f88b548e54bc8ac032e3a94a0d989c99027c449592ab829c",
+  "version": "v0.8.19.2",
+  "downloadUrl": "https://github.com/openmap-world/openmap/releases/download/v0.8.19.2/OpenMap-v0.8.19.2-forever.zip",
+  "packageSha256": "c92e6148282f5e78794d8a0c396f19d0c2732885e881b68f962d50c4f5a6fe17",
   "flavors": [
     "forerver"
   ],
@@ -9,61 +9,47 @@
   "modules": {
     "OpenMap": [
       {
-        "path": "Credits.lua",
-        "originalSha256": [
-          "b1213491d58decffa241cf39faf67f8c1c3ef99805b8a84519ec3316ba46bc81"
-        ],
-        "installedSha256": "aab06dd9d561ede4cdde08be80ef25cca1a1e703299fc14ad1cb49c8d8d9eb7b"
-      },
-      {
         "path": "Data/Forever/Changelog.lua",
         "originalSha256": [
-          "30f4b971976599b0b61b728e6810cde370c8f3a71f85b5ec527457960b9a19cf"
+          "313e75fca69338cb95ff544d36f75bafe465ce43030c0a856d8f8f4726baa055"
         ],
-        "installedSha256": "313e75fca69338cb95ff544d36f75bafe465ce43030c0a856d8f8f4726baa055"
-      },
-      {
-        "path": "Map/Declutter.lua",
-        "originalSha256": [
-          "0164e0ae41a58938813fbcc94f9f530c982b64bd34b21b66496e0a5a41f5e24e"
-        ],
-        "installedSha256": "3ec08e59143a948d9a88276ed6332de7cbcc2eb48e2838623b7d70ce97b2919c"
+        "installedSha256": "56310c455e2ca8ae160fbd59a98e3aa2e1ff09a83b06c182dde3e98b64424e64"
       },
       {
         "path": "Map/Extras.lua",
         "originalSha256": [
-          "04df5ecbb5e234a69ee6e170cb63a801a0e6adf26571c6ff421598e6f82982cb"
+          "5b8ec9551306238ce975aa71872a28140461a8278654c1179e6b9f0043454c86"
         ],
-        "installedSha256": "5b8ec9551306238ce975aa71872a28140461a8278654c1179e6b9f0043454c86"
+        "installedSha256": "6af461c1d93aecbbca0e991da33ca2b6b33774f4ddfb2efab7046b6c2f7798ea"
       },
       {
         "path": "Map/OwnView.lua",
         "originalSha256": [
-          "0d647a7f9e0e77d5094efe9f2ac333b0c76efb7767c368003c5220aec96b2cfa"
+          "d2720acfa74416af4cc5a3de745d2df2d1c2ff61f862c65db49f6c899976e133"
         ],
-        "installedSha256": "d2720acfa74416af4cc5a3de745d2df2d1c2ff61f862c65db49f6c899976e133"
+        "installedSha256": "17ad89b812526db582d44ba637e7d906c35d912b437e7177d1444bb8766cf42b"
       },
       {
         "path": "Map/PadView.lua",
         "originalSha256": [
-          "e5a0bd18b91ba05347e8d1cf82831af9ae9f0a9799dd8a3b5c6cdd37a746b9e5"
+          "d6fc76b2e47aeb749ddd32d091ae37a2f20287d3250ceecbdddbcdc1dd0d50d3"
         ],
-        "installedSha256": "d6fc76b2e47aeb749ddd32d091ae37a2f20287d3250ceecbdddbcdc1dd0d50d3"
+        "installedSha256": "b62d0d5f722dea14b208536016b51c233e6403134b179526e3038474bc83f4b4"
       },
       {
         "path": "Map/QuestieLayer.lua",
         "originalSha256": [
-          null
+          "85179c7541fdf494d5a713f613e0f996299df311769bdaf632ca93e47e29302b"
         ],
-        "installedSha256": "85179c7541fdf494d5a713f613e0f996299df311769bdaf632ca93e47e29302b"
+        "installedSha256": "e5fb04476400070f2c3344de3877794bd275deb30d58ec2a4e1a95b1764463b9"
       },
       {
         "path": "OpenMap.toc",
         "originalSha256": [
-          "3685f82e840a54d9ee593a7d74eca10cf3de96fd2d7f47eb6aa6bb137a5b30ba"
+          "37f8429c39453897a648d8ee3b9ad63950ccd40e1f7e07eac489cf9902e1a830"
         ],
-        "patch": "addon_fix/forerver/OpenMap/0.8.19.1-cn.patch",
-        "installedSha256": "37f8429c39453897a648d8ee3b9ad63950ccd40e1f7e07eac489cf9902e1a830"
+        "installedSha256": "dfefbe81f8a393291139c98d72120c1db75ad1f2d105ba0d5a7d6ffa54455e3c",
+        "patch": "addon_fix/forerver/OpenMap/toc-cn.patch"
       }
     ]
   }
