@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "plugin": "RareScanner",
+  "id": "combat-map-layer",
+  "version": "1.60.1.24",
+  "patch": "fix.patch",
+  "patchSha256": "9726ae671bbc627700e958f204856166361602c773fdf33c688fa3ab8c6ce08a",
+  "files": [
+    {
+      "path": "RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSWorldMap.lua",
+      "originalSha256": "80b5214f7836f35cb23dc4a9856d9c350c4031e25dbd5bcfd663064d3cbe1f80",
+      "patchedSha256": "c17e65c7d46227e39a6455c5b5f2c5830fa95a6df19ba24fececbdbf7cee1fb5"
+    },
+    {
+      "path": "RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSPinMixin.lua",
+      "originalSha256": "fb9fa90148d5a7dc21a2f96d289c3f9799a42b836d10e4ed559735cf5d2365e0",
+      "patchedSha256": "a078923a8d1986874fe6fc7e10bb9eba71cfc6979cf8501cb626ce8e8869b727"
+    }
+  ],
+  "loadOrder": [
+    "Core/Core.xml"
+  ]
+}

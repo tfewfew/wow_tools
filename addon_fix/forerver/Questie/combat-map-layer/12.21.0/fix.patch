@@ -1,0 +1,77 @@
+diff --git a/Questie/Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua b/Questie/Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua
+--- a/Questie/Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua
++++ b/Questie/Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua
+@@ -396,13 +396,14 @@
+ ---@type HBDWorldMapLayer?
+ local layer
+ local layoutWidth, layoutHeight, iconScale
++local content, combatScale, combatZoom
+ 
+ ---Anchor a placed button using its last projection. The offsets must account for the button's own scale.
+ ---@param icon IconFrame
+ ---@param data HBDWorldMapRegistration
+ local function _PositionIcon(icon, data)
+     -- On the layer each button has just one CENTER anchor. SetPoint replaces its offsets in the child's scaled units.
+-    icon:SetPoint("CENTER", layer, "TOPLEFT", data.layerX * layoutWidth / iconScale, -data.layerY * layoutHeight / iconScale)
++    icon:SetPoint("CENTER", content, "TOPLEFT", data.layerX * layoutWidth / iconScale, -data.layerY * layoutHeight / iconScale)
+ end
+ 
+ ---Both scale and canvas-size callbacks reach this function. Skip the second pass if the layout already matches.
+@@ -411,9 +412,9 @@
+     local map = self:GetMap()
+     local width, height = map:GetCanvas():GetSize()
+     -- At login HBD can place icons before the first SetMapID creates the canvas zoom levels.
+-    local zoom = map.ScrollContainer.zoomLevels and map:GetCanvasZoomPercent() or 0
++    local zoom = combatZoom or (map.ScrollContainer.zoomLevels and map:GetCanvasZoomPercent() or 0)
+     -- MapCanvasPinMixin.ApplyCurrentScale with SetScalingLimits(1, 1.0, 1.2) on all six clients.
+-    local scale = (1 + 0.2 * math.min(1, math.max(0, zoom))) / map:GetCanvasScale() * map:GetGlobalPinScale()
++    local scale = (1 + 0.2 * math.min(1, math.max(0, zoom))) / (combatScale or map:GetCanvasScale()) * map:GetGlobalPinScale()
+     local scaleChanged = scale ~= iconScale
+     if not scaleChanged and width == layoutWidth and height == layoutHeight then
+         return
+@@ -561,7 +562,7 @@
+     end
+     worldmapIconPins[icon] = layer
+     data.layerX, data.layerY = x, y
+-    icon:SetParent(layer)
++    icon:SetParent(content)
+     icon:ClearAllPoints() -- A pooled button may still have an anchor other than CENTER.
+     icon:SetScale(iconScale)
+     _PositionIcon(icon, data)
+@@ -708,17 +709,35 @@
+ worldmapProviderPin.ApplyCurrentScale = _LayoutIcons
+ worldmapProviderPin.OnCanvasSizeChanged = _LayoutIcons
+ 
++-- The map retains the pooled pin. Only its private child can follow OpenMap.
++local function SetCombatScale(scale, zoom)
++    combatScale, combatZoom = scale, zoom
++    if layer then _LayoutIcons(layer) end
++end
++
++local function OfferLayer()
++    EventRegistry:TriggerEvent("WowTools.OpenMapLayer", "Questie", content, SetCombatScale)
++end
++EventRegistry:RegisterCallback("WowTools.OpenMapCollect", OfferLayer, pins)
++
+ ---Anchor the layer to the canvas on acquisition so panning moves every child together.
+ function worldmapProviderPin:OnAcquired()
+     layer = self
+     self:SetAllPoints(self:GetMap():GetCanvas())
++    if not self.iconContent then
++        self.iconContent = CreateFrame("Frame", nil, self)
++        self.iconContent:SetAllPoints(self)
++    end
++    content = self.iconContent
++    OfferLayer()
+     _LayoutIcons(self)
+ end
+ 
+ ---Detach the children before Blizzard returns their shared parent to the pool.
+ function worldmapProviderPin:OnReleased()
+     worldmapProvider:RemoveAllData()
+-    layer = nil
++    layer, content, combatScale, combatZoom = nil, nil, nil, nil
++    OfferLayer()
+ end
+ 
+ -- hack to avoid in-combat error on 10.1.5

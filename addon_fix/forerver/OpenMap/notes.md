@@ -37,3 +37,13 @@ Extras 的刷新预算与 v0.8.18 一致。v0.8.17、v0.8.18 和 v0.8.19 均已�
 [Forever 正式包](https://github.com/openmap-world/openmap/releases/tag/v0.8.19.2) 的 SHA-256 为 `c92e6148282f5e78794d8a0c396f19d0c2732885e881b68f962d50c4f5a6fe17`。相对 v0.8.19.1 更新 6 个文件，TOC 仍声明 16001。沿用[中文加载项](toc-cn.patch)，保留中文搜索和副本名称、重开缩放和逐帧淡入。
 
 Extras 仍按 8 毫秒阈值和每帧 3 毫秒预算补绘视野外图标。共享图层改用 Questie.API，已核对 Questie 12.21.0 的 WorldMapIcons.lua。OpenMap 的战斗独立视图和手柄视图暂不显示共享图层的任务图标，普通世界地图继续通过公开接口设置坐标、视口和图层。
+
+## 2026-12-19 战斗地图标记
+
+无限服 v0.8.19.2 进入战斗视图时将暴雪地图画布的透明度设为零。Questie 12.21.0 的共享定位点和 RareScanner 1.60.1.24 的地图容器原先都留在这张画布上。
+
+- [OpenMap](combat-map-layers/0.8.19.2/manifest.json) 在战斗画布就绪后通过 `WowTools.OpenMapCollect` 请求容器。两个插件各自通过 `WowTools.OpenMapLayer` 提供容器，也可在稍后创建时单独接入。退出视图时先恢复父级、锚点、层级和缩放，再隐藏战斗画布。
+- [Questie](../Questie/combat-map-layer/12.21.0/manifest.json) 保留原生定位点，把世界标记放进一个可随画布移动的子框体。沿用 Questie.API 的区域变换和视口余量，标记仍由 Questie 创建和回收。小地图和手柄视图保持原样。
+- [RareScanner](../RareScanner/combat-map-layer/1.60.1.24/manifest.json) 提供已有的 mapFrame。拖动由画布带动，连续缩放结束后才校正活动标记的尺寸。两个插件均不加入 OpenMap 的定时图标扫描。
+
+战斗中使用 `/openmap combatcheck` 可记录两个容器的父级、可见性、有效透明度和缩放。没有生成标记时，Questie 可以还没有容器。

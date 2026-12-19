@@ -18,9 +18,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.26/manifest.json",
           "combat-only-display/1.0.27/manifest.json",
-          "combat-only-display/1.0.28/manifest.json"
+          "combat-only-display/1.0.28/manifest.json",
+          "combat-only-display/1.0.29/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -42,9 +42,9 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.68/manifest.json",
           "background-scans/2.2.69/manifest.json",
-          "background-scans/2.2.70/manifest.json"
+          "background-scans/2.2.70/manifest.json",
+          "background-scans/2.2.72/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -86,9 +86,9 @@
           }
         ],
         "variants": [
-          "background-scans/2.0.3-20261207/manifest.json",
           "background-scans/2.0.3-20261213/manifest.json",
-          "background-scans/2.0.3-20261214/manifest.json"
+          "background-scans/2.0.3-20261214/manifest.json",
+          "background-scans/2.0.3-20261219/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -118,9 +118,9 @@
         "id": "background-scans",
         "description": "专业跟随HUD每5秒更新，专业页悬停同步0.25秒。",
         "variants": [
-          "background-scans/2.0.4-20261213/manifest.json",
           "background-scans/2.0.4-20261216/manifest.json",
-          "background-scans/2.0.4-20261219/manifest.json"
+          "background-scans/2.0.4-20261219/manifest.json",
+          "background-scans/2.0.4-20261219-a/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -234,6 +234,21 @@
               }
             ],
             "checkedAt": "2026-12-19T00:01:07+00:00"
+          },
+          {
+            "version": "v0.8.19.2",
+            "reason": "战斗视图仅在共享容器已挂载时放行 Questie.API 的视口同步，沿用视口余量。Extras 的 RefreshAllData 与 HandlePin 保留 8 毫秒阈值和 3 毫秒分帧预算，不接管 Questie 的单个图标。",
+            "files": [
+              {
+                "path": "OpenMap/Map/Extras.lua",
+                "sha256": "6af461c1d93aecbbca0e991da33ca2b6b33774f4ddfb2efab7046b6c2f7798ea"
+              },
+              {
+                "path": "OpenMap/Map/QuestieLayer.lua",
+                "sha256": "449df74264b56233f3cb2ebf6a74fbf3783fd7f302012c681081e9fec5c9edcb"
+              }
+            ],
+            "checkedAt": "2026-12-19T14:26:56+00:00"
           }
         ]
       },
@@ -250,6 +265,15 @@
           "remember-reopen-zoom/0.8.18-cn/manifest.json",
           "remember-reopen-zoom/0.8.19/manifest.json",
           "remember-reopen-zoom/0.8.19-cn/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "combat-map-layers",
+        "description": "战斗地图复用插件自有的世界标记容器，拖动随画布移动，缩放结束后合并校正尺寸，退出时还原。",
+        "variants": [
+          "combat-map-layers/0.8.19.2/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -343,6 +367,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "combat-map-layer",
+        "description": "为 OpenMap 战斗视图提供世界地图标记的公共子框体，保留原生共享定位点及 Questie 的图标回收。",
+        "variants": [
+          "combat-map-layer/12.21.0/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "GatherLite": [
@@ -373,6 +406,15 @@
           "hide-library-books/1.60.1.21/manifest.json",
           "hide-library-books/1.60.1.23/manifest.json",
           "hide-library-books/1.60.1.24/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      },
+      {
+        "id": "combat-map-layer",
+        "description": "让现有稀有标记容器随 OpenMap 战斗地图移动，缩放结束后复用活动标记校正尺寸。",
+        "variants": [
+          "combat-map-layer/1.60.1.24/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

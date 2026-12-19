@@ -1,343 +1,311 @@
 {
-  "version": "2.2.70",
-  "downloadUrl": "https://edge.forgecdn.net/files/10414/897/DungeonsForever2.2.70.zip",
-  "packageSha256": "79801fc807cbcf3875fd58df957654616ba1798c2006bfa0b7cdf3ac4338ae2e",
+  "version": "2.2.72",
+  "downloadUrl": "https://codeload.github.com/ayuanbro/DungeonsForever/zip/91a38e6c6cfdaf0af6e977a23ed2d72baa631cf1",
+  "packageSha256": "5883313a8dcacdde07b5b4f293dddba76e209bd8bd5352001925011f4d696aea",
   "flavors": [
     "forerver"
   ],
-  "archivePrefix": "",
+  "archivePrefix": "DungeonsForever-91a38e6c6cfdaf0af6e977a23ed2d72baa631cf1/",
   "modules": {
     "DungeonsForever": [
       {
-        "path": "Core/BossKill.lua",
+        "path": "Core/Data/Data_DungeonQuests.lua",
         "originalSha256": [
-          "610e1727cd7fe2401827646fd2cfb8940a2dbce6397c6ddde91a9a5e613fc9d3"
+          "cc61984dc5037dda2d7bfd4ee344903152db3a8e454b9625e193eaed6c2e7d51"
         ],
-        "installedSha256": "8524524b5cc79c5c564c14f66bfcea069b67a10f1101b95822ec271e614f3e20"
+        "installedSha256": "49a9c91e8a07d56c5d393ec79f607d08f30176d8c4202726da116de93c5fb58f"
       },
       {
-        "path": "Core/Data/Data_ClassCombat.lua",
+        "path": "Core/Data/Data_NPCLoc.lua",
         "originalSha256": [
-          "545c6f05145a2ac4a0b34e178706c0d14b4c53d7e3aa36f8836316aa8df71ddc"
+          "92ba97bb9ab8e1e2a5aba3ce7e6f3c35e2d9a645402e1492970c772d88083ae3"
         ],
-        "installedSha256": "5cb8ba8c47f49acb91828b23576cffa21ac2d09761bef00bc89bb05dd34c44ec"
+        "installedSha256": "7077d532f314ee15e6eb132475382f25f7232338b2aa888fb9db4bce99f3addb"
       },
       {
-        "path": "Core/Data/Data_DungeonLoot.lua",
+        "path": "Core/Data/enUS/Data_DungeonQuests.lua",
         "originalSha256": [
-          "57f28357371a83851d349b9629602d4009b073363cafec29a0e2aea2962ac413",
-          "9ded91768c4405685ce54006c265342cf73f2aba55cfb552222b33ec81e6f098",
-          "be05bfde0a22223fc19965e67fb8da318dbc35f531f9f6e6a7691253d783a6de"
+          "ba77b5621847a2eff866855e4e62ef5ad4d0a928dcaee0ba5f704dedd998c526"
         ],
-        "installedSha256": "8acec97005290a52ec7e3b7ad22552b7ebea904c5cf19b45c87374c653ebcabe",
-        "patch": "addon_fix/forerver/DungeonsForever/dungeon-loot-audit/2.2.70/fix.patch"
+        "installedSha256": "207659b214cb6c315208a132aca1961fcd4b3de62aab3a21f681e9a2fd0f23dd"
       },
       {
-        "path": "Core/Data/Data_Dungeons.lua",
+        "path": "Core/Data/enUS/Data_NPCLoc.lua",
         "originalSha256": [
-          "c019ea3da0c11716600ebee6a30f4fef9d369042842baa605c4eb663944fa866"
+          "4e0c21da628fe8a6be030672c19092144c0e31a1273ba0f13f7988cc8676cce4"
         ],
-        "installedSha256": "8abb0fc29dc1608c94d2e53b11d664e4b155cb5f0564a7fe6c2d8d9e7311c64f"
+        "installedSha256": "cfc0b2d95d48447ddae130c94eaf6455e9449529457a4a7ffb66ba2a77c7d4c8"
       },
       {
-        "path": "Core/Data/Data_PathAnchors.lua",
+        "path": "Core/Data/zhTW/Data_DungeonQuests.lua",
         "originalSha256": [
-          null
+          "981cb4e04e9300e8de5d82c3c611ee79561ba96a86dd41b6d1fbb06679d991b8"
         ],
-        "installedSha256": "6b532064cfa939b126d30d0b225f94928ba5ef355cf40df61339d167f798814c"
+        "installedSha256": "9b80eb1f56fd00f0bcfacd3c7535194b4d7bc1629a809a88583629f384490055"
       },
       {
-        "path": "Core/Data/Data_PathMap.lua",
+        "path": "Core/Data/zhTW/Data_NPCLoc.lua",
         "originalSha256": [
-          null
+          "21537d15c128e00420d17c2a9201c7e05178aeb85ff087157cc9ba44a4bc3a15"
         ],
-        "installedSha256": "9069328b1481b6cc179545168a191fb4b484818613f10b4eadf4d92738a7bfc0"
-      },
-      {
-        "path": "Core/Data/enUS/Data_ClassCombat.lua",
-        "originalSha256": [
-          "7cf6d56a7309ab15f3f0c2000dffa67edaa235a758aa04bc27a8fd15b320d204"
-        ],
-        "installedSha256": "8712dcdd14af1f84aa70a2cbf331de26faf9cc0c8d04b115ef0df16883ac5a78"
-      },
-      {
-        "path": "Core/Data/enUS/Data_DungeonLoot.lua",
-        "originalSha256": [
-          "54e46ae77eb4ff3b22068cceabe3bbc8525ce3f15fa94cd54d761fb61b2b0495"
-        ],
-        "installedSha256": "3f0e25c1efdf5ca87d63f2cb40c4316dd54e5b272d88cfc458b05fd269a16185"
-      },
-      {
-        "path": "Core/Data/enUS/Data_Dungeons.lua",
-        "originalSha256": [
-          "18eb39b4779abe5c3e623d7828236e6c12dbaa55a7bfa842b4fbc35247876e07"
-        ],
-        "installedSha256": "06c59ad898e00d2746d305e7f016358ece9ce66ecced53c40aab837963e444a4"
-      },
-      {
-        "path": "Core/Data/zhTW/Data_DungeonLoot.lua",
-        "originalSha256": [
-          "619a6b289f79f1ef504ac9d2cb14966659ae8aba9611896a7019f63cc5133eef"
-        ],
-        "installedSha256": "90cd0b12c2802dd3bed44e6544e9e80844300ed9594dc052608335781758da69"
-      },
-      {
-        "path": "Core/Data/zhTW/Data_Dungeons.lua",
-        "originalSha256": [
-          "84453014343d5ffcce24cb8e1cdc40d0a612024e99f5c0b21cf015f4a72f8e96"
-        ],
-        "installedSha256": "e08ee9d2a56ef07610b136408177303562c5e6edc86cdb638ac59fda0e8e8e1b"
-      },
-      {
-        "path": "Core/DungeonUI.lua",
-        "originalSha256": [
-          "954a0424d2d84c6c057efb329c873fb273cd2b3afaa3cdc2c610b6ecc93c6c39",
-          "e85adc385191df5bda7ceb7550849e762c067f3cc04f886eabb3d22344d517c3",
-          "d049bcc45fed569ee8f7342a4d9a30f30f2fc4192404d590883637447f75eb0d"
-        ],
-        "installedSha256": "8a1d750d731949d484ce5e3cf17eb3735422ade88512802fa9069844657bba1b",
-        "patch": "addon_fix/forerver/DungeonsForever/dungeon-loot-audit/2.2.70/fix.patch"
+        "installedSha256": "974dee78fda3ac86e8db15faf8a745ad014434a0694bad4056e05a384bf61a59"
       },
       {
         "path": "Core/MapOnWorld.lua",
         "originalSha256": [
-          "f10a56cf2cd4657d834797f3d6313f5a22d978145e629c41f5192ff7b75f1f70",
-          "27b902cd4e2f965e1169d0bf6aeda3b0b09aa163d4a03aaaee94a3747ec9d51e",
-          "2bea6e59188381fe1601b86f917aaf4547c62eeb37d46f93d5f3cabaa2211c63"
+          "03e54627ba196e907f0b11146994ed88c5cb9579edff9ebef249b41084e0b1af",
+          "2bea6e59188381fe1601b86f917aaf4547c62eeb37d46f93d5f3cabaa2211c63",
+          "589a63cf46a63291345773ba39de706e3e8b160faa4c753f812f0e43fd70c34a"
         ],
-        "installedSha256": "03e54627ba196e907f0b11146994ed88c5cb9579edff9ebef249b41084e0b1af",
-        "patch": "addon_fix/forerver/DungeonsForever/background-scans/2.2.70/fix.patch"
+        "installedSha256": "ec7a2f75ba94c78e04b9be22d9e3841b45c52d396c831c1377389a56734b9a26",
+        "patch": "addon_fix/forerver/DungeonsForever/background-scans/2.2.72/fix.patch"
       },
       {
         "path": "Core/MapUI.lua",
         "originalSha256": [
-          "fa7d69762db9e15435663375d802950f9fada1e881bae2436c867bb30bdda191"
+          "94f868dfff583da074d3dd60d3def9939c3ed5fc9cac9b4be795dd6b10f78a46"
         ],
-        "installedSha256": "94f868dfff583da074d3dd60d3def9939c3ed5fc9cac9b4be795dd6b10f78a46"
-      },
-      {
-        "path": "Core/MapWindow.lua",
-        "originalSha256": [
-          "57c0ce8f19f2690c2575070abfb9c51f44b247f696e1bd0949f03bd4f39b9c3a",
-          "660d08ddacf89d1e0bdcb1fd31b0cb9abb3f23e38b5715803596410a5ded23fb",
-          "5a06182bcaf0c4952485495ab38a4ea846e48b1bafeb564a29882e06e50445d8"
-        ],
-        "installedSha256": "0b49f01f273128ad5b9ffc3e83b04e829b3c8b34b615b2912d423a0dcc0970c9",
-        "patch": "addon_fix/forerver/DungeonsForever/background-scans/2.2.70/fix.patch"
-      },
-      {
-        "path": "Core/PathLocator.lua",
-        "originalSha256": [
-          "9841ca9d537ff9f25e16086a17f6c43c0dec6aa65c878c19820e3a7fa5834d53"
-        ],
-        "installedSha256": "a7c797d0c93822f00780d452f1fd922f902d9ffd39c648c2e044eef479dbfd8c"
-      },
-      {
-        "path": "Core/RouteDraw.lua",
-        "originalSha256": [
-          "8a634c6c88b0f66c579d96adca52166603b38bce03f0180e9975a12026b0e2f0"
-        ],
-        "installedSha256": "c14f2134d9480ee35623b488eda6df115b014b522d2781b1c917a3f4ff10d77f"
+        "installedSha256": "d0dd1aec5f919e61c607e942bd90c271c9d3ce071678da0862a966e942560a7f"
       },
       {
         "path": "Core/SettingsUI.lua",
         "originalSha256": [
-          "32dac4447a33b1cf01d3831cec0e7a4a3a086dffcd9f0ad1a8678da917acf840"
+          "9a13cb4a09aef70bae1c7131aeeb7ae841abe4d79b41b738cfc58c0d2872ccf1"
         ],
-        "installedSha256": "9a13cb4a09aef70bae1c7131aeeb7ae841abe4d79b41b738cfc58c0d2872ccf1"
+        "installedSha256": "4be7e082e6f153ef32cc0544f6121f2b52d19a13e0f6664de1905b9589ac35dd"
       },
       {
-        "path": "Core/TipLines.lua",
+        "path": "Core/ZoneHint.lua",
         "originalSha256": [
-          "58ecbfe79b16fa85453d3f57041a8beadfb70a8c45b7c6070b90dd7bcc594090",
-          "c72b30fbd3360ae99239071c8bb944b5d9a0fd4cc03bf62f111743ea6b5be882",
-          "dd586e09c72d251a5d19e62d22c08a3cb4158578411fb72422c9b8de6201ed21"
+          "3808a98a39767d5e7f6be70e4e5a730e0c3cc02496e2744306fb81f594c71de3",
+          "69189b770e060155e1fdeab4f31b6f8af616ecfc771a1f2074d359d495cb57ff",
+          "877928633ad6c1de05a67cf59326492c424445dcdf8a5e6db9bb697cb6dabfdf"
         ],
-        "installedSha256": "f611c5e82252e3d29b055848a39c39d49981893430e81a72cd49014812bf9870",
-        "patch": "addon_fix/forerver/DungeonsForever/tooltip-score-lines/2.2.70/fix.patch"
+        "installedSha256": "ecf321daf68f3f7744f64dbd10fca3bcf8ae110dea6297ffa87df84db597a532",
+        "patch": "addon_fix/forerver/DungeonsForever/background-scans/2.2.72/fix.patch"
       },
       {
         "path": "DungeonsForever.toc",
         "originalSha256": [
-          "8877b3a8c956a199e204d3b5adb78a7e01dcc2d27c6c8ac099a437ecb54c0027"
+          "e992d39aad190da7cf08618a3f9b0de81b1931f43e6a243edbf75cd8268ca764"
         ],
-        "installedSha256": "e992d39aad190da7cf08618a3f9b0de81b1931f43e6a243edbf75cd8268ca764"
+        "installedSha256": "b23c4fc5bde44c5a950044bd65e3b4d06050c1e9dfe65600fa2a3c37336711a8"
       },
       {
         "path": "Locales/enUS.lua",
         "originalSha256": [
-          "233590a78d5a62fcc58a370226d182166a34473051e4f9345054e203cb546b1a"
+          "8b929e23e60f2d705513d6f02d07c8f2a82b26f9513a5ffb6edf993ab1784e93",
+          "1d822fdd390d6a7671fd229c5fc36ee7aa56966319a5293c154446dfcf8aec8a",
+          "bba1b2b487bfb501c1cac93786782fa6d5aa6105a59fe7b2f1e4b8dbc5597bd1"
         ],
-        "installedSha256": "8b929e23e60f2d705513d6f02d07c8f2a82b26f9513a5ffb6edf993ab1784e93",
+        "installedSha256": "7e8680e8c497b7cc8934319e403b199c47d1af44f8ad60dcf5f577ef38e5df39",
         "patch": "addon_fix/forerver/DungeonsForever/locales-2.2.70.patch"
       },
       {
         "path": "Locales/zhCN.lua",
         "originalSha256": [
-          "1420dd95c72c27a2dcc9df84cd550c9f16e8b7e765815eafdc5aff404b958c82"
+          "5f65506ab432e65be85f4ee69e9cfa41c76a45f7be96197db443bc3d2e40bc46"
         ],
-        "installedSha256": "5f65506ab432e65be85f4ee69e9cfa41c76a45f7be96197db443bc3d2e40bc46"
+        "installedSha256": "3c95881b5ade208a2e92eea585ef66c51e158cfe8928b8a339eac1dcbf25fdda"
       },
       {
         "path": "Locales/zhTW.lua",
         "originalSha256": [
-          "8894c9d5209d089d9eb48bd6a6fbc7684caab14c3c90c050793268ee15830d41"
+          "93bc5a106e4aa6876c00a3af4c6a16d4aaae7faadcd76f5a7abba2eb87a7c5fd",
+          "96b85be8af404a89e3e701a17cebf38d853e47639024c4a5a3e25e49e9775f4b",
+          "a397ec9b69107bed56e53d7a1cfa05ae1b5265b9b723adfef0ac00953c52500c"
         ],
-        "installedSha256": "93bc5a106e4aa6876c00a3af4c6a16d4aaae7faadcd76f5a7abba2eb87a7c5fd",
+        "installedSha256": "8fafe5c7f8e319dc4c8369bf8e8e57cf3be9f7dd8b99bbba23e8549f540011d0",
         "patch": "addon_fix/forerver/DungeonsForever/locales-2.2.70.patch"
       }
     ],
     "DungeonsForeverClass": [
       {
-        "path": "Core/ClassCombatUI.lua",
-        "originalSha256": [
-          "1bcd9241eb7ea17cab2abd61e8d3b379df536c878d3e4e79bbbd4117c98e80e5"
-        ],
-        "installedSha256": "0f18dc4aba22d10810425e47e5721618c9414be1d9fa6a16707908a44500daed"
-      },
-      {
-        "path": "Core/Data/Data_ClassCombat.lua",
-        "originalSha256": [
-          "0ae1396fb9bb9e17564afba46928c214151a00cbea3822d6d262f6e10d07a687"
-        ],
-        "installedSha256": "a0b386652bae3d9661a64c4af5fab3b42990b0a57055d700837f790c66da563a"
-      },
-      {
         "path": "Core/Data/Data_ClassEnchant.lua",
         "originalSha256": [
-          "8d52af93df82475501c0e26f024e5175d211626af2ae5ba011fe6fc0d06aef18"
+          "f28249466a345b2b515a8f30278f9cf36492c5b5e8d9d0e9d42f2869a7a37f46"
         ],
-        "installedSha256": "f28249466a345b2b515a8f30278f9cf36492c5b5e8d9d0e9d42f2869a7a37f46"
+        "installedSha256": "dd9281ee533042dc4d2c9b78fc1bcdca17463276ad023faf1ca51ae2520d0642"
       },
       {
-        "path": "Core/Data/Data_ClassLegendary.lua",
+        "path": "Core/NativeTalentPage.lua",
         "originalSha256": [
-          null
+          "331f4f06e41d68d6570245148070d99940bdd9d80cac02682dba181752cf53fd"
         ],
-        "installedSha256": "c073ba24e55d0d92742335dcad55b8e7f084e0030104210cdb9fffcaedbb1e57"
+        "installedSha256": "974daa11fa322d7ca633061ba49e67da89eeca5f2610dc06609ad6970bb0db7c"
       },
       {
-        "path": "Core/Data/enUS/Data_ClassCombat.lua",
+        "path": "Core/TalentTabUI.lua",
         "originalSha256": [
-          "449a56bdd6789be8fbbb641205a51a91f68599c3442e4671c5a0e65edd8a4a32"
+          "6df8cf488835be0d6503dabe3d694a4e2f882f02be5d76880c03b049745d35b6"
         ],
-        "installedSha256": "833be4fc0ff7989b61407c060755e2e98895bfd1991c1860b9ea321c1a0a2ea8"
-      },
-      {
-        "path": "Core/Data/enUS/Data_ClassLegendary.lua",
-        "originalSha256": [
-          null
-        ],
-        "installedSha256": "c073ba24e55d0d92742335dcad55b8e7f084e0030104210cdb9fffcaedbb1e57"
-      },
-      {
-        "path": "Core/Data/zhTW/Data_ClassLegendary.lua",
-        "originalSha256": [
-          null
-        ],
-        "installedSha256": "c073ba24e55d0d92742335dcad55b8e7f084e0030104210cdb9fffcaedbb1e57"
-      },
-      {
-        "path": "Core/LegendaryUI.lua",
-        "originalSha256": [
-          null
-        ],
-        "installedSha256": "6c5e582b12a071bda4674a5f58ecef0d019653a257dcf0b3bf3520e39c1a87bc"
-      },
-      {
-        "path": "Core/TierUI.lua",
-        "originalSha256": [
-          "6660a406fd98a6f75a38a40c1c24275ac8d0167e7ddf86c455bf219dc030cb22"
-        ],
-        "installedSha256": "6f3dc09c00bc71e07b75cd3d5dd2a861e9822dd41b9bfc66e97c5062786c1dc4"
-      },
-      {
-        "path": "DungeonsForeverClass.toc",
-        "originalSha256": [
-          "0f04b859b3ce59c5a01eb743a0b8088482db7a2315339cdf91d9fb07d312df52"
-        ],
-        "installedSha256": "be2b369ba3ff2a59974571cfdcf23b56b011fd83c3c52c1f03550435e3dd9c39"
+        "installedSha256": "c265fa72f6fec036a46712cdb9df1b78415c17b9d8e1d9742e75abfd93bc6b86"
       }
     ],
-    "DungeonsForeverFaction": [
+    "DungeonsForeverExplore": [
       {
-        "path": "Core/FactionUI.lua",
+        "path": "Core/ExploreUI.lua",
         "originalSha256": [
-          "c2814b8c5dc3a9b668462c5f94d066ab4b770672bd579f2508b45bb90bac770a"
+          "136e0b8c38ffd8c0d4e3351e8eef481638a1cced5de5ca8589004ddfcbed00a1",
+          "5fc12f3a8495ca4dcc7b71215a1a667975d59a7b9ae05e879973a3ce200d0e7e",
+          "b8187b635ea8791535ab232a7925aa280c4d90a0ee025a7e39f6b0b8ba0b7cd9"
         ],
-        "installedSha256": "970544efd8ecc216b945f5b3b077e2820ff206749d9915ddb712987dfaa81ced"
+        "installedSha256": "43987f0d981a0eea7c96c3a49389be52adb8e55e2118b12b04b6ef3b5d6a4dbf",
+        "patch": "addon_fix/forerver/DungeonsForeverExplore/background-scans/2.0.3-20261219/fix.patch"
       }
     ],
     "DungeonsForeverGear": [
       {
         "path": "Core/Data/Data_BIS.lua",
         "originalSha256": [
-          "b460506571bf2a546e86b79a19210505e6cda5dce612ccf4cddec2d6cd96f57c"
+          "5fc134af00b083e0895a2243373235b98eac4cd696bd2a01dbb314e8afa97516"
         ],
-        "installedSha256": "5fc134af00b083e0895a2243373235b98eac4cd696bd2a01dbb314e8afa97516"
-      },
-      {
-        "path": "Core/Data/Data_BisPreset.lua",
-        "originalSha256": [
-          "bf71f97e2310e836a939d56e9130a99a3cacbd992ee435e8d9b182bb694c69b3"
-        ],
-        "installedSha256": "58aebe80b31f474a9f4548a847279320da25385bec00afe6847932e1d8638ea5"
-      },
-      {
-        "path": "Core/Data/Data_BisRank.lua",
-        "originalSha256": [
-          "09bb6c88df769563bdb7ffb8a1db431ed248aad6f8bd9bf37fdd3155925f1c6a"
-        ],
-        "installedSha256": "be391c13649723f45494132514e754f689b329905a87e82d0ecbb7bb524873d3"
-      },
-      {
-        "path": "Core/Data/enUS/Data_Gear.lua",
-        "originalSha256": [
-          "127ba918efb6ea5439dff7dd64c849137209cd7823e50165737dc51e9df70613"
-        ],
-        "installedSha256": "bdef146fb1089bad207b6d3f540143001a62aa95f38598fe07ee1ab8069d8601"
-      },
-      {
-        "path": "Core/Data/zhTW/Data_Gear.lua",
-        "originalSha256": [
-          "1d545bbd2cda3ab9851170a58c275b00e4cc045cca74ae006684479bbc794d83"
-        ],
-        "installedSha256": "1a9402baaa7748222f7dc976d0fc78915ebc5f8c0f8b9bbaa51a82ae86ba70d5"
-      },
-      {
-        "path": "Core/GearUI.lua",
-        "originalSha256": [
-          "db51a874c195c7211a9cec904d4bd0c04e19283d6f0d3d8b963a46255bcd435f"
-        ],
-        "installedSha256": "65279f632fb90a176d5de3c1a9b948e58603662fd03b05a8602faa239528b14c"
-      },
-      {
-        "path": "DungeonsForeverGear.toc",
-        "originalSha256": [
-          "9f19f403f55d5a6a36d78482cfcd65e7834559e377c137c5766eac53e2423ab7"
-        ],
-        "installedSha256": "f09deca6c40708b3eac5bab3754ef49af1bd8461330eb7f74a9b13737c95123a"
+        "installedSha256": "a401ab9a1a93208301bb7501e0d4e55e50b94f6857e5d9f68ede1e9eb1f259e5"
       }
     ],
     "DungeonsForeverProf": [
       {
+        "path": "Core/ProfCDWatch.lua",
+        "originalSha256": [
+          "c0e25fe5ce63fe59bc21781b4601e33bfaf19fec547d32130c95d8096ebf4fe4"
+        ],
+        "installedSha256": "b389338e52f66d53d1fc3ec0ba50b80878468c94f84623af72f736e5bdb78e62"
+      },
+      {
+        "path": "Core/ProfTooltips.lua",
+        "originalSha256": [
+          "6b6cd3b7daf8d5f85c0bfe51b165b179380a8a59f30074b79c160200530f27b0"
+        ],
+        "installedSha256": "6bd71788e051a7a18ba8ccb99341b6d1c3bcbb4d9bd584ed973ac6cae27d6519"
+      },
+      {
         "path": "Core/ProfessionUI.lua",
         "originalSha256": [
-          "1dccd7c51dae1ad892b4cf22c501c9dd6f05550a64ec362633b0177af035dae2",
-          "4dabb186eca167da45eb517bbbaead94eaaea1adc3e3afb23f467382db10c58d",
-          "604273e3283d331c12c0a397b2bacd1e8817df893e1fa9a41e155be3a58494db"
+          "a3efde750123f5e93d7510277722a1a740da2119077cc9b1b30988826addea63",
+          "604273e3283d331c12c0a397b2bacd1e8817df893e1fa9a41e155be3a58494db",
+          "40436267188734894664e13e5c865cd57df8e766ba6bda9d14c0edd336c5cc7a"
         ],
-        "installedSha256": "a3efde750123f5e93d7510277722a1a740da2119077cc9b1b30988826addea63",
-        "patch": "addon_fix/forerver/DungeonsForeverProf/background-scans/2.0.4-20261219/fix.patch"
-      }
-    ],
-    "DungeonsForeverSearch": [
+        "installedSha256": "6fa77711aab72c12e010d06d07bee274309944b0aa951b4fd97b97c8f858a8d7",
+        "patch": "addon_fix/forerver/DungeonsForeverProf/background-scans/2.0.4-20261219-a/fix.patch"
+      },
       {
-        "path": "DungeonsForeverSearch.toc",
+        "path": "Data/Commerce.lua",
         "originalSha256": [
-          "e61130d9a8ade1fe177b608f94a0de25ce3cd1e1b0178e2f2be461123ba035b6"
+          "9492ff40266e78c4d3c8ed1ead4eef87436cd074613ebca5ad86da44a763ac80"
         ],
-        "installedSha256": "f765890d7f2dedf6d0f1e037ff4a5cc3e9b701cb4a41d28112551efde56fb9a4"
+        "installedSha256": "069424c973b55fbd547d5204361e52b4401fb082c4f3c2a399861489e754a763"
+      },
+      {
+        "path": "Data/Entities.lua",
+        "originalSha256": [
+          "e9ccdb0c9636d78747bd9b1cdf00007358dd55a31acf53155ce887b39287962b"
+        ],
+        "installedSha256": "50c945d2641e9513af98c20dbd73e12cbd3c7581d475bf3f0cc2eec8b4f81f83"
+      },
+      {
+        "path": "Data/Guides.lua",
+        "originalSha256": [
+          "10b626cbdebb1e363e8242c06c6dda87343cc957e168c2ea53bcf09cf5be389c"
+        ],
+        "installedSha256": "3f6cae977ba037de07c48e2431802367d821ae35edabe3d6f8d9cabe25b9746c"
+      },
+      {
+        "path": "Data/Locales/enUS.lua",
+        "originalSha256": [
+          "a41ec30cc6ad05d10de257e32d93bce27f90cf10ea074364b30f2dcd2eb4e7b5"
+        ],
+        "installedSha256": "b93173f050066263d0013db82d7c11d147c8929771e0d983cd1106a06f74cac6"
+      },
+      {
+        "path": "Data/Locales/zhCN.lua",
+        "originalSha256": [
+          "4b7afcbac3fff6940f6b4e30ed0e596bd2673b55c04b3da240528ccea294de00"
+        ],
+        "installedSha256": "fc07f64551107a84d3b5d6b9c2d55dbe7d0315be9d279485d949dd73919a9a97"
+      },
+      {
+        "path": "Data/Locales/zhTW.lua",
+        "originalSha256": [
+          "183845f1d394228745525b6a2ead598e8188e3fd131d7839c54f140a444e8d13"
+        ],
+        "installedSha256": "ed7b92b2e1ad18649c8fa3a1d686b03791e7ed3948a598f1b9b87baa1155e3f9"
+      },
+      {
+        "path": "Data/MarketWatchlist.lua",
+        "originalSha256": [
+          "bf1e9471aea1d65a33c66b63a319f76085c357009e25c5438de536495e96fa43"
+        ],
+        "installedSha256": "6d24ddba86bbad6f8da40274aa538d870da51a7213e890e76b69934590d082a7"
+      },
+      {
+        "path": "Data/Meta.lua",
+        "originalSha256": [
+          "91b6b256b3a06171c9146bc210871bd3f611e404cd3de079a033e184ca88015e"
+        ],
+        "installedSha256": "ff36eeb94f0b8d1e0750b4fd00479f5c9110283112d4c5b53a11e309fc6a7eed"
+      },
+      {
+        "path": "Data/Recipes/Index.lua",
+        "originalSha256": [
+          "3acbea0e112e2322515a29f3f9fbb6b5b585687714cc5333bc3f50f414fdc2ed"
+        ],
+        "installedSha256": "b1fc56689e3bd637b3d2bb3d7aaec35b10d386456c8bd9deae4af43ad4610680"
+      },
+      {
+        "path": "Data/Recipes/alchemy.lua",
+        "originalSha256": [
+          "b4503d5c3d71a67e9b81fb3addef995993c2dc18195ac8280215d08638b3be70"
+        ],
+        "installedSha256": "53c6ecbee6ba4f3b951b7ae1e1b6a1bc869c4c847e5bdc36ddf13ff679042b0d"
+      },
+      {
+        "path": "Data/Recipes/blacksmithing.lua",
+        "originalSha256": [
+          "a14cd91a1f596cb49f08a4c377ea63d92cb2ebb1185f7dcb1fbdb62d2b31594c"
+        ],
+        "installedSha256": "9fd9b8270944ac74a70e874a1e76c925cb0109ca0bafd34c771b0ff3428af068"
+      },
+      {
+        "path": "Data/Recipes/enchanting.lua",
+        "originalSha256": [
+          "c8f4f086f7e40838e6f7fdb11c4c9697a1ffc1572fbfedd3d9779c51972db6dd"
+        ],
+        "installedSha256": "8cc22547d65d77b28ff3e6075e904b5a69d9ed67eba149042fef9a9c4892ea26"
+      },
+      {
+        "path": "Data/Recipes/engineering.lua",
+        "originalSha256": [
+          "9649e6dd4f8ea738cbba5af56d2c74ce9c5fe13d98f7d10f2d077f351ca725ec"
+        ],
+        "installedSha256": "748e2909a81d066bda614438308fd3343c81851f047108a177a9245b3bc2bcce"
+      },
+      {
+        "path": "Data/Recipes/leatherworking.lua",
+        "originalSha256": [
+          "0620f266960a2b7bb7088a206744078b169fb797b7b81b2e07114c66b17306fc"
+        ],
+        "installedSha256": "20ff2170b94259304bd6350e2795e2e19ccbbb776a314389858a838ad5e5c84d"
+      },
+      {
+        "path": "Data/Recipes/tailoring.lua",
+        "originalSha256": [
+          "e4ea41def4b45729d79052535954ce65e803794c8992353bfb0d1df813d04dc9"
+        ],
+        "installedSha256": "12e81f9877c45ac70cf7ed8bab692b1c7bc600d3240b07d21c1ba888321d578a"
+      },
+      {
+        "path": "Data/Sources.lua",
+        "originalSha256": [
+          "3a3b43ff3e3d17ea44669032656c2dc29b1a14dd5814311105724604b03f5e23"
+        ],
+        "installedSha256": "094e83bc12e69c5d808bb092c8977b2e903e3cab95de3f8b52bdfa6c9770da67"
+      },
+      {
+        "path": "Data/Systems.lua",
+        "originalSha256": [
+          "f2ae40342154fa93520394ff2fcead172d19fcff0f81259572c44bf3fffd2f51"
+        ],
+        "installedSha256": "8ae3737e5284a4482a579bced6cc5deae94f5223a32e9380af736fa2f0dc7280"
       }
     ]
   }

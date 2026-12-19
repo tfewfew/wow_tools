@@ -4,7 +4,7 @@
   "id": "background-scans",
   "version": "2.0.4",
   "patch": "fix.patch",
-  "patchSha256": "4063646aa2d8c439a8d20f5aceebe17b1db5c13e9e87e2799514c9e4530cf98f",
+  "patchSha256": "7e17b6a11e9a5645554259ccf31a3b2efb1481d5ba97d60642e0be9bcde9e548",
   "files": [
     {
       "path": "DungeonsForeverProf/Core/ProfFollow.lua",
@@ -13,8 +13,8 @@
     },
     {
       "path": "DungeonsForeverProf/Core/ProfessionUI.lua",
-      "originalSha256": "057ea214a9aef84d8a9b8232a7b915feb5946987a54d234e1a2555f3cc8e6a65",
-      "patchedSha256": "9ef6ebc6db31eb74dfa6d888942c51fb4b2aac3a325dd7c596936abe434038cc"
+      "originalSha256": "40436267188734894664e13e5c865cd57df8e766ba6bda9d14c0edd336c5cc7a",
+      "patchedSha256": "6fa77711aab72c12e010d06d07bee274309944b0aa951b4fd97b97c8f858a8d7"
     }
   ],
   "loadOrder": [

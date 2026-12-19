@@ -1,0 +1,63 @@
+diff --git a/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSWorldMap.lua b/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSWorldMap.lua
+--- a/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSWorldMap.lua
++++ b/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSWorldMap.lua
+@@ -78,9 +78,26 @@
+             end
+         end
+ 
++        -- Offer only our map container. Reuse active pins and their original pool.
++        local function SetCombatScale(scale, zoom, resized)
++            local oldScale, oldZoom = self.combatScale, self.combatZoom
++            self.combatScale, self.combatZoom = scale, zoom
++            local nativeScale = WorldMapFrame:GetCanvasScale()
++            local nativeZoom = scroll and scroll.zoomLevels and WorldMapFrame:GetCanvasZoomPercent() or 0
++            if resized or (oldScale or nativeScale) ~= (scale or nativeScale)
++                or (oldZoom or nativeZoom) ~= (zoom or nativeZoom) then
++                UpdateAllPinsScale()
++            end
++        end
++        local function OfferLayer()
++            EventRegistry:TriggerEvent("WowTools.OpenMapLayer", "RareScanner", self.mapFrame, SetCombatScale)
++        end
++        EventRegistry:RegisterCallback("WowTools.OpenMapCollect", OfferLayer, self)
++        OfferLayer()
++
+         -- OnSizeChanged (maximize, minimize)
+         hooksecurefunc(WorldMapFrame, "OnFrameSizeChanged", function(self)
+-            if (WorldMapFrame:IsShown()) then
++            if (WorldMapFrame:IsShown() and not RSWorldMap.combatScale) then
+                 UpdateAllPinsScale()
+             end
+         end)
+@@ -88,7 +105,7 @@
+         -- OnCanvasScaleChanged (zoom)
+         if WorldMapFrame.OnCanvasScaleChanged then
+             hooksecurefunc(WorldMapFrame, "OnCanvasScaleChanged", function()
+-                UpdateAllPinsScale()
++                if not self.combatScale then UpdateAllPinsScale() end
+             end)
+         -- Just in case the event fails
+         else
+@@ -256,7 +273,7 @@
+             pin:Show() 
+         end
+         
+-        local scale = (1.0 / WorldMapFrame:GetCanvasScale())
++        local scale = (1.0 / (RSWorldMap.combatScale or WorldMapFrame:GetCanvasScale()))
+         if (scale ~= lastScale) then
+             self:SetScale(scale)
+             lastScale = scale
+diff --git a/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSPinMixin.lua b/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSPinMixin.lua
+--- a/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSPinMixin.lua
++++ b/RareScanner/Core/Plugins/MapPlugin/MapCanvas/RSPinMixin.lua
+@@ -73,8 +73,8 @@
+ 		
+ 		local scale;
+ 		if (self.startScale and self.endScale) then
+-			local parentScaleFactor = 1.0 / WorldMapFrame:GetCanvasScale();
+-			scale = parentScaleFactor * Lerp(self.startScale, self.endScale, Saturate(self.scaleFactor * WorldMapFrame:GetCanvasZoomPercent()));
++			local parentScaleFactor = 1.0 / (RSWorldMap.combatScale or WorldMapFrame:GetCanvasScale());
++			scale = parentScaleFactor * Lerp(self.startScale, self.endScale, Saturate(self.scaleFactor * (RSWorldMap.combatZoom or WorldMapFrame:GetCanvasZoomPercent())));
+ 		else
+ 			scale = 1;
+ 		end

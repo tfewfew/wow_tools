@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "plugin": "OpenMap",
+  "id": "combat-map-layers",
+  "version": "v0.8.19.2",
+  "patch": "fix.patch",
+  "patchSha256": "e27dac48fb900375d2053bbb0245cc8bb89bde3ea363bdd83596e6a6da1ca9f1",
+  "files": [
+    {
+      "path": "OpenMap/Map/OwnView.lua",
+      "originalSha256": "17ad89b812526db582d44ba637e7d906c35d912b437e7177d1444bb8766cf42b",
+      "patchedSha256": "26dd7d56c8363ef0d09d26ce3c49cb464cbcaf33eca4dd4481736c6d29810419"
+    },
+    {
+      "path": "OpenMap/Map/QuestieLayer.lua",
+      "originalSha256": "e5fb04476400070f2c3344de3877794bd275deb30d58ec2a4e1a95b1764463b9",
+      "patchedSha256": "449df74264b56233f3cb2ebf6a74fbf3783fd7f302012c681081e9fec5c9edcb"
+    }
+  ],
+  "loadOrder": [
+    "Map/WorldMap.lua",
+    "Map/QuestieLayer.lua",
+    "Map/OwnView.lua"
+  ]
+}

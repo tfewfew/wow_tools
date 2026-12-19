@@ -1,0 +1,155 @@
+diff --git a/OpenMap/Map/OwnView.lua b/OpenMap/Map/OwnView.lua
+--- a/OpenMap/Map/OwnView.lua
++++ b/OpenMap/Map/OwnView.lua
+@@ -166,6 +166,74 @@
+ 	wipe(levelOf)
+ end
+ 
++-- Only addon-owned, full-canvas containers opt in. Never take buttons from their pools
++-- or move a pin owned by MapCanvas. Parent motion handles every pan and zoom frame.
++local layers = {}
++local questieReady, resizePending, lastScale, lastWidth, lastHeight
++local function MoveLayer(slot, parent, strata, level)
++	local frame = slot.frame
++	if frame:IsForbidden() or frame:IsProtected() then return false end
++	frame:ClearAllPoints()
++	frame:SetParent(parent)
++	frame:SetAllPoints(parent)
++	frame:SetFrameStrata(strata)
++	frame:SetFrameLevel(level)
++	return true
++end
++
++local function ReturnLayer(name)
++	local slot = layers[name]
++	if not slot then return true end
++	local ok, moved = pcall(MoveLayer, slot, slot.parent, slot.strata, slot.level)
++	if not ok or not moved then return false end
++	layers[name] = nil
++	pcall(slot.resize, nil, nil)
++	return true
++end
++
++local function ReturnLayers()
++	if own and own.on then return end
++	for name in pairs(layers) do ReturnLayer(name) end
++end
++
++local function ZoomPercent()
++	if not sc.zoomLevels then return 0 end
++	local lo, hi = sc:GetScaleForMinZoom(), sc:GetScaleForMaxZoom()
++	if not lo or not hi or hi <= lo then return 0 end
++	return math.max(0, math.min(1, (own.scale - lo) / (hi - lo)))
++end
++
++local function ResizeLayers()
++	resizePending = nil
++	local zoom = ZoomPercent()
++	for name, slot in pairs(layers) do
++		if not pcall(slot.resize, own.scale, zoom, true) then ReturnLayer(name) end
++	end
++end
++
++local function ReceiveLayer(_, name, frame, resize)
++	if name ~= "Questie" and name ~= "RareScanner" then return end
++	if not frame then
++		ReturnLayer(name)
++		-- A viewport request can create Questie's very first pin.
++		if name == "Questie" then questieReady = type(resize) == "function" end
++		return
++	end
++	if not (own and own.on and view and view:IsShown()) then return end
++	if name == "Questie" then questieReady = nil end
++	if frame:IsForbidden() or frame:IsProtected() or type(resize) ~= "function" then return end
++	local slot = layers[name]
++	if slot and slot.frame == frame and frame:GetParent() == canvas then return end
++	if not ReturnLayer(name) then return end
++	slot = { frame = frame, parent = frame:GetParent(), strata = frame:GetFrameStrata(),
++		level = frame:GetFrameLevel(), resize = resize }
++	layers[name] = slot
++	local ok, moved = pcall(MoveLayer, slot, canvas, ICON_STRATA, iconLayer:GetFrameLevel())
++	if not ok or not moved or not pcall(resize, own.scale, ZoomPercent()) then ReturnLayer(name) end
++end
++EventRegistry:RegisterCallback("WowTools.OpenMapLayer", ReceiveLayer, layers)
++function mod.OwnQuestieLayer() return questieReady or layers.Questie ~= nil end
++
+ -- the canvas where the view is: the host map's (x, y) at the view's centre at `scale`, as a scroll frame does
+ function mod.OwnViewPlace()
+ 	if not own.on or not canvas then return end
+@@ -176,6 +244,17 @@
+ 	canvas:ClearAllPoints()
+ 	canvas:SetPoint("TOPLEFT", view, "TOPLEFT", view:GetWidth() / 2 / own.scale - own.x * w,
+ 		-(view:GetHeight() / 2 / own.scale - own.y * h))
++	if view:IsShown() then
++		local first = not lastScale
++		if not first and (own.scale ~= lastScale or w ~= lastWidth or h ~= lastHeight) then
++			resizePending = true
++		end
++		lastScale, lastWidth, lastHeight = own.scale, w, h
++		if first then
++			EventRegistry:TriggerEvent("WowTools.OpenMapCollect")
++			if mod.SyncQuestieLayer then pcall(mod.SyncQuestieLayer) end
++		end
++	end
+ 	PlaceIcons()
+ 	if mod.OwnQuestAreaMoved then mod.OwnQuestAreaMoved() end     -- (a quest's area: PadView.lua)
+ 	-- (your group's dots are sized for the view's scale: Nav.lua's)
+@@ -265,6 +344,7 @@
+ 	view:SetScript("OnSizeChanged", function() if mod.OwnViewResized then mod.OwnViewResized() end end)
+ 	view:SetScript("OnUpdate", function(_, elapsed)
+ 		mod.OwnDragTrack()
++		if resizePending and own.on and not mod.Animating() then ResizeLayers() end
+ 		scanAt = scanAt + elapsed
+ 		if scanAt >= SCAN_EVERY then scanAt = 0 ScanIcons() PlaceIcons() LiftNew() end
+ 	end)
+@@ -365,6 +445,8 @@
+ 	drag = nil
+ 	-- (combat over: the view on Blizzard's canvas, then the art back on it, in the same frame: nothing jumps)
+ 	if sync and not InCombatLockdown() and mod.SetViewNow then mod.SetViewNow(scale, x, y) end
++	questieReady, resizePending, lastScale, lastWidth, lastHeight = nil, nil, nil, nil, nil
++	ReturnLayers()
+ 	GiveBackIcons()
+ 	S.Rehost(nil)
+ 	for f, strata in pairs(strataOf) do f:SetFrameStrata(strata) end
+@@ -409,6 +491,9 @@
+ 	local root, pinRoot, chart = S.Roots()
+ 	add(Describe("view", view))
+ 	add(Describe("canvas", canvas))
++	for _, name in ipairs({ "Questie", "RareScanner" }) do
++		add(Describe(name .. " layer", layers[name] and layers[name].frame))
++	end
+ 	add(Describe("Blizzard canvas", sc and sc.Child))
+ 	add(Describe("art (root)", root))
+ 	add(Describe("icons (pinRoot)", pinRoot))
+@@ -434,4 +519,5 @@
+ 	map, sc = worldMap, worldMap.ScrollContainer
+ 	own = mod.own
+ 	input = mod.OwnInput()
+-end
++	ns.RegisterEvent(layers, "PLAYER_REGEN_ENABLED", ReturnLayers)
++end
+diff --git a/OpenMap/Map/QuestieLayer.lua b/OpenMap/Map/QuestieLayer.lua
+--- a/OpenMap/Map/QuestieLayer.lua
++++ b/OpenMap/Map/QuestieLayer.lua
+@@ -6,9 +6,8 @@
+ -- OpenMap asks Questie for what the stitched map needs: where each zone lies on the map underneath, how far
+ -- round it icons show, and the levels they're drawn at. The icons themselves, their list and the module that
+ -- keeps them are Questie's own: its makers asked that other addons leave them alone (a frame taken by OpenMap
+--- could be one Questie was using again elsewhere). So nothing here reads, moves or hooks them, and the own view
+--- in a fight and the controller's view, which aren't on Blizzard's map, show none of Questie's icons while
+--- Questie.API has nothing for them.
++-- could be one Questie was using again elsewhere). Only the optional shared container follows the combat
++-- canvas. Keep using Questie.API for its viewport, including the margin that avoids repeated refreshes.
+ --------------------------------------------------------------------------------
+ 
+ local _, ns = ...
+@@ -96,7 +95,8 @@
+ 	if failed or not map then return end
+ 	local api = Api()
+ 	if not api or api.isReady == false then return end
+-	if (mod.OwnViewOn and mod.OwnViewOn()) or (mod.PadViewOn and mod.PadViewOn()) then return end
++	if mod.PadViewOn and mod.PadViewOn() then return end
++	if mod.OwnViewOn and mod.OwnViewOn() and not mod.OwnQuestieLayer() then return end
+ 	if not (mod.IsStitched() and S.iconLevel) then
+ 		if host then ClearBox(api) end
+ 		if level then level = nil Ask(api.SetWorldMapIconBaseFrameLevel, nil) end

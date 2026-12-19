@@ -25,9 +25,11 @@
       {
         "path": "Map/OwnView.lua",
         "originalSha256": [
-          "d2720acfa74416af4cc5a3de745d2df2d1c2ff61f862c65db49f6c899976e133"
+          "d2720acfa74416af4cc5a3de745d2df2d1c2ff61f862c65db49f6c899976e133",
+          "17ad89b812526db582d44ba637e7d906c35d912b437e7177d1444bb8766cf42b"
         ],
-        "installedSha256": "17ad89b812526db582d44ba637e7d906c35d912b437e7177d1444bb8766cf42b"
+        "installedSha256": "26dd7d56c8363ef0d09d26ce3c49cb464cbcaf33eca4dd4481736c6d29810419",
+        "patch": "addon_fix/forerver/OpenMap/combat-map-layers/0.8.19.2/fix.patch"
       },
       {
         "path": "Map/PadView.lua",
@@ -39,9 +41,11 @@
       {
         "path": "Map/QuestieLayer.lua",
         "originalSha256": [
-          "85179c7541fdf494d5a713f613e0f996299df311769bdaf632ca93e47e29302b"
+          "85179c7541fdf494d5a713f613e0f996299df311769bdaf632ca93e47e29302b",
+          "e5fb04476400070f2c3344de3877794bd275deb30d58ec2a4e1a95b1764463b9"
         ],
-        "installedSha256": "e5fb04476400070f2c3344de3877794bd275deb30d58ec2a4e1a95b1764463b9"
+        "installedSha256": "449df74264b56233f3cb2ebf6a74fbf3783fd7f302012c681081e9fec5c9edcb",
+        "patch": "addon_fix/forerver/OpenMap/combat-map-layers/0.8.19.2/fix.patch"
       },
       {
         "path": "OpenMap.toc",
