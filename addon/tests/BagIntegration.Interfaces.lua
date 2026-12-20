@@ -127,9 +127,32 @@ local function Region(kind)
     function region:UnregisterEvent(event) self.events[event] = nil end
     return region
 end
-function CreateFrame(kind)
-    assert(kind == "Frame", "Runtime integration must use the native item pool")
+local inlineView
+function CreateFrame(kind, name, parent, template)
+    if kind == "ItemButton" then
+        assert(parent == inlineView and template == "ContainerFrameItemButtonTemplate" and name == nil)
+        local button = Region(kind)
+        function button:Initialize(owner, bag, slot)
+            assert(owner == parent and bag == 5 and slot >= 1 and slot <= slots[5])
+            self.bag, self.slot = bag, slot
+            self:Show()
+        end
+        function button:GetBagID() return self.bag end
+        function button:GetID() return self.slot end
+        function button:SetFrameLevel(level) assert(level > ContainerFrameCombinedBags:GetFrameLevel()) end
+        function button:SetScript() error("Native item button scripts must remain intact") end
+        return button
+    end
+    assert(kind == "Frame")
     local frame = Region(kind)
+    if parent then
+        assert(parent == ContainerFrameCombinedBags and not inlineView)
+        inlineView = frame
+        function frame:SetAllPoints(target) assert(target == parent) end
+        function frame:SetID(id) assert(id == 5) self.id = id end
+        function frame:GetID() return self.id end
+        function frame:UnregisterAllEvents() self.events = {} end
+    end
     frames[#frames + 1] = frame
     return frame
 end
@@ -245,6 +268,25 @@ reagent.scripts.OnHide = function(self)
     end
 end
 BankFrame = Region("Frame")
+ContainerFrameMixin = {
+    GetBagID = function(self) return self:GetID() end,
+    IsCombinedBagContainer = function() return false end,
+    EnumerateValidItems = container.EnumerateValidItems,
+    CancelRefresh = function(self) assert(self == inlineView) end,
+    AddItemsForRefresh = function(self) self:CancelRefresh(); self:UpdateItems() end,
+    UpdateItems = function(self)
+        assert(self:GetBagID() == 5 and self:GetBagSize() == slots[5])
+        for slot, button in self:EnumerateValidItems() do
+            assert(button:GetBagID() == 5 and button:GetID() == slot and button:IsShown())
+        end
+    end,
+    UpdateSearchResults = function(self) assert(self == inlineView) end,
+    UpdateCooldowns = function(self) assert(self == inlineView) end,
+}
+function ContainerFrame_UpdateLocked(view) assert(view == inlineView) end
+function ToggleBackpack_Combined()
+    if container:IsShown() then container:Hide() else ContainerFrame_GenerateFrame(container, 0, 0) end
+end
 local function NativeOpenReagent()
     hooks.reagentSlots(reagent)
     reagent:Show()
@@ -295,7 +337,8 @@ NineSliceUtil = {UpdateCornerCropping = function(frame, height)
 end}
 function hooksecurefunc(target, method, callback)
     if type(target) == "string" then
-        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors")
+        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors"
+            or target == "ToggleBackpack_Combined")
             and type(_G[target]) == "function" and type(method) == "function",
             "Native generation and window placement must use post-hooks")
         local native = _G[target]
@@ -530,9 +573,22 @@ assert(bags.SetEnabled(false) and not bags.active and cvar == "1",
 assert(bags.SetEnabled(true) and bags.active and #closeCallbacks == 1,
     "Re-enabling must reuse the native close callback")
 closedPosition = positionConfig.position
-ContainerFrame_GenerateFrame(container, 0, 0)
+-- Both ToggleBag_Combined and the backpack binding use this native entry.
+ToggleBackpack_Combined()
+assert(inlineView and inlineView:IsShown() and #inlineView.Items == slots[5]
+    and #container.Items == container.size and inlineView.Items[1].anchor[2] == container,
+    "Single-bag opens must bind every reagent slot without extending the native combined pool")
+for _, event in ipairs({"BAG_UPDATE", "BAG_UPDATE_DELAYED", "INVENTORY_SEARCH_UPDATE",
+        "BAG_UPDATE_COOLDOWN", "ITEM_LOCK_CHANGED", "BAG_NEW_ITEMS_UPDATED"}) do
+    assert(inlineView.events[event])
+    inlineView.scripts.OnEvent(inlineView, event, 5)
+end
+ToggleBackpack_Combined()
+assert(not inlineView:IsShown() and not next(inlineView.events), "Reagent view must release its subscriptions")
+ToggleBackpack_Combined()
 assert(not reagent:IsShown(), "Generating one native bag must not open another")
 NativeOpenReagent()
+assert(not inlineView:IsShown(), "Native reagent items must replace the single-bag section")
 assert(reagentButton:GetParent() == container and reagentButton.anchor[2] == container
     and reagentButton.containerFrame == reagent and reagentButton:GetBagID() == 5 and reagentButton:GetID() == 1,
     "The native button must participate in the combined window's input hierarchy while retaining its bag and slot identity")

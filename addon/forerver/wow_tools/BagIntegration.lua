@@ -11,6 +11,7 @@ local opening
 local status = "背包整合已关闭。"
 local decorations = {}
 local dockedReagent
+local inlineReagent
 local events = CreateFrame("Frame")
 local Reconcile, ScheduleLayout
 
@@ -125,6 +126,88 @@ local function GetShownReagent()
     return frame and frame:IsShown() and frame:GetBagID() == reagentBag and frame
 end
 
+-- A single backpack toggle only generates bags 0-4. Give bag 5 its own
+-- buttons without opening ContainerFrame6 or touching either native pool.
+-- The XML template owns clicks, dragging, stack splitting and tooltips.
+local function HideInlineReagent()
+    if not inlineReagent or not inlineReagent:IsShown() then return end
+    inlineReagent:UnregisterAllEvents()
+    inlineReagent:CancelRefresh()
+    inlineReagent:Hide()
+    inlineReagent.size = 0
+end
+
+local function InlineReagentEvent(self, event, bagID)
+    if event == "BAG_UPDATE" then
+        if Readable(bagID) and bagID == reagentBag then self.dirty = true end
+    elseif event == "BAG_UPDATE_DELAYED" then
+        local count = C_Container.GetContainerNumSlots(reagentBag)
+        if not Integer(count) or count ~= self.size then
+            ScheduleLayout()
+        elseif self.dirty then
+            self.dirty = nil
+            ContainerFrameMixin.AddItemsForRefresh(self)
+        end
+    elseif event == "INVENTORY_SEARCH_UPDATE" then
+        ContainerFrameMixin.UpdateSearchResults(self)
+    elseif event == "BAG_UPDATE_COOLDOWN" then
+        ContainerFrameMixin.UpdateCooldowns(self)
+    elseif event == "ITEM_LOCK_CHANGED" then
+        if Readable(bagID) and bagID == reagentBag then ContainerFrame_UpdateLocked(self) end
+    else
+        ContainerFrameMixin.AddItemsForRefresh(self)
+    end
+end
+
+local function AppendInlineReagent(frame, buttons)
+    local view = inlineReagent
+    local count = C_Container.GetContainerNumSlots(reagentBag)
+    if not Integer(count) or count == 0 then HideInlineReagent() return end
+    local resized = view.size ~= count
+    for slot = count + 1, #view.Items do view.Items[slot]:Hide() end
+    view.size = count
+    for slot = 1, count do
+        local button = view.Items[slot]
+        if not button then
+            button = CreateFrame("ItemButton", nil, view, "ContainerFrameItemButtonTemplate")
+            view.Items[slot] = button
+            button:Initialize(view, reagentBag, slot)
+        end
+        button:SetFrameLevel(frame:GetFrameLevel() + 2)
+        button:Show()
+        buttons[#buttons + 1] = button
+    end
+    if resized then
+        view.dirty = nil
+        ContainerFrameMixin.AddItemsForRefresh(view)
+        if view.refresh then view:UpdateItems() end
+    end
+end
+
+local function ShowInlineReagent(frame)
+    if not inlineReagent then
+        local view = CreateFrame("Frame", nil, frame)
+        view:SetAllPoints(frame)
+        view:SetID(reagentBag)
+        view.Items, view.size = {}, 0
+        view.GetBagSize = function(self) return self.size end
+        view.GetBagID = ContainerFrameMixin.GetBagID
+        view.IsCombinedBagContainer = ContainerFrameMixin.IsCombinedBagContainer
+        view.EnumerateValidItems = ContainerFrameMixin.EnumerateValidItems
+        view.CancelRefresh = ContainerFrameMixin.CancelRefresh
+        view.UpdateItems = ContainerFrameMixin.UpdateItems
+        view:SetScript("OnEvent", InlineReagentEvent)
+        inlineReagent = view
+    end
+    inlineReagent:RegisterEvent("BAG_UPDATE")
+    inlineReagent:RegisterEvent("BAG_UPDATE_DELAYED")
+    inlineReagent:RegisterEvent("BAG_NEW_ITEMS_UPDATED")
+    inlineReagent:RegisterEvent("BAG_UPDATE_COOLDOWN")
+    inlineReagent:RegisterEvent("INVENTORY_SEARCH_UPDATE")
+    inlineReagent:RegisterEvent("ITEM_LOCK_CHANGED")
+    inlineReagent:Show()
+end
+
 local function RememberReagentAnchor(dock)
     local frame = dock.frame
     local point, relative, relativePoint, x, y = frame:GetPoint(1)
@@ -205,6 +288,7 @@ local function Layout()
     local columns = frame.meihang or frame:GetColumns()
     if not Integer(columns) or columns < 1 or not template then return end
     local reagent = GetShownReagent()
+    if reagent or groupByBag[reagentBag] then HideInlineReagent() end
     if reagent then
         local buttonLevels = DockReagent(reagent)
         for _, button in reagent:EnumerateValidItems() do
@@ -217,6 +301,7 @@ local function Layout()
         end
     else
         RestoreReagentLayout()
+        if inlineReagent and inlineReagent:IsShown() then AppendInlineReagent(frame, groups[2]) end
     end
     local itemWidth, itemHeight = template.width, template.height
     local width = columns * itemWidth + (columns - 1) * 5 + frame:GetPaddingWidth()
@@ -327,9 +412,21 @@ local function InstallHooks()
     hooksecurefunc(frame, "UpdateItemLayout", ScheduleLayout)
     hooksecurefunc(frame, "UpdateFrameSize", ScheduleLayout)
     if ContainerFrame6 then
+        -- Both the backpack binding and equipped bags use this toggle. Bank
+        -- and Open All Bags go through OpenBackpack instead, with their own slots.
+        if type(ToggleBackpack_Combined) == "function" and ContainerFrameMixin then
+            hooksecurefunc("ToggleBackpack_Combined", function()
+                if not CanPositionBags() or not frame:IsShown() or GetShownReagent() then return end
+                local count = C_Container.GetContainerNumSlots(reagentBag)
+                if not Integer(count) or count == 0 then return end
+                ShowInlineReagent(frame)
+                Layout()
+            end)
+        end
         -- Native Open All Bags generates the reagent container after the backpack.
         -- Remember the combined anchor before the client's window placement pass.
         hooksecurefunc(ContainerFrame6, "UpdateItemSlots", function(container)
+            if container:GetBagID() == reagentBag then HideInlineReagent() end
             if CanPositionBags() and frame:IsShown() and container:GetBagID() == reagentBag then
                 SavePosition(frame)
                 opening = "reagent"
@@ -361,6 +458,7 @@ local function InstallHooks()
     -- Native OnHide emits this event before rearranging windows and !Pig's saved-point hook.
     EventRegistry:RegisterCallback("ContainerFrame.CloseBag", function(_, container)
         if container == frame then
+            HideInlineReagent()
             if opening ~= "bank" and opening ~= "reagent" then SavePosition(container) end
             opening = nil
             RestoreReagentLayout()
@@ -383,6 +481,7 @@ local function ApplyActive(enabled)
         InstallHooks()
         ScheduleLayout()
     elseif wasActive then
+        HideInlineReagent()
         HideDecorations()
         RestoreReagentLayout()
         opening = nil
@@ -447,7 +546,7 @@ function module.BuildSettings(parent)
     local hint = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", 8, -48)
     hint:SetJustifyH("LEFT")
-    hint:SetText("开启原生合并背包后，使用“打开所有背包”（默认 Shift + 点击行囊）可同时显示普通背包、材料袋和弹药袋。单独开关各背包沿用游戏设置。")
+    hint:SetText("开启原生合并背包后，单击行囊、普通背包或弹药袋即可同时显示材料袋。银行和“打开所有背包”沿用游戏自带的材料袋。")
     local compatibility = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     compatibility:SetPoint("TOPLEFT", 8, -110)
     compatibility:SetJustifyH("LEFT")
