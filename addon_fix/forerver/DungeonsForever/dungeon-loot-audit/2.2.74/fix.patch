@@ -1,7 +1,7 @@
 diff --git a/DungeonsForever/Core/Data/Data_DungeonLoot.lua b/DungeonsForever/Core/Data/Data_DungeonLoot.lua
 --- a/DungeonsForever/Core/Data/Data_DungeonLoot.lua
 +++ b/DungeonsForever/Core/Data/Data_DungeonLoot.lua
-@@ -5289,3 +5289,1978 @@
+@@ -5304,3 +5304,1978 @@
          } },
      },
  }
@@ -2010,7 +2010,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
          if not special and type(nm) == "string" and nm ~= "" and not seen[nm] then
              seen[nm] = true
              out[#out + 1] = nm
-@@ -7501,7 +7505,7 @@
+@@ -7500,7 +7504,7 @@
                              r.tp:SetPoint("TOPLEFT", r, "TOPLEFT", tx, -26)
                          end
                      end
@@ -2019,7 +2019,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
                      r.ch:Show()
                      r.__it = it
                      PaintWishStar(r.wishBt, it[1])
-@@ -7780,7 +7784,7 @@
+@@ -7779,7 +7783,7 @@
                  r.tag:Hide()
                  r.tp:SetText(DG.ItemMeta(it[1]))
                  r.tp:Show()

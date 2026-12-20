@@ -137,7 +137,8 @@
         "description": "保留大脚本体按钮在小地图上，由 PIG 收纳其他插件的按钮。",
         "variants": [
           "bigfoot-minimap-button/11.409/manifest.json",
-          "bigfoot-minimap-button/11.412/manifest.json"
+          "bigfoot-minimap-button/11.412/manifest.json",
+          "bigfoot-minimap-button/11.432/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

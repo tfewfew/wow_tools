@@ -241,3 +241,10 @@
 - 上游 `core.lua` 的 `ApplyWorldChannelMute` 限定主聊天窗口，战斗或聊天受限时延后同步。按钮根据原生订阅状态切换，设置页和自动加入共用同一入口。限制解除后重试加入，保留宿主频道设置及原有重试次数。
 - BF-01 至 BF-04 仍需宿主适配。上游未接入 wowDetectorDB、统一设置、宿主频道过滤、战报检查或本服 Ace3 加载清单。
 - [!Pig 11.426](https://www.curseforge.com/wow/addons/pig/files/10378967) 保留银行装等适配。独立 [DungeonsForever 2.2.69](https://www.curseforge.com/wow/addons/dungeonsforever/files/10388836) 和 GatherLite 8.5.5 按本机客户端核对并恢复修复。DBM 团本 r845 和 TinyTooltip 1.1.3 已安装。
+
+## 2026-12-20 独立插件
+
+- [!Pig 11.432](https://www.curseforge.com/wow/addons/pig/files/10468670)（SHA-256 `feb0825544f6a79e1690b322e4176864d5c8e41eb9e120dd279320f0bcbf010c`）支持 16001。11.428 至 11.432 的 General/Interaction.lua 均通过 PIGA.Interaction 访问绑定、删除确认设置，自 11.428 停止补齐角色 Farm 表。保留银行装等和装备绑定标记。
+- [DungeonsForever 2.2.74](https://www.curseforge.com/wow/addons/dungeonsforever/files/10468836)（SHA-256 `a4c337e4750d065fc2b389d3372f25a5121fb3e956507a5027d7e73f368bb745`）保留传承冷却提醒、专业列表和地图驱动的上游变化。继续适配巡检间隔、比较评分、掉落核查与本机渠道版支持页。2.2.73 和 2.2.74 三种语言的索尼娅与翁布里诺斯新增物品未改变首领顺序，未核实的来源仍进入待核实列表。
+- [Accountant Classic v2.33.01](https://www.curseforge.com/wow/addons/accountant-classic/files/10442770)（SHA-256 `1d8953ce4e61a5ca4cbd71e73690f8e5d06d2cae4f70e6b2c41946068a91b6ac`）的 Core.lua 继续注册 CursorHasItem 钩子，沿用移除该钩子的适配，保留 RepairAllItems。
+- 逐文件核对 [JTCM_A261219v3.zip](https://www.curseforge.com/wow/addons/jtcm/files/10438647)（TOC 1.0.30）、[DialogueUI 1.0.7 d](https://www.curseforge.com/wow/addons/dialogueui/files/9666149)（TOC 1.0.7 c）和 [Plater v664](https://www.curseforge.com/wow/addons/plater-nameplates/files/9628184)（Forever 后缀）。[发布包与文件指纹](../../addon_fix/forerver/mapping.json)保留 JTCM 战斗显示、冷却管理器恢复和 Plater 首次刷新分帧的原包适配。

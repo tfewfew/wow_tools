@@ -101,6 +101,10 @@ def load_mapping(flavor):
                 candidates = mapping['plugins'].get(requirement['plugin'], [])
                 if not any(item['id'] == requirement['patch'] for item in candidates):
                     raise ValueError(f'Unknown patch requirement for {plugin}/{patch["id"]}')
+    for plugin, package in mapping.get('verifiedPackages', {}).items():
+        variants = {v for patch in mapping['plugins'].get(plugin, []) for v in patch['variants']}
+        if not set(package['manifests']).issubset(variants):
+            raise ValueError(f'Unknown release manifest for {flavor}/{plugin}')
     return mapping
 
 
@@ -197,7 +201,9 @@ def inspect(flavor, addons_root):
                 manifest_path, manifest, pending, _ = compatible
                 result.update(status='applicable' if pending else 'applied', manifest=str(manifest_path),
                               baselineVersion=manifest['version'], pendingFiles=pending)
-                candidates = older_baselines(ROOT / flavor / plugin, variants, manifest_path)
+                pinned = mapping.get('verifiedPackages', {}).get(plugin, {}).get('manifests', [])
+                candidates = [v for v in older_baselines(ROOT / flavor / plugin, variants, manifest_path)
+                              if v not in pinned]
                 if candidates:
                     result['archiveCandidates'] = candidates
                 if not installed['version']:

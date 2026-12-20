@@ -166,3 +166,8 @@
 - BF-01 至 BF-04 仍需宿主适配。上游未接入 wowDetectorDB、统一设置、宿主频道过滤、战报检查或本服 Ace3 加载清单。
 - 本机配套更新 Auctionator 360、Leatrix Maps 3.80.32、BGLite P7 记录容量、MailMod 和飞行计时事件保护。保留现用 Combuctor、Bagnon_Forever 及配套 BigFoot.toc、Config 和 Util 下的 BagManagement.lua，继续加载原 BagIntegration.lua，避免同时启用 Bagnonium。独立 Questie、DBM 和 wow_tools 的小地图修复分别按本机基线核对。
 - [!Pig 11.426](https://www.curseforge.com/wow/addons/pig/files/10378967) 保留小地图补丁。[DBM 团本 r845](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10396064) 只更新时光服已安装的 Vanilla 模块。[TitanBistooltip 4.28](https://www.curseforge.com/wow/addons/titanbistooltip/files/10405830) 保留本机渠道标记。
+
+## 2026-12-20 独立插件
+
+- [!Pig 11.432](https://www.curseforge.com/wow/addons/pig/files/10468670)（SHA-256 `feb0825544f6a79e1690b322e4176864d5c8e41eb9e120dd279320f0bcbf010c`）支持 38002。RollFrame 的经典服拾取路径与 11.426 一致。MiniBut 新增对 Questie 菜单的判断，在 IsNoExclude 保留大脚按钮例外。新 General/load.xml 直接加载 Interaction.lua 和 RightPlus.lua。
+- [TitanBistooltip 4.31](https://www.curseforge.com/wow/addons/titanbistooltip/files/10430086)（SHA-256 `74562b4028e720ef7518c2c3e5f17c5a319b512a80fd4d4a96c050e70c50062c`）合并物品信息回调，调整心愿清单的列宽。保留本机渠道标记和变更说明，仅部署客户端文件。

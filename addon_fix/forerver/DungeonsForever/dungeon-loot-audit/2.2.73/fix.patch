@@ -1,7 +1,7 @@
 diff --git a/DungeonsForever/Core/Data/Data_DungeonLoot.lua b/DungeonsForever/Core/Data/Data_DungeonLoot.lua
 --- a/DungeonsForever/Core/Data/Data_DungeonLoot.lua
 +++ b/DungeonsForever/Core/Data/Data_DungeonLoot.lua
-@@ -5289,3 +5289,1978 @@
+@@ -5304,3 +5304,1978 @@
          } },
      },
  }
@@ -1993,7 +1993,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
  
  local U = {}
  ns.DungeonUI = U
-@@ -5670,6 +5673,7 @@
+@@ -5667,6 +5670,7 @@
  
  function DG.Pct(v)
      if type(v) ~= "number" then return nil end
@@ -2001,7 +2001,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
      if v >= 10 then return format("%d%%", math.floor(v + 0.5)) end
      return tostring(v) .. "%"
  end
-@@ -6183,7 +6187,7 @@
+@@ -6180,7 +6184,7 @@
      for _, s in ipairs(loot or {}) do
          local nm = s[2]
          local note = s[3] or ""
@@ -2010,7 +2010,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
          if not special and type(nm) == "string" and nm ~= "" and not seen[nm] then
              seen[nm] = true
              out[#out + 1] = nm
-@@ -7460,7 +7464,7 @@
+@@ -7501,7 +7505,7 @@
                              r.tp:SetPoint("TOPLEFT", r, "TOPLEFT", tx, -26)
                          end
                      end
@@ -2019,7 +2019,7 @@ diff --git a/DungeonsForever/Core/DungeonUI.lua b/DungeonsForever/Core/DungeonUI
                      r.ch:Show()
                      r.__it = it
                      PaintWishStar(r.wishBt, it[1])
-@@ -7741,7 +7745,7 @@
+@@ -7780,7 +7784,7 @@
                  r.tag:Hide()
                  r.tp:SetText(DG.ItemMeta(it[1]))
                  r.tp:Show()

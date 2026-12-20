@@ -19,7 +19,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
      if type(all) ~= "table" or #all == 0 then return nil end
      local rows = {}
      for _, r in ipairs(all) do
-@@ -1554,7 +1559,7 @@
+@@ -1571,7 +1576,7 @@
          end
      end
      if cfg.bisScore then
@@ -28,7 +28,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
          if rows then
              scoreN = #rows
              for i = 1, #rows do
-@@ -1705,14 +1710,15 @@
+@@ -1722,14 +1727,15 @@
      return PackRows(rows, 0)
  end
  
@@ -46,7 +46,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  }
  local COMPARE_TIPS = {
      "ShoppingTooltip1", "ShoppingTooltip2",
-@@ -1746,8 +1752,18 @@
+@@ -1763,8 +1769,18 @@
      return nil
  end
  
@@ -66,7 +66,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
      if tt.__dfOwn then return end
      local DG = ns.DungeonModule
      if DG and DG.__tipBusy then return end
-@@ -1756,54 +1772,56 @@
+@@ -1773,54 +1789,56 @@
      local cfg = Cfg()
      if not cfg.global then return end
      local id, link = TipItemID(tt)
@@ -164,7 +164,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  end
  
  local function HookTip(tt, withSetItem)
-@@ -1815,7 +1833,7 @@
+@@ -1832,7 +1850,7 @@
          self.__dfAugId = nil
          self.__dfAugN = nil
          self.__dfScoreN = nil

@@ -166,7 +166,7 @@ try {
     }
     if (-not $matchedPlugin) { throw "No mapped repairs for $Plugin in the selected clients." }
     # Only send the inventory to the local helper. Its endpoints are fixed public projects.
-    $inventories = @($reports | Where-Object { $_.installed } | Select-Object client, installed)
+    $inventories = @($reports | Where-Object { $_.installed } | Select-Object client, installed, addonsRoot)
     if (-not $LocalOnly -and $inventories.Count) {
         $previousEncoding = $OutputEncoding
         try {

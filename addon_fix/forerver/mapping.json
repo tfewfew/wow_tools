@@ -15,11 +15,105 @@
       {
         "id": "interaction-defaults",
         "description": "为 !Pig 交互模块补齐角色配置 Farm，避免缺少该表时中断登录和设置初始化，导致自动卖垃圾等后续功能未注册。绑定确认和填写 DELETE 默认关闭。",
-        "variants": [
-          "interaction-defaults/11.427/manifest.json"
-        ],
-        "skipFromVersion": null,
-        "fixedEvidence": []
+        "variants": [],
+        "skipFromVersion": "11.428",
+        "fixedEvidence": [
+          {
+            "version": "11.428",
+            "reason": "正式包 10459029 的 ConfigFun.lua 从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 在初始化、事件开关和设置读写中均通过此表访问 Loot_Bind 和 del_delete，不再依赖角色表 Farm。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "b08cc0c7f873d20e4a98705f92a4048a4bcabe19fe21f49ccaaccf24264ed2b9"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-20T14:58:25+00:00"
+          },
+          {
+            "version": "11.429",
+            "reason": "正式包 10459722 的 ConfigFun.lua 从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 在初始化、事件开关和设置读写中均通过此表访问 Loot_Bind 和 del_delete，不再依赖角色表 Farm。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "b08cc0c7f873d20e4a98705f92a4048a4bcabe19fe21f49ccaaccf24264ed2b9"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-20T14:58:25+00:00"
+          },
+          {
+            "version": "11.430",
+            "reason": "正式包 10462489 的 ConfigFun.lua 从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 在初始化、事件开关和设置读写中均通过此表访问 Loot_Bind 和 del_delete，不再依赖角色表 Farm。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "b08cc0c7f873d20e4a98705f92a4048a4bcabe19fe21f49ccaaccf24264ed2b9"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-20T14:58:25+00:00"
+          },
+          {
+            "version": "11.431",
+            "reason": "正式包 10467985 的 ConfigFun.lua 从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 在初始化、事件开关和设置读写中均通过此表访问 Loot_Bind 和 del_delete，不再依赖角色表 Farm。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "b08cc0c7f873d20e4a98705f92a4048a4bcabe19fe21f49ccaaccf24264ed2b9"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-20T14:58:25+00:00"
+          },
+          {
+            "version": "11.432",
+            "reason": "正式包 10468670 的 ConfigFun.lua 从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 在初始化、事件开关和设置读写中均通过此表访问 Loot_Bind 和 del_delete，不再依赖角色表 Farm。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "94ba4fd7fde65b52d3fb82a8e82ee829af54649a2d4e0e50a90377cb1b9722b9"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-20T14:58:25+00:00"
+          }
+        ]
       }
     ],
     "JTCM": [
@@ -51,10 +145,10 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.69/manifest.json",
           "background-scans/2.2.70/manifest.json",
           "background-scans/2.2.72/manifest.json",
-          "background-scans/2.2.72/manifest-cn.json"
+          "background-scans/2.2.72/manifest-cn.json",
+          "background-scans/2.2.74/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -63,9 +157,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.68/manifest.json",
           "tooltip-score-lines/2.2.69/manifest.json",
-          "tooltip-score-lines/2.2.70/manifest.json"
+          "tooltip-score-lines/2.2.70/manifest.json",
+          "tooltip-score-lines/2.2.74/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -77,9 +171,9 @@
           "dungeon-loot-audit/2.2.50/manifest.json",
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
-          "dungeon-loot-audit/2.2.68/manifest.json",
-          "dungeon-loot-audit/2.2.69/manifest.json",
-          "dungeon-loot-audit/2.2.70/manifest.json"
+          "dungeon-loot-audit/2.2.70/manifest.json",
+          "dungeon-loot-audit/2.2.73/manifest.json",
+          "dungeon-loot-audit/2.2.74/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -129,10 +223,10 @@
         "id": "background-scans",
         "description": "专业跟随HUD每5秒更新，专业页悬停同步0.25秒。",
         "variants": [
-          "background-scans/2.0.4-20261216/manifest.json",
           "background-scans/2.0.4-20261219/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest.json",
-          "background-scans/2.0.4-20261219-a/manifest-cn.json"
+          "background-scans/2.0.4-20261219-a/manifest-cn.json",
+          "background-scans/2.0.4-20261220/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -478,5 +572,36 @@
         ]
       }
     ]
+  },
+  "verifiedPackages": {
+    "JTCM": {
+      "fileId": 10438647,
+      "filename": "JTCM_A261219v3.zip",
+      "version": "1.0.30",
+      "packageSha256": "676778abe41ebae7f975fd990ebc1ce6111fca316f3aaa591537804e0c082e8d",
+      "filesSha256": "fadff57c1aba308161c62ee93bfa79721072b3b456b48242eff9556779bcd9d1",
+      "manifests": [
+        "combat-only-display/1.0.30/manifest.json",
+        "restore-cooldown-viewer/1.0.30/manifest.json"
+      ]
+    },
+    "DialogueUI": {
+      "fileId": 9666149,
+      "filename": "DialogueUI-1.0.7-d.zip",
+      "version": "1.0.7 c",
+      "packageSha256": "e63b91680993887940dac0dac8d04fcb766da0a1683ed35aad4b2764511660d7",
+      "filesSha256": "df3f530855bb8eee2b569a4ed683a1fd9977c6cc478171b61ddef31dd7a06273",
+      "manifests": []
+    },
+    "Plater": {
+      "fileId": 9628184,
+      "filename": "Plater-v664.zip",
+      "version": "Plater-v664-Forever [AllowLoadGameType camelot][ExcludeLoadGameType standard, classic]",
+      "packageSha256": "7e8051b54c251df9e206e1cf363f1f5a85470aa29ad52c45ce421409c9938e85",
+      "filesSha256": "ee62d94d5c5b12b771f28d4b4d7c3677829ddf789530aaba99634aa73c623c69",
+      "manifests": [
+        "initial-nameplate-refresh/Plater-v664-Forever-bind-retry/manifest.json"
+      ]
+    }
   }
 }

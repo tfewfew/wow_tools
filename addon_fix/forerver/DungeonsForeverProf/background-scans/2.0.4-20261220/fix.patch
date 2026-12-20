@@ -13,7 +13,7 @@ diff --git a/DungeonsForeverProf/Core/ProfFollow.lua b/DungeonsForeverProf/Core/
 diff --git a/DungeonsForeverProf/Core/ProfessionUI.lua b/DungeonsForeverProf/Core/ProfessionUI.lua
 --- a/DungeonsForeverProf/Core/ProfessionUI.lua
 +++ b/DungeonsForeverProf/Core/ProfessionUI.lua
-@@ -8190,7 +8190,7 @@
+@@ -8284,7 +8284,7 @@
      local hlAcc = 0
      child:SetScript("OnUpdate", function(_, el)
          hlAcc = hlAcc + el

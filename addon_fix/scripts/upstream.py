@@ -160,6 +160,30 @@ def resolve(name, flavor):
     return None
 
 
+def verified_packages(flavor):
+    mapping = Path(__file__).resolve().parents[1] / flavor / 'mapping.json'
+    return json.loads(mapping.read_bytes()).get('verifiedPackages', {})
+
+
+def package_fingerprint(addons_root, flavor, name, package):
+    """Compare shipped files, normalizing only the exact local fixes for this release."""
+    originals = {}
+    for relative in package['manifests']:
+        path = Path(__file__).resolve().parents[1] / flavor / name / relative
+        for item in json.loads(path.read_bytes())['files']:
+            originals[item['path'], item['patchedSha256']] = item['originalSha256']
+    root = Path(addons_root)
+    files = sorted(p.relative_to(root).as_posix() for p in (root / name).rglob('*') if p.is_file())
+    digest = hashlib.sha256()
+    for relative in files:
+        if relative == f'{name}/dd_author.toc':  # channel marker outside the release
+            continue
+        actual = hashlib.sha256((root / relative).read_bytes()).hexdigest()
+        original = originals.get((relative, actual), actual)
+        digest.update(f'{relative}\0{original}\n'.encode())
+    return digest.hexdigest()
+
+
 def validate_sources():
     """Validate the catalog-to-provider bindings without querying the network."""
     for flavor in CLIENTS:
@@ -167,6 +191,12 @@ def validate_sources():
         for name in read_catalog(table):
             if not resolve(name, flavor):
                 raise ValueError(f'Missing third-party source for {flavor}/{name}')
+        for name, package in verified_packages(flavor).items():
+            if (name not in CURSE or not package['version'] or not package['filename']
+                    or not isinstance(package['fileId'], int) or not package['fileId']
+                    or not all(re.fullmatch('[0-9a-f]{64}', package[key])
+                               for key in ('filesSha256', 'packageSha256'))):
+                raise ValueError(f'Invalid release identity for {flavor}/{name}')
 
 
 def release_for(result, flavor, embedded):
@@ -193,7 +223,7 @@ def check(reports):
         versions.update({k: v['version'] for k, v in catalog.items()})
         versions['Clean Icons'] = icons['version']
         lookup = {name: resolve(name, flavor) for name in versions}
-        plans[flavor] = (versions, catalog, lookup, icons, root)
+        plans[flavor] = (versions, catalog, lookup, icons, root, report.get('addonsRoot'))
         sources.update(filter(None, lookup.values()))
         if flavor == 'forerver' and 'DungeonsForever' in versions:
             sources.add(('toc', 'ayuanbro/DungeonsForever'))
@@ -201,7 +231,8 @@ def check(reports):
         ordered = sorted(sources)
         results = dict(zip(ordered, pool.map(fetch, ordered)))
     output = {}
-    for flavor, (versions, catalog, lookup, icons, root) in plans.items():
+    for flavor, (versions, catalog, lookup, icons, root, addons_root) in plans.items():
+        packages = verified_packages(flavor)
         modules = results[lookup['bigfoot_channel']].get('modules', [])
         entries = {}
         for name, current in versions.items():
@@ -237,6 +268,22 @@ def check(reports):
                 if name in catalog and source[0] == 'curse':
                     metadata = json.loads((root / 'wow_tools' / name / 'SOURCE.json').read_bytes())
                     same = same and metadata['release'].endswith('/' + str(entry['fileId']))
+                if name in packages:
+                    # A date-based ZIP name can change while the TOC version stays the same.
+                    package = packages[name]
+                    same = (current == package['version'] and entry['fileId'] == package['fileId']
+                            and entry['filename'] == package['filename'] and bool(addons_root))
+                    if same:
+                        try:
+                            digest = package_fingerprint(addons_root, flavor, name, package)
+                        except OSError as exc:
+                            entry.update(status='unverified', error=f'Cannot verify installed files: {exc}')
+                            entries[name] = entry
+                            continue
+                        entry['filesSha256'] = digest
+                        same = digest == package['filesSha256']
+                        if same:
+                            entry['packageSha256'] = package['packageSha256']
                 entry['status'] = 'version-match' if same else 'compare'
             entries[name] = entry
         output[flavor] = {'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'entries': entries}
