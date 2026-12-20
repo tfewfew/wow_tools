@@ -1,4 +1,4 @@
--- Forever native container interfaces at d9c22e32cb240afb82bb2ecefbb78ef935333f59.
+-- Forever native container interfaces at d3c9f5a2632e742b0314bd01ac547abf30d4b8f5.
 local root = TEST_ROOT or "."
 local hooks, pending, frames = {}, {}, {}
 local cvar, loaded, anchorUpdates = "0", {}, 0
@@ -10,7 +10,6 @@ local itemPointWrites, familyReads = 0, 0
 local familiesReady = true
 local combat = false
 local backpackExtra = 0
-local combinedChanges = 0
 local slots = {[0] = 16, 4, 4, 4, 0, 4}
 local families = {[0] = 0, 0, 0, 1, 0, 0}
 WoWTools, wowDetectorDB = {}, {}
@@ -86,11 +85,7 @@ bit = {band = function(value, mask)
 end}
 function InCombatLockdown() return combat end
 function GetCVar(name) assert(name == "combinedBags") return cvar end
-function SetCVar(name, value)
-    assert(name == "combinedBags" and (value == "0" or value == "1"), "Unexpected CVar write")
-    cvar = value
-    combinedChanges = combinedChanges + 1
-end
+function SetCVar() error("Bag layout must not write the client's combinedBags setting") end
 local function Region(kind)
     local region = {kind = kind, shown = false, scripts = {}, events = {}}
     function region:SetPoint(point, relative, relativePoint, x, y)
@@ -250,38 +245,20 @@ reagent.scripts.OnHide = function(self)
     end
 end
 BankFrame = Region("Frame")
-local reagentOpens, reagentCloses = 0, 0
-function OpenBag(id)
-    assert(id == 5, "Backpack companion must open only the native reagent bag")
-    reagentOpens = reagentOpens + 1
+local function NativeOpenReagent()
+    hooks.reagentSlots(reagent)
     reagent:Show()
     reagent:UpdateItemLayout()
     UpdateContainerFrameAnchors()
     if container:IsShown() then container.left, container.top = 10, 20 end
+    hooks.ContainerFrame_GenerateFrame(reagent, slots[5], 5)
 end
-function CloseBag(id)
-    assert(id == 5 and not container:IsShown(), "Backpack companion must close only the native reagent bag")
-    reagentCloses = reagentCloses + 1
-    reagent:Hide()
-end
-function OpenBackpack()
-    if not container:IsShown() then ContainerFrame_GenerateFrame(container, 0, 0) end
-end
-function CloseBackpack()
-    container:Hide()
-end
-function ToggleBackpack_Combined()
-    if container:IsShown() then CloseBackpack() else OpenBackpack() end
-end
-function ToggleBackpack() ToggleBackpack_Combined() end
-function ToggleBag_Individual(id)
-    assert(id == 5, "The equipped reagent bag must use the native individual toggle")
-    if slots[id] == 0 then return end
-    if reagent:IsShown() then reagent:Hide() else OpenBag(id) end
-end
-function ToggleBag(id)
-    if id == 5 then ToggleBag_Individual(id) else ToggleBackpack_Combined() end
-end
+-- Only the client may enter bag generation. Do not let the layout callbacks
+-- re-enter it or write the manager's cache when toggling a single bag.
+function OpenBag() error("Unexpected addon-initiated bag open") end
+function CloseBag() error("Unexpected addon-initiated bag close") end
+function OpenBackpack() error("Unexpected addon-initiated backpack open") end
+function CloseBackpack() error("Unexpected addon-initiated backpack close") end
 ContainerFrameSettingsManager = {
     IsUsingCombinedBags = function(_, bagID) return (not bagID or bagID <= 4) and cvar == "1" end,
     OnCombinedBagSettingChanged = function() error("Only the native CVar event may call this handler") end,
@@ -318,8 +295,7 @@ NineSliceUtil = {UpdateCornerCropping = function(frame, height)
 end}
 function hooksecurefunc(target, method, callback)
     if type(target) == "string" then
-        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors"
-            or target == "ToggleBackpack_Combined" or target == "ToggleBag_Individual")
+        assert((target == "ContainerFrame_GenerateFrame" or target == "UpdateContainerFrameAnchors")
             and type(_G[target]) == "function" and type(method) == "function",
             "Native generation and window placement must use post-hooks")
         local native = _G[target]
@@ -328,8 +304,8 @@ function hooksecurefunc(target, method, callback)
         return
     end
     if target == reagent then
-        assert(method == "UpdateItemLayout" and type(callback) == "function")
-        hooks.reagentLayout = callback
+        assert(type(callback) == "function" and (method == "UpdateItemLayout" or method == "UpdateItemSlots"))
+        hooks[method == "UpdateItemLayout" and "reagentLayout" or "reagentSlots"] = callback
         return
     end
     assert(target == container and type(target[method]) == "function" and type(callback) == "function")
@@ -339,45 +315,24 @@ dofile(root .. "/addon/forerver/wow_tools/Compatibility.lua")
 dofile(root .. "/addon/forerver/wow_tools/BagIntegration.lua")
 local bags = WoWTools.bagIntegration
 local bagEvents = frames[#frames]
-assert(bags.SetEnabled(true) and not bags.active and wowDetectorDB.bagIntegration.enabled and combinedChanges == 0,
-    "The addon must leave the native CVar alone before the character's free bank tab is purchased")
-cvar = "1" -- Simulate the player enabling the native combined layout.
-bagEvents.scripts.OnEvent(bagEvents, "CVAR_UPDATE", "combinedBags")
-assert(bags.active and combinedChanges == 0, "Presentation can use a native combined layout that is already enabled")
-container.shown = true
-hooks.ToggleBackpack_Combined()
-container.shown = false
-reagent.shown = true
-hooks.ToggleBag_Individual(5)
-assert(reagentOpens == 0 and not container:IsShown(),
-    "Neither bag toggle may trigger a second native opening before the bank is initialized")
-reagent.shown = false
-wowDetectorDB.bagIntegration.previousCombinedBags = "0"
-assert(bags.SetEnabled(false) and cvar == "1" and combinedChanges == 0,
-    "Disabling integration must defer a pending CVar restoration too")
+assert(bags.SetEnabled(true) and not bags.active and wowDetectorDB.bagIntegration.enabled,
+    "Layout must wait for native combined bags without changing the client's preference")
 characterBankTabs = restricted
 assert(not WoWTools.compat.HasCharacterBankTab(), "A restricted bank count cannot authorize bag changes")
-cvar = "0"
-assert(bags.SetEnabled(true) and not bags.active)
-BankFrame:Show()
-bagEvents.scripts.OnEvent(bagEvents, "BANKFRAME_OPENED")
 characterBankTabs = 1
 bagEvents.scripts.OnEvent(bagEvents, "BANK_TABS_CHANGED", Enum.BankType.Character)
-assert(combinedChanges == 0, "The native bank event must only read the purchased-tab count")
 characterBankTabs = nil
-BankFrame:Hide()
-bagEvents.scripts.OnEvent(bagEvents, "BANKFRAME_CLOSED")
-assert(#pending == 1, "The bank close event must queue one reconciliation after native cleanup")
-pending[1]()
-pending = {}
-assert(bags.active and wowDetectorDB.bagIntegration.enabled,
-    "Confirmed bank initialization must apply the saved setting through the native CVar")
+assert(WoWTools.compat.HasCharacterBankTab() and not bags.active and cvar == "0",
+    "Observing an initialized bank must not change the native bag mode")
+cvar = "1"
+bagEvents.scripts.OnEvent(bagEvents, "CVAR_UPDATE", "combinedBags")
+assert(bags.active, "Presentation must follow the native combined mode")
 assert(container.OnHide == nativeOnHide and container.scripts.OnHide == nativeOnHide and #closeCallbacks == 1,
     "Position capture must use the native close event while preserving the XML-bound OnHide script")
 assert(container.MatchesBagID == nativeMatchesBagID and container.IsBagOpen == nativeIsBagOpen
     and ContainerFrameSettingsManager.IsUsingCombinedBags == nativeIsUsingCombinedBags,
     "BankFrameBaseMixin:OnShow must retain native routing through OpenAllBags")
-assert(combinedChanges == 1 and not container:MatchesBagID(5) and not container:MatchesBagID(6)
+assert(not container:MatchesBagID(5) and not container:MatchesBagID(6)
     and not ContainerFrameSettingsManager:IsUsingCombinedBags(5),
     "The native CVar must control combined bags and preserve separate reagent and bank routing")
 container:SetBagSize()
@@ -570,24 +525,14 @@ local fallbackX, fallbackY = positionConfig.position.x, positionConfig.position.
 assert(math.abs(fallbackX - 150) < 0.000001 and math.abs(fallbackY + 200) < 0.000001,
     "Anchors relative to another window must use the native rect to preserve root-relative coordinates")
 container.pointOverride = nil
-assert(bags.SetEnabled(false) and not bags.active and cvar == "0",
-    "Disabling must restore the prior combinedBags interface setting")
-assert(combinedChanges == 2, "Restore the previous layout with the CVar only")
-SetCVar("combinedBags", "1")
-assert(bags.SetEnabled(true) and bags.active and combinedChanges == 3,
-    "Enabling must reuse the combined CVar if another addon already enabled it")
-assert(#closeCallbacks == 1, "Re-enabling integration must reuse its native close callback")
-BankFrame:Show()
-ToggleBag(3)
-for _, callback in ipairs(pending) do callback() end
-pending = {}
-assert(reagentOpens == 0 and not reagent:IsShown(), "The backpack hooks must leave the open bank's native bag routing alone")
-BankFrame:Hide()
-container:Hide()
+assert(bags.SetEnabled(false) and not bags.active and cvar == "1",
+    "Disabling presentation must preserve the native combined mode")
+assert(bags.SetEnabled(true) and bags.active and #closeCallbacks == 1,
+    "Re-enabling must reuse the native close callback")
 closedPosition = positionConfig.position
--- The backpack button's BagSlotOnClick calls ToggleBag with bag ID 0.
-ToggleBag(0)
-assert(reagentOpens == 1 and reagent:IsShown(), "The native backpack click must open its equipped reagent bag")
+ContainerFrame_GenerateFrame(container, 0, 0)
+assert(not reagent:IsShown(), "Generating one native bag must not open another")
+NativeOpenReagent()
 assert(reagentButton:GetParent() == container and reagentButton.anchor[2] == container
     and reagentButton.containerFrame == reagent and reagentButton:GetBagID() == 5 and reagentButton:GetID() == 1,
     "The native button must participate in the combined window's input hierarchy while retaining its bag and slot identity")
@@ -602,70 +547,43 @@ for _, callback in ipairs(pending) do callback() end
 pending = {}
 assert(itemPointWrites == pointsBeforeTimers and windowPointWrites == windowPointsBeforeTimers,
     "The opening hooks must finish layout synchronously and cancel queued opening reflows")
-ToggleBag(3)
-assert(reagentCloses == 1 and not reagent:IsShown() and reagentButton:GetParent() == reagent,
-    "Closing via an equipped bag must close a reagent bag automatically opened by the backpack button")
-for index, bagID in ipairs({3, 1}) do
-    ToggleBag(bagID)
-    assert(container:IsShown() and reagentOpens == index + 1 and reagentButton:GetParent() == container,
-        "Ammo and ordinary bag buttons must lay out native reagent items before the native toggle returns")
-    ToggleBag(bagID)
-    assert(not container:IsShown() and reagentCloses == index + 1 and reagentButton:GetParent() == reagent,
-        "The combined toggle must also close the automatically opened reagent bag for each equipped bag")
-end
-ToggleBackpack()
-assert(reagentOpens == 4 and reagentButton.anchor[2] == container,
-    "The backpack binding must use the same synchronous native bag layout as the click")
 UpdateContainerFrameAnchors()
 for _, callback in ipairs(pending) do callback() end
 pending = {}
 assert(reagent.anchor[1] == "TOPRIGHT" and reagentButton.anchor[2] == container,
     "The native anchor refresh must retain the grouped item anchors")
-assert(bags.SetEnabled(false) and not bags.active and cvar == "1" and combinedChanges == 3,
+assert(bags.SetEnabled(false) and not bags.active and cvar == "1",
     "Disabling must retain the combined CVar if it was already enabled")
 assert(reagent:IsShown() and reagent.anchor[1] == "BOTTOMRIGHT" and reagent.anchor[4] == -90
     and reagent.clamped and reagentButton:GetParent() == reagent and reagentButton.anchor[2] == reagent
     and reagentButton:GetFrameLevel() == 10,
     "Disabling must restore the native window and return the item button to its native parent and frame level")
 container:Hide()
-ToggleBag(5)
-ToggleBag(5)
-assert(reagent:IsShown() and not container:IsShown(),
-    "The reagent toggle must retain its native routing when integration is disabled")
-ToggleBag(5)
-assert(bags.SetEnabled(true) and bags.active, "The reagent toggle must reuse installed hooks when re-enabled")
-BankFrame:Show()
-ToggleBag(5)
-assert(reagent:IsShown() and not container:IsShown(),
-    "A reagent toggle at the bank must retain the native individual window")
-ToggleBag(5)
-BankFrame:Hide()
-ToggleBag(5)
-assert(container:IsShown() and reagentButton:GetParent() == container and reagentButton.containerFrame == reagent,
-    "The native reagent toggle must open the combined window with the original reagent button")
+assert(bags.SetEnabled(true) and bags.active and not container:IsShown(),
+    "Showing a standalone reagent bag must leave the combined window closed")
+ContainerFrame_GenerateFrame(container, 0, 0)
+assert(reagentButton:GetParent() == container and reagentButton.containerFrame == reagent,
+    "Native open in either order must retain reagent item ownership")
 container.left, container.top = 180, 400
 ratio = container:GetEffectiveScale() / UIParent:GetEffectiveScale()
 expectedX, expectedY = container.left * ratio, container.top * ratio - UIParent:GetTop()
-ToggleBag(5)
-assert(not container:IsShown() and not reagent:IsShown() and reagentButton:GetParent() == reagent,
-    "Closing the native reagent bag must close the combined window and restore the native button")
-assert(math.abs(positionConfig.position.x - expectedX) < 0.000001
-    and math.abs(positionConfig.position.y - expectedY) < 0.000001,
-    "The reagent close event must capture the combined position before native anchoring moves it")
+reagent:Hide()
+for _, callback in ipairs(pending) do callback() end
 pending = {}
-ToggleBag(5)
-ToggleBag(1)
-assert(not container:IsShown() and not reagent:IsShown(),
-    "An ordinary bag toggle must close a combined window opened via the reagent bag")
-pending = {}
+assert(container:IsShown() and reagentButton:GetParent() == reagent,
+    "Closing just the reagent bag must not close the combined window")
+assert(math.abs(container.left * ratio - expectedX) < 0.000001
+    and math.abs(container.top * ratio - UIParent:GetTop() - expectedY) < 0.000001,
+    "The native reagent close must preserve the combined position")
+container:Hide()
 closedPosition = positionConfig.position
 previousPoints, previousWindowPoints, previousReads = itemPointWrites, windowPointWrites, familyReads
 -- Forever's bank is shown before OnShow opens the native bags and selects the first tab.
 BankFrame:Show()
-OpenBackpack()
+ContainerFrame_GenerateFrame(container, 0, 0)
 assert(itemPointWrites == previousPoints and windowPointWrites == previousWindowPoints and familyReads == previousReads,
     "Bank-driven combined bag generation must leave the native geometry alone until bank initialization returns")
-OpenBag(5)
+NativeOpenReagent()
 assert(#pending == 1 and windowPointWrites == previousWindowPoints and familyReads == previousReads
     and reagentButton:GetParent() == reagent,
     "The native bank open must keep item ownership and queue only one deferred layout")
@@ -682,7 +600,7 @@ reagent:Hide()
 pending = {}
 closedPosition = positionConfig.position
 BankFrame:Show()
-OpenBackpack()
+ContainerFrame_GenerateFrame(container, 0, 0)
 BankFrame:Hide()
 container:Hide()
 assert(positionConfig.position == closedPosition, "A bank close before the deferred layout must preserve the saved position")
