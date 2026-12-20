@@ -11,6 +11,15 @@
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
+      },
+      {
+        "id": "interaction-defaults",
+        "description": "为 !Pig 交互模块补齐角色配置 Farm，避免缺少该表时中断登录和设置初始化，导致自动卖垃圾等后续功能未注册。绑定确认和填写 DELETE 默认关闭。",
+        "variants": [
+          "interaction-defaults/11.427/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "JTCM": [
