@@ -31,8 +31,9 @@ end
 
 local mana = AddStat("回蓝", "%.1f 点/秒", 36, 0.47, 0.78, 1)
 local speed = AddStat("移速", "%.1f 码/秒", 12, 0.45, 0.94, 0.73)
-local mainHit = AddStat("主手命中", "%.2f%%", -12, 1, 0.82, 0.45)
+local firstHit = AddStat("主手命中", "%.2f%%", -12, 1, 0.82, 0.45)
 local secondHit = AddStat("法术命中", "%.2f%%", -36, 1, 0.82, 0.45)
+local wandUser, hunter
 
 local function Place()
     local pos = wowDetectorDB.liveStatsPosition
@@ -141,18 +142,18 @@ local function SpellMiss(delta, pvp)
     return 4 + math.min(delta, 2) + math.max(0, delta - 2) * (pvp and 7 or 11)
 end
 
--- Camelot PaperDollFrameStats maps equipped melee subclasses to skill lines.
-local meleeSkills = {
+-- Camelot PaperDollFrameStats maps weapon subclasses to skill lines.
+local weaponSkills = {
     [0] = 44, [1] = 172, [4] = 54, [5] = 160, [6] = 229,
     [7] = 43, [8] = 55, [10] = 136, [13] = 162, [15] = 173,
+    [2] = 45, [3] = 46, [16] = 176, [18] = 226, [19] = 228, -- bow, gun, thrown, crossbow, wand
 }
-local function WeaponSkill(slot)
-    local id = GetInventoryItemID("player", slot)
+local function WeaponSkill(slot, id)
     if IsSecret(id) then return end
     local skillID
     if id then
         local _, _, _, _, _, class, subclass = C_Item.GetItemInfoInstant(id)
-        if class == Enum.ItemClass.Weapon then skillID = meleeSkills[subclass] end
+        if class == Enum.ItemClass.Weapon then skillID = weaponSkills[subclass] end
     elseif slot == 16 then
         skillID = 162 -- Unarmed
     end
@@ -166,37 +167,58 @@ local function WeaponSkill(slot)
     end
 end
 
-local function MeleeMiss(level, delta, pvp, slot)
+local function WeaponMiss(level, delta, pvp, slot)
+    local id = GetInventoryItemID("player", slot)
+    if slot == 18 and not IsSecret(id) and not id then return end
     if pvp then return 5 + delta * 0.2, false end
-    local skill = WeaponSkill(slot)
+    local skill = WeaponSkill(slot, id)
     local gap = (level + delta) * 5 - (skill or level * 5)
     -- Camelot gives 5/5.2/5.4% at +0/1/2. The displayed 71542 hit cap is 8% at +3.
     return 5 + gap * (gap > 10 and 0.2 or 0.04), not skill
 end
 
-local function RefreshHit()
-    local dual = C_PaperDollInfo.OffhandHasWeapon()
-    if secondHit.dual ~= dual then
-        secondHit.dual = dual
-        secondHit.title:SetText(dual and "副手命中" or "法术命中")
+local function ShowRangedHit(row, level, delta, pvp)
+    local miss, estimated = WeaponMiss(level, delta, pvp, 18)
+    if not miss then
+        UpdateStat(row, nil)
+        return
     end
-    local melee = GetCombatRatingBonus(CR_HIT_MELEE or 6)
-    local main, mainOld = HitBonus("main", melee, GetHitModifier())
-    local off, offOld = HitBonus("off", melee, GetOffhandHitModifier())
-    local spell, spellOld = HitBonus("spell", GetCombatRatingBonus(CR_HIT_SPELL or 8), GetSpellHitModifier())
+    local bonus, old = HitBonus("ranged", GetCombatRatingBonus(CR_HIT_RANGED or 7), GetRangedHitModifier())
+    ShowChance(row, miss, bonus, old or estimated)
+end
+
+local function RefreshHit()
+    local dual = not wandUser and C_PaperDollInfo.OffhandHasWeapon()
+    local label = dual and "副手命中" or hunter and "远程命中" or "法术命中"
+    if secondHit.label ~= label then
+        secondHit.label = label
+        secondHit.title:SetText(label)
+    end
     local level, delta, pvp = TargetLevels()
     if not level then
-        UpdateStat(mainHit, nil)
+        UpdateStat(firstHit, nil)
         UpdateStat(secondHit, nil)
         return
     end
-    local penalty = dual and HasDualWieldPenalty() and 19 or 0
-    local miss, estimated = MeleeMiss(level, delta, pvp, 16)
-    ShowChance(mainHit, miss + penalty, main, mainOld or estimated)
-    if dual then
-        local offMiss, offEstimated = MeleeMiss(level, delta, pvp, 17)
-        ShowChance(secondHit, offMiss + penalty, off, offOld or offEstimated)
+    if wandUser then
+        ShowRangedHit(firstHit, level, delta, pvp)
     else
+        local melee = GetCombatRatingBonus(CR_HIT_MELEE or 6)
+        local main, mainOld = HitBonus("main", melee, GetHitModifier())
+        local penalty = dual and HasDualWieldPenalty() and 19 or 0
+        local miss, estimated = WeaponMiss(level, delta, pvp, 16)
+        ShowChance(firstHit, miss + penalty, main, mainOld or estimated)
+        if dual then
+            local off, offOld = HitBonus("off", melee, GetOffhandHitModifier())
+            local offMiss, offEstimated = WeaponMiss(level, delta, pvp, 17)
+            ShowChance(secondHit, offMiss + penalty, off, offOld or offEstimated)
+            return
+        end
+    end
+    if hunter then
+        ShowRangedHit(secondHit, level, delta, pvp)
+    else
+        local spell, spellOld = HitBonus("spell", GetCombatRatingBonus(CR_HIT_SPELL or 8), GetSpellHitModifier())
         ShowChance(secondHit, SpellMiss(delta, pvp), spell, spellOld)
     end
 end
@@ -227,9 +249,15 @@ end
 
 frame:SetScript("OnShow", function(self)
     Place()
+    local _, class = UnitClass("player")
+    if not IsSecret(class) then
+        wandUser = class == "MAGE" or class == "PRIEST" or class == "WARLOCK"
+        hunter = class == "HUNTER"
+    end
+    firstHit.title:SetText(wandUser and "射击命中" or "主手命中")
     self:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
     mana.last, speed.last = false, false
-    mainHit.last, secondHit.last = false, false
+    firstHit.last, secondHit.last = false, false
     Refresh()
     elapsed = 0
     self:SetScript("OnUpdate", OnUpdate)

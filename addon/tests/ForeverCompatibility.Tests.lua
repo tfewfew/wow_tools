@@ -2987,7 +2987,8 @@ do
     -- Initialize the saved setting against the native power and movement return tuples.
     Enum.PowerType = {Mana = 0}
     local rate, current, maximum = 17.5, 10.5, 500
-    function UnitClass(unit) assert(unit == "player"); return "法师", "MAGE", 8 end
+    local playerClass = "SHAMAN"
+    function UnitClass(unit) assert(unit == "player"); return playerClass, playerClass end
     function UnitPowerMax(unit, power) assert(unit == "player" and power == 0); return maximum end
     function GetUnitSpeed(unit)
         assert(unit == "player")
@@ -3008,9 +3009,17 @@ do
     function UnitIsPlayer(unit) assert(unit == "target"); return false end
     C_PaperDollInfo = {OffhandHasWeapon = function() return dual end}
     function HasDualWieldPenalty() return dual end
+    local rangedSubclass, rangedSkill
+    function GetInventoryItemID(unit, slot)
+        assert(unit == "player")
+        if slot == 18 then return rangedSubclass and 1003 end
+        assert(flavor == "forerver" and (slot == 16 or (dual and slot == 17)))
+        return slot == 16 and 1001 or 1002
+    end
     function GetCombatRatingBonus(index)
-        assert(index == 6 or index == 8)
+        assert(index == 6 or index == 7 or index == 8)
         if hidden then return secret end
+        if index == 7 then return 2.25 end
         return index == 6 and 1.25 or 1.5
     end
     function GetHitModifier() return hidden and secret or 0.75 end
@@ -3019,6 +3028,10 @@ do
         function UnitAttackBothHands(unit)
             assert(unit == "player")
             return 299, 1, 294, 1
+        end
+        function UnitRangedAttack(unit)
+            assert(unit == "player" and rangedSubclass)
+            return 294, 1
         end
         function UnitPower(unit, power) assert(unit == "player" and power == 0); return 250 end
         function GetTime() return 100 end
@@ -3030,17 +3043,16 @@ do
         rate = 3.5
         function UnitAffectingCombat(unit) assert(unit == "player"); return true end
         function GetOffhandHitModifier() return hidden and secret or 1.75 end
-        function GetInventoryItemID(unit, slot)
-            assert(unit == "player" and (slot == 16 or (dual and slot == 17)))
-            return slot == 16 and 1001 or 1002
-        end
+        function GetRangedHitModifier() return hidden and secret or 1.25 end
         function GetShapeshiftForm() return 0 end
         Enum.ItemClass = {Weapon = 2}
         function C_Item.GetItemInfoInstant(id)
+            if id == 1003 then return id, "Weapon", "", "INVTYPE_RANGEDRIGHT", 123, 2, rangedSubclass end
             assert(id == 1001 or id == 1002)
             return id, "Weapon", "", "INVTYPE_WEAPON", 123, 2, id == 1001 and 7 or 15
         end
         C_SkillInfo = {GetSkillLineInfoByID = function(id)
+            if id == rangedSkill then return {rank = 294, modifier = 1} end
             assert(id == 43 or id == 173)
             return {rank = 299, modifier = 1}
         end}
@@ -3083,6 +3095,34 @@ do
     assert(fields[6]:GetText() == (flavor == "titan" and "≈96.50%" or "≈96.80%")
         and fields[7]:GetText() == "法术命中" and fields[8]:GetText() == "≈97.00%",
         "Recompute against the current target level without arithmetic on restricted hit values")
+
+    -- Ranged skill and rating deliberately differ from the main hand and spell values.
+    playerClass, hidden, targetLevel = "HUNTER", false, nil
+    for subclass, skill in pairs({[2] = 45, [3] = 46, [18] = 226}) do
+        rangedSubclass, rangedSkill = subclass, skill
+        overlay.scripts.OnShow(overlay)
+        assert(fields[5]:GetText() == "主手命中" and fields[6]:GetText() == "97.00%"
+            and fields[7]:GetText() == "远程命中"
+            and fields[8]:GetText() == (flavor == "titan" and "97.50%" or "98.30%"))
+    end
+    hidden, targetLevel = true, 61
+    overlay.scripts.OnShow(overlay)
+    assert(fields[8]:GetText() == (flavor == "titan" and "≈97.00%" or "≈98.10%"),
+        "A restricted ranged bonus must still use the selected target's level")
+    hidden, dual, targetLevel = false, true, 63
+    overlay.scripts.OnShow(overlay)
+    assert(fields[7]:GetText() == "副手命中" and fields[8]:GetText() == (flavor == "titan" and "73.00%" or "76.00%"))
+    dual, rangedSubclass, rangedSkill = false, 19, 228
+    for _, class in ipairs({"MAGE", "PRIEST", "WARLOCK"}) do
+        playerClass = class
+        overlay.scripts.OnShow(overlay)
+        assert(fields[5]:GetText() == "射击命中" and fields[6]:GetText() == (flavor == "titan" and "93.00%" or "94.50%")
+            and fields[7]:GetText() == "法术命中" and fields[8]:GetText() == "85.00%",
+            "Wand shots use the ranged weapon skill and keep the separate spell hit chance")
+    end
+    rangedSubclass = nil
+    overlay.scripts.OnShow(overlay)
+    assert(fields[6]:GetText() == "—" and fields[8]:GetText() == "85.00%", "No shot without a ranged weapon")
 
     -- Both public and restricted numbers use the native formatter with the same units.
     local function CheckNativeUnits(self, format, value)

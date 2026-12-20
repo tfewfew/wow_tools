@@ -108,7 +108,7 @@ local definitions = {
       description = "锨点固定为屏幕底部居中。X 控制左右偏移：正数向右，负数向左；Y 控制上下偏移：正数向上，负数向下。默认填入 X=0、Y=180。" },
     { key = "liveStats", label = "显示实时回蓝、移速和命中贴片",
       isEnabled = WoWTools.liveStats.IsEnabled, setEnabled = WoWTools.liveStats.SetEnabled,
-      description = "显示回蓝、移速和对当前目标的预计命中率。主手、副手按普通攻击计算，副手没有武器时显示法术命中。无目标按同级计算。≈ 表示用了上次可读的加成或估算的武器技能。左键拖动，位置按账号保存。" },
+      description = "显示回蓝、移速和预计命中率。法师、牧师、术士显示射击和法术命中。其他职业显示主副手命中，副手没有武器时猎人显示远程命中，其余显示法术命中。无目标按同级计算。≈ 表示沿用加成或估算武器技能。左键拖动，位置按账号保存。" },
     { key = "xpPercent", label = "显示百分比",
       isEnabled = experienceText.IsPercentEnabled, setEnabled = experienceText.SetPercentEnabled,
       description = "在经验条文字后显示本级经验百分比。" },
