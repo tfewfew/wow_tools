@@ -261,7 +261,7 @@ local function BagGroup(bagID)
     return family == 0 and 1 or 2
 end
 
-local function Layout()
+local function Layout(bankLayout)
     local frame = ContainerFrameCombinedBags
     -- Native bag reflows also run in combat, and their grouped geometry must follow.
     if not module.active or not frame:IsShown() then return end
@@ -288,19 +288,33 @@ local function Layout()
     local columns = frame.meihang or frame:GetColumns()
     if not Integer(columns) or columns < 1 or not template then return end
     local reagent = GetShownReagent()
-    if reagent or groupByBag[reagentBag] then HideInlineReagent() end
+    local hasReagentSlots = groupByBag[reagentBag] ~= nil
     if reagent then
         local buttonLevels = DockReagent(reagent)
         for _, button in reagent:EnumerateValidItems() do
-            if button:GetParent() ~= frame then
-                buttonLevels[button] = buttonLevels[button] or button:GetFrameLevel()
-                button:SetParent(frame)
+            if not bankLayout or button:IsShown() then
+                if button:GetParent() ~= frame then
+                    buttonLevels[button] = buttonLevels[button] or button:GetFrameLevel()
+                    button:SetParent(frame)
+                end
+                button:SetFrameLevel(frame:GetFrameLevel() + 1)
+                groups[2][#groups[2] + 1] = button
+                hasReagentSlots = true
             end
-            button:SetFrameLevel(frame:GetFrameLevel() + 1)
-            groups[2][#groups[2] + 1] = button
         end
     else
         RestoreReagentLayout()
+    end
+    if hasReagentSlots then
+        HideInlineReagent()
+    else
+        -- OpenAllBags can return early if another bag is already open. Only
+        -- fill the missing section after the bank has finished selecting its
+        -- tab. Never open a native bag or change bank state from this path.
+        if bankLayout and ContainerFrameMixin and not (inlineReagent and inlineReagent:IsShown()) then
+            local count = C_Container.GetContainerNumSlots(reagentBag)
+            if Integer(count) and count > 0 then ShowInlineReagent(frame) end
+        end
         if inlineReagent and inlineReagent:IsShown() then AppendInlineReagent(frame, groups[2]) end
     end
     local itemWidth, itemHeight = template.width, template.height
@@ -355,6 +369,10 @@ local function Layout()
     UpdateViews()
 end
 
+local function IsBankShown()
+    return BankFrame and BankFrame:IsShown()
+end
+
 ScheduleLayout = function()
     if not module.active or layoutTimer or not ContainerFrameCombinedBags:IsShown() then return end
     -- Run after native and !Pig layout hooks, including hooks installed later.
@@ -362,7 +380,7 @@ ScheduleLayout = function()
         layoutTimer = nil
         local restoreAnchor = opening == "bank" or opening == "reagent"
         opening = nil
-        Layout()
+        Layout(IsBankShown())
         if restoreAnchor and ContainerFrameCombinedBags:IsShown() then RestorePosition() end
     end)
 end
@@ -375,10 +393,6 @@ local function FinishOpeningLayout()
     end
     Layout()
     RestorePosition()
-end
-
-local function IsBankShown()
-    return BankFrame and BankFrame:IsShown()
 end
 
 -- BankFrame:OnShow calls OpenAllBags before selecting its tab. Generating another
@@ -412,8 +426,8 @@ local function InstallHooks()
     hooksecurefunc(frame, "UpdateItemLayout", ScheduleLayout)
     hooksecurefunc(frame, "UpdateFrameSize", ScheduleLayout)
     if ContainerFrame6 then
-        -- Both the backpack binding and equipped bags use this toggle. Bank
-        -- and Open All Bags go through OpenBackpack instead, with their own slots.
+        -- The backpack binding and equipped bags use this toggle. A bank
+        -- opening is handled separately by the deferred layout.
         if type(ToggleBackpack_Combined) == "function" and ContainerFrameMixin then
             hooksecurefunc("ToggleBackpack_Combined", function()
                 if not CanPositionBags() or not frame:IsShown() or GetShownReagent() then return end
@@ -426,8 +440,10 @@ local function InstallHooks()
         -- Native Open All Bags generates the reagent container after the backpack.
         -- Remember the combined anchor before the client's window placement pass.
         hooksecurefunc(ContainerFrame6, "UpdateItemSlots", function(container)
-            if container:GetBagID() == reagentBag then HideInlineReagent() end
-            if CanPositionBags() and frame:IsShown() and container:GetBagID() == reagentBag then
+            if container:GetBagID() ~= reagentBag then return end
+            if IsBankShown() then ScheduleLayout() return end
+            HideInlineReagent()
+            if CanPositionBags() and frame:IsShown() then
                 SavePosition(frame)
                 opening = "reagent"
             end
@@ -546,7 +562,7 @@ function module.BuildSettings(parent)
     local hint = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", 8, -48)
     hint:SetJustifyH("LEFT")
-    hint:SetText("开启原生合并背包后，单击行囊、普通背包或弹药袋即可同时显示材料袋。银行和“打开所有背包”沿用游戏自带的材料袋。")
+    hint:SetText("开启原生合并背包后，单击行囊、普通背包或弹药袋即可同时显示材料袋。打开银行时也会在整合背包内显示已装备的材料袋。")
     local compatibility = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     compatibility:SetPoint("TOPLEFT", 8, -110)
     compatibility:SetJustifyH("LEFT")
@@ -576,6 +592,8 @@ events:RegisterEvent("BANK_TABS_CHANGED")
 events:SetScript("OnEvent", function(_, event, name)
     if event == "BANKFRAME_OPENED" or event == "BANK_TABS_CHANGED" then
         HasCharacterBankTab()
+        -- A backpack that was already visible gets no new OnShow at the bank.
+        ScheduleLayout()
         return
     end
     if event == "BAG_UPDATE_DELAYED" then

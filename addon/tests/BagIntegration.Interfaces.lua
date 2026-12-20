@@ -268,6 +268,10 @@ reagent.scripts.OnHide = function(self)
     end
 end
 BankFrame = Region("Frame")
+local readOnlyBankState = {
+    __newindex = function(_, key) error("Bag layout wrote native bank or bag state: " .. tostring(key)) end,
+}
+BankFrame.BankPanel = setmetatable({}, readOnlyBankState)
 ContainerFrameMixin = {
     GetBagID = function(self) return self:GetID() end,
     IsCombinedBagContainer = function() return false end,
@@ -289,6 +293,7 @@ function ToggleBackpack_Combined()
 end
 local function NativeOpenReagent()
     hooks.reagentSlots(reagent)
+    reagentButton:Show()
     reagent:Show()
     reagent:UpdateItemLayout()
     UpdateContainerFrameAnchors()
@@ -301,10 +306,13 @@ function OpenBag() error("Unexpected addon-initiated bag open") end
 function CloseBag() error("Unexpected addon-initiated bag close") end
 function OpenBackpack() error("Unexpected addon-initiated backpack open") end
 function CloseBackpack() error("Unexpected addon-initiated backpack close") end
+function OpenAllBags() error("Bank owns OpenAllBags") end
+function CloseAllBags() error("Bank owns CloseAllBags") end
 ContainerFrameSettingsManager = {
     IsUsingCombinedBags = function(_, bagID) return (not bagID or bagID <= 4) and cvar == "1" end,
     OnCombinedBagSettingChanged = function() error("Only the native CVar event may call this handler") end,
 }
+setmetatable(ContainerFrameSettingsManager, readOnlyBankState)
 local nativeMatchesBagID = container.MatchesBagID
 local nativeIsBagOpen = container.IsBagOpen
 local nativeIsUsingCombinedBags = ContainerFrameSettingsManager.IsUsingCombinedBags
@@ -631,6 +639,17 @@ assert(container:IsShown() and reagentButton:GetParent() == reagent,
 assert(math.abs(container.left * ratio - expectedX) < 0.000001
     and math.abs(container.top * ratio - UIParent:GetTop() - expectedY) < 0.000001,
     "The native reagent close must preserve the combined position")
+-- OpenAllBags can leave the existing combined frame alone. No new OnShow
+-- or reagent frame is required for the bank event to supply the missing slots.
+assert(bagEvents.events.BANKFRAME_OPENED and not inlineView:IsShown())
+BankFrame:Show()
+bagEvents.scripts.OnEvent(bagEvents, "BANKFRAME_OPENED")
+assert(#pending == 1 and not inlineView:IsShown(), "Bank event must only queue layout")
+pending[1]()
+pending = {}
+assert(inlineView:IsShown() and inlineView:GetBagSize() == slots[5] and not reagent:IsShown(),
+    "The bank must display missing reagent slots without generating a native bag")
+BankFrame:Hide()
 container:Hide()
 closedPosition = positionConfig.position
 previousPoints, previousWindowPoints, previousReads = itemPointWrites, windowPointWrites, familyReads
@@ -639,10 +658,29 @@ BankFrame:Show()
 ContainerFrame_GenerateFrame(container, 0, 0)
 assert(itemPointWrites == previousPoints and windowPointWrites == previousWindowPoints and familyReads == previousReads,
     "Bank-driven combined bag generation must leave the native geometry alone until bank initialization returns")
+assert(#pending == 1 and not inlineView:IsShown())
+pending[1]()
+pending = {}
+assert(inlineView:IsShown() and inlineView.Items[1].anchor[2] == container and not reagent:IsShown(),
+    "Bank-driven combined-only generation must also supply bag 5")
+previousWindowPoints, previousReads = windowPointWrites, familyReads
 NativeOpenReagent()
 assert(#pending == 1 and windowPointWrites == previousWindowPoints and familyReads == previousReads
-    and reagentButton:GetParent() == reagent,
-    "The native bank open must keep item ownership and queue only one deferred layout")
+    and reagentButton:GetParent() == reagent and inlineView:IsShown(),
+    "Late reagent generation must defer slot replacement to the layout callback")
+pending[1]()
+pending = {}
+assert(not inlineView:IsShown(), "Native bank slots must replace the inline slots without duplication")
+BankFrame:Hide()
+container:Hide()
+reagent:Hide()
+pending = {}
+closedPosition = positionConfig.position
+BankFrame:Show()
+ContainerFrame_GenerateFrame(container, 0, 0)
+NativeOpenReagent()
+assert(#pending == 1 and not inlineView:IsShown() and reagentButton:GetParent() == reagent,
+    "Combined and reagent generation must share a single deferred bank layout")
 pending[1]()
 pending = {}
 ratio = container:GetEffectiveScale() / UIParent:GetEffectiveScale()
