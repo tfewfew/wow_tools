@@ -1,0 +1,462 @@
+diff --git a/DungeonsForeverExplore/Core/ExploreDarkmoon.lua b/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
+--- a/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
++++ b/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
+@@ -2010,7 +2010,7 @@
+         EG.dmCalWatch = w
+     end
+     if not EG.dmCalTicker then
+-        EG.dmCalTicker = C_Timer.NewTicker(60, function()
++        EG.dmCalTicker = C_Timer.NewTicker(120, function()
+             if EG.dmCalRefresh and EG.dmFrame and EG.dmFrame:IsShown() then
+                 local st = DmRangeStampOf()
+                 if st ~= DmRangeStamp then
+diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore/Core/ExploreMap.lua
+--- a/DungeonsForeverExplore/Core/ExploreMap.lua
++++ b/DungeonsForeverExplore/Core/ExploreMap.lua
+@@ -10,12 +10,10 @@
+ 
+ local SET_ORDER = { 1, 35, 45, 60 }
+ local CONTINENT_PENALTY = 20000
+-local UPDATE_TICK = 0.1
+-local MINI_MOVE_TICK = 0.2
++local UPDATE_TICK = 0.5
++local MAP_TICK = 1
+ local MINI_IDLE_TICK = 5
+ local MINI_MOVE_EPS = 0.0003
+-local MOVE_POLL = 0.25
+-local MAP_TICK = 0.2
+ local MINI_POOL_MAX = 12
+ local MINI_EDGE = 2.2
+ 
+@@ -209,7 +207,6 @@
+ end
+ 
+ local function bookGot(id)
+-    if EG._auto == nil and EG.ScanAuto then pcall(EG.ScanAuto) end
+     if EG.IsBookGot then return EG.IsBookGot(id) and true or false end
+     return EG.IsBookFound(id) and true or false
+ end
+@@ -780,42 +777,10 @@
+     [209846] = { 47.4, 33.6 },
+ }
+ 
+-local function refreshAuto()
+-    if not (EG and EG.ScanAuto) then return false end
+-    if EG._auto and EG.__scanDirty ~= true then return false end
+-    local ok = pcall(EG.ScanAuto)
+-    if ok and EG.PersistAutoFound then pcall(EG.PersistAutoFound) end
+-    return ok
+-end
+-
+-local autoQueued = false
+-
+-local function refreshAutoLater()
+-    if autoQueued then return end
+-    autoQueued = true
+-    if type(C_Timer) == "table" and type(C_Timer.After) == "function" then
+-        C_Timer.After(0.5, function()
+-            autoQueued = false
+-            if refreshAuto() then
+-                if WorldMapFrame and WorldMapFrame.IsShown and WorldMapFrame:IsShown() then
+-                    pcall(ns.ExploreMapRefresh)
+-                end
+-            end
+-        end)
+-    else
+-        autoQueued = false
+-        if refreshAuto() then
+-            if WorldMapFrame and WorldMapFrame.IsShown and WorldMapFrame:IsShown() then
+-                pcall(ns.ExploreMapRefresh)
+-            end
+-        end
+-    end
+-end
+-
+ local function miniSignature()
+     local c = cfg()
+     return table.concat({
+-        tostring(countDone()), tostring(c.showUnver == true),
++        tostring(countDone()), tostring(EG._autoRevision or 0), tostring(c.showUnver == true),
+         tostring(routeOn), tostring(c.showPins == true),
+         tostring(c.showMiniPins ~= false),
+     }, "|")
+@@ -878,14 +843,13 @@
+ end
+ 
+ local miniLastX, miniLastY
+-local miniAcc, miniTick = 0, MINI_MOVE_TICK
++local miniElapsed, miniTick = 0, MAP_TICK
+ local miniOn = false
+-local moveAcc = 0
++local miniRevision
+ local armExploreDrive
+ 
+ local function miniKick()
+-    miniAcc = 1e9
+-    miniTick = MINI_MOVE_TICK
++    miniElapsed = miniTick
+     if armExploreDrive then armExploreDrive() end
+ end
+ 
+@@ -907,9 +871,6 @@
+ end
+ 
+ local function miniRefresh()
+-    if refreshAuto() or not EG._auto then
+-        miniCache, miniLastSig = nil, nil
+-    end
+     local c = cfg()
+     miniOn = (c.showPins == true and c.showMiniPins ~= false)
+     if not miniOn then
+@@ -985,7 +946,7 @@
+         tostring(c.pinSize or 14),
+     }, "|")
+     if curSig == miniLastSig then
+-        return active and MINI_MOVE_TICK or MINI_IDLE_TICK
++        return active and MAP_TICK or MINI_IDLE_TICK
+     end
+     miniLastSig = curSig
+     local cosF, sinF = math.cos(facing), math.sin(facing)
+@@ -1040,11 +1001,10 @@
+         miniPins[i] = nil
+         miniPool[#miniPool + 1] = p
+     end
+-    return active and MINI_MOVE_TICK or MINI_IDLE_TICK
++    return active and MAP_TICK or MINI_IDLE_TICK
+ end
+ 
+ function ns.ExploreMapRefresh()
+-    refreshAuto()
+     if ns.MapWorldModule and ns.MapWorldModule.Active and ns.MapWorldModule.Active() then
+         releasePins()
+         releaseGraves()
+@@ -1076,7 +1036,6 @@
+     releaseGraves()
+     releaseAreas()
+     releaseLines()
+-    refreshAuto()
+     local okID, disp = pcall(WorldMapFrame.GetMapID, WorldMapFrame)
+     if not okID or not disp or not alive(disp) then return end
+     local okC, canvas = pcall(WorldMapFrame.GetCanvas, WorldMapFrame)
+@@ -1125,10 +1084,6 @@
+         and (c.showZonePins ~= false or not subMap)
+ 
+     if showHere then
+-        if not EG._auto or EG.__scanDirty == true then
+-            if EG.ScanAuto then pcall(EG.ScanAuto) end
+-            if EG.PersistAutoFound then pcall(EG.PersistAutoFound) end
+-        end
+         local shown = 0
+         for _, rec in ipairs(BOOKS or {}) do
+             local isUnver = UNVER[rec[1]] == true
+@@ -1994,12 +1949,8 @@
+     f:SetScript("OnLeave", scheduleHide)
+     hover:SetScript("OnLeave", scheduleHide)
+ 
+-    local elapsed = 0
+-    f:SetScript("OnUpdate", function(_, e)
+-        elapsed = elapsed + e
+-        if elapsed < UPDATE_TICK then return end
+-        elapsed = 0
+-        updateTracker()
++    C_Timer.NewTicker(UPDATE_TICK, function()
++        if f:IsShown() then updateTracker() end
+     end)
+     relayoutTracker(f)
+     return f
+@@ -2095,76 +2046,30 @@
+ 
+ local function Init()
+     ns.EvtPool = ns.EvtPool or {}
+-    if not ns.EvtPool.exploreAutoBoot then
+-        local bootEv = CreateFrame("Frame")
+-        ns.EvtPool.exploreAutoBoot = bootEv
+-        if bootEv.RegisterEvent then
+-            pcall(bootEv.RegisterEvent, bootEv, "BAG_UPDATE_DELAYED")
+-            pcall(bootEv.RegisterEvent, bootEv, "QUEST_LOG_UPDATE")
+-            pcall(bootEv.RegisterEvent, bootEv, "QUEST_TURNED_IN")
+-            pcall(bootEv.RegisterEvent, bootEv, "PLAYER_ENTERING_WORLD")
+-            bootEv:SetScript("OnEvent", function()
+-                if EG then EG.__scanDirty = true end
+-                refreshAutoLater()
+-            end)
+-        end
+-    end
+     if not WorldMapFrame then return end
+     local autoEv = ns.EvtPool.exploreAuto
+     if not autoEv then
+         autoEv = CreateFrame("Frame")
+         ns.EvtPool.exploreAuto = autoEv
+     end
+-    local tickAcc = 0
+-    local gateAcc = 0
+-    local ticker = CreateFrame("Frame")
+-    local tickerArmed = false
+-    local tick
++    local drive
+     local function mapShown()
+-        return WorldMapFrame.IsShown and WorldMapFrame:IsShown() and true or false
+-    end
+-    local function park()
+-        if tickerArmed then
+-            tickerArmed = false
+-            ticker:SetScript("OnUpdate", nil)
+-        end
+-    end
+-    local function arm()
+-        if not tickerArmed then
+-            tickerArmed = true
+-            gateAcc, tickAcc, moveAcc = 0, 0, 0
+-            ticker:SetScript("OnUpdate", tick)
+-        end
+-    end
+-    armExploreDrive = function()
+-        local c = cfg()
+-        if miniOn or (c.showPins == true and c.showMiniPins ~= false) or mapShown() then arm() end
+-    end
+-    tick = function(_, e)
+-        gateAcc = gateAcc + e
+-        if gateAcc < 0.05 then return end
+-        local dt = gateAcc
+-        gateAcc = 0
+-        if miniOn and miniTick > 0.5 then
+-            moveAcc = moveAcc + dt
+-            if moveAcc >= MOVE_POLL then
+-                moveAcc = 0
+-                if playerMoved() then miniKick() end
+-            end
+-        end
+-        miniAcc = miniAcc + dt
+-        if miniAcc >= miniTick then
+-            miniAcc = 0
+-            miniTick = miniRefresh() or MINI_IDLE_TICK
++        return WorldMapFrame.IsShown and WorldMapFrame:IsShown()
++    end
++    local function tick()
++        miniElapsed = miniElapsed + MAP_TICK
++        if miniElapsed >= miniTick or (miniOn and (miniRevision ~= EG._autoRevision or playerMoved())) then
++            miniElapsed = 0
++            miniRevision = EG._autoRevision
++            miniTick = miniRefresh()
+         end
+         if not mapShown() then
+-            tickAcc = 0
+-            if not miniOn then park() end
++            if not miniOn then
++                drive:Cancel()
++                drive = nil
++            end
+             return
+         end
+-        tickAcc = tickAcc + dt
+-        if tickAcc < MAP_TICK then return end
+-        tickAcc = 0
+         meLineMove()
+         local sig = mapSignature()
+         if sig ~= mapSig then
+@@ -2172,29 +2077,22 @@
+             ns.ExploreMapRefresh()
+         end
+     end
++    armExploreDrive = function()
++        if drive then return end
++        local c = cfg()
++        if miniOn or (c.showPins == true and c.showMiniPins ~= false) or mapShown() then
++            drive = C_Timer.NewTicker(MAP_TICK, tick)
++        end
++    end
+     armExploreDrive()
+     if autoEv.RegisterEvent then
+-        pcall(autoEv.RegisterEvent, autoEv, "BAG_UPDATE_DELAYED")
+-        pcall(autoEv.RegisterEvent, autoEv, "QUEST_LOG_UPDATE")
+         pcall(autoEv.RegisterEvent, autoEv, "PLAYER_ENTERING_WORLD")
+         pcall(autoEv.RegisterEvent, autoEv, "ZONE_CHANGED_NEW_AREA")
+-        pcall(autoEv.RegisterEvent, autoEv, "QUEST_TURNED_IN")
+-        autoEv:SetScript("OnEvent", function(_, event)
+-            if EG and (event == "BAG_UPDATE_DELAYED" or event == "QUEST_TURNED_IN"
+-                    or event == "QUEST_LOG_UPDATE" or event == "PLAYER_ENTERING_WORLD") then
+-                EG.__scanDirty = true
+-            end
+-            if event == "PLAYER_ENTERING_WORLD" or event == "ZONE_CHANGED_NEW_AREA" then
+-                miniCache, miniLastSig = nil, nil
+-                miniLastX, miniLastY = nil, nil
+-            end
++        autoEv:SetScript("OnEvent", function()
++            miniCache, miniLastSig = nil, nil
++            miniLastX, miniLastY = nil, nil
+             miniKick()
+-            if WorldMapFrame.IsShown and WorldMapFrame:IsShown() then
+-                if event == "BAG_UPDATE_DELAYED" then refreshAuto() end
+-                ns.ExploreMapRefresh()
+-                return
+-            end
+-            refreshAutoLater()
++            if mapShown() then ns.ExploreMapRefresh() end
+         end)
+     end
+     if hooksecurefunc then
+@@ -2231,13 +2129,6 @@
+     end
+     if WorldMapFrame.HookScript then
+         pcall(WorldMapFrame.HookScript, WorldMapFrame, "OnShow", function()
+-            if EG and EG.__scanDirty == true and EG.ScanAuto then
+-                pcall(EG.ScanAuto)
+-                if EG.PersistAutoFound then pcall(EG.PersistAutoFound) end
+-            elseif not EG._auto and EG.ScanAuto then
+-                pcall(EG.ScanAuto)
+-            end
+-            refreshAuto()
+             ns.ExploreMapRefresh()
+             if armExploreDrive then armExploreDrive() end
+             if cfg().autoRoute and not routeOn and not manualOff then
+diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/Core/ExploreUI.lua
+--- a/DungeonsForeverExplore/Core/ExploreUI.lua
++++ b/DungeonsForeverExplore/Core/ExploreUI.lua
+@@ -551,7 +551,8 @@
+     itemLink = itemLink or GetContainerItemLink
+     if type(numSlots) ~= "function" or type(itemLink) ~= "function" then return 0 end
+     local last = (type(NUM_BAG_SLOTS) == "number" and NUM_BAG_SLOTS) or 4
+-    local bags = { 0, last, -1 }
++    local bags = { -1 }
++    for b = 0, last do bags[#bags + 1] = b end
+     for b = last + 1, last + 7 do bags[#bags + 1] = b end
+     local n = 0
+     for i = 1, #bags do
+@@ -577,22 +578,22 @@
+     return nil
+ end
+ 
+-function EG.ScanAuto(force)
+-    local now = GetTime and GetTime() or 0
+-    if force then
+-        EG.__scanAt = nil
+-        EG.__scanCache = false
+-    else
+-        if (EG.__scanCache and EG.__scanDirty ~= true) or (EG.__scanAt and (now - EG.__scanAt) < 1.0) then return end
+-    end
+-    EG.__scanDirty = false
+-    EG.__scanAt = now
++-- Map, zone hints and rendering all read this snapshot.
++EG._auto = EG._auto or {}
++local autoReady = false
++
++function EG.ScanAuto()
++    return EG._auto
++end
++
++local function ScanBooks()
+     local t = {}
+     local prev = EG._auto
+-    if type(prev) ~= "table" then prev = EG.__scanSeen end
+     local f = FoundSafe()
+     local seed = ScanSeed()
+     local function Keep(id)
++        -- A bag item can be turned in or removed. Only quest completion is permanent.
++        if prev[id] == "quest" then return true end
+         if f[id] ~= nil then return f[id] and true or false end
+         return (seed and seed[id]) and true or false
+     end
+@@ -613,22 +614,25 @@
+             end
+         end
+     end
+-    if prev then
+-        for id, st in pairs(prev) do
+-            if t[id] == nil and st == "quest" then t[id] = st end
+-        end
++    local changed = not autoReady
++    for _, rec in ipairs(B) do
++        local id = rec[1]
++        if prev[id] == "quest" then t[id] = "quest" end
++        if prev[id] ~= t[id] then changed = true end
+     end
+     EG._auto = t
+     EG.__scanSeen = t
+-    EG.__scanCache = true
+-end
+-
+-function EG.PersistAutoFound()
++    autoReady = true
++    if changed then EG._autoRevision = (EG._autoRevision or 0) + 1 end
++    return changed
++end
++
++function EG.PersistAutoFound(deferRender)
+     local auto = EG._auto
+     if type(auto) ~= "table" then auto = EG.__scanSeen end
+     if type(auto) ~= "table" then return false end
+     local f = FoundSafe()
+-    local seed = EG.seed
++    local seed = ScanSeed()
+     local changed = false
+     for id, st in pairs(auto) do
+         if st == "quest" and f[id] == nil and not (type(seed) == "table" and seed[id] ~= nil) then
+@@ -636,9 +640,24 @@
+             changed = true
+         end
+     end
+-    if changed and EG.RequestRender then EG.RequestRender() end
++    if changed and not deferRender and EG.RequestRender then EG.RequestRender() end
+     return changed
+ end
++
++local function RefreshBooks()
++    local changed = ScanBooks()
++    local render = changed or EG._inventoryDirty
++    EG._inventoryDirty = nil
++    if changed then
++        EG.PersistAutoFound(true)
++        if ns.ExploreMapRefresh then ns.ExploreMapRefresh() end
++        if ns.ZoneHint and ns.ZoneHint.ScheduleSoft then ns.ZoneHint.ScheduleSoft(2) end
++    end
++    if render and EG.built and ns.PageVisible(EG.page) then EG.RequestRender() end
++end
++
++C_Timer.After(0, RefreshBooks)
++EG._autoTicker = C_Timer.NewTicker(5, RefreshBooks)
+ 
+ local function IsFound(id)
+     local m = FoundOf(id)
+@@ -3771,7 +3790,6 @@
+     EG.found = Found()
+     EG.seed = EG.LegacyFound()
+     EG.view = View()
+-    EG.ScanAuto()
+     EG.PersistAutoFound()
+     EG.PickFilter()
+ 
+@@ -4452,7 +4470,7 @@
+     local hlAcc = 0
+     child:SetScript("OnUpdate", function(_, el)
+         hlAcc = hlAcc + el
+-        if hlAcc < 0.1 then return end
++        if hlAcc < 0.25 then return end
+         hlAcc = 0
+         EG.SyncHover()
+     end)
+@@ -5946,7 +5964,7 @@
+             bt.__lastOn = ns.ExploreAreaOn and ns.ExploreAreaOn() or false
+             bt:SetScript("OnUpdate", function(self, dt)
+                 self.__t = (self.__t or 0) + dt
+-                if self.__t < 0.25 then return end
++                if self.__t < 1 then return end
+                 self.__t = 0
+                 local on = ns.ExploreAreaOn and ns.ExploreAreaOn() or false
+                 if on ~= self.__lastOn then
+@@ -6344,13 +6362,9 @@
+         if ev.RegisterEvent then
+             pcall(ev.RegisterEvent, ev, "BAG_UPDATE_DELAYED")
+             pcall(ev.RegisterEvent, ev, "QUEST_LOG_UPDATE")
+-            ev:SetScript("OnEvent", function(_, event)
+-                if event == "BAG_UPDATE_DELAYED" then EG.__scanDirty = true end
+-                C_Timer.After(0, function()
+-                    if not EG.built or not ns.PageVisible(EG.page) then return end
+-                    EG.ScanAuto()
+-                    EG.RequestRender()
+-                end)
++            pcall(ev.RegisterEvent, ev, "QUEST_TURNED_IN")
++            ev:SetScript("OnEvent", function()
++                EG._inventoryDirty = true
+             end)
+         end
+     end

@@ -1,7 +1,7 @@
 diff --git a/JTCM/CombatMonitor/PlayerResource.lua b/JTCM/CombatMonitor/PlayerResource.lua
 --- a/JTCM/CombatMonitor/PlayerResource.lua
 +++ b/JTCM/CombatMonitor/PlayerResource.lua
-@@ -365,7 +365,8 @@
+@@ -367,7 +367,8 @@
  
  local function CreateFrameOnce()
      if frame then return end
@@ -14,7 +14,7 @@ diff --git a/JTCM/CombatMonitor/PlayerResource.lua b/JTCM/CombatMonitor/PlayerRe
 diff --git a/JTCM/CombatMonitor/Runtime.lua b/JTCM/CombatMonitor/Runtime.lua
 --- a/JTCM/CombatMonitor/Runtime.lua
 +++ b/JTCM/CombatMonitor/Runtime.lua
-@@ -51,6 +51,7 @@
+@@ -60,6 +60,7 @@
  function Monitor:Initialize()
      if not Runtime.SUPPORTED or self.initialized then return end
      self.initialized = true
@@ -22,7 +22,7 @@ diff --git a/JTCM/CombatMonitor/Runtime.lua b/JTCM/CombatMonitor/Runtime.lua
      if ns.PlayerResourceMonitor and ns.PlayerResourceMonitor.Initialize then
          ns.PlayerResourceMonitor:Initialize()
      end
-@@ -102,6 +103,13 @@
+@@ -112,6 +113,13 @@
      Runtime.EventState.frame:RegisterUnitEvent("UNIT_DISPLAYPOWER", "player")
      Runtime.EventState.frame:SetScript("OnEvent", function(_, event, ...)
          local argument, value, checks = ...
@@ -73,11 +73,11 @@ diff --git a/JTCM/CombatMonitor/RuntimeCore.lua b/JTCM/CombatMonitor/RuntimeCore
 +end
  
  Runtime.SUPPORTED = ns.isCamelot or ns.isMainline
- Runtime.ZONES = { "core", "secondary", "left", "right", "free" }
+ Runtime.ZONES = { "core", "secondary", "left", "right", "free", "focus", "dynBuff", "dynDebuff" }
 diff --git a/JTCM/CombatMonitor/RuntimeLayout.lua b/JTCM/CombatMonitor/RuntimeLayout.lua
 --- a/JTCM/CombatMonitor/RuntimeLayout.lua
 +++ b/JTCM/CombatMonitor/RuntimeLayout.lua
-@@ -131,6 +131,7 @@
+@@ -306,6 +306,7 @@
  
  function Runtime.SetLayoutMode(enabled)
      Runtime.layoutMode = enabled == true
@@ -85,7 +85,7 @@ diff --git a/JTCM/CombatMonitor/RuntimeLayout.lua b/JTCM/CombatMonitor/RuntimeLa
      if not Monitor.regionMovers then return end
      for _, mover in pairs(Monitor.regionMovers) do
          mover:SetMovable(Runtime.layoutMode)
-@@ -521,6 +522,7 @@
+@@ -772,6 +773,7 @@
      if Runtime.FrameState.comboRow then return end
      local count = math.max(1, tonumber(ns.Defaults and ns.Defaults.MaxComboPoints) or 5)
      Runtime.FrameState.comboRow = CreateFrame("Frame", nil, frame)
@@ -93,7 +93,7 @@ diff --git a/JTCM/CombatMonitor/RuntimeLayout.lua b/JTCM/CombatMonitor/RuntimeLa
      Runtime.FrameState.comboRow.count = count
      Runtime.FrameState.comboRow.segments = {}
      for index = 1, count do
-@@ -1191,12 +1193,16 @@
+@@ -1824,16 +1826,17 @@
          return false
      end
      if not Monitor.coreRow then
@@ -102,36 +102,50 @@ diff --git a/JTCM/CombatMonitor/RuntimeLayout.lua b/JTCM/CombatMonitor/RuntimeLa
 -        Monitor.freeRow = CreateFrame("Frame", nil, UIParent)
 -        Monitor.progressAnchor = CreateFrame("Frame", nil, UIParent)
 -        Monitor.freeProgressAnchor = CreateFrame("Frame", nil, UIParent)
--        Monitor.sideRows = { left = CreateFrame("Frame", nil, UIParent), right = CreateFrame("Frame", nil, UIParent) }
+-        Monitor.focusRow = CreateFrame("Frame", nil, UIParent)
+-        Monitor.focusBarAnchor = CreateFrame("Frame", nil, UIParent)
+-        Monitor.dynBuffHost = CreateFrame("Frame", nil, UIParent)
+-        Monitor.dynDebuffHost = CreateFrame("Frame", nil, UIParent)
+-        Monitor.dynBarHost = CreateFrame("Frame", nil, UIParent)
 +        local displayParent = Runtime.GetDisplayParent()
 +        Monitor.coreRow = CreateFrame("Frame", nil, displayParent)
 +        Monitor.secondaryRow = CreateFrame("Frame", nil, displayParent)
 +        Monitor.freeRow = CreateFrame("Frame", nil, displayParent)
 +        Monitor.progressAnchor = CreateFrame("Frame", nil, displayParent)
 +        Monitor.freeProgressAnchor = CreateFrame("Frame", nil, displayParent)
-+        Monitor.sideRows = {
-+            left = CreateFrame("Frame", nil, displayParent),
-+            right = CreateFrame("Frame", nil, displayParent),
-+        }
++        Monitor.focusRow = CreateFrame("Frame", nil, displayParent)
++        Monitor.focusBarAnchor = CreateFrame("Frame", nil, displayParent)
++        Monitor.dynBuffHost = CreateFrame("Frame", nil, displayParent)
++        Monitor.dynDebuffHost = CreateFrame("Frame", nil, displayParent)
++        Monitor.dynBarHost = CreateFrame("Frame", nil, displayParent)
+         Monitor.dynBarBuffLane = CreateFrame("Frame", nil, Monitor.dynBarHost)
+         Monitor.dynBarDebuffLane = CreateFrame("Frame", nil, Monitor.dynBarHost)
+         Monitor.focusRow._jtuiFocusAnchorElapsed = 0
+@@ -1844,7 +1847,7 @@
+             local current = Runtime.FormState.GetRuntimeConfig()
+             if current and current.enabled ~= false then Runtime.UpdateFocusZoneAnchors(current) end
+         end)
+-        Monitor.sideRows = { left = CreateFrame("Frame", nil, UIParent), right = CreateFrame("Frame", nil, UIParent) }
++        Monitor.sideRows = { left = CreateFrame("Frame", nil, displayParent), right = CreateFrame("Frame", nil, displayParent) }
          Runtime.CreateRegionMovers()
      end
      if not customResource then
 diff --git a/JTCM/CombatMonitor/RuntimeNative.lua b/JTCM/CombatMonitor/RuntimeNative.lua
 --- a/JTCM/CombatMonitor/RuntimeNative.lua
 +++ b/JTCM/CombatMonitor/RuntimeNative.lua
-@@ -2585,7 +2585,7 @@
+@@ -3452,7 +3452,7 @@
  
  local function EnsureNativeProgressAuraHost(bar, progress)
      if not bar.nativeAuraHost then
 -        bar.nativeAuraHost = CreateFrame("Frame", nil, UIParent)
 +        bar.nativeAuraHost = CreateFrame("Frame", nil, Runtime.GetDisplayParent())
          bar.nativeAuraHost:EnableMouse(false)
+         bar.nativeAuraHost:Hide()
      end
-     bar.nativeAuraHost:ClearAllPoints()
 diff --git a/JTCM/CombatMonitor/RuntimeWidgets.lua b/JTCM/CombatMonitor/RuntimeWidgets.lua
 --- a/JTCM/CombatMonitor/RuntimeWidgets.lua
 +++ b/JTCM/CombatMonitor/RuntimeWidgets.lua
-@@ -986,7 +986,7 @@
+@@ -995,7 +995,7 @@
  
  
  function Runtime.CreateIcon(zoneID)
@@ -140,7 +154,7 @@ diff --git a/JTCM/CombatMonitor/RuntimeWidgets.lua b/JTCM/CombatMonitor/RuntimeW
      local anchorFrame = Runtime.GetCombatMonitorAnchorFrame()
      if anchorFrame then
          icon:SetFrameStrata(anchorFrame:GetFrameStrata())
-@@ -1317,7 +1317,7 @@
+@@ -1360,7 +1360,7 @@
      local bars = Runtime.FrameState[destination]
      Runtime.RefreshState.GetProgressDurationFormatter()
      for index = #bars + 1, count do
@@ -149,7 +163,7 @@ diff --git a/JTCM/CombatMonitor/RuntimeWidgets.lua b/JTCM/CombatMonitor/RuntimeW
          local anchorFrame = Runtime.GetCombatMonitorAnchorFrame()
          if anchorFrame then
              bar:SetFrameStrata(anchorFrame:GetFrameStrata())
-@@ -1329,7 +1329,7 @@
+@@ -1372,7 +1372,7 @@
          bar.bg = bar:CreateTexture(nil, "BACKGROUND")
          bar.bg:SetAllPoints()
          bar.bg:SetColorTexture(0.03, 0.03, 0.04, 1)
@@ -158,7 +172,7 @@ diff --git a/JTCM/CombatMonitor/RuntimeWidgets.lua b/JTCM/CombatMonitor/RuntimeW
          bar.dualAuraMiniBar:SetFrameStrata(bar:GetFrameStrata())
          bar.dualAuraMiniBar:SetFrameLevel(bar:GetFrameLevel() + 40)
          bar.dualAuraMiniBar:SetStatusBarTexture(Runtime.DEFAULT_PROGRESS_TEXTURE)
-@@ -1350,7 +1350,7 @@
+@@ -1393,7 +1393,7 @@
              end
          end)
          bar.dualAuraMiniBar:Hide()
@@ -181,7 +195,7 @@ diff --git a/JTCM/Locale/enUS.lua b/JTCM/Locale/enUS.lua
 diff --git a/JTCM/UI/Settings/CombatMonitor.lua b/JTCM/UI/Settings/CombatMonitor.lua
 --- a/JTCM/UI/Settings/CombatMonitor.lua
 +++ b/JTCM/UI/Settings/CombatMonitor.lua
-@@ -1743,6 +1743,14 @@
+@@ -2007,6 +2007,14 @@
      useNativeTrinketSlots:SetPoint("TOPLEFT", layout, "TOPLEFT", 20, -78)
      profileUI.enable_useNativeTrinketSlots = useNativeTrinketSlots
      profileUI.enableChecks.useNativeTrinketSlots = useNativeTrinketSlots
@@ -196,7 +210,7 @@ diff --git a/JTCM/UI/Settings/CombatMonitor.lua b/JTCM/UI/Settings/CombatMonitor
  
      local preview = CreateFrame("Frame", nil, layout, BackdropTemplateMixin and "BackdropTemplate" or nil)
      preview:SetPoint("TOPLEFT", layout, "TOPLEFT", 18, -96)
-@@ -3196,6 +3204,9 @@
+@@ -3651,6 +3659,9 @@
      profileUI.enable_progress:SetChecked(config.progress.enabled == true)
      profileUI.enable_hideBlizzardCDM:SetChecked(config.hideBlizzardCDM == true)
      profileUI.enable_useNativeTrinketSlots:SetChecked(config.useNativeTrinketSlots == true)

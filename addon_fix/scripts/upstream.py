@@ -50,13 +50,13 @@ FAMILIES = {
 }
 
 
-def request(url, *, redirect=False):
+def request(url, *, redirect=False, timeout=12, connect_timeout=4):
     # Use the public release redirect even when anonymous GitHub API quota is exhausted.
     args = ['curl.exe', '-q', '-fsSL', '--proto', '=https', '--proto-redir', '=https',
-            '--connect-timeout', '4', '--max-time', '12', '--max-filesize', '16777216']
+            '--connect-timeout', str(connect_timeout), '--max-time', str(timeout), '--max-filesize', '16777216']
     if redirect:
         args += ['--head', '--output', 'NUL', '--write-out', '%{url_effective}']
-    return subprocess.check_output(args + [url], stderr=subprocess.PIPE, timeout=15)
+    return subprocess.check_output(args + [url], stderr=subprocess.PIPE, timeout=timeout + 3)
 
 
 def github(project):
@@ -123,7 +123,8 @@ def bigfoot(branch):
 
 def curse(project):
     path = project if project.isdigit() else 'wow/addons/' + project
-    data = json.loads(request('https://api.cfwidget.com/' + path))
+    # CFWidget returns the full file history. Allow slow responses to finish in the shared batch.
+    data = json.loads(request('https://api.cfwidget.com/' + path, timeout=55, connect_timeout=10))
     releases = [f for f in data['files'] if f['type'] == 'release']
     return sorted(releases, key=lambda f: f['uploaded_at'], reverse=True)
 
