@@ -7,13 +7,13 @@ local channels = {
     { label = "对话", volume = "Sound_DialogVolume", enabled = "Sound_EnableDialog" },
 }
 local backgroundSound = "Sound_EnableSoundWhenGameIsInBG"
-local outputDevice = "Sound_OutputDriverIndex"
+local outputDevice, outputName = "Sound_OutputDriverIndex", "Sound_OutputDriverName"
 local displayMode, displayMonitor = "gxMaximize", "gxMonitor"
 local optionButtonHeight, optionRowStep, maxVisibleOptionRows, optionInset = 24, 28, 3, 4
 local controlHeight, popupBaseHeight = 25, 304
 local panel, embeddedPanel, minimapAnchor, refreshing, changingDevice, changingWindow
 local views = {}
-local Refresh, RefreshDevices, RefreshVideo
+local Refresh, RefreshVideo
 
 local function Readable(value)
     return not (issecretvalue and issecretvalue(value))
@@ -26,18 +26,26 @@ local function Number(value)
     if number and number == number and number ~= math.huge and number ~= -math.huge then return number end
 end
 
-local function Read(key)
+local function ReadCVar(key)
     local getter = C_CVar and C_CVar.GetCVar or GetCVar
     if not getter then return nil end
     local ok, value = pcall(getter, key)
-    if ok then return Number(value) end
+    if ok and Readable(value) then return value end
 end
 
-local function Write(key, value)
+local function Read(key)
+    return Number(ReadCVar(key))
+end
+
+local function Set(key, value)
     local setter = C_CVar and C_CVar.SetCVar or SetCVar
     if not setter then return false end
     local ok, result = pcall(setter, key, tostring(value))
-    if not ok or not Readable(result) or result == false then return false end
+    return ok and Readable(result) and result ~= false
+end
+
+local function Write(key, value)
+    if not Set(key, value) then return false end
     local actual = Read(key)
     return actual ~= nil and math.abs(actual - value) < 0.000001
 end
@@ -64,7 +72,10 @@ local function RefreshToggle(toggle, enabled)
     toggle:SetChecked(enabled == 1)
 end
 
-local function OutputDevices()
+-- Driver zero follows Windows even when the client localizes its display label.
+local defaultDriver = "System Default"
+
+local function ReadOutput()
     if type(Sound_GameSystem_GetNumOutputDrivers) ~= "function"
         or type(Sound_GameSystem_GetOutputDriverNameByIndex) ~= "function" then return nil end
     local ok, count = pcall(Sound_GameSystem_GetNumOutputDrivers)
@@ -73,50 +84,129 @@ local function OutputDevices()
     local devices = {}
     for index = 0, count - 1 do
         local read, name = pcall(Sound_GameSystem_GetOutputDriverNameByIndex, index)
-        if read and Readable(name) and type(name) == "string" and name ~= "" then
-            devices[#devices + 1] = { value = index, label = name }
-        end
+        if not read or not Readable(name) or type(name) ~= "string" or name == "" then return nil end
+        devices[index + 1] = { value = index, label = name, driver = index == 0 and defaultDriver or name }
     end
-    return devices
+    local index, name = Read(outputDevice), ReadCVar(outputName)
+    if not index or index < 0 or index ~= math.floor(index) or type(name) ~= "string" or name == "" then return nil end
+    if devices[1] and (name == devices[1].label or name == "Primary Sound Driver") then name = defaultDriver end
+    return { devices = devices, index = index, name = name }
 end
 
-local function RestartSound()
-    if type(Sound_GameSystem_RestartSoundSystem) ~= "function" then return false end
+local function FindDriver(state, name)
+    if not state then return nil end
+    local match
+    for _, device in ipairs(state.devices) do
+        if device.driver == name then
+            if match then return nil end -- Identical names cannot identify a physical device.
+            match = device
+        end
+    end
+    return match
+end
+
+local function OutputState()
+    -- The client exposes separate getters. Reject a partial or changing enumeration.
+    local first, state = ReadOutput(), ReadOutput()
+    if not first or not state or first.index ~= state.index or first.name ~= state.name
+        or #first.devices ~= #state.devices then return nil end
+    for i, device in ipairs(state.devices) do
+        if device.label ~= first.devices[i].label then return nil end
+    end
+    local current = FindDriver(state, state.name)
+    if current and current.value == state.index then state.current = current end
+    -- Keep button positions stable when Windows swaps two driver indices.
+    table.sort(state.devices, function(a, b)
+        if a.value == 0 or b.value == 0 then return b.value ~= 0 end
+        return a.label < b.label
+    end)
+    return state
+end
+
+local function ApplyDriver(state, name)
+    local target = FindDriver(state, name)
+    if not target then return false end
+    -- Re-resolve on every attempt, including rollback. Never replay a saved index.
+    if not Set(outputDevice, target.value) then return false end
+    local pending = OutputState()
+    local mapped = FindDriver(pending, name)
+    if not mapped or mapped.value ~= pending.index then return false end
+    if pending.name ~= name then
+        if not Set(outputName, name) then return false end
+        pending = OutputState()
+    end
+    if not pending or not pending.current or pending.current.driver ~= name then return false end
     local ok, result = pcall(Sound_GameSystem_RestartSoundSystem)
     return ok and Readable(result) and result ~= false
 end
 
+local pendingSelection
+
 local function SelectDevice(option)
     if changingDevice then return end
-    local index = option.value
-    -- Re-enumerate before writing because hotplug can reuse a driver's index.
-    local found = false
-    for _, device in ipairs(OutputDevices() or {}) do
-        if device.value == index and device.label == option.label then found = true; break end
-    end
-    local previous = Read(outputDevice)
-    if not found or previous == nil then
-        Status("设备列表已变化，请重新选择。")
-        RefreshDevices()
+    pendingSelection = nil
+    local name = option.driver
+    local before = OutputState()
+    local target = FindDriver(before, name)
+    if not target then
+        Refresh()
+        Status("输出设备已变化或名称重复，请重新选择。")
         return
     end
-    if previous == index then Status(); return end
     if type(Sound_GameSystem_RestartSoundSystem) ~= "function" then
+        Refresh()
         Status("客户端的声音设备切换接口不可用。")
         return
     end
-    changingDevice = true
-    local switched = Write(outputDevice, index) and RestartSound() and Read(outputDevice) == index
-    local restored = true
-    if not switched then
-        restored = Write(outputDevice, previous) and RestartSound() and Read(outputDevice) == previous
+
+    local function Apply(state, driver)
+        changingDevice = true
+        local applied = ApplyDriver(state, driver)
+        changingDevice = false
+        return applied, Refresh()
     end
-    changingDevice = false
-    Refresh()
-    RefreshDevices()
-    if switched then Status("声音输出设备已切换。")
-    elseif restored then Status("切换失败，已恢复原输出设备。")
-    else Status("切换失败，请检查游戏声音设置中的输出设备。") end
+
+    local function Failed(state)
+        local previous = before.current
+        if previous and previous.driver ~= name and FindDriver(state, previous.driver) then
+            local restored, final = Apply(state, previous.driver)
+            if restored and final and final.current and final.current.driver == previous.driver then
+                Status("切换失败，已恢复原输出设备。")
+                return
+            end
+        end
+        Status("无法确认输出设备，请检查游戏声音设置。")
+    end
+
+    local function NeedsRemap(state)
+        local mapped = FindDriver(state, name)
+        return mapped and mapped.value ~= target.value and state.index == target.value
+    end
+
+    local applied, after = Apply(before, name)
+    local remap = NeedsRemap(after)
+    if remap then applied, after = Apply(after, name) end
+    if not applied then Failed(after); return end
+
+    -- A restart may rebuild the driver table after returning. A newer click or
+    -- closing both views cancels this check. Never overwrite a new selection.
+    pendingSelection = target
+    Status("正在确认输出设备…")
+    C_Timer.After(0.5, function()
+        if pendingSelection ~= target then return end
+        pendingSelection = nil
+        local state = Refresh()
+        if not remap and NeedsRemap(state) then
+            local corrected, final = Apply(state, name)
+            if not corrected then Failed(final); return end
+            state = final
+        end
+        if state and state.current and state.current.driver == name then
+            Status("声音输出设备已切换。")
+        else
+            Status("无法确认输出设备，请检查游戏声音设置。")
+        end
+    end)
 end
 
 local function MonitorOptions()
@@ -233,7 +323,17 @@ local function CreateOptionButton(group, index)
     button:SetPoint("TOPLEFT", content, "TOPLEFT", 0, y)
     button:SetPoint("TOPRIGHT", content, "TOPRIGHT", 0, y)
     button:SetHeight(optionButtonHeight)
-    button:SetScript("OnClick", function(self) group.selectOption(self.option) end)
+    -- A refresh can rebind this button between mouse down and mouse up.
+    if group.selectOption == SelectDevice then
+        button:HookScript("OnMouseDown", function(self, mouseButton)
+            if mouseButton == "LeftButton" then self.pressedOption = self.option end
+        end)
+    end
+    button:SetScript("OnClick", function(self)
+        local option = self.pressedOption or self.option
+        self.pressedOption = nil
+        group.selectOption(option)
+    end)
     local label = button:GetFontString()
     label:ClearAllPoints()
     label:SetPoint("LEFT", button, "LEFT", 8, 0)
@@ -322,36 +422,52 @@ local function OpenGameSettings(category)
 end
 
 Refresh = function()
+    if refreshing or changingDevice then return end
     refreshing = true
-    local masterEnabled = Read("Sound_EnableAllSound")
-    for _, view in ipairs(views) do
-        for index, channel in ipairs(channels) do
-            local row = view.rows[index]
-            local volume, enabled = Read(channel.volume), Read(channel.enabled)
-            local available = volume ~= nil and volume >= 0 and volume <= 1
-            row.slider:SetEnabled(available)
-            row.slider:SetValue(available and math.floor(volume * 100 + 0.5) or 0)
-            row.value:SetText(available and (math.floor(volume * 100 + 0.5) .. "%") or "—")
-            RefreshToggle(row.toggle, enabled)
-            row.label:SetTextColor(1, 1, 1, enabled == 1 and masterEnabled == 1 and 1 or 0.5)
-        end
-        RefreshToggle(view.backgroundToggle, Read(backgroundSound))
+    local state = OutputState()
+    local current = state and state.current and state.current.value
+    local canSwitch = state ~= nil and type(Sound_GameSystem_RestartSoundSystem) == "function"
+    local emptyMessage = state and "未找到输出设备" or "输出设备状态不可用"
+    local background = Read(backgroundSound)
+    local levels = {}
+    for i, channel in ipairs(channels) do
+        levels[i] = { volume = Read(channel.volume), enabled = Read(channel.enabled) }
     end
-    refreshing = false
-end
-
-RefreshDevices = function()
-    if changingDevice then return end
-    local devices = OutputDevices()
-    local current = Read(outputDevice)
-    local canSwitch = current ~= nil and type(Sound_GameSystem_RestartSoundSystem) == "function"
-    local emptyMessage = devices and "未找到输出设备" or "输出设备列表不可用"
     for _, view in ipairs(views) do
         if view:IsVisible() then
-            RefreshOptionButtons(view.outputGroup, devices or {}, current, canSwitch, emptyMessage)
-            view.LayoutControls()
+            for index, level in ipairs(levels) do
+                local row = view.rows[index]
+                local volume, enabled = level.volume, level.enabled
+                local available = volume ~= nil and volume >= 0 and volume <= 1
+                local percent = available and math.floor(volume * 100 + 0.5)
+                row.slider:SetEnabled(available)
+                row.slider:SetValue(percent or 0)
+                row.value:SetText(available and (percent .. "%") or "—")
+                RefreshToggle(row.toggle, enabled)
+                row.label:SetTextColor(1, 1, 1, enabled == 1 and levels[1].enabled == 1 and 1 or 0.5)
+            end
+            RefreshToggle(view.backgroundToggle, background)
+            local group = view.outputGroup
+            local count, selected = group.optionCount, group.selectedIndex
+            RefreshOptionButtons(group, state and state.devices or {}, current, canSwitch, emptyMessage)
+            if count ~= group.optionCount or selected ~= group.selectedIndex then view.LayoutControls() end
         end
     end
+    refreshing = false
+    return state
+end
+
+-- Some device changes arrive before the audio backend has finished restarting.
+local audioTicker
+local function UpdateAudioTicker()
+    for _, view in ipairs(views) do
+        if view:IsVisible() then
+            if not audioTicker then audioTicker = C_Timer.NewTicker(1, Refresh) end
+            return
+        end
+    end
+    pendingSelection = nil
+    if audioTicker then audioTicker:Cancel(); audioTicker = nil end
 end
 
 RefreshVideo = function()
@@ -511,14 +627,15 @@ local function CreatePanel(parent)
         self.monitorGroup.activeIndex = nil
         Status()
         Refresh()
-        RefreshDevices()
         RefreshVideo()
+        UpdateAudioTicker()
         self:RegisterEvent("CVAR_UPDATE")
         self:RegisterEvent("SOUND_DEVICE_UPDATE")
         self:RegisterEvent("DISPLAY_SIZE_CHANGED")
         self:RegisterEvent("ADAPTER_LIST_CHANGED")
     end)
     panel:SetScript("OnHide", function(self)
+        UpdateAudioTicker()
         self:UnregisterEvent("CVAR_UPDATE")
         self:UnregisterEvent("SOUND_DEVICE_UPDATE")
         self:UnregisterEvent("DISPLAY_SIZE_CHANGED")
@@ -527,12 +644,11 @@ local function CreatePanel(parent)
     end)
     panel:SetScript("OnEvent", function(_, event, key)
         if refreshing or changingDevice or changingWindow then return end
-        if event == "SOUND_DEVICE_UPDATE" then RefreshDevices()
+        if event == "SOUND_DEVICE_UPDATE" then Refresh()
         elseif event == "DISPLAY_SIZE_CHANGED" or event == "ADAPTER_LIST_CHANGED" then RefreshVideo()
         elseif type(key) == "string" and Readable(key) then
             local name = key:lower()
-            if name == "sound_outputdriverindex" then RefreshDevices()
-            elseif name:match("^sound_") then Refresh()
+            if name:match("^sound_") then Refresh()
             elseif name == "gxmaximize" or name == "gxmonitor" then RefreshVideo() end
         end
     end)
