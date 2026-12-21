@@ -2,19 +2,19 @@
   "schemaVersion": 1,
   "plugin": "JTCM",
   "id": "restore-cooldown-viewer",
-  "version": "1.0.27",
+  "version": "1.1.0",
   "patch": "fix.patch",
   "patchSha256": "7db3104fa1eaae5a9e964d9cdd2782f1e775393927ecc2a6bfe5db7ce651fd69",
   "files": [
     {
       "path": "JTCM/CombatMonitor/RuntimeConfig.lua",
-      "originalSha256": "871143ba45bd69289c40e322d598ba5219333f2b13120b48c7f9273af49f1bf3",
-      "patchedSha256": "3fd8773079aef435df13ec6faaac48132bd4a12711755f033c3c1af723ea926d"
+      "originalSha256": "1e0278b488a514c3ad9a11b0cc5837706c1298e45447699a3d63ee9a816afc84",
+      "patchedSha256": "b0fb1084bc2cf52bf9109ac70c4d2f887f72716ff39d0d4a3634664dff2d3e44"
     },
     {
       "path": "JTCM/Data/Defaults.lua",
-      "originalSha256": "a0a706d699d0ad8f4e905612a41d53b73338d015e040a681147c629bf030b42e",
-      "patchedSha256": "7c2ed7650a952d59f60c2c5659c8d8b3fcc8e6f59928749950f58fb7e82ce1ae"
+      "originalSha256": "ba3051794823a35fa07f36a07bc951af6fab16f6bedfd06c469e104205cb4361",
+      "patchedSha256": "858c4c2032b13b53ff356cc551aa4ca40616ebd45b399fd6f94a1429cace64dd"
     }
   ],
   "loadOrder": [

@@ -248,3 +248,9 @@
 - [DungeonsForever 2.2.74](https://www.curseforge.com/wow/addons/dungeonsforever/files/10468836)（SHA-256 `a4c337e4750d065fc2b389d3372f25a5121fb3e956507a5027d7e73f368bb745`）保留传承冷却提醒、专业列表和地图驱动的上游变化。继续适配巡检间隔、比较评分、掉落核查与本机渠道版支持页。2.2.73 和 2.2.74 三种语言的索尼娅与翁布里诺斯新增物品未改变首领顺序，未核实的来源仍进入待核实列表。
 - [Accountant Classic v2.33.01](https://www.curseforge.com/wow/addons/accountant-classic/files/10442770)（SHA-256 `1d8953ce4e61a5ca4cbd71e73690f8e5d06d2cae4f70e6b2c41946068a91b6ac`）的 Core.lua 继续注册 CursorHasItem 钩子，沿用移除该钩子的适配，保留 RepairAllItems。
 - 逐文件核对 [JTCM_A261219v3.zip](https://www.curseforge.com/wow/addons/jtcm/files/10438647)（TOC 1.0.30）、[DialogueUI 1.0.7 d](https://www.curseforge.com/wow/addons/dialogueui/files/9666149)（TOC 1.0.7 c）和 [Plater v664](https://www.curseforge.com/wow/addons/plater-nameplates/files/9628184)（Forever 后缀）。[发布包与文件指纹](../../addon_fix/forerver/mapping.json)保留 JTCM 战斗显示、冷却管理器恢复和 Plater 首次刷新分帧的原包适配。
+
+## 2026-12-21 独立插件
+
+- [JTCM_A261221.zip](https://www.curseforge.com/wow/addons/jtcm/files/10481352)（SHA-256 `6e4e91f699dd2a4a8bcb8b019d346590b19d4bd58af765e05636801859f4d317`）的 TOC 为 1.1.0。CreateFormLayoutPool 为不同形态建立容器，图标、进度条和侧栏沿用各自的父框架。为形态容器接入战斗显示开关，保留布局编辑、连击点和资源条显示。RuntimeCore 仍会开启原生冷却管理器，保留角色级开关恢复适配。
+- [DungeonsForever 2.2.75](https://www.curseforge.com/wow/addons/dungeonsforever/files/10483456) 的 MapWindow 更新当前地图和跟随逻辑，ZoneHint 补充传承技能就绪角色名。沿用地图主窗 1 秒、迷你窗 2 秒的定期同步，保留逐帧跟随、背包和任务事件的合并刷新以及掉落核查。
+- 本机 !Pig 11.434 的交互设置仍由 PIGA.Interaction 读取，继续停用 Farm 默认值补丁。银行物品标签修复仍适用。[RareScanner 1.60.1.25](https://www.curseforge.com/wow/addons/rarescanner/files/10476871)（SHA-256 `5005eb210f3734ba8f1ca286388a2578e4ebb9ab90edf1f6ff9de8fdecbc8b9e`）与更新后的本机源码一致，恢复图书过滤和战斗地图标记。[EasyFrames v1.5.0](https://www.curseforge.com/wow/addons/easy-frames/files/10479654)（SHA-256 `507d2a71cb9c2a6675a4e3ca93829005c88cc0e0d32917d6f3497994b7566850`）与本机一致。

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "plugin": "JTCM",
+  "id": "combat-only-display",
+  "version": "1.1.0",
+  "patch": "fix.patch",
+  "patchSha256": "d6ebed25ca4c08c955c8f1c197e4eb0dd5c4f4cfe833129ec956a8d483ec4c93",
+  "files": [
+    {
+      "path": "JTCM/CombatMonitor/PlayerResource.lua",
+      "originalSha256": "18ff9a3dd4a33122857e75256f065e8096cf640fcba13d7dcac9c9518e8ecf69",
+      "patchedSha256": "84298b7437abfbd696885306e68d16913f9bd7903e39b1659a00967c81a346f7"
+    },
+    {
+      "path": "JTCM/CombatMonitor/Runtime.lua",
+      "originalSha256": "d4fab3c6a17e04bedacfea753566b47fed79204550676ad37fd30764cfc991fa",
+      "patchedSha256": "8d1b1a48d457d8c49281c204647630b07c7d70c7595775dde8c9d0f050cf94de"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeCore.lua",
+      "originalSha256": "1afd85f94322a4b7273fddaa1a61c0f7371dc38671442fede0be8cb5912ff411",
+      "patchedSha256": "b731991b0011b327e3937b51510d3fd73f7c0600c123a9106fe6c328dc1a96eb"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeLayout.lua",
+      "originalSha256": "3ee0757dd10c60a78c86f68259541ffb0161d2feff9048e4a10d8e75f385518d",
+      "patchedSha256": "c82abd748f2ac152b870f76f04f820de2858d6fb642b5ffee0e90e05e8f0fdd3"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeNative.lua",
+      "originalSha256": "2e7c647b70e87d44d96c300d5002c0bcac271f75a194f18e6fd24f3fa4e9dc0b",
+      "patchedSha256": "8a7c2bc49801ba8c58508558219848e73c5aaece4c5777a2dadc607795d241c2"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeWidgets.lua",
+      "originalSha256": "310567474d74c51584a1860c7d0edb5d075aca7990e8cc1c52b2c5db20635f48",
+      "patchedSha256": "33fad47e33af6c0b9c14927cde77f366458876a8fc7ef0a9523e87d5e75c8889"
+    },
+    {
+      "path": "JTCM/Locale/enUS.lua",
+      "originalSha256": "acf999b53144e28ba273a1ce81fdbe77f468dbb32440098921858852f4155c8a",
+      "patchedSha256": "bcfca4a9d7b466eca17c2dae39874884030dc4a091d3f12186a5b0a2e0f8beae"
+    },
+    {
+      "path": "JTCM/UI/Settings/CombatMonitor.lua",
+      "originalSha256": "e0a3f5b2375311a86474351170b3fef1544f1d9834ac4a4ffcad12c388455a72",
+      "patchedSha256": "608044a994a770c8d727854aad299bbdf9cbf998ec1ec27822e35509a2dbab67"
+    }
+  ],
+  "loadOrder": [
+    "Locale/enUS.lua",
+    "CombatMonitor/RuntimeCore.lua",
+    "CombatMonitor/RuntimeNative.lua",
+    "CombatMonitor/RuntimeWidgets.lua",
+    "CombatMonitor/RuntimeLayout.lua",
+    "CombatMonitor/Runtime.lua",
+    "CombatMonitor/PlayerResource.lua",
+    "UI/Settings/CombatMonitor.lua",
+    "Core/Persistence.lua",
+    "Core/JTCM.lua"
+  ]
+}

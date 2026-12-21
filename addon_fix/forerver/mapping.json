@@ -112,6 +112,44 @@
               }
             ],
             "checkedAt": "2026-12-20T14:58:25+00:00"
+          },
+          {
+            "version": "11.433",
+            "reason": "正式包 10470238的 ConfigFun.lua 仍从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 对 Loot_Bind 和 del_delete 的初始化、事件和设置读写与 11.432 一致，不依赖角色 Farm 表。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "6b98b9aa89db285c9659dd85ba735bdfc99b5681ec3d39f7e56a811bb39b9bec"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-21T13:37:04+00:00"
+          },
+          {
+            "version": "11.434",
+            "reason": "无限服安装包的 ConfigFun.lua 仍从 PD.Default 补齐 PIGA.Interaction。General/Interaction.lua 对 Loot_Bind 和 del_delete 的初始化、事件和设置读写与 11.432 一致，不依赖角色 Farm 表。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "94f879b79987b4340b959be6659228723639cbbc0ad5f3b42cba90cdf935d8c1"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-21T13:37:04+00:00"
           }
         ]
       }
@@ -121,9 +159,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.28/manifest.json",
           "combat-only-display/1.0.29/manifest.json",
-          "combat-only-display/1.0.30/manifest.json"
+          "combat-only-display/1.0.30/manifest.json",
+          "combat-only-display/1.1.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -132,9 +170,9 @@
         "id": "restore-cooldown-viewer",
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
-          "restore-cooldown-viewer/1.0.27/manifest.json",
           "restore-cooldown-viewer/1.0.28/manifest.json",
-          "restore-cooldown-viewer/1.0.30/manifest.json"
+          "restore-cooldown-viewer/1.0.30/manifest.json",
+          "restore-cooldown-viewer/1.1.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -145,10 +183,10 @@
         "id": "background-scans",
         "description": "区域提示读取书籍缓存，软刷新最少2秒，主地图巡检1秒，独立地图1/2秒，手柄守护10秒。",
         "variants": [
-          "background-scans/2.2.70/manifest.json",
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.74/manifest.json"
+          "background-scans/2.2.74/manifest.json",
+          "background-scans/2.2.75/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -575,14 +613,14 @@
   },
   "verifiedPackages": {
     "JTCM": {
-      "fileId": 10438647,
-      "filename": "JTCM_A261219v3.zip",
-      "version": "1.0.30",
-      "packageSha256": "676778abe41ebae7f975fd990ebc1ce6111fca316f3aaa591537804e0c082e8d",
-      "filesSha256": "fadff57c1aba308161c62ee93bfa79721072b3b456b48242eff9556779bcd9d1",
+      "fileId": 10481352,
+      "filename": "JTCM_A261221.zip",
+      "version": "1.1.0",
+      "packageSha256": "6e4e91f699dd2a4a8bcb8b019d346590b19d4bd58af765e05636801859f4d317",
+      "filesSha256": "3223fb95061d21e8187bc7eb06d3fa6c763f013b4f9f2816c6112c7030d57ad1",
       "manifests": [
-        "combat-only-display/1.0.30/manifest.json",
-        "restore-cooldown-viewer/1.0.30/manifest.json"
+        "combat-only-display/1.1.0/manifest.json",
+        "restore-cooldown-viewer/1.1.0/manifest.json"
       ]
     },
     "DialogueUI": {

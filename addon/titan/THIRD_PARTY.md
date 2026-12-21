@@ -171,3 +171,8 @@
 
 - [!Pig 11.432](https://www.curseforge.com/wow/addons/pig/files/10468670)（SHA-256 `feb0825544f6a79e1690b322e4176864d5c8e41eb9e120dd279320f0bcbf010c`）支持 38002。RollFrame 的经典服拾取路径与 11.426 一致。MiniBut 新增对 Questie 菜单的判断，在 IsNoExclude 保留大脚按钮例外。新 General/load.xml 直接加载 Interaction.lua 和 RightPlus.lua。
 - [TitanBistooltip 4.31](https://www.curseforge.com/wow/addons/titanbistooltip/files/10430086)（SHA-256 `74562b4028e720ef7518c2c3e5f17c5a319b512a80fd4d4a96c050e70c50062c`）合并物品信息回调，调整心愿清单的列宽。保留本机渠道标记和变更说明，仅部署客户端文件。
+
+## 2026-12-21 独立插件
+
+- [!Pig 11.433](https://www.curseforge.com/wow/addons/pig/files/10470238)（SHA-256 `f4281a7991bbfe2afb6757da11b9c6fd3d80edf6df5ed133b715576295626ce4`）支持 38002，保留合集设置及消耗品按钮改动。RollFrame.lua 和 MiniBut.lua 与 11.432 官方基线一致，沿用大脚小地图按钮适配。
+- [DBM 团本 r846](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10483882)（SHA-256 `5a743f6babd642a976f6ecf5a077ab1dcfc7c2f42ddb3138c24baf35a29345a1`）与作者 GitHub 正式包指纹一致。更新已装的 DBM-Raids-Vanilla 模块，采用奥妮克希亚深呼吸计时改动。DBM-Azeroth 文件一致。
