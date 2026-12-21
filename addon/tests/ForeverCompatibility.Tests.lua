@@ -808,13 +808,18 @@ assert(WoWTools.settings and type(WoWTools.settings.Open) == "function", "Missin
 assert(WoWTools.settings.categories[3].selected == "third_party",
     "Plugin list must be the initial third-party tab")
 do
-    local drivers = { "系统默认", "扬声器", "耳机", "显示器音频" }
+    local drivers = { "系统默认", "XG32UCWG (NVIDIA High Definition Audio)", "Headset Earphone (Plantronics)", "Speakers" }
     local getCVar = C_CVar.GetCVar
+    local indexReads, nameReads, enumerations = 0, 0, 0
     C_CVar.GetCVar = function(key)
-        if key == "Sound_OutputDriverIndex" then return "2" end
+        if key == "Sound_OutputDriverIndex" then indexReads = indexReads + 1; return "2" end
+        if key == "Sound_OutputDriverName" then nameReads = nameReads + 1; return drivers[3] end
         return getCVar(key)
     end
-    Sound_GameSystem_GetNumOutputDrivers = function() return #drivers end
+    Sound_GameSystem_GetNumOutputDrivers = function()
+        enumerations = enumerations + 1
+        return #drivers
+    end
     Sound_GameSystem_GetOutputDriverNameByIndex = function(index)
         assert(type(index) == "number" and drivers[index + 1], "Expected a zero-based output driver index")
         return drivers[index + 1]
@@ -826,10 +831,17 @@ do
     assert(soundPanel:IsShown() and soundPanel.events.CVAR_UPDATE and soundPanel.events.SOUND_DEVICE_UPDATE,
         "Sound popup must use the minimap entry point and register sound events")
     local output = soundPanel.outputGroup
+    assert(enumerations >= 2 and indexReads == enumerations and nameReads == enumerations,
+        "Output driver enumeration must include both numeric index and full name on every read")
     assert(output.template == "BackdropTemplate" and output.scroll.template == "ScrollFrameTemplate"
-        and #output.buttons == #drivers and output.selectedIndex == 3, "Output device group failed its client API contract")
+        and #output.buttons == #drivers and output.selectedIndex == 2, "Output device group failed its client API contract")
+    local driverIndices = { 0, 2, 3, 1 }
     for index, button in ipairs(output.buttons) do
-        assert(button:GetParent() == output.content and button:GetText() == drivers[index]
+        local driverIndex = driverIndices[index]
+        local label = drivers[driverIndex + 1]
+        assert(button:GetParent() == output.content and button:GetText() == label
+            and button.option.value == driverIndex and button.option.driver == (index == 1 and "System Default" or label)
+            and type(button:GetScript("OnMouseDown")) == "function"
             and type(button:GetScript("OnClick")) == "function", "Output driver button was not bound")
     end
     local closeButton = soundPanel.CloseButton
