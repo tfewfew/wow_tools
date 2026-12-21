@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from urllib.parse import unquote
+import forever_databases
 
 SCRIPTS = Path(__file__).resolve().parents[2] / 'skills/wow-tools/scripts'
 sys.path.insert(0, str(SCRIPTS))
@@ -143,7 +144,7 @@ def fetch(source):
     provider, project = source
     try:
         return {'github': github, 'bigfoot': bigfoot, 'curse': curse, 'toc': author_toc,
-                'mandarin': mandarin_audio}[provider](project)
+                'tree': forever_databases.read_tree, 'mandarin': mandarin_audio}[provider](project)
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, IndexError) as exc:
         return {'error': str(exc)[:300]}
 
@@ -186,6 +187,7 @@ def package_fingerprint(addons_root, flavor, name, package):
 
 def validate_sources():
     """Validate the catalog-to-provider bindings without querying the network."""
+    forever_databases.validate()
     for flavor in CLIENTS:
         table = SCRIPTS.parents[2] / 'addon' / flavor / 'THIRD_PARTY.md'
         for name in read_catalog(table):
@@ -225,6 +227,8 @@ def check(reports):
         lookup = {name: resolve(name, flavor) for name in versions}
         plans[flavor] = (versions, catalog, lookup, icons, root, report.get('addonsRoot'))
         sources.update(filter(None, lookup.values()))
+        if flavor == 'forerver':
+            sources.update(forever_databases.SOURCES.values())
         if flavor == 'forerver' and 'DungeonsForever' in versions:
             sources.add(('toc', 'ayuanbro/DungeonsForever'))
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -286,6 +290,9 @@ def check(reports):
                             entry['packageSha256'] = package['packageSha256']
                 entry['status'] = 'version-match' if same else 'compare'
             entries[name] = entry
+        if flavor == 'forerver':
+            inventory = next(report for report in reports if report['client'] == flavor)
+            entries.update(forever_databases.check(inventory, results, release_for))
         output[flavor] = {'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'entries': entries}
     return output
 

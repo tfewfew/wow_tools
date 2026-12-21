@@ -1,0 +1,91 @@
+{
+  "updatedAt": "2026-12-21",
+  "client": "1.60.1.71542",
+  "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
+  "professionDB": {
+    "version": "1.10.4",
+    "release": "https://www.curseforge.com/wow/addons/libprofessiondb/files/10463530",
+    "packageSHA256": "ab019e3017f2867866ee67d1aa61b58bf9516634728ed526405510d0b7b66b31",
+    "license": "GPL-3.0",
+    "author": "Pimptasty",
+    "data": "Data/Forever/_core"
+  },
+  "efficientGames": {
+    "commit": "f1cb54d16533b99894154b558d25072822b013e9",
+    "blobs": {
+      "1.60.1.70205/trainers.json": "37eccd411fc98de9e39c807e5e1135a70b750882",
+      "1.60.1.70205/vendors.json": "344d8906de13ee4755c65e19cf47460228dcefb5",
+      "1.60.1.70291/trainers.json": "6c3af98c7bf3f1e2ebfcf89cfacc2461b324deb1",
+      "1.60.1.70291/vendors.json": "b9b39e3329cc8068bb5ed36ad323f7d02601e77c",
+      "1.60.1.70334/trainers.json": "0303069018e2cad3d5d7acbefda19390f0b367ce",
+      "1.60.1.70334/vendors.json": "67fff8be0d05e3c6f9cca68ff28543f74adcccaf",
+      "1.60.1.70338/trainers.json": "0bb8438fccb5b97b90e79494310680cb1e1bbbf8",
+      "1.60.1.70338/vendors.json": "9322257c6b38b9e4fec1b25d647050f2844db003",
+      "1.60.1.70374/trainers.json": "45231804382df4ef9d19c7a5671c12b8932e86be",
+      "1.60.1.70374/vendors.json": "4b0f3cbcf042543f8293e407379798799914da7c",
+      "1.60.1.70425/trainers.json": "4440dd4f292d34e58c459f44c74e560076b12f03",
+      "1.60.1.70425/vendors.json": "a1d0ec0de4e79a7e5381b7de695b8d40c559514b",
+      "1.60.1.70450/trainers.json": "92c9ceaf44126c5a9502549a0e4397e68d66931f",
+      "1.60.1.70450/vendors.json": "fcc23042e6e3e27f6427efc088e773a61b9508da",
+      "1.60.1.70532/trainers.json": "ea8f48c9e05241919f51f00659e717a40ffe253b",
+      "1.60.1.70532/vendors.json": "ad4f6c3be96b91aa813690a4dff914e1d922e775",
+      "1.60.1.70790/trainers.json": "0de08ecaf6d79e511a0c5edea50d1cd52a8aa82b",
+      "1.60.1.70790/vendors.json": "d9b15ef746f55715f06395628406c44478460214",
+      "1.60.1.70840/trainers.json": "4c4fbe7e2456b495f4732d9536b0c2dd69dc2b4f",
+      "1.60.1.70840/vendors.json": "bb8bca4048e9d8c6679083ee24e79a16913f099f",
+      "1.60.1.70862/trainers.json": "4e362539892382e30414c338bf40f916fe93fcaf",
+      "1.60.1.70862/vendors.json": "209ba709d4e34810cfaedbc1171988972199f599",
+      "1.60.1.70888/trainers.json": "bd56447e551ca8e715fcaf2235012c4dd3029ab3",
+      "1.60.1.70888/vendors.json": "4991372abd62b988689c56696afad4091510d4b0",
+      "1.60.1.70938/trainers.json": "a759a9ef5f4fb4b3afe721cd4d94151ae88b7716",
+      "1.60.1.70938/vendors.json": "c557fffa68e377c69a70b86bac3cccda1862e4a8",
+      "1.60.1.70959/trainers.json": "327c7f0b0f415e99093691d9eb9b87bc44ad12c6",
+      "1.60.1.70959/vendors.json": "0885ad17df6c45531b8338732750dd5c9c919d8e",
+      "1.60.1.71037/trainers.json": "9c705e649c5082e44920068f573dd83b4b4fbfc5",
+      "1.60.1.71037/vendors.json": "4005f00c43702f296da90d604ab0649a04e667c1",
+      "1.60.1.71091/trainers.json": "76e9b4bb668413634cc651b104ef494f120d5f9f",
+      "1.60.1.71091/vendors.json": "c021921f0f89c2b7dac95a2e35ac72a9d3695c6c",
+      "1.60.1.71139/trainers.json": "7c0e81737886bfe8ae0a21b44de20a29409991ce",
+      "1.60.1.71139/vendors.json": "0840ce89ccb014211f0a6e7d26bcd89d5e683eb5",
+      "1.60.1.71309/trainers.json": "c39670845a38de6fb81a6c6871e2de65264fbd3b",
+      "1.60.1.71309/vendors.json": "a8b59becbb22d2e312023b7ec0717e907f497c3b",
+      "1.60.1.71346/trainers.json": "ce4cb77bcd0b467f90018bda62f3a03d33f72a7a",
+      "1.60.1.71346/vendors.json": "4af7e7cc8ba7a161346dfc6ecd24623d68e095da",
+      "1.60.1.71427/trainers.json": "91c7e17f0197456ee1386c4d5d694cee6b1b33a2",
+      "1.60.1.71427/vendors.json": "634d4e7599fd85385f5db7cc436cf179d6037faf",
+      "1.60.1.71542/trainers.json": "1b2983c9d5e39bae39498e6953767ba3d571d6f3",
+      "1.60.1.71542/vendors.json": "833069b11c3caf9e2c94c30b92a5c95294e1c17a"
+    }
+  },
+  "tables": {
+    "forerver-Item.csv": "f7c180615ed4d4f25087c22777a81eda38f51009f501d9d9a6d79c5335d48b40",
+    "forerver-ItemSparse-zhCN.csv": "2a8a2da215a5bf2ee436140fefb26eadbff91b0ca246b41277bcd094ad96e5af",
+    "forerver-SkillLine.csv": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d",
+    "forerver-SkillLineAbility.csv": "daaf05cbf00eeabc75701fbfb294bc679734a046bbcf13a1e3fd1881ead41603",
+    "ItemEffect.csv": "be593c1f9fe1b2f1509450e46e2e41b2df014450dcd8b379a134484c7601ed90",
+    "ItemXItemEffect.csv": "270bff63a4f7a90a83aee95febb7f5d03caca57b44ad1af268352d903c736379",
+    "SpellEffect.csv": "3166bf0ce3662af9c8ea1ef3f6646c1d6ee6dc971335012384cc8f4af6421ebf",
+    "SpellReagents.csv": "b05539ed4915eed4dd1c1e78c5f8c5d5ea1cc80cd41dc13354a7f79c2727177b"
+  },
+  "dungeonsForeverProf": {
+    "version": "2.0.4",
+    "files": {
+      "Meta.lua": "ff36eeb94f0b8d1e0750b4fd00479f5c9110283112d4c5b53a11e309fc6a7eed",
+      "Sources.lua": "094e83bc12e69c5d808bb092c8977b2e903e3cab95de3f8b52bdfa6c9770da67"
+    }
+  },
+  "classicDB": {
+    "file": "Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+    "blob": "0a77f5230a3d5d6db968678203dfe3b30c34b8a9"
+  },
+  "generated": {
+    "prr/database/recipe_details.lua": "ba7c9820cb2ab39ac5b0b3398cb3114e8d5c37566db5db834374bc297db808a4",
+    "raynna_bestiary/RecipeVendors.lua": "70297e460e88d69ff163bb299fd5ad1b5864dc2556d09807e4eb5f14e384daa2",
+    "raynna_bestiary/Metadata.lua": "3bdb5a02c984d751d45fe8312d5049b2b3baa5a35d039463ce1a0b5de54c4aa1",
+    "raynna_bestiary/Relations.lua": "086e4525c7c112a0a1e5ae78439d3853750f3f5dcf9385210b25176e9f8bdb66",
+    "raynna_bestiary/Locations.lua": "7cec6e071c1db419453543afb5d8fda41eed5f29ac28df2196da32da84271617",
+    "raynna_bestiary/DungeonReference.lua": "ab06480085f08c0bcd211b7a4415a6b020a48d7949a18bcbe28535636e3c08e8",
+    "raynna_bestiary/LootReference.lua": "a1ab3e117787fa4a67e1dd82d48da3b4959ee183f644b99e77e95442bdcfe017",
+    "raynna_bestiary/SkinningReference.lua": "5b59028bcf9ee9381eeaae4aded3b8194341bf795f15431b87e1e219356d805f"
+  }
+}

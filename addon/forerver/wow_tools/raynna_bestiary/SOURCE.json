@@ -59,17 +59,22 @@
   "packageSHA256": "6381a263948642c2f0d1064ebc7174c6c80e67110a3c102e05c68e5c86304bac",
   "data": {
     "QuestieDB": {
-      "version": "1.1.10",
-      "release": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.10",
-      "upstreamCommit": "e1850586952b2968cfe17bc2382eb7ece3cdb5af",
-      "packageSHA256": "b10b30cc5f93c74abaffc14cb1c2cd16f1201fc9232b02cb2d8421b9507e1ff4",
-      "tocSHA256": "e7343e2fa153dd8405649610e42d2981f17596b2185d793e8fd0c1772a549712",
+      "version": "1.1.15",
+      "release": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.15",
+      "upstreamCommit": "8495a119bb78f3eddcffe5d4557794247396566b",
+      "packageSHA256": "a2104e3601f148c309cff45fcc60e0595987d54acfc8a30b87ee355ea58d0a1c",
+      "tocSHA256": "6db44a97fb40f01bd38562ac679ec32edf9dace808ebc80882526df2ca30c65d",
       "generatorCommit": "840312fe5c2e134d46b21b2063d0ff5d4669c337",
       "generated": [
         "Metadata.lua",
         "Relations.lua",
         "Locations.lua"
-      ]
+      ],
+      "tools": {
+        "build_codex_forever.py": "3b51d14ebb387a141365577967f881cd3a960dc0ab64c4ba5245c7616f032fd7",
+        "build_codex_relations.py": "1e3f64c044828da8824b58be5cb9d3a0c63c865a50410ba9fc22e068585aed2f",
+        "build_metadata.py": "b0ddfcb972773d6f84848f84804fd5a88176d13066b3974c54936c122fc941fa"
+      }
     },
     "NorgannonDB": {
       "version": "1.7.1",

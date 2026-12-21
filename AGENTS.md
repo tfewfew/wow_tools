@@ -8,6 +8,8 @@
 
 升级、重新收编或维护 PRR 配方数据时，使用 [prr-materials](.agents/skills/prr-materials/SKILL.md)，同批离线生成角色数据的专业材料库。
 
+每次插件修复涉及无限服时，按 `skills/addon-fix/SKILL.md` 逐项核对修复报告中的 `DB/` 独立数据源。即使 PRR、Raynna 主包版本未变，也要同批更新已确认的数据库、重建相关离线表并核验部署。
+
 处理 QuestEcho 语音归一化或部署其工具时，使用 `tools/QuestEchoVoice/SKILL.md`。
 
 开发、生成、归档或安装图标材质效果时，使用 `tools/IconMaker/SKILL.md`。运行已发布的图标安装入口执行本地安装和核验，由安装脚本按客户端加锁。修改源码和同步正式工作区沿用下方工作区锁流程。

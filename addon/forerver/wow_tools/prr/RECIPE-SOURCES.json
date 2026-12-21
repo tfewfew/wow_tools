@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-21",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
     "adoptedVersion": "1.10.1",
@@ -237,32 +237,40 @@
     }
   },
   "professionDB": {
-    "version": "1.10.1",
-    "license": "MIT",
+    "version": "1.10.4",
+    "release": "https://www.curseforge.com/wow/addons/libprofessiondb/files/10463530",
+    "packageSHA256": "ab019e3017f2867866ee67d1aa61b58bf9516634728ed526405510d0b7b66b31",
+    "license": "GPL-3.0",
     "author": "Pimptasty",
-    "release": "https://www.curseforge.com/wow/addons/libprofessiondb/files/9653856",
-    "packageSHA256": "fa3add2bf667b1499cdac7f9c0abe323571620536ec72ee26c6dec26d3ae98d6",
     "data": "Data/Forever/_core"
   },
   "efficientGames": {
     "repository": "https://github.com/JIVESCORP/eg-link-output-wowf",
-    "commit": "06b4cc7b814c1cb16ff56b746181c2c62944fbc9",
+    "commit": "f1cb54d16533b99894154b558d25072822b013e9",
     "license": "CC BY 4.0",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
     "inputs": {
-      "data/wowf/1.60.1.70205/trainers.json": "b17baa7c721dfbd1eec686c816503f1b52b23a777ad59bae9b9d75b9616f627a",
-      "data/wowf/1.60.1.70291/trainers.json": "6ed4498ac8119f11584bb50c1b9673974e7844c364b60a0d5a9bf471d342c240",
-      "data/wowf/1.60.1.70334/trainers.json": "c2c6bd60dddc591ae41e24c1341dc8216bbe690b4ea7e655686234e16a387101",
-      "data/wowf/1.60.1.70338/trainers.json": "253900b3a1b0da3787464f1be83a3debb10e0e045bb43e209e37daf8f8aeb3e3",
-      "data/wowf/1.60.1.70374/trainers.json": "16aadca102ad4a680838121a1d87641c759a5461ca5ad5e4a7e9eef9dfc8c806",
-      "data/wowf/1.60.1.70425/trainers.json": "cbc0ab988e6123c77999c2a4b7da884120afee041b89f0636e2014e6300f6acb",
-      "data/wowf/1.60.1.70450/trainers.json": "d3574ad747ee6e3f104656b5f1e55461503e2ec3577c36d12fc53d44a9d7d9a5",
-      "data/wowf/1.60.1.70532/trainers.json": "9ee274ca32c07a34b2962991107a068572edef115652e253a6f46a827056b0c4",
-      "data/wowf/1.60.1.70790/trainers.json": "b6b629ec035855750b78183f1c3d10d89964bdf880678a8e94b40b76204fb001",
-      "data/wowf/1.60.1.70840/trainers.json": "120f44135f9b52ce2e5271a59b7bfa2863a83a586e9aa1f22fee90e3969e4a92",
-      "data/wowf/1.60.1.70862/trainers.json": "26d4b7a347d9b05a38480a9b33c5a48f77efb6f049ff5b09f11947bd8efa7344",
-      "data/wowf/1.60.1.70888/trainers.json": "8efacb229925c1f31ce7f3df4a7a5f495734c13376841375dcf588ecba35069a",
-      "data/wowf/1.60.1.70938/trainers.json": "f3ddf803593c5f05d7f8c56a7d17a96f79c157e164d9f4fb4cc00bbe3d5a4f3a"
+      "data/wowf/1.60.1.70205/trainers.json": "e849ce929670674f2ffcf8ed2c217b7143f53d3d493a81cbd97a3b43ff4d549f",
+      "data/wowf/1.60.1.70291/trainers.json": "6827bd2cbd8c259b8c86019d240e4bbf2c3944cf7f695af699d7942be0836d63",
+      "data/wowf/1.60.1.70334/trainers.json": "6916df845f775845980d1a6ec9bfccda6ef1d89c6fe3646f15df53f11f9890d2",
+      "data/wowf/1.60.1.70338/trainers.json": "c333216a4ed64c761dc8b6a3d9e98e1438b33fe5eaf615135119d63616c4fd19",
+      "data/wowf/1.60.1.70374/trainers.json": "410c3bf0342577919afa605ba82161c519f04f00ea3e3e45dc8305ef31f7ed14",
+      "data/wowf/1.60.1.70425/trainers.json": "8c4c0983eda7e5757a7e59c45236f21517fd2cf7ffe184638bec8315bb4c54e8",
+      "data/wowf/1.60.1.70450/trainers.json": "005f9a6fb1b3e784792a033e6f3e0fe9876a29834d1aa510fce3182c3747b8ff",
+      "data/wowf/1.60.1.70532/trainers.json": "e797821f4356302b72316eedc88db2dc8929d448456f84218304d4d08710cedb",
+      "data/wowf/1.60.1.70790/trainers.json": "578ff3b37135d8cc16e52a0c4f20524691148fde146de01141e47ed261a70ec7",
+      "data/wowf/1.60.1.70840/trainers.json": "91a5b9fb19e58b369649e06d1ab8c3412cb7028dbf3c4f23055ad432d859cc88",
+      "data/wowf/1.60.1.70862/trainers.json": "7afdbfada777b97fb1bfe97cb1dddf3c2ca475126a3d83420213f78b586c2ce2",
+      "data/wowf/1.60.1.70888/trainers.json": "e124fe1bea28066f65c9061e7a79e91ab9b94f867ceea26f2e0ffe6b5915d2bd",
+      "data/wowf/1.60.1.70938/trainers.json": "4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad",
+      "data/wowf/1.60.1.70959/trainers.json": "8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8",
+      "data/wowf/1.60.1.71037/trainers.json": "71fd4341a65d9b5a645c4527578c765f0605a72e104cc05ec928a7744e00cfc4",
+      "data/wowf/1.60.1.71091/trainers.json": "3438f9dd167c2461d3b8f8adab0904ddc1bc7d2dba2c04e4d2af85a523d6cb31",
+      "data/wowf/1.60.1.71139/trainers.json": "c36071dfa291592338a2d4933539e4809745747169f80b44ef8ce36e854eaf67",
+      "data/wowf/1.60.1.71309/trainers.json": "d9d3bd50a60438d1c197fe7b6131c550b8abac51b25929df63f22be64191b394",
+      "data/wowf/1.60.1.71346/trainers.json": "e20ec8b0b8670df77ec5f5034ad4c6c10335ae75a31987e0824c1385a22f105a",
+      "data/wowf/1.60.1.71427/trainers.json": "41d27b6b6f734578567f3d6b1f3a51fdfe3c2d6a1b9251744a4c05dad7c99257",
+      "data/wowf/1.60.1.71542/trainers.json": "2dd73acdebb5949e17a1c6578a925ff60b2c092dd0eed819970bf9ed66423a7f"
     }
   },
   "skillAuditBaseline": {
@@ -9783,7 +9791,59 @@
         "257024": "AH",
         "260558": "AH",
         "265944": "H",
-        "266881": "H"
+        "266881": "H",
+        "1346": "A",
+        "252380": "AH",
+        "1317": "A",
+        "251978": "A",
+        "257004": "AH",
+        "1382": "H",
+        "4210": "A",
+        "257006": "AH",
+        "1466": "A",
+        "4212": "A",
+        "5127": "A",
+        "11081": "A",
+        "252376": "AH",
+        "8128": "AH",
+        "252388": "AH",
+        "257022": "AH",
+        "5511": "A",
+        "256658": "AH",
+        "259250": "A",
+        "6288": "A",
+        "6291": "A",
+        "257003": "AH",
+        "4211": "A",
+        "257007": "AH",
+        "1651": "A",
+        "1683": "A",
+        "3179": "A",
+        "3332": "H",
+        "12032": "H",
+        "251992": "AH",
+        "3013": "H",
+        "3604": "A",
+        "4204": "A",
+        "5502": "A",
+        "12025": "AH",
+        "11031": "H",
+        "249235": "AH",
+        "251684": "AH",
+        "1386": "H",
+        "2391": "H",
+        "3603": "A",
+        "4160": "A",
+        "4609": "H",
+        "5499": "A",
+        "5500": "A",
+        "11042": "A",
+        "11044": "H",
+        "11046": "H",
+        "11047": "H",
+        "253004": "A",
+        "259585": "AH",
+        "11178": "H"
       }
     },
     "unknownSkills": [
@@ -13647,12 +13707,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2159,
@@ -13664,12 +13726,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2160,
@@ -13679,12 +13743,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2161,
@@ -13694,12 +13760,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2162,
@@ -13709,12 +13777,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2165,
@@ -13726,12 +13796,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2166,
@@ -13743,12 +13815,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2167,
@@ -13760,12 +13834,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2168,
@@ -13777,12 +13853,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 2331,
@@ -13796,18 +13874,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
-          2391,
           3009,
-          3603,
-          3964,
-          4160
+          3964
         ],
         "betaObservations": {
           "2132": "data/wow_classic_beta/1.60.1.70235/trainers.json"
         },
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          3603,
+          4160
+        ]
       },
       {
         "spellID": 2332,
@@ -13821,18 +13901,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
-          2391,
           3009,
-          3603,
-          3964,
-          4160
+          3964
         ],
         "betaObservations": {
           "2132": "data/wow_classic_beta/1.60.1.70235/trainers.json"
         },
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          3603,
+          4160
+        ]
       },
       {
         "spellID": 2334,
@@ -13846,18 +13928,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
-          2391,
           3009,
-          3603,
-          3964,
-          4160
+          3964
         ],
         "betaObservations": {
           "2132": "data/wow_classic_beta/1.60.1.70235/trainers.json"
         },
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          3603,
+          4160
+        ]
       },
       {
         "spellID": 2385,
@@ -13868,13 +13952,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2386,
@@ -13885,13 +13971,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2392,
@@ -13902,13 +13990,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2393,
@@ -13919,13 +14009,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2394,
@@ -13936,13 +14028,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2395,
@@ -13953,13 +14047,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2396,
@@ -13970,13 +14066,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2397,
@@ -13987,13 +14085,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2399,
@@ -14003,8 +14103,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -14012,7 +14110,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2401,
@@ -14022,8 +14124,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -14031,7 +14131,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2402,
@@ -14042,13 +14146,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2406,
@@ -14058,8 +14164,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -14067,7 +14171,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 2539,
@@ -14077,16 +14185,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 2541,
@@ -14096,16 +14206,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 2544,
@@ -14115,16 +14227,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 2546,
@@ -14134,16 +14248,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 2658,
@@ -14191,12 +14307,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2662,
@@ -14210,12 +14328,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2664,
@@ -14228,14 +14348,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2665,
@@ -14249,12 +14371,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2666,
@@ -14268,12 +14392,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2668,
@@ -14286,14 +14412,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2670,
@@ -14306,14 +14434,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2672,
@@ -14326,14 +14456,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2674,
@@ -14346,14 +14478,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2675,
@@ -14366,14 +14500,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2737,
@@ -14387,12 +14523,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2738,
@@ -14406,12 +14544,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2739,
@@ -14425,12 +14565,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2740,
@@ -14443,14 +14585,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2741,
@@ -14463,14 +14607,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2742,
@@ -14483,14 +14629,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 2795,
@@ -14511,13 +14659,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3116,
@@ -14531,12 +14681,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3117,
@@ -14549,14 +14701,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3170,
@@ -14570,18 +14724,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
-          2391,
           3009,
-          3603,
-          3964,
-          4160
+          3964
         ],
         "betaObservations": {
           "2132": "data/wow_classic_beta/1.60.1.70235/trainers.json"
         },
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          3603,
+          4160
+        ]
       },
       {
         "spellID": 3171,
@@ -14592,18 +14748,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 3173,
@@ -14614,18 +14772,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 3176,
@@ -14636,18 +14796,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 3177,
@@ -14658,18 +14820,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 3276,
@@ -14681,11 +14845,12 @@
           5943
         ],
         "verifiedBetaNPCIDs": [],
-        "rejectedCrossExpansionNPCIDs": [
-          4211
-        ],
+        "rejectedCrossExpansionNPCIDs": [],
         "documentationPage": 5,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4211
+        ]
       },
       {
         "spellID": 3277,
@@ -14697,11 +14862,12 @@
           5943
         ],
         "verifiedBetaNPCIDs": [],
-        "rejectedCrossExpansionNPCIDs": [
-          4211
-        ],
+        "rejectedCrossExpansionNPCIDs": [],
         "documentationPage": 5,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4211
+        ]
       },
       {
         "spellID": 3278,
@@ -14713,11 +14879,12 @@
           5943
         ],
         "verifiedBetaNPCIDs": [],
-        "rejectedCrossExpansionNPCIDs": [
-          4211
-        ],
+        "rejectedCrossExpansionNPCIDs": [],
         "documentationPage": 5,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4211
+        ]
       },
       {
         "spellID": 3292,
@@ -14730,14 +14897,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3293,
@@ -14751,12 +14920,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3294,
@@ -14770,12 +14941,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3296,
@@ -14788,14 +14961,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3304,
@@ -14860,12 +15035,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3320,
@@ -14879,12 +15056,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3323,
@@ -14898,12 +15077,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3324,
@@ -14917,12 +15098,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3326,
@@ -14931,16 +15114,18 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3136,
           3478,
           3557,
-          4258,
-          4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258,
+          4596
+        ]
       },
       {
         "spellID": 3328,
@@ -14953,14 +15138,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3331,
@@ -14973,14 +15160,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3333,
@@ -14993,14 +15182,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3337,
@@ -15013,14 +15204,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3399,
@@ -15070,7 +15263,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -15079,11 +15271,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 3449,
@@ -15112,7 +15307,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -15121,11 +15315,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 3452,
@@ -15133,7 +15330,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -15142,11 +15338,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 3491,
@@ -15159,14 +15358,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3501,
@@ -15175,18 +15376,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3502,
@@ -15195,18 +15398,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3506,
@@ -15215,18 +15420,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3508,
@@ -15235,18 +15442,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 3569,
@@ -15273,20 +15482,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3755,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           3004,
           3484,
@@ -15294,7 +15503,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3756,
@@ -15304,12 +15517,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3757,
@@ -15319,8 +15534,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15328,7 +15541,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3759,
@@ -15338,12 +15555,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3760,
@@ -15355,12 +15574,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3761,
@@ -15372,12 +15593,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3763,
@@ -15389,12 +15612,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3764,
@@ -15406,12 +15631,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3766,
@@ -15423,12 +15650,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3768,
@@ -15440,12 +15669,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3770,
@@ -15457,12 +15688,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3774,
@@ -15477,12 +15710,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 3776,
@@ -15497,12 +15732,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 3780,
@@ -15514,12 +15751,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3813,
@@ -15529,8 +15768,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15538,7 +15775,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3816,
@@ -15548,12 +15789,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3817,
@@ -15565,12 +15808,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3818,
@@ -15582,12 +15827,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 3839,
@@ -15597,8 +15844,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15606,7 +15851,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3840,
@@ -15617,13 +15866,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3841,
@@ -15634,13 +15885,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3842,
@@ -15651,13 +15904,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3843,
@@ -15667,8 +15922,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15676,7 +15929,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3845,
@@ -15686,8 +15943,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15695,7 +15950,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3848,
@@ -15705,8 +15964,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15714,7 +15971,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3850,
@@ -15724,8 +15985,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15733,7 +15992,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3852,
@@ -15743,8 +16006,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15752,7 +16013,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3855,
@@ -15762,8 +16027,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15771,7 +16034,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3859,
@@ -15781,8 +16048,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15790,7 +16055,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3861,
@@ -15798,8 +16067,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -15810,7 +16077,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3865,
@@ -15818,8 +16089,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -15830,7 +16099,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3866,
@@ -15840,8 +16113,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -15849,7 +16120,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3871,
@@ -15857,8 +16132,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -15869,7 +16142,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3914,
@@ -15880,13 +16157,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 3915,
@@ -15923,11 +16202,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3923,
@@ -15943,11 +16224,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3924,
@@ -15963,11 +16246,13 @@
           8736,
           10993,
           11017,
-          11031,
           11037
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3925,
@@ -15983,11 +16268,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3926,
@@ -16003,11 +16290,13 @@
           8736,
           10993,
           11017,
-          11031,
           11037
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3929,
@@ -16023,11 +16312,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3930,
@@ -16043,11 +16334,13 @@
           8736,
           10993,
           11017,
-          11031,
           11037
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3931,
@@ -16063,11 +16356,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3932,
@@ -16083,11 +16378,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3934,
@@ -16103,11 +16400,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3936,
@@ -16123,11 +16422,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3937,
@@ -16143,11 +16444,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3938,
@@ -16163,11 +16466,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3939,
@@ -16204,11 +16509,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3942,
@@ -16224,11 +16531,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3945,
@@ -16244,11 +16553,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3946,
@@ -16264,11 +16575,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3947,
@@ -16284,11 +16597,13 @@
           10993,
           11017,
           11025,
-          11031,
           11037
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3949,
@@ -16304,11 +16619,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3950,
@@ -16324,11 +16641,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3953,
@@ -16344,11 +16663,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3955,
@@ -16364,11 +16685,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3956,
@@ -16384,11 +16707,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3958,
@@ -16530,11 +16855,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3977,
@@ -16550,11 +16877,13 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 3978,
@@ -16570,11 +16899,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 4094,
@@ -16653,11 +16984,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 6499,
@@ -16667,16 +17000,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 6500,
@@ -16686,16 +17021,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 6517,
@@ -16708,14 +17045,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 6521,
@@ -16725,8 +17064,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -16734,7 +17071,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 6661,
@@ -16749,12 +17090,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 6690,
@@ -16764,8 +17107,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -16773,7 +17114,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 7135,
@@ -16785,12 +17130,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 7147,
@@ -16805,12 +17152,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 7151,
@@ -16825,12 +17174,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 7156,
@@ -16845,12 +17196,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 7179,
@@ -16861,18 +17214,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 7223,
@@ -16881,18 +17236,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 7408,
@@ -16906,19 +17263,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 7420,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -16928,14 +17286,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7426,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -16945,7 +17305,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7428,
@@ -16982,18 +17345,19 @@
           5174,
           8736,
           10993,
-          11017,
-          11031
+          11017
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 7454,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17003,14 +17367,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7457,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17020,7 +17386,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7623,
@@ -17031,13 +17400,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 7624,
@@ -17048,20 +17419,21 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 7745,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17072,14 +17444,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7748,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17089,14 +17463,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7771,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17106,14 +17482,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7779,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17124,14 +17502,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7788,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17142,14 +17522,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7795,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17160,7 +17542,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7817,
@@ -17173,14 +17558,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 7818,
@@ -17193,14 +17580,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 7836,
@@ -17211,18 +17600,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 7837,
@@ -17233,18 +17624,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 7841,
@@ -17255,18 +17648,20 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 7845,
@@ -17277,25 +17672,26 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
-          2391,
           3009,
           3184,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          2391,
+          4160
+        ]
       },
       {
         "spellID": 7857,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17306,14 +17702,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7861,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17324,14 +17722,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7863,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -17342,7 +17742,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 7928,
@@ -17354,11 +17757,12 @@
           5943
         ],
         "verifiedBetaNPCIDs": [],
-        "rejectedCrossExpansionNPCIDs": [
-          4211
-        ],
+        "rejectedCrossExpansionNPCIDs": [],
         "documentationPage": 5,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4211
+        ]
       },
       {
         "spellID": 7929,
@@ -17391,11 +17795,12 @@
           5943
         ],
         "verifiedBetaNPCIDs": [],
-        "rejectedCrossExpansionNPCIDs": [
-          4211
-        ],
+        "rejectedCrossExpansionNPCIDs": [],
         "documentationPage": 5,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4211
+        ]
       },
       {
         "spellID": 8334,
@@ -17411,11 +17816,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 8465,
@@ -17426,13 +17833,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8467,
@@ -17442,8 +17851,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -17451,7 +17858,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8483,
@@ -17459,8 +17870,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17471,7 +17880,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8489,
@@ -17479,8 +17892,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17491,7 +17902,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8758,
@@ -17501,8 +17916,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -17510,7 +17923,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8760,
@@ -17520,8 +17937,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3484,
           3523,
@@ -17529,7 +17944,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8762,
@@ -17537,8 +17956,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17549,7 +17966,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8764,
@@ -17557,8 +17978,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17569,7 +17988,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8766,
@@ -17577,8 +18000,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17589,7 +18010,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8768,
@@ -17602,14 +18027,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 8770,
@@ -17617,8 +18044,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17629,7 +18054,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8772,
@@ -17637,8 +18066,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17649,7 +18076,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8774,
@@ -17657,8 +18088,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17669,7 +18098,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8776,
@@ -17680,13 +18113,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8791,
@@ -17694,8 +18129,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17706,7 +18139,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8799,
@@ -17714,8 +18151,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17726,7 +18161,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8804,
@@ -17734,8 +18173,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -17746,7 +18183,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 8880,
@@ -17760,12 +18201,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 8895,
@@ -17796,12 +18239,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9062,
@@ -17811,12 +18256,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9065,
@@ -17826,12 +18273,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9068,
@@ -17843,12 +18292,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9074,
@@ -17860,12 +18311,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9145,
@@ -17877,12 +18330,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9193,
@@ -17894,12 +18349,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9194,
@@ -17911,12 +18368,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 9196,
@@ -17931,12 +18390,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 9198,
@@ -17951,12 +18412,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 9201,
@@ -17971,12 +18434,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 9206,
@@ -17991,12 +18456,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 9271,
@@ -18012,11 +18479,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 9916,
@@ -18025,18 +18494,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9918,
@@ -18045,18 +18516,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9920,
@@ -18065,18 +18538,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9921,
@@ -18085,18 +18560,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9926,
@@ -18105,18 +18582,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9928,
@@ -18125,18 +18604,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9931,
@@ -18145,18 +18626,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9935,
@@ -18165,18 +18648,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9954,
@@ -18286,12 +18771,14 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1241,
-          2836,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9985,
@@ -18304,14 +18791,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9986,
@@ -18324,14 +18813,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9987,
@@ -18344,14 +18835,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 9993,
@@ -18360,18 +18853,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 10001,
@@ -18380,7 +18875,6 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
@@ -18392,7 +18886,10 @@
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836
+        ]
       },
       {
         "spellID": 10003,
@@ -18402,12 +18899,14 @@
           7231,
           7232,
           11146,
-          11178,
           20124,
           29505
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          11178
+        ]
       },
       {
         "spellID": 10007,
@@ -18417,12 +18916,14 @@
           7231,
           7232,
           11146,
-          11178,
           20124,
           29505
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          11178
+        ]
       },
       {
         "spellID": 10011,
@@ -18432,12 +18933,14 @@
           7231,
           7232,
           11146,
-          11178,
           20124,
           29505
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          11178
+        ]
       },
       {
         "spellID": 10015,
@@ -18447,12 +18950,14 @@
           7231,
           7232,
           11146,
-          11178,
           20124,
           29505
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          11178
+        ]
       },
       {
         "spellID": 10097,
@@ -18501,12 +19006,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10487,
@@ -18521,12 +19028,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10499,
@@ -18541,12 +19050,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10507,
@@ -18561,12 +19072,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10511,
@@ -18581,12 +19094,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10518,
@@ -18601,12 +19116,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 10548,
@@ -18818,7 +19335,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18827,11 +19343,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 11449,
@@ -18839,7 +19358,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18848,11 +19366,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 11450,
@@ -18860,7 +19381,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18869,11 +19389,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 11451,
@@ -18881,7 +19404,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18890,11 +19412,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 11460,
@@ -18902,7 +19427,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18915,7 +19439,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 11461,
@@ -18923,7 +19450,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18936,7 +19462,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 11465,
@@ -18944,7 +19473,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18957,7 +19485,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 11467,
@@ -18965,7 +19496,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18978,7 +19508,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 11478,
@@ -18986,7 +19519,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -18999,7 +19531,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 12045,
@@ -19010,13 +19545,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12046,
@@ -19027,13 +19564,15 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1346,
-          2399,
           2627,
           4159
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12048,
@@ -19041,8 +19580,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19053,7 +19590,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12049,
@@ -19061,8 +19602,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19073,7 +19612,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12050,
@@ -19081,8 +19624,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19093,7 +19634,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12052,
@@ -19123,8 +19668,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19135,7 +19678,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12055,
@@ -19165,8 +19712,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19177,7 +19722,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12065,
@@ -19185,8 +19734,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19197,7 +19744,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12067,
@@ -19205,8 +19756,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19217,7 +19766,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12069,
@@ -19225,8 +19778,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19237,7 +19788,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12070,
@@ -19245,8 +19800,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1103,
-          1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19257,7 +19810,11 @@
           4193
         ],
         "documentationPage": 7,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1346,
+          2399
+        ]
       },
       {
         "spellID": 12071,
@@ -19376,7 +19933,6 @@
         "rejectedCrossExpansionNPCIDs": [
           1103,
           1346,
-          2399,
           2627,
           3004,
           3363,
@@ -19388,7 +19944,10 @@
           4576
         ],
         "documentationPage": 7,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2399
+        ]
       },
       {
         "spellID": 12079,
@@ -19492,11 +20051,13 @@
           8736,
           10993,
           11017,
-          11025,
-          11031
+          11025
         ],
         "documentationPage": 4,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          11031
+        ]
       },
       {
         "spellID": 12585,
@@ -19714,7 +20275,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -19723,11 +20283,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 12615,
@@ -20238,7 +20801,6 @@
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20249,14 +20811,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13421,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20267,14 +20831,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13485,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20285,14 +20851,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13501,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20303,14 +20871,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13503,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20321,14 +20891,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13529,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20339,14 +20911,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13538,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20357,14 +20931,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13607,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20375,14 +20951,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13622,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20393,14 +20971,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13626,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20411,14 +20991,16 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13628,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -20429,7 +21011,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 13631,
@@ -21074,7 +21659,6 @@
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -21084,7 +21668,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 14379,
@@ -21097,14 +21684,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 14380,
@@ -21113,25 +21702,26 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 14807,
         "verifiedDocumentationNPCIDs": [],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1317,
           3011,
           3606,
           4213,
@@ -21141,7 +21731,10 @@
           11073
         ],
         "documentationPage": 3,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1317
+        ]
       },
       {
         "spellID": 14809,
@@ -21196,12 +21789,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 14932,
@@ -21216,12 +21811,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 15255,
@@ -21250,7 +21847,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -21263,7 +21859,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 15972,
@@ -21272,18 +21871,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 16153,
@@ -21731,7 +22332,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -21744,7 +22344,10 @@
           4160
         ],
         "documentationPage": 0,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          1386
+        ]
       },
       {
         "spellID": 17552,
@@ -22893,14 +23496,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 19667,
@@ -22913,14 +23518,16 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           3174,
           3557,
-          4258,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 19668,
@@ -22929,18 +23536,20 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
           3478,
           3557,
-          4258,
           4596,
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836,
+          4258
+        ]
       },
       {
         "spellID": 19669,
@@ -22949,7 +23558,6 @@
         "rejectedCrossExpansionNPCIDs": [
           514,
           1241,
-          2836,
           2998,
           3136,
           3174,
@@ -22961,7 +23569,10 @@
           4888
         ],
         "documentationPage": 1,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          2836
+        ]
       },
       {
         "spellID": 19788,
@@ -23320,12 +23931,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 20649,
@@ -23337,12 +23950,14 @@
           3549,
           3605,
           3703,
-          4212,
-          4588,
-          5127
+          4588
         ],
         "documentationPage": 6,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          4212,
+          5127
+        ]
       },
       {
         "spellID": 20650,
@@ -23357,12 +23972,14 @@
           3605,
           3703,
           3967,
-          4212,
           4588,
           5127
         ],
         "documentationPage": 6,
-        "documentationStatus": "inferredOrClientMismatch"
+        "documentationStatus": "inferredOrClientMismatch",
+        "verifiedForeverNPCIDs": [
+          4212
+        ]
       },
       {
         "spellID": 21175,
@@ -23372,16 +23989,18 @@
         ],
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
-          1382,
           2818,
-          4210,
           4894
         ],
         "betaObservations": {
           "3067": "data/wow_classic_beta/1.60.1.70009/trainers.json"
         },
         "documentationPage": 2,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1382,
+          4210
+        ]
       },
       {
         "spellID": 22331,
@@ -23410,7 +24029,6 @@
         "verifiedBetaNPCIDs": [],
         "rejectedCrossExpansionNPCIDs": [
           1215,
-          1386,
           1470,
           2132,
           2391,
@@ -23419,11 +24037,14 @@
           3184,
           3347,
           3603,
-          3964,
-          4160
+          3964
         ],
         "documentationPage": 0,
-        "documentationStatus": "explicitTrainerListed"
+        "documentationStatus": "explicitTrainerListed",
+        "verifiedForeverNPCIDs": [
+          1386,
+          4160
+        ]
       },
       {
         "spellID": 23070,
@@ -28039,13 +28660,13 @@
     }
   },
   "coverage": {
-    "recipes": 460,
-    "trainers": 142,
-    "trainerRecipes": 387,
+    "recipes": 507,
+    "trainers": 194,
+    "trainerRecipes": 434,
     "trainerFactions": {
-      "Alliance": 45,
-      "Horde": 81,
-      "Neutral": 16
+      "Alliance": 70,
+      "Neutral": 31,
+      "Horde": 93
     },
     "missingSkills": {
       "native": 156,
@@ -28059,8 +28680,8 @@
       "reviewedTrainerRecipes": 7,
       "referenceRecipesChecked": 503,
       "referencePairsChecked": 5126,
-      "referencePairsVerified": 431,
-      "rejectedReferencePairs": 4695,
+      "referencePairsVerified": 920,
+      "rejectedReferencePairs": 4206,
       "remainingReferencePairs": 0,
       "questionMarksChecked": 198,
       "questionMarksVerified": 36
@@ -28070,5 +28691,2200 @@
       "rejectedReference": 0,
       "confirmedLearnAboveYellow": 23
     }
+  },
+  "historicalProfessionDB": {
+    "version": "1.10.1",
+    "license": "MIT",
+    "author": "Pimptasty",
+    "release": "https://www.curseforge.com/wow/addons/libprofessiondb/files/9653856",
+    "packageSHA256": "fa3add2bf667b1499cdac7f9c0abe323571620536ec72ee26c6dec26d3ae98d6",
+    "data": "Data/Forever/_core"
+  },
+  "historicalEfficientGames": {
+    "repository": "https://github.com/JIVESCORP/eg-link-output-wowf",
+    "commit": "06b4cc7b814c1cb16ff56b746181c2c62944fbc9",
+    "license": "CC BY 4.0",
+    "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
+    "inputs": {
+      "data/wowf/1.60.1.70205/trainers.json": "b17baa7c721dfbd1eec686c816503f1b52b23a777ad59bae9b9d75b9616f627a",
+      "data/wowf/1.60.1.70291/trainers.json": "6ed4498ac8119f11584bb50c1b9673974e7844c364b60a0d5a9bf471d342c240",
+      "data/wowf/1.60.1.70334/trainers.json": "c2c6bd60dddc591ae41e24c1341dc8216bbe690b4ea7e655686234e16a387101",
+      "data/wowf/1.60.1.70338/trainers.json": "253900b3a1b0da3787464f1be83a3debb10e0e045bb43e209e37daf8f8aeb3e3",
+      "data/wowf/1.60.1.70374/trainers.json": "16aadca102ad4a680838121a1d87641c759a5461ca5ad5e4a7e9eef9dfc8c806",
+      "data/wowf/1.60.1.70425/trainers.json": "cbc0ab988e6123c77999c2a4b7da884120afee041b89f0636e2014e6300f6acb",
+      "data/wowf/1.60.1.70450/trainers.json": "d3574ad747ee6e3f104656b5f1e55461503e2ec3577c36d12fc53d44a9d7d9a5",
+      "data/wowf/1.60.1.70532/trainers.json": "9ee274ca32c07a34b2962991107a068572edef115652e253a6f46a827056b0c4",
+      "data/wowf/1.60.1.70790/trainers.json": "b6b629ec035855750b78183f1c3d10d89964bdf880678a8e94b40b76204fb001",
+      "data/wowf/1.60.1.70840/trainers.json": "120f44135f9b52ce2e5271a59b7bfa2863a83a586e9aa1f22fee90e3969e4a92",
+      "data/wowf/1.60.1.70862/trainers.json": "26d4b7a347d9b05a38480a9b33c5a48f77efb6f049ff5b09f11947bd8efa7344",
+      "data/wowf/1.60.1.70888/trainers.json": "8efacb229925c1f31ce7f3df4a7a5f495734c13376841375dcf588ecba35069a",
+      "data/wowf/1.60.1.70938/trainers.json": "f3ddf803593c5f05d7f8c56a7d17a96f79c157e164d9f4fb4cc00bbe3d5a4f3a"
+    }
+  },
+  "refresh": {
+    "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
+    "client": "1.60.1.71542",
+    "inputs": "skills/wow-tools/data/forever-databases.json",
+    "efficientGamesCommit": "f1cb54d16533b99894154b558d25072822b013e9",
+    "addedTrainers": {
+      "8483": [
+        1346,
+        2399
+      ],
+      "13637": [
+        251978
+      ],
+      "9062": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "9074": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "13693": [
+        251978
+      ],
+      "2539": [
+        1382,
+        4210,
+        257006
+      ],
+      "2541": [
+        1382,
+        4210,
+        257006
+      ],
+      "2544": [
+        1382,
+        4210,
+        257006
+      ],
+      "2546": [
+        1382,
+        4210,
+        257006
+      ],
+      "3569": [
+        8128,
+        252388,
+        257022
+      ],
+      "1229432": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "7156": [
+        4212,
+        11097,
+        11098
+      ],
+      "9194": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "9198": [
+        4212,
+        11097,
+        11098
+      ],
+      "9206": [
+        4212,
+        11097,
+        11098
+      ],
+      "6661": [
+        4212,
+        11097,
+        11098
+      ],
+      "14380": [
+        2836,
+        4258
+      ],
+      "13378": [
+        1317,
+        251978
+      ],
+      "8791": [
+        1346,
+        2399
+      ],
+      "8799": [
+        1346,
+        2399
+      ],
+      "20648": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "21175": [
+        1382,
+        4210,
+        257006
+      ],
+      "19666": [
+        2836,
+        4258,
+        5511
+      ],
+      "7745": [
+        1317,
+        251978
+      ],
+      "3116": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "3117": [
+        2836,
+        4258,
+        5511
+      ],
+      "7771": [
+        1317,
+        251978,
+        257004
+      ],
+      "1306126": [
+        8128,
+        252388,
+        257022
+      ],
+      "3173": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "7779": [
+        1317,
+        251978
+      ],
+      "20649": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1259342": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "9271": [
+        11031,
+        249235
+      ],
+      "1257430": [
+        1346,
+        2399,
+        252380
+      ],
+      "9918": [
+        2836,
+        4258
+      ],
+      "3925": [
+        11031,
+        249235,
+        251684
+      ],
+      "7795": [
+        1317,
+        251978
+      ],
+      "9921": [
+        2836,
+        4258
+      ],
+      "1229504": [
+        2399
+      ],
+      "1257369": [
+        1346,
+        2399,
+        252380
+      ],
+      "9985": [
+        2836,
+        4258,
+        5511
+      ],
+      "9993": [
+        2836,
+        4258
+      ],
+      "7817": [
+        2836,
+        4258,
+        5511
+      ],
+      "12045": [
+        1346,
+        2399,
+        252380
+      ],
+      "12049": [
+        1346,
+        2399
+      ],
+      "12053": [
+        1346,
+        2399
+      ],
+      "1255146": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "12061": [
+        1346,
+        2399
+      ],
+      "12065": [
+        1346,
+        2399
+      ],
+      "12069": [
+        1346,
+        2399
+      ],
+      "1255145": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "7837": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "7841": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "13626": [
+        1317,
+        251978
+      ],
+      "7845": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "1255075": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1255076": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "13642": [
+        251978
+      ],
+      "1255078": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1255079": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "7857": [
+        1317,
+        251978
+      ],
+      "2658": [
+        8128,
+        252388,
+        257022
+      ],
+      "2659": [
+        8128,
+        252388,
+        257022
+      ],
+      "2661": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2662": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2153": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2665": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2666": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "13702": [
+        251978
+      ],
+      "2668": [
+        2836,
+        4258,
+        5511
+      ],
+      "1255144": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2159": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2160": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2161": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2162": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2674": [
+        2836,
+        4258,
+        5511
+      ],
+      "2675": [
+        2836,
+        4258,
+        5511
+      ],
+      "2165": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2166": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2167": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "2168": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3760": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1255081": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1255080": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1255077": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "10097": [
+        8128,
+        252388,
+        257022
+      ],
+      "1252308": [
+        2836,
+        4258,
+        4596,
+        5511
+      ],
+      "7408": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "14293": [
+        1317,
+        251978,
+        257004
+      ],
+      "1252307": [
+        2836,
+        4258,
+        4596,
+        5511
+      ],
+      "1252306": [
+        2836,
+        4258,
+        4596,
+        5511
+      ],
+      "13794": [
+        251978
+      ],
+      "7420": [
+        1317,
+        251978,
+        257004
+      ],
+      "1252305": [
+        2836,
+        4258,
+        4596,
+        5511
+      ],
+      "7426": [
+        1317,
+        251978,
+        257004
+      ],
+      "7430": [
+        11031,
+        249235,
+        251684
+      ],
+      "13640": [
+        251978
+      ],
+      "13644": [
+        251978
+      ],
+      "1252229": [
+        2836,
+        4258,
+        4596,
+        5511,
+        256658,
+        259250
+      ],
+      "1249637": [
+        8128,
+        252388,
+        257022
+      ],
+      "1249634": [
+        249235
+      ],
+      "1249633": [
+        1386,
+        2132,
+        2391,
+        3184,
+        3347,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "1249632": [
+        1386,
+        4160,
+        259585
+      ],
+      "1249631": [
+        1386,
+        2391,
+        4160,
+        4609,
+        5499,
+        11042,
+        259585
+      ],
+      "13858": [
+        251978
+      ],
+      "1249630": [
+        1386,
+        2132,
+        2391,
+        3184,
+        3347,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "7454": [
+        1317,
+        251978,
+        257004
+      ],
+      "8764": [
+        1346,
+        2399
+      ],
+      "8768": [
+        2836,
+        4258,
+        5511
+      ],
+      "8772": [
+        1346,
+        2399
+      ],
+      "8776": [
+        1346,
+        2399,
+        252380
+      ],
+      "13890": [
+        251978
+      ],
+      "1255143": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "14932": [
+        4212,
+        11097,
+        11098
+      ],
+      "8804": [
+        1346,
+        2399
+      ],
+      "20650": [
+        4212,
+        11097,
+        11098
+      ],
+      "6458": [
+        11031,
+        249235
+      ],
+      "1244433": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "1244432": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "19668": [
+        2836,
+        4258
+      ],
+      "1244431": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "9916": [
+        2836,
+        4258
+      ],
+      "1230643": [
+        1317,
+        251978,
+        257004
+      ],
+      "1230564": [
+        1386,
+        2132,
+        2391,
+        3184,
+        3347,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "3753": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3755": [
+        1346,
+        2399,
+        252380
+      ],
+      "3756": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3757": [
+        1346,
+        2399,
+        252380
+      ],
+      "1230171": [
+        2836,
+        4258,
+        4596,
+        5511,
+        256658,
+        259250
+      ],
+      "2737": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2738": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2739": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "2740": [
+        2836,
+        4258,
+        5511
+      ],
+      "2741": [
+        2836,
+        4258,
+        5511
+      ],
+      "2742": [
+        2836,
+        4258,
+        5511
+      ],
+      "6500": [
+        1382,
+        4210,
+        257006
+      ],
+      "3766": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "9926": [
+        2836,
+        4258
+      ],
+      "3768": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3770": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1230117": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "13648": [
+        251978
+      ],
+      "13815": [
+        251978
+      ],
+      "3774": [
+        4212,
+        11097,
+        11098
+      ],
+      "1229705": [
+        3013,
+        3604,
+        4204,
+        5502,
+        12025
+      ],
+      "3776": [
+        4212,
+        11097,
+        11098
+      ],
+      "1229517": [
+        6288,
+        6291,
+        257003
+      ],
+      "3780": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "1230656": [
+        11031,
+        249235,
+        251684
+      ],
+      "9986": [
+        2836,
+        4258,
+        5511
+      ],
+      "8465": [
+        1346,
+        2399,
+        252380
+      ],
+      "3276": [
+        4211,
+        257007
+      ],
+      "3277": [
+        4211,
+        257007
+      ],
+      "3278": [
+        4211,
+        257007
+      ],
+      "8489": [
+        1346,
+        2399
+      ],
+      "12070": [
+        1346,
+        2399
+      ],
+      "1230161": [
+        8128,
+        252388,
+        257022
+      ],
+      "13631": [
+        251978
+      ],
+      "13635": [
+        251978
+      ],
+      "3171": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "3292": [
+        2836,
+        4258,
+        5511
+      ],
+      "3293": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "3294": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "9060": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3296": [
+        2836,
+        4258,
+        5511
+      ],
+      "9068": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "10098": [
+        8128,
+        252388,
+        257022
+      ],
+      "3813": [
+        1346,
+        2399,
+        252380
+      ],
+      "3304": [
+        8128,
+        252388,
+        257022
+      ],
+      "3816": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3817": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3307": [
+        8128,
+        252388,
+        257022
+      ],
+      "3308": [
+        8128,
+        252388,
+        257022
+      ],
+      "12067": [
+        1346,
+        2399
+      ],
+      "7135": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3319": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "3320": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "7147": [
+        4212,
+        11097,
+        11098
+      ],
+      "3323": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "3324": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "3326": [
+        2836,
+        4258,
+        4596,
+        5511,
+        256658,
+        259250
+      ],
+      "14809": [
+        251978
+      ],
+      "3328": [
+        2836,
+        4258,
+        5511
+      ],
+      "3840": [
+        1346,
+        2399,
+        252380
+      ],
+      "3841": [
+        1346,
+        2399,
+        252380
+      ],
+      "3331": [
+        2836,
+        4258,
+        5511
+      ],
+      "3843": [
+        1346,
+        2399,
+        252380
+      ],
+      "3333": [
+        2836,
+        4258,
+        5511
+      ],
+      "3845": [
+        1346,
+        2399,
+        252380
+      ],
+      "1263425": [
+        1346,
+        252380
+      ],
+      "3337": [
+        2836,
+        4258,
+        5511
+      ],
+      "7179": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "3850": [
+        1346,
+        2399,
+        252380
+      ],
+      "3852": [
+        1346,
+        2399,
+        252380
+      ],
+      "3855": [
+        1346,
+        2399,
+        252380
+      ],
+      "1259347": [
+        2327,
+        3181,
+        4211,
+        5943,
+        257007
+      ],
+      "19667": [
+        2836,
+        4258,
+        5511
+      ],
+      "3859": [
+        1346,
+        2399,
+        252380
+      ],
+      "6690": [
+        1346,
+        2399,
+        252380
+      ],
+      "3861": [
+        1346,
+        2399
+      ],
+      "2329": [
+        1386,
+        2132,
+        2391,
+        3184,
+        3347,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "13887": [
+        251978
+      ],
+      "2331": [
+        1386,
+        2391,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "2332": [
+        1386,
+        2391,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "3866": [
+        1346,
+        2399,
+        252380
+      ],
+      "2334": [
+        1386,
+        2391,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "3871": [
+        1346,
+        2399
+      ],
+      "16153": [
+        8128,
+        252388,
+        257022
+      ],
+      "7863": [
+        1317,
+        251978
+      ],
+      "8760": [
+        1346,
+        2399,
+        252380
+      ],
+      "3177": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "7748": [
+        1317,
+        251978,
+        257004
+      ],
+      "14807": [
+        1317,
+        251978,
+        257004
+      ],
+      "8334": [
+        11031,
+        249235
+      ],
+      "14379": [
+        2836,
+        4258,
+        5511
+      ],
+      "13836": [
+        251978
+      ],
+      "13822": [
+        251978
+      ],
+      "1229737": [
+        1382,
+        3067,
+        4210,
+        257006
+      ],
+      "13746": [
+        251978
+      ],
+      "12050": [
+        1346,
+        2399
+      ],
+      "13695": [
+        251978
+      ],
+      "13663": [
+        251978
+      ],
+      "13661": [
+        251978
+      ],
+      "13659": [
+        251978
+      ],
+      "13657": [
+        251978
+      ],
+      "1229745": [
+        1651,
+        1683,
+        3179,
+        3332,
+        12032,
+        251992
+      ],
+      "1252230": [
+        2836,
+        4258,
+        4596,
+        5511,
+        256658,
+        259250
+      ],
+      "1252231": [
+        2836,
+        4258,
+        4596,
+        5511,
+        256658,
+        259250
+      ],
+      "13628": [
+        1317,
+        251978
+      ],
+      "9931": [
+        2836,
+        4258
+      ],
+      "9935": [
+        2836,
+        4258
+      ],
+      "7788": [
+        1317,
+        251978
+      ],
+      "13622": [
+        1317,
+        251978
+      ],
+      "13607": [
+        1317,
+        251978
+      ],
+      "13538": [
+        1317,
+        251978
+      ],
+      "13529": [
+        1317,
+        251978
+      ],
+      "13503": [
+        1317,
+        251978
+      ],
+      "10482": [
+        4212,
+        11097,
+        11098
+      ],
+      "3929": [
+        11031,
+        249235,
+        251684
+      ],
+      "13421": [
+        1317,
+        251978
+      ],
+      "9983": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "9987": [
+        2836,
+        4258,
+        5511
+      ],
+      "12584": [
+        11031,
+        249235
+      ],
+      "7818": [
+        2836,
+        4258,
+        5511
+      ],
+      "3914": [
+        1346,
+        2399,
+        252380
+      ],
+      "2385": [
+        1346,
+        2399,
+        252380
+      ],
+      "2386": [
+        1346,
+        2399,
+        252380
+      ],
+      "1257368": [
+        1346,
+        2399,
+        252380
+      ],
+      "3922": [
+        11031,
+        249235,
+        251684
+      ],
+      "3923": [
+        11031,
+        249235,
+        251684
+      ],
+      "3924": [
+        11031,
+        249235,
+        251684
+      ],
+      "2392": [
+        1346,
+        2399,
+        252380
+      ],
+      "2393": [
+        1346,
+        2399,
+        252380
+      ],
+      "2394": [
+        1346,
+        2399,
+        252380
+      ],
+      "2395": [
+        1346,
+        2399,
+        252380
+      ],
+      "2396": [
+        1346,
+        2399,
+        252380
+      ],
+      "2397": [
+        1346,
+        2399,
+        252380
+      ],
+      "3931": [
+        11031,
+        249235,
+        251684
+      ],
+      "2399": [
+        1346,
+        2399,
+        252380
+      ],
+      "2401": [
+        1346,
+        2399,
+        252380
+      ],
+      "2402": [
+        1346,
+        2399,
+        252380
+      ],
+      "3936": [
+        11031,
+        249235
+      ],
+      "3937": [
+        11031,
+        249235
+      ],
+      "3938": [
+        11031,
+        249235
+      ],
+      "2406": [
+        1346,
+        2399,
+        252380
+      ],
+      "3941": [
+        11031,
+        249235
+      ],
+      "3942": [
+        11031,
+        249235
+      ],
+      "13700": [
+        251978
+      ],
+      "3945": [
+        11031,
+        249235
+      ],
+      "3946": [
+        11031,
+        249235
+      ],
+      "3947": [
+        11031,
+        249235
+      ],
+      "3949": [
+        11031,
+        249235
+      ],
+      "3950": [
+        11031,
+        249235
+      ],
+      "2664": [
+        2836,
+        4258,
+        5511
+      ],
+      "12046": [
+        1346,
+        2399,
+        252380
+      ],
+      "3953": [
+        11031,
+        249235
+      ],
+      "3955": [
+        11031,
+        249235
+      ],
+      "3956": [
+        11031,
+        249235
+      ],
+      "10518": [
+        4212,
+        11097,
+        11098
+      ],
+      "10511": [
+        4212,
+        11097,
+        11098
+      ],
+      "2672": [
+        2836,
+        4258,
+        5511
+      ],
+      "14810": [
+        251978
+      ],
+      "9193": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "7928": [
+        4211,
+        257007
+      ],
+      "9201": [
+        4212,
+        11097,
+        11098
+      ],
+      "7934": [
+        4211,
+        257007
+      ],
+      "1252309": [
+        2836,
+        4258,
+        4596,
+        5511
+      ],
+      "3973": [
+        11031,
+        249235
+      ],
+      "3977": [
+        11031,
+        249235,
+        251684
+      ],
+      "3978": [
+        11031,
+        249235
+      ],
+      "1257426": [
+        1346,
+        2399,
+        252380
+      ],
+      "1257427": [
+        1346,
+        2399,
+        252380
+      ],
+      "1257428": [
+        1346,
+        2399,
+        252380
+      ],
+      "1257429": [
+        1346,
+        2399,
+        252380
+      ],
+      "1257431": [
+        1346,
+        2399,
+        252380
+      ],
+      "2964": [
+        1346,
+        2399,
+        252380
+      ],
+      "8762": [
+        1346,
+        2399
+      ],
+      "7457": [
+        1317,
+        251978,
+        257004
+      ],
+      "8770": [
+        1346,
+        2399
+      ],
+      "8774": [
+        1346,
+        2399
+      ],
+      "9196": [
+        4212,
+        11097,
+        11098
+      ],
+      "9145": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "9065": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "8880": [
+        2836,
+        4258,
+        5511,
+        256658,
+        259250
+      ],
+      "8766": [
+        1346,
+        2399
+      ],
+      "14930": [
+        4212,
+        11097,
+        11098
+      ],
+      "8758": [
+        1346,
+        2399,
+        252380
+      ],
+      "2670": [
+        2836,
+        4258,
+        5511
+      ],
+      "15972": [
+        2836,
+        4258
+      ],
+      "3491": [
+        2836,
+        4258,
+        5511
+      ],
+      "7861": [
+        1317,
+        251978
+      ],
+      "7836": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "7624": [
+        1346,
+        2399,
+        252380
+      ],
+      "7623": [
+        1346,
+        2399,
+        252380
+      ],
+      "7223": [
+        2836,
+        4258
+      ],
+      "7151": [
+        4212,
+        11097,
+        11098
+      ],
+      "3763": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3818": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3926": [
+        11031,
+        249235,
+        251684
+      ],
+      "3501": [
+        2836,
+        4258
+      ],
+      "3502": [
+        2836,
+        4258
+      ],
+      "3934": [
+        11031,
+        249235
+      ],
+      "3932": [
+        11031,
+        249235
+      ],
+      "3930": [
+        11031,
+        249235,
+        251684
+      ],
+      "3506": [
+        2836,
+        4258
+      ],
+      "13485": [
+        1317,
+        251978
+      ],
+      "3508": [
+        2836,
+        4258
+      ],
+      "6499": [
+        1382,
+        4210,
+        257006
+      ],
+      "9920": [
+        2836,
+        4258
+      ],
+      "13501": [
+        1317,
+        251978
+      ],
+      "9928": [
+        2836,
+        4258
+      ],
+      "3865": [
+        1346,
+        2399
+      ],
+      "3848": [
+        1346,
+        2399,
+        252380
+      ],
+      "3842": [
+        1346,
+        2399,
+        252380
+      ],
+      "3839": [
+        1346,
+        2399,
+        252380
+      ],
+      "6517": [
+        2836,
+        4258,
+        5511
+      ],
+      "3764": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "6521": [
+        1346,
+        2399,
+        252380
+      ],
+      "3761": [
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "3759": [
+        1466,
+        4212,
+        5127,
+        11081,
+        11097,
+        11098,
+        252376
+      ],
+      "10487": [
+        4212,
+        11097,
+        11098
+      ],
+      "3176": [
+        1386,
+        2391,
+        4160,
+        4609,
+        4611,
+        5499,
+        11042,
+        259585
+      ],
+      "10499": [
+        4212,
+        11097,
+        11098
+      ],
+      "3170": [
+        1386,
+        2391,
+        3603,
+        4160,
+        4609,
+        4611,
+        5499,
+        5500,
+        11042,
+        11044,
+        11046,
+        11047,
+        253004,
+        259585
+      ],
+      "10507": [
+        4212,
+        11097,
+        11098
+      ],
+      "8467": [
+        1346,
+        2399,
+        252380
+      ],
+      "12048": [
+        1346,
+        2399
+      ],
+      "3448": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "3450": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "3452": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "11448": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "11449": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "11450": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "11451": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "12609": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "22808": [
+        1386,
+        4160,
+        4611,
+        259585
+      ],
+      "10001": [
+        2836
+      ],
+      "19669": [
+        2836
+      ],
+      "3958": [
+        249235
+      ],
+      "3961": [
+        249235
+      ],
+      "3962": [
+        249235
+      ],
+      "3963": [
+        249235
+      ],
+      "3965": [
+        249235
+      ],
+      "3967": [
+        249235
+      ],
+      "12585": [
+        249235
+      ],
+      "12586": [
+        249235
+      ],
+      "12589": [
+        249235
+      ],
+      "12590": [
+        249235
+      ],
+      "12591": [
+        249235
+      ],
+      "12594": [
+        249235
+      ],
+      "12595": [
+        249235
+      ],
+      "12596": [
+        249235
+      ],
+      "12599": [
+        249235
+      ],
+      "12603": [
+        249235
+      ],
+      "12618": [
+        249235
+      ],
+      "12619": [
+        249235
+      ],
+      "12621": [
+        249235
+      ],
+      "12622": [
+        249235
+      ],
+      "15255": [
+        249235
+      ],
+      "19567": [
+        249235
+      ],
+      "19788": [
+        249235
+      ],
+      "23070": [
+        249235
+      ],
+      "11460": [
+        1386,
+        259585
+      ],
+      "11461": [
+        1386,
+        259585
+      ],
+      "11465": [
+        1386,
+        259585
+      ],
+      "11467": [
+        1386,
+        259585
+      ],
+      "11478": [
+        1386,
+        259585
+      ],
+      "15833": [
+        1386,
+        259585
+      ],
+      "17551": [
+        1386,
+        259585
+      ],
+      "12077": [
+        2399
+      ],
+      "10003": [
+        11178
+      ],
+      "10007": [
+        11178
+      ],
+      "10011": [
+        11178
+      ],
+      "10015": [
+        11178
+      ]
+    },
+    "promotedPairs": 489,
+    "addedRecipes": [
+      1277779,
+      1277780,
+      1277781,
+      1277782,
+      1277783,
+      1277784,
+      1294289
+    ],
+    "questieVersion": "1.1.15",
+    "factionSource": "Npc fields 1 and 13, with PRR ProfessionTrainers neutral fallback for 256658"
   }
 }
