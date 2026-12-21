@@ -159,8 +159,12 @@ internal sealed partial class SettingsWindow : GrayForm
             Ui.Label(page, fields[index].Label, 18, y, 300, 32);
             draft.Number(page, "Rest." + fields[index].Id, 330, y - 2, 240, 1, int.MaxValue);
         }
-        Label status = Ui.Label(page, "", 18, 330, 1000, 70);
-        Ui.Button(page, "保存放号设置", 18, 418, 220, 38,
+        Ui.Label(page, "自动放号保留时间（分钟）", 18, 306, 300, 32);
+        draft.Number(page, "Rest.ReserveMinutes", 330, 304, 240, 0, int.MaxValue);
+        Ui.Label(page, "仅用于无限服自动放号。每个角色先留出上述时间，再把剩余的强化休息时间平分为两轮。\r\n" +
+            "填 0 表示不保留。剩余时间不超过保留时间的角色会跳过。", 18, 356, 1000, 68);
+        Label status = Ui.Label(page, "", 18, 434, 1000, 70);
+        Ui.Button(page, "保存放号设置", 18, 510, 220, 38,
             () => draft.SaveWithFeedback(status, "放号设置已保存。"), true);
     }
 

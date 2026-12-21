@@ -2,30 +2,45 @@ using WowAuto.Threading;
 
 namespace WowAuto.Desktop;
 
-internal sealed record AutomaticRestRole(string Name, string Realm, string FullName, int RemainingSeconds)
+internal sealed record AutomaticRestRole(string Name, string Realm, string FullName, int RemainingSeconds, long PlannedSeconds)
 {
-    public long RoundDurationMs => 500L * RemainingSeconds;
+    public long RoundDurationMs => PlannedSeconds * 1000 / AutomaticRestPlan.RoundCount;
 }
 
-internal sealed record AutomaticRestPlan(AutomaticRestRole[] Roles, string[] Unrecorded, int ZeroRemaining)
+internal sealed record AutomaticRestPlan(AutomaticRestRole[] Roles, string[] Unrecorded, int ZeroRemaining,
+    int ReserveMinutes, int WithinReserve)
 {
-    public int Rounds => 2;
+    public const int RoundCount = 2;
+    public int Rounds => RoundCount;
 }
 
 internal sealed partial class GameSession
 {
     private void PrepareRestPlan()
     {
-        restPlan = new(accountRecords.Where(record => record.BoostedRestSeconds > 0)
-            .Select(record => new AutomaticRestRole(record.Name, record.Realm, record.FullName, record.BoostedRestSeconds!.Value)).ToArray(),
-            accountRecords.Where(record => record.BoostedRestSeconds is null).Select(record => record.FullName).ToArray(),
-            accountRecords.Count(record => record.BoostedRestSeconds == 0));
+        int reserveMinutes = settings.Rest.ReserveMinutes;
+        long reserveSeconds = 60L * reserveMinutes;
+        var roles = new List<AutomaticRestRole>();
+        var unrecorded = new List<string>();
+        int zeroRemaining = 0, withinReserve = 0;
+        foreach (var record in accountRecords)
+        {
+            if (record.BoostedRestSeconds is not int remaining)
+                unrecorded.Add(record.FullName);
+            else if (remaining == 0)
+                zeroRemaining++;
+            else if (remaining <= reserveSeconds)
+                withinReserve++;
+            else
+                roles.Add(new(record.Name, record.Realm, record.FullName, remaining, remaining - reserveSeconds));
+        }
+        restPlan = new(roles.ToArray(), unrecorded.ToArray(), zeroRemaining, reserveMinutes, withinReserve);
         plannedRestRoles = restPlan.Roles.Select(record => new RoleSettings
         {
             Name = record.Name, Realm = record.Realm, Mode = "rest", Enabled = true, Rounds = restPlan.Rounds
         }).ToArray();
         if (plannedRestRoles.Length == 0)
-            throw new InvalidOperationException("当前子战网没有已采集且剩余强化休息时长大于零的角色。");
+            throw new InvalidOperationException($"没有可放号的角色。强化休息剩余时间须超过 {reserveMinutes} 分钟，且已采集到角色记录。");
         message = $"已生成两轮自动放号清单，共 {plannedRestRoles.Length} 个角色。";
         Publish();
     }

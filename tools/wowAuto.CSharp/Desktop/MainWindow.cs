@@ -499,7 +499,7 @@ internal sealed partial class MainWindow : GrayForm
             }));
             Ui.SetText(account, current.Account ?? (rotating ? "识别中（等待选角界面）" : "未识别（开始任务后自动识别）"));
             Ui.SetText(roles, current.AutomaticRest
-                ? current.RestPlan is { } plan ? $"本次自动放号清单 · {plan.Roles.Length} 个角色 · 两轮" :
+                ? current.RestPlan is { } plan ? $"本次自动放号清单 · {plan.Roles.Length} 个角色 · 两轮 · 每个角色保留 {plan.ReserveMinutes} 分钟" :
                     busy ? "正在准备本次自动放号清单。" : "未生成自动放号清单。"
                 : key is null ? "开始任务后通过选角页角色名识别子战网，并加载该子战网角色任务。" : configuredRoleSummary);
             string remaining = !busy ? "--" : current.Phase == "scanning" && owner.automation.CharacterScanActive ? "扫描中" :
@@ -538,12 +538,24 @@ internal sealed partial class MainWindow : GrayForm
 
         private static string FormatRestPlan(AutomaticRestPlan plan)
         {
+            static string Duration(long ms)
+            {
+                long minutes = ms / 60000;
+                decimal seconds = ms % 60000 / 1000m;
+                if (seconds == 0)
+                    return $"{minutes}分钟";
+                return minutes == 0 ? $"{seconds:0.#}秒" : $"{minutes}分{seconds:0.#}秒";
+            }
+
             var lines = new List<string> { "", "第 1、2 轮（每轮按以下顺序）" };
-            lines.AddRange(plan.Roles.Select(role => $"{role.FullName}  {role.RoundDurationMs / 1000m:0.#} 秒"));
+            lines.AddRange(plan.Roles.Select(role =>
+                $"{role.FullName}  共 {Duration(role.PlannedSeconds * 1000)}，每轮 {Duration(role.RoundDurationMs)}"));
             if (plan.Roles.Length == 0)
                 lines.Add("无可安排角色");
             if (plan.ZeroRemaining > 0)
                 lines.Add($"剩余时长为零：{plan.ZeroRemaining} 个角色");
+            if (plan.WithinReserve > 0)
+                lines.Add($"保留时间内跳过：{plan.WithinReserve} 个角色");
             if (plan.Unrecorded.Length > 0)
                 lines.Add("未采集时长：" + string.Join("、", plan.Unrecorded));
             return string.Join("\r\n", lines);

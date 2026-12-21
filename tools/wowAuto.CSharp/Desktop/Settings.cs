@@ -111,6 +111,7 @@ internal sealed record RestSettings
     [Range(1, int.MaxValue)] public int DurationSeconds { get; init; } = 600;
     [Range(1, int.MaxValue)] public int Rounds { get; init; } = 5;
     [Range(1, int.MaxValue)] public int JumpIntervalSeconds { get; init; } = 60;
+    [Range(0, int.MaxValue)] public int ReserveMinutes { get; init; }
 }
 
 internal sealed record ShopSettings
