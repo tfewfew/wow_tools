@@ -26,6 +26,7 @@ $profiles = @(Get-WowToolsDeploymentProfiles -RepoRoot $repo -Flavor $Flavor -Ga
 $mutex = [Threading.Mutex]::new($false, 'Local\WowTools.AddonFix')
 $locked = $false
 $reports = @()
+$clientVersions = @{}
 $needsReview = $false
 $matchedPlugin = -not $Plugin
 try {
@@ -39,6 +40,7 @@ try {
             continue
         }
         $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($executable).FileVersion
+        $clientVersions[$profile.Flavor] = $version
         if (-not (Test-WowToolsClientVersion $profile $version)) { throw "Wrong $($profile.Flavor) client version $version." }
         $inspection = & $Python $registry inspect --flavor $profile.Flavor --addons-root $profile.AddOns
         if ($LASTEXITCODE -ne 0) { throw "Cannot inspect $($profile.Flavor) addons." }
@@ -166,7 +168,8 @@ try {
     }
     if (-not $matchedPlugin) { throw "No mapped repairs for $Plugin in the selected clients." }
     # Only send the inventory to the local helper. Its endpoints are fixed public projects.
-    $inventories = @($reports | Where-Object { $_.installed } | Select-Object client, installed, addonsRoot)
+    $inventories = @($reports | Where-Object { $_.installed } | Select-Object client, installed, addonsRoot,
+        @{Name='clientVersion'; Expression={ $clientVersions[$_.client] }})
     if (-not $LocalOnly -and $inventories.Count) {
         $previousEncoding = $OutputEncoding
         try {
@@ -182,6 +185,14 @@ try {
             if (-not $report.installed) { continue }
             $overview = $upstream.($report.client)
             $report | Add-Member -NotePropertyName upstream -NotePropertyValue $overview
+            $databases = @($overview.entries.PSObject.Properties | Where-Object { $_.Name -like 'DB/*' })
+            if ($databases.Count) {
+                $pending = @($databases | Where-Object { $_.Value.status -ne 'version-match' })
+                Write-Output "$($report.client) PRR/Raynna databases: $($databases.Count) checked, $($pending.Count) to review."
+                foreach ($db in $pending) {
+                    if ($db.Value.changedFiles) { Write-Output "  $($db.Name): $($db.Value.changedFiles -join ', ')" }
+                }
+            }
             foreach ($item in $overview.entries.PSObject.Properties) {
                 $entry = $item.Value
                 if ($entry.status -eq 'compare') {

@@ -1,4 +1,4 @@
-"""Export PRR skill requirements and named trainers from pinned public datasets."""
+"""Reproduce the historical PRR learning audit. For current data use refresh_forever_data.py."""
 
 import argparse
 import csv

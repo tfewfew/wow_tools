@@ -185,8 +185,8 @@ for _, record in ipairs(verification.referenceTrainers) do
     local sources, checked = {}, {}
     local details = index.Get(record.spellID).details
     for _, source in ipairs(details and details.trainers or {}) do sources[source.npcID] = source end
-    for _, key in ipairs({"verifiedDocumentationNPCIDs", "verifiedBetaNPCIDs", "rejectedCrossExpansionNPCIDs"}) do
-        for _, npcID in ipairs(record[key]) do
+    for _, key in ipairs({"verifiedDocumentationNPCIDs", "verifiedBetaNPCIDs", "verifiedForeverNPCIDs", "rejectedCrossExpansionNPCIDs"}) do
+        for _, npcID in ipairs(record[key] or {}) do
             assert(not checked[npcID], "A reference trainer has multiple audit dispositions")
             checked[npcID] = true
             checkedPairs = checkedPairs + 1
@@ -220,6 +220,24 @@ for _, review in ipairs(verification.recipeTrainerReviews.recipes) do
     end
 end
 local rugged = assert(index.CraftedBy(8170)[1])
+local refresh = assert(provenance.refresh)
+for spellID, teachers in pairs(refresh.addedTrainers) do
+    local bound = {}
+    for _, entry in ipairs(index.Get(tonumber(spellID)).details.trainers) do
+        assert(not bound[entry.npcID], "Duplicate teacher for recipe " .. spellID)
+        bound[entry.npcID] = true
+    end
+    for _, npcID in ipairs(teachers) do
+        local npc = assert(ns.Database.Trainers[npcID])
+        assert(bound[npcID] and npc.mapID and npc.x and npc.y, "Missing Forever trainer location")
+    end
+end
+for _, spellID in ipairs(refresh.addedRecipes) do
+    local recipe = assert(index.Get(spellID))
+    assert(recipe.item and recipe.recipeItem and recipe.reagents[1] and recipe.skill,
+        "Incomplete Forever recipe from the profession database")
+    assert(index.TaughtBy(recipe.recipeItem)[1].spellID == spellID, "Recipe scroll binding lost")
+end
 assert(rugged.spellID == 22331 and rugged.profession == 165 and rugged.skill == 225
     and rugged.yellow == 225 and rugged.gray == 225 and rugged.reagents[1][1] == 4304
     and rugged.reagents[1][2] == 6, "Rugged Leather must use its current-client learning requirement")
@@ -261,7 +279,7 @@ assert(upstream.adoptedVersion == "1.10.1" and #upstream.addedSpellIDs == 6)
 for _, spellID in ipairs(upstream.addedSpellIDs) do
     assert(index.Get(spellID), "A recipe added by upstream is missing from the runtime index")
 end
-assert(#index.AllRecipes() == current.recipesChecked + #upstream.addedSpellIDs,
+assert(#index.AllRecipes() == current.recipesChecked + #upstream.addedSpellIDs + #refresh.addedRecipes,
     "The calibrated baseline and the new upstream recipe list do not reconcile")
 for _, spellID in ipairs(upstream.absorbed.supplementedSkills) do
     local details = ns.Database.RecipeDetails[spellID]

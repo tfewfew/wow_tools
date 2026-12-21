@@ -972,16 +972,21 @@ if flavor == "forerver" then
             and bestiary.ReferenceItem(271204).drops[250660],
             "Bestiary Forever dungeon source binding failed")
         local hammer = bestiary.ReferenceItem(285289)
-        local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4223"],
+        local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4553"],
             "Bestiary omitted an observed recipe vendor")
         local referenceVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted a reference recipe vendor")
-        assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4223
-            and observedVendor.details == "Area 1657"
+        assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4553
+            and observedVendor.details == "Area 1497"
             and observedVendor.source == "Efficient Games Forever vendor observations"
             and referenceVendor.details == "Area 17"
             and referenceVendor.source == "DungeonsForeverProf Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
-        assert(bestiary.ReferenceItem(16382).drops["vendor:5815"].source
+        assert(bestiary.BundledMetadata.sourceVersion == "1.1.15"
+            and bestiary.ReferenceItem(16302).drops["vendor:12776"].source
+                == "Efficient Games earlier Forever vendor observations"
+            and bestiary.ReferenceItem(21099).drops["vendor:4223"].source
+                == "Efficient Games earlier Forever vendor observations"
+            and bestiary.ReferenceItem(16382).drops["vendor:5815"].source
                 == "Efficient Games earlier Forever vendor observations"
             and bestiary.ReferenceItem(277716).drops["vendor:3168"].source == "QuestieDB Forever metadata",
             "Bestiary earlier and QuestieDB recipe vendor provenance binding failed")
