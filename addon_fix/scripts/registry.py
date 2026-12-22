@@ -5,8 +5,16 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from string import ascii_lowercase
 import subprocess
+import sys
+from contextlib import contextmanager, ExitStack
 from datetime import datetime, timezone
+
+if __package__:
+    from . import patch_probe
+else:
+    import patch_probe
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,16 +143,45 @@ def older_baselines(plugin_root, variants, selected):
             for key in older[2:] if key not in protected]
 
 
-def inspect(flavor, addons_root):
+def probe_source(variants, root, toc, hashes):
+    """Use one direct baseline, including its equivalent LF/CRLF variants."""
+    version = toc['version']
+    direct = [v for v in variants if v[0].name in ('manifest.json', 'manifest-cn.json')
+              and not re.search(r'-(?:after-|.*upgrade|.*trial|restore-)', v[0].parent.name)]
+    if not direct:
+        raise ValueError('No direct baseline available')
+    candidates = [v for v in direct if v[1]['version'] == version] or direct
+    if version and not at_or_after(version, candidates[-1][1]['version']):
+        raise ValueError('Older or non-comparable release requires review')
+    # Mapping order distinguishes dated builds that share a TOC version.
+    latest = candidates[-1][0].parent
+    siblings = sorted((v for v in candidates if v[0].parent == latest), key=lambda v: len(v[3]))
+    if len(siblings) > 1:
+        diffs = {path.with_name(m['patch']).read_bytes().replace(b'\r\n', b'\n') for path, m, _, _ in siblings}
+        if len(diffs) != 1:
+            raise ValueError('Multiple distinct patches for this build')
+    errors = []
+    for path, manifest, _, unknown in siblings:
+        try:
+            files = patch_probe.probe(root, toc, path, manifest, unknown, hashes)
+            return path, manifest, files
+        except ValueError as error:
+            errors.append(f'{path.name}: {error}')
+    raise ValueError(' | '.join(errors))
+
+
+def inspect(flavor, addons_root, *, probe=True):
     mapping = load_mapping(flavor)
     # A single installed file often appears in several historical manifests.
     # Never reuse file observations across inspections or deployment writes.
     installed_hashes = {}
     inventory = {}
+    tocs = {}
     if addons_root.is_dir():
         for addon in sorted(addons_root.iterdir()):
             if addon.is_dir():
                 toc = read_toc(addon, INTERFACES[flavor])
+                tocs[addon.name] = toc
                 inventory[addon.name] = {key: toc[key] for key in ('version', 'toc')} if toc else {'version': None, 'toc': None}
     results = []
     for plugin, patches in mapping['plugins'].items():
@@ -195,8 +232,8 @@ def inspect(flavor, addons_root):
                     elif actual != entry['patchedSha256']:
                         unknown.append(entry['path'])
                 variants.append((manifest_path, manifest, pending, unknown))
-            variants.sort(key=lambda variant: variant[1]['version'] != installed['version'])
-            compatible = next((variant for variant in variants if not variant[3]), None)
+            compatible = min((v for v in variants if not v[3]),
+                             key=lambda v: v[1]['version'] != installed['version'], default=None)
             if compatible:
                 manifest_path, manifest, pending, _ = compatible
                 result.update(status='applicable' if pending else 'applied', manifest=str(manifest_path),
@@ -209,10 +246,25 @@ def inspect(flavor, addons_root):
                 if not installed['version']:
                     result['version'] = manifest['version']
             else:
-                result.update(status='review', reason='Source differs from maintained baselines. Check whether the problem is already fixed before rebasing.',
+                result.update(status='review', reason='Source differs from maintained baselines.',
                               variants=[{'manifest': str(path), 'unknownFiles': unknown} for path, _, _, unknown in variants])
+                if not probe:
+                    continue
+                try:
+                    path, manifest, observed = probe_source(variants, addons_root, tocs[plugin], installed_hashes)
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    result.update(probe='conflict', reason=str(error))
+                    continue
+                files = [observed.get(e['path'], e) for e in manifest['files']]
+                pending = [e for e in files if installed_hashes[e['path']] == e['originalSha256']]
+                result.pop('variants')
+                result.pop('reason')
+                result.update(status='applicable' if pending else 'applied', manifest=str(path),
+                              baselineVersion=manifest['version'], pendingFiles=pending,
+                              probe='clean' if pending else 'present', observedFiles=files)
     indexed = {(item['plugin'], item['patch']): item for item in results}
     for _ in results:
+        changed = False
         for result in results:
             if result['status'] != 'applicable':
                 continue
@@ -220,12 +272,16 @@ def inspect(flavor, addons_root):
                 dependency = indexed[(requirement['plugin'], requirement['patch'])]
                 if dependency['status'] not in ('applied', 'applicable', 'retired'):
                     result.pop('archiveCandidates', None)
+                    changed = True
                     result.update(status='review', reason=f'Required repair {dependency["plugin"]}/{dependency["patch"]} needs resolution first.')
                     break
+        if not changed:
+            break
     return {'client': flavor, 'addonsRoot': str(addons_root), 'installed': inventory, 'patches': results}
 
 
-def record_fixed(flavor, addons_root, review_file):
+@contextmanager
+def mapping_lock(flavor):
     import msvcrt
 
     repo = ROOT.parent
@@ -238,17 +294,76 @@ def record_fixed(flavor, addons_root, review_file):
         except OSError as error:
             raise ValueError('Another source review is updating this server mapping. Retry after it finishes.') from error
         try:
-            return write_fixed_review(flavor, addons_root, review_file)
+            branch = subprocess.check_output(['git', '-C', str(repo), 'branch', '--show-current'], text=True).strip()
+            if not branch or branch == 'main':
+                raise ValueError('Record patch baselines on a maintenance branch before merging.')
+            yield
         finally:
             lock.seek(0)
             msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
 
 
+def save_mapping(flavor, mapping):
+    path = ROOT / flavor / 'mapping.json'
+    replacement = path.with_suffix('.json.tmp')
+    replacement.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    replacement.replace(path)
+
+
+def baseline_directory(path, version):
+    # A channel tag or descriptive TOC version is never used as a path.
+    parent = path.parent.parent
+    label = version.lstrip('vV') if version_parts(version) else path.parent.name
+    if not (parent / label).exists():
+        return parent / label
+    stamp = datetime.now().strftime('%Y%m%d')
+    for suffix in [''] + ['-' + letter for letter in ascii_lowercase]:
+        target = parent / f'{label}-{stamp}{suffix}'
+        if not target.exists():
+            return target
+    raise ValueError(f'No free baseline directory under {parent}')
+
+
+def record_clean(flavor, addons_root):
+    """Pin successful probes from this installation. Never accept hashes supplied in a report."""
+    with mapping_lock(flavor), ExitStack() as rollback:
+        mapping = load_mapping(flavor)
+        recorded = []
+        for result in inspect(flavor, addons_root)['patches']:
+            if result['status'] != 'applicable' or result.get('probe') != 'clean':
+                continue
+            plugin = result['plugin']
+            patch = next(item for item in mapping['plugins'][plugin] if item['id'] == result['patch'])
+            path = Path(result['manifest'])
+            manifest = json.loads(path.read_bytes())
+            version = result['version'] or manifest['version']
+            target = baseline_directory(path, version)
+            data = path.with_name(manifest['patch']).read_bytes()
+            if hashlib.sha256(data).hexdigest() != manifest['patchSha256']:
+                raise ValueError(f'Patch changed while recording {path}')
+            manifest.update(version=version, files=result['observedFiles'], patch='fix.patch')
+            target.mkdir()
+            rollback.callback(target.rmdir)
+            diff = target / 'fix.patch'
+            rollback.callback(diff.unlink, missing_ok=True)
+            diff.write_bytes(data)
+            output = target / 'manifest.json'
+            rollback.callback(output.unlink, missing_ok=True)
+            output.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            patch['variants'].append(output.relative_to(ROOT / flavor / plugin).as_posix())
+            recorded.append(str(output))
+        if recorded:
+            save_mapping(flavor, mapping)
+            rollback.pop_all()
+        return {'recorded': recorded}
+
+
+def record_fixed(flavor, addons_root, review_file):
+    with mapping_lock(flavor):
+        return write_fixed_review(flavor, addons_root, review_file)
+
+
 def write_fixed_review(flavor, addons_root, review_file):
-    repo = ROOT.parent
-    branch = subprocess.check_output(['git', '-C', str(repo), 'branch', '--show-current'], text=True).strip()
-    if branch == 'main':
-        raise ValueError('Record source review in the task clone branch before merging.')
     review = json.loads(review_file.read_text(encoding='utf-8-sig'))
     mapping = load_mapping(flavor)
     patch = next(item for item in mapping['plugins'][review['plugin']] if item['id'] == review['patch'])
@@ -263,7 +378,7 @@ def write_fixed_review(flavor, addons_root, review_file):
         affected.update(item['path'] for item in manifest['files'])
     if not affected.issubset(review['files']):
         raise ValueError('Review all affected source files before retiring this patch. Include removed paths as evidence.')
-    current = next(item for item in inspect(flavor, addons_root)['patches'] if item['plugin'] == review['plugin'] and item['patch'] == review['patch'])
+    current = next(item for item in inspect(flavor, addons_root, probe=False)['patches'] if item['plugin'] == review['plugin'] and item['patch'] == review['patch'])
     if current.get('manifest'):
         raise ValueError('This installation matches our own patch or its original baseline. It does not establish an independently fixed version.')
     files = []
@@ -278,10 +393,7 @@ def write_fixed_review(flavor, addons_root, review_file):
     if threshold is None or at_or_after(threshold, review['version']):
         patch['skipFromVersion'] = review['version']
     patch['fixedEvidence'] = [item for item in patch['fixedEvidence'] if item['version'] != review['version']] + [record]
-    mapping_path = ROOT / flavor / 'mapping.json'
-    replacement = mapping_path.with_suffix('.json.tmp')
-    replacement.write_text(json.dumps(mapping, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    replacement.replace(mapping_path)
+    save_mapping(flavor, mapping)
     return {'recorded': f'{review["plugin"]}/{review["patch"]}', 'skipFromVersion': patch['skipFromVersion']}
 
 
@@ -298,15 +410,7 @@ def validate_installed(flavor, addons_root, compiler):
         manifest = json.loads(Path(result['manifest']).read_text(encoding='utf-8-sig'))
         addon = addons_root / result['plugin']
         toc = read_toc(addon, INTERFACES[flavor])
-        toc_source = toc['source']
-        for line in toc_source.splitlines():
-            relative = line.split(' [', 1)[0].strip()
-            if relative and not relative.startswith('#'):
-                if not contained(addon, relative.replace('\\', '/')).is_file():
-                    raise ValueError(f'Missing TOC dependency {result["plugin"]}/{relative}')
-        positions = [toc_source.index(relative.replace('/', '\\')) for relative in manifest.get('loadOrder', [])]
-        if positions != sorted(positions):
-            raise ValueError(f'Invalid patch load order for {result["plugin"]}')
+        patch_probe.check_targets(addon, toc, manifest)
         for entry in manifest['files']:
             path = contained(addons_root, entry['path'])
             # The selected TOC was already checked for client identity, dependencies and load order.
@@ -318,18 +422,23 @@ def validate_installed(flavor, addons_root, compiler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['inspect', 'record-fixed', 'validate'])
+    parser.add_argument('command', choices=['inspect', 'record-clean', 'record-fixed', 'validate'])
     parser.add_argument('--flavor', choices=INTERFACES, required=True)
     parser.add_argument('--addons-root', type=Path)
+    parser.add_argument('--lua-module-root', type=Path, default=ROOT.parent / '.local-backups/lua-test-runtime')
     parser.add_argument('--review-file', type=Path)
     args = parser.parse_args()
+    if args.lua_module_root.is_dir():
+        sys.path.insert(0, str(args.lua_module_root.resolve()))
     if args.command == 'validate':
         mapping = load_mapping(args.flavor)
         result = {'client': args.flavor, 'plugins': len(mapping['plugins'])}
     else:
         if args.addons_root is None:
             parser.error('--addons-root is required for installed-addon operations')
-        if args.command == 'record-fixed':
+        if args.command == 'record-clean':
+            result = record_clean(args.flavor, args.addons_root.resolve())
+        elif args.command == 'record-fixed':
             if args.review_file is None:
                 parser.error('--review-file is required')
             result = record_fixed(args.flavor, args.addons_root.resolve(), args.review_file)

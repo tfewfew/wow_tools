@@ -45,6 +45,10 @@ def main():
     import registry as addon_fix_registry
     import upstream
     upstream.validate_sources()
+    sys.path.insert(0, str(repo / 'skills/wow-tools/tests'))
+    from patch_probe_contracts import check_patch_probe
+    check_patch_probe()
+    print('PASS: patch context, reverse detection, CRLF, staging hashes and conflict checks.')
     if args.addon_fix_addons_root:
         args.installed_client.append((args.addon_fix_flavor, args.addon_fix_addons_root))
     # validate_installed loads the registry for its own client.

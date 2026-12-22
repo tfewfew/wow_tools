@@ -7,11 +7,14 @@ param(
     [string]$ReportPath,
     [switch]$CheckOnly,
     [switch]$LocalOnly,
-    [ValidateNotNullOrEmpty()][string]$Plugin
+    [ValidateNotNullOrEmpty()][string]$Plugin,
+    [string]$LuaModuleRoot
 )
 $ErrorActionPreference = 'Stop'
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $registry = Join-Path $PSScriptRoot 'scripts\registry.py'
+$registryOptions = @()
+if ($LuaModuleRoot) { $registryOptions += '--lua-module-root', $LuaModuleRoot }
 if (-not $Python) {
     $command = Get-Command python -ErrorAction SilentlyContinue
     if ($command -and $command.Source -notlike '*\Microsoft\WindowsApps\*') { $Python = $command.Source }
@@ -42,7 +45,7 @@ try {
         $version = [Diagnostics.FileVersionInfo]::GetVersionInfo($executable).FileVersion
         $clientVersions[$profile.Flavor] = $version
         if (-not (Test-WowToolsClientVersion $profile $version)) { throw "Wrong $($profile.Flavor) client version $version." }
-        $inspection = & $Python $registry inspect --flavor $profile.Flavor --addons-root $profile.AddOns
+        $inspection = & $Python -B $registry inspect --flavor $profile.Flavor --addons-root $profile.AddOns @registryOptions
         if ($LASTEXITCODE -ne 0) { throw "Cannot inspect $($profile.Flavor) addons." }
         $report = $inspection | ConvertFrom-Json
         $reports += $report
@@ -51,6 +54,9 @@ try {
         $operations = @()
         foreach ($result in $report.patches) {
             Write-Output "$($profile.Flavor)/$($result.plugin)/$($result.patch): $($result.status) (version $($result.version))."
+            if ($result.probe -eq 'clean' -or $result.probe -eq 'present') {
+                Write-Output "  Patch probe: $($result.probe) against $($result.baselineVersion), round-trip verified."
+            }
             if ($result.archiveCandidates) {
                 Write-Output "  Older baselines for review: $($result.archiveCandidates -join ', ')"
             }
@@ -108,8 +114,8 @@ try {
                 }
                 $arguments = @('-c', 'core.autocrlf=false', '-C', $stage, 'apply', '--whitespace=nowarn')
                 foreach ($entry in $operation.result.pendingFiles) { $arguments += "--include=$($entry.path)" }
-                & git @arguments --check $operation.patch
-                if ($LASTEXITCODE -ne 0) { throw "Patch preflight failed for $($operation.result.plugin)." }
+                # Applying to the disposable copy is the preflight. Check its output
+                # hashes before any backup or installation write.
                 & git @arguments $operation.patch
                 if ($LASTEXITCODE -ne 0) { throw "Patch staging failed for $($operation.result.plugin)." }
                 foreach ($entry in $operation.result.pendingFiles) {
@@ -139,9 +145,17 @@ try {
                 if ((Get-FileHash -LiteralPath (Join-Path $profile.AddOns $entry.path) -Algorithm SHA256).Hash -ne $entry.patchedSha256) { throw "Applied hash mismatch for $($entry.path)." }
             }
             Write-Output "$($profile.Flavor): applied and verified $($pendingFiles.Count) files from main $headCommit. Backups in $backup"
-            $inspection = & $Python $registry inspect --flavor $profile.Flavor --addons-root $profile.AddOns
+            $inspection = & $Python -B $registry inspect --flavor $profile.Flavor --addons-root $profile.AddOns @registryOptions
             if ($LASTEXITCODE -ne 0) { throw 'Post-application inspection failed.' }
             $reports[-1] = $inspection | ConvertFrom-Json
+            foreach ($operation in $operations) {
+                $verified = $reports[-1].patches | Where-Object {
+                    $_.plugin -eq $operation.result.plugin -and $_.patch -eq $operation.result.patch
+                }
+                if ($verified.status -ne 'applied') {
+                    throw "Post-application verification failed for $($operation.result.plugin)/$($operation.result.patch)."
+                }
+            }
         } catch {
             $failure = $_
             foreach ($entry in $written) {
