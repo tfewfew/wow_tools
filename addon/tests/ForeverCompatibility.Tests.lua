@@ -981,7 +981,7 @@ if flavor == "forerver" then
             and referenceVendor.details == "Area 17"
             and referenceVendor.source == "DungeonsForeverProf Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
-        assert(bestiary.BundledMetadata.sourceVersion == "1.1.15"
+        assert(bestiary.BundledMetadata.sourceVersion == "1.1.16"
             and bestiary.ReferenceItem(16302).drops["vendor:12776"].source
                 == "Efficient Games earlier Forever vendor observations"
             and bestiary.ReferenceItem(21099).drops["vendor:4223"].source

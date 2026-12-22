@@ -18,9 +18,9 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
-          "profession-panel-close/12.18.0/manifest.json",
           "profession-panel-close/12.19.0/manifest.json",
-          "profession-panel-close/12.21.0/manifest.json"
+          "profession-panel-close/12.21.0/manifest.json",
+          "profession-panel-close/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -29,9 +29,9 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.19.0/manifest.json",
           "minimap-quest-icons-only/12.20.0/manifest.json",
-          "minimap-quest-icons-only/12.21.0/manifest.json"
+          "minimap-quest-icons-only/12.21.0/manifest.json",
+          "minimap-quest-icons-only/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -136,9 +136,9 @@
         "id": "bigfoot-minimap-button",
         "description": "保留大脚本体按钮在小地图上，由 PIG 收纳其他插件的按钮。",
         "variants": [
-          "bigfoot-minimap-button/11.409/manifest.json",
           "bigfoot-minimap-button/11.412/manifest.json",
-          "bigfoot-minimap-button/11.432/manifest.json"
+          "bigfoot-minimap-button/11.432/manifest.json",
+          "bigfoot-minimap-button/11.434/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -150,7 +150,8 @@
         "description": "禁用大脚小地图按键包，保留大脚设置按钮和右键菜单。",
         "variants": [
           "minimap-button-only/3.80.2.276/manifest.json",
-          "minimap-button-only/3.80.2.276-installed/manifest.json"
+          "minimap-button-only/3.80.2.276-installed/manifest.json",
+          "minimap-button-only/3.80.2.282/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -190,5 +191,29 @@
         ]
       }
     ]
+  },
+  "verifiedPackages": {
+    "!Pig": {
+      "fileId": 10500091,
+      "filename": "!Pig11.434.zip",
+      "version": "11.434",
+      "packageSha256": "3c2224c942874cac7ad024ef5f7db7b5fd1687ffacc7c0a7ca8acc38fc044b0a",
+      "filesSha256": "b0c0c0f4b08110978ae1fff0e6d009d5ec271bc907f58a27712e7055afff6043",
+      "manifests": [
+        "bigfoot-minimap-button/11.434/manifest.json"
+      ]
+    },
+    "Questie": {
+      "fileId": 10522541,
+      "filename": "Questie-v12.22.0.zip",
+      "version": "12.22.0",
+      "packageSha256": "690e506a1daa88fae89ebb31ce484d51b4b4d9cc0badb01020f59071c313a4ca",
+      "filesSha256": "ac710844e87422e779996d4c11811c13d6ab85bb8a13650d2194dd511cb57bb3",
+      "manifests": [
+        "profession-panel-close/12.22.0/manifest.json",
+        "minimap-quest-icons-only/12.22.0/manifest.json",
+        "mount-up-icon/12.21.0/manifest.json"
+      ]
+    }
   }
 }

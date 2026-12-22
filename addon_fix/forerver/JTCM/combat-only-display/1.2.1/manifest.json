@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "plugin": "JTCM",
+  "id": "combat-only-display",
+  "version": "1.2.1",
+  "patch": "fix.patch",
+  "patchSha256": "4df79c1c85ff38bb92a954d17ffa2159484174604234d7042a3ff3a56e08654c",
+  "files": [
+    {
+      "path": "JTCM/CombatMonitor/PlayerResource.lua",
+      "originalSha256": "542aa3d9ade6a5020e72a127726c839ede67b9e0fa46f1004446de62f91150d3",
+      "patchedSha256": "f54df144c19c3ccb510cdc80060dfe376c2b3086746c1069d0af4acd36b64957"
+    },
+    {
+      "path": "JTCM/CombatMonitor/Runtime.lua",
+      "originalSha256": "cb8393d8fd1b4206cf755c5a939eeb0ee59322ef5aed5355eb7baee39ce11720",
+      "patchedSha256": "bf43f55c91d42982c199c717a496033973f1e76acacdbb4ca89d97f1cd1f3e5c"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeCore.lua",
+      "originalSha256": "9d4265623fe2bfa361b3be616df059e641337abbaeb984f4ba04247a2ddf6711",
+      "patchedSha256": "679833cb8a18ee474d981845bc271233b23d35dc4db641df07b438ec86556ec4"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeLayout.lua",
+      "originalSha256": "e456bb09302ea66412257a776bd12ea7ce416c6bb007da08643cb5d4e87b88fb",
+      "patchedSha256": "db15965bb974e4cbe3c07580df13283d0e60bf9c13dc0ba8c64d6a982c5f5d17"
+    },
+    {
+      "path": "JTCM/CombatMonitor/RuntimeWidgets.lua",
+      "originalSha256": "0e36095218b60cb6195bc6edf94edbb96d59c1ee085190809d3c336a330ff8f1",
+      "patchedSha256": "9490d2f22e320acd8e3915ff8aa966b02a83dcfb50703e9f0056af5ce34cd281"
+    },
+    {
+      "path": "JTCM/Locale/enUS.lua",
+      "originalSha256": "aeb6733923fad1f97c0cdb604c87d783ea0289fc4a2bc6978d640db7de41880e",
+      "patchedSha256": "2f93c3b8596b79028680fd047e90f63d0789d7ec12fb21842a34e6d8cc609a57"
+    },
+    {
+      "path": "JTCM/UI/Settings/CombatMonitor.lua",
+      "originalSha256": "650cc5eeaf30a5422be4b8e1dc663f5799052c8ee0332a3f58f6717164d7902e",
+      "patchedSha256": "ef0d9b3b0b2d3f6580f598fd813e51c1aa1a954be274f7c1e704c6e7cbcc64bc"
+    }
+  ],
+  "loadOrder": [
+    "Locale/enUS.lua",
+    "CombatMonitor/RuntimeCore.lua",
+    "CombatMonitor/RuntimeWidgets.lua",
+    "CombatMonitor/RuntimeLayout.lua",
+    "CombatMonitor/Runtime.lua",
+    "CombatMonitor/PlayerResource.lua",
+    "UI/Settings/CombatMonitor.lua",
+    "Core/Persistence.lua",
+    "Core/JTCM.lua"
+  ]
+}

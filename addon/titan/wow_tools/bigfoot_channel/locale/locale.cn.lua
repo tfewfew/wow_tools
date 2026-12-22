@@ -174,7 +174,7 @@ if GetLocale() == "zhCN" then
     BINDING_NAME_BFCOFFICER = "官员频道发言"
     BINDING_NAME_BFBIGFOOTCHANNEL = "大脚世界频道发言"
     BFCHANNEL_MUTE_LABEL = "屏蔽大脚世界频道"
-    BFCHANNEL_MUTE_DESC = "屏蔽大脚世界频道,不再收到此频道的消息。"
+    BFCHANNEL_MUTE_DESC = "在主聊天窗口中屏蔽或恢复大脚世界频道及已加入的所有分线。"
     BFRAIDER_AD = "[大脚一句话攻略] -- "
     ------个人属性通报
     StatReport_Strings_COMMA = ","

@@ -6,13 +6,13 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.7（整合包） | 204ab92a442a7a33a71decf777c7d4fcec930fbb，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-18 | BF-01、BF-02、BF-03、BF-04 | 113 个输入中 6 个发生变化。采用主聊天窗口的屏蔽状态检查与延迟同步，保留宿主设置、频道重试及本服天赋接口 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.8（整合包） | f18ace2864e26e141e697f53eb148622f3cc1290，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-22 | BF-01、BF-02、BF-03、BF-04 | 上游将 ChannelFilter 并入 BigFootChat。同步已加入的世界频道分线和 AceConfig 排序接口，保留宿主过滤、入频重试及配置 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
-| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/10136758) | 2.4.17 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-21 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09、RB-10、RB-11 | QuestieDB 1.1.15 快照与 71542 配方商人 |
-| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10160687) | 1.10.1 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-21 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17、PR-18、PR-19、PR-20 | LibProfessionDB 1.10.4、训练师实测与 71542 离线材料库 |
+| raynna_bestiary | Raynna's Bestiary | [Raynna 官方发布包](https://www.curseforge.com/wow/addons/beastiary/files/10136758) | 2.4.17 | 上游未公布 Git commit，发布包及独立数据输入指纹见 raynna_bestiary/SOURCE.json | 2026-12-22 | RB-01、RB-02、RB-03、RB-05、RB-06、RB-07、RB-08、RB-09、RB-10、RB-11 | QuestieDB 1.1.16 快照与 71542 配方商人 |
+| prr | PRR | [izicawow 官方发布包](https://www.curseforge.com/wow/addons/prr/files/10160687) | 1.10.1 | 上游未公布 Git commit，发布包 SHA256 与文件指纹见 prr/SOURCE.json | 2026-12-22 | PR-01、PR-02、PR-03、PR-05、PR-06、PR-07、PR-09、PR-10、PR-11、PR-12、PR-13、PR-14、PR-15、PR-16、PR-17、PR-18、PR-19、PR-20 | LibProfessionDB 1.10.4、训练师实测与 71542 离线材料库 |
 | lueur | Lueur | [Armytille 官方发布包](https://www.curseforge.com/wow/addons/lueur/files/10084248) | 2.2.1 | 发布包 10084248，SHA256 及文件指纹见 lueur/SOURCE.json | 2026-12-08 | LU-01、LU-02 | 按最后写入值还原受管变量，兼容钓鱼插件临时延长交互距离 |
 
 ## 客户端资源包
@@ -62,7 +62,7 @@
 - RB-08 物品来源按无限服原生悬停提示的主数据与请求参数识别。依照 bebcb6bf309cf41b41bd74f8ca651e6a105b2676 的 TooltipDataHandler，接受物品 ID、物品链接与背包格入口，并跳过追加的预览数据。迅猛龙肉卷食谱以 250184 查血沼鞭尾龙，成品 250076 沿用独立物品来源。
 - RB-09 物品来源窗按成品 ID 调用 PRR 1.8.0 的 `RecipeIndex.CraftedBy`，逐条显示可用制造配方与所属专业。左键点击制造业来源时，将成品 ID 和配方法术 ID 传给 PRR，打开配方页并定位到该配方。配方索引沿用 PRR 的扫描和修正，无额外持久化。PRR 停用时继续显示现有来源。接口检查使用迅猛龙肉卷及其食谱核对成品与图纸的 ID 和来源。
 - RB-10 `raynna_bestiary/Bestiary.lua` 在物品来源窗的「固定」左侧加入「PRR」。点击后关闭来源窗，并用当前物品 ID 打开 PRR 配方页。按钮随物品来源和 PRR 加载状态显示，复用制造业来源跳转的提示框清理及查看键处理。
-- RB-11 按 QuestieDB 1.1.15 Forever 的 TOC 重建实体、关系和坐标。按 DungeonsForeverProf 2.0.4 的 71542 数据和 Efficient Games 21 份商人记录重新核对，948 个物品共 1,875 条关联，新增 24 条。物品 253665 与 NPC 11557 的旧关系仅列为历史来源。保留剥皮、双列与原生提示，NorgannonDB 1.7.1 和 ClassicDB 整库输入未变。
+- RB-11 按 QuestieDB 1.1.16 Forever 的 TOC 重建实体、关系和坐标。按 DungeonsForeverProf 2.0.4 和 Efficient Games 的 21 份商人记录核对 948 件物品的 1,875 条关联。137 条取得 71542 商人记录，其中 4 条原为历史记录。保留旧审查、剥皮、双列与原生提示，NorgannonDB 1.7.1 和 ClassicDB 整库未变。
 - PR-01 保留宿主接入。`prr/Bootstrap.lua`、`Integration.lua`、`files.xml` 与业务文件采用延迟 RegisterSource 初始化、独立命名空间、宿主 Ace3 和专用 JSON 库，配置为 `wowDetectorDB.prr.db`。停用时跳过业务事件、提示钩子与计时器，保留 `/prr` 及配方查询、规划。
 - PR-02 保留设置与迁移接入。Ace 设置以 WoWToolsPRR 嵌入统一页面，部署按账号直接迁移 PRRDB 并归档原目录，收编源码移除旧配置导入入口。依据为 7c38572、e3a1ac8。1.6.0 的新增选项由原版声明提供，由宿主 AceConfig 渲染。
 - PR-03 保留中文默认与补译。`prr/config/defaults.lua`、`core.lua`、`components/options_panel.lua`、`lang/en.lua`、`lang/zh.lua` 默认使用中文，首次将旧自动语言配置转为中文，保留用户明确指定的其他语言，中文优先列出并补齐标题。依据为收编后的 f09b9c4。
@@ -91,7 +91,7 @@
 - PR-18 `prr/components/item_window.lua` 的 `ShowItemRecipes` 清空旧搜索并通过现有 `SetItem` 打开配方页。Raynna 物品按钮、制造业来源跳转和 PRR 物品历史共用此入口，沿用现有配方索引及物品历史。
 
 - PR-19 PRR 配方用途、附魔目标及链接窗口在 `ui/panel.lua` 创建时使用 `DIALOG` 层，复用原有的 `Show` 和 `SetShown` 后置提层。Raynna 跳转到已打开的配方用途窗口时也会将其提到 wow_tools 设置前方。
-- PR-20 [LibProfessionDB 1.10.4](https://www.curseforge.com/wow/addons/libprofessiondb/files/10463530) 按 71542 教学物品、法术、材料、成品和专业表验证 7 条新增配方。保留 10621、10647 已审查的专精门槛和手工修正优先级。保留旧 MIT 声明，增加 GPLv3 许可。[Efficient Games](https://github.com/JIVESCORP/eg-link-output-wowf/tree/f1cb54d16533b99894154b558d25072822b013e9/data/wowf) 按专业与法术核对 21 份正式服训练师记录，新增 1,358 对，其中 489 对取得本服证据。当前 434 条配方对应 194 位训练师。PRR 1.10.1 与 Raynna 2.4.17 主包未变，各自保留宿主接入。[数据输入和指纹](../../skills/wow-tools/data/forever-databases.json)
+- PR-20 [LibProfessionDB 1.10.4](https://www.curseforge.com/wow/addons/libprofessiondb/files/10463530) 按 71542 教学物品、法术、材料、成品和专业表验证 7 条新增配方。保留 10621、10647 已审查的专精门槛和手工修正优先级。保留旧 MIT 声明，增加 GPLv3 许可。[Efficient Games](https://github.com/JIVESCORP/eg-link-output-wowf/tree/36695d3301cdd49d4787ae2cca20547ae95e7a7e/data/wowf) 按专业与法术核对 21 份正式服训练师记录，新增 1,358 对，其中 489 对取得本服证据。12 月 22 日复核 4 个构建的补录，434 条配方对应 194 位训练师，结果未变。PRR 1.10.1 与 Raynna 2.4.17 主包未变，各自保留宿主接入。[数据输入和指纹](../../skills/wow-tools/data/forever-databases.json)
 
 ## 已回退适配
 
@@ -106,7 +106,7 @@
 
 - 大脚按官方发布 manifest 的 commit、完整包 MD5、原始文件指纹核对。时光服聊天业务源与原采用安装副本在去除 BOM 和换行差异后相同。无限服新版 core.lua 的频道加入和消息值处理，以及 statReport.lua / frame.xml 的逐帧编辑框查找，由现有 BF-02 / BF-03 适配覆盖。
 - BF-03 保留频道名称与索引类型检查、宿主世界频道入口和本服天赋接口。聊天和战报遵循当前客户端的受限状态，发送战报前检查插入结果，失败时仅本地预览。
-- BF-04 复用宿主 Ace3 与 LibStub，保留统一 Ace 配置容器和两服接口适配。时光服官方整合包中的 AceConfigDialog 为较早基线，采用现有宿主与无限服官方包同版本运行库并保留本地接口修改。各来源文件与包指纹记录在 SOURCE.json。
+- BF-04 复用宿主 Ace3 与 LibStub，保留统一配置容器和客户端接口适配。官方包已同时提供 AceConfigDialog 95 与 AceConfigRegistry 24，采用原版排序支持，移除旧版库替换。
 - ls_Toasts 采用 120105.06，新增默认皮肤 SLUG 字体标记。3D头像采用 1.0.11，吸收上游队伍动画、显示恢复、失败模型重试与原头像透明度处理，重新应用宿主挂接和像素风设置。现有独立适配的调用链继续适用，当前清单逐项保留。
 - PetXPBarPlus 官方最新正式版为 1.3.1，采用的 tag commit 已匹配。Better Vendor UI 最新正式包仍为 1.3.1 / 9436965，下载 SHA256 与已采用发布包一致。其余模块按本服表内官方文件和指纹核对。
 
@@ -256,3 +256,8 @@
 - [JTCM_A261221.zip](https://www.curseforge.com/wow/addons/jtcm/files/10481352)（SHA-256 `6e4e91f699dd2a4a8bcb8b019d346590b19d4bd58af765e05636801859f4d317`）的 TOC 为 1.1.0。CreateFormLayoutPool 为不同形态建立容器，图标、进度条和侧栏沿用各自的父框架。为形态容器接入战斗显示开关，保留布局编辑、连击点和资源条显示。RuntimeCore 仍会开启原生冷却管理器，保留角色级开关恢复适配。
 - [DungeonsForever 2.2.75](https://www.curseforge.com/wow/addons/dungeonsforever/files/10483456) 的 MapWindow 更新当前地图和跟随逻辑，ZoneHint 补充传承技能就绪角色名。沿用地图主窗 1 秒、迷你窗 2 秒的定期同步，保留逐帧跟随、背包和任务事件的合并刷新以及掉落核查。
 - 本机 !Pig 11.434 的交互设置仍由 PIGA.Interaction 读取，继续停用 Farm 默认值补丁。银行物品标签修复仍适用。[RareScanner 1.60.1.25](https://www.curseforge.com/wow/addons/rarescanner/files/10476871)（SHA-256 `5005eb210f3734ba8f1ca286388a2578e4ebb9ab90edf1f6ff9de8fdecbc8b9e`）与更新后的本机源码一致，恢复图书过滤和战斗地图标记。[EasyFrames v1.5.0](https://www.curseforge.com/wow/addons/easy-frames/files/10479654)（SHA-256 `507d2a71cb9c2a6675a4e3ca93829005c88cc0e0d32917d6f3497994b7566850`）与本机一致。
+
+### 2026-12-22 大脚聊天 1.60.1.8
+
+- BF-02 部分由上游吸收。BigFootChat/ChannelFilter.lua 和 frame.xml 已内置公共频道按钮，宿主继续使用原配置和过滤器，避免重复注册。core.lua 采用按频道名同步世界频道各分线的逻辑，沿用宿主配置和战斗限制。
+- BF-04 采用新版 AceConfig 的 sorting 支持。BF-01、BF-03 的命名空间、加载开关、聊天保护和战报处理仍由宿主提供。

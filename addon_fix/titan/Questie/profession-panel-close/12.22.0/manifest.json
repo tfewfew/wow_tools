@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "profession-panel-close",
+  "version": "12.22.0",
+  "patch": "fix.patch",
+  "patchSha256": "28999517f8bb7d03ee449815dcf3dbbf3efdc0bb9eebac82084f45a4d079d42e",
+  "files": [
+    {
+      "path": "Questie/Modules/QuestieProfessions.lua",
+      "originalSha256": "ab245f541fda20e6049bbd562bbdfea35f7fbab659695eb447a04b3eb4f493ed",
+      "patchedSha256": "7950b28f69f57f26df897fc1f593f79e7f92380da488cf87558a97b86c7f40cb"
+    },
+    {
+      "path": "Questie/Modules/EventHandler/EventHandler.lua",
+      "originalSha256": "d5a22d0145790d5ba785de5c4a49f44341268af4515d33c20b177cadf0db2ff9",
+      "patchedSha256": "db136a2f5f3fe7d228957ff3c57b4aa6a354d8540ba8c8c048583cd515327c28"
+    }
+  ],
+  "loadOrder": [
+    "Modules/QuestieCompat.lua",
+    "Modules/Expansions.lua",
+    "Modules/QuestieProfessions.lua",
+    "Modules/EventHandler/EventHandler.lua",
+    "Modules/Map/ProfessionStations.lua"
+  ]
+}

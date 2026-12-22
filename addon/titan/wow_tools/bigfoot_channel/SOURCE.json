@@ -1,16 +1,16 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "3.80.2.281（整合包）",
+  "version": "3.80.2.282（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/classic_titan",
-  "upstreamCommit": "73449dc9f59fcd263293b3bdd4fde8ad58d24d6c",
-  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.281",
-  "packageSHA256": "98767a3c2d839395a34f85807922ae96ee1642c9d6c770a0cf5418dc69e3e743",
-  "packageMD5": "d29b349bc3180fc1f3f10c6aa81b0136",
+  "upstreamCommit": "592d4b8e97b53caa5d388e386e3d62212db0c916",
+  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.282",
+  "packageSHA256": "af63f9964d298a123324297c8323f5055fa361c5efb0e0b3ab49547b30a3a6d1",
+  "packageMD5": "0f98e0a35f8a957bd17d4bfa5158b11b",
   "sourceFiles": {
     "ChannelFilter.lua": {
-      "path": "Interface/AddOns/ChannelFilter/ChannelFilter.lua",
-      "sha256": "f8155e3bd291090c37d903a33c33bec71ed37a07b20089c31cf7539e7ae5d49b"
+      "path": "Interface/AddOns/BigFootChat/ChannelFilter.lua",
+      "sha256": "d79c34c6e5576800e6da4c9785cf1bf23a8d043af3091ad3acd21ca6e36f82f1"
     },
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -18,15 +18,15 @@
     },
     "config.lua": {
       "path": "Interface/AddOns/BigFootChat/config.lua",
-      "sha256": "5c38131532f39117b6c60c20f798aa8af5752886f655eb3b46a2405f4b478f57"
+      "sha256": "3ba08109b66375579f11a1456feb55e11884ccdf2acd4427b8aaea4907f6732f"
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "81f7492bd1344effa6f58a8c1b3d25a621c4147fd5e650dcf665073ab7f8876e"
+      "sha256": "b9eacdb9e3d2d03ded54d9de381e3d4aebdfa5cb292abe4237fceec5be4e5e17"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
-      "sha256": "73dc3d9d9a60ac930f3073054fd78da0c9dda0ab6e01a1887df6c13df5b800ea"
+      "sha256": "ca70ff68cc00259fe7b20fdfcb71c9b73c0ae01e4ccf27cbb6878f74faa8e749"
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
@@ -286,15 +286,15 @@
     },
     "locale/locale.cn.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.cn.lua",
-      "sha256": "f643c40ded769e66a3368f2171ab756e46c22e604b1f8b8541a499a19e33c2be"
+      "sha256": "b05b9c681fe7d14ebf08ccd61738ff3ce9d02a5a5ac06dae9ad8d7f57d27a472"
     },
     "locale/locale.en.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.en.lua",
-      "sha256": "0b3b7d0816aa13e531302f4231b8bd153f6a29888f3084e631ff1adc43fc828a"
+      "sha256": "397c18a4c3924f349c31e3aa8c411795057d75e072d684816ff74e99859eeec6"
     },
     "locale/locale.tw.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.tw.lua",
-      "sha256": "a69695c0bc06398a64053a6e5f6603d4c0ddf007b7850ec3602f91107ea100f8"
+      "sha256": "72300930f339278ed8ea6cc5a7f85df14f63f8185183cb095cc98820fb1a6f5c"
     },
     "Media/bigfoot.tga": {
       "path": "Interface/AddOns/BigFoot/Media/bigfoot.tga",
@@ -370,11 +370,11 @@
     },
     "Libs/Ace3/AceConfig-3.0/AceConfigDialog-3.0/AceConfigDialog-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceConfig-3.0/AceConfigDialog-3.0/AceConfigDialog-3.0.lua",
-      "sha256": "bdcf98ae7a5556c2f691ef357c4921a2d723bab79a3e150c50bab9bb7aa9ef92"
+      "sha256": "257425101383c9ada93744d1c3234f0e0f8d76689bcce98b484d1347581ea5b4"
     },
     "Libs/Ace3/AceConfig-3.0/AceConfigRegistry-3.0/AceConfigRegistry-3.0.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceConfig-3.0/AceConfigRegistry-3.0/AceConfigRegistry-3.0.lua",
-      "sha256": "641e286ab88f822ebe5b47ba1fa6c1164320e49d62ade9f79827f5c0f7bbdbb6"
+      "sha256": "54bdc43d48121ea5eefc1b261ba4968e47d1d9ba1055cdd1d30abf2ab5cebe1d"
     },
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-BlizOptionsGroup.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIContainer-BlizOptionsGroup.lua",
@@ -463,14 +463,18 @@
     "Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Slider.lua": {
       "path": "Interface/AddOns/!!!Libs/Ace3/AceGUI-3.0/widgets/AceGUIWidget-Slider.lua",
       "sha256": "d4aab13b831961cbef9c0639ba2f08c0d7ac1baae7e2d4de7621cea61850de37"
+    },
+    "ChannelFilter.xml": {
+      "path": "Interface/AddOns/BigFootChat/ChannelFilter.xml",
+      "sha256": "c7e920cc3edea00f50b2b9e2e4adddf150a038873da85511b7e5a00035bebfdc"
     }
   },
   "localOverlays": [
     "Host namespace, settings, load switches, media and saved-variable migration",
-    "World channel and ChannelFilter retained from the adopted installation",
+    "Keep the host filter, cooldowns and saved settings. The upstream ChannelFilter now ships inside BigFootChat.",
     "Host channel and chat filters, client-specific talent APIs and guarded report insertion. Upstream now resolves the active chat box on demand.",
-    "Host Ace3 bindings and typed client compatibility; Titan uses the shared newer host library baseline",
-    "Use the primary-window mute guard from upstream with host settings and deferred world-channel join retries."
+    "Shared host Ace3 bindings with client-specific API guards. AceConfigDialog 95 and AceConfigRegistry 24 are from this release.",
+    "Sync joined World channels and numbered branches on the main chat frame. Keep profile settings, opt-in join retries and the host public-channel filter."
   ],
-  "checkedAt": "2026-12-18"
+  "checkedAt": "2026-12-22"
 }

@@ -7,6 +7,7 @@ local modules = {
     QuestieLib = {AddonPath = "Interface\\AddOns\\Questie\\"},
     l10n = {translations = setmetatable({}, {__index = function(_, name) return {[name] = true} end})},
     QuestieCombatQueue = {Queue = function(_, callback) assert(type(callback) == "function") end},
+    QuestieTracker = {QueueUpdate = function() end},
     AvailableQuests = {CalculateAndDrawAll = function() end},
 }
 local createdModules = {}

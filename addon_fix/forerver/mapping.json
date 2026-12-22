@@ -159,9 +159,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.29/manifest.json",
           "combat-only-display/1.0.30/manifest.json",
-          "combat-only-display/1.1.0/manifest.json"
+          "combat-only-display/1.1.0/manifest.json",
+          "combat-only-display/1.2.1/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -170,9 +170,9 @@
         "id": "restore-cooldown-viewer",
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
-          "restore-cooldown-viewer/1.0.28/manifest.json",
           "restore-cooldown-viewer/1.0.30/manifest.json",
-          "restore-cooldown-viewer/1.1.0/manifest.json"
+          "restore-cooldown-viewer/1.1.0/manifest.json",
+          "restore-cooldown-viewer/1.2.1/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -186,7 +186,8 @@
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
           "background-scans/2.2.74/manifest.json",
-          "background-scans/2.2.75/manifest.json"
+          "background-scans/2.2.75/manifest.json",
+          "background-scans/2.2.76/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -209,9 +210,9 @@
           "dungeon-loot-audit/2.2.50/manifest.json",
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
-          "dungeon-loot-audit/2.2.70/manifest.json",
           "dungeon-loot-audit/2.2.73/manifest.json",
-          "dungeon-loot-audit/2.2.74/manifest.json"
+          "dungeon-loot-audit/2.2.74/manifest.json",
+          "dungeon-loot-audit/2.2.76/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -261,10 +262,10 @@
         "id": "background-scans",
         "description": "专业跟随HUD每5秒更新，专业页悬停同步0.25秒。",
         "variants": [
-          "background-scans/2.0.4-20261219/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest-cn.json",
-          "background-scans/2.0.4-20261220/manifest.json"
+          "background-scans/2.0.4-20261220/manifest.json",
+          "background-scans/2.0.4-20261222/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -444,9 +445,9 @@
         "id": "profession-panel-close",
         "description": "专业数据在关闭角色技能面板时刷新一次，保留初始采集及原有分类折叠状态。",
         "variants": [
-          "profession-panel-close/12.18.0/manifest.json",
           "profession-panel-close/12.19.0/manifest.json",
-          "profession-panel-close/12.21.0/manifest.json"
+          "profession-panel-close/12.21.0/manifest.json",
+          "profession-panel-close/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -468,9 +469,9 @@
         "variants": [
           "tracker-details-on-open-map/12.13.0/manifest.json",
           "tracker-details-on-open-map/12.13.0/upgrade-popup.json",
-          "tracker-details-on-open-map/12.19.0/manifest.json",
           "tracker-details-on-open-map/12.20.0/manifest.json",
-          "tracker-details-on-open-map/12.21.0/manifest.json"
+          "tracker-details-on-open-map/12.21.0/manifest.json",
+          "tracker-details-on-open-map/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -496,9 +497,9 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.19.0/manifest.json",
           "minimap-quest-icons-only/12.20.0/manifest.json",
-          "minimap-quest-icons-only/12.21.0/manifest.json"
+          "minimap-quest-icons-only/12.21.0/manifest.json",
+          "minimap-quest-icons-only/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -516,7 +517,8 @@
         "id": "combat-map-layer",
         "description": "为 OpenMap 战斗视图提供世界地图标记的公共子框体，保留原生共享定位点及 Questie 的图标回收。",
         "variants": [
-          "combat-map-layer/12.21.0/manifest.json"
+          "combat-map-layer/12.21.0/manifest.json",
+          "combat-map-layer/12.22.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -613,22 +615,22 @@
   },
   "verifiedPackages": {
     "JTCM": {
-      "fileId": 10481352,
-      "filename": "JTCM_A261221.zip",
-      "version": "1.1.0",
-      "packageSha256": "6e4e91f699dd2a4a8bcb8b019d346590b19d4bd58af765e05636801859f4d317",
-      "filesSha256": "3223fb95061d21e8187bc7eb06d3fa6c763f013b4f9f2816c6112c7030d57ad1",
+      "fileId": 10520060,
+      "filename": "JTCM_A261222v3.zip",
+      "version": "1.2.1",
+      "packageSha256": "8e117fdfe899aa0747fe1c0127cb786352a54525a7c7a6e1fb9a6b369a074f7f",
+      "filesSha256": "fbf17aaecdda079b87db8247374870c88e89964e12ab6279ecd4abd3dfb02662",
       "manifests": [
-        "combat-only-display/1.1.0/manifest.json",
-        "restore-cooldown-viewer/1.1.0/manifest.json"
+        "combat-only-display/1.2.1/manifest.json",
+        "restore-cooldown-viewer/1.2.1/manifest.json"
       ]
     },
     "DialogueUI": {
-      "fileId": 9666149,
-      "filename": "DialogueUI-1.0.7-d.zip",
-      "version": "1.0.7 c",
-      "packageSha256": "e63b91680993887940dac0dac8d04fcb766da0a1683ed35aad4b2764511660d7",
-      "filesSha256": "df3f530855bb8eee2b569a4ed683a1fd9977c6cc478171b61ddef31dd7a06273",
+      "fileId": 10500427,
+      "filename": "DialogueUI-1.0.7-e.zip",
+      "version": "1.0.7 e",
+      "packageSha256": "5cc94a8325c662aaef56103c3f8dc87c08bfa76e382bcae5cb5f142074a7275b",
+      "filesSha256": "785912b2fd1b2c824e7a364c8f7f43b55297f9dd0660f4b365d6dde7baa475a4",
       "manifests": []
     },
     "Plater": {
@@ -639,6 +641,32 @@
       "filesSha256": "ee62d94d5c5b12b771f28d4b4d7c3677829ddf789530aaba99634aa73c623c69",
       "manifests": [
         "initial-nameplate-refresh/Plater-v664-Forever-bind-retry/manifest.json"
+      ]
+    },
+    "!Pig": {
+      "fileId": 10500091,
+      "filename": "!Pig11.434.zip",
+      "version": "11.434",
+      "packageSha256": "3c2224c942874cac7ad024ef5f7db7b5fd1687ffacc7c0a7ca8acc38fc044b0a",
+      "filesSha256": "b0c0c0f4b08110978ae1fff0e6d009d5ec271bc907f58a27712e7055afff6043",
+      "manifests": [
+        "bank-item-labels/11.401/manifest.json"
+      ]
+    },
+    "Questie": {
+      "fileId": 10522541,
+      "filename": "Questie-v12.22.0.zip",
+      "version": "12.22.0",
+      "packageSha256": "690e506a1daa88fae89ebb31ce484d51b4b4d9cc0badb01020f59071c313a4ca",
+      "filesSha256": "ac710844e87422e779996d4c11811c13d6ab85bb8a13650d2194dd511cb57bb3",
+      "manifests": [
+        "profession-panel-close/12.22.0/manifest.json",
+        "quest-log-coalesce/12.21.0/manifest.json",
+        "tracker-details-on-open-map/12.22.0/manifest.json",
+        "tracker-details-without-native-button/12.21.0/manifest.json",
+        "minimap-quest-icons-only/12.22.0/manifest.json",
+        "mount-up-icon/12.21.0/manifest.json",
+        "combat-map-layer/12.22.0/manifest.json"
       ]
     }
   }

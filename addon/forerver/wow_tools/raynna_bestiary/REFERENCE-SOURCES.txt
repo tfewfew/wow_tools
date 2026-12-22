@@ -176,3 +176,12 @@ f1cb54d16533b99894154b558d25072822b013e9 (CC BY 4.0, https://efficient.games).
 Historical records are distinct from current-build observations. There are
 1,875 unique offers for 948 recipe items. See skills/wow-tools/data/forever-databases.json
 for input fingerprints. The ClassicDB full snapshot and NorgannonDB are unchanged.
+
+2026-12-22 Forever references
+----------------------------
+QuestieDB 1.1.16 Forever (5a68449a377a079b5266ded5ce8bcc132586de17)
+supplies Metadata.lua, Relations.lua and Locations.lua. The exporter
+and license are unchanged. Efficient Games (https://efficient.games,
+CC BY 4.0) revision 36695d3301cdd49d4787ae2cca20547ae95e7a7e updates four
+builds. All 1,875 item and vendor pairs remain. Build 71542 now confirms
+137 pairs previously sourced from DungeonsForeverProf or older builds.

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Questie",
+  "id": "combat-map-layer",
+  "version": "12.22.0",
+  "patch": "fix.patch",
+  "patchSha256": "503a0d5bc2aafce48c62a4c3f33d2d018f05b22cd3f9403ab4792a8962b40af4",
+  "files": [
+    {
+      "path": "Questie/Libs/HereBeDragons/HereBeDragons-Pins-2.0.lua",
+      "originalSha256": "0bd12ab29e42db08343f310e2ee3ac9ad73360d5a61760a5f1417a5857b4e520",
+      "patchedSha256": "07e994cb7c4823b3d41644581965b437d2fe9a3f7f52accf84d0a41a2545b2aa"
+    }
+  ],
+  "loadOrder": [
+    "embeds.xml",
+    "Modules/Map/QuestieMap.lua",
+    "Public/WorldMapIcons.lua"
+  ]
+}

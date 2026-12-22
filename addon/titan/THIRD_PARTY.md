@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.281（整合包） | 73449dc9f59fcd263293b3bdd4fde8ad58d24d6c，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-18 | BF-01、BF-02、BF-03、BF-04 | 114 个输入中 6 个发生变化。采用主聊天窗口的屏蔽状态检查与延迟同步，保留宿主设置、频道重试及本服天赋接口 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.282（整合包） | 592d4b8e97b53caa5d388e386e3d62212db0c916，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-22 | BF-01、BF-02、BF-03、BF-04 | 上游将 ChannelFilter 并入 BigFootChat。同步已加入的世界频道分线和 AceConfig 排序接口，保留宿主过滤、入频重试及配置 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -54,7 +54,7 @@
 
 - 大脚按官方发布 manifest 的 commit、完整包 MD5、原始文件指纹核对。时光服聊天业务源与原采用安装副本在去除 BOM 和换行差异后相同。无限服新版 core.lua 的频道加入和消息值处理，以及 statReport.lua / frame.xml 的逐帧编辑框查找，由现有 BF-02 / BF-03 适配覆盖。
 - BF-03 保留频道名称与索引类型检查、宿主世界频道入口和本服天赋接口。聊天和战报遵循当前客户端的受限状态，发送战报前检查插入结果，失败时仅本地预览。
-- BF-04 复用宿主 Ace3 与 LibStub，保留统一 Ace 配置容器和两服接口适配。时光服官方整合包中的 AceConfigDialog 为较早基线，采用现有宿主与无限服官方包同版本运行库并保留本地接口修改。各来源文件与包指纹记录在 SOURCE.json。
+- BF-04 复用宿主 Ace3 与 LibStub，保留统一配置容器和客户端接口适配。官方包已同时提供 AceConfigDialog 95 与 AceConfigRegistry 24，采用原版排序支持，移除旧版库替换。
 - ls_Toasts 采用 120105.06，新增默认皮肤 SLUG 字体标记。3D头像采用 1.0.11，吸收上游队伍动画、显示恢复、失败模型重试与原头像透明度处理，重新应用宿主挂接和像素风设置。现有独立适配的调用链继续适用，当前清单逐项保留。
 - PetXPBarPlus 官方最新正式版为 1.3.1，采用的 tag commit 已匹配。Better Vendor UI 最新正式包仍为 1.3.1 / 9436965，下载 SHA256 与已采用发布包一致。其余模块按本服表内官方文件和指纹核对。
 
@@ -176,3 +176,8 @@
 
 - [!Pig 11.433](https://www.curseforge.com/wow/addons/pig/files/10470238)（SHA-256 `f4281a7991bbfe2afb6757da11b9c6fd3d80edf6df5ed133b715576295626ce4`）支持 38002，保留合集设置及消耗品按钮改动。RollFrame.lua 和 MiniBut.lua 与 11.432 官方基线一致，沿用大脚小地图按钮适配。
 - [DBM 团本 r846](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10483882)（SHA-256 `5a743f6babd642a976f6ecf5a077ab1dcfc7c2f42ddb3138c24baf35a29345a1`）与作者 GitHub 正式包指纹一致。更新已装的 DBM-Raids-Vanilla 模块，采用奥妮克希亚深呼吸计时改动。DBM-Azeroth 文件一致。
+
+### 2026-12-22 大脚聊天 3.80.2.282
+
+- BF-02 部分由上游吸收。BigFootChat/ChannelFilter.lua 和 frame.xml 已内置公共频道按钮，宿主继续使用原配置和过滤器，避免重复注册。core.lua 采用按频道名同步世界频道各分线的逻辑，沿用宿主配置和战斗限制。
+- BF-04 采用新版 AceConfig 的 sorting 支持。BF-01、BF-03 的命名空间、加载开关、聊天保护和战报处理仍由宿主提供。

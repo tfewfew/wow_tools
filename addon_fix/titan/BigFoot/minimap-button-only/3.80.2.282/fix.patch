@@ -1,0 +1,109 @@
+diff --git a/BigFoot/Mods/MBB/MBB.lua b/BigFoot/Mods/MBB/MBB.lua
+--- a/BigFoot/Mods/MBB/MBB.lua
++++ b/BigFoot/Mods/MBB/MBB.lua
+@@ -327,27 +327,40 @@
+ 	end
+ end
+ 
++local infoMenu
++local function showInfoMenu(frame)
++    if not infoMenu then
++        infoMenu = CreateFrame("Frame", "BigFootMiniButtonDropDown", UIParent, "BDropDownMenuTemplate")
++        BDropDownMenu_Initialize(infoMenu, function()
++            BDropDownMenu_AddButton({ text = addon.packVersion, func = BigFoot_ShowVersion, notCheckable = 1 })
++            BDropDownMenu_AddButton({ text = BF_CHANGELOG_TEXT, func = BigFoot_ShowChangelog, notCheckable = 1 })
++        end, "MENU")
++    end
++    BToggleDropDownMenu(1, nil, infoMenu, frame:GetName(), 10, 3)
++end
++
+ local function createIcon()
+ 	launcher = LDB:NewDataObject("MBB", {
+ 		type = "launcher",
+ 		icon = [[Interface\AddOns\BigFoot\Media\BigFootMiniButton]],
+-		OnClick = function(_, button)
++		OnClick = function(frame, button)
++			if button == "RightButton" then return showInfoMenu(frame) end
+ 			if button ~= "LeftButton" then return end
+ 			if IsShiftKeyDown() then
+ 				local reload = C_UI and C_UI.Reload or ReloadUI
+ 				reload()
+ 			else
+-				toggleButtons()
++				ShowUIPanel(ModManagementFrame)
+ 			end
+ 		end,
+ 		OnTooltipShow = function(tooltip)
+ 			local color = NORMAL_FONT_COLOR
+ 			tooltip:ClearLines()
+ 			tooltip:AddDoubleLine(L["BigFoot"], addon.packVersion, 1, 1, 1, color.r, color.g, color.b)
+-			tooltip:AddDoubleLine(L["Left Click"], L["Toggle Quick Panel"], color.r, color.g, color.b, 1, 1, 1)
++			tooltip:AddDoubleLine(L["Left Click"], BF_HEADER, color.r, color.g, color.b, 1, 1, 1)
++			tooltip:AddDoubleLine(KEY_BUTTON2, BF_CHANGELOG_TEXT, color.r, color.g, color.b, 1, 1, 1)
+ 			tooltip:AddDoubleLine("Shift+" .. L["Left Click"], L["Reload UI"], color.r, color.g, color.b, 1, 1, 1)
+ 		end,
+-		OnLeave = doHideButtons,
+ 	})
+ end
+ 
+@@ -484,9 +497,6 @@
+ 	self.icon:Show("MBB")
+ 	self.panel = _G["MBBFrame"]
+ 	M.realIcon = _G[M.icon.objects["MBB"]:GetName()]
+-	scanMiniChildren()
+-	self:ScheduleRepeatingTimer(scanMiniChildren,2)
+-	preparePanel(M.panel)
+ end
+ 
+ function M:OnDisable()
+@@ -520,7 +530,6 @@
+ function M:removeignored(frame)
+ 	if ignored[frame] then
+ 		ignored[frame] = nil;
+-		scanMiniChildren();
+ 	end
+ end
+ 
+@@ -529,42 +538,3 @@
+ 	local obj = Obj(frame)
+ 	removeButton(obj);
+ end
+-
+-do
+-	BigFoot_DelayCall(function()
+-		if GarrisonLandingPageMinimapButton then
+-			GarrisonLandingPageMinimapButton:RegisterForClicks("LeftButtonDown","RightButtonDown");		--注册左右键点击事件
+-			if BigFoot_SysTemSetTab.showGarrisonMinimapButton then		--按默认的打开
+-				M:addignored("GarrisonLandingPageMinimapButton");
+-			else
+-				M:removeignored("GarrisonLandingPageMinimapButton");
+-			end
+-			if GarrisonLandingPageMinimapButton:HasScript("OnClick") then
+-				local script = GarrisonLandingPageMinimapButton:GetScript("OnClick");
+-				GarrisonLandingPageMinimapButton:SetScript("OnClick", function(self,...)
+-					local button = ...
+-					if button == "RightButton" then		--按右键则变动图标位置
+-						BigFoot_SysTemSetTab.showGarrisonMinimapButton = not BigFoot_SysTemSetTab.showGarrisonMinimapButton;
+-						if BigFoot_SysTemSetTab.showGarrisonMinimapButton then
+-							M:addignored("GarrisonLandingPageMinimapButton");
+-						else
+-							M:removeignored("GarrisonLandingPageMinimapButton");
+-						end
+-					else
+-						if script then
+-							script(self, ...)
+-						end
+-					end
+-				end)
+-			end
+-			GarrisonLandingPageMinimapButton:HookScript("OnEnter", function()
+-				if BigFoot_SysTemSetTab.showGarrisonMinimapButton then
+-					GameTooltip:AddLine("右键隐藏到图标集合", 0, 1, 0);
+-				else
+-					GameTooltip:AddLine("右键显示到小地图", 0, 1, 0);
+-				end
+-				GameTooltip:Show();
+-			end)
+-		end
+-	end,5)
+-end

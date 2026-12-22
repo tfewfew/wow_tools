@@ -1,7 +1,7 @@
 {
-  "version": "1.1.15",
-  "downloadUrl": "https://github.com/Questie/QuestieDB/releases/download/v1.1.15/QuestieDB-1.1.15-Wrath.zip",
-  "packageSha256": "02f98abe3f9eb7fa211e4e600a74fe12ce8da58af1b6e3f9913bfde82f81d6dc",
+  "version": "1.1.16",
+  "downloadUrl": "https://github.com/Questie/QuestieDB/releases/download/v1.1.16/QuestieDB-1.1.16-Wrath.zip",
+  "packageSha256": "65b551d9bf2bdd9b2bdac87a92d00e38e099b1a3dc0296af9403d06db63f302a",
   "flavors": [
     "titan"
   ],
@@ -11,16 +11,18 @@
       {
         "path": "CHANGELOG.md",
         "originalSha256": [
-          "6636f66d7a6be2a693c71a1fa937e0f617cc979b9e8f39e08ee3c236400576ca"
+          "6636f66d7a6be2a693c71a1fa937e0f617cc979b9e8f39e08ee3c236400576ca",
+          "9c3a4e66b7bbd10c54ef3b60a2c8d46336d06d376194e2c277e2a7733ad31b12"
         ],
-        "installedSha256": "9c3a4e66b7bbd10c54ef3b60a2c8d46336d06d376194e2c277e2a7733ad31b12"
+        "installedSha256": "df4c8b65ba52f7f2760c1ebc489ca5908226e76b29e8ea306b224e88099ad194"
       },
       {
         "path": "QuestieDB_Wrath.toc",
         "originalSha256": [
-          "25c5d86cadb15f9fe39ccb3fb0dde3b99ecf59665f0e2a0cd8fc691f26586d11"
+          "25c5d86cadb15f9fe39ccb3fb0dde3b99ecf59665f0e2a0cd8fc691f26586d11",
+          "efbf73d827f998ca6c69b59e2e38cf38587ce042ddb7e7fca890edd2c1909e0e"
         ],
-        "installedSha256": "efbf73d827f998ca6c69b59e2e38cf38587ce042ddb7e7fca890edd2c1909e0e"
+        "installedSha256": "da22679fb89832f26c764e87258673fbc7c3ebaa312e6236c356d919bd5ecf16"
       },
       {
         "path": "src/corrections/Era/classicQuestFixes.lua",
@@ -42,6 +44,48 @@
           "aeb2014cd176fbfdeeaafb3200012e96dd493468698b1d4cb899ba02e44717d7"
         ],
         "installedSha256": "5f4526bbde0b5c3d73bfc99f4864fecab3b8ba8d02f95c956e84deb0b18e0fc2"
+      },
+      {
+        "path": "Types/General.t.lua",
+        "originalSha256": [
+          "1bbd17971a9c1ec48357046fb6b568f2330e1cb17b227d4ba158b6b3ca9db57e"
+        ],
+        "installedSha256": "680cd53319f342485e2c5dd385d1a11bbd5ae1e9a0fe3e5d0a24f7faffaf0897"
+      },
+      {
+        "path": "Types/LibQuestieDB.t.lua",
+        "originalSha256": [
+          "5cbd751129ebc5de81026eb457d79d245c42798c71938509348614ac96d9f947"
+        ],
+        "installedSha256": "0ca2e6ed360754c2062de8613eab23ba725cad2a1f2829336df26f8981e4c564"
+      },
+      {
+        "path": "src/config.lua",
+        "originalSha256": [
+          "fee0d0162ec06d35b43bc729134cec33253763124efbd07b5725560cbc4ca7bb"
+        ],
+        "installedSha256": "144aedff47a28965ee81e33928832c0d0e75a8f03148be7c59d9d402b143b1a8"
+      },
+      {
+        "path": "src/corrections/enum/zones.lua",
+        "originalSha256": [
+          "bf284c5ffbda077babac5b189a32c571df661c7f763977e5d052a0d76c026b2b"
+        ],
+        "installedSha256": "9c3f8ed73df109ac0c589a07880fbb60ae2502b408082f90eda5f24d6e66bbed"
+      },
+      {
+        "path": "src/corrections/registry.lua",
+        "originalSha256": [
+          "a5915025a3f27fe0b81312a69f2d33a58b8386873d72367124887abec8239ef0"
+        ],
+        "installedSha256": "ab0b892c10599ee13a226652d65ed1f6e4dcb1ce7e8da30b1f66ec5dc4c80664"
+      },
+      {
+        "path": "support/DropTables/itemDropCorrections.lua",
+        "originalSha256": [
+          "244e530c398913e9b5425e337cb72afb03949932c77543bb85d38fdf8db1a82a"
+        ],
+        "installedSha256": "cc4346d39530dc239c636023d0b82d8a7675376cda1578bc58b4810258e5d429"
       }
     ]
   }

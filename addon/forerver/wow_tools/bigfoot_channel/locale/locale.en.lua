@@ -2,6 +2,8 @@ local L = LibStub("AceLocale-3.0"):NewLocale("WoWToolsBigFootChannel", "enUS")
 if not L then
     return
 end
+BFCHANNEL_MUTE_LABEL = "Mute BigFoot World"
+BFCHANNEL_MUTE_DESC = "Mute or unmute BigFoot World and its numbered channels in the main chat window."
 L["Chat input restricted"] = "Chat autofill is unavailable. Type this in the chat box: %s"
 StatReport_Strings_COMMA = ", "
 StatReport_Strings_END = "."

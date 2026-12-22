@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official forever 1.60.1.7 with host integration.
+-- BigFootChat by Terry, rebased on official forever 1.60.1.8 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end
@@ -47,7 +47,14 @@ function BFChatAddOn:IsReportRestricted()
     return inCombat or combatRestricted or InCombatLockdown() or isChatRestricted()
 end
 
+local syncingWorldChannels = false
 local function refreshRestrictions(_, eventName, changedType, changedState)
+    if eventName == "CHANNEL_UI_UPDATE" or eventName == "UPDATE_CHAT_WINDOWS" then
+        if db.mute and not syncingWorldChannels then
+            BFChatAddOn:ApplyWorldChannelMute(true, announceChannelSync)
+        end
+        return
+    end
     if eventName == "PLAYER_REGEN_DISABLED" then
         inCombat = true
     elseif eventName == "PLAYER_REGEN_ENABLED" then
@@ -410,6 +417,8 @@ local filterEvents = {
 function BFChatAddOn:OnEnable()
     restrictionEvents:RegisterEvent("PLAYER_ENTERING_WORLD")
     restrictionEvents:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+    restrictionEvents:RegisterEvent("CHANNEL_UI_UPDATE")
+    restrictionEvents:RegisterEvent("UPDATE_CHAT_WINDOWS")
     restrictionEvents:RegisterEvent("PLAYER_REGEN_DISABLED")
     restrictionEvents:RegisterEvent("PLAYER_REGEN_ENABLED")
     if types and states and getState
@@ -471,30 +480,45 @@ local function primaryHasChannel(chat, channel)
     end
 end
 
--- Only the primary window changes. Keep membership and other tabs intact.
-function BFChatAddOn:ApplyWorldChannelMute(muted, announce)
-    pendingChannelSync = self:IsReportRestricted()
-    if pendingChannelSync then
-        announceChannelSync = announce or false
-        return
-    end
-    announceChannelSync = false
-    local chat, channel = ChatFrame1, L["BigFootChannel"]
-    if not chat or not channel then return end
-    local id = GetChannelName(channel)
-    if issecretvalue(id) or type(id) ~= "number" or id <= 0 then return end
-    local enabled = not muted
-    if primaryHasChannel(chat, channel) == enabled then return end
+local function setWorldSubscription(chat, channel, enabled)
+    if primaryHasChannel(chat, channel) == enabled then return false end
     if chat.SetChannelEnabled then
         chat:SetChannelEnabled(channel, enabled)
     else
         local add = (ChatFrameUtil and ChatFrameUtil.AddChannel) or ChatFrame_AddChannel
         local remove = (ChatFrameUtil and ChatFrameUtil.RemoveChannel) or ChatFrame_RemoveChannel
         local toggle = add
-        if muted then toggle = remove end
-        if not toggle then return end
+        if not enabled then toggle = remove end
+        if not toggle then return false end
         toggle(chat, channel)
     end
+    return true
+end
+
+-- Only the primary window changes. Keep membership and other tabs intact.
+function BFChatAddOn:ApplyWorldChannelMute(muted, announce)
+    if syncingWorldChannels then return end
+    pendingChannelSync = self:IsReportRestricted()
+    if pendingChannelSync then
+        announceChannelSync = announce or false
+        return
+    end
+    announceChannelSync = false
+    local chat = ChatFrame1
+    if not chat then return end
+    local channels = { GetChannelList() }
+    local changed = false
+    syncingWorldChannels = true
+    for i = 1, #channels, 3 do
+        local id, name = channels[i], channels[i + 1]
+        if not issecretvalue(id) and type(id) == "number" and id > 0
+            and not issecretvalue(name) and type(name) == "string"
+            and (name == L["BigFootChannel"] or name:match("^大脚世界频道%d*$") or name:match("^大腳世界頻道%d*$")) then
+            changed = setWorldSubscription(chat, name, not muted) or changed
+        end
+    end
+    syncingWorldChannels = false
+    if not changed then return end
     if announce then
         BFC_Print(muted and L["BigFoot Channel has been blocked"] or L["BigFoot Channel has been unblocked"])
     end
