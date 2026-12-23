@@ -1,16 +1,16 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.8（整合包）",
+  "version": "1.60.1.10（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "f18ace2864e26e141e697f53eb148622f3cc1290",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.8",
-  "packageSHA256": "b7c4a8f16c4cc1fca5517a760fcca83eb8b0e405eefd62d31bfcaa287e836067",
-  "packageMD5": "b86c8253f9c832f3186346544a37e24b",
+  "upstreamCommit": "551a85d350a7d0fe8dda88fabc70ff52e8340c69",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.10",
+  "packageSHA256": "c98d8957e4224e356bdf2f16dd0583b56ede8e241baace2abedd4c02c2b0e655",
+  "packageMD5": "d7d8b9f10d54e2c3ce0d3ee1639839b2",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
-      "sha256": "bf7d0d54bd874177d688c4f626ceaad62db31278af81e4fbe370bcb85ac819a1"
+      "sha256": "3033997af80dc760183acda305b4593e56eecfcdeccd3b5449218385a7143600"
     },
     "config.lua": {
       "path": "Interface/AddOns/BigFootChat/config.lua",
@@ -18,11 +18,11 @@
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "b9eacdb9e3d2d03ded54d9de381e3d4aebdfa5cb292abe4237fceec5be4e5e17"
+      "sha256": "14811df80af407ea68d89e4afdf2e769b5490c0634de87841c0200c30a1e99ec"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
-      "sha256": "ca70ff68cc00259fe7b20fdfcb71c9b73c0ae01e4ccf27cbb6878f74faa8e749"
+      "sha256": "99227427298c318eba8f9b96ade71588975ea4998845aeb115afa32f74cc11bf"
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
@@ -34,7 +34,7 @@
     },
     "statReport.lua": {
       "path": "Interface/AddOns/BigFootChat/statReport.lua",
-      "sha256": "4f7d91173676baf4fda8524b8e41a0bdeac7c2c0798bc55f72f0d448b9fcc8e3"
+      "sha256": "52e0ed2b9c45b3935c5ce655412dc85277ee9ec0f4b6b925062b19c7597d6fa7"
     },
     "icon/angel.tga": {
       "path": "Interface/AddOns/BigFootChat/icon/angel.tga",
@@ -282,15 +282,15 @@
     },
     "locale/locale.cn.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.cn.lua",
-      "sha256": "b05b9c681fe7d14ebf08ccd61738ff3ce9d02a5a5ac06dae9ad8d7f57d27a472"
+      "sha256": "7846fb4c2ecda39b334b039deeac57b6e33d0aa4bc7aaa97ea2d4b52c252201c"
     },
     "locale/locale.en.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.en.lua",
-      "sha256": "397c18a4c3924f349c31e3aa8c411795057d75e072d684816ff74e99859eeec6"
+      "sha256": "3521cd4f378f5680908f31632fc15b793d043dee27bc489c1de732da109103d2"
     },
     "locale/locale.tw.lua": {
       "path": "Interface/AddOns/BigFootChat/locale/locale.tw.lua",
-      "sha256": "72300930f339278ed8ea6cc5a7f85df14f63f8185183cb095cc98820fb1a6f5c"
+      "sha256": "dbd3c78fed766892f2f7f1ec9ce979fa41eb50960cc088c2e2874fa513485ef9"
     },
     "Media/bigfoot.tga": {
       "path": "Interface/AddOns/BigFoot/Media/bigfoot.tga",
@@ -464,11 +464,11 @@
     },
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/BigFootChat/ChannelFilter.lua",
-      "sha256": "d79c34c6e5576800e6da4c9785cf1bf23a8d043af3091ad3acd21ca6e36f82f1"
+      "sha256": "c489919af9da83630c37a823c0a58a676d1b9d3c92e12b99d8eab894c2efaa36"
     },
     "ChannelFilter.xml": {
       "path": "Interface/AddOns/BigFootChat/ChannelFilter.xml",
-      "sha256": "c7e920cc3edea00f50b2b9e2e4adddf150a038873da85511b7e5a00035bebfdc"
+      "sha256": "a6831058605d7e7b5acaeda7bfbb7ea8c900699ed13ea336c2f2936c120e6e80"
     }
   },
   "localOverlays": [
@@ -477,7 +477,7 @@
     "Host channel and chat filters, client-specific talent APIs and guarded report insertion. Upstream now resolves the active chat box on demand.",
     "Shared host Ace3 bindings with client-specific API guards. AceConfigDialog 95 and AceConfigRegistry 24 are from this release.",
     "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading",
-    "Sync joined World channels and numbered branches on the main chat frame. Keep profile settings, opt-in join retries and the host public-channel filter."
+    "Keep opt-in join retries and profile settings. Filter readable World messages locally without changing native channel subscriptions. Use Forever trait groups and guarded Shift-click report insertion."
   ],
-  "checkedAt": "2026-12-22"
+  "checkedAt": "2026-12-23"
 }

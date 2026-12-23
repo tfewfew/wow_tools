@@ -191,3 +191,11 @@ builds. All 1,875 item and vendor pairs remain. Build 71542 now confirms
 Client tables now target 1.60.1.71619. DungeonsForeverProf 2.0.4 and
 Efficient Games still cover builds through 71542. Their records are
 marked as earlier observations. All 1,875 item and vendor pairs remain.
+
+2026-12-23, Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/ae3e0bd6a490924fc550dc2e6e4ec3224945d630/data/wowf
+Rechecked 22 vendor snapshots including revisions for 71091, 71139,
+71427, 71542 and the new 71619 build. Of 1,875 existing offers for
+948 recipe items, 3 are now confirmed on 71619 and 72 more have older
+observations. DungeonsForeverProf still reflects 71542. Item and vendor
+IDs and areas are unchanged.

@@ -8,12 +8,8 @@ local function StatReport_Print(msg)
         DEFAULT_CHAT_FRAME:AddMessage(tostring(msg), 1, 0.9, 0.4)
     end
 end
-local function StatReport_ChatFrameEditBoxMSG(msg)
-    local editBox = BFChat:GetActiveChatBox()
-    if editBox and editBox:IsShown() then
-        local ok, inserted = pcall(editBox.Insert, editBox, msg)
-        if ok and inserted ~= false then return end
-    end
+local function displayReport(msg)
+    if IsShiftKeyDown() and BFChat:AppendStatReport(msg) then return end
     StatReport_Print(msg)
 end
 local function StatReport_TalentData()
@@ -107,7 +103,7 @@ function createReportFrame()
         reportButton:Show()
     end
     reportButton:SetScript("OnEnter", function(self)
-        BigFoot_ShowNewbieTooltip(L["Report"])
+        BigFoot_ShowNewbieTooltip(L["Report"], L["Report hint"])
     end)
     reportButton:SetScript("OnLeave", function(self)
         BigFoot_HideNewbieTooltip()
@@ -160,6 +156,6 @@ function BFCIconFrameReportButton_OnClick(self, button)
             msg = msg .. StatReport_Strings_VSTLT .. MyData.VSTLT
         end
         msg = msg .. StatReport_Strings_END
-        StatReport_ChatFrameEditBoxMSG(msg)
+        displayReport(msg)
     end
 end

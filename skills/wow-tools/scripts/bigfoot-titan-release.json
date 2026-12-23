@@ -1,8 +1,8 @@
 {
-  "version": "3.80.2.282",
-  "upstreamCommit": "592d4b8e97b53caa5d388e386e3d62212db0c916",
-  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.282",
-  "packageSha256": "af63f9964d298a123324297c8323f5055fa361c5efb0e0b3ab49547b30a3a6d1",
+  "version": "3.80.2.283",
+  "upstreamCommit": "3d7dc29b685597ef86a21713dd12a872f8048ca7",
+  "downloadUrl": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.283",
+  "packageSha256": "a8ebc8c53aeb16805aee9bfb6aadbd4b90024cb9eddacacc61b494b0c1826682",
   "modules": {
     "!!!Libs": [
       {
@@ -48,6 +48,14 @@
           "dfa92a305863cd8ac74a426ccff7f7b40fedee9abd5d8515947fb1e9f52b6ceb"
         ],
         "installedSha256": "54bdc43d48121ea5eefc1b261ba4968e47d1d9ba1055cdd1d30abf2ab5cebe1d"
+      },
+      {
+        "path": "!!!Libs.toc",
+        "originalSha256": [
+          "de0a0690e9fc483ac4ab902585ddd3a62164fa22120c70ca422243430a9f11c7",
+          "8f587559e9c9dba90047438dc193cae52b7859f2d22edab5575c983962cd4a89"
+        ],
+        "installedSha256": "6244976a60b28a7a949632c31b9af52b1600f1d3f64775c507580364f6ead228"
       }
     ],
     "BigFoot": [
@@ -60,9 +68,10 @@
           "266f410b4ab28289074c4664444f6663ec0d1966e5f0aef0382e09708a4f6a99",
           "1dc549fd82a2aeb4052b9605d84c62bdf031ac2acf721f1f2c5172024cea740c",
           "3b590f3632a3e58e800c9e999a1f6d5fac331d13580c6b390dfba940a144bcc7",
-          "7bbb414f0821fc8f31a7254f53e4350eb70d359a99b3a30c001da7f4af49a151"
+          "7bbb414f0821fc8f31a7254f53e4350eb70d359a99b3a30c001da7f4af49a151",
+          "f1ae9a28312bbfc877c5ca61ff05575719c71ea0db20b75adc8f44d6d3d43bd3"
         ],
-        "installedSha256": "f1ae9a28312bbfc877c5ca61ff05575719c71ea0db20b75adc8f44d6d3d43bd3"
+        "installedSha256": "2e347282851a0633dcf28841d7d3b887b8f47b89dfecfcfbfc754e49f22999af"
       },
       {
         "path": "BigFootError.lua",
@@ -233,16 +242,18 @@
       {
         "path": "Version.en.lua",
         "originalSha256": [
-          "92dfcc14ad86267028ffff882ceb155f6b526bcc7fd84063ac92624621f13bbd"
+          "92dfcc14ad86267028ffff882ceb155f6b526bcc7fd84063ac92624621f13bbd",
+          "56e8b9c0c3d1517a31205b055a63df2d9ae4f0c1e6067539ce294dfd49a67093"
         ],
-        "installedSha256": "56e8b9c0c3d1517a31205b055a63df2d9ae4f0c1e6067539ce294dfd49a67093"
+        "installedSha256": "be02b34fda8909be862bab3835955218a6644ace1bd9f4deab277d23eeb5d2fd"
       },
       {
         "path": "Version.tw.lua",
         "originalSha256": [
-          "a90fac811942e14105246b0909f636cf8aa78fe2be463087674c3c0e7fdea44d"
+          "a90fac811942e14105246b0909f636cf8aa78fe2be463087674c3c0e7fdea44d",
+          "36814273d0f9739fa87d74f573d864a215ea007acdde168969d4de7bef0b473b"
         ],
-        "installedSha256": "36814273d0f9739fa87d74f573d864a215ea007acdde168969d4de7bef0b473b"
+        "installedSha256": "8da46b915182db73cd8db0d877447275b2bbf4e13e2a5c2fef2fe9652a9c964a"
       }
     ],
     "HunterAssist": [
@@ -261,6 +272,14 @@
           "62caf555547d02a930c9186a501fa751d3326c4c03fe824e3fe41686b3368797"
         ],
         "installedSha256": "51ea8f4514d666087dcd89d536d81031387089a8550d1991f0f38319e0dc5710"
+      },
+      {
+        "path": "HunterAssist.toc",
+        "originalSha256": [
+          "fe5ff3a9aea5bad024c947b5ffc7370105cd28bc61331808d274869f69f2f6c4",
+          "f81cb0a83721f9c323d84dd04fecb52606ed04397c53ce0d9253faf2c1aabff0"
+        ],
+        "installedSha256": "eca8ec56750ed8a0db30314159005411179172b90923307cf0a22b0a7fd015d7"
       }
     ],
     "SpellActivationOverlay": [
@@ -857,6 +876,14 @@
           "4b05dd007646afb33f5636f27d82b3cb10db67d7c30a9b4ff5780da9d6d27bac"
         ],
         "installedSha256": "164b03373c885883329244be76bc7b17bf4a42ac771ef91fc72de513336fae5d"
+      },
+      {
+        "path": "MailMod.toc",
+        "originalSha256": [
+          "0540b3e47c1069e86aa990c6f44ffb1294eef6f89c2a6778a46ef7deed2ca4d3",
+          "2c7aa09ed5bc682772e30324f1f0c46bbe50d901a894f440ca781f46d9686c5f"
+        ],
+        "installedSha256": "f53500a2f5f6b37a4e99a9aa7f5355fe678e776bd4104c88b1b5c6a4b1511107"
       }
     ],
     "WhisperPop": [
@@ -1032,9 +1059,11 @@
       {
         "path": "WhisperPop.toc",
         "originalSha256": [
-          "6c8d39e0183694fbd868ef7c579921ed3540c2531ec7a49f3ad313e201c64320"
+          "6c8d39e0183694fbd868ef7c579921ed3540c2531ec7a49f3ad313e201c64320",
+          "916cbb38fd423593e6ccb36c7d93c86fc22012eadc495592c70fc10e2fbba0f1",
+          "cacbc87b8ff08eef03fa37cc17864e9661d2c8d0a8c3e97882abb5d95e63d7f2"
         ],
-        "installedSha256": "916cbb38fd423593e6ccb36c7d93c86fc22012eadc495592c70fc10e2fbba0f1",
+        "installedSha256": "0790e7ff4d193bf5d712f90ad470a780cc839ec604421d9342696c1bd38c5c8a",
         "patch": "addon_fix/titan/WhisperPop/5.55-separate-wrath-files.patch"
       },
       {
@@ -1101,9 +1130,10 @@
       {
         "path": "CharacterStatsWrath.toc",
         "originalSha256": [
-          "74075372dbeedfd6610d9fbf46345417879b8633c2aaf06c1c5e1213800ab169"
+          "74075372dbeedfd6610d9fbf46345417879b8633c2aaf06c1c5e1213800ab169",
+          "437e5f5c72019fc4aca89206025db4d687e103783d268ae6eedcfceeb5c75ffd"
         ],
-        "installedSha256": "437e5f5c72019fc4aca89206025db4d687e103783d268ae6eedcfceeb5c75ffd"
+        "installedSha256": "fc50cf3aced7c8b945370e6c3726f2a8e8459b5a4fdb7b93eacb517d4541fae7"
       }
     ],
     "EasyFrames": [
@@ -1171,9 +1201,10 @@
       {
         "path": "BlizzMove.toc",
         "originalSha256": [
-          "4da15d62ca73113447d4e7aab84e79ebd468ea790a87c898ac1657127d3fd4f8"
+          "4da15d62ca73113447d4e7aab84e79ebd468ea790a87c898ac1657127d3fd4f8",
+          "453e4b153c3900495b6c8e0c709db447198249cc5a877418f0ad398d393c42d7"
         ],
-        "installedSha256": "453e4b153c3900495b6c8e0c709db447198249cc5a877418f0ad398d393c42d7"
+        "installedSha256": "2a56a7b26e9cf96710a6435e5787f7f0b8ae3790eff142057134b13c9e237b4a"
       },
       {
         "path": "BlizzMoveAPI.lua",
@@ -1267,6 +1298,14 @@
           "2d346d7806e68162debbdcdffaaf76a39491156ef553de46496d0747bc74327c"
         ],
         "installedSha256": "2dc8005fa65134706021793e0c714e4321e8ed728835438cf99a3371ada042b1"
+      },
+      {
+        "path": "AttackTimer.toc",
+        "originalSha256": [
+          "a0709a5e0d419129c67c16747d6b214238a836b21b74d333a149febf5496211d",
+          "89f5b4ba61d6614330ac1960a0ea9dd07c807f8cbfe900812c5ee322735ac0b1"
+        ],
+        "installedSha256": "a85cae726a479a9cb37c4c2777e22f251582447ecbed240f6706d8fb5ff7911a"
       }
     ],
     "Auctionator": [
@@ -1425,6 +1464,14 @@
           "9c1051814facd38558f7638986b3c1b6cc98f61709df1b26480344fdf8d77e9f"
         ],
         "installedSha256": "84fb6c4e82ad5312e09ee2adf75cb503e420663e374e7166293996b3f99fdf00"
+      },
+      {
+        "path": "AutoEquip.toc",
+        "originalSha256": [
+          "f2d7cb74978b882a988fbbd74f8d5fc88033a1d7b173f73470e1fb1246994ca7",
+          "30365bee172739903f6ca42233d9f0f71871dd7728487f175b640b76cd77b2ad"
+        ],
+        "installedSha256": "029354c4f46e5895261688d55acebfa29d892b2a7de2e26e6bde82949cb498a6"
       }
     ],
     "BFCastingBar": [
@@ -1434,6 +1481,14 @@
           "12010a7d4fda0f21239c949c2487c1a7ac0c49078270ac666ffaa6d522a7c4e9"
         ],
         "installedSha256": "28674e251b55cbb1a36baa9829186d8d23878bf4debbfffc6458534f7ad2dc32"
+      },
+      {
+        "path": "BFCastingBar.toc",
+        "originalSha256": [
+          "ae0494cdbc96da437c386fbb8f8ee151fdbe4d282e189e3551907df613b9359f",
+          "a918cdbc4a9d306da017f25684eda69d1438a81f370347e449f379a88a11536b"
+        ],
+        "installedSha256": "16c0401fa15f605bfd3aed973fe7c48ce2ad0c174fcfea46c9b9977d55acf18a"
       }
     ],
     "BFCooldown": [
@@ -1443,6 +1498,14 @@
           "21ebfb5e5862000767094ad49b5837447b1251810f60556cc9cc265bd11d3d47"
         ],
         "installedSha256": "dde92fb21a48383002a61166fb81f9e9026bac938e5222f33ef065c7af6b5ad6"
+      },
+      {
+        "path": "BFCooldown.toc",
+        "originalSha256": [
+          "4cae79ce22e8ee8c1b17a0c8b24b7d1202d8f8ac67f3ac1dc45c5d14385f3332",
+          "425ec313806ce1b833565cbf4a5a864be27f767f56bae65571f729cbe1b8884b"
+        ],
+        "installedSha256": "8de54f99cf38d5fb2e17c03e2449e5a51d26773ef532e7fb4a01538f79a01ccd"
       }
     ],
     "BFGoldFrame": [
@@ -1452,6 +1515,14 @@
           "d9927a9caef9ca7d0e6c3abf61fd886b051c41d406a08c88170c3ea1960ae3a9"
         ],
         "installedSha256": "784cecbd7b3685f1c9e2fd82348e6838f06c17f11011bf79e4671514a52e6d56"
+      },
+      {
+        "path": "BFGoldFrame.toc",
+        "originalSha256": [
+          "e4d45c5f7bf8fc3430548492cd4a57d1b7d4ab3fc1d56a7944b769a1376af590",
+          "43bfe2e5992657a31715865db3f65bdc94e3d55737483139d23901081e31f7f5"
+        ],
+        "installedSha256": "ec338a4fdd37697bfb7f923f4e921b296627bcc47e8df56af2e868b06ac9fd54"
       }
     ],
     "BuffMaster": [
@@ -1461,6 +1532,14 @@
           "7e7928f61e95cec9bf9642df831629fd80c85a7f021bc7e2ef2c15c43a73d9a8"
         ],
         "installedSha256": "042e050efadf34536706d976267b4d0c8d29dc1965cbe2a4266d996f7579c7bf"
+      },
+      {
+        "path": "BuffMaster.toc",
+        "originalSha256": [
+          "7803c0cdc3803037f0c7c08ed7eba6eaacafbeb7b25a757c9bf12791b6172485",
+          "a3cb0ef3dab30ccbcbde7664263f77045cea606c99d237c64ff50b18415fa478"
+        ],
+        "installedSha256": "f47cd4a7d18b9999fc096c572376bc6ec7aa6b6a4be09202b0f6c1cf47b14c01"
       }
     ],
     "ItemInfo": [
@@ -1470,6 +1549,14 @@
           "260a121773681446a2dd2d03294987e32b2103104d9eb9c2678f12df4e9e505e"
         ],
         "installedSha256": "ab7811b1f43c373ee543e0ae438c6692b90643e52b4cd83180009efc5eb64301"
+      },
+      {
+        "path": "ItemInfo.toc",
+        "originalSha256": [
+          "15b22c63590117dd77b2d53a2972a4c52af1711b56674ba88a05089ca8a161b2",
+          "405e646cf0a96807105a4b287261462804bcb1ef970c37de9c1bafdc34e07baf"
+        ],
+        "installedSha256": "0e079c0e6f99d117003a37207d495c608a2c0dc04e00b4dbbfd7b718b362fccb"
       }
     ],
     "Leatrix_Maps": [
@@ -1587,6 +1674,14 @@
           "a60194cd34ca4661e7b76284e6044e90481e3489e29284a06a80163216cc0ce1"
         ],
         "installedSha256": "43c2bf6f8aa1649582ce2d324799ff597a06a4b53fa9545a204a924b511b67e3"
+      },
+      {
+        "path": "PlayerLink.toc",
+        "originalSha256": [
+          "896bc3f5ddadf5414759d3c3a1375419666d3db853e5f182f0ca7d020fadb7ae",
+          "01e65d28c1a782b1e678f3697dc03465496f13ab552bd784d349d154d860f4ec"
+        ],
+        "installedSha256": "b1873bf6fc040b20c4c06e27fc379467f335624afdfc596eb7034047d31d2968"
       }
     ],
     "RepairHelper": [
@@ -1596,6 +1691,14 @@
           "83b091bf387979b8fb70d2c5a67d832550967fbb184ff8df78fdb0eb200bd7bf"
         ],
         "installedSha256": "b5471feff54daa017538d96ef739b5b6fca22cfc1f29d3de679fd1ec841f6b50"
+      },
+      {
+        "path": "RepairHelper.toc",
+        "originalSha256": [
+          "66fb4ab4a26f62dd876148107a0c4e02931094b811215a8355f8bcda22bbbe84",
+          "3b29c56c69f4c4df195a70bb3b99deb774b9c2c01bd4f05d9adb132ac50c4e49"
+        ],
+        "installedSha256": "66d6ea249dfee4f823af586caf1ccf2c9877fbd98779dacdaf3e0224ddbc9c6e"
       }
     ],
     "SellerHelper": [
@@ -1612,6 +1715,14 @@
           "26dfbaf3cee621497253319d32d7b51d287794f1643721e0ac788bbdee27d55f"
         ],
         "installedSha256": "c9a8a8d6432d733bf04d310a26e45a4f1cee327d798510bbb4769067379b9aa6"
+      },
+      {
+        "path": "SellerHelper.toc",
+        "originalSha256": [
+          "08edfd57b86c9499ab06227c8ea0fe611535a1c267d106964badd4754b2878f9",
+          "a1dfb4be23362e826dd4bcfe2690ae63cbb4ee2d3f7296fc4ca1b82b92aa785b"
+        ],
+        "installedSha256": "9f95e1e9cdae218354f2aab83ded136559ca077dc1c32433931ea88e61f14e75"
       }
     ],
     "MySlot": [
@@ -1632,9 +1743,10 @@
       {
         "path": "MySlot.toc",
         "originalSha256": [
-          "c77ad3037aa516b79453f5f9164d1f3eec5626e3f3d25d3f364e1137056b790b"
+          "c77ad3037aa516b79453f5f9164d1f3eec5626e3f3d25d3f364e1137056b790b",
+          "009ea38585f6cd95047e373a4a2decc188ab6b58a16865b110e772b00cb2fc8f"
         ],
-        "installedSha256": "009ea38585f6cd95047e373a4a2decc188ab6b58a16865b110e772b00cb2fc8f"
+        "installedSha256": "d2bd12b67418b350aafe29c6bcb52dd66ae37d5fdfc38e387cb1a549cfd956be"
       },
       {
         "path": "event.lua",
@@ -1790,18 +1902,208 @@
         ],
         "installedSha256": "72ec2b59c320d55e5d20fb43b441a74d8b4dacd9045cce6e68b0c7768e008be9"
       }
+    ],
+    "BFGadgets": [
+      {
+        "path": "BFGadgets.toc",
+        "originalSha256": [
+          "45065d6e105b98cd2aef94919c13923bb62f35aaf8e96aedc5cb69083af31033",
+          "0f821df46c4795bed91fcb9f5f7645dc265781071a7ec89dde57b20beaa59540"
+        ],
+        "installedSha256": "3b1352ecb868e46b6b611558d6f2a1b8795b5520935445216e9043f1b9813a3a"
+      }
+    ],
+    "BFQuest": [
+      {
+        "path": "BFQuest.toc",
+        "originalSha256": [
+          "b6ee7f4d092707621ea12b0795eeb0ac8729acafa70b473443f8390608516933",
+          "4e2089d9a09bbee688cb62aed0c12edbc2a1bced3b63771d60ffa17498eb2422"
+        ],
+        "installedSha256": "fe6285f9179a0cc0fbf648b0ce2390097ef33659f31c0503da7ea06b65846b8a"
+      }
+    ],
+    "ErrorFilter": [
+      {
+        "path": "ErrorFilter.toc",
+        "originalSha256": [
+          "692986901b07b876d8c48d2f7bf1fee8974b309b56b715c4da1c94055ed2583d",
+          "0450c460978f653a39726b20646cd4e15ef7fa9ca33052c460b6fd61d5268ea5"
+        ],
+        "installedSha256": "ea8d860ace78d79a419de8f31f5c6d054486a336a46b8279966ffb70117b0320"
+      }
+    ],
+    "EventAlertMod": [
+      {
+        "path": "EventAlertMod.toc",
+        "originalSha256": [
+          "d2460ea4ba1889cc5c3f44ad0e3e9df994cc0682669a00fef1c18a276c68129f",
+          "c94c623c88c72e333639ee16010d42074f180dbd4a840224fd6fda8a072a520f"
+        ],
+        "installedSha256": "c2381666b2fc6ad22ed439c31d75cf91b7ad6ebe22a9cf587ede0f0b0a6523bc"
+      }
+    ],
+    "GladiatorlosSA2": [
+      {
+        "path": "GladiatorlosSA2.toc",
+        "originalSha256": [
+          "52ace074f332cd12c467362829bcf80cf2a30ce82d6306d5aeef3dcafc6120be",
+          "7b58b5270df5c5094689bdbb1206291f1d3ffd06d1af8e4f005ac08cd6d15099"
+        ],
+        "installedSha256": "7b0bc64ca7dd313021a3a1c83bc5c52ebf0f5da5df312c37fb199e8dfd97ccc9"
+      }
+    ],
+    "HandyNotes": [
+      {
+        "path": "HandyNotes.toc",
+        "originalSha256": [
+          "ffd71d01e344a2e4dc73392d9ae75ecb909a5c541f878cc128b31829c24947ea",
+          "2d5642127854b12e54e53eb42f67eadb7e61e020d742e42078aa33b100d0acee"
+        ],
+        "installedSha256": "eec1b30207d549613ad87f7b1cddebda0e9d74888e9bfa8ecb9cbb9f7021a8fa"
+      }
+    ],
+    "MobHealth": [
+      {
+        "path": "MobHealth.toc",
+        "originalSha256": [
+          "f42c2655d39b5327a60c5c6fd39fde814e88b9d932508239d54195bfd032f773",
+          "c8f066e8085464b285942be3e42c80da9b3bdc78ec160383610f24726a5bf027"
+        ],
+        "installedSha256": "53eab56bac2a2dc8c58864bd42e23b00c61f47a1936850b89a775012fd359fca"
+      }
+    ],
+    "Omen": [
+      {
+        "path": "Omen.toc",
+        "originalSha256": [
+          "cc4c7bbb061d409ffd93ef5c275abcc7e3c5d73f0abf0f8cc4cb451a2d7adffc",
+          "b310919a0422548f4690bcfba4a532deec3d44661adb97926627c5c8bcc8fdc5"
+        ],
+        "installedSha256": "e6324911a648511b73bb5343435a65eb0d25c31e1d8f68f2c66e9b0bc5dbed79"
+      }
+    ],
+    "QuickCompare": [
+      {
+        "path": "QuickCompare.toc",
+        "originalSha256": [
+          "75c2b5e1d001e4b6a9451f40abb7a558780ebafc53b276e03dd53644277b6a4d",
+          "0ead03cdcf49dde176f732726956ba1565a7097280ea9a6da07b0c83ff44e65d"
+        ],
+        "installedSha256": "c4e12b724a58ce0a8cf022c90a33bc98892e0283914746491920d241ee8534cf"
+      }
+    ],
+    "RaidAlerter": [
+      {
+        "path": "RaidAlerter.toc",
+        "originalSha256": [
+          "891d9b404a0372e9709669161f9eb808b708533dcf72f712e4040ba6f0109707",
+          "602dd1e8c44a29d1de1d43f514cfa3b81227fc8dc2055b5309a7724a5b81c937"
+        ],
+        "installedSha256": "b8641aacc37322bbf28bc11a7b49b6bbc5143c0f529e70d5df019bae1f7b93ac"
+      }
+    ],
+    "Recount": [
+      {
+        "path": "Recount.toc",
+        "originalSha256": [
+          "6ecfef3e0c8fe90d931c1ef2a9ba3312984a3bbb80f7914af11d8a051dcc71f1",
+          "a8e0353f2c48d9e8939e4a2adb85e380b2c17c17dceb89e933df456830c49e7f"
+        ],
+        "installedSha256": "3f4919d6912222574bcd1566f5dadcc5e4200e0db892bb39a76ca7737c520b14"
+      }
+    ],
+    "TUnitFrame": [
+      {
+        "path": "TUnitFrame.toc",
+        "originalSha256": [
+          "4a84dd72330de893ac8a67e5ebb6d9fdf0e2dd6cd972e695cf31a06098aefeb5",
+          "70403e7071185912bb85c50b535c4474f5123b6fa3060d12fa5bb51964599503"
+        ],
+        "installedSha256": "ff0d25d1e0a348dee2099b48bd6b788b188bf985420a26678830ee4d89d4438e"
+      }
+    ],
+    "TheBurningTrade": [
+      {
+        "path": "TheBurningTrade.toc",
+        "originalSha256": [
+          "7f869ae5a0e018dd7100b14015ade841a4d4fb03fe3f62bdb6d714c6e8d53b23",
+          "4874ffea2f5c2d5554096eb51387bba584cecd4a09558da2edadb3a8411a47fb"
+        ],
+        "installedSha256": "2505b02c801239d4d633a92ddc9d9ea6af98ed2450d3640e49cbfda488ad0faa"
+      }
+    ],
+    "TrinketMenu": [
+      {
+        "path": "TrinketMenu.toc",
+        "originalSha256": [
+          "cddb56eed8d946d260947958c8b6d577d9e68514a9817e69be522a072ef674f0",
+          "6de641e57738e9e0124325ce85269a85f1ddc8f1347ff911842a1a1d5e49ecce"
+        ],
+        "installedSha256": "398a705320c7567e9c1dc56c6c7ef23f2988a3bd0477e6d329a0d9e713dd2fff"
+      }
+    ],
+    "dct": [
+      {
+        "path": "dct.toc",
+        "originalSha256": [
+          "592050b27daaafa985b3e16645244e67d9bb25ccb92d8852fbdd15644b0f4ea3",
+          "4250f866a1e7c6411ec808ce3c04e482cb0e3805bc0bb9893ef5dac1a8f5dca3"
+        ],
+        "installedSha256": "66a93169ca5988be09181fc5a43612f3548f4e664cad887b7f29ccf21f72ff68"
+      }
+    ],
+    "dct_damage": [
+      {
+        "path": "dct_damage.toc",
+        "originalSha256": [
+          "fe62798345eaea47c02ba9e62188c1b9215a3f5cbf6472aa7d6cee6a9f6f041d",
+          "282ebac5a895d1c8297111096fdeca6c47d921cf3807c6282414e4cc7529d82b"
+        ],
+        "installedSha256": "77ba3638f68452e7b05f1faa8f850ba2318567b44af0ef7dc2475444aa132c13"
+      }
+    ],
+    "dct_options": [
+      {
+        "path": "dct_options.toc",
+        "originalSha256": [
+          "b4e95e0c20d02208720994c1865115e56591f88c123ddb7063d4689322efc5a7",
+          "340058b8b076fd58fb7121676ea52f6925af4578445102222f2d81cd1196673a"
+        ],
+        "installedSha256": "5753089cba96b94619c0e094ac5a63a532ba45023271f8f52f50c71c5535cacc"
+      }
+    ],
+    "dct_spellAlert": [
+      {
+        "path": "dct_spellAlert.toc",
+        "originalSha256": [
+          "b8185e8f1b7ed6cb342087937dbdcfdbbc13d5c6d56e0b138e178184906526d0",
+          "4c9824fe136d681dc7fb9f73b8d411b6967f5b78a9de27f721ba5a7a60c515c7"
+        ],
+        "installedSha256": "3c1437dcc21acb0c2f7512a5bb63481dd5e6d574283dd8044a04c8027ef9ff63"
+      }
+    ],
+    "wMarker": [
+      {
+        "path": "wMarker.toc",
+        "originalSha256": [
+          "68c21da642e4c0a071610114464e3cc29bfcf2ce7d079b26084956a4a541c95c",
+          "7669d12bee113ccc3c1dea7eeaab9cc2dde2228d75eed4c50a4f335f8e513a4a"
+        ],
+        "installedSha256": "d5d0e8de364fc88e00253391fc927027cdb1e7757a36c627e276244d81214e85"
+      }
     ]
   },
   "packageParts": [
     {
-      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.282/full-3.80.2.282.zip.001",
-      "md5": "a6dd410f9b6890684d0fc26f652a023b",
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.283/full-3.80.2.283.zip.001",
+      "md5": "3abe7934770b50ae9ed71b686ccead70",
       "size": 100000000
     },
     {
-      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.282/full-3.80.2.282.zip.002",
-      "md5": "fe84dce802cbc820c3dced2669614503",
-      "size": 10980076
+      "url": "https://gitee.com/bigfoot-wow/classic_titan/releases/download/3.80.2.283/full-3.80.2.283.zip.002",
+      "md5": "7ace45601399a5285565bbc3599b064c",
+      "size": 11000810
     }
   ],
   "flavors": [

@@ -119,7 +119,7 @@ local function activeChatBox()
     local active = getActive()
     local box = active or chooseBox(SELECTED_CHAT_FRAME)
     if not box or (box.IsForbidden and box:IsForbidden()) or box.disableActivate then return end
-    if not active and (not activate or not pcall(activate, box) or getActive() ~= box) then return end
+    if (not active or not box:IsShown()) and (not activate or not pcall(activate, box) or getActive() ~= box) then return end
     return box
 end
 
@@ -162,6 +162,21 @@ local function insertText(box, text)
         if ok and result ~= false then return end
     end
     BFC_Print(string.format(L["Chat input restricted"], text))
+end
+
+-- Append reports without reading the draft or replacing selected text.
+local function appendReport(box, text)
+    box:ClearHighlightText()
+    box:SetCursorPosition(box:GetMaxBytes())
+    return box:Insert(text)
+end
+
+function BFChat:AppendStatReport(text)
+    if self:IsReportRestricted() or isSecret(text) or type(text) ~= "string" then return false end
+    local box = activeChatBox()
+    if not box or not box:IsShown() then return false end
+    local ok, inserted = pcall(appendReport, box, text)
+    return ok and not isSecret(inserted) and inserted ~= false
 end
 
 function BFChat:InsertChatIcon(text)

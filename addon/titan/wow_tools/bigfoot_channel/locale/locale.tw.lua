@@ -3,6 +3,7 @@ if not L then
     return
 end
 L["Chat input restricted"] = "目前無法自動填入，請在聊天框中手動輸入：%s"
+L["Report hint"] = "左鍵點擊預覽，Shift+左鍵點擊將通報附加至聊天輸入框末尾。"
 
 L["BFChatTitle"] = "大腳聊天"
 L["BFChat"] = "大腳聊天"
@@ -206,7 +207,7 @@ if GetLocale() == "zhTW" then
     StatReport_Strings_AIT = "項鏈等級:"
     StatReport_Strings_Covenant = "盟約:"
     StatReport_Strings_MRPEN = "護甲穿透"
-    StatReport_Preview = "個人屬性通報預覽:(若要發送請激活聊天框體)"
+    StatReport_Preview = "大腳屬性通報（Shift+左鍵點擊按鈕插入到聊天框）"
     BF_StatReport = "大腳屬性通報:"
     --------------------一句话攻略-------------------------
 end

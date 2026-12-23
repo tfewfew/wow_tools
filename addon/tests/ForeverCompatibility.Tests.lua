@@ -975,7 +975,11 @@ if flavor == "forerver" then
         local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4553"],
             "Bestiary omitted an observed recipe vendor")
         local referenceVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted a reference recipe vendor")
-        -- The 71619 client tables postdate both 71542 vendor snapshots.
+        -- Efficient Games has 71619 observations, DungeonsForeverProf still covers 71542.
+        local currentVendor = assert(bestiary.ReferenceItem(5789).drops["vendor:4897"])
+        assert(currentVendor.details == "Area 15"
+            and currentVendor.source == "Efficient Games Forever vendor observations",
+            "Bestiary current Forever vendor source binding failed")
         assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4553
             and observedVendor.details == "Area 1497"
             and observedVendor.source == "Efficient Games earlier Forever vendor observations"
@@ -2563,6 +2567,7 @@ else
     assert(WoWTools.lsToasts.C.db and WoWTools.bigfootChannel.addon.db, "Enabled addons failed to initialize")
     assert(type(WoWTools.bigfootChannel.addon.ApplyWorldChannelMute) == "function"
         and type(WoWTools.bigfootChannel.addon.IsReportRestricted) == "function"
+        and type(WoWTools.bigfootChannel.addon.AppendStatReport) == "function"
         and type(WoWTools.bigfootChannel.ResumeWorldChannel) == "function",
         "BigFoot channel subscription and restriction interfaces must load together")
 end

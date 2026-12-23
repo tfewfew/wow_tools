@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official classic_titan 3.80.2.282 with host integration.
+-- BigFootChat by Terry, rebased on official classic_titan 3.80.2.283 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end
@@ -414,7 +414,23 @@ local filterEvents = {
     "CHAT_MSG_WHISPER",
     "CHAT_MSG_WHISPER_INFORM",
 }
+local function isWorldChannel(name)
+    return not issecretvalue(name) and type(name) == "string"
+        and (name == L["BigFootChannel"] or name:match("^大脚世界频道%d*$") or name:match("^大腳世界頻道%d*$"))
+end
+
+-- The native channel panel toggles one branch at a time. Only mirror primary-window selections.
+local function rememberChannelSelection(checked, name)
+    if syncingWorldChannels or issecretvalue(checked) or not isWorldChannel(name) then return end
+    if not ChatConfigChannelSettings or not ChatConfigChannelSettings:IsVisible()
+        or not FCF_GetCurrentChatFrame or FCF_GetCurrentChatFrame() ~= ChatFrame1 then return end
+    db.mute = not checked
+    BFChannel_RefreshMuteButton()
+    BFChatAddOn:ApplyWorldChannelMute(db.mute)
+end
+
 function BFChatAddOn:OnEnable()
+    if ToggleChatChannel then self:SecureHook("ToggleChatChannel", rememberChannelSelection) end
     restrictionEvents:RegisterEvent("PLAYER_ENTERING_WORLD")
     restrictionEvents:RegisterEvent("ZONE_CHANGED_NEW_AREA")
     restrictionEvents:RegisterEvent("CHANNEL_UI_UPDATE")
@@ -481,18 +497,18 @@ local function primaryHasChannel(chat, channel)
 end
 
 local function setWorldSubscription(chat, channel, enabled)
-    if primaryHasChannel(chat, channel) == enabled then return false end
+    local current = primaryHasChannel(chat, channel)
+    if current == nil or current == enabled then return false end
     if chat.SetChannelEnabled then
-        chat:SetChannelEnabled(channel, enabled)
+        return pcall(chat.SetChannelEnabled, chat, channel, enabled)
     else
         local add = (ChatFrameUtil and ChatFrameUtil.AddChannel) or ChatFrame_AddChannel
         local remove = (ChatFrameUtil and ChatFrameUtil.RemoveChannel) or ChatFrame_RemoveChannel
         local toggle = add
         if not enabled then toggle = remove end
         if not toggle then return false end
-        toggle(chat, channel)
+        return pcall(toggle, chat, channel)
     end
-    return true
 end
 
 -- Only the primary window changes. Keep membership and other tabs intact.
@@ -512,8 +528,7 @@ function BFChatAddOn:ApplyWorldChannelMute(muted, announce)
     for i = 1, #channels, 3 do
         local id, name = channels[i], channels[i + 1]
         if not issecretvalue(id) and type(id) == "number" and id > 0
-            and not issecretvalue(name) and type(name) == "string"
-            and (name == L["BigFootChannel"] or name:match("^大脚世界频道%d*$") or name:match("^大腳世界頻道%d*$")) then
+            and isWorldChannel(name) then
             changed = setWorldSubscription(chat, name, not muted) or changed
         end
     end

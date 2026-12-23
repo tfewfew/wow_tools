@@ -246,7 +246,7 @@
   },
   "efficientGames": {
     "repository": "https://github.com/JIVESCORP/eg-link-output-wowf",
-    "commit": "36695d3301cdd49d4787ae2cca20547ae95e7a7e",
+    "commit": "ae3e0bd6a490924fc550dc2e6e4ec3224945d630",
     "license": "CC BY 4.0",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
     "inputs": {
@@ -265,12 +265,13 @@
       "data/wowf/1.60.1.70938/trainers.json": "4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad",
       "data/wowf/1.60.1.70959/trainers.json": "8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8",
       "data/wowf/1.60.1.71037/trainers.json": "71fd4341a65d9b5a645c4527578c765f0605a72e104cc05ec928a7744e00cfc4",
-      "data/wowf/1.60.1.71091/trainers.json": "f6d8877d12cdc1a785fb8c048bedde16bea48da17eca353b70d630219191c663",
-      "data/wowf/1.60.1.71139/trainers.json": "de5f24a7068f6de96b31e4b76960592e3d22080b4eada80179fb2255387f86b7",
+      "data/wowf/1.60.1.71091/trainers.json": "02db0c2b26bce92aa63ee934cc4e6ed372fb9044fface5fc885a0016de1819ed",
+      "data/wowf/1.60.1.71139/trainers.json": "5e54be2fb3894f0a9ca8cfdd4dd079b9f9273c5bec71618b5285f75576d5aa10",
       "data/wowf/1.60.1.71309/trainers.json": "d9d3bd50a60438d1c197fe7b6131c550b8abac51b25929df63f22be64191b394",
       "data/wowf/1.60.1.71346/trainers.json": "e20ec8b0b8670df77ec5f5034ad4c6c10335ae75a31987e0824c1385a22f105a",
-      "data/wowf/1.60.1.71427/trainers.json": "95ec2a8f2926654833c915d444ba69c80fa811a263df95b1b3269250be364491",
-      "data/wowf/1.60.1.71542/trainers.json": "48c6216102a0e0d75763dd045cd650dfd641a619a2c8836104511f64502b9bc6"
+      "data/wowf/1.60.1.71427/trainers.json": "c614da8d82e73ff5015ff9e342939ae47509733d2b5948c0c6bc2bfd45f743e1",
+      "data/wowf/1.60.1.71542/trainers.json": "2e6bff7c42fd492d10236b9233348d6c89f4b88e4bfb494b5f8e70c15418bd6d",
+      "data/wowf/1.60.1.71619/trainers.json": "032554b235bd2b0d0f8eff3e600daa56f0e85b1e40346e0460c17d7a52cbaa9e"
     }
   },
   "skillAuditBaseline": {
@@ -28725,7 +28726,7 @@
     "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
     "client": "1.60.1.71619",
     "inputs": "skills/wow-tools/data/forever-databases.json",
-    "efficientGamesCommit": "36695d3301cdd49d4787ae2cca20547ae95e7a7e",
+    "efficientGamesCommit": "ae3e0bd6a490924fc550dc2e6e4ec3224945d630",
     "addedTrainers": {
       "8483": [
         1346,

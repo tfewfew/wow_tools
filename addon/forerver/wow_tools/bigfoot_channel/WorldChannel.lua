@@ -41,9 +41,7 @@ local function attachToChat()
     end
     if not ChatFrame1 then return false end
     local muted = isMuted()
-    -- A subscription change may itself dispatch CHANNEL_UI_UPDATE.
     frame.active = false
-    module.addon:ApplyWorldChannelMute(muted)
     frame.state = muted and "muted" or "joined"
     frame.lastError = nil
     generation = generation + 1
@@ -77,12 +75,7 @@ local function attemptJoin()
     end
     frame.attempts = frame.attempts + 1
     frame.state = "joining"
-    local ok, err
-    if isMuted() then
-        ok, err = pcall(join, channel)
-    else
-        ok, err = pcall(join, channel, nil, ChatFrame1 and ChatFrame1:GetID() or 1)
-    end
+    local ok, err = pcall(join, channel, nil, ChatFrame1 and ChatFrame1:GetID() or 1)
     if not ok then
         frame.lastError = tostring(err)
     end

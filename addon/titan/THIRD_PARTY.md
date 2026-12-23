@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.282（整合包） | 592d4b8e97b53caa5d388e386e3d62212db0c916，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-22 | BF-01、BF-02、BF-03、BF-04 | 上游将 ChannelFilter 并入 BigFootChat。同步已加入的世界频道分线和 AceConfig 排序接口，保留宿主过滤、入频重试及配置 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.283（整合包） | 3d7dc29b685597ef86a21713dd12a872f8048ca7，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-23 | BF-01、BF-02、BF-03、BF-04 | 主窗口同步大脚世界频道分线，保留宿主公共频道过滤和角色设置，属性通报支持预览和追加 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
@@ -186,3 +186,10 @@
 
 - [作者正式包](https://github.com/LeySure/QuestEcho-Forever/releases/tag/5.3.4) 支持 38002 和 16001，SHA-256 为 `88c07b20c208d31fba6be92f65456737a7897acd8ed01e87e6f1dce49f235f6c`。Core.lua 的 OnQuestDetail 仍会在打开任务时朗读，OptionsUI.lua 缺少接取时机选项。恢复接取后朗读、队列去重和关窗续播，沿用账号设置。QEFont.lua 与 5.3.1 的修复证据相符，继续停用旧文字补丁。
 - 由 5.3.1 更新主插件，保留本服 12 月 12 日普通话包和资料片音频。
+
+### 2026-12-23 大脚聊天 [3.80.2.283](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.283)
+
+- 核对官方整包 MD5、SHA-256 及 115 个收编输入，原始指纹见 [SOURCE.json](wow_tools/bigfoot_channel/SOURCE.json)。BF-01 保留宿主命名空间、设置与加载开关。BF-04 的 Ace3 文件未变。
+- BF-02 部分由上游吸收。ChannelFilter.lua 通过 ToggleChatChannel 同步主窗口的世界频道分线。沿用本仓库配置档、自动加入重试与消息过滤，公共频道屏蔽不改动原生勾选。按钮仍由宿主 frame.xml 加载，避免加载两份。
+- BF-03 按时光服 GetTalentTabInfo 接口生成属性通报。同步两服的草稿保护，左键预览，Shift 加左键从聊天框末尾追加。战斗和聊天受限时不填入，插入失败只预览。
+- 独立大脚更新三语版本文件及 36 份 TOC 说明。WhisperPop 继续加载 BigFoot5 目录，MBB 与 SpellActivationOverlay 上游源码未变。保留背包接入、独立 Questie 12.22.0 和 QuestieDB 1.1.16、定制 TOC 以及 Decursive 稳定版。

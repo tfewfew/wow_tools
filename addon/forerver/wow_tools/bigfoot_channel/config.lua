@@ -140,9 +140,7 @@ local function getOptions()
                         return not not BFC.db.profile.mute
                     end,
                     set = function(_, value)
-                        BFC.db.profile.mute = value
                         BFC:ApplyWorldChannelMute(value)
-                        BFChannel_RefreshMuteButton()
                     end,
                 },
                 join = {
