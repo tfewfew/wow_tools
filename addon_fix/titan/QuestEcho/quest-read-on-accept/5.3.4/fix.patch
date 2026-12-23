@@ -1,0 +1,116 @@
+diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
+--- a/QuestEcho/Core.lua
++++ b/QuestEcho/Core.lua
+@@ -322,8 +322,9 @@
+             VoiceVolume = 1.0,       -- 语音音量, 1.0 = 100%, 上限 1.6 (160%，再高会削波)
+             MusicChannelVolume = 1.0,-- 老客户端音乐通道上的语音音量
+             AudioChannel = "MASTER", -- retail PlaySoundFile only takes (path, channel)
+-            QuestDetail = true,      -- play detail voice when quest text is shown
++            QuestDetail = true,
+             QuestAccept = true,
++            QuestReadOnAccept = true, -- otherwise read new quests when the text is shown
+             QuestComplete = true,
+             QuestProgress = true,    -- play in-progress (turn-in incomplete) voice
+             QuestGreeting = true,    -- play NPC quest-greeting voice
+@@ -2922,12 +2923,14 @@
+     if name then
+         -- the line being heard right now
+         if self.current and self.current.fileName == name then
++            if soundData.keepOnQuestClose then self.current.keepOnQuestClose = true end
+             Debug:Print("dedupe current %s", name)
+             return
+         end
+         -- everything still waiting
+         for _, s in ipairs(self.sounds) do
+             if s.fileName == name then
++                if soundData.keepOnQuestClose then s.keepOnQuestClose = true end
+                 Debug:Print("dedupe waiting %s", name)
+                 return
+             end
+@@ -3253,7 +3256,7 @@
+         if not s then return false end
+         if want == "gossip" then
+             return s.event == SE.Gossip
+-        elseif want == "quest" then
++        elseif want == "quest" and not s.keepOnQuestClose then
+             local e = s.event
+             return e == SE.QuestAccept or e == SE.QuestComplete
+                 or e == SE.QuestDetail or e == SE.QuestProgress
+@@ -6926,7 +6929,7 @@
+ -- id. With no safe text the quest title is shown, so the caption always names the quest
+ -- the voice reads rather than a different one.
+ -- =============================================================================
+-local function QueueQuestVoice(clientQuestID, event, titleOverride, textOverride)
++local function QueueQuestVoice(clientQuestID, event, titleOverride, textOverride, keepOnQuestClose)
+     if not clientQuestID then return false end
+     local title = titleOverride
+     if not title then
+@@ -6963,6 +6966,7 @@
+     -- the id the client calls this quest, which can differ from the pack's id
+     -- when the pack id came from the title fallback
+     soundData.clientQuestID = clientQuestID
++    soundData.keepOnQuestClose = keepOnQuestClose
+     -- caller 已知原文时(交任务面板的 reward 文本)存一份: progress/complete 事件
+     -- 的字幕优先用它 —— 这两类语音念的不是数据包的"描述", 见 CaptionTextFor。
+     if type(textOverride) == "string" and textOverride ~= "" then
+@@ -7268,12 +7272,14 @@
+ end
+ 
+ local function OnQuestDetail()
+-    if not Addon.db.profile.QuestDetail then return end
++    local profile = Addon.db.profile
++    if profile.QuestReadOnAccept or not (profile.QuestDetail or profile.QuestAccept) then return end
+     AttemptQuestScene("detail", Enums.SoundEvent.QuestDetail)
+ end
+ 
+ local function OnQuestAccepted(questIndex, questID)
+-    if not Addon.db.profile.QuestAccept then return end
++    local profile = Addon.db.profile
++    if not profile.QuestReadOnAccept or not (profile.QuestDetail or profile.QuestAccept) then return end
+     -- 两个返回值都认: QUEST_ACCEPTED 在经典端是 (logIndex, questID), 零售上把
+     -- questID 放在第一个位置。只认第二个的话, 零售关掉"自动看详情"后接任务
+     -- 彻底无声(2026-10-17 审查 P1-6)。
+@@ -7283,11 +7289,8 @@
+         id = GetCurrentQuestID(true)
+     end
+     if not id then return end
+-    -- QUEST_DETAIL already plays the same accept line when the quest text is
+-    -- shown (detail and accept share x-accept.ogg); only play on accept when
+-    -- detail autoplay is turned off.
+-    if Addon.db.profile.QuestDetail then return end
+-    QueueQuestVoice(id, Enums.SoundEvent.QuestAccept)
++    -- Accepting also closes the offer dialog. Let this line finish playing.
++    QueueQuestVoice(id, Enums.SoundEvent.QuestAccept, nil, nil, true)
+ end
+ 
+ -- QUEST_COMPLETE fires with no quest id on retail; the active turn-in quest is
+diff --git a/QuestEcho/OptionsUI.lua b/QuestEcho/OptionsUI.lua
+--- a/QuestEcho/OptionsUI.lua
++++ b/QuestEcho/OptionsUI.lua
+@@ -1831,8 +1831,13 @@
+             Addon.db.profile.QuestComplete = v
+             Addon.db.profile.QuestProgress = v
+         end,
+-        L("Read the quest text when a quest is offered, described, turned in or still in progress.",
+-          "接任务、看任务详情、交任务、任务进行中时朗读任务文本。"))
++        L("Automatically read new quest, turn-in and progress text.",
++          "自动朗读新任务、交任务及任务进度文本。"))
++    Check(page, L("Read new quests after accepting", "接取后朗读任务正文"),
++        function() return Addon.db.profile.QuestReadOnAccept end,
++        function(v) Addon.db.profile.QuestReadOnAccept = v end,
++        L("When automatic quest reading is enabled, check this to read after accepting a quest. Uncheck it to read when the quest window opens.",
++          "开启自动朗读任务文本后，勾选此项会在成功接取时朗读，取消勾选会在任务窗口打开时朗读。"))
+     Check(page, L("Play NPC gossip voice", "播放 NPC 闲聊语音"),
+         function() return Addon.db.profile.Gossip end,
+         function(v) Addon.db.profile.Gossip = v end,
+@@ -1846,8 +1851,8 @@
+     Check(page, L("Stop when the dialog closes", "关闭窗口时停止播放"),
+         function() return Addon.db.profile.StopOnClose end,
+         function(v) Addon.db.profile.StopOnClose = v end,
+-        L("Stop the line that is playing as soon as you close the quest or gossip window.",
+-          "关闭任务或闲聊窗口时, 立即停止正在播放的语音。"))
++        L("Stop dialog audio when you close the quest or gossip window. Audio started by accepting a quest can finish playing.",
++          "关闭任务或闲聊窗口时停止窗口语音。接取任务后开始的语音会继续播放。"))
+     Check(page, L("Wait for the NPC to finish", "等 NPC 原声说完"),
+         function() return Addon.db.profile.GossipWaitNative end,
+         function(v) Addon.db.profile.GossipWaitNative = v end,

@@ -181,3 +181,8 @@
 
 - BF-02 部分由上游吸收。BigFootChat/ChannelFilter.lua 和 frame.xml 已内置公共频道按钮，宿主继续使用原配置和过滤器，避免重复注册。core.lua 采用按频道名同步世界频道各分线的逻辑，沿用宿主配置和战斗限制。
 - BF-04 采用新版 AceConfig 的 sorting 支持。BF-01、BF-03 的命名空间、加载开关、聊天保护和战报处理仍由宿主提供。
+
+### 2026-12-23 QuestEcho 5.3.4
+
+- [作者正式包](https://github.com/LeySure/QuestEcho-Forever/releases/tag/5.3.4) 支持 38002 和 16001，SHA-256 为 `88c07b20c208d31fba6be92f65456737a7897acd8ed01e87e6f1dce49f235f6c`。Core.lua 的 OnQuestDetail 仍会在打开任务时朗读，OptionsUI.lua 缺少接取时机选项。恢复接取后朗读、队列去重和关窗续播，沿用账号设置。QEFont.lua 与 5.3.1 的修复证据相符，继续停用旧文字补丁。
+- 由 5.3.1 更新主插件，保留本服 12 月 12 日普通话包和资料片音频。

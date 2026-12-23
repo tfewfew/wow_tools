@@ -15,6 +15,7 @@ sys.path.insert(0, str(SCRIPTS))
 from third_party_catalog import read_catalog
 
 CLIENTS = {'titan': ('classic_titan', '3.80.2'), 'forerver': ('forever', '1.60.1')}
+QUESTECHO = 'LeySure/QuestEcho-Forever'
 # Requests are limited to maintained public projects. Never send local directory names.
 GITHUB = {
     'Clean Icons': 'AcidWeb/Clean-Icons-Mechagnome-Edition',
@@ -151,7 +152,7 @@ def fetch(source):
 
 def resolve(name, flavor):
     if name == 'QuestEchoData-zhCN':
-        return 'mandarin', 'LeySure/QuestEcho-Forever'
+        return 'mandarin', QUESTECHO
     if name == 'bigfoot_channel':
         return 'bigfoot', CLIENTS[flavor][0]
     if name in GITHUB and not (name == 'TinyTooltip' and flavor == 'titan'):
@@ -227,6 +228,8 @@ def check(reports):
         lookup = {name: resolve(name, flavor) for name in versions}
         plans[flavor] = (versions, catalog, lookup, icons, root, report.get('addonsRoot'))
         sources.update(filter(None, lookup.values()))
+        if 'QuestEcho' in versions:
+            sources.add(('github', QUESTECHO))
         if flavor == 'forerver':
             sources.update(forever_databases.SOURCES.values())
         if flavor == 'forerver' and 'DungeonsForever' in versions:
@@ -251,6 +254,16 @@ def check(reports):
                 continue
             release = release_for(results[source], flavor, name in catalog)
             entry = {k: v for k, v in release.items() if k != 'modules'}
+            if name == 'QuestEcho':
+                # The installer can ship a stable main addon ahead of CurseForge.
+                author = results['github', QUESTECHO]
+                tag = author.get('version', '').lstrip('vV')
+                mirror = re.search(r'\d+\.\d+\.\d+', entry.get('version', ''))
+                if re.fullmatch(r'\d+\.\d+\.\d+', tag) and (
+                        not mirror or tuple(map(int, tag.split('.'))) > tuple(map(int, mirror[0].split('.')))):
+                    entry = {**author, 'curseforge': entry}
+                else:
+                    entry['github'] = author
             if name == 'DungeonsForever' and flavor == 'forerver':
                 entry['author'] = results['toc', 'ayuanbro/DungeonsForever']
             if name in modules:

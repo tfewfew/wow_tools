@@ -185,3 +185,9 @@ and license are unchanged. Efficient Games (https://efficient.games,
 CC BY 4.0) revision 36695d3301cdd49d4787ae2cca20547ae95e7a7e updates four
 builds. All 1,875 item and vendor pairs remain. Build 71542 now confirms
 137 pairs previously sourced from DungeonsForeverProf or older builds.
+
+2026-12-23 Forever references
+----------------------------
+Client tables now target 1.60.1.71619. DungeonsForeverProf 2.0.4 and
+Efficient Games still cover builds through 71542. Their records are
+marked as earlier observations. All 1,875 item and vendor pairs remain.

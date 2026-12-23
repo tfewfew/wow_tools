@@ -9,7 +9,7 @@
 - `prof.zip` 取自锁定表的 LibProfessionDB 正式包。`old.zip` 对应锁定的 `baseline` 提交中 PRR 的原始 ProfessionDB 包。当前基线为 1.10.1。新版取 Forever 树，核对许可、已有配方补值及本地审查。升级时对比旧版、PRR 主包与本服客户端。新条目须匹配教学法术、配方物品、专业、成品及材料。跨版本模拟器的训练师表不能替代本服观测。
 - 取 [Efficient Games](https://github.com/JIVESCORP/eg-link-output-wowf) 锁定提交下 `data/wowf/` 的全部 `<构建号>/trainers.json` 和 `<构建号>/vendors.json`，保留子目录。按 Git blob 核对历史补录。升版时更新锁定表的完整提交及对应文件清单，排查删除、职业冲突、阵营和原有手工修正。数据遵循 CC BY 4.0。
 - `quest.zip` 使用 [QuestieDB](https://github.com/Questie/QuestieDB/releases) 的 Forever 包。Raynna 的 `SOURCE.json` 记录发布包、TOC 及 [导出脚本](https://github.com/raynna/raynnabestiary/tree/840312fe5c2e134d46b21b2063d0ff5d4669c337/tools) 的提交与 SHA-256。将所列三个 Python 文件放入缓存根目录。更新脚本时重新审查导出逻辑。Lua 运行库目录需含 lupa.lua51 和 cbor2。
-- Wago Tools 表按 `https://wago.tools/db2/<表名>/csv?build=<客户端版本>` 下载，ItemSparse 附加 `&locale=zhCN`。使用锁定表的文件名，按实际客户端同步更新材料生成器的构建号。核对已安装 DungeonsForeverProf 的 Meta.lua 和 Sources.lua，即使 TOC 没有变更。
+- Wago Tools 表按 `https://wago.tools/db2/<表名>/csv?build=<客户端版本>` 下载，ItemSparse 附加 `&locale=zhCN`。使用锁定表的文件名，按实际客户端同步更新材料生成器的构建号。核对已安装 DungeonsForeverProf 的 Meta.lua 和 Sources.lua，即使 TOC 没有变更。锁定表里的 `dungeonsForeverProf.build` 单独取自 Meta.lua 的 foreverBuild。当前客户端比商人快照新时，保留对应关联并标为早期版本。
 - NorgannonDB 和 ClassicDB 有变化时按 Raynna 的 `REFERENCE-SOURCES.txt` 核对已授权副本范围、整库文件及剥皮数据，再重建相应表。保留分服、历史来源和许可说明。
 
 ## 生成及复查

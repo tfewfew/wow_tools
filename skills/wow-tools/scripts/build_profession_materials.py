@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 
-BUILDS = {"titan": "3.80.2.71312", "forerver": "1.60.1.71542"}
+BUILDS = {"titan": "3.80.2.71312", "forerver": "1.60.1.71619"}
 PRR_PATH = Path("addon/forerver/wow_tools/prr")
 PRR_FILES = (
     "constants/addon.lua", "database/recipes.lua", "database/fixes.lua", "database/recipe_details.lua",

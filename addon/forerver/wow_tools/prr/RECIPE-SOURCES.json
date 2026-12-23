@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
     "adoptedVersion": "1.10.1",
@@ -28723,7 +28723,7 @@
   },
   "refresh": {
     "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
-    "client": "1.60.1.71542",
+    "client": "1.60.1.71619",
     "inputs": "skills/wow-tools/data/forever-databases.json",
     "efficientGamesCommit": "36695d3301cdd49d4787ae2cca20547ae95e7a7e",
     "addedTrainers": {

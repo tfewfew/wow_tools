@@ -185,9 +185,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.74/manifest.json",
           "background-scans/2.2.75/manifest.json",
-          "background-scans/2.2.76/manifest.json"
+          "background-scans/2.2.76/manifest.json",
+          "background-scans/2.2.78/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -210,9 +210,9 @@
           "dungeon-loot-audit/2.2.50/manifest.json",
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
-          "dungeon-loot-audit/2.2.73/manifest.json",
           "dungeon-loot-audit/2.2.74/manifest.json",
-          "dungeon-loot-audit/2.2.76/manifest.json"
+          "dungeon-loot-audit/2.2.76/manifest.json",
+          "dungeon-loot-audit/2.2.78/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -549,9 +549,9 @@
         "id": "hide-library-books",
         "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.21/manifest.json",
           "hide-library-books/1.60.1.23/manifest.json",
-          "hide-library-books/1.60.1.24/manifest.json"
+          "hide-library-books/1.60.1.24/manifest.json",
+          "hide-library-books/1.60.1.26/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -583,9 +583,9 @@
         "id": "quest-read-on-accept",
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
-          "quest-read-on-accept/5.2.8/manifest.json",
           "quest-read-on-accept/5.3.0/manifest.json",
-          "quest-read-on-accept/5.3.1/manifest.json"
+          "quest-read-on-accept/5.3.1/manifest.json",
+          "quest-read-on-accept/5.3.4/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

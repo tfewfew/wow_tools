@@ -975,11 +975,14 @@ if flavor == "forerver" then
         local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4553"],
             "Bestiary omitted an observed recipe vendor")
         local referenceVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted a reference recipe vendor")
+        -- The 71619 client tables postdate both 71542 vendor snapshots.
         assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4553
             and observedVendor.details == "Area 1497"
-            and observedVendor.source == "Efficient Games Forever vendor observations"
+            and observedVendor.source == "Efficient Games earlier Forever vendor observations"
             and referenceVendor.details == "Area 17"
-            and referenceVendor.source == "DungeonsForeverProf Forever vendor reference",
+            and referenceVendor.source == "Efficient Games earlier Forever vendor observations"
+            and hammer.drops["vendor:256730"].details == "Area 44"
+            and hammer.drops["vendor:256730"].source == "DungeonsForeverProf earlier Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
         assert(bestiary.BundledMetadata.sourceVersion == "1.1.16"
             and bestiary.ReferenceItem(16302).drops["vendor:12776"].source

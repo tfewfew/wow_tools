@@ -58,9 +58,18 @@ def validate():
     for name in ('forerver-Item.csv', 'forerver-ItemSparse-zhCN.csv', 'forerver-SkillLine.csv'):
         if not any(pins['client'] in line and pins['tables'][name] in line for line in materials):
             raise ValueError('PRR materials have stale client data: ' + name)
-    for kind in ('trainers', 'vendors'):
-        if pins['client'] + '/' + kind + '.json' not in pins['efficientGames']['blobs']:
-            raise ValueError('Missing Forever ' + kind + ' snapshot')
+    # The client can ship before either observation source publishes its data.
+    observations = pins['efficientGames']
+    builds = {path.split('/')[0] for path in observations['blobs']}
+    for build in builds | {pins['dungeonsForeverProf']['build'], pins['client']}:
+        if not re.fullmatch(r'1\.60\.1\.\d+', build) or int(build.split('.')[-1]) > int(pins['client'].split('.')[-1]):
+            raise ValueError('Unexpected Forever build: ' + build)
+    if not builds or observations['latestBuild'] != max(builds, key=lambda b: int(b.split('.')[-1])):
+        raise ValueError('Check the latest Efficient Games observation build')
+    for build in builds:
+        for kind in ('trainers', 'vendors'):
+            if build + '/' + kind + '.json' not in observations['blobs']:
+                raise ValueError(f'Missing Forever {build} {kind} snapshot')
     for filename in ray['QuestieDB']['generated']:
         with (ROOT / 'raynna_bestiary' / filename).open(encoding='utf8') as file:
             if ray['QuestieDB']['tocSHA256'] not in file.read(512):

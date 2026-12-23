@@ -33,7 +33,7 @@ diff --git a/RareScanner/Options/RSGeneralOptions.lua b/RareScanner/Options/RSGe
 diff --git a/RareScanner/Locales/RareScanner-enUS.lua b/RareScanner/Locales/RareScanner-enUS.lua
 --- a/RareScanner/Locales/RareScanner-enUS.lua
 +++ b/RareScanner/Locales/RareScanner-enUS.lua
-@@ -1795,6 +1795,8 @@
+@@ -1796,6 +1796,8 @@
  AL["ENABLE_SCAN_CHAT_DESC"] = "When this is activated you will be warned visually and with a sound everytime a rare NPC yells or a chat message related with a rare NPCs is detected."
  AL["ENABLE_SCAN_CONTAINERS"] = "Search for treasures or chests"
  AL["ENABLE_SCAN_CONTAINERS_DESC"] = "When this is activated you will be warned visually and with a sound everytime a treasure or chest shows up in your minimap"

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "client": "1.60.1.71542",
+  "updatedAt": "2026-12-23",
+  "client": "1.60.1.71619",
   "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
   "professionDB": {
     "version": "1.10.4",
@@ -11,6 +11,7 @@
     "data": "Data/Forever/_core"
   },
   "efficientGames": {
+    "latestBuild": "1.60.1.71542",
     "commit": "36695d3301cdd49d4787ae2cca20547ae95e7a7e",
     "blobs": {
       "1.60.1.70205/trainers.json": "37eccd411fc98de9e39c807e5e1135a70b750882",
@@ -59,16 +60,17 @@
   },
   "tables": {
     "forerver-Item.csv": "f7c180615ed4d4f25087c22777a81eda38f51009f501d9d9a6d79c5335d48b40",
-    "forerver-ItemSparse-zhCN.csv": "2a8a2da215a5bf2ee436140fefb26eadbff91b0ca246b41277bcd094ad96e5af",
+    "forerver-ItemSparse-zhCN.csv": "6c2e6d8f97bd281a319452872f88b3fb90e93154f8aa7475b33b4f3da520821d",
     "forerver-SkillLine.csv": "f3867d43ab42d1f5278e6e5028d0151bc06e4ef8e5cbd790a20df6ee57aa654d",
     "forerver-SkillLineAbility.csv": "daaf05cbf00eeabc75701fbfb294bc679734a046bbcf13a1e3fd1881ead41603",
-    "ItemEffect.csv": "be593c1f9fe1b2f1509450e46e2e41b2df014450dcd8b379a134484c7601ed90",
+    "ItemEffect.csv": "418ea80f612afae5673f94a63619d5b36d33f9f71f7d6789a83328dac17458e4",
     "ItemXItemEffect.csv": "270bff63a4f7a90a83aee95febb7f5d03caca57b44ad1af268352d903c736379",
-    "SpellEffect.csv": "3166bf0ce3662af9c8ea1ef3f6646c1d6ee6dc971335012384cc8f4af6421ebf",
+    "SpellEffect.csv": "fb676144a6abfbfa233d99daecbd91b0200f9678d08ad90bd739a3abf2e54306",
     "SpellReagents.csv": "b05539ed4915eed4dd1c1e78c5f8c5d5ea1cc80cd41dc13354a7f79c2727177b"
   },
   "dungeonsForeverProf": {
     "version": "2.0.4",
+    "build": "1.60.1.71542",
     "files": {
       "Meta.lua": "ff36eeb94f0b8d1e0750b4fd00479f5c9110283112d4c5b53a11e309fc6a7eed",
       "Sources.lua": "094e83bc12e69c5d808bb092c8977b2e903e3cab95de3f8b52bdfa6c9770da67"
@@ -80,7 +82,7 @@
   },
   "generated": {
     "prr/database/recipe_details.lua": "ba7c9820cb2ab39ac5b0b3398cb3114e8d5c37566db5db834374bc297db808a4",
-    "raynna_bestiary/RecipeVendors.lua": "8a4a12ec28ae42cab9de12529aed4dd2449717271a91bfef271f817376a7b6bc",
+    "raynna_bestiary/RecipeVendors.lua": "a266042f293a6852050fe2d83604d6afae7c0e03486d903dd846996a1a2eb8a0",
     "raynna_bestiary/Metadata.lua": "5b1f9bf9e548c2ec1411b64c4b22f669ab91f74ffc5bbb9d33daf9533c3cc28e",
     "raynna_bestiary/Relations.lua": "dcf7579722656eeafe588524f174490bc01b624567380cec488030e4673c6d5e",
     "raynna_bestiary/Locations.lua": "720ef77c650914bf17f7ce05c5ca9d8d20da1bf54a269a098a00c94305d5e2a9",
