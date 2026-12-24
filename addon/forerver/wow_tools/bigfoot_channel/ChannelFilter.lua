@@ -104,9 +104,7 @@ local function Filter(
     if event == "CHAT_MSG_TRADESKILLS" then
         return settings.mute and true or false
     end
-    local worldName = GetLocale() == "zhTW" and "大腳世界頻道" or "大脚世界频道"
-    local isWorld = baseName == worldName
-        or (type(channelName) == "string" and channelName:find(worldName, 1, true))
+    local isWorld = event == "CHAT_MSG_CHANNEL" and channel.IsWorldChannel(baseName, channelName)
     if settings.mute and not isWorld then
         return true
     end

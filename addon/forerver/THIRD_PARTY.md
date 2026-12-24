@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.10（整合包） | 551a85d350a7d0fe8dda88fabc70ff52e8340c69，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-23 | BF-01、BF-02、BF-03、BF-04 | 对可读消息执行世界频道过滤，保留宿主配置和入频重试，按天赋组和职责生成属性通报 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 forever](https://gitee.com/bigfoot-wow/forever) | 1.60.1.10（整合包） | 551a85d350a7d0fe8dda88fabc70ff52e8340c69，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-25 | BF-01、BF-02、BF-03、BF-04 | 世界频道静音与公共频道过滤共用分线识别，兼容带空格的编号，保留聊天保护、入频重试和天赋职责通报 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-04、LS-05、LS-06、LS-07 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05、FF-06、FF-07 | 本服 16001 头像复查记录显示 GetSize 返回受限数值，尺寸检查及布局复用已核验尺寸 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，保留宿主、已学配方标记及中文设置 |
@@ -288,3 +288,10 @@
 - [BGNext v0.8.43](https://github.com/pitcn/bgnext/releases/tag/v0.8.43) 的 X-BGNext-Version 与正式包一致，Version 2.4.2 对应 BGLite 基线。四个荔枝组队模块与[作者源码 1.2.4](https://github.com/Follen/LycheeGroupForever/tree/e92d9cbc51e4dc5eb488e79fbb06e0022dc47f24/addon) 一致，仅两份库文件有文本编码或换行差异。两项目均保留独立安装。
 - [DBM 团本 r847](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10562040) 的运行文件和 [Whisper Messenger v2.2.5](https://www.curseforge.com/wow/addons/whisper-messenger/files/10563120) 均匹配发布包。
 - PR-20 和 RB-11 核对 [Efficient Games 44 份输入](https://github.com/JIVESCORP/eg-link-output-wowf/tree/ced12408f51b219f3a26536b97b88e49bf97fe59/data/wowf)，22 条配方商人关联补充 71619 实测，其中 21 条原有早期实测，1 条原有 DungeonsForeverProf 参考。948 件物品、1,875 条关联、194 位训练师和 596 种材料未变，原有职业、阵营和手工修正保留。
+
+### 2026-12-25 无限服世界频道分线和独立插件
+
+- BF-02 在 `core.lua` 和 `ChannelFilter.lua` 共用简繁体分线识别。按 `CHAT_MSG_CHANNEL` 第九个参数和第四个参数识别「大脚世界频道 10」及「5. 大脚世界频道 10」，兼容无空格编号。静音仍限主聊天窗可读消息，保留 1.60.1.10 的订阅保护。
+- [BGNext 0.8.44](https://github.com/pitcn/bgnext/releases/tag/v0.8.44) 发布包 SHA-256 为 `3c27f9c61b9d399fb8574f8e8e85202f76a50897961e019a37eb1e7204351cbc`，核对 X-BGNext-Version、16001 和原有 BiaoGe 存档声明。
+- [DungeonsForever 2.2.82](https://www.curseforge.com/wow/addons/dungeonsforever/files/10587975) 发布包 SHA-256 为 `bec407ffaef5f116ff8d4c2e93898248ef332c079dc5d35748d3361f64408912`。Core.lua 和 BisUI.lua 沿用扫描间隔和单件参照适配。保留本地支持页、语言差异与三语掉落核查，专业库两份数据指纹未变。
+- [RareScanner 1.60.1.27](https://www.curseforge.com/wow/addons/rarescanner/files/10586951) 发布包 SHA-256 为 `dfbda53853378fd2d27ec14dda81e3a92352af53865dfa1b513a5db6da8c4591`。新版已移除 RSGeneralOptions.lua，将隐藏图书选项接入 RSScannerOptions.lua，沿用地图过滤配置、三语文本和双地图刷新，保留战斗地图适配。

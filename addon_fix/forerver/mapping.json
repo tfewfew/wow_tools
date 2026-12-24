@@ -205,9 +205,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.76/manifest.json",
           "background-scans/2.2.78/manifest.json",
-          "background-scans/2.2.79/manifest.json"
+          "background-scans/2.2.79/manifest.json",
+          "background-scans/2.2.82/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -269,9 +269,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261216/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261218/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261224/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261224/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261225/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -567,11 +567,11 @@
     "RareScanner": [
       {
         "id": "hide-library-books",
-        "description": "在常规选项新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
+        "description": "在扫描设置新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.23/manifest.json",
           "hide-library-books/1.60.1.24/manifest.json",
-          "hide-library-books/1.60.1.26/manifest.json"
+          "hide-library-books/1.60.1.26/manifest.json",
+          "hide-library-books/1.60.1.27/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

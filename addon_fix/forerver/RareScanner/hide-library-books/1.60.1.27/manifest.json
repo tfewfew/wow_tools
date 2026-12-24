@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "plugin": "RareScanner",
+  "id": "hide-library-books",
+  "version": "1.60.1.27",
+  "patch": "fix.patch",
+  "patchSha256": "783f618bd9bb4d8c94eec2d0686d41eb90c36f21d9c72eb856820c5fa5bf2bee",
+  "files": [
+    {
+      "path": "RareScanner/Core/Plugins/SettingsPlugin/Options/RSScannerOptions.lua",
+      "originalSha256": "3ec6fcf281bc9cf3651958f068a8d25aa368e50f758bd678562da8d17a2fb5b6",
+      "patchedSha256": "1b6eba54dd958b6aa30443fa4969a9afcfe019f1e9032fb74f6b7c5193bdc9fe"
+    },
+    {
+      "path": "RareScanner/Locales/RareScanner-enUS.lua",
+      "originalSha256": "95f92fa6fd88ecf37f9975a224b1f121fd9c5a7f82ab330a59b391dc967399b8",
+      "patchedSha256": "a402aec7317aa51c0fcbd7ae501cca418444c23827d58d209d8ce81c9e5ee5af"
+    },
+    {
+      "path": "RareScanner/Locales/RareScanner-zhCN.lua",
+      "originalSha256": "0b512328f57d5f46b3846157bb13b4625aaad884d6bdfdb9607c55b7ae561733",
+      "patchedSha256": "4db3df8d6ed881eb7e976713ad07e71e15441ccd64d31a952b59faba161fe2e3"
+    },
+    {
+      "path": "RareScanner/Locales/RareScanner-zhTW.lua",
+      "originalSha256": "d747e541ddb00e4ae63fc089344635f584a198570438eb145db2f6e7bd240c13",
+      "patchedSha256": "830ad186f524e5b98bf8def22a694b87a5127cb955a719651ecc505fa5604fa0"
+    }
+  ],
+  "loadOrder": [
+    "ExternalLibs/Libs.xml",
+    "Locales/Locales.xml",
+    "Core/Core.xml",
+    "Core/Plugins.xml",
+    "Options/Options.xml"
+  ]
+}

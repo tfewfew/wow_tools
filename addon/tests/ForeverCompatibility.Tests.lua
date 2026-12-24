@@ -2570,6 +2570,15 @@ else
         and type(WoWTools.bigfootChannel.addon.AppendStatReport) == "function"
         and type(WoWTools.bigfootChannel.ResumeWorldChannel) == "function",
         "BigFoot channel subscription and restriction interfaces must load together")
+    if flavor == "forerver" then
+        local isWorld = WoWTools.bigfootChannel.IsWorldChannel
+        assert(isWorld("大脚世界频道") and isWorld("大脚世界频道10") and isWorld("大脚世界频道 10")
+            and isWorld("大腳世界頻道 10") and isWorld(nil, "5. 大脚世界频道 10"),
+            "Forever CHAT_MSG_CHANNEL base and numbered display names must identify world channels")
+        assert(not isWorld(secret, secret) and not isWorld("大脚世界频道交易")
+            and not isWorld("其他大脚世界频道", "5. 其他大脚世界频道 10"),
+            "Unreadable or unrelated channel names must not match")
+    end
 end
 do
     assert(WoWTools.foreverFaces ~= WoWTools.lsToasts, "Portrait and toast namespaces overlap")

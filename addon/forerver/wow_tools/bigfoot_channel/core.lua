@@ -300,6 +300,19 @@ local channelAbbreviations = {
     ["新手聊天"] = "新手",
     ["预创建队伍"] = "预建",
 }
+-- Forever can report "大脚世界频道 10" as the base name and "5. 大脚世界频道 10" as the display name.
+local function isWorldName(name)
+    return isTextProcessable(name)
+        and (name:match("^大脚世界频道%s*%d*$") or name:match("^大腳世界頻道%s*%d*$")) ~= nil
+end
+
+local function isWorldChannel(baseName, displayName)
+    if isWorldName(baseName) then return true end
+    if not isTextProcessable(displayName) then return false end
+    return isWorldName(displayName:match("^%d+%.%s*(.+)$") or displayName)
+end
+WoWTools.bigfootChannel.IsWorldChannel = isWorldChannel
+
 local function shortenChannelName(
     chatFrame,
     event,
@@ -316,8 +329,7 @@ local function shortenChannelName(
 )
     if isChatRestricted() then return false end
     -- Forever protects channel subscriptions. Only filter readable messages in the primary window.
-    if db.mute and chatFrame == ChatFrame1 and isTextProcessable(channelBaseName)
-        and (channelBaseName:match("^大脚世界频道%d*$") or channelBaseName:match("^大腳世界頻道%d*$")) then
+    if db.mute and chatFrame == ChatFrame1 and isWorldChannel(channelBaseName, channelName) then
         return true
     end
     if not db.useshortname
