@@ -26,7 +26,7 @@ GITHUB = {
     'DBM-Raids-BC': 'DeadlyBossMods/DBM-BurningCrusade', 'DBM-Raids-WoTLK': 'DeadlyBossMods/DBM-WotLK',
     'QuestieDB': 'Questie/QuestieDB', 'QuestieTrace': 'Questie/QuestieTrace',
     'OpenMap': 'openmap-world/openmap', 'TinyTooltip': 'notBrian2/TinyTooltip-Forever',
-    'WeakAuras': 'WeakAuras/WeakAuras2',
+    'WeakAuras': 'WeakAuras/WeakAuras2', 'BGNext': 'pitcn/bgnext',
 }
 CURSE = {
     'prr': 'prr', 'raynna_bestiary': '1801816', 'better_vendor_ui': 'better-vendor-ui', 'lueur': 'lueur',
@@ -48,6 +48,7 @@ FAMILIES = {
     'DBM-Party-Vanilla': ('DBM-Party-', 'DBM-WorldEvents', 'DBM-Delves-', 'DBM-Challenges'),
     'DBM-Raids-BC': ('DBM-Outlands',),
     'TitanBistooltip': ('TitanBistooltip_',), 'WeakAuras': ('WeakAuras',),
+    'LycheeGroupForever': ('LycheeGroupForever_Group', 'LycheeGroupForever_Notes', 'LycheeGroupForever_UI'),
     'NoWCL': ('NoWCL_History',), 'Combuctor': ('Combuctor_Config',),
 }
 
@@ -133,7 +134,11 @@ def curse(project):
 
 def author_toc(project):
     # The author can publish ahead of the CurseForge mirror. Surface both for source review.
-    url = f'https://raw.githubusercontent.com/{project}/master/DungeonsForever/DungeonsForever.toc'
+    if project == 'Follen/LycheeGroupForever':
+        path = 'main/addon/LycheeGroupForever/LycheeGroupForever.toc'
+    else:
+        path = 'master/DungeonsForever/DungeonsForever.toc'
+    url = f'https://raw.githubusercontent.com/{project}/{path}'
     text = request(url).decode('utf-8-sig')
     version = re.search(r'(?m)^## Version:\s*(\d+\.\d+\.\d+)\s*$', text)
     if not version or not re.search(r'(?m)^## Interface:.*\b16001\b', text):
@@ -151,6 +156,9 @@ def fetch(source):
 
 
 def resolve(name, flavor):
+    if name == 'LycheeGroupForever' and flavor == 'forerver':
+        # The author publishes a versioned TOC without GitHub release tags.
+        return 'toc', 'Follen/LycheeGroupForever'
     if name == 'QuestEchoData-zhCN':
         return 'mandarin', QUESTECHO
     if name == 'bigfoot_channel':
@@ -268,6 +276,15 @@ def check(reports):
                 entry['author'] = results['toc', 'ayuanbro/DungeonsForever']
             if name in modules:
                 entry['alsoPackagedBy'] = 'bigfoot_channel'
+            if name == 'BGNext' and addons_root:
+                # Version refers to BGLite. The actual release tag is in X-BGNext-Version.
+                entry['baseVersion'] = current
+                try:
+                    toc = (Path(addons_root) / 'BGNext/BGNext.toc').read_text(encoding='utf-8-sig')
+                    version = re.search(r'(?m)^## X-BGNext-Version:\s*(\d+\.\d+\.\d+)\s*$', toc)
+                    current = version[1] if version else None
+                except OSError as exc:
+                    entry['error'] = f'Cannot verify BGNext version: {exc}'
             entry['installed'] = current
             if 'error' in entry:
                 entry['status'] = 'unverified'

@@ -1,0 +1,85 @@
+diff --git a/!Pig/BagBank/BagBank.lua b/!Pig/BagBank/BagBank.lua
+--- a/!Pig/BagBank/BagBank.lua
++++ b/!Pig/BagBank/BagBank.lua
+@@ -1,5 +1,48 @@
+ local addonName, PD = ...;
+ local BagBankfun=PD.BagBankfun
++
++local function AddForeverBankLabels()
++	local panel = BankFrame and BankFrame.BankPanel
++	local options = PIGA["BagBank"]
++	if not panel or not (options["wupinLV"] or options["EquipBind"]) then return end
++
++	local updateLabels = PD.Fun.Update_ItemButtonZLVranse
++	local queued = false
++	local pendingItems = {}
++	local function QueueRefresh()
++		if queued then return end
++		queued = true
++		-- Run after the native bank open and tab selection have returned.
++		C_Timer.After(0, function()
++			queued = false
++			if not panel:IsVisible() then return end
++			for button in panel:EnumerateValidItems() do
++				local bag, slot = button:GetBankTabID(), button:GetContainerSlotID()
++				local itemID = C_Container.GetContainerItemID(bag, slot)
++				if itemID and not pendingItems[itemID] and not C_Item.IsItemDataCachedByID(itemID) then
++					pendingItems[itemID] = true
++					C_Item.RequestLoadItemDataByID(itemID)
++				end
++				updateLabels("B", button, bag, slot, nil, true)
++			end
++		end)
++	end
++
++	hooksecurefunc(panel, "GenerateItemSlotsForSelectedTab", QueueRefresh)
++	hooksecurefunc(panel, "RefreshAllItemsForSelectedTab", QueueRefresh)
++
++	local events = CreateFrame("Frame")
++	events:RegisterEvent("ITEM_DATA_LOAD_RESULT")
++	events:SetScript("OnEvent", function(_, _, itemID, success)
++		if not pendingItems[itemID] then return end
++		pendingItems[itemID] = nil
++		if success and panel:IsVisible() then
++			QueueRefresh()
++		end
++	end)
++	if panel:IsVisible() then QueueRefresh() end
++end
++
+ --================
+ function BagBankfun.Zhenghe(Rneirong,tabbut)
+ 	if not PIGA["BagBank"]["Zhenghe"] or BagBankfun.BagbankOK then return end
+@@ -98,7 +141,10 @@
+ 		end
+ 	end)
+ 	---银行=================
+-	if PIG_MaxTocversion("f") then return end
++	if PIG_MaxTocversion("f") then
++		AddForeverBankLabels()
++		return
++	end
+ 	BankPanel.Header:ClearAllPoints();
+ 	BankPanel.Header:SetPoint("TOPLEFT",BankPanel,"TOPLEFT",61,-30);
+ 	BankPanel.Header.Text:ClearAllPoints();
+diff --git a/!Pig/Shared/Create/ItemButton.lua b/!Pig/Shared/Create/ItemButton.lua
+--- a/!Pig/Shared/Create/ItemButton.lua
++++ b/!Pig/Shared/Create/ItemButton.lua
+@@ -11,7 +11,7 @@
+ 	if ItemButton.ZLV then ItemButton.ZLV:SetText("") end
+ 	if ItemButton.ranse then ItemButton.ranse:Hide() end
+ end
+-function Fun.Update_ItemButtonZLVranse(ly,ItemButton,data1,data2,data3)
++function Fun.Update_ItemButtonZLVranse(ly,ItemButton,data1,data2,data3,skipQualityGlow)
+ 	if not ItemButton then return end
+ 	if PIGA["BagBank"]["EquipBind"] then
+ 		if not ItemButton.EquipBind then
+@@ -86,7 +86,7 @@
+ 			end
+ 		end
+ 	end
+-	if PIGA["BagBank"]["wupinRanse"] then
++	if not skipQualityGlow and PIGA["BagBank"]["wupinRanse"] then
+ 		if not ItemButton.ranse then
+ 			local Width123=ItemButton:GetWidth()
+ 			ItemButton.ranse = ItemButton:CreateTexture(nil, "OVERLAY");

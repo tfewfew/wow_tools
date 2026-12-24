@@ -193,3 +193,9 @@
 - BF-02 部分由上游吸收。ChannelFilter.lua 通过 ToggleChatChannel 同步主窗口的世界频道分线。沿用本仓库配置档、自动加入重试与消息过滤，公共频道屏蔽不改动原生勾选。按钮仍由宿主 frame.xml 加载，避免加载两份。
 - BF-03 按时光服 GetTalentTabInfo 接口生成属性通报。同步两服的草稿保护，左键预览，Shift 加左键从聊天框末尾追加。战斗和聊天受限时不填入，插入失败只预览。
 - 独立大脚更新三语版本文件及 36 份 TOC 说明。WhisperPop 继续加载 BigFoot5 目录，MBB 与 SpellActivationOverlay 上游源码未变。保留背包接入、独立 Questie 12.22.0 和 QuestieDB 1.1.16、定制 TOC 以及 Decursive 稳定版。
+
+### 2026-12-24 时光服独立插件
+
+- [!Pig 11.435](https://www.curseforge.com/wow/addons/pig/files/10572713) 的 SHA-256 为 `f8f2c612aa1d09566a98975b5159f5053e511cbd60e38bcfbc3a28e1902013af`。保留大脚按钮补丁。RollFrame.lua 仍为拾取骰子枚举提供回退，继续停用原拾取 API 修复。
+- [DBM 团本 r847](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10562040) 的 SHA-256 为 `a699a7452bd84dd13d443d3eaf0db5008af9e336a0a31705f29a39b562fd3150`。旧包 r846 与本机已装模块逐项匹配，仅同步 DBM-Raids-Vanilla 变化项，DBM-Azeroth 未变。
+- [NoWCL 1.5.0.409](https://www.curseforge.com/wow/addons/nowcl/files/10567754) 的 SHA-256 为 `7b9618b326efc0b8e6aafde61a302a1ab1485044285e31e512e06bbd690b90a7`。同步主包和 NoWCL_History，保留原账号数据、渠道信息和额外资源。包内两个外部脚本未变，未执行。

@@ -129,6 +129,21 @@
               }
             ],
             "checkedAt": "2026-12-18T11:26:07+00:00"
+          },
+          {
+            "version": "11.435",
+            "reason": "正式包 10572713 将分配方式读取改为 Shared/API/PIG.lua 导出的 Fun.Get_LootMethodID。RollFrame.lua 的经典分支仍使用 C_LootHistory，六个 EncounterLootDropRollState 枚举值逐项检查存在性并提供回退。",
+            "files": [
+              {
+                "path": "!Pig/FramePlus/RollFrame.lua",
+                "sha256": "a65ab672fa9cf2b33c1e6fb1f31af8b95c21bb290b6c0c176cf352706d24421e"
+              },
+              {
+                "path": "!Pig/Shared/API/PIG.lua",
+                "sha256": "d86fa2b9f24932fcf66338283e0ce749bb67b6273a0caf65031f393077ce6b8f"
+              }
+            ],
+            "checkedAt": "2026-12-24T14:07:43+00:00"
           }
         ]
       },
@@ -194,11 +209,11 @@
   },
   "verifiedPackages": {
     "!Pig": {
-      "fileId": 10500091,
-      "filename": "!Pig11.434.zip",
-      "version": "11.434",
-      "packageSha256": "3c2224c942874cac7ad024ef5f7db7b5fd1687ffacc7c0a7ca8acc38fc044b0a",
-      "filesSha256": "b0c0c0f4b08110978ae1fff0e6d009d5ec271bc907f58a27712e7055afff6043",
+      "fileId": 10572713,
+      "filename": "!Pig11.435.zip",
+      "version": "11.435",
+      "packageSha256": "f8f2c612aa1d09566a98975b5159f5053e511cbd60e38bcfbc3a28e1902013af",
+      "filesSha256": "7863d80be29fe26eb0f6ee22fe1a82480242e1d1a3d2e54d3b077c91553b57c9",
       "manifests": [
         "bigfoot-minimap-button/11.434/manifest.json"
       ]

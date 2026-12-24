@@ -12,7 +12,7 @@
 以穴居人节杖（272996）和已装备法杖（251534）为例，核对作者版 [2.2.65](https://github.com/ayuanbro/DungeonsForever/tree/305a1dc4c2ccfdb06be98202f2b9d137c880a905) 的 `TipLines.lua` 与装备模块 2.0.3 的 `BisUI.lua`。首次生成说明时装备模块或物品属性可能尚未就绪。原代码缓存了缺行的结果，延迟回调只把评分写到当时的框底，背包下一次刷新又读回缺行的缓存。换装后，原先的评分也可能留在已装备栏。
 
 - [提示框补丁](https://github.com/tfewfew/wow_tools/blob/dd9e3aef310af0b841fb9e36ecfe4b74b4205668/addon_fix/forerver/DungeonsForever/tooltip-score-lines/2.2.65/manifest.json) 将迟到的评分写回正常行序，放在手册的等级、来源和已有 BIS 信息之后。缓存区分物品链接、参照链接及评分方案，换装时清空。旧回调在提示框清空或切换物品后失效。主框通过 `RefreshData` 重建，比较框通过原生比较入口重建，保留原生属性差值和其他插件的物品行。
-- [装备模块补丁](../DungeonsForeverGear/tooltip-equipped-reference/2.0.3-20261215/manifest.json) 仅为原生单件比较的已装备栏提供反向参照。用当前悬停物品作分母，沿用 `ScorePct` 的下限和舍入规则。两侧百分比的绝对值可以不同。戒指、饰品和多件组合沿用原有计算路径。
+- [装备模块补丁](../DungeonsForeverGear/tooltip-equipped-reference/2.0.3-20261224/manifest.json) 仅为原生单件比较的已装备栏提供反向参照。用当前悬停物品作分母，沿用 `ScorePct` 的下限和舍入规则。两侧百分比的绝对值可以不同。戒指、饰品和多件组合沿用原有计算路径。
 
 原生接口依据为无限服 [TooltipDataHandler](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipDataHandler.lua) 的 `InternalProcessInfo`、`RebuildFromTooltipInfo` 和 [TooltipComparisonManager](https://github.com/Gethe/wow-ui-source/blob/e52e9b10ac9a55e7e3a7956f407da0872bf8a922/Interface/AddOns/Blizzard_SharedXMLGame/Tooltip/TooltipComparisonManager.lua) 的 `SetItemTooltip`。时光服未安装这两个模块。实际悬停和换装显示由用户在游戏内确认。
 
@@ -189,3 +189,8 @@
 
 - 三语掉落表在海加尔山的第 16 组新增图纸。将核查数据中追加的副本掉落移动到第 17 组，避免把 279297 和 279317 归给图纸。其余副本沿用原分组，未核实物品保留待核实标记。
 - 主包保留新增的区域计数配置和物品信息回调，继续限制后台扫描与地图刷新。专业页 2.0.4 保留新增的技能线查询，沿用 5 秒同步和 0.25 秒悬停间隔。
+
+## 2026-12-24 版本 2.2.79
+
+- [提示框](tooltip-score-lines/2.2.79/manifest.json) 保留 bisScoreUsable、低分装备绝对值和双饰品两组差值。装备比较传入悬停物品的 ID 和完整链接，迟到的评分沿用原生刷新入口。比较参数读取复用 TL 命名空间，避免突破 Lua 5.1 的 200 个局部变量上限。
+- [装备比较](../DungeonsForeverGear/tooltip-equipped-reference/2.0.3-20261224/manifest.json) 按新版 cfgs.items 结构传入单件参照，保留原生双槽、多武器、属性上限、套装和权重计算。保留当前版及最近两份普通基线，三语掉落核查和升级过渡清单单独保留。

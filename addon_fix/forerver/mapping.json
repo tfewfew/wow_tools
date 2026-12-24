@@ -7,7 +7,8 @@
         "id": "bank-item-labels",
         "description": "在无限服原生银行生成或刷新物品格后显示 !Pig 装等与装备绑定提示，延后到原生调用结束并在物品资料就绪后补刷。",
         "variants": [
-          "bank-item-labels/11.401/manifest.json"
+          "bank-item-labels/11.401/manifest.json",
+          "bank-item-labels/11.435/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -150,6 +151,25 @@
               }
             ],
             "checkedAt": "2026-12-21T13:37:04+00:00"
+          },
+          {
+            "version": "11.435",
+            "reason": "正式包 10572713 的 Default.lua 仅改动 BlizzardUI_Move_Save。ConfigFun.lua 仍从 PD.Default 补齐 PIGA.Interaction，General/Interaction.lua 仍从该表注册 Loot_Bind 与 del_delete，不依赖角色 Farm 表。",
+            "files": [
+              {
+                "path": "!Pig/Config/Default.lua",
+                "sha256": "17b644daac5d51f791ca2cb2f5c0c5507d5563589b76a56d17d2380fb6046762"
+              },
+              {
+                "path": "!Pig/Config/ConfigFun.lua",
+                "sha256": "94caa1dc877be3113d02373df2cb765ef369f6bcd943f598bb43358fc5cdbef7"
+              },
+              {
+                "path": "!Pig/General/Interaction.lua",
+                "sha256": "66017dfc3708aeb0ad8eeed74cb9fc993a7a61519dd477234599bf816ef0d572"
+              }
+            ],
+            "checkedAt": "2026-12-24T14:07:43+00:00"
           }
         ]
       }
@@ -185,9 +205,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.75/manifest.json",
           "background-scans/2.2.76/manifest.json",
-          "background-scans/2.2.78/manifest.json"
+          "background-scans/2.2.78/manifest.json",
+          "background-scans/2.2.79/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -196,9 +216,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.69/manifest.json",
           "tooltip-score-lines/2.2.70/manifest.json",
-          "tooltip-score-lines/2.2.74/manifest.json"
+          "tooltip-score-lines/2.2.74/manifest.json",
+          "tooltip-score-lines/2.2.79/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -210,9 +230,9 @@
           "dungeon-loot-audit/2.2.50/manifest.json",
           "dungeon-loot-audit/2.2.63/manifest.json",
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
-          "dungeon-loot-audit/2.2.74/manifest.json",
           "dungeon-loot-audit/2.2.76/manifest.json",
-          "dungeon-loot-audit/2.2.78/manifest.json"
+          "dungeon-loot-audit/2.2.78/manifest.json",
+          "dungeon-loot-audit/2.2.79/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -249,9 +269,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261215/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261216/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261218/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261218/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261224/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -644,13 +664,13 @@
       ]
     },
     "!Pig": {
-      "fileId": 10500091,
-      "filename": "!Pig11.434.zip",
-      "version": "11.434",
-      "packageSha256": "3c2224c942874cac7ad024ef5f7db7b5fd1687ffacc7c0a7ca8acc38fc044b0a",
-      "filesSha256": "b0c0c0f4b08110978ae1fff0e6d009d5ec271bc907f58a27712e7055afff6043",
+      "fileId": 10572713,
+      "filename": "!Pig11.435.zip",
+      "version": "11.435",
+      "packageSha256": "f8f2c612aa1d09566a98975b5159f5053e511cbd60e38bcfbc3a28e1902013af",
+      "filesSha256": "7863d80be29fe26eb0f6ee22fe1a82480242e1d1a3d2e54d3b077c91553b57c9",
       "manifests": [
-        "bank-item-labels/11.401/manifest.json"
+        "bank-item-labels/11.435/manifest.json"
       ]
     },
     "Questie": {

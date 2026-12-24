@@ -199,3 +199,9 @@ Rechecked 22 vendor snapshots including revisions for 71091, 71139,
 948 recipe items, 3 are now confirmed on 71619 and 72 more have older
 observations. DungeonsForeverProf still reflects 71542. Item and vendor
 IDs and areas are unchanged.
+
+2026-12-24, Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/ced12408f51b219f3a26536b97b88e49bf97fe59/data/wowf
+Build 71619 confirms 22 additional offers, including 21 earlier observations
+and one older DungeonsForeverProf reference. The 25 current observations
+are part of the same 1,875 offers for 948 recipe items.
