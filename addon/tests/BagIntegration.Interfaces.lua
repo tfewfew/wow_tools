@@ -268,6 +268,7 @@ reagent.scripts.OnHide = function(self)
     end
 end
 BankFrame = Region("Frame")
+MerchantFrame = Region("Frame")
 local readOnlyBankState = {
     __newindex = function(_, key) error("Bag layout wrote native bank or bag state: " .. tostring(key)) end,
 }
@@ -639,6 +640,23 @@ assert(container:IsShown() and reagentButton:GetParent() == reagent,
 assert(math.abs(container.left * ratio - expectedX) < 0.000001
     and math.abs(container.top * ratio - UIParent:GetTop() - expectedY) < 0.000001,
     "The native reagent close must preserve the combined position")
+-- MerchantFrame_OnShow may only refresh an existing combined container.
+assert(bagEvents.events.MERCHANT_SHOW and not inlineView:IsShown())
+MerchantFrame:Show()
+bagEvents.scripts.OnEvent(bagEvents, "MERCHANT_SHOW")
+assert(#pending == 1, "Merchant refresh must use the existing layout callback")
+pending[1]()
+pending = {}
+assert(inlineView:IsShown() and inlineView:GetBagSize() == slots[5] and not reagent:IsShown(),
+    "Merchant refresh must supply missing reagent slots without opening another native bag")
+container:Hide()
+ContainerFrame_GenerateFrame(container, 0, 0)
+assert(inlineView:IsShown() and inlineView.Items[1].anchor[2] == container,
+    "Merchant-generated backpack must include the equipped reagent bag")
+MerchantFrame:Hide()
+container:Hide()
+ContainerFrame_GenerateFrame(container, 0, 0)
+pending = {}
 -- OpenAllBags can leave the existing combined frame alone. No new OnShow
 -- or reagent frame is required for the bank event to supply the missing slots.
 assert(bagEvents.events.BANKFRAME_OPENED and not inlineView:IsShown())

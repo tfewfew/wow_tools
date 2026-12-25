@@ -126,7 +126,7 @@ local function GetShownReagent()
     return frame and frame:IsShown() and frame:GetBagID() == reagentBag and frame
 end
 
--- A single backpack toggle only generates bags 0-4. Give bag 5 its own
+-- When the client only generates bags 0-4, give bag 5 its own
 -- buttons without opening ContainerFrame6 or touching either native pool.
 -- The XML template owns clicks, dragging, stack splitting and tooltips.
 local function HideInlineReagent()
@@ -308,10 +308,10 @@ local function Layout(bankLayout)
     if hasReagentSlots then
         HideInlineReagent()
     else
-        -- OpenAllBags can return early if another bag is already open. Only
-        -- fill the missing section after the bank has finished selecting its
-        -- tab. Never open a native bag or change bank state from this path.
-        if bankLayout and ContainerFrameMixin and not (inlineReagent and inlineReagent:IsShown()) then
+        -- Merchant and bank OpenAllBags can return with only the backpack
+        -- visible. Fill missing slots without re-entering native bag generation.
+        local merchantShown = MerchantFrame and MerchantFrame:IsShown()
+        if (bankLayout or merchantShown) and ContainerFrameMixin and not (inlineReagent and inlineReagent:IsShown()) then
             local count = C_Container.GetContainerNumSlots(reagentBag)
             if Integer(count) and count > 0 then ShowInlineReagent(frame) end
         end
@@ -562,7 +562,7 @@ function module.BuildSettings(parent)
     local hint = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     hint:SetPoint("TOPLEFT", 8, -48)
     hint:SetJustifyH("LEFT")
-    hint:SetText("开启原生合并背包后，单击行囊、普通背包或弹药袋即可同时显示材料袋。打开银行时也会在整合背包内显示已装备的材料袋。")
+    hint:SetText("开启原生合并背包后，单击行囊、普通背包或弹药袋即可同时显示材料袋。打开商店或银行时也会在整合背包内显示已装备的材料袋。")
     local compatibility = parent:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     compatibility:SetPoint("TOPLEFT", 8, -110)
     compatibility:SetJustifyH("LEFT")
@@ -587,12 +587,13 @@ events:RegisterEvent("PLAYER_LOGIN")
 events:RegisterEvent("PLAYER_REGEN_ENABLED")
 events:RegisterEvent("ADDON_LOADED")
 events:RegisterEvent("CVAR_UPDATE")
+events:RegisterEvent("MERCHANT_SHOW")
 events:RegisterEvent("BANKFRAME_OPENED")
 events:RegisterEvent("BANK_TABS_CHANGED")
 events:SetScript("OnEvent", function(_, event, name)
-    if event == "BANKFRAME_OPENED" or event == "BANK_TABS_CHANGED" then
-        HasCharacterBankTab()
-        -- A backpack that was already visible gets no new OnShow at the bank.
+    if event == "MERCHANT_SHOW" or event == "BANKFRAME_OPENED" or event == "BANK_TABS_CHANGED" then
+        if event ~= "MERCHANT_SHOW" then HasCharacterBankTab() end
+        -- A backpack that was already visible gets no new OnShow.
         ScheduleLayout()
         return
     end
