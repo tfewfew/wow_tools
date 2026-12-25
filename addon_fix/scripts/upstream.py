@@ -1,12 +1,14 @@
 """Read stable release metadata once per source for a repair batch. Never install packages."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from functools import lru_cache
 import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+from threading import Lock
 from urllib.parse import unquote
 import forever_databases
 
@@ -62,12 +64,39 @@ def request(url, *, redirect=False, timeout=12, connect_timeout=4):
     return subprocess.check_output(args + [url], stderr=subprocess.PIPE, timeout=timeout + 3)
 
 
+# Both QuestEcho lookups can run concurrently in the same repair batch.
+_questecho_lock = Lock()
+
+
+@lru_cache(maxsize=1)
+def _questecho_tags():
+    base = f'https://github.com/{QUESTECHO}/releases'
+    page = request(base).decode()
+    # Only inspect the asset links of published releases, not tags mentioned in notes.
+    pattern = re.compile(re.escape(base) + r'/expanded_assets/([\w.-]+)"')
+    return [match[1] for section in page.split('<section')
+            if '>Pre-release<' not in section and (match := pattern.search(section))]
+
+
+def questecho_tags(pattern):
+    with _questecho_lock:
+        tags = _questecho_tags()
+    return [tag for tag in tags if re.fullmatch(pattern, tag)]
+
+
 def github(project):
     base = f'https://github.com/{project}/releases/'
     url = request(base + 'latest', redirect=True).decode()
     if not url.startswith(base + 'tag/'):
         raise ValueError('No stable release tag')
     tag = url[len(base + 'tag/'):]
+    if project == QUESTECHO and not re.fullmatch(r'[vV]?\d+\.\d+\.\d+', tag):
+        # The latest release can be a dialect pack or a separate data update.
+        tags = questecho_tags(r'[vV]?\d+\.\d+\.\d+')
+        if not tags:
+            raise ValueError('Check the QuestEcho main addon releases manually')
+        tag = max(tags, key=lambda value: tuple(map(int, value.lstrip('vV').split('.'))))
+        url = base + 'tag/' + tag
     result = {'version': unquote(tag), 'url': url}
     if project == GITHUB['Clean Icons']:
         assets = request(base + 'expanded_assets/' + tag).decode()
@@ -79,13 +108,11 @@ def github(project):
 
 
 def mandarin_audio(project):
-    # Audio-only releases have separate tags. The main addon's latest tag omits them.
     base = f'https://github.com/{project}/releases'
-    page = request(base).decode()
-    tags = re.findall(r'/releases/tag/zhcn-(\d{8})["\']', page)
+    tags = questecho_tags(r'zhcn-\d{8}')
     if not tags:
         raise ValueError('Check the QuestEcho Mandarin audio releases manually')
-    tag = 'zhcn-' + max(tags)
+    tag = max(tags)
     version = datetime.strptime(tag, 'zhcn-%Y%m%d').strftime('%Y.%m.%d')
     assets = request(f'{base}/expanded_assets/{tag}').decode()
     prefix = f'/{project}/releases/download/{tag}/QuestEchoData-zhCN-{version}.zip'
@@ -223,6 +250,7 @@ def release_for(result, flavor, embedded):
 
 
 def check(reports):
+    _questecho_tags.cache_clear()
     plans = {}
     sources = set()
     for report in reports:

@@ -295,3 +295,7 @@
 - [BGNext 0.8.44](https://github.com/pitcn/bgnext/releases/tag/v0.8.44) 发布包 SHA-256 为 `3c27f9c61b9d399fb8574f8e8e85202f76a50897961e019a37eb1e7204351cbc`，核对 X-BGNext-Version、16001 和原有 BiaoGe 存档声明。
 - [DungeonsForever 2.2.82](https://www.curseforge.com/wow/addons/dungeonsforever/files/10587975) 发布包 SHA-256 为 `bec407ffaef5f116ff8d4c2e93898248ef332c079dc5d35748d3361f64408912`。Core.lua 和 BisUI.lua 沿用扫描间隔和单件参照适配。保留本地支持页、语言差异与三语掉落核查，专业库两份数据指纹未变。
 - [RareScanner 1.60.1.27](https://www.curseforge.com/wow/addons/rarescanner/files/10586951) 发布包 SHA-256 为 `dfbda53853378fd2d27ec14dda81e3a92352af53865dfa1b513a5db6da8c4591`。新版已移除 RSGeneralOptions.lua，将隐藏图书选项接入 RSScannerOptions.lua，沿用地图过滤配置、三语文本和双地图刷新，保留战斗地图适配。
+
+## 2026-12-25 无限服采集助手
+
+- [GatherLite 8.5.6](https://www.curseforge.com/wow/addons/gatherlite/files/10596018) 支持 1.60.1，SHA-256 为 `0f18c887e6c6695ae9a991f1067653c9e5ea6afd4f9ef7b6fb38a90ff62d3123`。已装的 217 个文件匹配正式包，地图追踪菜单和专业等级提示仍匹配原始基线，沿用两项修复。

@@ -199,3 +199,7 @@
 - [!Pig 11.435](https://www.curseforge.com/wow/addons/pig/files/10572713) 的 SHA-256 为 `f8f2c612aa1d09566a98975b5159f5053e511cbd60e38bcfbc3a28e1902013af`。保留大脚按钮补丁。RollFrame.lua 仍为拾取骰子枚举提供回退，继续停用原拾取 API 修复。
 - [DBM 团本 r847](https://www.curseforge.com/wow/addons/dbm-vanilla/files/10562040) 的 SHA-256 为 `a699a7452bd84dd13d443d3eaf0db5008af9e336a0a31705f29a39b562fd3150`。旧包 r846 与本机已装模块逐项匹配，仅同步 DBM-Raids-Vanilla 变化项，DBM-Azeroth 未变。
 - [NoWCL 1.5.0.409](https://www.curseforge.com/wow/addons/nowcl/files/10567754) 的 SHA-256 为 `7b9618b326efc0b8e6aafde61a302a1ab1485044285e31e512e06bbd690b90a7`。同步主包和 NoWCL_History，保留原账号数据、渠道信息和额外资源。包内两个外部脚本未变，未执行。
+
+## 2026-12-25 时光服独立插件
+
+- [TitanBistooltip 4.40](https://www.curseforge.com/wow/addons/titanbistooltip/files/10595977) 正式包支持 3.80.2，SHA-256 为 `e2b4dbc48e55e9aa9042344b1417b57901d5f4e47d547526afadc3a0eda73ced`。与 4.38 逐文件比较，更新核心、职业配装与附魔数据、角色总览 1.9.7 和装备数据等 48 个文件。10 个模块的存档声明不变，保留渠道标记和本地额外文件，不安装外部更新脚本。
