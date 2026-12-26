@@ -1,7 +1,7 @@
 {
-  "version": "1.1.16",
-  "downloadUrl": "https://github.com/Questie/QuestieDB/releases/download/v1.1.16/QuestieDB-1.1.16-Wrath.zip",
-  "packageSha256": "65b551d9bf2bdd9b2bdac87a92d00e38e099b1a3dc0296af9403d06db63f302a",
+  "version": "1.1.17",
+  "downloadUrl": "https://github.com/Questie/QuestieDB/releases/download/v1.1.17/QuestieDB-1.1.17-Wrath.zip",
+  "packageSha256": "e1eb2db8afaf40e9ba8c827a1906fcb556c62919c0fb9e433a545dec622e795f",
   "flavors": [
     "titan"
   ],
@@ -12,17 +12,19 @@
         "path": "CHANGELOG.md",
         "originalSha256": [
           "6636f66d7a6be2a693c71a1fa937e0f617cc979b9e8f39e08ee3c236400576ca",
-          "9c3a4e66b7bbd10c54ef3b60a2c8d46336d06d376194e2c277e2a7733ad31b12"
+          "9c3a4e66b7bbd10c54ef3b60a2c8d46336d06d376194e2c277e2a7733ad31b12",
+          "df4c8b65ba52f7f2760c1ebc489ca5908226e76b29e8ea306b224e88099ad194"
         ],
-        "installedSha256": "df4c8b65ba52f7f2760c1ebc489ca5908226e76b29e8ea306b224e88099ad194"
+        "installedSha256": "2a831d321fffc9ec42e693c82e411dfd82c6da058b3010ce4dc93bcdea9e2948"
       },
       {
         "path": "QuestieDB_Wrath.toc",
         "originalSha256": [
           "25c5d86cadb15f9fe39ccb3fb0dde3b99ecf59665f0e2a0cd8fc691f26586d11",
-          "efbf73d827f998ca6c69b59e2e38cf38587ce042ddb7e7fca890edd2c1909e0e"
+          "efbf73d827f998ca6c69b59e2e38cf38587ce042ddb7e7fca890edd2c1909e0e",
+          "da22679fb89832f26c764e87258673fbc7c3ebaa312e6236c356d919bd5ecf16"
         ],
-        "installedSha256": "da22679fb89832f26c764e87258673fbc7c3ebaa312e6236c356d919bd5ecf16"
+        "installedSha256": "e09177c32277479849942a1f421a8f3738cacf89c4e1d87b795fbddaadc429e8"
       },
       {
         "path": "src/corrections/Era/classicQuestFixes.lua",
@@ -69,9 +71,10 @@
       {
         "path": "src/corrections/enum/zones.lua",
         "originalSha256": [
-          "bf284c5ffbda077babac5b189a32c571df661c7f763977e5d052a0d76c026b2b"
+          "bf284c5ffbda077babac5b189a32c571df661c7f763977e5d052a0d76c026b2b",
+          "9c3f8ed73df109ac0c589a07880fbb60ae2502b408082f90eda5f24d6e66bbed"
         ],
-        "installedSha256": "9c3f8ed73df109ac0c589a07880fbb60ae2502b408082f90eda5f24d6e66bbed"
+        "installedSha256": "c8cdfd41822de313d3dee034b51d9d9f3f18c2cf6fce1a9f94d0714241ad3533"
       },
       {
         "path": "src/corrections/registry.lua",

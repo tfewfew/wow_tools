@@ -1,11 +1,11 @@
 WoWTools.raynnaBestiary.RegisterSource(function(...)
--- Generated metadata snapshot from QuestieDB 1.1.16 (Forever).
+-- Generated metadata snapshot from QuestieDB 1.1.17 (Forever).
 -- Attribution and upstream terms: LICENSE-QuestieDB.txt; GPL-3.0.txt.
--- Source TOC SHA-256: 3375ebe872bb7a58a3ae2b825214bad268f2e6177b44479a71dae1aea4fc5678
+-- Source TOC SHA-256: 504088c6a6183ee2658b33f4ed92cc589732675a5626f100a5ca5f86be90e162
 local _, Addon = ...
 Addon.BundledMetadata = {Npc={}, Item={}, Quest={}, factions={}}
 local data = Addon.BundledMetadata
-data.sourceVersion="1.1.16"
+data.sourceVersion="1.1.17"
 data.Npc[1]={["name"]="Waypoint (Only GM can see it)",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[2]={["name"]="Spawn Point (Only GM can see it)",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[3]={["name"]="Flesh Eater",["minLevel"]=24,["maxLevel"]=25,["spawns"]={[10]=true},["zoneID"]=10}
@@ -2116,7 +2116,7 @@ data.Npc[2609]={["name"]="Geomancer Flintdagger",["minLevel"]=40,["maxLevel"]=40
 data.Npc[2610]={["name"]="Shakes O'Breen",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[45]=true},["zoneID"]=45}
 data.Npc[2611]={["name"]="Fozruk",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[45]=true},["zoneID"]=45}
 data.Npc[2612]={["name"]="Lieutenant Valorcall",["minLevel"]=38,["maxLevel"]=38,["spawns"]={[45]=true},["zoneID"]=45}
-data.Npc[2614]={["name"]="Argent Medic"}
+data.Npc[2614]={["name"]="Argent Medic",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[139]=true},["zoneID"]=139}
 data.Npc[2615]={["name"]="Stromgarde Roughrider"}
 data.Npc[2616]={["name"]="Privateer Groy",["minLevel"]=42,["maxLevel"]=42,["spawns"]={[15]=true},["zoneID"]=15}
 data.Npc[2618]={["name"]="Hammerfall Peon",["minLevel"]=33,["maxLevel"]=34,["spawns"]={[45]=true},["zoneID"]=45}
@@ -7448,7 +7448,7 @@ data.Npc[11443]={["name"]="Gordok Ogre-Mage",["minLevel"]=52,["maxLevel"]=53,["s
 data.Npc[11444]={["name"]="Gordok Mage-Lord",["minLevel"]=57,["maxLevel"]=58,["spawns"]={[10022]=true},["zoneID"]=2557}
 data.Npc[11445]={["name"]="Gordok Captain",["minLevel"]=59,["maxLevel"]=60,["spawns"]={[10022]=true},["zoneID"]=2557}
 data.Npc[11446]={["name"]="Gordok Spirit",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[2557]=true},["zoneID"]=2557}
-data.Npc[11447]={["name"]="Mushgog",["minLevel"]=60,["maxLevel"]=60}
+data.Npc[11447]={["name"]="Mushgog",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[11448]={["name"]="Gordok Warlock",["minLevel"]=59,["maxLevel"]=60,["spawns"]={[10022]=true},["zoneID"]=2557}
 data.Npc[11450]={["name"]="Gordok Reaver",["minLevel"]=58,["maxLevel"]=59,["spawns"]={[10022]=true},["zoneID"]=2557}
 data.Npc[11451]={["name"]="Wildspawn Satyr",["minLevel"]=55,["maxLevel"]=56,["spawns"]={[10027]=true},["zoneID"]=2557}
@@ -7489,8 +7489,8 @@ data.Npc[11491]={["name"]="Old Ironbark",["minLevel"]=58,["maxLevel"]=58,["spawn
 data.Npc[11492]={["name"]="Alzzin the Wildshaper",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[10027]=true},["zoneID"]=2557}
 data.Npc[11494]={["name"]="Alzinn Trigger",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[11496]={["name"]="Immol'thar",["minLevel"]=61,["maxLevel"]=61,["spawns"]={[10025]=true},["zoneID"]=2557}
-data.Npc[11497]={["name"]="The Razza",["minLevel"]=60,["maxLevel"]=60}
-data.Npc[11498]={["name"]="Skarr the Unbreakable",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[357]=true}}
+data.Npc[11497]={["name"]="The Razza",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[357]=true},["zoneID"]=357}
+data.Npc[11498]={["name"]="Skarr the Unbreakable",["minLevel"]=58,["maxLevel"]=58,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[11501]={["name"]="King Gordok",["minLevel"]=61,["maxLevel"]=62,["spawns"]={[10022]=true},["zoneID"]=2557}
 data.Npc[11502]={["name"]="Ragnaros",["minLevel"]=63,["maxLevel"]=63,["spawns"]={[2717]=true},["zoneID"]=2717}
 data.Npc[11516]={["name"]="Timbermaw Warder",["minLevel"]=53,["maxLevel"]=54,["spawns"]={[361]=true},["zoneID"]=361}
@@ -8616,7 +8616,7 @@ data.Npc[14391]={["name"]="Dire Maul Reaver Post",["minLevel"]=1,["maxLevel"]=1}
 data.Npc[14392]={["name"]="Overlord Runthak",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1637]=true},["zoneID"]=1637}
 data.Npc[14393]={["name"]="Expeditionary Priest",["minLevel"]=40,["maxLevel"]=40,["spawns"]={[12]=true},["zoneID"]=12}
 data.Npc[14394]={["name"]="Major Mattingly",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[1519]=true},["zoneID"]=1519}
-data.Npc[14395]={["name"]="Griniblix the Spectator",["minLevel"]=57,["maxLevel"]=57}
+data.Npc[14395]={["name"]="Griniblix the Spectator",["minLevel"]=57,["maxLevel"]=57,["spawns"]={[357]=true},["zoneID"]=357}
 data.Npc[14396]={["name"]="Eye of Immol'thar",["minLevel"]=59,["maxLevel"]=59}
 data.Npc[14397]={["name"]="Mana Burst",["minLevel"]=59,["maxLevel"]=60}
 data.Npc[14398]={["name"]="Eldreth Darter",["minLevel"]=58,["maxLevel"]=59,["spawns"]={[2557]=true},["zoneID"]=2557}
@@ -12391,6 +12391,7 @@ data.Npc[244512]={["name"]="Ortak Lomgok",["minLevel"]=60,["maxLevel"]=60,["spaw
 data.Npc[244517]={["name"]="Sefira Everbright",["minLevel"]=60,["maxLevel"]=60,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[244525]={["name"]="Hyjal Bear",["minLevel"]=55,["maxLevel"]=56,["spawns"]={[616]=true},["zoneID"]=616}
 data.Npc[244530]={["name"]="Tainted Hyjal Bear",["minLevel"]=56,["maxLevel"]=57,["spawns"]={[616]=true},["zoneID"]=616}
+data.Npc[244766]={["name"]="Balnazzar",["spawns"]={[2017]=true},["zoneID"]=2017}
 data.Npc[244807]={["name"]="Tim's Test Creature"}
 data.Npc[244808]={["name"]="Aramis Hammerhand",["minLevel"]=5,["maxLevel"]=5,["spawns"]={[85]=true},["zoneID"]=85}
 data.Npc[244949]={["name"]="Chicken",["minLevel"]=1,["maxLevel"]=1,["spawns"]={[17]=true,[40]=true}}
@@ -36018,7 +36019,7 @@ data.Item[272021]={["name"]="Ancient Memento",["npcDrops"]={11486}}
 data.Item[272022]={["name"]="Earthstone Diamond Pinky Ring",["npcDrops"]={11501}}
 data.Item[272023]={["name"]="Headmaster's Records",["npcDrops"]={1853}}
 data.Item[272024]={["name"]="Grain Shipment Records",["npcDrops"]={10440}}
-data.Item[272025]={["name"]="Dathrohan's Correspondance",["npcDrops"]={10812,10813,235843,235844,241493,244766}}
+data.Item[272025]={["name"]="Dathrohan's Correspondance",["npcDrops"]={10812}}
 data.Item[272026]={["name"]="Ysera's Tear",["npcDrops"]={5709,218571}}
 data.Item[272027]={["name"]="Mark of Xavius",["npcDrops"]={247234}}
 data.Item[272028]={["name"]="Freya's Sigil",["npcDrops"]={261809}}
@@ -38096,7 +38097,7 @@ data.Item[277534]={["name"]="Arena Spoils"}
 data.Item[277555]={["name"]="Monster - Shield, Skyborne (Gray)"}
 data.Item[277556]={["name"]="Razza's Heart",["npcDrops"]={11497},["startQuest"]=97270}
 data.Item[277557]={["name"]="Skarr's Broken Gauntlet",["npcDrops"]={11498},["startQuest"]=99233}
-data.Item[277558]={["name"]="Mushgog's Crown of Thorns",["npcDrops"]={11447}}
+data.Item[277558]={["name"]="Mushgog's Crown of Thorns",["npcDrops"]={11447},["startQuest"]=99234}
 data.Item[277559]={["name"]="Shen'dralar Relic"}
 data.Item[277566]={["name"]="Yelmak's Potion",["relatedQuests"]={97275}}
 data.Item[277648]={["name"]="Stormwind Library Card"}
@@ -45412,6 +45413,7 @@ data.Quest[96082]={["name"]="Doctor's Orderly"}
 data.Quest[96083]={["name"]="Clerical Quarantine"}
 data.Quest[96084]={["name"]="Something's in the Water"}
 data.Quest[96085]={["name"]="Upstream Contamination"}
+data.Quest[96087]={["name"]="In Demand - Plague Records"}
 data.Quest[96088]={["name"]="In Demand - Titan Relics"}
 data.Quest[96101]={["name"]="The Great Outdoors"}
 data.Quest[96102]={["name"]="Camping 101: Tailoring"}
@@ -45976,6 +45978,7 @@ data.Quest[99141]={["name"]="Patience"}
 data.Quest[99142]={["name"]="Tomb Weed"}
 data.Quest[99143]={["name"]="Bottles and Baubles"}
 data.Quest[99144]={["name"]="Seeking Refuge"}
+data.Quest[99145]={["name"]="A Winter Veil Gift"}
 data.Quest[99152]={["name"]="As Above, So Below"}
 data.Quest[99153]={["name"]="The One That Got Away"}
 data.Quest[99156]={["name"]="Rear Guard Patrol"}
@@ -48627,6 +48630,9 @@ data.Item[272019].relatedQuests={96075}
 data.Item[272020].relatedQuests={96076}
 data.Item[272021].relatedQuests={96076}
 data.Item[272022].relatedQuests={96076}
+data.Item[272023].relatedQuests={96087}
+data.Item[272024].relatedQuests={96087}
+data.Item[272025].relatedQuests={96087}
 data.Item[272026].relatedQuests={96088}
 data.Item[272027].relatedQuests={96088}
 data.Item[272028].relatedQuests={96088}
@@ -48722,6 +48728,9 @@ data.Item[277277].relatedQuests={95774}
 data.Item[277278].relatedQuests={97242}
 data.Item[277279].relatedQuests={97242}
 data.Item[277331].relatedQuests={97253}
+data.Item[277556].relatedQuests={97271}
+data.Item[277557].relatedQuests={97271}
+data.Item[277558].relatedQuests={97271}
 data.Item[277653].relatedQuests={97279}
 data.Item[277665].relatedQuests={97282}
 data.Item[277917].relatedQuests={86574}

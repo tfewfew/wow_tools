@@ -177,9 +177,9 @@
         "id": "quest-read-on-accept",
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
-          "quest-read-on-accept/5.3.0/manifest.json",
           "quest-read-on-accept/5.3.1/manifest.json",
-          "quest-read-on-accept/5.3.4/manifest.json"
+          "quest-read-on-accept/5.3.4/manifest.json",
+          "quest-read-on-accept/5.3.6/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -219,11 +219,11 @@
       ]
     },
     "Questie": {
-      "fileId": 10522541,
-      "filename": "Questie-v12.22.0.zip",
-      "version": "12.22.0",
-      "packageSha256": "690e506a1daa88fae89ebb31ce484d51b4b4d9cc0badb01020f59071c313a4ca",
-      "filesSha256": "ac710844e87422e779996d4c11811c13d6ab85bb8a13650d2194dd511cb57bb3",
+      "fileId": 10610807,
+      "filename": "Questie-v12.22.1.zip",
+      "version": "12.22.1",
+      "packageSha256": "39cc27a25234050e6cf196ab305e78b7b79e7b2940e740aeee55ec74d032d970",
+      "filesSha256": "6d41c60c5e28281901e19d960ab7fad6ad2529d5067a454e81f41a594aaf889c",
       "manifests": [
         "profession-panel-close/12.22.0/manifest.json",
         "minimap-quest-icons-only/12.22.0/manifest.json",

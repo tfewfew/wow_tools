@@ -38,7 +38,6 @@ function ns.Initialize()
         printSummary = true,
         printNoJunk = true,
         -- Leatrix Plus
-        leatrixSyncNeverSell = true,
         leatrixSellAlwaysList = true,
         -- EllesmereUI
         ellesmereNeverSell = true,
@@ -49,7 +48,7 @@ function ns.Initialize()
     local NO_REDRAW = {
         clearSearchOnShow = true, overrideSellButton = true, sellAlwaysList = true, autoSell = true,
         keepGreyGear = true, limit12 = true, printSummary = true, printNoJunk = true,
-        leatrixSyncNeverSell = true, leatrixSellAlwaysList = true,
+        leatrixSellAlwaysList = true,
         resetFiltersOnShow = true, usableOnlyDefault = true,
         ellesmereNeverSell = true, ellesmereAlwaysSell = true,
         windowScale = true,
@@ -146,6 +145,8 @@ function ns.Initialize()
     frame:RegisterEvent("MERCHANT_CLOSED")
     frame:RegisterEvent("GET_ITEM_INFO_RECEIVED")
     frame:RegisterEvent("PLAYER_LOGIN")  -- every addon is loaded by then (EllesmereUI hook)
+    frame:RegisterEvent("PLAYER_REGEN_DISABLED")  -- combat: see UpdateSearchHotkey
+    frame:RegisterEvent("PLAYER_REGEN_ENABLED")
 
     local searchBox
     local configBtn
@@ -163,102 +164,29 @@ function ns.Initialize()
     -- Leatrix Plus integration
     ---------------------------------------------------------------------------
 
-    -- Leatrix Plus "Sell junk automatically" integration.
-    -- The exclusions editbox only exists when that feature is enabled. Setting its text
-    -- runs Leatrix's own update, which refreshes its exclusion list and saves it.
-    -- Leatrix gives its panels random names, so find the panel by what it does: it's the
-    -- MERCHANT_SHOW listener with a scrolling editbox child. Leatrix's other editbox panels
-    -- don't listen to that event.
-    local leatrixBox      -- nil = not found yet, false = looked after login: it isn't there
-    local loginDone = false  -- set a frame after PLAYER_LOGIN, when every addon has handled it
-    local function GetLeatrixExcludeBox()
-        if leatrixBox ~= nil then return leatrixBox or nil end
-        if not GetFramesRegisteredForEvent or not IsAddOnLoadedSafe("Leatrix_Plus") then return end
-        for _, listener in ipairs({ GetFramesRegisteredForEvent("MERCHANT_SHOW") }) do
-            if not (listener.IsForbidden and listener:IsForbidden()) then
-                for _, child in ipairs({ listener:GetChildren() }) do
-                    local scroll = child.scroll
-                    if type(scroll) == "table" and scroll.CharCount and child.Text and child.Text.SetText then
-                        leatrixBox = child.Text  -- the panel is built once, so this never changes
-                        return leatrixBox
-                    end
-                end
-            end
-        end
-        -- Leatrix builds the panel at login and needs a reload to switch the feature on, so
-        -- after login a miss is final. Without this, every call walks all those frames again.
-        if loginDone then leatrixBox = false end
-    end
+    -- Leatrix Plus has no API: its junk list is private, and what it saves is only read at
+    -- login. So all we can do is see that its "Sell junk automatically" is on, stay out of its
+    -- way, and say that it doesn't know our Never sell list. The saved setting is the one in
+    -- use: Leatrix writes it at logout and needs a reload to switch the feature on or off.
 
     -- "none" = Leatrix not loaded, "off" = loaded but auto-sell disabled, "on" = auto-sell active
     function ns.LeatrixState()
-        if GetLeatrixExcludeBox() then return "on" end
-        return IsAddOnLoadedSafe("Leatrix_Plus") and "off" or "none"
+        if not IsAddOnLoadedSafe("Leatrix_Plus") then return "none" end
+        local db = _G.LeaPlusDB
+        return type(db) == "table" and db.AutoSellJunk == "On" and "on" or "off"
     end
 
-    -- Mirror grey items from our blacklist into Leatrix's exclusions so it won't sell them.
-    -- DB.leatrixAdded tracks IDs we added, so we never remove entries the user typed in.
-    -- With the option off, everything we added is removed again.
-    function ns.SyncLeatrix()
-        local DB = ns.DB
-        if not DB then return end
-        local box = GetLeatrixExcludeBox()
-        if not box then return end
-        DB.leatrixAdded = DB.leatrixAdded or {}
-        local enabled = ns.Get("leatrixSyncNeverSell")
-
-        local ids, present = {}, {}
-        for id in (box:GetText() or ""):gmatch("%d+") do
-            id = tonumber(id)
-            if not present[id] then
-                present[id] = true
-                table.insert(ids, id)
+    -- Once per session, at a vendor where Leatrix is about to sell: grey items on our Never
+    -- sell list aren't safe from it
+    local leatrixWarned = false
+    local function WarnLeatrixSellsGreys()
+        if leatrixWarned then return end
+        for id in pairs(ns.DB.blacklist) do
+            if select(3, GetItemInfoSafe(id)) == 0 then
+                leatrixWarned = true
+                print(ns.ChatPrefix() .. "Leatrix Plus 自动出售垃圾时会忽略禁卖名单。请将禁卖的灰色物品也加入它的排除名单，或关闭它的自动出售垃圾功能。")
+                return
             end
-        end
-
-        local changed = false
-        for id in pairs(DB.leatrixAdded) do
-            if not enabled or not DB.blacklist[id] then
-                DB.leatrixAdded[id] = nil
-                present[id] = nil
-                changed = true
-            end
-        end
-        if enabled then
-            -- Leatrix's box holds a limited number of characters. Text past the limit is cut
-            -- off, and an ID cut short is another item's ID, so stop adding at the limit.
-            -- An ID left out isn't marked as added: it gets in once there's room.
-            local maxLetters = box.GetMaxLetters and box:GetMaxLetters() or 0  -- 0 = no limit
-            local used = 0  -- length of the joined text, counting a comma after every ID
-            for _, id in ipairs(ids) do
-                if present[id] then used = used + #tostring(id) + 1 end
-            end
-            for id in pairs(DB.blacklist) do
-                if not present[id] then
-                    local _, _, quality = GetItemInfoSafe(id)
-                    -- Only greys: Leatrix treats white items in its exclusions as "sell"
-                    if quality == 0 then
-                        local digits = #tostring(id)
-                        if maxLetters == 0 or used + digits <= maxLetters then
-                            present[id] = true
-                            DB.leatrixAdded[id] = true
-                            table.insert(ids, id)
-                            changed = true
-                            used = used + digits + 1
-                        end
-                    elseif quality == nil then
-                        ns.RequestItem(id)  -- synced again once its details arrive
-                    end
-                end
-            end
-        end
-
-        if changed then
-            local out = {}
-            for _, id in ipairs(ids) do
-                if present[id] then table.insert(out, id) end
-            end
-            box:SetText(table.concat(out, ","))
         end
     end
 
@@ -288,7 +216,7 @@ function ns.Initialize()
         local cats = _G.EUI_CategoryManager
         if not cats or cats.BetterVendorUIHooked or type(cats.IsJunk) ~= "function" then return end
         local origIsJunk = cats.IsJunk
-        cats.IsJunk = function(self, itemID, quality)
+        cats.IsJunk = function(self, itemID, quality, ...)
             local DB = ns.DB
             if DB and itemID and self.IsJunkMarkerEnabled and self:IsJunkMarkerEnabled() then
                 if DB.blacklist[itemID] and ns.Get("ellesmereNeverSell") then return false end
@@ -296,7 +224,7 @@ function ns.Initialize()
                     return true
                 end
             end
-            return origIsJunk(self, itemID, quality)
+            return origIsJunk(self, itemID, quality, ...)  -- also passes the bags' owner
         end
         cats.BetterVendorUIHooked = true
     end
@@ -313,6 +241,21 @@ function ns.Initialize()
     function ns.EllesmereListMode()
         if not (EllesmereUIDB and EllesmereUIDB.merchantShowAsList == true) then return false end
         return ns.EllesmereMerchantSkinOn()
+    end
+
+    -- Whether our search and filters can reach what the merchant window shows. On WoW Forever
+    -- EllesmereUI lays out and scrolls its list itself (with its own search), leaving no room
+    -- for ours, so our search box and filter button step aside there.
+    function ns.CanFilterItems()
+        return not (EllesmereUI and EllesmereUI.IS_FOREVER and ns.EllesmereListMode())
+    end
+
+    function ns.SearchShown()
+        return ns.Get("showSearch") and ns.CanFilterItems()
+    end
+
+    function ns.FilterButtonShown()
+        return ns.Get("showFilterButton") and ns.CanFilterItems()
     end
 
     -- EllesmereUI look for our own windows, through its public skinning API
@@ -353,99 +296,198 @@ function ns.Initialize()
     -- Selling
     ---------------------------------------------------------------------------
 
-    -- Selling everything in one go can make the server drop some sales, so sell in
-    -- small batches a moment apart (as Leatrix does) until nothing sellable is left.
+    -- A run sells the junk that was in the bags when it started: `entries`, one per bag slot.
+    -- Slots filled later (an item bought back) aren't part of it. The server drops sales that
+    -- come too fast, so they go out in small batches, a sale counts once its slot is empty, and
+    -- a dropped one is tried again after a pause.
     local ITEM_CLASS_WEAPON, ITEM_CLASS_ARMOR = 2, 4
     local BUYBACK_SLOTS = 12
     local SELL_INTERVAL, SELL_BATCH, SELL_MAX_TICKS = 0.2, 10, 100
+    local SELL_MAX_TRIES, SELL_PAUSE_TICKS = 3, 5
+    local SELL_SETTLE_TICKS = 10  -- how long a stopped run waits for the sales already sent
     local LAST_BAG = (Enum and Enum.BagIndex and Enum.BagIndex.ReagentBag) or 4
 
     local sellRun  -- the selling run in progress, if any
 
+    -- Whether the game treats us as being at a vendor. Using an item anywhere else would use it
+    -- instead of selling it. Not judged by the merchant window: MERCHANT_SHOW can come first.
+    local function AtMerchant()
+        if not merchantOpen then return false end
+        local isInteracting = C_PlayerInteractionManager and C_PlayerInteractionManager.IsInteractingWithNpcOfType
+        local merchantType = Enum and Enum.PlayerInteractionType and Enum.PlayerInteractionType.Merchant
+        if not isInteracting or not merchantType then return true end
+        return isInteracting(merchantType)
+    end
+
+    -- Items the vendor won't take (broken), or that can still be returned for what they cost
+    local function IsUnsellable(bag, slot)
+        if C_Container and C_Container.GetContainerItemDurability then
+            local durability, maxDurability = C_Container.GetContainerItemDurability(bag, slot)
+            if durability == 0 and maxDurability and maxDurability > 0 then return true end
+        end
+        if C_Item and C_Item.CanBeRefunded and ItemLocation then
+            return C_Item.CanBeRefunded(ItemLocation:CreateFromBagAndSlot(bag, slot))
+        end
+        return false
+    end
+
     -- Vendor price if this item should be sold in `run`, else nil
-    local function SellPrice(run, itemID, isBound)
+    local function SellPrice(run, bag, slot, itemID, isBound)
         local DB = ns.DB
         local _, _, quality, _, _, _, _, _, _, _, price, classID = GetItemInfoSafe(itemID)
         if not price or price <= 0 then return end
-        if run.sellAlways and DB.whitelist[itemID] then return price end
-        if run.whitelistOnly or quality ~= 0 or DB.blacklist[itemID] then return end
-        if run.keepGreyGear and not isBound
-            and (classID == ITEM_CLASS_WEAPON or classID == ITEM_CLASS_ARMOR) then
-            return
+        if not (run.sellAlways and DB.whitelist[itemID]) then
+            if run.whitelistOnly or quality ~= 0 or DB.blacklist[itemID] then return end
+            if run.keepGreyGear and not isBound
+                and (classID == ITEM_CLASS_WEAPON or classID == ITEM_CLASS_ARMOR) then
+                return
+            end
         end
+        if IsUnsellable(bag, slot) then return end
         return price
     end
 
-    -- `stopReason`: the vendor refused the sale. The run's totals only count attempts, so
-    -- it reports the reason instead of claiming a sale.
-    local function FinishSelling(stopReason)
+    local function FinishSelling()
         local run = sellRun
         if not run then return end
         sellRun = nil
         frame:UnregisterEvent("UI_ERROR_MESSAGE")
         if run.ticker then run.ticker:Cancel() end
-        if stopReason then
-            print(ns.ChatPrefix() .. "出售已停止，原因是" .. stopReason)
-        elseif run.total > 0 then
-            if ns.Get("printSummary") then
-                local what = run.whitelistOnly and "必卖" or "垃圾"
-                print(ns.ChatPrefix() .. string.format("已出售 %d 件%s物品，获得 %s。", run.sold, what, GetCoinTextureStringSafe(run.total)))
-            end
-        elseif not run.whitelistOnly and ns.Get("printNoJunk") then
+        if run.sold > 0 and ns.Get("printSummary") then
+            local what = run.whitelistOnly and "必卖" or "垃圾"
+            print(ns.ChatPrefix() .. string.format("已出售 %d 件%s物品，获得 %s。", run.sold, what, GetCoinTextureStringSafe(run.total)))
+        end
+        if run.stopReason then
+            print(ns.ChatPrefix() .. "出售已停止，原因是" .. run.stopReason)
+        elseif run.failed > 0 then
+            print(ns.ChatPrefix() .. string.format("有 %d 件物品未能出售。", run.failed))
+        elseif #run.entries == 0 and not run.whitelistOnly and ns.Get("printNoJunk") then
             print(ns.ChatPrefix() .. "没有可出售的垃圾物品。")
         end
     end
 
-    -- Sells up to SELL_BATCH items. Returns how many it sold and whether sales are still
-    -- pending (locked items, or the batch filled up before the bags were fully scanned).
-    local function SellBatch(run)
-        local soldNow = 0
-        for bag = 0, LAST_BAG do
-            for slot = 1, GetContainerNumSlotsSafe(bag) or 0 do
-                if run.sold >= run.limit then return soldNow, false end
-                if soldNow >= SELL_BATCH then return soldNow, true end
-                local itemID, count, isBound, isLocked = ReadBagSlot(bag, slot)
-                local price = itemID and SellPrice(run, itemID, isBound)
-                if price then
-                    local key = bag * 1000 + slot
-                    if isLocked then
-                        run.pending = true  -- sale in flight, or the item is being moved
-                    elseif run.attempted[key] ~= itemID then
-                        -- Never retry the same item in the same slot: if the vendor refused it,
-                        -- it would otherwise be "sold" again every batch
-                        run.attempted[key] = itemID
-                        UseContainerItemSafe(bag, slot)
+    -- Sends no more sales; the run ends once those already sent are settled. `reason` is
+    -- reported (the vendor refused).
+    local function StopSelling(reason)
+        local run = sellRun
+        if not run or run.stopped then return end
+        run.stopped = true
+        run.stopReason = reason
+        run.lastTick = run.ticks + SELL_SETTLE_TICKS
+    end
+
+    -- Settles the sales sent so far. Returns how many are still on their way.
+    local function SettleSales(run)
+        local inFlight = 0
+        for _, e in ipairs(run.entries) do
+            if not e.done then
+                local itemID, _, _, isLocked = ReadBagSlot(e.bag, e.slot)
+                if itemID ~= e.itemID then
+                    e.done = true
+                    if e.tries > 0 then
                         run.sold = run.sold + 1
-                        run.total = run.total + price * count
-                        soldNow = soldNow + 1
+                        run.total = run.total + e.value
+                    end
+                elseif e.sent then
+                    if isLocked then
+                        inFlight = inFlight + 1
+                    else
+                        e.sent = false  -- dropped, or the player said no
+                        run.pauseUntil = run.ticks + SELL_PAUSE_TICKS
                     end
                 end
             end
         end
-        return soldNow, run.pending
+        return inFlight
+    end
+
+    -- An item that can still be traded to the group goes on the cursor while the game asks for
+    -- a confirmation. Never ask twice about the same item.
+    local function CursorBusy(run)
+        if not (CursorHasItem and CursorHasItem()) then return false end
+        local kind, cursorID = GetCursorInfo()
+        if kind == "item" then
+            for _, e in ipairs(run.entries) do
+                if e.tries > 0 and e.itemID == cursorID then e.asked = true end
+            end
+        end
+        return true
+    end
+
+    -- Sends the next batch. Returns whether anything is left to do later.
+    local function SendSales(run, inFlight)
+        if CursorBusy(run) or run.ticks < run.pauseUntil then return true end
+        local sentNow, waiting = 0, false
+        for _, e in ipairs(run.entries) do
+            if run.sold + inFlight >= run.limit then return inFlight > 0 end
+            if sentNow >= SELL_BATCH then return true end
+            if not e.done and not e.sent then
+                local itemID, count, isBound, isLocked = ReadBagSlot(e.bag, e.slot)
+                if isLocked then
+                    waiting = true  -- being moved
+                elseif e.asked or e.tries >= SELL_MAX_TRIES then
+                    e.done = true
+                    if not e.asked then run.failed = run.failed + 1 end
+                else
+                    -- Checked again: the lists may have changed since the run started
+                    local price = itemID == e.itemID and SellPrice(run, e.bag, e.slot, itemID, isBound)
+                    if price then
+                        e.value = price * count
+                        e.tries = e.tries + 1
+                        e.sent = true
+                        UseContainerItemSafe(e.bag, e.slot)
+                        sentNow = sentNow + 1
+                        inFlight = inFlight + 1
+                        if run.stopped or CursorBusy(run) then return true end
+                    else
+                        e.done = true
+                    end
+                end
+            end
+        end
+        return waiting or inFlight > 0
     end
 
     local function SellTick()
         local run = sellRun
         if not run then return end
-        if not MerchantFrame:IsShown() then return FinishSelling() end
-        run.pending = false
         run.ticks = run.ticks + 1
-        local soldNow, pending = SellBatch(run)
-        if (soldNow == 0 and not pending) or run.sold >= run.limit or run.ticks >= SELL_MAX_TICKS then
-            FinishSelling()
+        local inFlight = SettleSales(run)
+        local busy
+        if run.stopped then
+            busy = inFlight > 0
+        elseif not AtMerchant() then
+            busy = true  -- not yet, or not any more: MERCHANT_CLOSED stops the run
+        else
+            busy = SendSales(run, inFlight)
         end
+        if not busy or run.ticks >= run.lastTick then FinishSelling() end
     end
 
     local function PerformSellJunk(whitelistOnly)
-        if sellRun or not ns.DB then return end  -- already selling
-        sellRun = {
+        if not ns.DB then return end
+        if sellRun then
+            if not sellRun.stopped then return end  -- already selling
+            FinishSelling()  -- the last vendor's run, waiting for its final sales
+        end
+        local run = {
             whitelistOnly = whitelistOnly,
             sellAlways = ns.Get("sellAlwaysList"),
             keepGreyGear = ns.Get("keepGreyGear"),
             limit = ns.Get("limit12") and BUYBACK_SLOTS or math.huge,
-            sold = 0, total = 0, ticks = 0, attempted = {},
+            sold = 0, total = 0, failed = 0,
+            ticks = 0, pauseUntil = 0, lastTick = SELL_MAX_TICKS, entries = {},
         }
+        for bag = 0, LAST_BAG do
+            for slot = 1, GetContainerNumSlotsSafe(bag) or 0 do
+                local itemID, _, isBound = ReadBagSlot(bag, slot)
+                if itemID and SellPrice(run, bag, slot, itemID, isBound) then
+                    table.insert(run.entries, { bag = bag, slot = slot, itemID = itemID, tries = 0 })
+                end
+            end
+        end
+        sellRun = run
+        if #run.entries == 0 then return FinishSelling() end
         frame:RegisterEvent("UI_ERROR_MESSAGE")  -- the vendor can refuse; see the event handler
         SellTick()  -- first batch right away
         if sellRun then sellRun.ticker = C_Timer.NewTicker(SELL_INTERVAL, SellTick) end
@@ -524,10 +566,24 @@ function ns.Initialize()
             if text == searchString then return end
             MerchantFrame.page = 1
             ns.ResetListScroll()
+            ns.ThawFilters()
             searchString = text
             MerchantFrame_Update()
         end)
 
+        -- The "how many?" dialog takes every key while it's open, even from a focused edit box,
+        -- and runs the player's key bindings with them. So only one of the two is active: the
+        -- search box closes the dialog, and the dialog takes the focus off the search box
+        -- (a click on the box then counts as focusing it again).
+        if StackSplitFrame then
+            searchBox:HookScript("OnEditFocusGained", function()
+                if StackSplitFrame:IsShown() then StackSplitFrame:Hide() end
+            end)
+            StackSplitFrame:HookScript("OnShow", function() searchBox:ClearFocus() end)
+        end
+
+        -- Ctrl+F clicks this while the merchant window is open (see UpdateSearchHotkey).
+        -- Highlighting the text lets typing replace the last search, as in browsers.
         local focusButton = CreateFrame("Button", "BetterVendorUIFocusSearchButton", MerchantFrame)
         focusButton:Hide()
         focusButton:SetScript("OnClick", function()
@@ -564,7 +620,7 @@ function ns.Initialize()
     -- Hidden ones are skipped so the rest close up.
     local function LayoutHeaderButtons()
         local shown = {
-            { filterBtn, ns.Get("showFilterButton") },
+            { filterBtn, ns.FilterButtonShown() },
             { configBtn, ns.Get("showListsButton") },
             { optionsBtn, ns.Get("showOptionsButton") },
         }
@@ -582,14 +638,15 @@ function ns.Initialize()
         end
     end
 
+    -- Ctrl+F focuses the search box, only while the merchant window is open: an override
+    -- binding shadows the player's own Ctrl+F binding then and is removed on close.
+    -- Bindings can't change in combat: ours is removed as combat starts, or closing the vendor
+    -- mid-fight would leave the player's Ctrl+F dead until the fight ends.
     local hotkeyBound = false
+    local inCombat = false  -- set by PLAYER_REGEN_DISABLED, just before bindings lock
     local function UpdateSearchHotkey()
-        local wanted = not not (merchantOpen and searchBox and ns.Get("searchHotkey") and ns.Get("showSearch"))
-        if wanted == hotkeyBound then return end
-        if InCombatLockdown() then
-            frame:RegisterEvent("PLAYER_REGEN_ENABLED")
-            return
-        end
+        local wanted = (merchantOpen and not inCombat and searchBox and ns.Get("searchHotkey") and ns.SearchShown()) and true or false
+        if wanted == hotkeyBound or InCombatLockdown() then return end
         if wanted then
             SetOverrideBindingClick(frame, true, "CTRL-F", "BetterVendorUIFocusSearchButton")
         else
@@ -914,7 +971,7 @@ function ns.Initialize()
     -- before we could hook them), and re-applies the filters to every row
     local function RelayoutList()
         local sf = _G.WSkinMerchantScrollFrame
-        if not listMode or not sf or not sf.rows then return end
+        if not listMode or not ns.CanFilterItems() or not sf or not sf.rows then return end
         local numItems = MerchantFrame.selectedTab == 1 and (GetMerchantNumItemsSafe() or 0)
             or (GetNumBuybackItems and GetNumBuybackItems() or 0)
         if MerchantFrame.selectedTab == 1 then ns.CheckItemCache(numItems) end
@@ -947,7 +1004,7 @@ function ns.Initialize()
     -- Filters or search changed: start the list from the top
     function ns.ResetListScroll()
         local sf = _G.WSkinMerchantScrollFrame
-        if listMode and sf then sf:SetVerticalScroll(0) end
+        if listMode and sf and sf.SetVerticalScroll then sf:SetVerticalScroll(0) end
     end
 
     -- EllesmereUI's merchant skin restyles Blizzard's 12 tiles only; give every slot past
@@ -1087,14 +1144,13 @@ function ns.Initialize()
     function ns.ApplySettings(key, skipRedraw)
         ns.ApplyLayout()
         if searchBox then
-            local show = ns.Get("showSearch")
+            local show = ns.SearchShown()
             searchBox:SetShown(show)
             if not show and searchBox:GetText() ~= "" then searchBox:SetText("") end
         end
         if searchBox then LayoutHeaderButtons() end
         UpdateSearchHotkey()
         if ns.UpdateFilterUI then ns.UpdateFilterUI() end
-        if key == nil or key:find("^leatrix") then ns.SyncLeatrix() end
         if key == nil or key:find("^ellesmere") or key == "sellAlwaysList" then ns.RefreshEllesmereBags() end
         if not skipRedraw and not NO_REDRAW[key] and MerchantFrame and MerchantFrame:IsShown() then
             MerchantFrame_Update()
@@ -1250,6 +1306,23 @@ function ns.Initialize()
         end
     end
 
+    -- The "how many?" dialog buys whatever its slot shows when it's confirmed. Blizzard closes it
+    -- when the page changes; search and filters move items between slots too, so close it when
+    -- the slot it was opened on shows another item than before.
+    local shownItems = {}  -- [slot] = vendor item it showed after the last redraw
+    local function CloseStaleSplit()
+        for i = 1, #slots do
+            local index = itemButtons[i]:IsShown() and itemButtons[i]:GetID()
+            local item = index and (index .. ":" .. tostring(GetMerchantItemID and GetMerchantItemID(index) or GetMerchantItemLinkSafe(index)))
+            if shownItems[i] ~= item then
+                shownItems[i] = item
+                if StackSplitFrame and StackSplitFrame:IsShown() and StackSplitFrame.owner == itemButtons[i] then
+                    StackSplitFrame:Hide()
+                end
+            end
+        end
+    end
+
     local matches = {}  -- reused by every redraw
 
     local function ApplyItemVisuals()
@@ -1318,11 +1391,13 @@ function ns.Initialize()
                 end
             end
         end
+        CloseStaleSplit()
     end
 
     -- The buyback tab reuses the same item buttons, so undo search dimming/hiding there.
     local function ResetBuybackVisuals()
         LayoutBuybackSlots()
+        ns.ThawFilters()  -- back on the merchant tab, filters are applied anew
         for i = 1, BUYBACK_ITEMS do
             ResetItemButton(slots[i], itemButtons[i])
         end
@@ -1377,10 +1452,12 @@ function ns.Initialize()
             if ns.Get("clearSearchOnShow") and searchBox:GetText() ~= "" then
                 searchBox:SetText("")  -- redraws via OnTextChanged
             end
-            if ns.Get("openFiltersOnShow") and ns.Get("showFilterButton") and ns.ShowFilterPanel then
+            UpdateSearchHotkey()
+            if ns.Get("openFiltersOnShow") and ns.FilterButtonShown() and ns.ShowFilterPanel then
                 ns.ShowFilterPanel()
             end
-            if ns.Get("focusSearchOnShow") and ns.Get("showSearch") then
+            if ns.Get("focusSearchOnShow") and ns.SearchShown() then
+                -- The merchant window may not be shown yet when this runs
                 C_Timer.After(0, function()
                     if merchantOpen and searchBox:IsVisible() then searchBox:SetFocus() end
                 end)
@@ -1389,9 +1466,9 @@ function ns.Initialize()
             if IsShiftKeyDown() then return end
             local alwaysOn = ns.Get("sellAlwaysList")
             local _, ellesmereAutoSell, ellesmereMarker = ns.EllesmereInfo()
-            if GetLeatrixExcludeBox() then
-                -- Leatrix sells greys on a short timer after MERCHANT_SHOW; ApplySettings above
-                -- already synced its exclusions. We sell the always-sell items ourselves.
+            if ns.LeatrixState() == "on" then
+                -- Leatrix sells the greys; we only sell the always-sell items
+                WarnLeatrixSellsGreys()
                 if ns.Get("leatrixSellAlwaysList") and alwaysOn then
                     PerformSellJunk(true)
                 end
@@ -1409,27 +1486,26 @@ function ns.Initialize()
             -- EllesmereUI's settings are only loaded now. Runs before its merchant skin is
             -- built (we registered PLAYER_LOGIN first), so its list gets the right size.
             ns.ApplyLayout()
-            C_Timer.After(0, function() loginDone = true end)
         elseif event == "MERCHANT_CLOSED" then
             merchantOpen = false
             if searchBox then searchBox:ClearFocus() end
             UpdateSearchHotkey()
-            FinishSelling()
+            StopSelling()
             ns.HideFilterPanel()
             -- Blizzard draws the next vendor before our MERCHANT_SHOW runs: don't let that
             -- draw read this vendor's items
             ns.ResetItemCache()
-        elseif event == "PLAYER_REGEN_ENABLED" then
-            self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+        elseif event == "PLAYER_REGEN_DISABLED" or event == "PLAYER_REGEN_ENABLED" then
+            inCombat = event == "PLAYER_REGEN_DISABLED"
             UpdateSearchHotkey()
         elseif event == "UI_ERROR_MESSAGE" then  -- registered only while selling
             if arg2 and (arg2 == ERR_VENDOR_DOESNT_BUY or arg2 == ERR_TOO_MUCH_GOLD) then
-                FinishSelling(arg2)
+                StopSelling(arg2)
             end
         elseif event == "GET_ITEM_INFO_RECEIVED" then
             ns.OnItemInfoReceived(arg1)  -- vendor items waiting for their quality
-            -- An item on one of our lists finished loading: refresh the lists window and
-            -- Leatrix sync. Batched, since many of these can arrive at once.
+            -- An item on one of our lists finished loading: refresh the lists window. Batched,
+            -- since many of these can arrive at once.
             local DB = ns.DB
             if DB and arg1 and (DB.whitelist[arg1] or DB.blacklist[arg1]) then
                 -- arg2 is false or nil when the game has no such item. The refresh below asks

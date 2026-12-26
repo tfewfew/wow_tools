@@ -36,7 +36,7 @@ diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
              local e = s.event
              return e == SE.QuestAccept or e == SE.QuestComplete
                  or e == SE.QuestDetail or e == SE.QuestProgress
-@@ -6905,7 +6908,7 @@
+@@ -6926,7 +6929,7 @@
  -- id. With no safe text the quest title is shown, so the caption always names the quest
  -- the voice reads rather than a different one.
  -- =============================================================================
@@ -45,7 +45,7 @@ diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
      if not clientQuestID then return false end
      local title = titleOverride
      if not title then
-@@ -6942,6 +6945,7 @@
+@@ -6963,6 +6966,7 @@
      -- the id the client calls this quest, which can differ from the pack's id
      -- when the pack id came from the title fallback
      soundData.clientQuestID = clientQuestID
@@ -53,7 +53,7 @@ diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
      -- caller 已知原文时(交任务面板的 reward 文本)存一份: progress/complete 事件
      -- 的字幕优先用它 —— 这两类语音念的不是数据包的"描述", 见 CaptionTextFor。
      if type(textOverride) == "string" and textOverride ~= "" then
-@@ -7247,12 +7251,14 @@
+@@ -7268,12 +7272,14 @@
  end
  
  local function OnQuestDetail()
@@ -70,7 +70,7 @@ diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
      -- 两个返回值都认: QUEST_ACCEPTED 在经典端是 (logIndex, questID), 零售上把
      -- questID 放在第一个位置。只认第二个的话, 零售关掉"自动看详情"后接任务
      -- 彻底无声(2026-10-17 审查 P1-6)。
-@@ -7262,11 +7268,8 @@
+@@ -7283,11 +7289,8 @@
          id = GetCurrentQuestID(true)
      end
      if not id then return end
@@ -87,7 +87,7 @@ diff --git a/QuestEcho/Core.lua b/QuestEcho/Core.lua
 diff --git a/QuestEcho/OptionsUI.lua b/QuestEcho/OptionsUI.lua
 --- a/QuestEcho/OptionsUI.lua
 +++ b/QuestEcho/OptionsUI.lua
-@@ -1796,8 +1796,13 @@
+@@ -1831,8 +1831,13 @@
              Addon.db.profile.QuestComplete = v
              Addon.db.profile.QuestProgress = v
          end,
@@ -103,7 +103,7 @@ diff --git a/QuestEcho/OptionsUI.lua b/QuestEcho/OptionsUI.lua
      Check(page, L("Play NPC gossip voice", "播放 NPC 闲聊语音"),
          function() return Addon.db.profile.Gossip end,
          function(v) Addon.db.profile.Gossip = v end,
-@@ -1811,8 +1816,8 @@
+@@ -1846,8 +1851,8 @@
      Check(page, L("Stop when the dialog closes", "关闭窗口时停止播放"),
          function() return Addon.db.profile.StopOnClose end,
          function(v) Addon.db.profile.StopOnClose = v end,

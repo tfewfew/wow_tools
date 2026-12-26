@@ -9,7 +9,7 @@
 | bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.283（整合包） | 3d7dc29b685597ef86a21713dd12a872f8048ca7，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-23 | BF-01、BF-02、BF-03、BF-04 | 主窗口同步大脚世界频道分线，保留宿主公共频道过滤和角色设置，属性通报支持预览和追加 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
-| better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/9833185) | 1.3.4 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-11-27 | BV-01、BV-02、BV-03 | 2026-11-27 正式包 9833185 新增窗口缩放、Ctrl+F 搜索、自动聚焦和自动展开筛选，继续使用本服商人框架接口及中文设置 |
+| better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/10602593) | 1.3.5 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-12-26 | BV-01、BV-02、BV-03 | 1.3.5 修正售卖确认、搜索与筛选，保留宿主入口、已学配方和中文设置 |
 | pet_xp_bar | PetXPBarPlus | [DustinChecketts 官方发布包](https://github.com/DustinChecketts/PetXPBarPlus/releases/tag/v1.4.0) | 1.4.0 | 76f8e03d3e595039870fd5a28e5bd9233f9f0f32 | 2026-12-04 | PX-01、PX-02、PX-03 | 2026-12-04 核对 1.4.0 正式包和 tag，接入独立拖动定位、悬停经验文字、条形尺寸与等级徽章设置，保留收编配置和原生接口，并添加经验文字字号 |
 
 ## 客户端资源包
@@ -39,7 +39,7 @@
 - LS-03 保留空闲和布局开销调整。`ls_toasts/core` 数字动画按需创建及取消 ticker，仅整数变化时写文本，回收时清理引用。队列追加破坏顺序时才排序，布局与可见性仅在变化时写入。依据为上游引入后的 3905341，更新时逐项核对数字任务、排序和锚点处理链。
 - LS-04 修正金币战斗勿扰配置。`ls_toasts/Bootstrap.lua` 在首次读取既有账号配置时将各配置档的 `types.loot_gold.dnd` 设为 false，以 `goldCombatQueueMigrated` 记录已处理，后续设置仍可由用户修改。新配置沿用上游默认关闭勿扰，金币仍按原生 `PLAYER_MONEY` 和 `GetMoney` 的实际余额差记录。用户保存的勿扰开关曾使战斗拾取进入队列并累计至脱战后显示。
 - LS-05 物品悬停复用本服背包提示。`core/components/tooltip.lua` 以完整物品链接在普通背包 0–4 定位当前格位，保留随机后缀、附魔和修正字段，通过 `GameTooltip:SetBagItem` 接入背包提示及其他插件挂接。物品不在背包时采用原始链接，锚点与装备比较分别复用本服 ContainerFrameItemButton_CalculateItemTooltipAnchors 和 COMPAREITEMS / alwaysCompareItems 条件。`systems/forever/loot_item.lua` 提供原生 UpdateTooltip 回调，回收弹窗时清除回调。 core/toast.lua 的悬停入口直接调用该回调，并在鼠标移开或弹窗回收时关闭所属提示。容器锚点不可用时沿用弹窗锚点，背包接口未生成内容时使用完整物品链接。按 classic_titan `7014c309a25338905c41dc3799a93f9719ebb533` 的容器与 GameTooltip 源码核对。
-- BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.4 发布包使用独立插件入口。
+- BV-01 保留宿主接入。`better_vendor_ui/Bootstrap.lua` 与四个业务文件隔离命名空间、媒体、初始化及统一设置，配置为 `wowDetectorDB.betterVendorUI.db`。停用时跳过事件与运行控件，部署直接迁移 BetterVendorUIDB 并归档原目录。当前 1.3.5 发布包使用独立插件入口。
 - BV-02 保留已学配方标记。`better_vendor_ui/BetterVendorUI.lua` 在完整与品质重绘中刷新图标去色及 136814 绿色勾，跟随学习和物品数据事件合并更新。已学配方标记由收编实现维护，旧独立插件补丁已从 addon_fix 移除。依据为 fd95272。
 - BV-03 保留简体中文设置。`BetterVendorUI_Config.lua`、`BetterVendorUI_Options.lua` 及相关反馈统一中文标题、控件、确认、名单和提示，保留格式参数。依据为 12fc998。
 - PX-01 保留宿主接入。`pet_xp_bar/Bootstrap.lua`、`PetXPBarPlus.lua`、`Options.lua` 使用 `WoWTools.petXPBar`、统一中文设置、账号 `wowDetectorDB.petXPBar.db` 和加载开关，保留 `/pxp`。停用时跳过运行框体、事件与计时器，部署直接迁移旧配置并归档独立插件。
@@ -203,3 +203,10 @@
 ## 2026-12-25 时光服独立插件
 
 - [TitanBistooltip 4.40](https://www.curseforge.com/wow/addons/titanbistooltip/files/10595977) 正式包支持 3.80.2，SHA-256 为 `e2b4dbc48e55e9aa9042344b1417b57901d5f4e47d547526afadc3a0eda73ced`。与 4.38 逐文件比较，更新核心、职业配装与附魔数据、角色总览 1.9.7 和装备数据等 48 个文件。10 个模块的存档声明不变，保留渠道标记和本地额外文件，不安装外部更新脚本。
+
+## 2026-12-26 商人增强与任务插件
+
+- [Better Vendor UI 1.3.5](https://www.curseforge.com/wow/addons/better-vendor-ui/files/10602593) 发布包 SHA-256 为 `07f37ced48eb13caf97940d9f130eae4fd56409d44fdf8b06a0c67de7f79f155`。保留 BV-01 的命名空间、开关和账号存档，BV-02 的已学配方与品质标记，BV-03 的中文界面。上游仍使用独立 TOC 和保存变量，未实现宿主配方标记或中文设置。采用上游的商人交互检查、售卖确认与重试、数量框互斥、购买时保持筛选位置和战斗时释放 Ctrl+F。Leatrix Plus 不再允许插件写入排除名单，保留旧存档并显示风险提示。
+- [Questie 12.22.1](https://www.curseforge.com/wow/addons/questie/files/10610807) 发布包 SHA-256 为 `39cc27a25234050e6cf196ab305e78b7b79e7b2940e740aeee55ec74d032d970`。Questie 和 QuestieTrace 共 576 个文件与作者 GitHub 组合包一致。节日任务与聊天链接有改动，现有补丁的目标文件未变。
+- [QuestEcho 5.3.6](https://www.curseforge.com/wow/addons/questecho/files/10597653) 发布包 SHA-256 为 `1fcdbf1df054d8aadbec96a7cb7753bd61da12970c518ff5cea434f532f67eba`。保留新版本的语音变体选择和本地清单，重新适配接取任务时朗读。QEFont.lua 仍与停用选项文字修复的证据一致，未切换独立语音包。
+- [QuestieDB 1.1.17 Wrath](https://github.com/Questie/QuestieDB/releases/download/v1.1.17/QuestieDB-1.1.17-Wrath.zip) 发布包 SHA-256 为 `e1eb2db8afaf40e9ba8c827a1906fcb556c62919c0fb9e433a545dec622e795f`，仅更新本服 TOC、区划数据和日志。

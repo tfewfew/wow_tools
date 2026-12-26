@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.5
+
+### Fixed
+- **Wrong item bought through the "how many?" dialog:** searching or changing a filter while it was open could put another item in its slot, and confirming bought that one. The dialog now closes, as it does when you turn the page.
+- **Typing in the search box with that dialog open** moved your character and opened windows, because the dialog takes all keys. Clicking the search box now closes the dialog.
+- **Items no longer move under your cursor while you buy.** With "In stock" or "Affordable" on, buying the last piece made the next item slide into its place, and a second click bought it. Items now stay where they are until you change a filter or the search.
+- **Leatrix Plus** (1.60.38 and newer): its "Sell junk automatically" is detected again. Leatrix no longer lets other addons add exclusions, so it **does sell grey items on your Never sell list**. The options page says so, a chat message warns you once per session, and the option to copy items to Leatrix is gone. Items copied there earlier stay in Leatrix's list.
+- **Automatic selling** no longer depends on the merchant window being drawn first, which could end it with "No junk items found to sell."
+- **The sale summary** only counts items that were really sold. Sales the server drops are tried again, and items that couldn't be sold are reported.
+- **Broken items**, and items that can still be returned for a refund, are not sold. An item bought back during a sale isn't sold again.
+- **EllesmereUI's "Show As List"** on WoW Forever: no more errors. Our search box and filters are hidden there, since that list has its own search.
+- **Ctrl+F** works as your own key binding again if you close a vendor during combat. The search shortcut is off in combat.
+
 ## 1.3.4
 
 ### Added

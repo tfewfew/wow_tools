@@ -76,12 +76,12 @@ function ns.BuildOptions(parent)
         Advance(30)
     end
 
-    local function Note(getText)
+    local function Note(getText, height)
         local fs = content:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
         fs:SetPoint("TOPLEFT", LEFT + 4, y)
         fs:SetPoint("RIGHT", content, "RIGHT", -16, 0)
         fs:SetJustifyH("LEFT")
-        Advance(20)
+        Advance(height or 20)
         local w = { Refresh = function() fs:SetText(getText()) end, SetEnabledState = function() end }
         table.insert(widgets, w)
         return w
@@ -265,7 +265,7 @@ function ns.BuildOptions(parent)
     local focusSearch = Checkbox("打开商人时聚焦搜索框", "focusSearchOnShow",
         "打开商人后可直接输入。搜索框有焦点时，移动键也会输入文字。按回车或 Esc 退出输入。", 20)
     local searchHotkey = Checkbox("Ctrl+F 聚焦搜索框", "searchHotkey",
-        "仅在商人窗口打开时生效。关窗后恢复原按键绑定。战斗中打开商人时，脱战后生效。", 20)
+        "仅在商人窗口打开时生效。关窗后恢复原按键绑定。战斗期间暂停此快捷键。", 20)
     Checkbox("已学配方标记", "knownRecipes", "图标去色并显示绿色勾，标识本角色已经学会的配方。")
     local qualityBorders = Checkbox("按物品品质显示边框颜色", "qualityBorders",
         "根据商品的物品品质设置边框颜色。")
@@ -285,7 +285,7 @@ function ns.BuildOptions(parent)
     -- Filters
     Header("筛选")
     Checkbox("显示筛选按钮", "showFilterButton",
-        "在搜索框旁显示望远镜按钮，按类别、品质、当前角色是否可用及是否买得起筛选商品。")
+        "在搜索框旁显示望远镜按钮，按类别、品质、当前角色是否可用及是否买得起筛选商品。售罄或余额不足时商品保留原位，修改筛选或搜索后刷新。")
     local openFilters = Checkbox("打开商人时展开筛选面板", "openFiltersOnShow",
         "打开商人时显示筛选面板。点击筛选按钮关闭，或按 Esc 一起关闭商人窗口。", 20)
     Checkbox("打开商人时重置筛选", "resetFiltersOnShow",
@@ -321,14 +321,12 @@ function ns.BuildOptions(parent)
     Note(function()
         local state = ns.LeatrixState()
         if state == "on" then
-            return "|cff00ff00已检测到 Leatrix Plus，自动出售垃圾已开启。|r"
+            return "|cffff8000Leatrix Plus 自动出售垃圾时会忽略禁卖名单。请将禁卖的灰色物品也加入它的排除名单，或关闭它的自动出售并使用商人增强。|r"
         elseif state == "off" then
             return "|cffffd100已检测到 Leatrix Plus，自动出售垃圾已关闭，相关选项暂不可用。|r"
         end
         return "|cff808080Leatrix Plus 尚未加载，相关选项暂不可用。|r"
-    end)
-    local leaSync = Checkbox("将禁卖名单中的灰色物品同步到 Leatrix 排除名单", "leatrixSyncNeverSell",
-        "将禁卖名单中的灰色物品加入 Leatrix 排除名单，防止自动出售。取消勾选会移除由商人增强添加的记录，你在 Leatrix 中手动输入的记录继续保留。")
+    end, 32)
     local leaSell = Checkbox("Leatrix 自动售卖时一并出售必卖物品", "leatrixSellAlwaysList",
         "Leatrix 自动售卖的范围为灰色物品。启用后，商人增强会在打开商人时额外出售必卖名单中的物品，按住 Shift 可跳过。")
 
@@ -408,7 +406,6 @@ function ns.BuildOptions(parent)
         local _, ellesmereAutoSell, ellesmereMarker = ns.EllesmereInfo()
         -- Our own auto-sell stays off while another addon sells junk at vendors
         autoSell.SetEnabledState(not leatrixOn and not ellesmereAutoSell)
-        leaSync.SetEnabledState(leatrixOn)
         leaSell.SetEnabledState(leatrixOn and ns.Get("sellAlwaysList"))
         ellNever.SetEnabledState(ellesmereMarker)
         ellAlways.SetEnabledState((ellesmereMarker or ellesmereAutoSell) and ns.Get("sellAlwaysList"))

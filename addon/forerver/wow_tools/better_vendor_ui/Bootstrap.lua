@@ -1,7 +1,7 @@
 local vendor = {
-    sourceVersion = "1.3.4",
-    sourceFileID = 9833185,
-    sourceSHA256 = "695c6c260931bb6a1a10a75a1c15198ed847ec0287a7b3cbf50d35a298377098",
+    sourceVersion = "1.3.5",
+    sourceFileID = 10602593,
+    sourceSHA256 = "07f37ced48eb13caf97940d9f130eae4fd56409d44fdf8b06a0c67de7f79f155",
 }
 WoWTools.betterVendorUI = vendor
 WoWTools.modules.better_vendor_ui = vendor

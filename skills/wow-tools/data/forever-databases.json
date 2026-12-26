@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-26",
   "client": "1.60.1.71619",
   "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
   "professionDB": {
@@ -12,7 +12,7 @@
   },
   "efficientGames": {
     "latestBuild": "1.60.1.71619",
-    "commit": "ced12408f51b219f3a26536b97b88e49bf97fe59",
+    "commit": "d342e7acbd9e20495b244eaaf2feb331f4a72f53",
     "blobs": {
       "1.60.1.70205/trainers.json": "37eccd411fc98de9e39c807e5e1135a70b750882",
       "1.60.1.70205/vendors.json": "344d8906de13ee4755c65e19cf47460228dcefb5",
@@ -44,20 +44,20 @@
       "1.60.1.70959/vendors.json": "0885ad17df6c45531b8338732750dd5c9c919d8e",
       "1.60.1.71037/trainers.json": "9c705e649c5082e44920068f573dd83b4b4fbfc5",
       "1.60.1.71037/vendors.json": "4005f00c43702f296da90d604ab0649a04e667c1",
-      "1.60.1.71091/trainers.json": "de352138f5e89e3811cda68de8b3112ac22b49cf",
-      "1.60.1.71091/vendors.json": "33058146f8e70054ae0f87d4afff1ccca104df3d",
+      "1.60.1.71091/trainers.json": "e8f817336a1e0fe413942488ad78b908417ed538",
+      "1.60.1.71091/vendors.json": "acefc84ebb280d7eb1006d9575564e2d178ad566",
       "1.60.1.71139/trainers.json": "0d57472ec3d74c0bde6aba16def0ccfd804f82ec",
       "1.60.1.71139/vendors.json": "e769852c57dc4cc8f5f90266dabb890159641694",
       "1.60.1.71309/trainers.json": "c39670845a38de6fb81a6c6871e2de65264fbd3b",
       "1.60.1.71309/vendors.json": "a8b59becbb22d2e312023b7ec0717e907f497c3b",
       "1.60.1.71346/trainers.json": "ce4cb77bcd0b467f90018bda62f3a03d33f72a7a",
       "1.60.1.71346/vendors.json": "4af7e7cc8ba7a161346dfc6ecd24623d68e095da",
-      "1.60.1.71427/trainers.json": "30a29b72a71af927bbf5f50db6969ac725fc140f",
-      "1.60.1.71427/vendors.json": "d38e3f291fcfc3f008627b04c483fd546e4beb63",
+      "1.60.1.71427/trainers.json": "6933c40f6f20d6b6350f274d6683838df59d8ac6",
+      "1.60.1.71427/vendors.json": "4daf58a6f4ae1c34ed7a7994da0f95b945c59571",
       "1.60.1.71542/trainers.json": "3b0848909e4141e89f6b4f1cf47308f5752eab9d",
       "1.60.1.71542/vendors.json": "821011aa6eaad50c51f159266f089faeb0515845",
-      "1.60.1.71619/trainers.json": "ecaac928246bd2c4e1ba8952695f207ec118b381",
-      "1.60.1.71619/vendors.json": "9761de9ce53d6bbc1bc5b949723aa2868458cb2f"
+      "1.60.1.71619/trainers.json": "07297a5acc9958224615339d5a08dd4cc73ab284",
+      "1.60.1.71619/vendors.json": "5261b5710152702dc15f826178e8f8a48317126a"
     }
   },
   "tables": {
@@ -84,10 +84,10 @@
   },
   "generated": {
     "prr/database/recipe_details.lua": "ba7c9820cb2ab39ac5b0b3398cb3114e8d5c37566db5db834374bc297db808a4",
-    "raynna_bestiary/RecipeVendors.lua": "4b8337a9fcf5a941c26dccaa99495fc8009a6bd9d85a160dabceb2981ea93c3b",
-    "raynna_bestiary/Metadata.lua": "5b1f9bf9e548c2ec1411b64c4b22f669ab91f74ffc5bbb9d33daf9533c3cc28e",
-    "raynna_bestiary/Relations.lua": "dcf7579722656eeafe588524f174490bc01b624567380cec488030e4673c6d5e",
-    "raynna_bestiary/Locations.lua": "720ef77c650914bf17f7ce05c5ca9d8d20da1bf54a269a098a00c94305d5e2a9",
+    "raynna_bestiary/RecipeVendors.lua": "4b258ac1f0844d6ffb1b83b244ab3dbc9c9ca300c029f1d921bbe64abcbcf9f8",
+    "raynna_bestiary/Metadata.lua": "50c8401902da425f9efbd3e9ee9f525ac2cec7514b722ffa177db6a632267d0a",
+    "raynna_bestiary/Relations.lua": "0502648a83db1b69d9cf96119f75488bbdf0b0ee27adcde489d4837bb9e352d1",
+    "raynna_bestiary/Locations.lua": "8f14f4e27916e8251c3344a19f52b7630739bb737e0c9ac22c92ac1ec51d8170",
     "raynna_bestiary/DungeonReference.lua": "ab06480085f08c0bcd211b7a4415a6b020a48d7949a18bcbe28535636e3c08e8",
     "raynna_bestiary/LootReference.lua": "a1ab3e117787fa4a67e1dd82d48da3b4959ee183f644b99e77e95442bdcfe017",
     "raynna_bestiary/SkinningReference.lua": "5b59028bcf9ee9381eeaae4aded3b8194341bf795f15431b87e1e219356d805f"

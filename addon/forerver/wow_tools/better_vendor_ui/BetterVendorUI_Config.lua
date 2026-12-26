@@ -198,7 +198,6 @@ function ns.InitializeConfig()
     end
 
     function ns.UpdateConfigLists()
-        ns.SyncLeatrix()
         ns.RefreshEllesmereBags()  -- junk badges follow our lists
         if ns.RefreshOptions then ns.RefreshOptions() end
         if not configFrame or not configFrame:IsShown() then return end

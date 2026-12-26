@@ -988,7 +988,7 @@ if flavor == "forerver" then
             and hammer.drops["vendor:256730"].details == "Area 44"
             and hammer.drops["vendor:256730"].source == "DungeonsForeverProf earlier Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
-        assert(bestiary.BundledMetadata.sourceVersion == "1.1.16"
+        assert(bestiary.BundledMetadata.sourceVersion == "1.1.17"
             and bestiary.ReferenceItem(16302).drops["vendor:12776"].source
                 == "Efficient Games earlier Forever vendor observations"
             and bestiary.ReferenceItem(21099).drops["vendor:4223"].source
@@ -1612,12 +1612,15 @@ end
 local vendor = WoWTools.betterVendorUI
 assert(vendor and vendor == WoWTools.modules.better_vendor_ui, "Embedded vendor module export failed")
 assert(WoWTools.settings.pages.better_vendor_ui.frame == vendor.settingsPanel, "Vendor settings page binding failed")
-assert(vendor.sourceVersion == "1.3.4" and vendor.sourceFileID == 9833185, "Vendor upstream identity mismatch")
+assert(vendor.sourceVersion == "1.3.5" and vendor.sourceFileID == 10602593, "Vendor upstream identity mismatch")
 if TEST_THIRD_PARTY_DISABLED then
     assert(not vendor.ready and not vendor.DB, "Disabled vendor registered its runtime")
 else
     assert(vendor.ready and vendor.DB == wowDetectorDB.betterVendorUI.db, "Vendor account persistence binding failed")
     assert(type(vendor.ToggleConfig) == "function" and type(vendor.PassesFilters) == "function", "Vendor source load order failed")
+    assert(type(vendor.ThawFilters) == "function" and type(vendor.CanFilterItems) == "function"
+        and type(vendor.SearchShown) == "function" and type(vendor.FilterButtonShown) == "function"
+        and type(vendor.LeatrixState) == "function", "Vendor filter and integration API bindings failed")
     assert(vendor.Get("knownRecipes") == true, "Known recipe marks lack their default")
     WoWTools.settings.Open("better_vendor_ui")
     assert(vendor.optionsPanel and vendor.optionsPanel:GetParent() == vendor.settingsPanel, "Vendor options were not embedded")

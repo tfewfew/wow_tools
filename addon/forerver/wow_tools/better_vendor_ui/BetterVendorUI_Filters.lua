@@ -121,9 +121,7 @@ function ns.InitializeFilters()
         return (price or 0) <= GetMoney()
     end
 
-    function ns.PassesFilters(index)
-        local e = GetEntry(index)
-        if not e then return true end
+    local function CheckFilters(index, e)
         local f = ns.GetFilters()
 
         if next(f.classes) or next(f.subclasses) then
@@ -135,16 +133,37 @@ function ns.InitializeFilters()
         if next(f.qualities) then
             local quality = GetQuality(e)
             -- Unknown quality passes, so nothing vanishes while it loads
-            if quality and not f.qualities[quality] then return false end
+            if not quality then
+                e.qualityPending = true
+            elseif not f.qualities[quality] then
+                return false
+            end
         end
         if f.usableOnly or f.affordableOnly or f.hideSoldOut then
-            -- Read fresh: these change as you buy
             local _, _, price, _, numAvailable, _, isUsable, extendedCost = ns.GetMerchantItemInfoSafe(index)
             if f.usableOnly and not isUsable then return false end
             if f.hideSoldOut and numAvailable == 0 then return false end
             if f.affordableOnly and not CanAfford(index, price, extendedCost) then return false end
         end
         return true
+    end
+
+    -- The answer is kept until the filters are applied anew. Stock, money and usability change
+    -- with every purchase: if an item left the grid right away, the next one would slide under
+    -- the cursor and a second click would buy it.
+    function ns.PassesFilters(index)
+        local e = GetEntry(index)
+        if not e then return true end
+        if e.passes == nil then
+            e.qualityPending = nil
+            e.passes = CheckFilters(index, e)
+        end
+        return e.passes
+    end
+
+    -- Forgets the kept answers: filters, search or settings changed, or the tab was switched
+    function ns.ThawFilters()
+        for _, e in pairs(cache) do e.passes = nil end
     end
 
     ---------------------------------------------------------------------------
@@ -467,6 +486,7 @@ function ns.InitializeFilters()
     -- Called after any filter change: redraw from page 1 and refresh the panel
     function ns.FiltersChanged()
         MerchantFrame.page = 1
+        ns.ThawFilters()
         ns.ResetListScroll()
         if MerchantFrame:IsShown() then MerchantFrame_Update() end
         UpdateFilterButton()
@@ -482,6 +502,7 @@ function ns.InitializeFilters()
         for _, g in ipairs(GROUPS) do wipe(f[g]) end
         for _, flag in ipairs(FLAGS) do f[flag] = false end
         f.usableOnly = ns.Get("usableOnlyDefault")
+        ns.ThawFilters()
         if silent then
             UpdateFilterButton()
             RebuildPanel()
@@ -493,6 +514,7 @@ function ns.InitializeFilters()
 
     -- Settings changed: equip slot filters may have been switched on or off
     function ns.UpdateFilterUI()
+        ns.ThawFilters()
         UpdateFilterButton()
         RebuildPanel()
     end
@@ -521,19 +543,29 @@ function ns.InitializeFilters()
         return filterBtn
     end
 
-    -- A vendor item's quality arrived: redraw once, batched
+    -- A vendor item's quality arrived: redraw once, batched. Items that fail the quality filter
+    -- leave the grid now, so wait until the cursor is off the window (see PassesFilters).
     local redrawPending = false
     function ns.OnItemInfoReceived(itemID)
         if not itemID or not waitingForQuality[itemID] then return end
         waitingForQuality[itemID] = nil
         if redrawPending then return end
         redrawPending = true
-        C_Timer.After(0.2, function()
-            redrawPending = false
-            if not MerchantFrame:IsShown() then return end
-            if ns.FiltersActive() then MerchantFrame_Update() end
-            RebuildPanel()
-        end)
+        local function Redraw()
+            if not MerchantFrame:IsShown() then
+                redrawPending = false
+            elseif ns.FiltersActive() and MerchantFrame:IsMouseOver() then
+                C_Timer.After(0.2, Redraw)
+            else
+                redrawPending = false
+                for _, e in pairs(cache) do
+                    if e.qualityPending then e.passes = nil end
+                end
+                if ns.FiltersActive() then MerchantFrame_Update() end
+                RebuildPanel()
+            end
+        end
+        C_Timer.After(0.2, Redraw)
     end
 
 end

@@ -32,7 +32,7 @@ GITHUB = {
 }
 CURSE = {
     'prr': 'prr', 'raynna_bestiary': '1801816', 'better_vendor_ui': 'better-vendor-ui', 'lueur': 'lueur',
-    'Questie': 'questie', 'QuestEcho': 'questecho', '!Pig': 'pig', 'JTCM': 'jtcm',
+    'Questie': '334372', 'QuestEcho': 'questecho', '!Pig': 'pig', 'JTCM': 'jtcm',
     'DBM-Raids-Vanilla': 'dbm-vanilla', 'DungeonsForever': 'dungeonsforever',
     'GatherLite': 'gatherlite', 'RareScanner': 'rarescanner', 'Accountant_Classic': 'accountant-classic',
     'Plater': 'plater-nameplates', 'DialogueUI': 'dialogueui', 'EasyFrames': 'easy-frames',

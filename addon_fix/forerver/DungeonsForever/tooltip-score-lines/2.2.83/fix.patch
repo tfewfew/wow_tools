@@ -1,7 +1,7 @@
 diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.lua
 --- a/DungeonsForever/Core/TipLines.lua
 +++ b/DungeonsForever/Core/TipLines.lua
-@@ -849,10 +849,15 @@
+@@ -854,12 +854,17 @@
      return out
  end
  
@@ -14,12 +14,14 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
 +local function ScoreRows(id, link, opts)
      local BG = ns.BisModule
      if not (BG and BG.ScoreVsBisAll) then return nil end
+     local cfg = Cfg()
+     if cfg.bisScoreUsable and BG.CanEquip and not BG.CanEquip(id) then return nil end
 -    local all = BG.ScoreVsBisAll(id, link)
 +    local all = BG.ScoreVsBisAll(id, link, opts and opts.referenceID, opts and opts.referenceLink)
      if type(all) ~= "table" or #all == 0 then return nil end
-     local rows = {}
-     for _, r in ipairs(all) do
-@@ -1572,7 +1577,7 @@
+     local onlyCur = false
+     if cfg.bisScoreCurSpec then
+@@ -1621,7 +1626,7 @@
          end
      end
      if cfg.bisScore then
@@ -28,7 +30,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
          if rows then
              scoreN = #rows
              for i = 1, #rows do
-@@ -1723,14 +1728,15 @@
+@@ -1772,14 +1777,15 @@
      return PackRows(rows, 0)
  end
  
@@ -46,11 +48,11 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  }
  local COMPARE_TIPS = {
      "ShoppingTooltip1", "ShoppingTooltip2",
-@@ -1764,8 +1770,18 @@
+@@ -1813,8 +1819,18 @@
      return nil
  end
  
-+local function ComparisonOptions(tt)
++function TL.ComparisonOptions(tt)
 +    local manager = TooltipComparisonManager
 +    local owner = manager and manager.tooltip
 +    if not owner or not owner.shoppingTooltips or tt ~= owner.shoppingTooltips[1]
@@ -66,7 +68,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
      if tt.__dfOwn then return end
      local DG = ns.DungeonModule
      if DG and DG.__tipBusy then return end
-@@ -1774,54 +1790,56 @@
+@@ -1823,54 +1839,56 @@
      local cfg = Cfg()
      if not cfg.global then return end
      local id, link = TipItemID(tt)
@@ -88,7 +90,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
 -    local lines, scoreN = TL.TipLines(id, link, TipTitle(tt))
 -    local written, appended = Append(tt, lines, 0, scoreN)
 -    if tt.IsShown and tt:IsShown() and tt.Show then pcall(tt.Show, tt) end
-+    local title, opts = TipTitle(tt), ComparisonOptions(tt)
++    local title, opts = TipTitle(tt), TL.ComparisonOptions(tt)
 +    local lines, scoreN = TL.TipLines(id, link, title, opts)
 +    local _, appended = Append(tt, lines, 0, scoreN)
 +    -- ProcessInfo calls Show after all item post-calls have added their lines.
@@ -141,7 +143,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
 +        local currentID, currentLink = TipItemID(tt)
 +        if currentID ~= id or (link and currentLink ~= link) then return end
 +        if opts then
-+            local current = ComparisonOptions(tt)
++            local current = TL.ComparisonOptions(tt)
 +            if not current or current.referenceLink ~= opts.referenceLink
 +                or not TooltipComparisonManager.tooltip:IsShown() then return end
 +        end
@@ -164,7 +166,7 @@ diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.l
  end
  
  local function HookTip(tt, withSetItem)
-@@ -1833,7 +1851,7 @@
+@@ -1882,7 +1900,7 @@
          self.__dfAugId = nil
          self.__dfAugN = nil
          self.__dfScoreN = nil

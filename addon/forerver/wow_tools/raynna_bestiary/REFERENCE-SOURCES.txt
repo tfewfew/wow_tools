@@ -205,3 +205,12 @@ https://github.com/JIVESCORP/eg-link-output-wowf/tree/ced12408f51b219f3a26536b97
 Build 71619 confirms 22 additional offers, including 21 earlier observations
 and one older DungeonsForeverProf reference. The 25 current observations
 are part of the same 1,875 offers for 948 recipe items.
+
+2026-12-26, Forever references
+QuestieDB 1.1.17 Forever (f310acfb7b5ab4b07231596264d84e75794ecbc8)
+supplies Metadata.lua, Relations.lua and Locations.lua under the existing license.
+Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/d342e7acbd9e20495b244eaaf2feb331f4a72f53/data/wowf
+Six inputs changed across builds 71091, 71427 and 71619. Trainer records and
+all 1,875 recipe vendor links for 948 items are unchanged. The 71619 input
+adds observations for vendors 13219 and 14962.

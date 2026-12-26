@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "plugin": "DungeonsForever",
   "id": "background-scans",
-  "version": "2.2.78",
+  "version": "2.2.83",
   "patch": "fix.patch",
   "patchSha256": "85443064fa3db5362d3d9088f17542dbd4184f76bb1fc159103b702fc24e55bd",
   "files": [
     {
       "path": "DungeonsForever/Core/Core.lua",
-      "originalSha256": "368c3a43bf88eb1a28fb0b7788ed415ebdd1c53d5e66aadb52e0feb9c171e174",
-      "patchedSha256": "e8bb1338d7b06de7a6674d2dc1724826d554790411129286d8fc89131ca4ef33"
+      "originalSha256": "10e898b55c838a6f94eccd06428b0d38f8bcad59b67cee6102b838e70756cfe1",
+      "patchedSha256": "6a2db2fd23dfe86a725a6dbc48f9c6801b12c2dca1b39c74b2cf646a9c851e29"
     },
     {
       "path": "DungeonsForever/Core/MapOnWorld.lua",
@@ -18,13 +18,13 @@
     },
     {
       "path": "DungeonsForever/Core/MapWindow.lua",
-      "originalSha256": "38bb4c18b34e2f423db550a56a9f07ab17a266268e238b88a7f0860af76fe030",
-      "patchedSha256": "6f14ee9511e52597528cbe1cdd2b919e9c6a8e653ff505f9ed93617c1df59c2e"
+      "originalSha256": "165cd9d6072656ff39ef5aff2c9537010c6a0bb672865e43eba3b592161bbb91",
+      "patchedSha256": "a6a14ba696c84484d157af7f56fa73e988348210775eeb9721c49fc155dc50fa"
     },
     {
       "path": "DungeonsForever/Core/ZoneHint.lua",
-      "originalSha256": "b129d636320e4ec13e31b0364f463fe4fbc26f56cfec816d7c196894662f3d30",
-      "patchedSha256": "1a636ad8921348179393003196f75b9e221e6b5cf85cf8b8308063f080c71d65"
+      "originalSha256": "baf50ff10814152a8d9c84b143f0e15d0d2caa7692cfcfc5310a959c61ec3eb4",
+      "patchedSha256": "c5778017edab4d8efbfecb88d02e0c81167c3a4b0a249c4fb9d70a319b49d6ff"
     }
   ],
   "loadOrder": [

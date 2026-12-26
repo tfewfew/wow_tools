@@ -59,11 +59,11 @@
   "packageSHA256": "6381a263948642c2f0d1064ebc7174c6c80e67110a3c102e05c68e5c86304bac",
   "data": {
     "QuestieDB": {
-      "version": "1.1.16",
-      "release": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.16",
-      "upstreamCommit": "5a68449a377a079b5266ded5ce8bcc132586de17",
-      "packageSHA256": "5fb4d92bb1d91a44e9946adcf6d2025582769d33146f4de4086bc76ff2159bd0",
-      "tocSHA256": "3375ebe872bb7a58a3ae2b825214bad268f2e6177b44479a71dae1aea4fc5678",
+      "version": "1.1.17",
+      "release": "https://github.com/Questie/QuestieDB/releases/tag/v1.1.17",
+      "upstreamCommit": "f310acfb7b5ab4b07231596264d84e75794ecbc8",
+      "packageSHA256": "11b8cd23ad23a5438d7ca76171e652245ee7e0f9f8b7f0e2f42ab22ae229dcf5",
+      "tocSHA256": "504088c6a6183ee2658b33f4ed92cc589732675a5626f100a5ca5f86be90e162",
       "generatorCommit": "840312fe5c2e134d46b21b2063d0ff5d4669c337",
       "generated": [
         "Metadata.lua",
