@@ -682,7 +682,8 @@
       "packageSha256": "f8f2c612aa1d09566a98975b5159f5053e511cbd60e38bcfbc3a28e1902013af",
       "filesSha256": "7863d80be29fe26eb0f6ee22fe1a82480242e1d1a3d2e54d3b077c91553b57c9",
       "manifests": [
-        "bank-item-labels/11.435/manifest.json"
+        "bank-item-labels/11.435/manifest.json",
+        "professions-combat-lock/11.435/manifest.json"
       ]
     },
     "Questie": {
