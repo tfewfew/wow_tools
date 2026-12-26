@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForeverProf",
+  "id": "background-scans",
+  "version": "2.0.4",
+  "patch": "fix.patch",
+  "patchSha256": "b8944fb59be4b2aa14fa14892b7704c0e2da86dad8370a5f3a67c536a0137510",
+  "files": [
+    {
+      "path": "DungeonsForeverProf/Core/ProfFollow.lua",
+      "originalSha256": "5b4c03f64f1c8d480a22319079710819e974d80af91ed7154c931a754e2dad44",
+      "patchedSha256": "6594b6085027fdb3fb90d4dafec7b85429ce0fe20503bcb662f5f165b0da1638"
+    },
+    {
+      "path": "DungeonsForeverProf/Core/ProfessionUI.lua",
+      "originalSha256": "24ea0fcdf1db2badf8c4ebf1e058b5017bf1705d41f526c094913c267284dcf7",
+      "patchedSha256": "530d3509e75bca1cb467964b3fb2395fb794574216bf8667d7e8c5e62c561bc4"
+    }
+  ],
+  "loadOrder": [
+    "Core/ProfessionUI.lua",
+    "Core/ProfFollow.lua"
+  ]
+}

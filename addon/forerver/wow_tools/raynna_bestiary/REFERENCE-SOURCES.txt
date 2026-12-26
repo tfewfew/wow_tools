@@ -214,3 +214,12 @@ https://github.com/JIVESCORP/eg-link-output-wowf/tree/d342e7acbd9e20495b244eaaf2
 Six inputs changed across builds 71091, 71427 and 71619. Trainer records and
 all 1,875 recipe vendor links for 948 items are unchanged. The 71619 input
 adds observations for vendors 13219 and 14962.
+
+2026-12-27, Forever references
+Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/7ae4f66e7c4d73f371a40a4108e64f7e21739cb1/data/wowf
+Eight inputs changed across 71091, 71139, 71427 and 71619. DungeonsForeverProf
+2.0.4 now identifies its unchanged Sources.lua as build 71619. Of 1,875
+item and vendor pairs for 948 items, 1,422 now use the current professional
+database. All areas and pairs are unchanged. The 25 current observations
+from Efficient Games retain priority.

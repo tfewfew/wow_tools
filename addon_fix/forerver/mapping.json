@@ -172,6 +172,15 @@
             "checkedAt": "2026-12-24T14:07:43+00:00"
           }
         ]
+      },
+      {
+        "id": "professions-combat-lock",
+        "description": "无限服专业窗在战斗中载入时，脱战后再注册拖动和设置鼠标、屏幕边界，战斗中跳过位置更新。",
+        "variants": [
+          "professions-combat-lock/11.435/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
       }
     ],
     "JTCM": [
@@ -205,9 +214,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.79/manifest.json",
           "background-scans/2.2.82/manifest.json",
-          "background-scans/2.2.83/manifest.json"
+          "background-scans/2.2.83/manifest.json",
+          "background-scans/2.2.86/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -216,9 +225,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.74/manifest.json",
           "tooltip-score-lines/2.2.79/manifest.json",
-          "tooltip-score-lines/2.2.83/manifest.json"
+          "tooltip-score-lines/2.2.83/manifest.json",
+          "tooltip-score-lines/2.2.86/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -232,7 +241,8 @@
           "dungeon-loot-audit/2.2.63/upgrade-20261215.json",
           "dungeon-loot-audit/2.2.76/manifest.json",
           "dungeon-loot-audit/2.2.78/manifest.json",
-          "dungeon-loot-audit/2.2.79/manifest.json"
+          "dungeon-loot-audit/2.2.79/manifest.json",
+          "dungeon-loot-audit/2.2.86/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -249,10 +259,10 @@
           }
         ],
         "variants": [
-          "background-scans/2.0.3-20261213/manifest.json",
           "background-scans/2.0.3-20261214/manifest.json",
           "background-scans/2.0.3-20261219/manifest.json",
-          "background-scans/2.0.3-20261219/manifest-cn.json"
+          "background-scans/2.0.3-20261219/manifest-cn.json",
+          "background-scans/2.0.3-20261227/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -269,9 +279,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261218/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261224/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261225/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261225/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261227/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -285,7 +295,8 @@
           "background-scans/2.0.4-20261219-a/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest-cn.json",
           "background-scans/2.0.4-20261220/manifest.json",
-          "background-scans/2.0.4-20261222/manifest.json"
+          "background-scans/2.0.4-20261222/manifest.json",
+          "background-scans/2.0.4-20261227/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -296,9 +307,9 @@
         "id": "background-scans",
         "description": "法术书状态检查1秒，技能等级入口战斗0.5秒、脱战2秒，进入战斗事件即时更新安全显示。",
         "variants": [
-          "background-scans/2.3.12-20261118/manifest.json",
           "background-scans/2.3.12-20261119/manifest.json",
-          "background-scans/2.3.12-20261122/manifest.json"
+          "background-scans/2.3.12-20261122/manifest.json",
+          "background-scans/2.3.12-20261227/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -320,13 +331,14 @@
     "OpenMap": [
       {
         "id": "texture-fade-steps",
-        "description": "恢复 OpenMap v0.8.9 的逐帧瓦片淡入曲线，减少缩小地图时淡入的阶梯感。",
+        "description": "地图瓦片和覆盖层均逐帧平滑淡入，保留目标透明度并去掉失效的步数读取。",
         "variants": [
           "texture-fade-steps/0.8.10/manifest.json",
           "texture-fade-steps/0.8.10-16-step-trial/manifest.json",
           "texture-fade-steps/0.8.14/manifest.json",
           "texture-fade-steps/0.8.17/manifest.json",
-          "texture-fade-steps/0.8.18/manifest.json"
+          "texture-fade-steps/0.8.18/manifest.json",
+          "texture-fade-steps/0.8.18-upgrade/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

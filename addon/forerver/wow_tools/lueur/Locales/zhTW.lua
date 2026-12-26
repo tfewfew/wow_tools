@@ -84,6 +84,8 @@ L.EFFECT_ORBIT = "軌道"
 L.EFFECT_ORBIT_TIP = "三團光靈各循自己的軌道環繞物件。"
 L.EFFECT_RIPPLE = "漣漪"
 L.EFFECT_RIPPLE_TIP = "漣漪在物件周圍的地面上擴散。"
+L.EFFECT_POND = "池塘"
+L.EFFECT_POND_TIP = "魚兒和烏龜一起在平靜的池塘裡游泳。"
 L.EFFECT_SPARKLE = "星芒"
 L.EFFECT_SPARKLE_TIP = "光點在物件周圍閃爍，完全沒有圓環。"
 
@@ -365,6 +367,53 @@ L.BINDING_TOGGLE = "開啟或關閉 Lueur"
 L.BINDING_SWITCH = "開啟或關閉追蹤輪流"
 L.BINDING_IGNORE = "忽略發光的物件"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "池塘設定"
+L.POND_OPTIONS_TIP = "池塘裡游的是什麼、數量、大小、顏色，以及是否躍出水面。"
+L.BACK = "返回"
+L.BACK_TIP = "返回效果及其外觀。"
+L.POND_FISH = "種類"
+L.POND_FISH_TIP = "分別設定每種動物的數量。設為 0 即可從池塘移除該種動物。"
+L.FISH_KOI = "錦鯉"
+L.FISH_GOLDFISH = "金魚"
+L.FISH_CATFISH = "鯰魚"
+L.FISH_TROUT = "鱒魚"
+L.FISH_TURTLE = "烏龜"
+L.POND_COUNT = "數量"
+L.POND_COUNT_TIP = "分別設定每種動物的數量。設為 0 即可從池塘移除該種動物。"
+L.POND_SCALE = "大小"
+L.POND_SCALE_TIP = "只調整這一種動物的大小，不影響其他種類與池塘。"
+L.POND_MARKER = "浮標標記"
+L.POND_MARKER_TIP = "即使池塘透明也會標記浮標。"
+L.MARKER_OPTIONS = "調整標記"
+L.MARKER_OPTIONS_TIP = "單獨調整釣魚浮標標記，不改變池塘。"
+L.MARKER_ENABLED = "顯示標記"
+L.MARKER_ENABLED_TIP = "即使池塘透明也會標記浮標。"
+L.MARKER_STYLE = "標記樣式"
+L.MARKER_STYLE_TIP = "選擇一種 Lueur 特效標記浮標。"
+L.MARKER_SIZE = "標記大小"
+L.MARKER_SIZE_TIP = "只改變標記大小。"
+L.MARKER_OFFSET = "標記垂直偏移"
+L.MARKER_OFFSET_TIP = "相對於浮標名條移動標記，負值會向下移動。"
+L.MARKER_COLOR = "標記顏色"
+L.MARKER_COLOR_TIP = "單獨選擇標記顏色，不影響池水和動物。"
+L.MARKER_RESET = "重設標記"
+L.MARKER_RESET_TIP = "恢復金色準星及其原始大小和位置。"
+L.MARKER_BACK = "返回池塘"
+L.MARKER_BACK_TIP = "返回池塘設定。"
+L.POND_TRANSPARENT = "透明池塘"
+L.POND_TRANSPARENT_TIP = "隱藏池底和水面反光，保留尾波和水花。"
+L.POND_LEAP = "跳躍"
+L.POND_LEAP_TIP = "允許該種動物躍出水面。"
+L.POND_ROBE = "體色"
+L.POND_ROBE_TIP = "該種動物的體色。"
+L.POND_SPOTS = "斑紋"
+L.POND_SPOTS_TIP = "該種動物的斑紋顏色。"
+L.TIP_COLOR_AUTO = "右鍵點擊恢復自然顏色"
+L.POND_AUTO = "自然色"
+L.MSG_POND = "池塘：%s，數量 %d，大小 %d%%，跳躍：%s，身體 %s，斑紋 %s。"
+L.MSG_FISH = "池中生物：%s。目前：%s。"
+
 L.HELP = {
 	"/lueur — 開啟或關閉設定視窗 (等同點擊小地圖按鈕)",
 	"/lueur minimap — 顯示或隱藏小地圖按鈕",
@@ -390,6 +439,8 @@ L.HELP = {
 	"/lueur profile [<名稱>] — 列出設定檔，或讓此角色使用該名稱的設定檔",
 	"/lueur switch [<{nodeSwitchYards}>] — 同時有兩種採集專業時：隨著移動輪流切換尋找草藥和尋找礦物；數字設定間隔距離，單位為碼 (預設 {nodeSwitchYards=})",
 	"/lueur sound [類別] <名稱> | none — 新物件發光時的聲音；不帶名稱則列出",
+	"/lueur pond [類別] <名稱> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — 只輸入名稱會只保留該種動物。加上數量和大小即可混養。 /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — 單獨調整釣魚浮標標記，不改變池塘。",
 	"/lueur books — 其他物件中是否只讓可閱讀的發光（書本、告示牌）",
 	"/lueur switch rest — 在城市和旅店中是否暫停輪流追蹤",
 	"/lueur ignore — 忽略你面對的物件及同名物件 (對已忽略的物件執行兩次：取消忽略)；ignore list, ignore clear, ignore <名稱>",

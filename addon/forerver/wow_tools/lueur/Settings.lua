@@ -53,11 +53,26 @@ function profiles.Snapshot()
 	return settings
 end
 
+-- Un ancien viseur actif prend une fois les dimensions qu'il avait sur ce
+-- flotteur. Par la suite, les réglages du bassin ne le déplacent plus.
+local function UpgradeMarker(settings)
+	local categories = settings.categorySettings
+	local own = type(categories) == "table" and categories.bobber
+	if type(own) ~= "table" then own = {} end
+	if own.pondMarker ~= true and settings.pondMarker ~= true then return end
+	local size = own.size or settings.size
+	if settings.markerSize == nil and type(size) == "number" then
+		settings.markerSize = Clamp(math.floor(size * 0.36 + 0.5), 36, 54)
+	end
+	if settings.markerOffset == nil then settings.markerOffset = own.offsetY or settings.offsetY end
+end
+
 -- Met en service les réglages d'un profil ; ceux qu'il n'a pas, ou pas de la bonne nature, sont ceux
 -- d'origine. Ils quittent le profil : tant qu'il est en service, c'est db qui les tient.
 function profiles.Load(id)
 	local settings = db.profiles[id].settings
 	if type(settings) ~= "table" then settings = {} end
+	UpgradeMarker(settings)
 	for key in pairs(PROFILE) do
 		local value = settings[key]
 		if type(value) ~= type(DEFAULTS[key]) then value = DEFAULTS[key] end
@@ -113,19 +128,86 @@ end
 
 -- Les réglages de personnalisation qui n'ont plus de sens reprennent leur valeur d'origine : un effet
 -- ou une police que cette version n'a pas, une catégorie disparue, une couleur abîmée
+-- Un réglage de personnalisation qui se choisit dans une liste, ou s'écrit, a-t-il une valeur que cette version connaît ?
+local function Known(key, value)
+	if key == "effect" then return EFFECTS[value] ~= nil and value ~= "fallback" end
+	if key == "textFont" then return ns.IsFont(value) end
+	if key == "sound" then return ns.SOUND_IDS[value] ~= nil end
+	if key:match("^pondLeap_") then return value == "inherit" or value == "on" or value == "off" end
+	if key:match("^pondRobe_") or key:match("^pondSpots_") then
+		return value == "inherit" or value == "" or ns.HexColor(value) ~= nil
+	end
+	if key == "markerStyle" then return ns.MARKER_STYLES[value] == true end
+	if key == "markerColor" then return ns.HexColor(value) ~= nil end
+	if key == "pondFish" then return ns.FISH[value] ~= nil end
+	if key == "pondRobe" or key == "pondSpots" then return value == "" or ns.HexColor(value) ~= nil end
+	return true
+end
+
+-- Un étang sans tableau de composition garde les trois réglages d'origine, y compris
+-- ceux d'une ancienne sauvegarde. La première retouche par espèce en prend une copie.
+local function PondEntry(category, key)
+	local entry = Look(category, "pondMix")[key]
+	if entry then return entry.count, entry.scale end
+	if key == Look(category, "pondFish") then
+		return math.floor(Look(category, "pondCount")), Look(category, "pondScale")
+	end
+	return 0, 100
+end
+ns.PondEntry = PondEntry
+
+-- Les anciens profils gardent leur palette commune et les tortues dans l'eau.
+-- Une couleur vide choisit l'automatique, même si la palette commune est teintée.
+function ns.PondStyle(category, species)
+	local keys = ns.POND_KEYS[species]
+	local robe, spots, leap = Look(category, keys.robe), Look(category, keys.spots), Look(category, keys.leap)
+	local custom = robe ~= "inherit" or spots ~= "inherit"
+	if robe == "inherit" then robe = Look(category, "pondRobe") end
+	if spots == "inherit" then spots = Look(category, "pondSpots") end
+	local enabled = leap == "on" or (leap == "inherit" and species ~= "turtle" and Look(category, "pondLeap"))
+	return robe, spots, enabled, custom
+end
+
+local function Bound(key, value)
+	local limits = LIMITS[key]
+	return Clamp(math.floor(value + 0.5), limits[1], limits[2]) + 0
+end
+
+-- Ne garder que des compositions complètes. Un tableau vide signifie « une seule espèce ».
+local function CleanPond(settings)
+	local mix = settings.pondMix
+	if type(mix) ~= "table" then return end
+	local any = false
+	for key, entry in pairs(mix) do
+		if not ns.FISH[key] or type(entry) ~= "table" or type(entry.count) ~= "number" then
+			mix[key] = nil
+		else
+			mix[key] = { count = Bound("pondCount", entry.count),
+				scale = type(entry.scale) == "number" and Bound("pondScale", entry.scale) or 100 }
+			any = true
+		end
+	end
+	if any then
+		for _, key in ipairs(ns.FISH_ORDER) do
+			if not mix[key] then mix[key] = { count = 0, scale = 100 } end
+		end
+	end
+end
+
 local function SanitizeLook()
-	if not EFFECTS[db.effect] or db.effect == "fallback" then db.effect = DEFAULTS.effect end
-	if not ns.IsFont(db.textFont) then db.textFont = DEFAULTS.textFont end
-	if ns.SOUND_IDS[db.sound] == nil then db.sound = DEFAULTS.sound end
+	CleanPond(db)
+	for key in pairs(LOOK) do
+		if type(db[key]) ~= type(DEFAULTS[key]) or not Known(key, db[key]) then db[key] = DEFAULTS[key] end
+	end
 	-- réglages propres aux catégories : seuls restent ceux qui ont un sens
 	for category, own in pairs(db.categorySettings) do
 		if not DEFAULTS.colors[category] or type(own) ~= "table" then
 			db.categorySettings[category] = nil
 		else
+			CleanPond(own)
 			for key, value in pairs(own) do
 				local limits = LIMITS[key]
-				if not LOOK[key] or type(value) ~= type(DEFAULTS[key]) or (key == "effect" and (not EFFECTS[value] or value == "fallback"))
-					or (key == "textFont" and not ns.IsFont(value)) or (key == "sound" and ns.SOUND_IDS[value] == nil) then
+				if not LOOK[key] or type(value) ~= type(DEFAULTS[key]) or not Known(key, value) then
 					own[key] = nil
 				elseif limits then
 					own[key] = Clamp(value, limits[1], limits[2]) + 0
@@ -268,6 +350,7 @@ function ns.LoadSettings()
 		end
 		db.schema = SCHEMA
 	end
+	UpgradeMarker(db)
 	if type(db.savedCVars) == "table" then db.savedCVars.SoftTargetInteract = nil end
 	CopyDefaults(DEFAULTS, db)
 	if next(cdb) == nil and type(db.inherited) == "table" then CopyDefaults(db.inherited, cdb) end
@@ -365,7 +448,7 @@ end
 -- Change un réglage, borné s'il est numérique, et en applique les conséquences. Un réglage de
 -- personnalisation se change pour une catégorie, qui en a alors un qui lui est propre, ou pour
 -- tous les objets : les catégories qui avaient le leur le perdent, pour que « tous » dise vrai.
-local function SetOption(key, value, category)
+local function StoreOption(key, value, category)
 	local limits = LIMITS[key]
 	if limits then value = Clamp(math.floor(value + 0.5), limits[1], limits[2]) end
 	if not LOOK[key] then
@@ -382,7 +465,82 @@ local function SetOption(key, value, category)
 			if next(own) == nil then db.categorySettings[name] = nil end
 		end
 	end
+end
+
+-- Conserver la case d'activation et tous les réglages du bassin.
+function ns.ResetMarker()
+	for _, key in ipairs({ "markerStyle", "markerSize", "markerOffset", "markerColor" }) do
+		StoreOption(key, DEFAULTS[key], "bobber")
+	end
+	Notify()
+end
+
+local COMMON_POND = { pondRobe = "robe", pondSpots = "spots", pondLeap = "leap" }
+local function SetOption(key, value, category)
+	StoreOption(key, value, category)
+	-- Une commande commune reprend la main sur ce seul champ. Si la catégorie
+	-- hérite d'une exception du profil, lui donner explicitement la nouvelle valeur.
+	local field = COMMON_POND[key]
+	if field then
+		for species, keys in pairs(ns.POND_KEYS) do
+			local option, override = keys[field], "inherit"
+			if category and db[option] ~= "inherit" then
+				override = value
+				if field == "leap" then override = value and "on" or "off" end
+			end
+			if field ~= "leap" or species ~= "turtle" then StoreOption(option, override, category) end
+		end
+	end
 	if APPLY[key] then APPLY[key]() end
+	Notify()
+end
+
+-- Une modification pour une catégorie ne doit jamais écrire dans la table dont elle
+-- hérite. Refaire la composition seulement quand un curseur ou une commande la change.
+local function EditedPond(category, key, count, scale)
+	local mix = {}
+	for _, name in ipairs(ns.FISH_ORDER) do
+		local n, s = PondEntry(category, name)
+		if name == key then
+			if count then n = Bound("pondCount", count) end
+			if scale then s = Bound("pondScale", scale) end
+		end
+		mix[name] = { count = n, scale = s }
+	end
+	return mix
+end
+
+local function SamePond(mix, common)
+	for _, name in ipairs(ns.FISH_ORDER) do
+		local a, b = mix[name], common[name]
+		if a.count ~= b.count or a.scale ~= b.scale then return false end
+	end
+	return true
+end
+
+local function StorePond(category, mix, common)
+	local own = db.categorySettings[category] or {}
+	own.pondFish, own.pondCount, own.pondScale = nil, nil, nil
+	own.pondMix = nil
+	if not SamePond(mix, common) then own.pondMix = mix end
+	db.categorySettings[category] = next(own) and own or nil
+end
+
+-- « Tous » change le même curseur pour toutes les catégories et conserve les
+-- autres lignes, y compris si une catégorie avait encore les anciens réglages.
+function ns.SetPondEntry(category, key, count, scale)
+	if not ns.FISH[key] then return end
+	local mix = EditedPond(category, key, count, scale)
+	if category then
+		StorePond(category, mix, EditedPond(nil))
+	else
+		for name, own in pairs(db.categorySettings) do
+			if own.pondMix or own.pondFish or own.pondCount or own.pondScale then
+				StorePond(name, EditedPond(name, key, count, scale), mix)
+			end
+		end
+		db.pondMix = mix
+	end
 	Notify()
 end
 

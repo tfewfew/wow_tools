@@ -84,6 +84,8 @@ L.EFFECT_ORBIT = "Orbita"
 L.EFFECT_ORBIT_TIP = "Tre fuochi fatui girano attorno all'oggetto, ognuno in orbita."
 L.EFFECT_RIPPLE = "Onda"
 L.EFFECT_RIPPLE_TIP = "Onde si allargano sul suolo attorno all'oggetto."
+L.EFFECT_POND = "Stagno"
+L.EFFECT_POND_TIP = "Pesci e tartarughe nuotano insieme in uno stagno tranquillo."
 L.EFFECT_SPARKLE = "Scintille"
 L.EFFECT_SPARKLE_TIP = "Luccichii brillano attorno all'oggetto, senza cerchio."
 
@@ -366,6 +368,53 @@ L.BINDING_TOGGLE = "Attiva o disattiva Lueur"
 L.BINDING_SWITCH = "Attiva o disattiva l'alternanza delle individuazioni"
 L.BINDING_IGNORE = "Ignora l'oggetto illuminato"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "Regola lo Stagno"
+L.POND_OPTIONS_TIP = "Chi nuota nello stagno, quanti, di che dimensione, di che colori e se saltano."
+L.BACK = "Indietro"
+L.BACK_TIP = "Torna all'effetto e al suo aspetto."
+L.POND_FISH = "Specie"
+L.POND_FISH_TIP = "Regola ogni specie separatamente. Imposta 0 per toglierla dallo stagno."
+L.FISH_KOI = "Carpe koi"
+L.FISH_GOLDFISH = "Pesci rossi"
+L.FISH_CATFISH = "Pesci gatto"
+L.FISH_TROUT = "Trote"
+L.FISH_TURTLE = "Tartarughe"
+L.POND_COUNT = "Numero"
+L.POND_COUNT_TIP = "Regola ogni specie separatamente. Imposta 0 per toglierla dallo stagno."
+L.POND_SCALE = "Dimensione"
+L.POND_SCALE_TIP = "Cambia le dimensioni di questa specie senza modificare le altre o lo stagno."
+L.POND_MARKER = "Indicatore del galleggiante"
+L.POND_MARKER_TIP = "Evidenzia il galleggiante anche con lo stagno trasparente."
+L.MARKER_OPTIONS = "Regola indicatore"
+L.MARKER_OPTIONS_TIP = "Regola l’indicatore senza modificare lo stagno."
+L.MARKER_ENABLED = "Mostra indicatore"
+L.MARKER_ENABLED_TIP = "Evidenzia il galleggiante anche con lo stagno trasparente."
+L.MARKER_STYLE = "Stile dell’indicatore"
+L.MARKER_STYLE_TIP = "Scegli un effetto di Lueur per il galleggiante."
+L.MARKER_SIZE = "Dimensione dell’indicatore"
+L.MARKER_SIZE_TIP = "Cambia solo le dimensioni dell’indicatore."
+L.MARKER_OFFSET = "Posizione verticale dell’indicatore"
+L.MARKER_OFFSET_TIP = "Sposta l’indicatore rispetto alla targhetta del galleggiante. I valori negativi lo abbassano."
+L.MARKER_COLOR = "Colore dell’indicatore"
+L.MARKER_COLOR_TIP = "Il colore è indipendente dall’acqua e dagli animali."
+L.MARKER_RESET = "Ripristina indicatore"
+L.MARKER_RESET_TIP = "Ripristina il mirino dorato, le dimensioni e la posizione iniziali."
+L.MARKER_BACK = "Allo stagno"
+L.MARKER_BACK_TIP = "Torna alle impostazioni dello stagno."
+L.POND_TRANSPARENT = "Stagno trasparente"
+L.POND_TRANSPARENT_TIP = "Nasconde il fondo e i riflessi. Scie e spruzzi restano visibili."
+L.POND_LEAP = "Salti"
+L.POND_LEAP_TIP = "Permette a questa specie di saltare fuori dall’acqua."
+L.POND_ROBE = "Corpo"
+L.POND_ROBE_TIP = "Colore del corpo di questa specie."
+L.POND_SPOTS = "Macchie"
+L.POND_SPOTS_TIP = "Colore delle macchie di questa specie."
+L.TIP_COLOR_AUTO = "Clic destro per ripristinare il colore naturale"
+L.POND_AUTO = "naturale"
+L.MSG_POND = "Stagno: %s, numero %d, dimensione %d %%, salti: %s, corpo %s, macchie %s."
+L.MSG_FISH = "Abitanti: %s. In uso: %s."
+
 L.HELP = {
 	"/lueur — apre o chiude la finestra delle opzioni (come un clic sul pulsante della minimappa)",
 	"/lueur minimap — mostra o nasconde il pulsante della minimappa",
@@ -391,6 +440,8 @@ L.HELP = {
 	"/lueur profile [<nome>] — elenca i profili, o dà a questo personaggio quello con quel nome",
 	"/lueur switch [<{nodeSwitchYards}>] — con entrambe le professioni di raccolta: alterna Individuazione Erbe e Individuazione Minerali mentre ti sposti; un numero imposta la distanza tra due cambi, in metri (predefinito {nodeSwitchYards=})",
 	"/lueur sound [categoria] <nome> | none — suono quando si illumina un nuovo oggetto; senza nome, li elenca",
+	"/lueur pond [categoria] <abitante> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — Il solo nome seleziona una specie. Aggiungi numero e dimensione per combinarle. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Regola l’indicatore senza modificare lo stagno.",
 	"/lueur books — se, tra gli altri oggetti, si illuminano solo quelli leggibili (libri, cartelli)",
 	"/lueur switch rest — se le individuazioni aspettano in città e nelle locande",
 	"/lueur ignore — ignora l'oggetto che hai davanti e quelli con lo stesso nome (due volte su un oggetto ignorato: smette di ignorarlo); ignore list, ignore clear, ignore <nome>",

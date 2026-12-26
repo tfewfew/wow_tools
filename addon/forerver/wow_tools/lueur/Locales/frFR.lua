@@ -25,6 +25,7 @@ L.COMMANDS = {
 	alterner = "switch", profil = "profile", ["échanger"] = "swap",
 	seule = "glowonly",
 	son = "sound", livres = "books", repos = "rest",
+	["étang"] = "pond", nombre = "count", saut = "leap", marqueur = "marker",
 }
 
 ---------------------------------------------------------------------------
@@ -92,6 +93,8 @@ L.EFFECT_ORBIT = "Orbite"
 L.EFFECT_ORBIT_TIP = "Trois feux follets tournent autour de l'objet, chacun sur son orbite."
 L.EFFECT_RIPPLE = "Onde"
 L.EFFECT_RIPPLE_TIP = "Des ondes s'étalent sur le sol autour de l'objet."
+L.EFFECT_POND = "Étang"
+L.EFFECT_POND_TIP = "Poissons et tortues nagent ensemble dans un étang calme."
 L.EFFECT_SPARKLE = "Étincelles"
 L.EFFECT_SPARKLE_TIP = "Des éclats scintillent autour de l'objet, sans aucun cercle."
 
@@ -373,6 +376,53 @@ L.BINDING_TOGGLE = "Allumer ou éteindre Lueur"
 L.BINDING_SWITCH = "Lancer ou arrêter l'alternance des pistages"
 L.BINDING_IGNORE = "Ignorer l'objet éclairé"
 
+-- Les réglages propres à l'effet Étang (2026-12-21)
+L.POND_OPTIONS = "Régler l'Étang"
+L.POND_OPTIONS_TIP = "Qui nage dans l'étang, combien, de quelle taille, de quelles couleurs, et s'ils sautent."
+L.BACK = "Retour"
+L.BACK_TIP = "Revient à l'effet et à son apparence."
+L.POND_FISH = "Espèce"
+L.POND_FISH_TIP = "Règle chaque espèce séparément. À 0, elle quitte l'étang."
+L.FISH_KOI = "Carpes koï"
+L.FISH_GOLDFISH = "Poissons rouges"
+L.FISH_CATFISH = "Poissons-chats"
+L.FISH_TROUT = "Truites"
+L.FISH_TURTLE = "Tortues"
+L.POND_COUNT = "Nombre"
+L.POND_COUNT_TIP = "Règle chaque espèce séparément. À 0, elle quitte l'étang."
+L.POND_SCALE = "Taille"
+L.POND_SCALE_TIP = "Taille de cette espèce, sans modifier les autres ni l’étang."
+L.POND_MARKER = "Marqueur du flotteur"
+L.POND_MARKER_TIP = "Ajoute un repère sur le flotteur de pêche, même avec un bassin transparent."
+L.MARKER_OPTIONS = "Régler le marqueur"
+L.MARKER_OPTIONS_TIP = "Règle le marqueur du flotteur sans modifier le bassin."
+L.MARKER_ENABLED = "Afficher le marqueur"
+L.MARKER_ENABLED_TIP = "Ajoute un repère sur le flotteur de pêche, même avec un bassin transparent."
+L.MARKER_STYLE = "Style du marqueur"
+L.MARKER_STYLE_TIP = "Choisis un effet de Lueur pour repérer le flotteur."
+L.MARKER_SIZE = "Taille du marqueur"
+L.MARKER_SIZE_TIP = "Modifie la taille du marqueur seul."
+L.MARKER_OFFSET = "Décalage vertical du marqueur"
+L.MARKER_OFFSET_TIP = "Déplace le marqueur par rapport à la plaque du flotteur. Une valeur négative le descend."
+L.MARKER_COLOR = "Couleur du marqueur"
+L.MARKER_COLOR_TIP = "Choisis une couleur indépendante de l’eau et des animaux."
+L.MARKER_RESET = "Réinitialiser le marqueur"
+L.MARKER_RESET_TIP = "Rétablit le viseur doré, sa taille et sa position d’origine."
+L.MARKER_BACK = "Retour à l’étang"
+L.MARKER_BACK_TIP = "Reviens aux réglages de l’étang."
+L.POND_TRANSPARENT = "Bassin transparent"
+L.POND_TRANSPARENT_TIP = "Masque le fond et les reflets du bassin. Les sillages et les éclaboussures restent visibles."
+L.POND_LEAP = "Sauts"
+L.POND_LEAP_TIP = "Autorise cette espèce à bondir hors de l’eau."
+L.POND_ROBE = "Robe"
+L.POND_ROBE_TIP = "Couleur du corps de cette espèce."
+L.POND_SPOTS = "Taches"
+L.POND_SPOTS_TIP = "Couleur des motifs de cette espèce."
+L.TIP_COLOR_AUTO = "Clic droit pour rétablir la couleur naturelle"
+L.POND_AUTO = "naturelle"
+L.MSG_POND = "Étang : %s, au nombre de %d, taille %d %%, sauts : %s, robe %s, taches %s."
+L.MSG_FISH = "Habitants : %s. En place : %s."
+
 L.HELP = {
 	"/lueur — ouvre ou ferme la fenêtre des réglages (comme un clic sur le bouton de la minicarte)",
 	"/lueur minimap — affiche ou masque le bouton de la minicarte",
@@ -398,6 +448,8 @@ L.HELP = {
 	"/lueur profil [<nom>] — liste les profils, ou donne à ce personnage celui qui porte ce nom",
 	"/lueur alterner [<{nodeSwitchYards}>] — avec les deux métiers de récolte : alterne le pistage des plantes et celui des minerais au fil de tes déplacements ; un nombre règle la distance entre deux bascules, en mètres (défaut {nodeSwitchYards=})",
 	"/lueur son [catégorie] <nom> | aucune — son joué quand un nouvel objet s'allume ; sans nom, les liste",
+	"/lueur étang [catégorie] <habitant> [<{pondCount}> [<{pondScale}>]] | nombre <{pondCount}> | taille <{pondScale}> | saut | couleur <rrvvbb> [<rrvvbb>] | couleur défaut — Le nom seul garde une seule espèce. Ajoute un nombre et une taille pour les mélanger. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur étang marqueur",
+	"/lueur étang marqueur [viseur | sceau | balise | … | taille <{markerSize}> | décalage <{markerOffset}> | couleur <rrvvbb> | défaut] — Règle le marqueur du flotteur sans modifier le bassin.",
 	"/lueur livres — si, parmi les autres objets, seuls ceux qui se lisent s'allument (livres, écriteaux)",
 	"/lueur alterner repos — si les pistages attendent en ville et à l'auberge",
 	"/lueur ignorer — ignore l'objet qui se trouve devant toi et ceux du même nom (deux fois sur un objet ignoré : cesse de l'ignorer) ; ignorer liste, ignorer vider, ignorer <nom>",

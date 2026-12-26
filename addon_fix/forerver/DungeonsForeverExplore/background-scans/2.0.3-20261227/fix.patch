@@ -1,15 +1,15 @@
 diff --git a/DungeonsForeverExplore/Core/ExploreDarkmoon.lua b/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
 --- a/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
 +++ b/DungeonsForeverExplore/Core/ExploreDarkmoon.lua
-@@ -1976,7 +1976,7 @@
+@@ -2010,7 +2010,7 @@
          EG.dmCalWatch = w
      end
      if not EG.dmCalTicker then
 -        EG.dmCalTicker = C_Timer.NewTicker(60, function()
 +        EG.dmCalTicker = C_Timer.NewTicker(120, function()
              if EG.dmCalRefresh and EG.dmFrame and EG.dmFrame:IsShown() then
-                 pcall(EG.dmCalRefresh)
-             end
+                 local st = DmRangeStampOf()
+                 if st ~= DmRangeStamp then
 diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore/Core/ExploreMap.lua
 --- a/DungeonsForeverExplore/Core/ExploreMap.lua
 +++ b/DungeonsForeverExplore/Core/ExploreMap.lua
@@ -28,7 +28,15 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
  local MINI_POOL_MAX = 12
  local MINI_EDGE = 2.2
  
-@@ -743,41 +741,10 @@
+@@ -209,7 +207,6 @@
+ end
+ 
+ local function bookGot(id)
+-    if EG._auto == nil and EG.ScanAuto then pcall(EG.ScanAuto) end
+     if EG.IsBookGot then return EG.IsBookGot(id) and true or false end
+     return EG.IsBookFound(id) and true or false
+ end
+@@ -780,42 +777,10 @@
      [209846] = { 47.4, 33.6 },
  }
  
@@ -36,6 +44,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
 -    if not (EG and EG.ScanAuto) then return false end
 -    if EG._auto and EG.__scanDirty ~= true then return false end
 -    local ok = pcall(EG.ScanAuto)
+-    if ok and EG.PersistAutoFound then pcall(EG.PersistAutoFound) end
 -    return ok
 -end
 -
@@ -71,7 +80,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
          tostring(routeOn), tostring(c.showPins == true),
          tostring(c.showMiniPins ~= false),
      }, "|")
-@@ -840,14 +807,13 @@
+@@ -878,14 +843,13 @@
  end
  
  local miniLastX, miniLastY
@@ -89,7 +98,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      if armExploreDrive then armExploreDrive() end
  end
  
-@@ -869,9 +835,6 @@
+@@ -907,9 +871,6 @@
  end
  
  local function miniRefresh()
@@ -99,7 +108,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      local c = cfg()
      miniOn = (c.showPins == true and c.showMiniPins ~= false)
      if not miniOn then
-@@ -947,7 +910,7 @@
+@@ -985,7 +946,7 @@
          tostring(c.pinSize or 14),
      }, "|")
      if curSig == miniLastSig then
@@ -108,7 +117,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      end
      miniLastSig = curSig
      local cosF, sinF = math.cos(facing), math.sin(facing)
-@@ -1002,11 +965,10 @@
+@@ -1040,11 +1001,10 @@
          miniPins[i] = nil
          miniPool[#miniPool + 1] = p
      end
@@ -121,7 +130,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      if ns.MapWorldModule and ns.MapWorldModule.Active and ns.MapWorldModule.Active() then
          releasePins()
          releaseGraves()
-@@ -1038,7 +1000,6 @@
+@@ -1076,7 +1036,6 @@
      releaseGraves()
      releaseAreas()
      releaseLines()
@@ -129,7 +138,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      local okID, disp = pcall(WorldMapFrame.GetMapID, WorldMapFrame)
      if not okID or not disp or not alive(disp) then return end
      local okC, canvas = pcall(WorldMapFrame.GetCanvas, WorldMapFrame)
-@@ -1068,10 +1029,6 @@
+@@ -1125,10 +1084,6 @@
          and (c.showZonePins ~= false or not subMap)
  
      if showHere then
@@ -140,7 +149,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
          local shown = 0
          for _, rec in ipairs(BOOKS or {}) do
              local isUnver = UNVER[rec[1]] == true
-@@ -1934,12 +1891,8 @@
+@@ -1994,12 +1949,8 @@
      f:SetScript("OnLeave", scheduleHide)
      hover:SetScript("OnLeave", scheduleHide)
  
@@ -155,7 +164,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
      end)
      relayoutTracker(f)
      return f
-@@ -2035,76 +1988,30 @@
+@@ -2095,76 +2046,30 @@
  
  local function Init()
      ns.EvtPool = ns.EvtPool or {}
@@ -245,7 +254,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
          meLineMove()
          local sig = mapSignature()
          if sig ~= mapSig then
-@@ -2112,29 +2019,22 @@
+@@ -2172,29 +2077,22 @@
              ns.ExploreMapRefresh()
          end
      end
@@ -286,7 +295,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreMap.lua b/DungeonsForeverExplore
          end)
      end
      if hooksecurefunc then
-@@ -2156,13 +2056,6 @@
+@@ -2231,13 +2129,6 @@
      end
      if WorldMapFrame.HookScript then
          pcall(WorldMapFrame.HookScript, WorldMapFrame, "OnShow", function()
@@ -313,7 +322,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
      for b = last + 1, last + 7 do bags[#bags + 1] = b end
      local n = 0
      for i = 1, #bags do
-@@ -577,23 +578,22 @@
+@@ -577,22 +578,22 @@
      return nil
  end
  
@@ -342,13 +351,12 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
      local f = FoundSafe()
      local seed = ScanSeed()
      local function Keep(id)
--        if prev and prev[id] then return true end
 +        -- A bag item can be turned in or removed. Only quest completion is permanent.
 +        if prev[id] == "quest" then return true end
          if f[id] ~= nil then return f[id] and true or false end
          return (seed and seed[id]) and true or false
      end
-@@ -614,22 +614,25 @@
+@@ -613,22 +614,25 @@
              end
          end
      end
@@ -383,7 +391,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
      local changed = false
      for id, st in pairs(auto) do
          if st == "quest" and f[id] == nil and not (type(seed) == "table" and seed[id] ~= nil) then
-@@ -637,9 +640,24 @@
+@@ -636,9 +640,24 @@
              changed = true
          end
      end
@@ -409,7 +417,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
  
  local function IsFound(id)
      local m = FoundOf(id)
-@@ -3772,7 +3790,6 @@
+@@ -3771,7 +3790,6 @@
      EG.found = Found()
      EG.seed = EG.LegacyFound()
      EG.view = View()
@@ -417,7 +425,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
      EG.PersistAutoFound()
      EG.PickFilter()
  
-@@ -4453,7 +4470,7 @@
+@@ -4452,7 +4470,7 @@
      local hlAcc = 0
      child:SetScript("OnUpdate", function(_, el)
          hlAcc = hlAcc + el
@@ -426,7 +434,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
          hlAcc = 0
          EG.SyncHover()
      end)
-@@ -5947,7 +5964,7 @@
+@@ -5946,7 +5964,7 @@
              bt.__lastOn = ns.ExploreAreaOn and ns.ExploreAreaOn() or false
              bt:SetScript("OnUpdate", function(self, dt)
                  self.__t = (self.__t or 0) + dt
@@ -435,7 +443,7 @@ diff --git a/DungeonsForeverExplore/Core/ExploreUI.lua b/DungeonsForeverExplore/
                  self.__t = 0
                  local on = ns.ExploreAreaOn and ns.ExploreAreaOn() or false
                  if on ~= self.__lastOn then
-@@ -6345,13 +6362,9 @@
+@@ -6344,13 +6362,9 @@
          if ev.RegisterEvent then
              pcall(ev.RegisterEvent, ev, "BAG_UPDATE_DELAYED")
              pcall(ev.RegisterEvent, ev, "QUEST_LOG_UPDATE")

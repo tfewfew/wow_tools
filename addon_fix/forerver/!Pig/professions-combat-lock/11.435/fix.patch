@@ -1,0 +1,31 @@
+diff --git a/!Pig/FramePlus/BlizzardUIMove.lua b/!Pig/FramePlus/BlizzardUIMove.lua
+--- a/!Pig/FramePlus/BlizzardUIMove.lua
++++ b/!Pig/FramePlus/BlizzardUIMove.lua
+@@ -37,7 +37,7 @@
+ 	{false, "Blizzard_EncounterJournal","EncounterJournal",nil,"冒险手册"},
+ 	{false, "Blizzard_TradeSkillUI","TradeSkillFrame",nil,"专业"},
+ 	{true,  "Blizzard_ProfessionsBook","ProfessionsBookFrame",nil,"专业(新版)"},
+-	{false, "Blizzard_Professions","ProfessionsFrame",nil,"专业(新版)"},
++	{true,  "Blizzard_Professions","ProfessionsFrame",nil,"专业(新版)"},
+ 	{false, "Blizzard_CraftUI","CraftFrame",nil,"附魔"},
+ 	{false, "Blizzard_TrainerUI","ClassTrainerFrame",nil,"训练师"},
+ 	{false, "Blizzard_InspectUI","InspectFrame",nil,"观察"},
+@@ -114,6 +114,18 @@
+ end
+ local function MovingFun_1(protection,UIname,ClickF,MovingUI,NotSave)
+ 	if protection=="ban" then return end
++	if UIname == "ProfessionsFrame" and InCombatLockdown() then
++		-- Do not register drag handlers or alter a protected panel during combat.
++		local pending = CreateFrame("Frame")
++		pending:RegisterEvent("PLAYER_REGEN_ENABLED")
++		pending:SetScript("OnEvent", function(self)
++			if InCombatLockdown() then return end
++			self:UnregisterEvent("PLAYER_REGEN_ENABLED")
++			self:SetScript("OnEvent", nil)
++			MovingFun_1(protection,UIname,ClickF,MovingUI,NotSave)
++		end)
++		return
++	end
+ 	ClickF:RegisterForDrag("LeftButton")
+     ClickF:HookScript("OnDragStart",function()
+     	if protection and InCombatLockdown() then 

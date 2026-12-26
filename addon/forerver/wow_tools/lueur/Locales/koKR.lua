@@ -84,6 +84,8 @@ L.EFFECT_ORBIT = "궤도"
 L.EFFECT_ORBIT_TIP = "도깨비불 셋이 저마다의 궤도로 사물 주위를 돕니다."
 L.EFFECT_RIPPLE = "물결"
 L.EFFECT_RIPPLE_TIP = "사물 주위의 땅 위로 물결이 퍼져 나갑니다."
+L.EFFECT_POND = "연못"
+L.EFFECT_POND_TIP = "잔잔한 연못에서 물고기와 거북이가 함께 헤엄칩니다."
 L.EFFECT_SPARKLE = "반짝임"
 L.EFFECT_SPARKLE_TIP = "원 없이 사물 주위에서 빛이 반짝입니다."
 
@@ -366,6 +368,53 @@ L.BINDING_TOGGLE = "Lueur 켜기/끄기"
 L.BINDING_SWITCH = "찾기 번갈아 켜기 시작/중지"
 L.BINDING_IGNORE = "빛나는 사물 무시"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "연못 설정"
+L.POND_OPTIONS_TIP = "연못에서 헤엄치는 것, 그 수와 크기, 색상, 뛰어오르는지 여부."
+L.BACK = "뒤로"
+L.BACK_TIP = "효과와 외형으로 돌아갑니다."
+L.POND_FISH = "종류"
+L.POND_FISH_TIP = "종류별로 마릿수를 정합니다. 0으로 설정하면 연못에서 사라집니다."
+L.FISH_KOI = "비단잉어"
+L.FISH_GOLDFISH = "금붕어"
+L.FISH_CATFISH = "메기"
+L.FISH_TROUT = "송어"
+L.FISH_TURTLE = "거북"
+L.POND_COUNT = "마릿수"
+L.POND_COUNT_TIP = "종류별로 마릿수를 정합니다. 0으로 설정하면 연못에서 사라집니다."
+L.POND_SCALE = "크기"
+L.POND_SCALE_TIP = "다른 종류나 연못의 크기는 그대로 두고 이 종류의 크기만 바꿉니다."
+L.POND_MARKER = "낚시찌 표시"
+L.POND_MARKER_TIP = "연못이 투명해도 낚시찌를 표시합니다."
+L.MARKER_OPTIONS = "표시 설정"
+L.MARKER_OPTIONS_TIP = "연못과 별도로 낚시찌 표시를 조정합니다."
+L.MARKER_ENABLED = "표시 켜기"
+L.MARKER_ENABLED_TIP = "연못이 투명해도 낚시찌를 표시합니다."
+L.MARKER_STYLE = "표시 효과"
+L.MARKER_STYLE_TIP = "낚시찌를 강조할 Lueur 효과를 선택합니다."
+L.MARKER_SIZE = "표시 크기"
+L.MARKER_SIZE_TIP = "표시 크기만 변경합니다."
+L.MARKER_OFFSET = "표시 세로 위치"
+L.MARKER_OFFSET_TIP = "낚시찌 이름표를 기준으로 표시를 이동합니다. 음수는 아래로 이동합니다."
+L.MARKER_COLOR = "표시 색상"
+L.MARKER_COLOR_TIP = "물이나 동물과 별도의 색상을 선택합니다."
+L.MARKER_RESET = "표시 초기화"
+L.MARKER_RESET_TIP = "금색 조준선과 원래 크기 및 위치를 복원합니다."
+L.MARKER_BACK = "연못으로"
+L.MARKER_BACK_TIP = "연못 설정으로 돌아갑니다."
+L.POND_TRANSPARENT = "투명한 연못"
+L.POND_TRANSPARENT_TIP = "연못 바닥과 반사광을 숨깁니다. 물결과 물보라는 그대로 보입니다."
+L.POND_LEAP = "점프"
+L.POND_LEAP_TIP = "이 종류의 동물이 물 밖으로 뛰어오를 수 있습니다."
+L.POND_ROBE = "몸통"
+L.POND_ROBE_TIP = "이 종류의 몸통 색상입니다."
+L.POND_SPOTS = "무늬"
+L.POND_SPOTS_TIP = "이 종류의 무늬 색상입니다."
+L.TIP_COLOR_AUTO = "우클릭으로 원래 색상 복원"
+L.POND_AUTO = "자연색"
+L.MSG_POND = "연못: %s, 수 %d, 크기 %d%%, 뛰어오름: %s, 몸 %s, 무늬 %s."
+L.MSG_FISH = "연못의 주인: %s. 현재: %s."
+
 L.HELP = {
 	"/lueur — 설정 창을 열거나 닫습니다 (미니맵 버튼 클릭과 같음)",
 	"/lueur minimap — 미니맵 버튼을 표시하거나 숨깁니다",
@@ -391,6 +440,8 @@ L.HELP = {
 	"/lueur profile [<이름>] — 프로필 목록을 표시하거나, 그 이름의 프로필을 이 캐릭터에 적용합니다",
 	"/lueur switch [<{nodeSwitchYards}>] — 채집 전문 기술이 둘일 때: 이동하는 동안 약초 찾기와 광물 찾기를 번갈아 켭니다; 숫자는 전환 간격을 미터 단위로 설정 (기본값 {nodeSwitchYards=})",
 	"/lueur sound [분류] <이름> | none — 새 물체가 빛날 때의 소리; 이름 없이 목록 표시",
+	"/lueur pond [분류] <이름> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — 이름만 쓰면 한 종류만 남습니다. 여러 종류를 섞으려면 마릿수와 크기를 덧붙이세요. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — 연못과 별도로 낚시찌 표시를 조정합니다.",
 	"/lueur books — 기타 물체 중 읽을 수 있는 것만 빛날지 여부 (책, 표지판)",
 	"/lueur switch rest — 도시와 여관에서 찾기 전환을 멈출지 여부",
 	"/lueur ignore — 마주 보고 있는 사물과 같은 이름의 사물을 무시합니다 (무시 중인 사물에서 두 번: 무시 해제); ignore list, ignore clear, ignore <이름>",

@@ -41,6 +41,7 @@ local function UseLanguage()
 	for _, key in ipairs(ns.SOUND_ORDER) do
 		if key ~= "none" then ALIASES[Fold(L["SOUND_" .. key:upper()])] = key end
 	end
+	for _, key in ipairs(ns.FISH_ORDER) do ALIASES[Fold(L["FISH_" .. key:upper()])] = key end
 	-- les noms des raccourcis de Lueur dans la fenêtre des raccourcis du jeu (Bindings.xml)
 	BINDING_HEADER_LUEUR = "Lueur"
 	BINDING_NAME_LUEUR_TOGGLE, BINDING_NAME_LUEUR_SWITCH, BINDING_NAME_LUEUR_IGNORE = L.BINDING_TOGGLE, L.BINDING_SWITCH, L.BINDING_IGNORE
@@ -218,6 +219,147 @@ function COMMANDS.sound(arg)
 		local names = {}
 		for index, name in ipairs(ns.SOUND_ORDER) do names[index] = SoundLabel(name) end
 		Print(L.MSG_SOUNDS:format(table.concat(names, ", "), SoundLabel(Look(category, "sound"))))
+	end
+end
+
+-- Nom affiché d'un habitant de l'étang (Effects.lua, FISH)
+local function FishLabel(key)
+	return L["FISH_" .. key:upper()]
+end
+
+-- Le marqueur appartient toujours au flotteur, même depuis le volet « Tous ».
+local function MarkerCommand(value)
+	local action, arg = value:match("^(%S*)%s*(.-)$")
+	action = ALIASES[action] or action
+	local style = ALIASES[value] or value
+	if value == "" then
+		local enabled = not Look("bobber", "pondMarker")
+		SetOption("pondMarker", enabled, "bobber")
+		Print(L.POND_MARKER .. " — " .. Flag(enabled))
+		return
+	elseif style == "default" then
+		ns.ResetMarker()
+	elseif ns.MARKER_STYLES[style] then
+		SetOption("markerStyle", style, "bobber")
+	elseif (action == "size" or action == "offset") and arg:match("^%-?%d+$") then
+		SetOption(action == "size" and "markerSize" or "markerOffset", tonumber(arg), "bobber")
+	elseif action == "color" and arg:match("^#?%x%x%x%x%x%x$") then
+		SetOption("markerColor", arg:gsub("^#", ""):lower(), "bobber")
+	else
+		return false
+	end
+	Print(L.SETTING:format(L.POND_MARKER, ("%s · %s %d · %s %d · #%s"):format(EffectLabel(Look("bobber", "markerStyle")),
+		L.SIZE, Look("bobber", "markerSize"), L.OFFSET, Look("bobber", "markerOffset"), Look("bobber", "markerColor"))))
+end
+
+-- Avec son nombre et, éventuellement, sa taille, une espèce rejoint les autres.
+-- Son nom seul garde le raccourci d'origine : une seule espèce dans l'étang.
+function COMMANDS.pond(arg)
+	local category, rest = Scoped(arg)
+	local word, value = rest:match("^(%S*)%s*(.-)$")
+	local fish = ALIASES[rest] or rest
+	word = ALIASES[word] or word
+	-- Le nom traduit de l'espèce peut compter plusieurs mots.
+	local species
+	for pos in rest:gmatch("()%s+") do
+		local prefix = rest:sub(1, pos - 1)
+		local key = ALIASES[prefix] or prefix
+		if ns.FISH[key] then
+			local action, tail = rest:match("^%s+(%S+)%s*(.-)$", pos)
+			action = ALIASES[action] or action
+			if action == "leap" or action == "color" then
+				species, word, value = key, action, tail
+				break
+			end
+		end
+	end
+	local keys = species and ns.POND_KEYS[species]
+	local name, count, scale = rest:match("^(.+)%s+(%-?%d+)%s+(%-?%d+)%%?$")
+	if not name then name, count = rest:match("^(.+)%s+(%-?%d+)$") end
+	name = ALIASES[name] or name
+	if ns.FISH[fish] then
+		local mix = Look(category, "pondMix")
+		if next(mix) then
+			local entry = mix[fish]
+			SetOption("pondCount", entry.count > 0 and entry.count or ns.DEFAULTS.pondCount, category)
+			SetOption("pondScale", entry.scale, category)
+		end
+		if not category or next(mix) then SetOption("pondMix", {}, category) end
+		SetOption("pondFish", fish, category)
+	elseif ns.FISH[name] then
+		ns.SetPondEntry(category, name, tonumber(count), tonumber(scale))
+	elseif (word == "count" or word == "size") and tonumber(value) then
+		if next(Look(category, "pondMix")) then
+			-- Sans espèce, n'en modifier une que si elle est seule.
+			local only
+			for _, key in ipairs(ns.FISH_ORDER) do
+				if ns.PondEntry(category, key) > 0 then
+					if only then return false end
+					only = key
+				end
+			end
+			ns.SetPondEntry(category, only or Look(category, "pondFish"), word == "count" and tonumber(value),
+				word == "size" and tonumber(value))
+		else
+			SetOption(word == "count" and "pondCount" or "pondScale", tonumber(value), category)
+		end
+	elseif word == "leap" and value == "" then
+		if keys then
+			local _, _, enabled = ns.PondStyle(category, species)
+			SetOption(keys.leap, enabled and "off" or "on", category)
+		else
+			SetOption("pondLeap", not Look(category, "pondLeap"), category)
+		end
+	elseif word == "marker" then
+		if category and category ~= "bobber" then return false end
+		return MarkerCommand(value)
+	elseif word == "transparent" and value == "" then
+		local enabled = not Look(category, "pondTransparent")
+		SetOption("pondTransparent", enabled, category)
+		Print(Named(L.POND_TRANSPARENT, category) .. " — " .. Flag(enabled))
+		return
+	elseif word == "color" then
+		local first, second = value:match("^#?(%x%x%x%x%x%x)%s*#?(%x*)$")
+		if first and (second == "" or #second == 6) then
+			SetOption(keys and keys.robe or "pondRobe", first:lower(), category)
+			if second ~= "" then SetOption(keys and keys.spots or "pondSpots", second:lower(), category) end
+		elseif (ALIASES[value] or value) == "default" then
+			SetOption(keys and keys.robe or "pondRobe", "", category)
+			SetOption(keys and keys.spots or "pondSpots", "", category)
+		else
+			return false
+		end
+	elseif rest ~= "" then
+		local names = {}
+		for index, key in ipairs(ns.FISH_ORDER) do names[index] = FishLabel(key) end
+		if not next(Look(category, "pondMix")) then
+			Print(L.MSG_FISH:format(table.concat(names, ", "), FishLabel(Look(category, "pondFish"))))
+			return
+		end
+		Print(table.concat(names, ", "))
+	end
+	local function Sample(hex)
+		return hex == "" and L.POND_AUTO or "|cff" .. hex .. hex .. "|r"
+	end
+	local function Describe(key)
+		local n, percent = ns.PondEntry(category, key)
+		local robe, spots, leap = ns.PondStyle(category, key)
+		Print(L.MSG_POND:format(Named(FishLabel(key), category), n, percent, Flag(leap), Sample(robe), Sample(spots)))
+	end
+	if species then
+		Describe(species)
+	elseif next(Look(category, "pondMix")) then
+		local names = {}
+		for _, key in ipairs(ns.FISH_ORDER) do
+			local n, percent = ns.PondEntry(category, key)
+			if n > 0 then
+				names[#names + 1] = ("%s × %d (%s)"):format(FishLabel(key), n, L.FORMAT_PERCENT:format(percent))
+				if rest == "" then Describe(key) end
+			end
+		end
+		Print(Named(L.EFFECT_POND, category) .. " — " .. (#names > 0 and table.concat(names, ", ") or "0"))
+	else
+		Describe(Look(category, "pondFish"))
 	end
 end
 

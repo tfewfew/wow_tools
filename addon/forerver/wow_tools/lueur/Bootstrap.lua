@@ -1,5 +1,5 @@
 local addon = {
-    sourceVersion = "2.2.1",
+    sourceVersion = "2.3.0",
     media = "Interface\\AddOns\\wow_tools\\lueur\\Media\\",
     sources = {},
 }

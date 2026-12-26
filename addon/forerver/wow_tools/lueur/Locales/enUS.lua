@@ -88,6 +88,8 @@ L.EFFECT_ORBIT = "Orbit"
 L.EFFECT_ORBIT_TIP = "Three wisps circle the object, each on its own orbit."
 L.EFFECT_RIPPLE = "Ripple"
 L.EFFECT_RIPPLE_TIP = "Ripples spread across the ground around the object."
+L.EFFECT_POND = "Pond"
+L.EFFECT_POND_TIP = "Fish and turtles swim together in a quiet pond."
 L.EFFECT_SPARKLE = "Sparkles"
 L.EFFECT_SPARKLE_TIP = "Glints twinkle around the object, with no circle at all."
 
@@ -370,6 +372,53 @@ L.BINDING_TOGGLE = "Turn Lueur on or off"
 L.BINDING_SWITCH = "Alternate the trackings on or off"
 L.BINDING_IGNORE = "Ignore the highlighted object"
 
+-- The Pond effect's own settings (2026-12-21)
+L.POND_OPTIONS = "Pond settings"
+L.POND_OPTIONS_TIP = "Who swims in the pond, how many, how big, in which colors, and whether they leap."
+L.BACK = "Back"
+L.BACK_TIP = "Back to the effect and its appearance."
+L.POND_FISH = "Species"
+L.POND_FISH_TIP = "Set each species separately. Use 0 to remove it from the pond."
+L.FISH_KOI = "Koi carp"
+L.FISH_GOLDFISH = "Fantail goldfish"
+L.FISH_CATFISH = "Catfish"
+L.FISH_TROUT = "Trout"
+L.FISH_TURTLE = "Turtles"
+L.POND_COUNT = "Count"
+L.POND_COUNT_TIP = "Set each species separately. Use 0 to remove it from the pond."
+L.POND_SCALE = "Size"
+L.POND_SCALE_TIP = "Resize this species without changing the others or the pond."
+L.POND_MARKER = "Fishing bobber marker"
+L.POND_MARKER_TIP = "Mark the fishing bobber even with a transparent pond."
+L.MARKER_OPTIONS = "Edit marker"
+L.MARKER_OPTIONS_TIP = "Adjust the bobber marker without changing the pond."
+L.MARKER_ENABLED = "Show marker"
+L.MARKER_ENABLED_TIP = "Mark the fishing bobber even with a transparent pond."
+L.MARKER_STYLE = "Marker style"
+L.MARKER_STYLE_TIP = "Choose a Lueur effect to highlight the bobber."
+L.MARKER_SIZE = "Marker size"
+L.MARKER_SIZE_TIP = "Change the size of the marker alone."
+L.MARKER_OFFSET = "Marker vertical offset"
+L.MARKER_OFFSET_TIP = "Move the marker relative to the bobber's nameplate. Negative values move it down."
+L.MARKER_COLOR = "Marker color"
+L.MARKER_COLOR_TIP = "Choose a color independent of the water and animals."
+L.MARKER_RESET = "Reset marker"
+L.MARKER_RESET_TIP = "Restore the gold reticle and its original size and position."
+L.MARKER_BACK = "Back to pond"
+L.MARKER_BACK_TIP = "Return to pond settings."
+L.POND_TRANSPARENT = "Transparent pond"
+L.POND_TRANSPARENT_TIP = "Hide the pond floor and reflections. Wakes and splashes stay visible."
+L.POND_LEAP = "Leaps"
+L.POND_LEAP_TIP = "Allow this species to leap out of the water."
+L.POND_ROBE = "Body"
+L.POND_ROBE_TIP = "Body color for this species."
+L.POND_SPOTS = "Markings"
+L.POND_SPOTS_TIP = "Marking color for this species."
+L.TIP_COLOR_AUTO = "Right-click to restore the natural color"
+L.POND_AUTO = "natural"
+L.MSG_POND = "Pond: %s, %d of them, size %d%%, leaping: %s, body %s, markings %s."
+L.MSG_FISH = "Inhabitants: %s. In place: %s."
+
 L.HELP = {
 	"/lueur — opens or closes the settings window (like a click on the minimap button)",
 	"/lueur minimap — shows or hides the minimap button",
@@ -395,6 +444,8 @@ L.HELP = {
 	"/lueur profile [<name>] — lists the profiles, or gives this character the one with that name",
 	"/lueur switch [<{nodeSwitchYards}>] — with both gathering professions: alternates Find Herbs and Find Minerals as you move; a number sets how far apart, in yards (default {nodeSwitchYards=})",
 	"/lueur sound [category] <name> | none — sound played when a new object lights up; without a name, lists them",
+	"/lueur pond [category] <inhabitant> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — A name alone selects one species. Add a count and size to mix species. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Adjust the bobber marker without changing the pond.",
 	"/lueur books — whether, among other objects, only those you can read light up (books, signs)",
 	"/lueur switch rest — whether the trackings wait in cities and inns",
 	"/lueur ignore — ignores the object you are facing and those of the same name (twice on an ignored object: stops ignoring it); ignore list, ignore clear, ignore <name>",

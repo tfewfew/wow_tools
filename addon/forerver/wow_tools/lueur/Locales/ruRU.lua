@@ -83,6 +83,8 @@ L.EFFECT_ORBIT = "Орбита"
 L.EFFECT_ORBIT_TIP = "Три огонька кружат вокруг объекта, каждый по своей орбите."
 L.EFFECT_RIPPLE = "Рябь"
 L.EFFECT_RIPPLE_TIP = "Волны ряби расходятся по земле вокруг объекта."
+L.EFFECT_POND = "Пруд"
+L.EFFECT_POND_TIP = "Рыбы и черепахи плавают вместе в тихом пруду."
 L.EFFECT_SPARKLE = "Искры"
 L.EFFECT_SPARKLE_TIP = "Блестки мерцают вокруг объекта, при этом круг полностью отсутствует."
 
@@ -365,6 +367,53 @@ L.BINDING_TOGGLE = "Включить или выключить Lueur"
 L.BINDING_SWITCH = "Включить или выключить чередование поиска"
 L.BINDING_IGNORE = "Игнорировать подсвеченный объект"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "Настроить пруд"
+L.POND_OPTIONS_TIP = "Кто плавает в пруду, сколько их, какого размера и цвета и прыгают ли они."
+L.BACK = "Назад"
+L.BACK_TIP = "Вернуться к эффекту и его внешнему виду."
+L.POND_FISH = "Вид"
+L.POND_FISH_TIP = "Задайте количество для каждого вида. Укажите 0, чтобы убрать вид из пруда."
+L.FISH_KOI = "Карпы кои"
+L.FISH_GOLDFISH = "Золотые рыбки"
+L.FISH_CATFISH = "Сомы"
+L.FISH_TROUT = "Форель"
+L.FISH_TURTLE = "Черепахи"
+L.POND_COUNT = "Количество"
+L.POND_COUNT_TIP = "Задайте количество для каждого вида. Укажите 0, чтобы убрать вид из пруда."
+L.POND_SCALE = "Размер"
+L.POND_SCALE_TIP = "Размер особей этого вида. Не влияет на другие виды и сам пруд."
+L.POND_MARKER = "Метка поплавка"
+L.POND_MARKER_TIP = "Отмечает поплавок даже в прозрачном пруду."
+L.MARKER_OPTIONS = "Настроить метку"
+L.MARKER_OPTIONS_TIP = "Настройка метки без изменения пруда."
+L.MARKER_ENABLED = "Показывать метку"
+L.MARKER_ENABLED_TIP = "Отмечает поплавок даже в прозрачном пруду."
+L.MARKER_STYLE = "Стиль метки"
+L.MARKER_STYLE_TIP = "Выберите эффект Lueur для поплавка."
+L.MARKER_SIZE = "Размер метки"
+L.MARKER_SIZE_TIP = "Меняет только размер метки."
+L.MARKER_OFFSET = "Смещение метки по вертикали"
+L.MARKER_OFFSET_TIP = "Смещение от таблички поплавка. Отрицательные значения опускают метку."
+L.MARKER_COLOR = "Цвет метки"
+L.MARKER_COLOR_TIP = "Цвет метки не зависит от воды и обитателей."
+L.MARKER_RESET = "Сбросить метку"
+L.MARKER_RESET_TIP = "Возвращает золотой прицел, исходный размер и положение."
+L.MARKER_BACK = "К пруду"
+L.MARKER_BACK_TIP = "Назад к настройкам пруда."
+L.POND_TRANSPARENT = "Прозрачный пруд"
+L.POND_TRANSPARENT_TIP = "Скрывает дно и блики. Следы на воде и брызги остаются видны."
+L.POND_LEAP = "Прыжки"
+L.POND_LEAP_TIP = "Позволяет этому виду выпрыгивать из воды."
+L.POND_ROBE = "Окрас"
+L.POND_ROBE_TIP = "Цвет тела этого вида."
+L.POND_SPOTS = "Пятна"
+L.POND_SPOTS_TIP = "Цвет пятен этого вида."
+L.TIP_COLOR_AUTO = "ПКМ для возврата естественного цвета"
+L.POND_AUTO = "естественный"
+L.MSG_POND = "Пруд: %s, количество %d, размер %d %%, прыжки: %s, тело %s, пятна %s."
+L.MSG_FISH = "Обитатели: %s. Сейчас: %s."
+
 L.HELP = {
 	"/lueur - открывает или закрывает окно настроек (аналогично клику по кнопке на миникарте)",
 	"/lueur minimap - показывает или скрывает кнопку на миникарте",
@@ -390,6 +439,8 @@ L.HELP = {
 	"/lueur profile [<имя>] - список профилей, или назначает этому персонажу профиль с этим именем",
 	"/lueur switch [<{nodeSwitchYards}>] - при наличии двух собирательных профессий: чередует Поиск трав и Поиск минералов при движении; число задает дистанцию переключения в метрах (по умолчанию {nodeSwitchYards=})",
 	"/lueur sound [категория] <название> | none - звук при загорании нового объекта; без названия выводит список",
+	"/lueur pond [категория] <обитатель> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — Одно название оставляет только этот вид. Чтобы смешать виды, добавьте количество и размер. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Настройка метки без изменения пруда.",
 	"/lueur books - загораются ли из прочих объектов только читаемые (книги, таблички)",
 	"/lueur switch rest - ждет ли поиск в городах и тавернах",
 	"/lueur ignore - игнорирует объект перед вами и все объекты с тем же названием (дважды для игнорируемого объекта: перестаёт его игнорировать); варианты: ignore list, ignore clear, ignore <name>",

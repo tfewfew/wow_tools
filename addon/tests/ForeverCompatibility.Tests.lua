@@ -868,6 +868,8 @@ if flavor == "forerver" then
             "Lueur account and character persistence binding failed")
         assert(type(SlashCmdList.LUEUR) == "function" and type(lueur.OpenMenu) == "function",
             "Missing Lueur settings or slash command")
+        assert(type(lueur.EFFECTS.pond) == "table" and type(lueur.PondStyle) == "function"
+            and lueur.EFFECTS[lueur.DEFAULTS.markerStyle], "Missing Lueur pond effect or marker binding")
         assert(account.savedCVars.SoftTargetInteract == nil and account.savedCVars.SoftTargetInteractRange == "20",
             "Migration must discard the native checkbox snapshot and keep the glow range")
         local getCVar, setCVar, evaluate = C_CVar.GetCVar, C_CVar.SetCVar, lueur.Evaluate
@@ -885,7 +887,7 @@ if flavor == "forerver" then
     end
     assert(bestiary == WoWTools.modules.raynna_bestiary and prr == WoWTools.modules.prr,
         "Bestiary/PRR module namespaces are not isolated")
-    assert(bestiary.sourceVersion == "2.4.17" and prr.sourceVersion == "1.10.1" and lueur.sourceVersion == "2.2.1",
+    assert(bestiary.sourceVersion == "2.4.17" and prr.sourceVersion == "1.10.1" and lueur.sourceVersion == "2.3.0",
         "Adopted source versions differ")
     if TEST_THIRD_PARTY_DISABLED then
         assert(not bestiary.db and not bestiary.BuildBestiary and not RaynnaBestiaryAPI,
@@ -975,7 +977,7 @@ if flavor == "forerver" then
         local observedVendor = assert(bestiary.ReferenceItem(21099).drops["vendor:4553"],
             "Bestiary omitted an observed recipe vendor")
         local referenceVendor = assert(hammer.drops["vendor:248197"], "Bestiary omitted a reference recipe vendor")
-        -- Efficient Games has 71619 observations, DungeonsForeverProf still covers 71542.
+        -- Both sources cover 71619. Historical offers retain their earlier source.
         local currentVendor = assert(bestiary.ReferenceItem(5789).drops["vendor:4897"])
         assert(currentVendor.details == "Area 15"
             and currentVendor.source == "Efficient Games Forever vendor observations",
@@ -984,9 +986,11 @@ if flavor == "forerver" then
             and observedVendor.details == "Area 1497"
             and observedVendor.source == "Efficient Games earlier Forever vendor observations"
             and referenceVendor.details == "Area 17"
-            and referenceVendor.source == "Efficient Games earlier Forever vendor observations"
+            and referenceVendor.source == "DungeonsForeverProf Forever vendor reference"
             and hammer.drops["vendor:256730"].details == "Area 44"
-            and hammer.drops["vendor:256730"].source == "DungeonsForeverProf earlier Forever vendor reference",
+            and hammer.drops["vendor:256730"].source == "DungeonsForeverProf Forever vendor reference"
+            and bestiary.ReferenceItem(21099).drops["vendor:5160"].source
+                == "DungeonsForeverProf earlier Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
         assert(bestiary.BundledMetadata.sourceVersion == "1.1.17"
             and bestiary.ReferenceItem(16302).drops["vendor:12776"].source

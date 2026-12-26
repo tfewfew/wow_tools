@@ -25,6 +25,7 @@ L.COMMANDS = {
 	wechseln = "switch", profil = "profile", tauschen = "swap",
 	nurlicht = "glowonly",
 	klang = "sound", ["bücher"] = "books", rast = "rest",
+	teich = "pond", anzahl = "count", sprung = "leap",
 }
 
 ---------------------------------------------------------------------------
@@ -92,6 +93,8 @@ L.EFFECT_ORBIT = "Umlaufbahn"
 L.EFFECT_ORBIT_TIP = "Drei Irrlichter kreisen um das Objekt, jedes auf seiner eigenen Bahn."
 L.EFFECT_RIPPLE = "Wellen"
 L.EFFECT_RIPPLE_TIP = "Wellen breiten sich auf dem Boden um das Objekt aus."
+L.EFFECT_POND = "Teich"
+L.EFFECT_POND_TIP = "Fische und Schildkröten schwimmen gemeinsam in einem ruhigen Teich."
 L.EFFECT_SPARKLE = "Funkeln"
 L.EFFECT_SPARKLE_TIP = "Lichtpunkte funkeln um das Objekt, ganz ohne Kreis."
 
@@ -373,6 +376,53 @@ L.BINDING_TOGGLE = "Lueur ein- oder ausschalten"
 L.BINDING_SWITCH = "Wechsel der Suchen ein- oder ausschalten"
 L.BINDING_IGNORE = "Beleuchtetes Objekt ignorieren"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "Teich anpassen"
+L.POND_OPTIONS_TIP = "Wer im Teich schwimmt, wie viele, wie groß, in welchen Farben und ob sie springen."
+L.BACK = "Zurück"
+L.BACK_TIP = "Zurück zum Effekt und seinem Aussehen."
+L.POND_FISH = "Art"
+L.POND_FISH_TIP = "Jede Art einzeln einstellen. Mit 0 wird sie aus dem Teich entfernt."
+L.FISH_KOI = "Koi-Karpfen"
+L.FISH_GOLDFISH = "Schleierschwänze"
+L.FISH_CATFISH = "Welse"
+L.FISH_TROUT = "Forellen"
+L.FISH_TURTLE = "Schildkröten"
+L.POND_COUNT = "Anzahl"
+L.POND_COUNT_TIP = "Jede Art einzeln einstellen. Mit 0 wird sie aus dem Teich entfernt."
+L.POND_SCALE = "Größe"
+L.POND_SCALE_TIP = "Größe dieser Art, ohne die anderen Arten oder den Teich zu ändern."
+L.POND_MARKER = "Markierung des Angelkorkens"
+L.POND_MARKER_TIP = "Markiert den Angelkorken auch bei durchsichtigem Teich."
+L.MARKER_OPTIONS = "Markierung anpassen"
+L.MARKER_OPTIONS_TIP = "Passt die Markierung unabhängig vom Teich an."
+L.MARKER_ENABLED = "Markierung anzeigen"
+L.MARKER_ENABLED_TIP = "Markiert den Angelkorken auch bei durchsichtigem Teich."
+L.MARKER_STYLE = "Stil der Markierung"
+L.MARKER_STYLE_TIP = "Wählt einen Lueur-Effekt für den Angelkorken."
+L.MARKER_SIZE = "Größe der Markierung"
+L.MARKER_SIZE_TIP = "Ändert nur die Größe der Markierung."
+L.MARKER_OFFSET = "Vertikaler Versatz der Markierung"
+L.MARKER_OFFSET_TIP = "Abstand zur Namensplakette des Angelkorkens. Negative Werte verschieben die Markierung nach unten."
+L.MARKER_COLOR = "Farbe der Markierung"
+L.MARKER_COLOR_TIP = "Die Farbe ist unabhängig von Wasser und Tieren."
+L.MARKER_RESET = "Stil zurücksetzen"
+L.MARKER_RESET_TIP = "Stellt das goldene Visier mit ursprünglicher Größe und Position wieder her."
+L.MARKER_BACK = "Zum Teich"
+L.MARKER_BACK_TIP = "Zurück zu den Teicheinstellungen."
+L.POND_TRANSPARENT = "Durchsichtiger Teich"
+L.POND_TRANSPARENT_TIP = "Blendet Teichgrund und Spiegelungen aus. Kielwasser und Spritzer bleiben sichtbar."
+L.POND_LEAP = "Sprünge"
+L.POND_LEAP_TIP = "Diese Art darf aus dem Wasser springen."
+L.POND_ROBE = "Körper"
+L.POND_ROBE_TIP = "Körperfarbe dieser Art."
+L.POND_SPOTS = "Flecken"
+L.POND_SPOTS_TIP = "Musterfarbe dieser Art."
+L.TIP_COLOR_AUTO = "Rechtsklick für die natürliche Farbe"
+L.POND_AUTO = "natürlich"
+L.MSG_POND = "Teich: %s, Anzahl %d, Größe %d %%, Sprünge: %s, Körper %s, Flecken %s."
+L.MSG_FISH = "Bewohner: %s. Aktiv: %s."
+
 L.HELP = {
 	"/lueur — öffnet oder schließt das Einstellungsfenster (wie ein Klick auf den Minikartenknopf)",
 	"/lueur minimap — zeigt oder verbirgt den Minikartenknopf",
@@ -398,6 +448,8 @@ L.HELP = {
 	"/lueur profil [<Name>] — listet die Profile auf oder gibt diesem Charakter das mit diesem Namen",
 	"/lueur wechseln [<{nodeSwitchYards}>] — mit beiden Sammelberufen: wechselt beim Laufen zwischen Kräutersuche und Mineraliensuche; eine Zahl stellt die Strecke zwischen zwei Wechseln ein, in Metern (Standard {nodeSwitchYards=})",
 	"/lueur klang [kategorie] <name> | keine — Klang, wenn ein neues Objekt aufleuchtet; ohne Namen werden sie aufgelistet",
+	"/lueur teich [Kategorie] <Bewohner> [<{pondCount}> [<{pondScale}>]] | anzahl <{pondCount}> | größe <{pondScale}> | sprung | farbe <rrggbb> [<rrggbb>] | farbe standard — Nur der Name wählt eine einzelne Art. Zum Mischen Anzahl und Größe angeben. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Passt die Markierung unabhängig vom Teich an.",
 	"/lueur bücher — ob von den sonstigen Objekten nur die lesbaren aufleuchten (Bücher, Schilder)",
 	"/lueur wechseln rast — ob die Suchen in Städten und Gasthäusern warten",
 	"/lueur ignorieren — ignoriert das Objekt, vor dem du stehst, und alle gleichnamigen (zweimal bei einem ignorierten Objekt: hebt das auf); ignorieren liste, ignorieren leeren, ignorieren <Name>",

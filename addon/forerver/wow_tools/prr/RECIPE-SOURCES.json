@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
     "adoptedVersion": "1.10.1",
@@ -246,7 +246,7 @@
   },
   "efficientGames": {
     "repository": "https://github.com/JIVESCORP/eg-link-output-wowf",
-    "commit": "d342e7acbd9e20495b244eaaf2feb331f4a72f53",
+    "commit": "7ae4f66e7c4d73f371a40a4108e64f7e21739cb1",
     "license": "CC BY 4.0",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
     "inputs": {
@@ -265,13 +265,13 @@
       "data/wowf/1.60.1.70938/trainers.json": "4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad",
       "data/wowf/1.60.1.70959/trainers.json": "8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8",
       "data/wowf/1.60.1.71037/trainers.json": "71fd4341a65d9b5a645c4527578c765f0605a72e104cc05ec928a7744e00cfc4",
-      "data/wowf/1.60.1.71091/trainers.json": "43f061dfcf66eaad62416aafeceda13fadc348b62278c16035452732ccd489c8",
-      "data/wowf/1.60.1.71139/trainers.json": "d4a6fe6d345671a15f165268772f558b28e989451dcd030df7bdb9113723654d",
+      "data/wowf/1.60.1.71091/trainers.json": "1a3b3b6e4ae856d93b8330032c0f957c6f2b9427bcce295e63f6dbed7fbaafe2",
+      "data/wowf/1.60.1.71139/trainers.json": "acafc46c23f18ec95b823c399b282bce48e6f0ace459c5fc4913b1d91457940d",
       "data/wowf/1.60.1.71309/trainers.json": "d9d3bd50a60438d1c197fe7b6131c550b8abac51b25929df63f22be64191b394",
       "data/wowf/1.60.1.71346/trainers.json": "e20ec8b0b8670df77ec5f5034ad4c6c10335ae75a31987e0824c1385a22f105a",
-      "data/wowf/1.60.1.71427/trainers.json": "8e06d15ef10a031e3d2bf2c2466a3b0092b43aad5b0c9d38e706eba075a02502",
+      "data/wowf/1.60.1.71427/trainers.json": "6de307b12471baf1015c2046e7e008c71911df87fa215757bdf90c20fab79477",
       "data/wowf/1.60.1.71542/trainers.json": "221bedfd391dafacd866e532ba877dffdbd05b70ec632f33c0f7444aa8e978cb",
-      "data/wowf/1.60.1.71619/trainers.json": "95f85068bb0c626d44c8daa9a507ec80e386a14b2503e2a4eea47bd6cf01ffad"
+      "data/wowf/1.60.1.71619/trainers.json": "6cdd22a60efd0d356787a682dec8f6545424e5893f9a580eb07ee6c09c26d5d1"
     }
   },
   "skillAuditBaseline": {
@@ -28726,7 +28726,7 @@
     "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
     "client": "1.60.1.71619",
     "inputs": "skills/wow-tools/data/forever-databases.json",
-    "efficientGamesCommit": "d342e7acbd9e20495b244eaaf2feb331f4a72f53",
+    "efficientGamesCommit": "7ae4f66e7c4d73f371a40a4108e64f7e21739cb1",
     "addedTrainers": {
       "8483": [
         1346,

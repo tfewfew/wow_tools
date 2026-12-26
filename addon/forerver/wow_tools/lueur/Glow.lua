@@ -51,6 +51,9 @@ local function LoadImage(texture, file)
 	return true
 end
 
+-- (pour l'effet qui change l'image d'une couche en cours de route : les habitants de l'Étang)
+ns.SetImage = LoadImage
+
 -- Renvoie la couche, et si son image a été trouvée
 local function NewLayer(parent, file, drawLayer, subLevel, blendMode)
 	local texture = parent:CreateTexture(nil, drawLayer, nil, subLevel)
@@ -180,6 +183,7 @@ local function Animate(self, elapsed)
 	glow.spin = glow.spin - elapsed * Lerp(0.55, 1.6, ready) * (1 - 0.7 * locked)
 
 	c.frame, c.elapsed, c.size = self, elapsed, Look(glow.category, "size")
+	c.category = glow.category -- pour l'effet qui a ses propres réglages (ns.Look)
 	c.arrive = 1 - (1 - glow.appear) ^ 3            -- 0 -> 1 en décélérant
 	-- sur un objet indisponible la lueur faiblit de moitié, ou s'éteint si le joueur l'a demandé
 	local dim = db.hideLocked and 1 or 0.5
@@ -208,7 +212,7 @@ local function Animate(self, elapsed)
 		glow.nextPing = Lerp(2.4, 3.8, ready)
 		if glow.state ~= "locked" and effect.ping ~= false then StartWave(0.55, 1.45, 1.0, 0.55) end
 	end
-	local base, flat, gain = fx.waveSize or c.size, effect.flat or 1, c.alpha * (effect.waveGain or 1)
+	local base, flat, gain = fx.waveSize or c.size, effect.flat or 1, fx.transparent and 0 or c.alpha * (effect.waveGain or 1)
 	for _, wave in ipairs(fx.waves) do
 		if wave.age then
 			wave.age = wave.age + elapsed
@@ -443,6 +447,7 @@ local function PlayGhost()
 	local effect = glow.effect
 	-- pas dans l'aperçu : la dissipation se joue sur l'écran, sous la fenêtre qui le montre
 	if not glow.gx or glow.preview or effect == EFFECTS.fallback or glow.appear < 0.3 then return end
+	if effect.fx.transparent then return end
 	local frame = ghost or CreateGhost()
 	if frame.effect ~= effect then
 		frame.effect = effect
@@ -472,6 +477,12 @@ end
 -- à l'écran se déduit sans mesure : la caméra vise sa tête, et sa taille ne dépend que du
 -- zoom. Un masque en ellipse y découpe la lueur, qui semble alors passer derrière lui.
 local BODY_HEIGHT = 1.9   -- hauteur du personnage en hauteurs d'écran, caméra à 1 m, champ de vision par défaut
+-- Le réglage cameraFov n'est pas l'angle vertical de la vue, qui en vaut les six dixièmes (54° pour 90) : mesuré
+-- sur Forever 1.60.1, par les relevés de Lueur Paladin (2026-11-13) et par l'ajustement de Drawcraft 1.0.0
+local FOV_DEFAULT, FOV_HALF = 90, 0.3
+-- La caméra ne saute pas au zoom demandé, celui que donne GetCameraZoom : elle le rejoint en un dixième de
+-- seconde environ (mêmes sources)
+local ZOOM_EASE = 0.12
 
 local function Smoothstep(low, high, value)
 	local t = Clamp((value - low) / (high - low), 0, 1)
@@ -482,9 +493,18 @@ end
 -- rapport au centre de l'écran (unités de l'interface) ; nil en vue subjective
 local function MeasureBody()
 	local zoom = GetCameraZoom and SafeCall(GetCameraZoom)
-	if not zoom or zoom < 2 then return nil end
-	local fov = tonumber(GetCVarValue("cameraFov")) or 90
-	local height = BODY_HEIGHT * UIParent:GetHeight() / zoom / math.tan(math.rad(fov / 2)) * cdb.bodyScale / 100
+	if not zoom then return nil end
+	-- (le recul rendu : il suit le zoom demandé, sauf après une pause de la découpe, où il le prend tel quel)
+	local now, seen = GetTime(), silhouette.zoom
+	if seen and now - silhouette.zoomAt < 0.5 then
+		zoom = seen + (zoom - seen) * (1 - math.exp(-(now - silhouette.zoomAt) / ZOOM_EASE))
+	end
+	silhouette.zoom, silhouette.zoomAt = zoom, now
+	if zoom < 2 then return nil end
+	local fov = tonumber(GetCVarValue("cameraFov")) or FOV_DEFAULT
+	if not (fov >= 1 and fov <= 179) then fov = FOV_DEFAULT end
+	local lens = math.tan(math.rad(FOV_HALF * FOV_DEFAULT)) / math.tan(math.rad(FOV_HALF * fov))
+	local height = BODY_HEIGHT * UIParent:GetHeight() / zoom * lens * cdb.bodyScale / 100
 	local width = height * 0.45
 	if IsMounted and SafeCall(IsMounted) == true then
 		height = height * 1.3

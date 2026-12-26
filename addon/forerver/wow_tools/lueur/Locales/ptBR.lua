@@ -84,6 +84,8 @@ L.EFFECT_ORBIT = "Órbita"
 L.EFFECT_ORBIT_TIP = "Três fogos-fátuos giram em volta do objeto, cada um na sua órbita."
 L.EFFECT_RIPPLE = "Onda"
 L.EFFECT_RIPPLE_TIP = "Ondas se espalham pelo chão em volta do objeto."
+L.EFFECT_POND = "Lago"
+L.EFFECT_POND_TIP = "Peixes e tartarugas nadam juntos em um lago tranquilo."
 L.EFFECT_SPARKLE = "Centelhas"
 L.EFFECT_SPARKLE_TIP = "Brilhos cintilam em volta do objeto, sem círculo algum."
 
@@ -366,6 +368,53 @@ L.BINDING_TOGGLE = "Ligar ou desligar o Lueur"
 L.BINDING_SWITCH = "Ligar ou desligar a alternância de rastreamentos"
 L.BINDING_IGNORE = "Ignorar o objeto iluminado"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "Ajustar o Lago"
+L.POND_OPTIONS_TIP = "Quem nada no lago, quantos, de que tamanho, de que cores e se saltam."
+L.BACK = "Voltar"
+L.BACK_TIP = "Volta ao efeito e à sua aparência."
+L.POND_FISH = "Espécie"
+L.POND_FISH_TIP = "Ajuste cada espécie separadamente. Use 0 para removê-la do lago."
+L.FISH_KOI = "Carpas koi"
+L.FISH_GOLDFISH = "Peixes-dourados"
+L.FISH_CATFISH = "Bagres"
+L.FISH_TROUT = "Trutas"
+L.FISH_TURTLE = "Tartarugas"
+L.POND_COUNT = "Quantidade"
+L.POND_COUNT_TIP = "Ajuste cada espécie separadamente. Use 0 para removê-la do lago."
+L.POND_SCALE = "Tamanho"
+L.POND_SCALE_TIP = "Muda o tamanho desta espécie sem alterar as outras nem o lago."
+L.POND_MARKER = "Marcador da boia"
+L.POND_MARKER_TIP = "Destaca a boia mesmo com o lago transparente."
+L.MARKER_OPTIONS = "Ajustar marcador"
+L.MARKER_OPTIONS_TIP = "Ajuste o marcador sem alterar o lago."
+L.MARKER_ENABLED = "Mostrar marcador"
+L.MARKER_ENABLED_TIP = "Destaca a boia mesmo com o lago transparente."
+L.MARKER_STYLE = "Estilo do marcador"
+L.MARKER_STYLE_TIP = "Escolha um efeito do Lueur para a boia."
+L.MARKER_SIZE = "Tamanho do marcador"
+L.MARKER_SIZE_TIP = "Altera apenas o tamanho do marcador."
+L.MARKER_OFFSET = "Deslocamento vertical do marcador"
+L.MARKER_OFFSET_TIP = "Move o marcador em relação à placa de nome da boia. Valores negativos movem para baixo."
+L.MARKER_COLOR = "Cor do marcador"
+L.MARKER_COLOR_TIP = "A cor é independente da água e dos animais."
+L.MARKER_RESET = "Redefinir marcador"
+L.MARKER_RESET_TIP = "Restaura a mira dourada com tamanho e posição originais."
+L.MARKER_BACK = "Voltar ao lago"
+L.MARKER_BACK_TIP = "Volta às configurações do lago."
+L.POND_TRANSPARENT = "Lago transparente"
+L.POND_TRANSPARENT_TIP = "Oculta o fundo e os reflexos. Os rastros e respingos continuam visíveis."
+L.POND_LEAP = "Saltos"
+L.POND_LEAP_TIP = "Permite que esta espécie salte para fora da água."
+L.POND_ROBE = "Corpo"
+L.POND_ROBE_TIP = "Cor do corpo desta espécie."
+L.POND_SPOTS = "Manchas"
+L.POND_SPOTS_TIP = "Cor das manchas desta espécie."
+L.TIP_COLOR_AUTO = "Clique com o botão direito para restaurar a cor natural"
+L.POND_AUTO = "natural"
+L.MSG_POND = "Lago: %s, quantidade %d, tamanho %d %%, saltos: %s, corpo %s, manchas %s."
+L.MSG_FISH = "Habitantes: %s. Em uso: %s."
+
 L.HELP = {
 	"/lueur — abre ou fecha a janela de opções (como um clique no botão do minimapa)",
 	"/lueur minimap — mostra ou oculta o botão do minimapa",
@@ -391,6 +440,8 @@ L.HELP = {
 	"/lueur profile [<nome>] — lista os perfis, ou dá a este personagem o que tem esse nome",
 	"/lueur switch [<{nodeSwitchYards}>] — com as duas profissões de coleta: alterna Encontrar Ervas e Encontrar Minérios conforme você anda; um número define a distância entre trocas, em metros (padrão {nodeSwitchYards=})",
 	"/lueur sound [categoria] <nome> | none — som quando um novo objeto acende; sem nome, lista-os",
+	"/lueur pond [categoria] <habitante> [<{pondCount}> [<{pondScale}>]] | count <{pondCount}> | size <{pondScale}> | leap | color <rrggbb> [<rrggbb>] | color default — Só o nome seleciona uma espécie. Acrescente quantidade e tamanho para misturar espécies. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Ajuste o marcador sem alterar o lago.",
 	"/lueur books — se, entre os outros objetos, só acendem os legíveis (livros, placas)",
 	"/lueur switch rest — se os rastreamentos esperam em cidades e estalagens",
 	"/lueur ignore — ignora o objeto à sua frente e os de mesmo nome (duas vezes num objeto ignorado: deixa de ignorá-lo); ignore list, ignore clear, ignore <nome>",

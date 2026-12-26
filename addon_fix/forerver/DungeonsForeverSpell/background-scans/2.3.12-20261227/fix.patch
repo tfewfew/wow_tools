@@ -1,6 +1,8 @@
+diff --git a/DungeonsForeverSpell/Core/NativeSpellBook.lua b/DungeonsForeverSpell/Core/NativeSpellBook.lua
+index 341c33e..8e1ebe2 100644
 --- a/DungeonsForeverSpell/Core/NativeSpellBook.lua
 +++ b/DungeonsForeverSpell/Core/NativeSpellBook.lua
-@@ -1746,7 +1746,7 @@
+@@ -1799,7 +1799,7 @@ local function Attach()
          end
      end
  
@@ -9,7 +11,7 @@
      local lastPsf = nil
      local beat = CreateFrame("Frame")
      beat:RegisterEvent("UI_SCALE_CHANGED")
-@@ -1754,10 +1754,7 @@
+@@ -1807,10 +1807,7 @@ local function Attach()
      beat:SetScript("OnEvent", function()
          if activePage and not InCombat() then InstallOurs() end
      end)
@@ -21,9 +23,11 @@
          if InCombat() then
              if activePage and sb and sb.GetTab then
                  local okt, id = pcall(sb.GetTab, sb)
+diff --git a/DungeonsForeverSpell/Core/SpellRankUI.lua b/DungeonsForeverSpell/Core/SpellRankUI.lua
+index 371bc19..48d5f09 100644
 --- a/DungeonsForeverSpell/Core/SpellRankUI.lua
 +++ b/DungeonsForeverSpell/Core/SpellRankUI.lua
-@@ -1290,7 +1290,9 @@
+@@ -1290,7 +1290,9 @@ local function Register()
      local f = CreateFrame("Frame")
      f:RegisterEvent("PLAYER_ENTERING_WORLD")
      f:RegisterEvent("ADDON_LOADED")
@@ -33,37 +37,41 @@
          if event == "PLAYER_ENTERING_WORLD" then SR.Sync() end
          if C_Timer and C_Timer.After then
              C_Timer.After(1, UpdateEntry)
-@@ -1299,14 +1301,11 @@
+@@ -1299,14 +1301,10 @@ local function Register()
              UpdateEntry()
          end
      end)
--    local acc = 0
+-    local acc, idleAcc = 0, 0
 +    local nextEntryAt = 0
      local lastPsfVis = false
 -    local tick = CreateFrame("Frame")
 -    tick:SetScript("OnUpdate", function(_, elapsed)
 -        acc = acc + elapsed
+-        if acc < 0.1 then return end
+-        local step = acc
+-        acc = 0
 +    C_Timer.NewTicker(0.5, function()
 +        local now = GetTime()
          if InCombat() then
--            if acc < 0.1 then return end
--            acc = 0
              UpdateEntryCombat()
              return
-         end
-@@ -1318,12 +1317,12 @@
+@@ -1319,15 +1317,13 @@ local function Register()
          end
          if pv ~= lastPsfVis then
              lastPsfVis = pv
--            acc = 0
+-            idleAcc = 0
 +            nextEntryAt = now + 2
              UpdateEntry()
              return
          end
--        if acc < (lastPsfVis and 0.1 or 0.5) then return end
--        acc = 0
+-        idleAcc = idleAcc + step
+-        if pv or idleAcc >= 0.5 then
+-            idleAcc = 0
+-            UpdateEntry()
+-        end
 +        if now < nextEntryAt then return end
 +        nextEntryAt = now + 2
-         UpdateEntry()
++        UpdateEntry()
      end)
      UpdateEntry()
+ end

@@ -26,6 +26,7 @@ L.COMMANDS = {
 	alternar = "switch", perfil = "profile", intercambiar = "swap",
 	sololuz = "glowonly",
 	sonido = "sound", libros = "books", descanso = "rest",
+	estanque = "pond", cantidad = "count", salto = "leap",
 }
 
 ---------------------------------------------------------------------------
@@ -93,6 +94,8 @@ L.EFFECT_ORBIT = "Órbita"
 L.EFFECT_ORBIT_TIP = "Tres fuegos fatuos giran alrededor del objeto, cada uno en su órbita."
 L.EFFECT_RIPPLE = "Onda"
 L.EFFECT_RIPPLE_TIP = "Unas ondas se extienden por el suelo alrededor del objeto."
+L.EFFECT_POND = "Estanque"
+L.EFFECT_POND_TIP = "Peces y tortugas nadan juntos en un estanque tranquilo."
 L.EFFECT_SPARKLE = "Destellos"
 L.EFFECT_SPARKLE_TIP = "Unos destellos centellean alrededor del objeto, sin ningún círculo."
 
@@ -374,6 +377,53 @@ L.BINDING_TOGGLE = "Activar o desactivar Lueur"
 L.BINDING_SWITCH = "Activar o desactivar la alternancia de rastreos"
 L.BINDING_IGNORE = "Ignorar el objeto iluminado"
 
+-- Les réglages propres à l'effet Étang (2026-12-21) : écrits par Claude, relus par personne qui parle cette langue
+L.POND_OPTIONS = "Ajustar el Estanque"
+L.POND_OPTIONS_TIP = "Quién nada en el estanque, cuántos, de qué tamaño, de qué colores y si saltan."
+L.BACK = "Volver"
+L.BACK_TIP = "Vuelve al efecto y a su apariencia."
+L.POND_FISH = "Especie"
+L.POND_FISH_TIP = "Ajusta cada especie por separado. Usa 0 para quitarla del estanque."
+L.FISH_KOI = "Carpas koi"
+L.FISH_GOLDFISH = "Peces dorados"
+L.FISH_CATFISH = "Peces gato"
+L.FISH_TROUT = "Truchas"
+L.FISH_TURTLE = "Tortugas"
+L.POND_COUNT = "Cantidad"
+L.POND_COUNT_TIP = "Ajusta cada especie por separado. Usa 0 para quitarla del estanque."
+L.POND_SCALE = "Tamaño"
+L.POND_SCALE_TIP = "Cambia el tamaño de esta especie sin modificar las demás ni el estanque."
+L.POND_MARKER = "Marcador del corcho"
+L.POND_MARKER_TIP = "Marca el corcho de pesca incluso con el estanque transparente."
+L.MARKER_OPTIONS = "Ajustar marcador"
+L.MARKER_OPTIONS_TIP = "Ajusta el marcador sin cambiar el estanque."
+L.MARKER_ENABLED = "Mostrar marcador"
+L.MARKER_ENABLED_TIP = "Marca el corcho de pesca incluso con el estanque transparente."
+L.MARKER_STYLE = "Estilo del marcador"
+L.MARKER_STYLE_TIP = "Elige un efecto de Lueur para destacar el corcho."
+L.MARKER_SIZE = "Tamaño del marcador"
+L.MARKER_SIZE_TIP = "Cambia solo el tamaño del marcador."
+L.MARKER_OFFSET = "Desplazamiento vertical del marcador"
+L.MARKER_OFFSET_TIP = "Mueve el marcador respecto a la placa del corcho. Los valores negativos lo bajan."
+L.MARKER_COLOR = "Color del marcador"
+L.MARKER_COLOR_TIP = "El color es independiente del agua y los animales."
+L.MARKER_RESET = "Restablecer marcador"
+L.MARKER_RESET_TIP = "Restaura la mira dorada con su tamaño y posición originales."
+L.MARKER_BACK = "Al estanque"
+L.MARKER_BACK_TIP = "Vuelve a los ajustes del estanque."
+L.POND_TRANSPARENT = "Estanque transparente"
+L.POND_TRANSPARENT_TIP = "Oculta el fondo y los reflejos. Las estelas y las salpicaduras siguen visibles."
+L.POND_LEAP = "Saltos"
+L.POND_LEAP_TIP = "Permite que esta especie salte fuera del agua."
+L.POND_ROBE = "Cuerpo"
+L.POND_ROBE_TIP = "Color del cuerpo de esta especie."
+L.POND_SPOTS = "Manchas"
+L.POND_SPOTS_TIP = "Color de las manchas de esta especie."
+L.TIP_COLOR_AUTO = "Clic derecho para recuperar el color natural"
+L.POND_AUTO = "natural"
+L.MSG_POND = "Estanque: %s, cantidad %d, tamaño %d %%, saltos: %s, cuerpo %s, manchas %s."
+L.MSG_FISH = "Habitantes: %s. En uso: %s."
+
 L.HELP = {
 	"/lueur — abre o cierra la ventana de ajustes (como un clic en el botón del minimapa)",
 	"/lueur minimap — muestra u oculta el botón del minimapa",
@@ -399,6 +449,8 @@ L.HELP = {
 	"/lueur perfil [<nombre>] — lista los perfiles, o da a este personaje el que lleva ese nombre",
 	"/lueur alternar [<{nodeSwitchYards}>] — con las dos profesiones de recolección: alterna el rastreo de hierbas y el de minerales mientras te desplazas; un número ajusta la distancia entre dos cambios, en metros (original {nodeSwitchYards=})",
 	"/lueur sonido [categoría] <nombre> | ninguna — sonido al iluminarse un objeto nuevo; sin nombre, los enumera",
+	"/lueur estanque [categoría] <habitante> [<{pondCount}> [<{pondScale}>]] | cantidad <{pondCount}> | tamaño <{pondScale}> | salto | color <rrggbb> [<rrggbb>] | color original — El nombre solo elige una única especie. Añade cantidad y tamaño para mezclarlas. /lueur pond turtle 2 120 | /lueur pond koi color fff0cd ff5722 | /lueur pond koi leap | /lueur pond transparent | /lueur pond marker",
+	"/lueur pond marker [brackets | sigil | beacon | ... | size <{markerSize}> | offset <{markerOffset}> | color <rrggbb> | default] — Ajusta el marcador sin cambiar el estanque.",
 	"/lueur libros — si, de los otros objetos, solo se iluminan los legibles (libros, carteles)",
 	"/lueur alternar descanso — si los rastreos esperan en ciudades y posadas",
 	"/lueur ignorar — ignora el objeto que tienes delante y los del mismo nombre (dos veces sobre un objeto ignorado: deja de ignorarlo); ignorar lista, ignorar vaciar, ignorar <nombre>",

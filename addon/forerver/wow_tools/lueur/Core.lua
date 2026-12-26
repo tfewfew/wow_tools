@@ -50,6 +50,20 @@ local DEFAULTS = {
 	hideLocked     = false,  -- ni sur un objet que le jeu refuse pour l'instant
 	hideUntrained  = true,   -- ni sur une plante ou un filon quand le personnage n'a pas le métier qui les récolte
 	sound       = "none",   -- son joué quand un nouvel objet s'allume (SOUNDS) ; "none" : aucun
+	-- les réglages propres à l'effet Étang (Effects.lua) :
+	pondTransparent = false,
+	pondMarker  = false,    -- marqueur sur le flotteur de la ligne
+	markerStyle = "brackets",
+	markerSize  = 43,
+	markerOffset = -45,     -- depuis la plaque, comme offsetY, indépendamment du bassin
+	markerColor = "ffe085",
+	pondMix     = {},       -- nombre et taille par espèce ; vide : les trois anciens réglages
+	pondFish    = "koi",    -- qui y nage (ns.FISH_ORDER)
+	pondCount   = 3,        -- combien
+	pondScale   = 100,      -- leur taille (%), sans toucher à celle de l'étang
+	pondLeap    = true,     -- les poissons peuvent bondir hors de l’eau
+	pondRobe    = "",       -- leur robe et leurs taches, "rrggbb" ; "" : la palette de l'espèce
+	pondSpots   = "",
 	debug       = false,
 	language    = "auto",   -- langue des textes : "auto" (celle du client) ou le code d'une langue du dossier Locales
 	questObjects = {},    -- nom d'objet -> titre de sa quête, appris de son infobulle
@@ -72,26 +86,44 @@ local CHAR_DEFAULTS = {
 -- Réglages de personnalisation : chacun vaut pour tous les objets, sauf pour une catégorie qui
 -- a le sien dans db.categorySettings. La couleur, elle, n'existe que par catégorie (db.colors).
 local LOOK = { effect = true, size = true, intensity = true, offsetY = true, followAlpha = true, showName = true, showIcon = true, textSize = true, textFont = true,
-	silhouette = true, sound = true }
+	silhouette = true, sound = true, markerStyle = true, markerSize = true, markerOffset = true, markerColor = true,
+	pondMarker = true, pondTransparent = true, pondMix = true, pondFish = true, pondCount = true, pondScale = true, pondLeap = true, pondRobe = true, pondSpots = true }
 
 -- Réglages qui font un profil : ceux de la lueur, de sa détection et de son masquage. Le reste de
 -- DEFAULTS vaut pour le compte quel que soit le profil : l'activation, la langue, le diagnostic, le
 -- bouton de la minimap, ce que Lueur a appris et ce que le joueur a écarté. (Settings.lua : profils.)
 local PROFILE = { range = true, arc = true, offsetY = true, size = true, effect = true, categorySettings = true, colors = true,
 	colors2 = true, intensity = true, followAlpha = true, showName = true, showIcon = true, textSize = true, textFont = true, silhouette = true,
-	glowOnly = true, hideInCombat = true, hideInInstance = true, hideLocked = true, hideUntrained = true, sound = true }
+	glowOnly = true, hideInCombat = true, hideInInstance = true, hideLocked = true, hideUntrained = true, sound = true,
+	markerStyle = true, markerSize = true, markerOffset = true, markerColor = true,
+	pondMarker = true, pondTransparent = true, pondMix = true, pondFish = true, pondCount = true, pondScale = true, pondLeap = true, pondRobe = true, pondSpots = true }
+
+-- Un réglage distinct par espèce et par champ pour que les catégories héritent
+-- séparément des couleurs et des sauts, même en changeant de composition.
+ns.POND_KEYS = {}
+for _, species in ipairs(ns.FISH_ORDER) do
+	local keys = { robe = "pondRobe_" .. species, spots = "pondSpots_" .. species, leap = "pondLeap_" .. species }
+	ns.POND_KEYS[species] = keys
+	for _, key in pairs(keys) do
+		DEFAULTS[key], LOOK[key], PROFILE[key] = "inherit", true, true
+	end
+end
 
 -- Bornes des réglages numériques, communes aux commandes et aux curseurs du menu
 local LIMITS = {
 	range     = { 5, 15 },  -- mesuré sur Forever 1.60.1 : la cible d'interaction se perd à 15 m, même avec 60 demandés
 	arc       = { 0, 2 },
 	offsetY   = { -200, 200 },
-	size      = { 40, 300 },
+	size      = { 40, 400 },
 	intensity = { 30, 150 },
 	textSize  = { 60, 200 },
 	bodyScale = { 40, 300 },
 	bodyShift = { -100, 100 },
 	nodeSwitchYards = { 10, 50 },
+	markerSize = { 16, 400 },
+	markerOffset = { -200, 200 },
+	pondCount = { 0, 6 },
+	pondScale = { 50, 400 },
 }
 
 -- Sons qu'un objet qui s'allume peut jouer : des sons d'interface du jeu (Blizzard_SharedXML/Mainline/

@@ -1,0 +1,33 @@
+diff --git a/OpenMap/Map/Stitch.lua b/OpenMap/Map/Stitch.lua
+--- a/OpenMap/Map/Stitch.lua
++++ b/OpenMap/Map/Stitch.lua
+@@ -2683,7 +2683,7 @@
+ S.softIn = { list = {}, frame = CreateFrame("Frame") }
+ S.softIn.frame:Hide()
+ S.softIn.frame:SetScript("OnUpdate", function(self)
+-	local now, any, steps = GetTime(), false, LOAD_PER_FRAME.steps
++	local now, any = GetTime(), false
+ 	for tex, t0 in pairs(S.softIn.list) do
+ 		local t = (now - t0) / LOAD_FADE
+ 		if t >= 1 then
+@@ -2691,11 +2691,7 @@
+ 			tex.omTarget = nil
+ 			S.softIn.list[tex] = nil
+ 		else
+-			local a = math.floor(t * t * (3 - 2 * t) * steps + 0.5) / steps * (tex.omTarget or 1)
+-			if a ~= tex.omStep then
+-				tex.omStep = a
+-				tex:SetAlpha(a)
+-			end
++			tex:SetAlpha(t * t * (3 - 2 * t) * (tex.omTarget or 1))
+ 			any = true
+ 		end
+ 	end
+@@ -2703,7 +2699,6 @@
+ end)
+ function S.FadeIn(tex, target)
+ 	tex.omTarget = target or tex.omTarget or 1
+-	tex.omStep = 0
+ 	tex:SetAlpha(0)
+ 	S.softIn.list[tex] = GetTime()
+ 	S.softIn.frame:Show()

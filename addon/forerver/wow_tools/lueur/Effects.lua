@@ -12,17 +12,21 @@ WoWTools.lueur.RegisterSource(function(...)
 --   band              l'image de sa dissipation, quand ce n'est pas une simple lueur
 --   icon              son dessin sur son bouton du menu, couche par couche :
 --                     { image, largeur, hauteur, x, y, opacité }, en fractions du côté du bouton ;
---                     une septième valeur vraie blanchit la couche, comme le cœur d'une lumière
+--                     une septième valeur vraie blanchit la couche, comme le cœur d'une lumière ;
+--                     à sa place, une couleur « rrggbb » garde la teinte naturelle du motif ;
+--                     une huitième donne son mélange, quand elle ne s'additionne pas ("BLEND")
+--   tune              vrai : l'effet a des réglages à lui, lus par ns.Look(c.category, …), et un volet dans la fenêtre
 -- Update peut laisser dans fx.waveSize, fx.waveY et fx.waveAngle la taille de référence des
 -- ondes, leur hauteur et leur rotation.
 
 local _, ns = ...
 
 local sin, cos, min, max, sqrt, random, pi, floor = math.sin, math.cos, math.min, math.max, math.sqrt, math.random, math.pi, math.floor
-local atan2 = math.atan2
+local atan2, abs = math.atan2, math.abs
 local TWO_PI = 2 * pi
 
 local GROUND     = 0.36   -- aplatissement d'un cercle posé au sol, sous l'angle habituel de la caméra
+local UPRIGHT    = sqrt(1 - GROUND * GROUND) -- ce qu'une hauteur garde à l'écran, sous le même angle
 local RING_ORBIT = 0.37   -- rayon de l'anneau fin, en fraction de la largeur de son image
 local FOOT       = -0.12  -- hauteur du sol sous le centre de l'objet, en fraction de la taille de l'effet
 
@@ -58,9 +62,18 @@ ns.EFFECTS = EFFECTS
 
 -- Ordre du menu : ceux qui entourent l'objet, puis ceux qui se posent au sol ou s'élèvent
 ns.EFFECT_ORDER = { "aura", "subtle", "sigil", "brackets", "vortex", "rift", "flame", "storm", "beam", "geyser", "beacon", "orbit", "spirit",
-	"ripple", "sparkle" }
+	"ripple", "pond", "sparkle" }
 
 ---------------------------------------------------------------------------
+-- Tous les effets ordinaires peuvent accompagner le bassin, sauf l'étang lui-même.
+ns.MARKER_ORDER, ns.MARKER_STYLES = {}, {}
+for _, key in ipairs(ns.EFFECT_ORDER) do
+	if key ~= "pond" then
+		ns.MARKER_ORDER[#ns.MARKER_ORDER + 1] = key
+		ns.MARKER_STYLES[key] = true
+	end
+end
+
 -- Halos : une même construction, dont chaque variante pèse les couches à sa façon
 ---------------------------------------------------------------------------
 
@@ -1096,6 +1109,768 @@ EFFECTS.spirit = {
 			Sized(spirit.star, size * (0.46 + 0.14 * c.twinkle + 0.4 * c.flash) * shape[3] * near)
 			spirit.star:SetRotation(time * 0.6 + i)
 			Tint(spirit.star, c.wr, c.wg, c.wb, alpha * (Lerp(0.55, 1, ready) + 0.4 * c.flash) * (1 - 0.7 * locked))
+		end
+	end,
+}
+
+---------------------------------------------------------------------------
+-- Étang : les poissons et les tortues partagent le bassin.
+---------------------------------------------------------------------------
+
+-- chaque place de la ronde : son rayon (en fraction de la taille de l'effet), son sens, sa vitesse (en
+-- radians par seconde), la longueur de qui l'occupe, sa robe (vrai : celle de l'espèce, claire à taches de
+-- couleur ; faux : inversée). Ces six trajectoires sont décalées pour les groupes suivants.
+local SHOAL = { { 0.43, 1, 0.40, 1.00, true }, { 0.26, -1, 0.52, 0.74, false }, { 0.54, 1, 0.31, 0.86, true },
+	{ 0.35, -1, 0.45, 0.80, true }, { 0.62, -1, 0.27, 0.90, false }, { 0.16, 1, 0.62, 0.62, true } }
+-- Chaque morceau : image, cap, position longitudinale du pivot, demi-longueur, demi-largeur,
+-- taches, décalage latéral. Les cinq premiers emplacements peuvent projeter une ombre.
+-- Les images sont dessinées de dessous en dessus, aux cotes de gen_light.py.
+-- Les nageoires suivent la tête (cap 1), la queue suit le tronc (2). Les pattes de la tortue
+-- partent de la carapace. Les caps 4 à 7 sont ceux des membres, de chaque côté.
+local function Fins(kind, shoulder, side, length)
+	kind[6] = { "fin", 4, shoulder, length, length * 0.5, false, side }
+	kind[7] = { "fin", 5, shoulder, length, length * 0.5, false, -side }
+	return kind
+end
+
+-- Taille, allure, cadence, amplitudes, souplesse, hauteur de saut et force des accélérations.
+-- Les trois couleurs naturelles sont la robe, les motifs et les extrémités
+-- (nageoires ou peau de la tortue). Une robe personnalisée teinte tout le corps.
+local FISH = {
+	koi = Fins({ robe = "fff6e6", spots = "e63d19", fins = "f5e3c9",
+		size = 1, pace = 1, beat = 0.94, sway = { 0.056, 0.17, 0.51 }, flex = 1, leaps = 1, burst = 0.32,
+		{ "koitail", 3, -0.52, 0.64, 0.32 }, { "koibody", 2, 0, 0.82, 0.41 }, { "koihead", 1, 0, 0.82, 0.41 },
+		{ "koibodyspots", 2, 0, 0.82, 0.41, true }, { "koiheadspots", 1, 0, 0.82, 0.41, true } }, 0.36, 0.105, 0.36),
+	goldfish = Fins({ robe = "ff991b", spots = "e8490d", fins = "ffb74c",
+		size = 0.88, pace = 0.8, beat = 1.15, sway = { 0.09, 0.19, 0.55 }, flex = 0.88, leaps = 0.8, burst = 0.42,
+		{ "goldtail", 3, -0.36, 0.76, 0.76 }, { "goldbody", 2, 0, 0.72, 0.36 }, { "goldhead", 1, 0, 0.72, 0.36 },
+		{ "goldbodyspots", 2, 0, 0.72, 0.36, true }, { "goldheadspots", 1, 0, 0.72, 0.36, true } }, 0.13, 0.155, 0.27),
+	catfish = Fins({ robe = "948975", spots = "463e32", fins = "b19b7c",
+		size = 1.05, pace = 0.7, beat = 0.78, sway = { 0.08, 0.24, 0.61 }, flex = 1, leaps = 0.7, burst = 0.26,
+		{ "cattail", 3, -0.70, 0.56, 0.28 }, { "catbody", 2, 0, 0.80, 0.40 }, { "cathead", 1, 0, 0.80, 0.40 },
+		{ "catbodyspots", 2, 0, 0.80, 0.40, true }, { "catheadspots", 1, 0, 0.80, 0.40, true } }, 0.18, 0.115, 0.30),
+	trout = Fins({ robe = "b5b59a", spots = "492f25", fins = "bd8463",
+		size = 0.95, pace = 1.35, beat = 1.3, sway = { 0.035, 0.12, 0.41 }, flex = 0.72, leaps = 1.25, burst = 0.62,
+		{ "trouttail", 3, -0.55, 0.50, 0.25 }, { "troutbody", 2, 0, 0.82, 0.41 }, { "trouthead", 1, 0, 0.82, 0.41 },
+		{ "troutbodyspots", 2, 0, 0.82, 0.41, true }, { "troutheadspots", 1, 0, 0.82, 0.41, true } }, 0.42, 0.078, 0.24),
+	turtle = { robe = "53613a", spots = "ae984c", fins = "899359",
+		size = 1.05, leaps = 0.62, pace = 0.54, beat = 0.48, burst = 0.46,
+		{ "turtlehead", 1, 0.31, 0.46, 0.23 },
+		{ "turtlefront", 4, 0.24, 0.52, 0.26, false, 0.16 }, { "turtlefront", 5, 0.24, 0.52, 0.26, false, -0.16 },
+		{ "turtleshell", 2, 0, 0.78, 0.39 }, { "turtlescutes", 2, 0, 0.78, 0.39, true },
+		{ "turtlerear", 6, -0.27, 0.39, 0.195, false, 0.169 }, { "turtlerear", 7, -0.27, 0.39, 0.195, false, -0.169 } },
+}
+
+
+ns.FISH, ns.FISH_ORDER = FISH, { "koi", "goldfish", "catfish", "trout", "turtle" }
+local SPLASH_COUNT, SPRAY_COUNT, GLINT_COUNT = 12, 14, 3
+local RISE_TIME = 0.32   -- élan avant de quitter l’eau
+local DIVE_TIME = 1.3    -- après, elle plonge, puis revient
+local SPRAY_FALL = 1.7   -- chute des gouttes, en tailles de l'effet par seconde au carré
+
+-- La première particule libre d'une réserve, sinon la plus ancienne
+local function Spare(reserve)
+	local chosen
+	for _, item in ipairs(reserve) do
+		if not item.age then return item end
+		if not chosen or item.age > chosen.age then chosen = item end
+	end
+	return chosen
+end
+
+-- Une ride part du point (x, y) de l'eau, en fractions de la taille de l'effet depuis son pied ; elle
+-- atteint `scale`, dure `life` secondes, attend `delay` avant de naître
+local function Splash(fx, x, y, scale, gain, life, delay)
+	local splash = Spare(fx.splashes)
+	splash.age, splash.x, splash.y = -(delay or 0) / life, x, y
+	Tint(splash.texture, 1, 1, 1, 0)
+	splash.scale, splash.gain, splash.life = scale, gain, life
+end
+
+-- Des gouttes sautent du point (x, y), en couronne ; `drift` les emporte de côté
+local function Spray(fx, x, y, count, drift, power)
+	for n = 1, count do
+		local drop = Spare(fx.spray)
+		drop.age, drop.x, drop.y = 0, x, y
+		drop.vx = drift + (n % 2 == 0 and 1 or -1) * (0.10 + 0.34 * random())
+		drop.vy, drop.size = power * (0.50 + 0.50 * random()), 0.045 + 0.05 * random()
+	end
+	local flash = Spare(fx.flashes)
+	flash.age, flash.x, flash.y, flash.gain = 0, x, y, power
+end
+
+-- Couche une image sur un parallélogramme de l'écran : son centre en (x, y), (ux, uy) le demi-axe qui va
+-- de son milieu au milieu de son bord droit, (vx, vy) celui qui va au milieu de son bord haut. La couche
+-- prend le rectangle qui contient le parallélogramme, et les huit nombres de SetTexCoord disent où chacun
+-- de ses coins tombe dans l'image (haut gauche, bas gauche, haut droit, bas droit) : hors de l'image, dont
+-- le bord est transparent, rien ne se dessine. C'est ainsi qu'une image tourne et s'aplatit à la fois,
+-- comme ce qui est couché au sol ; SetRotation seul la ferait tourner debout, face à l'écran.
+-- (Drawcraft 1.0.0 plaque ainsi ses textures sur Forever, et note que le client refuse des coordonnées
+-- démesurées, « TexCoord out of range » : la couche redevient alors un rectangle qui tourne, aux côtés du
+-- parallélogramme. Il lui manque son biais, pas son raccourci.)
+local stood = {} -- les couches que le client a refusé de coucher
+local function Lay(texture, frame, x, y, ux, uy, vx, vy)
+	local det = ux * vy - uy * vx
+	local long, wide = sqrt(ux * ux + uy * uy), sqrt(vx * vx + vy * vy)
+	if abs(det) <= 0.02 * long * wide then
+		Sized(texture, 0.01) -- vue par la tranche : un fil
+		return
+	end
+	local w, h = abs(ux) + abs(vx), abs(uy) + abs(vy)
+	local a1, a2, b1, b2 = w * vy / det / 2, h * vx / det / 2, h * ux / det / 2, w * uy / det / 2
+	Place(texture, frame, x, y)
+	if not stood[texture] and pcall(texture.SetTexCoord, texture, 0.5 - a1 - a2, 0.5 - b1 - b2, 0.5 - a1 + a2, 0.5 + b1 - b2,
+		0.5 + a1 - a2, 0.5 - b1 + b2, 0.5 + a1 + a2, 0.5 + b1 + b2) then
+		Sized(texture, 2 * w, 2 * h)
+		return
+	end
+	if not stood[texture] then
+		stood[texture] = true
+		texture:SetTexCoord(0, 1, 0, 1)
+	end
+	Sized(texture, 2 * long, 2 * wide)
+	texture:SetRotation(atan2(uy, ux))
+end
+
+-- Les trois composantes d'une couleur écrite "rrggbb" ; rien pour tout autre texte
+local function HexColor(text)
+	local r, g, b = tostring(text):match("^(%x%x)(%x%x)(%x%x)$")
+	if r then return tonumber(r, 16) / 255, tonumber(g, 16) / 255, tonumber(b, 16) / 255 end
+end
+ns.HexColor = HexColor
+
+-- Une place n'est habillée qu'à son changement d'espèce. Si une image manque
+-- après une mise à jour, seule cette place prend l'apparence d'une carpe.
+local function Dress(fish, kind)
+	if fish.kind == kind then return end
+	local worn = kind
+	for attempt = 1, 2 do
+		local found = true
+		for slot, part in ipairs(worn) do
+			found = ns.SetImage(fish.parts[slot], part[1]) and found
+			if slot <= 5 then
+				if part[6] then
+					Tint(fish.shadow[slot], 0, 0, 0, 0)
+				else
+					found = ns.SetImage(fish.shadow[slot], part[1]) and found
+				end
+			end
+		end
+		if found or worn == FISH.koi then break end
+		worn = FISH.koi
+	end
+	fish.kind, fish.worn = kind, worn
+end
+
+-- Le premier groupe de six est toujours disponible. Au-delà, n'ouvrir une
+-- place qu'au besoin et la réutiliser. Layer l'enregistre aussi pour la découpe.
+local ORDER = { 6, 7, 1, 2, 3, 4, 5 }
+
+-- Au-dessus des reflets et des autres habitants, seulement le temps du saut.
+local function JumpLayer(fish, airborne)
+	local level = airborne and 6 or fish.level
+	for _, slot in ipairs(ORDER) do
+		local part = fish.parts[slot]
+		if part.SetDrawLayer then
+			part:SetDrawLayer("OVERLAY", slot >= 4 and slot <= 5 and level + 1 or level)
+		end
+	end
+end
+
+local function NewSwimmer(fx)
+	local Layer, i = fx.layer, #fx.shoal + 1
+	local lane = (i - 1) % #SHOAL + 1
+	local fish = { halo = Layer("glow", "ARTWORK", 2), shadow = {}, parts = {}, axes = {},
+		trail = Layer("wake", "ARTWORK", 4), seed = i * 2.4, shape = SHOAL[lane],
+		angle = (i - 1) * 2.4 + 0.61, beat = i * 1.7, wait = 1.5 + 2.2 * lane, wake = lane * 0.6,
+		kind = FISH.koi, worn = FISH.koi, dive = 0 }
+	local level = 2 * lane - 9
+	fish.level = level
+	for _, slot in ipairs(ORDER) do
+		local image = FISH.koi[slot][1]
+		if slot <= 5 then fish.shadow[slot] = Layer(image, "ARTWORK", 3, "BLEND") end
+		fish.parts[slot] = Layer(image, "OVERLAY", slot >= 4 and slot <= 5 and level + 1 or level, "BLEND")
+	end
+	fx.shoal[i] = fish
+	return fish
+end
+
+local function Vacate(fish)
+	if fish.leap then JumpLayer(fish, false) end
+	fish.key, fish.dive = nil, 0
+	fish.leap, fish.rise = nil, nil
+	Tint(fish.trail, 1, 1, 1, 0)
+	Tint(fish.halo, 1, 1, 1, 0)
+	for _, texture in ipairs(fish.shadow) do Tint(texture, 0, 0, 0, 0) end
+	for _, texture in ipairs(fish.parts) do Tint(texture, 1, 1, 1, 0) end
+end
+
+-- Modifier une ligne ne déplace pas les autres espèces, même au milieu d'un saut.
+-- Le menu et les commandes remplacent la composition entière à chaque retouche.
+local function Populate(fx, category)
+	local mix, solo = ns.Look(category, "pondMix"), ns.Look(category, "pondFish")
+	local count, scale = ns.Look(category, "pondCount"), ns.Look(category, "pondScale")
+	if mix == fx.mix and solo == fx.solo and count == fx.count and scale == fx.scale then return end
+	fx.mix, fx.solo, fx.count, fx.scale = mix, solo, count, scale
+	local needed, sizes, total = {}, {}, 0
+	for _, key in ipairs(ns.FISH_ORDER) do
+		local n, percent = ns.PondEntry(category, key)
+		needed[key], sizes[key] = n, percent / 100
+		total = total + n
+	end
+	for _, fish in ipairs(fx.shoal) do
+		local key = fish.key
+		if key and needed[key] > 0 then
+			fish.scale = sizes[key]
+			needed[key] = needed[key] - 1
+		elseif key then
+			Vacate(fish)
+		end
+	end
+	-- Le dernier départ enlève aussi les rides et les gouttes résiduelles.
+	if total == 0 then
+		for _, reserve in ipairs({ fx.splashes, fx.spray, fx.flashes }) do
+			for _, particle in ipairs(reserve) do
+				particle.age = nil
+				Tint(particle.texture, 1, 1, 1, 0)
+			end
+		end
+	end
+	local slot = 1
+	for _, key in ipairs(ns.FISH_ORDER) do
+		for n = 1, needed[key] do
+			while fx.shoal[slot] and fx.shoal[slot].key do slot = slot + 1 end
+			local fish = fx.shoal[slot] or NewSwimmer(fx)
+			Dress(fish, FISH[key])
+			fish.key, fish.scale = key, sizes[key]
+		end
+	end
+end
+
+-- Le rayon varie le long de la ronde. Sa dérivée donne le cap tangent, y compris
+-- au retour d'un saut. Les hauteurs ne sont projetées qu'une fois, à l'affichage.
+local function Course(fish, angle)
+	local phase = 2 * angle + fish.seed
+	local radius = 1 + 0.083 * sin(phase) + 0.047 * cos(angle - fish.seed)
+	local slope = 0.166 * cos(phase) - 0.047 * sin(angle - fish.seed)
+	return radius * cos(angle), radius * sin(angle), angle - atan2(slope, radius)
+end
+
+local function Heading(axes, joint, angle, side)
+	local u, v = cos(angle), sin(angle)
+	axes[joint], axes[joint + 1] = u, v * GROUND
+	axes[joint + 2], axes[joint + 3] = -v * side, u * GROUND * side
+end
+
+-- Les pectorales s'ouvrent quand le poisson ralentit, puis se rabattent le long
+-- du corps. Leurs pivots suivent le cou, même quand le poisson bascule en l'air.
+local function Fan(axes, beat, effort, fold)
+	local spread = 2.03 + 0.29 * effort + 0.56 * fold
+	for side = -1, 1, 2 do
+		local angle = spread + 0.22 * sin(beat * 0.63 + side * 0.48) * (1 - fold)
+		local u, v = cos(angle), side * sin(angle)
+		local j = side == 1 and 13 or 17
+		axes[j], axes[j + 1] = axes[1] * u + axes[3] * v, axes[2] * u + axes[4] * v
+		axes[j + 2], axes[j + 3] = side * (axes[3] * u - axes[1] * v), side * (axes[4] * u - axes[2] * v)
+	end
+end
+
+local function Swim(fish, kind, course, curve, effort, hurry)
+	local axes, beat = fish.axes, fish.beat
+	if kind == FISH.turtle then
+		-- Poussée brève, retour lent. Les pattes arrière gouvernent, en diagonale
+		-- avec les pattes avant. La tête anticipe le virage, la carapace roule à peine.
+		local shell = course + 0.048 * sin(beat - 0.8)
+		Heading(axes, 5, shell, 1)
+		Heading(axes, 1, shell + 0.22 * curve + 0.13 * sin(beat * 0.51), 1)
+		for side = -1, 1, 2 do
+			local phase = beat + side * pi * 0.5
+			local stroke = sin(phase + 0.33 * sin(phase))
+			Heading(axes, side == 1 and 13 or 17, shell + side * (1.43 + 0.76 * stroke), side)
+			Heading(axes, side == 1 and 21 or 25, shell + side * (2.43 - 0.41 * sin(phase - 0.64)), side)
+		end
+	else
+		local sway, bend = kind.sway, curve * kind.flex
+		local strength = 0.52 + 0.52 * effort + 0.13 * hurry
+		Heading(axes, 1, course + 0.18 * bend - strength * sway[1] * sin(beat), 1)
+		Heading(axes, 5, course - 0.36 * bend + strength * sway[2] * sin(beat - 1.0), 1)
+		Heading(axes, 9, course - 0.85 * bend + strength * sway[3] * sin(beat - 2.19), 1)
+		Fan(axes, beat, effort, 0)
+	end
+end
+
+local function EasePond(value)
+	value = min(1, max(0, value))
+	return value * value * (3 - 2 * value)
+end
+
+-- Le saut suit une corde courte de la ronde, dans le sens de nage. Attendre une
+-- portion de profil : vu de face le poisson montait sur place, puis se retournait.
+local function JumpScore(fish)
+	local dir = fish.shape[2]
+	local start = fish.angle + dir * RISE_TIME * 0.60
+	local arc = 1.20 + 0.16 * sin(fish.seed + fish.angle)
+	local ax, _, a = Course(fish, start)
+	local bx, _, b = Course(fish, start + dir * arc)
+	local dx = bx - ax
+	if -dir * sin(a) * dx < 0.25 or -dir * sin(b) * dx < 0.25 then return 0 end
+	return abs(dx) * fish.shape[1], arc
+end
+
+-- Un seul élan à la fois, même dans un étang très peuplé. Le passage à portée
+-- avance le prochain départ, sans forcer une mauvaise orientation.
+local function ChooseJumper(fx, pace, locked, eager)
+	fx.pause = max(0, fx.pause - pace)
+	if locked >= 0.5 then fx.eager = nil return end
+	if eager then fx.eager = true end
+	local best, score, arc
+	for _, fish in ipairs(fx.shoal) do
+		-- Un saut déjà en vol va jusqu'au contact, même si on le décoche.
+		if fish.leap or fish.rise then return end
+		if fish.key and fx.styles[fish.key].leap then
+			fish.wait = max(0, fish.wait - pace)
+			if fx.pause == 0 and fish.dive == 0 and (fx.eager or fish.wait == 0) then
+				local span, travel = JumpScore(fish)
+				if span > 0 and (not best or span > score) then best, score, arc = fish, span, travel end
+			end
+		end
+	end
+	if best then
+		best.rise, best.arc, fx.eager = RISE_TIME, arc, nil
+	end
+end
+
+-- Vue de profil, la pente de la trajectoire donne le cap de la tête. Le tronc
+-- suit un peu après et la queue en dernier. Les trois axes reviennent à ceux
+-- de la nage à chaque bout du saut, sans retournement ni mise à l'échelle brusque.
+local function LeapPose(fish, kind, s, reach, unit, dir)
+	local ax, ay, a = Course(fish, fish.from)
+	local bx, by, b = Course(fish, fish.to)
+	local dx, dy = (bx - ax) * reach, (by - ay) * reach * GROUND
+	local height = abs(dx) * fish.lift
+	if s <= 1 then
+		local curve = dir * min(unit / reach, 0.9)
+		Swim(fish, kind, Lerp(a, b, s) + dir * pi / 2, curve, fish.effort, 1 - s)
+	end
+	local axes = fish.axes
+	local sign = dx < 0 and -1 or 1
+	local rise = height * 4 * s * (1 - s)
+	local x, y = ax * reach + dx * s, ay * reach * GROUND + dy * s + rise
+	if kind == FISH.turtle then
+		-- La carapace reste rigide. Les quatre pattes se replient pendant
+		-- le bond et reprennent leur amplitude au retour dans l'eau.
+		local out = EasePond(s / 0.24) * (1 - EasePond((s - 0.91) / 0.30))
+		local tilt = sign * atan2(dy + 4 * height * (1 - 2 * min(s, 1)), abs(dx)) * 0.38 * out
+		local u, v = cos(tilt), sin(tilt)
+		for j = 1, 28, 2 do
+			if j < 9 or j >= 13 then
+				local length = j >= 13 and 1 - 0.18 * out or 1
+				local a, b = axes[j] * length, axes[j + 1] * length
+				axes[j], axes[j + 1] = a * u - b * v, a * v + b * u
+			end
+		end
+		return x, y, rise
+	end
+	for j = 1, 9, 4 do
+		-- Le nez passe sous la surface avant la queue. Ne redresser le corps
+		-- qu'une fois immergé, sinon le nez rebondit juste avant l'impact.
+		local lag = (j - 1) * 0.012
+		local t = min(1, s - lag)
+		local out = EasePond((s - 0.5 * lag) / 0.24) * (1 - EasePond((s - 0.91 - lag) / 0.30))
+		local slope = dy + 4 * height * (1 - 2 * t)
+		local flight = atan2(slope, abs(dx))
+		local ux, uy = axes[j], axes[j + 1]
+		local flat = sqrt(ux * ux + uy * uy)
+		local heading = atan2(uy, sign * ux)
+		local angle = Lerp(heading, flight, out)
+		local u, v = sign * cos(angle), sin(angle)
+		local long = Lerp(flat, 1, out)
+		-- L'eau recouvre le flanc dès le contact, même si le nez plonge encore.
+		local roll = out * EasePond((1 - s) / 0.18)
+		local cross = Lerp(GROUND / long, 0.80, roll)
+		local skew = (ux * axes[j + 2] + uy * axes[j + 3]) / flat * (1 - out)
+		axes[j], axes[j + 1] = u * long, v * long
+		axes[j + 2], axes[j + 3] = u * skew - v * cross, v * skew + u * cross
+	end
+	Fan(axes, fish.beat, fish.effort, EasePond(s / 0.24) * (1 - EasePond((s - 0.92) / 0.31)))
+	return x, y, rise
+end
+
+-- Pose une pièce et son ombre. Le décalage d'une épaule se mesure sur le tronc
+-- de la tortue ou la tête du poisson, jamais sur la nageoire qui tourne.
+local function Pose(fish, kind, slot, frame, x, y, grow, sx, sy, cast, dark)
+	local part, axes = kind[slot], fish.axes
+	local j = part[2] * 4 - 3
+	local anchor = part[7] and kind ~= FISH.turtle and 1 or 5
+	local side = part[7] or 0
+	local dx = axes[anchor] * part[3] + axes[anchor + 2] * side
+	local dy = axes[anchor + 1] * part[3] + axes[anchor + 3] * side
+	local ux, uy = axes[j] * part[4], axes[j + 1] * part[4]
+	local vx, vy = axes[j + 2] * part[5], axes[j + 3] * part[5]
+	Lay(fish.parts[slot], frame, x + dx * grow, y + dy * grow, ux * grow, uy * grow, vx * grow, vy * grow)
+	if slot <= 5 and not part[6] then
+		Lay(fish.shadow[slot], frame, sx + dx * cast, sy + dy * cast, ux * cast, uy * cast, vx * cast, vy * cast)
+		Tint(fish.shadow[slot], 0.025, 0.057, 0.085, dark)
+	end
+end
+
+
+-- Les reflets de l'eau suivent l'objet. Les pigments ne dépendent que de
+-- l'espèce et de ses réglages, puis se grisent si l'objet est indisponible.
+local function PondTint(tint, hex, locked)
+	if tint.hex ~= hex then
+		tint.hex = hex
+		tint.r, tint.g, tint.b = HexColor(hex)
+	end
+	local grey = 0.75 * locked
+	return Lerp(tint.r, 0.62, grey), Lerp(tint.g, 0.62, grey), Lerp(tint.b, 0.62, grey)
+end
+
+-- Le viseur d'origine reste lisible sur l'eau claire grâce à deux liserés
+-- sombres. Les autres styles jouent la même animation que leur effet principal.
+local function Reticle(layers, c)
+	for i, layer in ipairs(layers) do
+		Sized(layer, c.size + (i == 1 and 3 or i == 2 and -3 or 0))
+	end
+	Tint(layers[1], 0.04, 0.025, 0.012, c.alpha * 0.72)
+	Tint(layers[2], 0.045, 0.025, 0.012, c.alpha)
+	Tint(layers[3], c.r, c.g, c.b, c.alpha)
+	Tint(layers[4], c.r, c.g, c.b, c.alpha * (0.18 + 0.32 * c.breath))
+end
+
+-- Ne pas partager les états d'animation des effets de la cible. Les textures
+-- appartiennent à l'étang (découpe, masquage) et resservent d'un style à l'autre.
+local function BuildMarker(fx, key)
+	local count, missing = 0, false
+	local function Layer(file, layer, sub, blend)
+		count = count + 1
+		local texture = fx.marker[count]
+		if not texture then
+			texture = fx.layer("glow", "OVERLAY", 7)
+			fx.marker[count] = texture
+		end
+		if not ns.SetImage(texture, file) then missing = true end
+		if texture.SetDrawLayer then texture:SetDrawLayer("OVERLAY", layer == "BACKGROUND" and 6 or 7) end
+		texture:SetBlendMode(blend or "ADD")
+		texture:SetRotation(0)
+		Place(texture, fx.markerOrigin, 0, 0)
+		return texture
+	end
+
+	local state = {}
+	if key == "brackets" then
+		for i = 1, 4 do state[i] = Layer("brackets", "OVERLAY", 7, i == 4 and "ADD" or "BLEND") end
+		fx.markerUpdate = Reticle
+	else
+		EFFECTS[key].Build(state, Layer)
+		fx.markerUpdate = EFFECTS[key].Update
+		if missing then return BuildMarker(fx, "brackets") end
+	end
+	fx.markerState = state
+end
+
+local function BobberMarker(fx, c)
+	local enabled = c.category == "bobber" and ns.Look("bobber", "pondMarker")
+	local key = enabled and ns.Look("bobber", "markerStyle")
+	if key ~= fx.marked then
+		for _, layer in ipairs(fx.marker) do Tint(layer, 1, 1, 1, 0) end
+		fx.marked = key
+		if key then BuildMarker(fx, key) end
+	end
+	if not enabled then return end
+
+	-- Le cadre de la lueur est déjà décalé sous la plaque. Compenser ce
+	-- décalage pour ancrer le marqueur à sa propre hauteur, même en aperçu.
+	local m = fx.markerContext
+	local y = ns.Look("bobber", "markerOffset") - ns.Look("bobber", "offsetY")
+	Place(fx.markerOrigin, c.frame, 0, y)
+	m.frame, m.size = fx.markerOrigin, ns.Look("bobber", "markerSize")
+	m.elapsed, m.arrive, m.alpha = c.elapsed, c.arrive, c.alpha
+	m.ready, m.locked, m.flash = c.ready, c.locked, c.flash
+	m.phase, m.spin, m.breath, m.twinkle = c.phase, c.spin, c.breath, c.twinkle
+	local hex = ns.Look("bobber", "markerColor")
+	m.r, m.g, m.b = PondTint(fx.markerTint, hex, c.locked)
+	m.hr, m.hg, m.hb = Lerp(m.r, 1, 0.13), Lerp(m.g, 1, 0.13), Lerp(m.b, 1, 0.13)
+	m.wr, m.wg, m.wb = Lerp(m.r, 1, 0.45), Lerp(m.g, 1, 0.45), Lerp(m.b, 1, 0.45)
+	fx.markerUpdate(fx.markerState, m)
+end
+
+EFFECTS.pond = {
+	wave = "ring", flat = GROUND, waveGain = 0.7, ping = false,
+	tune = true, -- il a ses propres réglages (les pond… de Core.lua), que la fenêtre range dans un volet
+	-- (son dessin : la carpe assemblée à plat au-dessus de l'eau, la queue à 0,52 du cou ; sept
+	-- couches au plus, chacune prenant une sous-couche du bouton)
+	icon = { { "water", 1.04, 0.44, 0, -0.27, 1 }, { "koitail", 0.672, 0.336, -0.223, 0.16, 1, FISH.koi.fins, "BLEND" },
+		{ "koibody", 0.861, 0.43, 0.05, 0.16, 1, FISH.koi.robe, "BLEND" }, { "koibodyspots", 0.861, 0.43, 0.05, 0.16, 1, FISH.koi.spots, "BLEND" },
+		{ "koihead", 0.861, 0.43, 0.05, 0.16, 1, FISH.koi.robe, "BLEND" }, { "koiheadspots", 0.861, 0.43, 0.05, 0.16, 1, FISH.koi.spots, "BLEND" },
+		{ "glow", 0.13, 0.13, -0.34, -0.05, 1, true } },
+
+	Build = function(fx, Layer)
+		fx.shade = Layer("glow", "BACKGROUND", -1, "BLEND")
+		fx.pool = Layer("glow", "BACKGROUND")
+		fx.basin = Layer("basin", "BACKGROUND", -1, "BLEND")
+		fx.water = { Layer("water", "BACKGROUND", 1), Layer("water", "BACKGROUND", 1) }
+		fx.surface = Layer("surface", "OVERLAY", 5)
+		fx.ripples = {}
+		for i = 1, 2 do fx.ripples[i] = Layer("ripple", "ARTWORK") end
+		fx.splashes = {}
+		for i = 1, SPLASH_COUNT do fx.splashes[i] = { texture = Layer("ripple", "OVERLAY", 5) } end
+		fx.flashes = {}
+		for i = 1, 2 do fx.flashes[i] = { texture = Layer("glow", "ARTWORK", 1) } end
+		fx.marker, fx.markerContext, fx.markerTint = {}, {}, {}
+		fx.markerOrigin = Layer("glow", "OVERLAY", 7)
+		Sized(fx.markerOrigin, 1)
+		fx.styles = {}
+		for key in pairs(FISH) do fx.styles[key] = { robe = {}, spots = {}, fins = {} } end
+		fx.shoal, fx.layer = {}, Layer
+		for i = 1, #SHOAL do NewSwimmer(fx) end
+		fx.spray = {}
+		for i = 1, SPRAY_COUNT do fx.spray[i] = { texture = Layer("glow", "OVERLAY", 5) } end
+		fx.glints = {}
+		for i = 1, GLINT_COUNT do fx.glints[i] = { texture = Layer("flare", "OVERLAY", 5), age = 0, life = 0 } end
+		fx.clock, fx.flash, fx.arrive, fx.pause = 0, 0, 1, 0
+	end,
+
+	Update = function(fx, c)
+		local size, alpha, ready, locked, flash = c.size, c.alpha, c.ready, c.locked, c.flash
+		local foot = FOOT * size
+		local pace = c.elapsed * (1 - 0.6 * locked) -- sur un objet indisponible, l'étang s'endort
+		fx.clock = fx.clock + pace
+		local clock = fx.clock
+		fx.waveSize, fx.waveY = size * 1.10, foot
+
+		-- Un creux bleu-vert sous la lumière de l'objet. La surface passe devant
+		-- les nageurs, les deux réseaux de caustiques glissent sur le fond.
+		fx.transparent = ns.Look(c.category, "pondTransparent")
+		local waterAlpha = fx.transparent and 0 or alpha
+		if fx.transparent then
+			Tint(fx.shade, 0, 0, 0, 0)
+		else
+			GroundShade(fx.shade, c, size * 3.0, foot)
+		end
+		local shore = size * 1.90 * (0.6 + 0.4 * c.arrive)
+		local drift = sin(clock * 0.43) * size * 0.042
+		Sized(fx.basin, shore, shore * GROUND)
+		Place(fx.basin, c.frame, 0, foot)
+		Tint(fx.basin, 0.05 + 0.11 * c.r, 0.21 + 0.16 * c.g, 0.29 + 0.18 * c.b, waterAlpha * 0.95)
+		local pool = size * (2.18 + 0.08 * c.breath)
+		Sized(fx.pool, pool, pool * GROUND * 1.3)
+		Place(fx.pool, c.frame, 0, foot)
+		Tint(fx.pool, c.r, c.g, c.b, waterAlpha * (Lerp(0.20, 0.35, ready) + 0.24 * flash))
+		Sized(fx.water[1], shore, shore * GROUND)
+		Place(fx.water[1], c.frame, drift, foot)
+		Tint(fx.water[1], c.r, c.g, c.b, waterAlpha * Lerp(0.30, 0.43, ready) * (0.74 + 0.26 * c.breath))
+		local inner = shore * (0.87 + 0.05 * sin(clock * 0.61))
+		Sized(fx.water[2], inner, inner * GROUND)
+		Place(fx.water[2], c.frame, -drift * 1.2, foot + cos(clock * 0.57) * size * 0.017)
+		Tint(fx.water[2], c.hr, c.hg, c.hb, waterAlpha * Lerp(0.16, 0.26, ready) * (1 - 0.4 * c.breath) * (1 - 0.5 * locked))
+		local width = shore * (1 + 0.012 * sin(clock * 1.4))
+		Sized(fx.surface, width, width * GROUND)
+		Place(fx.surface, c.frame, 0, foot + 0.003 * size * sin(clock * 1.7))
+		Tint(fx.surface, c.hr, c.hg, c.hb, waterAlpha * (0.39 + 0.12 * ready + 0.09 * c.breath) * (1 - 0.45 * locked))
+
+		-- elle respire : deux rides lentes partent du centre, l'une après l'autre
+		for i, ring in ipairs(fx.ripples) do
+			local spread = (clock / 6 + i / 2) % 1
+			local width = size * Lerp(0.25, 1.70, 1 - (1 - spread) ^ 2) * (0.6 + 0.4 * c.arrive)
+			Sized(ring, width, width * GROUND)
+			Place(ring, c.frame, 0, foot)
+			Tint(ring, c.hr, c.hg, c.hb, waterAlpha * Lerp(0.22, 0.38, ready) * min(spread * 5, 1) * (1 - spread) ^ 1.4)
+		end
+
+		BobberMarker(fx, c)
+		Populate(fx, c.category)
+		for key, style in pairs(fx.styles) do
+			local robe, spots, leap, custom = ns.PondStyle(c.category, key)
+			local kind = FISH[key]
+			style.leap = leap
+			style.natural = robe == ""
+			style.invert = not custom and robe ~= "" and spots ~= ""
+			style.r1, style.g1, style.b1 = PondTint(style.robe, robe ~= "" and robe or kind.robe, locked)
+			style.r2, style.g2, style.b2 = PondTint(style.spots, spots ~= "" and spots or kind.spots, locked)
+			style.rf, style.gf, style.bf = PondTint(style.fins, kind.fins, locked)
+		end
+
+		local burst, fresh = flash > fx.flash, c.arrive < fx.arrive
+		fx.flash, fx.arrive = flash, c.arrive
+		if fresh then fx.pause = max(fx.pause, 0.38) end
+		ChooseJumper(fx, pace, locked, burst or fresh)
+
+		for i, fish in ipairs(fx.shoal) do
+			if fish.key then
+				local shape, kind, scale = fish.shape, fish.worn, fish.scale
+				local style = fx.styles[fish.key]
+				-- Les plus grands gardent assez de course pour prendre leur élan.
+				local radius = shape[1] * max(0.65, 1 - max(0, scale - 1) * 0.26)
+				local reach, dir = radius * size, shape[2]
+				local unit = size * 0.26 * shape[4] * scale * kind.size
+				local axes = fish.axes
+				local x, y, out, surface, height = 0, 0, 0, 0, 0
+				if not fish.leap then
+					local hurry = 0
+					if not style.leap or locked >= 0.5 then fish.rise = nil end
+					if fish.rise then
+						fish.rise = max(0, fish.rise - c.elapsed)
+						hurry = EasePond(1 - fish.rise / RISE_TIME)
+					end
+					fish.dive = max(fish.dive - c.elapsed / DIVE_TIME, 0)
+					local cycle = clock * (1.21 + 0.083 * i) * kind.pace + fish.seed
+					local effort = kind == FISH.turtle and (0.5 + 0.5 * sin(2 * fish.beat - 0.65))
+						or (0.5 + 0.5 * sin(cycle + 0.48 * sin(cycle * 0.63)))
+					local speed = shape[3] * kind.pace * Lerp(1, 1.30, ready) * (1 + kind.burst * (2 * effort - 1))
+					speed = Lerp(speed, 1.18, hurry)
+					fish.angle = fish.angle + dir * speed * pace
+					fish.beat = fish.beat + pace * (4.6 + 9 * min(speed, 0.78)) * kind.beat * (0.68 + 0.54 * effort)
+					surface = hurry
+					local angle = fish.angle
+					local cx, cy, course = Course(fish, angle)
+					x, y = cx * reach, cy * reach * GROUND
+					Swim(fish, kind, course + dir * pi / 2, dir * min(unit / reach, 0.9), effort, hurry)
+					if fish.dive > 0 then
+						local since = (1 - fish.dive) * DIVE_TIME / fish.duration
+						if since < 0.32 then LeapPose(fish, kind, 1 + since, reach, unit, dir) end
+					end
+					if fish.rise == 0 then
+						JumpLayer(fish, true)
+						fish.rise, fish.leap = nil, 0
+						fish.from, fish.to, fish.effort = angle, angle + dir * fish.arc, effort
+						local travel = (Course(fish, fish.to) - cx) * radius
+						fish.lift = (0.39 + 0.06 * random()) * kind.leaps
+						fish.duration = 0.47 + 0.52 * sqrt(abs(travel) * fish.lift)
+						Splash(fx, x / size, y / size, 0.43, 0.76, 1.35)
+						Spray(fx, x / size, y / size, 3, 0.40 * travel, 0.55)
+					elseif fish.dive < 0.25 then
+						fish.wake = fish.wake - pace
+						if fish.wake <= 0 then
+							fish.wake = 1.5 + 1.2 * random()
+							Splash(fx, (x - axes[5] * unit * 0.64) / size, (y - axes[6] * unit * 0.64) / size, 0.34, 0.38, 1.85)
+						end
+					end
+				else
+					fish.leap = min(1, fish.leap + c.elapsed / fish.duration)
+					local s = fish.leap
+					out, surface = EasePond(min(s, 1 - s) / 0.26), 1
+					fish.beat = fish.beat + c.elapsed * 6
+					x, y, height = LeapPose(fish, kind, s, reach, unit, dir)
+					if s == 1 then
+						JumpLayer(fish, false)
+						local px, py = x / size, y / size
+						Splash(fx, px, py, 0.64, 0.94, 1.7)
+						Splash(fx, px, py, 0.40, 0.7, 1.35, 0.16)
+						Spray(fx, px, py, 6, (px - Course(fish, fish.from) * radius) * 0.32, 0.72)
+						fish.leap, fish.angle, fish.dive = nil, fish.to, 1
+						fish.wait, fx.pause = 6 + 4 * random(), 2.4 + 1.6 * random()
+					end
+				end
+
+				-- L'ombre reste sur l'eau. Le poisson s'immerge progressivement à
+				-- l'arrivée, puis remonte : aucune disparition au contact de l'eau.
+				y = foot + y
+				local grow = unit
+				local sx, sy, cast = x + unit * 0.066, y - height - unit * 0.097, unit * (1 - 0.18 * out)
+				local immersion = fish.leap and 0.48 * EasePond((fish.leap - 0.84) / 0.16)
+					or (0.48 + 0.65 * EasePond((1 - fish.dive) * 9)) * fish.dive ^ 1.5
+				local dark = alpha * (0.36 - 0.20 * out) * (1 - 0.78 * immersion) * (1 - 0.3 * locked)
+				local driftDepth = 0.055 * sin(clock * 1.38 + fish.seed)
+				local depth = Lerp(Lerp(0.80, 0.90, ready) + driftDepth, 0.98, surface) * (1 - 0.82 * immersion)
+				local shown = alpha * Lerp(depth, 1, out) * (1 - 0.3 * locked)
+				-- L'ancienne palette commune alterne les robes. Une couleur
+				-- choisie pour l'espèce reste sur la même pièce à chaque place.
+				local r1, g1, b1 = style.r1, style.g1, style.b1
+				local r2, g2, b2 = style.r2, style.g2, style.b2
+				if style.invert and not shape[5] then
+					r1, g1, b1, r2, g2, b2 = r2, g2, b2, r1, g1, b1
+				end
+				for slot = 1, #kind do
+					Pose(fish, kind, slot, c.frame, x, y, grow, sx, sy, cast, dark)
+					if kind[slot][6] then
+						Tint(fish.parts[slot], r2, g2, b2, shown)
+					elseif style.natural and (kind[slot][7] or slot == 1) then
+						Tint(fish.parts[slot], style.rf, style.gf, style.bf, shown)
+					else
+						Tint(fish.parts[slot], r1, g1, b1, shown)
+					end
+				end
+				-- Sillage ouvert dans l'axe du tronc. Il s'efface au décollage et
+				-- ne revient que lorsque le nageur remonte après sa plongée.
+				local wake = alpha * (0.46 + 1.4 * driftDepth + 0.27 * surface) * (1 - fish.dive) * (1 - out) * (1 - locked)
+				if wake > 0 then
+					-- Le sillage des grands nageurs reste à l'échelle du bassin.
+					local trail = min(unit, size * 0.37)
+					Lay(fish.trail, c.frame, x - trail * axes[5] * 0.54, y - trail * axes[6] * 0.54,
+						trail * axes[5] * 1.38, trail * axes[6] * 1.38, trail * axes[7] * 0.82, trail * axes[8] * 0.82)
+				end
+				Tint(fish.trail, c.hr, c.hg, c.hb, wake)
+				Sized(fish.halo, unit * 2.6, unit * 2.6 * Lerp(GROUND * 1.3, 1, out))
+				Place(fish.halo, c.frame, x, y)
+				Tint(fish.halo, c.r, c.g, c.b, alpha * (0.16 * out + 0.16 * surface * (1 - out)))
+			end
+		end
+
+		-- rides : chacune s'élargit en ralentissant et s'éteint
+		for _, splash in ipairs(fx.splashes) do
+			if splash.age then
+				splash.age = splash.age + c.elapsed / splash.life
+				local spread = splash.age
+				if spread >= 1 then
+					splash.age = nil
+					Tint(splash.texture, 1, 1, 1, 0)
+				elseif spread > 0 then
+					local width = size * splash.scale * Lerp(0.12, 1, 1 - (1 - spread) ^ 2)
+					Sized(splash.texture, width, width * GROUND)
+					Place(splash.texture, c.frame, splash.x * size, foot + splash.y * size)
+					Tint(splash.texture, c.hr, c.hg, c.hb, alpha * splash.gain * min(spread * 8, 1) * (1 - spread) ^ 1.5)
+				end
+			end
+		end
+
+		-- l'eau s'éclaire un instant là où la carpe la traverse
+		for _, spot in ipairs(fx.flashes) do
+			if spot.age then
+				spot.age = spot.age + c.elapsed / 0.45
+				if spot.age >= 1 then
+					spot.age = nil
+					Tint(spot.texture, 1, 1, 1, 0)
+				else
+					local width = size * Lerp(0.30, 0.75, spot.age)
+					Sized(spot.texture, width, width * GROUND * 1.3)
+					Place(spot.texture, c.frame, spot.x * size, foot + spot.y * size)
+					Tint(spot.texture, c.wr, c.wg, c.wb, alpha * 0.7 * spot.gain * (1 - spot.age) ^ 2)
+				end
+			end
+		end
+
+		-- gouttes : elles montent, retombent et s'éteignent en touchant l'eau
+		for _, drop in ipairs(fx.spray) do
+			if drop.age then
+				drop.age = drop.age + c.elapsed
+				local t = drop.age
+				local rise = drop.vy * t - SPRAY_FALL * t * t
+				if rise < 0 then
+					drop.age = nil
+					Tint(drop.texture, 1, 1, 1, 0)
+				else
+					Place(drop.texture, c.frame, (drop.x + drop.vx * t) * size, foot + (drop.y + rise) * size)
+					local stretch = 1 + 0.93 * abs(drop.vy - 2 * SPRAY_FALL * t)
+					Sized(drop.texture, size * drop.size, size * drop.size * stretch)
+					drop.texture:SetRotation(atan2(-drop.vx, drop.vy - 2 * SPRAY_FALL * t))
+					Tint(drop.texture, c.wr, c.wg, c.wb, alpha * 0.9 * min(rise * 30, 1) * (1 - locked))
+				end
+			end
+		end
+
+		-- reflets : un éclat s'allume quelque part sur l'eau, s'éteint lentement, puis renaît ailleurs
+		for _, glint in ipairs(fx.glints) do
+			glint.age = glint.age + pace
+			if glint.age >= glint.life then
+				local angle, far = random() * TWO_PI, sqrt(random()) * 0.62
+				glint.x, glint.y = cos(angle) * far, sin(angle) * far * GROUND
+				glint.life, glint.age = 1.8 + 1.6 * random(), -1.2 * random()
+			end
+			local shine = glint.age > 0 and sin(pi * glint.age / glint.life) or 0
+			Place(glint.texture, c.frame, glint.x * size, foot + glint.y * size)
+			Sized(glint.texture, size * 0.22 * (0.5 + 0.5 * shine))
+			Tint(glint.texture, c.wr, c.wg, c.wb, waterAlpha * shine * Lerp(0.40, 0.65, ready) * (1 - locked))
 		end
 	end,
 }

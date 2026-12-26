@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForeverSpell",
+  "id": "background-scans",
+  "version": "2.3.12",
+  "patch": "fix.patch",
+  "patchSha256": "0aad0ed36dd2a851812a12df2be213b31461699ace01c84b24aca68e264d9091",
+  "files": [
+    {
+      "path": "DungeonsForeverSpell/Core/NativeSpellBook.lua",
+      "originalSha256": "852a7fa422da91c18a2d03694ff9cf5e55d28fb37bfbc4c28f586de5921f419c",
+      "patchedSha256": "61f9986b73d8f4f926d1eea9d2c88eb55c74f0af1df709f0ea0fff4c0ce68f77"
+    },
+    {
+      "path": "DungeonsForeverSpell/Core/SpellRankUI.lua",
+      "originalSha256": "3077b5befe17a422e729c646d5f4afb09d219470c6965ac837f9e950b5f979c7",
+      "patchedSha256": "2bdd3c0942e70f3e43e94e594540522888b018c49ce2fbd063326c628df34dda"
+    }
+  ]
+}

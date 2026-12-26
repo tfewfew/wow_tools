@@ -28,7 +28,7 @@ local VIEW = 300              -- largeur du panneau de l'aperçu, sous lui
 local SLOT = 40               -- côté d'un bouton d'icône : celui des boutons de sort du jeu, dont il porte le liseré
 local ROW = 30                -- hauteur d'une ligne de case à cocher (la case en fait 29)
 local RADIO_ROW = 22          -- hauteur d'une ligne de boutons radio
-local PER_ROW = 5             -- effets par ligne
+local PER_ROW = 6             -- effets par ligne
 local VALUE = 46              -- place de la valeur d'un curseur, à sa droite
 local CARD_FOOT = 10          -- ce qu'un panneau garde sous son dernier contrôle
 local SUB = 22                -- retrait d'un réglage qui dépend de celui du dessus
@@ -59,6 +59,7 @@ local blockClick = 0          -- frames pendant lesquelles les clics sur le bout
 local keybindButton           -- référence au bouton de key binding
 local openPage = "look"       -- page montrée : "look" (les objets et leur apparence) ou "settings"
 local effectScope = "all"     -- catégorie dont la page règle l'effet et l'apparence, ou "all" pour tous les objets
+local tuning = false          -- volet ouvert à la place de l'apparence : "pond" ou "marker"
 
 -- La catégorie que le menu personnalise ; nil : tous les objets
 local function ScopeCategory()
@@ -402,10 +403,12 @@ end
 
 -- Choix de l'effet : un bouton d'icône par effet, qui en porte le dessin (`icon`, dans
 -- Effects.lua) dans la couleur des objets que la page règle, et son nom dessous
-local function AddEffects(column)
-	local cell = column.width / PER_ROW
-	local lines = math.ceil(#ns.EFFECT_ORDER / PER_ROW)
-	local top, pitch = 24, SLOT + 18
+local function AddEffects(column, marker)
+	local order = marker and ns.MARKER_ORDER or ns.EFFECT_ORDER
+	local perRow = marker and 5 or PER_ROW
+	local cell = column.width / perRow
+	local lines = math.ceil(#order / perRow)
+	local top, pitch = 24, SLOT + (marker and 26 or 18)
 	local row = CreateFrame("Frame", nil, column.parent)
 	row:SetSize(column.width, top + lines * pitch - 4)
 	row:SetPoint("TOPLEFT", column.x, column.y)
@@ -413,23 +416,43 @@ local function AddEffects(column)
 	column.y = column.y - top - lines * pitch
 	local label = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 	label:SetPoint("TOPLEFT", 0, -2)
-	Caption(label, "EFFECT")
-	SetTooltip(row, "EFFECT")
-	local get, set = ScopedGetter("effect"), ScopedSetter("effect")
+	local title = marker and "MARKER_STYLE" or "EFFECT"
+	Caption(label, title)
+	SetTooltip(row, title)
+	local option = marker and "markerStyle" or "effect"
+	local get, set = ScopedGetter(option), ScopedSetter(option)
+	local tune
+	if not marker then
+		tune = CreateFrame("Button", nil, row, "UIPanelButtonTemplate")
+		tune:SetSize(170, 22)
+		tune:SetPoint("TOPRIGHT", 0, 3)
+		Caption(tune, "POND_OPTIONS")
+		SetTooltip(tune, "POND_OPTIONS")
+		tune:SetScript("OnClick", function()
+			PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
+			tuning = "pond"
+			ns.Refresh()
+		end)
+	end
 	local buttons, layers = {}, {}
-	for index, key in ipairs(ns.EFFECT_ORDER) do
+	for index, key in ipairs(order) do
 		local name = "EFFECT_" .. key:upper()
 		local button = Skin.IconButton(row, SLOT)
-		button:SetPoint("TOP", row, "TOPLEFT", ((index - 1) % PER_ROW + 0.5) * cell, -top - math.floor((index - 1) / PER_ROW) * pitch)
-		button.effect = key
+		button:SetPoint("TOP", row, "TOPLEFT", ((index - 1) % perRow + 0.5) * cell, -top - math.floor((index - 1) / perRow) * pitch)
+		if marker then button.markerStyle = key else button.effect = key end
 		local side = SLOT - 8 -- le dessin tient dans l'emplacement, à l'écart de son liseré
 		for depth, layer in ipairs(ns.EFFECTS[key].icon or {}) do
 			local texture = button:CreateTexture(nil, "ARTWORK", nil, depth)
 			if texture:SetTexture(MEDIA .. layer[1] .. ".tga") == false then texture:Hide() end
-			texture:SetBlendMode("ADD")
+			texture:SetBlendMode(layer[8] or "ADD")
 			texture:SetSize(layer[2] * side, layer[3] * side)
 			texture:SetPoint("CENTER", layer[4] * side, layer[5] * side)
-			layers[#layers + 1] = { texture = texture, alpha = layer[6], hot = layer[7] }
+			if type(layer[7]) == "string" then
+				local r, g, b = ns.HexColor(layer[7])
+				texture:SetVertexColor(r, g, b, layer[6])
+			else
+				layers[#layers + 1] = { texture = texture, alpha = layer[6], hot = layer[7] }
+			end
 		end
 		local title = button:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
 		title:SetPoint("TOP", button, "BOTTOM", 0, 0)
@@ -444,7 +467,9 @@ local function AddEffects(column)
 	refreshers[#refreshers + 1] = function()
 		local current = get()
 		for key, button in pairs(buttons) do button:SetChecked(key == current) end
+		if tune then tune:SetShown(ns.EFFECTS[current].tune == true) end
 		local r, g, b = LookColor()
+		if marker then r, g, b = ns.HexColor(ns.GetOption("markerColor", "bobber")) end
 		for _, layer in ipairs(layers) do
 			if layer.hot then
 				layer.texture:SetVertexColor(0.5 + 0.5 * r, 0.5 + 0.5 * g, 0.5 + 0.5 * b, layer.alpha)
@@ -462,6 +487,152 @@ local function AddDivider(column)
 	line:SetSize(column.width, 8)
 	line:SetPoint("TOPLEFT", column.x, column.y)
 	line:SetAlpha(0.7)
+	column.y = column.y - 8
+end
+
+-- Les pastilles gardent la catégorie qui était sélectionnée à l'ouverture du sélecteur.
+local function AddTint(row, species, field, name, x)
+	local key = species and ns.POND_KEYS[species][field] or "markerColor"
+	local swatch = CreateFrame("Button", nil, row)
+	swatch:SetSize(18, 18)
+	swatch:SetPoint("LEFT", x, species and -14 or 0)
+	local label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+	label:SetPoint("LEFT", swatch, "RIGHT", 6, 0)
+	Caption(label, name)
+	swatch:RegisterForClicks("AnyUp")
+	local border = swatch:CreateTexture(nil, "BACKGROUND")
+	border:SetAllPoints()
+	border:SetColorTexture(0.62, 0.56, 0.46, 1)
+	local groove = swatch:CreateTexture(nil, "BORDER")
+	groove:SetPoint("TOPLEFT", 1, -1)
+	groove:SetSize(16, 16)
+	groove:SetColorTexture(0, 0, 0, 1)
+	local fill = swatch:CreateTexture(nil, "ARTWORK")
+	fill:SetPoint("TOPLEFT", 2, -2)
+	fill:SetSize(14, 14)
+	swatch.fill = fill
+	swatch:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+	local function Shown()
+		if not species then return ns.HexColor(ns.GetOption(key, "bobber")) end
+		local robe, spots = ns.PondStyle(ScopeCategory(), species)
+		local hex = field == "robe" and robe or spots
+		return ns.HexColor(hex ~= "" and hex or ns.FISH[species][field])
+	end
+	local function Hex(r, g, b)
+		return ("%02x%02x%02x"):format(math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5))
+	end
+	swatch:SetScript("OnClick", function(_, mouseButton)
+		PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
+		local category = ScopeCategory()
+		if not species then category = "bobber" end
+		local function set(value) ns.SetOption(key, value, category) end
+		if mouseButton == "RightButton" then
+			set(species and "" or ns.DEFAULTS.markerColor)
+		elseif not (ColorPickerFrame and ColorPickerFrame.SetupColorPickerAndShow) then
+			ns.Print(L.MSG_NO_PICKER)
+		else
+			local before = ns.GetOption(key, category)
+			local saved = {}
+			if not category then
+				for _, id in ipairs(ns.CATEGORY_ORDER) do saved[id] = ns.GetOption(key, id) end
+			end
+			local r, g, b = Shown()
+			ColorPickerFrame:SetupColorPickerAndShow({
+				r = r, g = g, b = b, hasOpacity = false,
+				swatchFunc = function() set(Hex(ColorPickerFrame:GetColorRGB())) end,
+				cancelFunc = function()
+					set(before)
+					for id, value in pairs(saved) do
+						if value ~= before then ns.SetOption(key, value, id) end
+					end
+				end,
+			})
+		end
+	end)
+	swatch:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+		GameTooltip_SetTitle(GameTooltip, L[name])
+		GameTooltip_AddNormalLine(GameTooltip, L[name .. "_TIP"])
+		GameTooltip_AddInstructionLine(GameTooltip, L.TIP_COLOR_SET)
+		GameTooltip_AddInstructionLine(GameTooltip, species and L.TIP_COLOR_AUTO or L.TIP_COLOR_RESET)
+		GameTooltip:Show()
+	end)
+	swatch:SetScript("OnLeave", function() GameTooltip:Hide() end)
+	refreshers[#refreshers + 1] = function() fill:SetColorTexture(Shown()) end
+	return swatch
+end
+
+-- Les cinq espèces restent visibles pendant la composition. Les deux curseurs
+-- d'une ligne ont chacun leur valeur et leur infobulle, y compris à zéro.
+local function AddPopulation(column)
+	local parent, x = column.parent, column.x
+	local function Header(name, offset)
+		local label = parent:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+		label:SetPoint("TOPLEFT", x + offset, column.y)
+		Caption(label, name)
+	end
+	Header("POND_FISH", 0)
+	Header("POND_COUNT", 156)
+	Header("POND_SCALE", 284)
+	column.y = column.y - 20
+	AddDivider(column)
+
+	local function Control(row, key, amount)
+		local name = amount and "POND_COUNT" or "POND_SCALE"
+		local limits = ns.LIMITS[amount and "pondCount" or "pondScale"]
+		local slider = CreateFrame("Frame", nil, row, "MinimalSliderWithSteppersTemplate")
+		slider:SetSize(amount and 82 or 112, 20)
+		slider:SetPoint("LEFT", amount and 152 or 280, 15)
+		local value = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+		value:SetPoint("RIGHT", amount and -182 or 0, 15)
+		local function Read()
+			local n, scale = ns.PondEntry(ScopeCategory(), key)
+			return amount and n or scale
+		end
+		local function Show(number)
+			value:SetText(amount and tostring(number) or L.FORMAT_PERCENT:format(number))
+		end
+		slider:Init(Read(), limits[1], limits[2], limits[2] - limits[1])
+		slider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, number)
+			number = math.floor(number + 0.5)
+			Show(number)
+			if not refreshing and number ~= Read() then
+				ns.SetPondEntry(ScopeCategory(), key, amount and number or nil, not amount and number or nil)
+			end
+		end, row)
+		SetTooltip(slider.Slider, name)
+		SetTooltip(slider, name)
+		refreshers[#refreshers + 1] = function()
+			slider:SetValue(Read())
+			Show(Read())
+		end
+		return slider
+	end
+	local function Species(key)
+		local row = CreateFrame("Frame", nil, parent)
+		row:SetSize(column.width, 64)
+		row:SetPoint("TOPLEFT", x, column.y)
+		row:EnableMouse(true)
+		SetTooltip(row, "POND_FISH")
+		local label = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+		label:SetPoint("LEFT", 0, 15)
+		Caption(label, "FISH_" .. key:upper())
+		row.count, row.scale = Control(row, key, true), Control(row, key, false)
+		refreshers[#refreshers + 1] = function()
+			Dim(label, ns.PondEntry(ScopeCategory(), key) > 0, 1, 1, 1)
+		end
+		row.robe = AddTint(row, key, "robe", "POND_ROBE", 0)
+		row.spots = AddTint(row, key, "spots", "POND_SPOTS", 156)
+		row.leap = AddCheckbox({ parent = row, x = 284, y = -34 }, "POND_LEAP", function()
+			local _, _, enabled = ns.PondStyle(ScopeCategory(), key)
+			return enabled
+		end, function(enabled)
+			ns.SetOption(ns.POND_KEYS[key].leap, enabled and "on" or "off", ScopeCategory())
+		end)
+		column.y = column.y - 64
+		AddDivider(column)
+	end
+	for _, key in ipairs(ns.FISH_ORDER) do Species(key) end
 	column.y = column.y - 8
 end
 
@@ -957,12 +1128,16 @@ local function CreateMenu()
 	local frame = Skin.Window("LueurMenu", WIDTH, HEIGHT)
 	menu = frame
 	frame.title:SetText("Lueur")
-	frame:SetScript("OnDragStop", function(self)
+	-- La place de la fenêtre se note quand on la lâche, et encore quand elle se ferme (voir OnHide) : Drawcraft
+	-- 1.0.0 relève que OnDragStop ne lui est pas toujours parvenu en jeu, sur Forever
+	frame.KeepPlace = function(self)
 		self:StopMovingOrSizing()
 		local point, _, relativePoint, x, y = self:GetPoint(1)
+		if not (point and x and y) then return end
 		-- "+ 0" : pas de -0 dans les réglages sauvegardés, Lua 5.1 y relirait tous les zéros en -0
 		ns.db.menuPoint = { point, relativePoint, x + 0, y + 0 }
-	end)
+	end
+	frame:SetScript("OnDragStop", frame.KeepPlace)
 	local saved = ns.db.menuPoint
 	frame:ClearAllPoints()
 	if saved then
@@ -1057,6 +1232,67 @@ local function CreateMenu()
 	end
 	AddFont(column, "FONT", 200)
 	AddSound(column, "SOUND", 200)
+
+	-- Le volet des réglages propres à l'effet (l'Étang) : il prend la place du panneau de l'apparence, le temps
+	-- de les faire, l'aperçu restant à côté. Comme l'apparence, ils valent pour les objets que règle la page.
+	local pond = NewCard(page, VIEW + GAP, -STRIP - GAP, page:GetWidth() - VIEW - GAP, lower, "EFFECT_POND")
+	pond.tight = true
+	local back = AddButton(pond.parent, "BACK", function()
+		tuning = false
+		ns.Refresh()
+	end, 110)
+	back:SetPoint("TOPRIGHT", -PAD, -8)
+	pond.y = pond.y - 12
+	AddPopulation(pond)
+	AddOption(pond, "POND_TRANSPARENT", "pondTransparent", true)
+	-- La case de « Tous » et celle du flotteur règlent le même viseur.
+	local marker = AddCheckbox(pond, "POND_MARKER", function()
+		return ns.GetOption("pondMarker", "bobber")
+	end, function(enabled)
+		ns.SetOption("pondMarker", enabled, "bobber")
+	end)
+	local returnScope
+	local editMarker = AddButton(pond.parent, "MARKER_OPTIONS", function()
+		returnScope = effectScope
+		tuning = "marker"
+		Open("look", "bobber")
+	end, 176)
+	editMarker:SetPoint("TOPRIGHT", -PAD, pond.y + ROW - 3)
+
+	-- Un volet à part pour garder l'aperçu du flotteur à côté des quinze styles.
+	local settings = NewCard(page, VIEW + GAP, -STRIP - GAP, page:GetWidth() - VIEW - GAP, lower, "POND_MARKER")
+	local done = AddButton(settings.parent, "MARKER_BACK", function()
+		tuning = "pond"
+		Open("look", returnScope)
+	end, 120)
+	done:SetPoint("TOPRIGHT", -PAD, -8)
+	AddOption(settings, "MARKER_ENABLED", "pondMarker", true)
+	AddDivider(settings)
+	settings.y = settings.y - 6
+	AddEffects(settings, true)
+	AddDivider(settings)
+	settings.y = settings.y - 8
+	AddSlider(settings, "MARKER_SIZE", "markerSize", nil, true)
+	settings.y = settings.y - 8
+	AddSlider(settings, "MARKER_OFFSET", "markerOffset", nil, true)
+	settings.y = settings.y - 8
+	local tint = CreateFrame("Frame", nil, settings.parent)
+	tint:SetSize(settings.width, 28)
+	tint:SetPoint("TOPLEFT", settings.x, settings.y)
+	tint.swatch = AddTint(tint, nil, nil, "MARKER_COLOR", 0)
+	local reset = AddButton(tint, "MARKER_RESET", ns.ResetMarker, 196)
+	reset:SetPoint("RIGHT", 0, 0)
+	refreshers[#refreshers + 1] = function()
+		local category = ScopeCategory()
+		local available = (not category or category == "bobber") and ns.GetOption("effect", "bobber") == "pond"
+		marker:SetAvailable(available)
+		editMarker:SetEnabled(available)
+		if tuning == "marker" and category ~= "bobber" then tuning = "pond" end
+		if not ns.EFFECTS[ns.GetOption("effect", category)].tune then tuning = false end
+		column.parent:SetShown(not tuning)
+		pond.parent:SetShown(tuning == "pond")
+		settings.parent:SetShown(tuning == "marker")
+	end
 
 	-- Page des réglages : deux colonnes de panneaux, qui valent pour tous les objets. À gauche ce que
 	-- chacun règle : Lueur allumé ou non et sa touche, où le jeu cherche, quand la lumière se tait. À
@@ -1161,7 +1397,9 @@ local function CreateMenu()
 		PlaySound(SOUNDKIT.IG_MAINMENU_OPEN)
 		RefreshMenu()
 	end)
-	frame:SetScript("OnHide", function()
+	frame:SetScript("OnHide", function(self)
+		self:KeepPlace()
+		tuning = false
 		PlaySound(SOUNDKIT.IG_MAINMENU_CLOSE)
 		confirmLeft = nil
 		if ns.IsZoneShown() then ns.ShowZone(false) end

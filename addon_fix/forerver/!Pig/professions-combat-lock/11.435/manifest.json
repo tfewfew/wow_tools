@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "plugin": "!Pig",
+  "id": "professions-combat-lock",
+  "version": "11.435",
+  "patch": "fix.patch",
+  "patchSha256": "b0553e6fccbad176ad3ac66b47e4b9e806f787d38e51feab7bf9b9d91a6ec8e3",
+  "files": [
+    {
+      "path": "!Pig/FramePlus/BlizzardUIMove.lua",
+      "originalSha256": "063205cea18213c43a598557edd4867fad91864f1db9f2fd3f00081425a85a49",
+      "patchedSha256": "9132d1b4df1095203630c7b0ff0ba0645f777de4f42e34ac8bfefc3af4688442"
+    }
+  ]
+}
