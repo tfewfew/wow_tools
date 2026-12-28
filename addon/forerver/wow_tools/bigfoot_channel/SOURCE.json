@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.10（整合包）",
+  "version": "1.60.1.11（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "551a85d350a7d0fe8dda88fabc70ff52e8340c69",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.10",
-  "packageSHA256": "c98d8957e4224e356bdf2f16dd0583b56ede8e241baace2abedd4c02c2b0e655",
-  "packageMD5": "d7d8b9f10d54e2c3ce0d3ee1639839b2",
+  "upstreamCommit": "ae779e1c43de0ebfb539b29bf0a183baff1facb4",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.11",
+  "packageSHA256": "29705d1cff7ba2fe57a5aec16759f0b8f522db26de11d5ca36fdbc4915070d37",
+  "packageMD5": "98ee089e4825d54e57720f53e94c27ba",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -18,11 +18,11 @@
     },
     "core.lua": {
       "path": "Interface/AddOns/BigFootChat/core.lua",
-      "sha256": "14811df80af407ea68d89e4afdf2e769b5490c0634de87841c0200c30a1e99ec"
+      "sha256": "3f1c07af6cabe006bc7f0fb2515edda9710cf99bf65837e596e1b1851bdcc556"
     },
     "frame.xml": {
       "path": "Interface/AddOns/BigFootChat/frame.xml",
-      "sha256": "99227427298c318eba8f9b96ade71588975ea4998845aeb115afa32f74cc11bf"
+      "sha256": "d8cc4a758c05ff1aaf7348cdb7274a47252e61ac95916e1a4b22e544e34658a0"
     },
     "iconframe.lua": {
       "path": "Interface/AddOns/BigFootChat/iconframe.lua",
@@ -294,7 +294,9 @@
     },
     "Media/bigfoot.tga": {
       "path": "Interface/AddOns/BigFoot/Media/bigfoot.tga",
-      "sha256": "cecccb709f1f6798449afe6829221e992ba52d8e554592562321f359d448d126"
+      "sha256": "cecccb709f1f6798449afe6829221e992ba52d8e554592562321f359d448d126",
+      "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.10",
+      "packageSHA256": "c98d8957e4224e356bdf2f16dd0583b56ede8e241baace2abedd4c02c2b0e655"
     },
     "Media/mute.tga": {
       "path": "Interface/AddOns/BigFoot/Media/mute.tga",
@@ -302,7 +304,9 @@
     },
     "Media/normal-up.tga": {
       "path": "Interface/AddOns/BigFoot/Media/normal-up.tga",
-      "sha256": "0067b39ab74e78ec6820be61b2e7c5a73561327d4735359e99d767f9dea36b34"
+      "sha256": "0067b39ab74e78ec6820be61b2e7c5a73561327d4735359e99d767f9dea36b34",
+      "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.10",
+      "packageSHA256": "c98d8957e4224e356bdf2f16dd0583b56ede8e241baace2abedd4c02c2b0e655"
     },
     "Libs/LibStub/LibStub.lua": {
       "path": "Interface/AddOns/!!!Libs/LibStub/LibStub.lua",
@@ -464,11 +468,11 @@
     },
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/BigFootChat/ChannelFilter.lua",
-      "sha256": "c489919af9da83630c37a823c0a58a676d1b9d3c92e12b99d8eab894c2efaa36"
+      "sha256": "8e2ea67893d30e99db1089a5e17434f80090d2a5a58bfdb0b028dceb079eda1e"
     },
     "ChannelFilter.xml": {
       "path": "Interface/AddOns/BigFootChat/ChannelFilter.xml",
-      "sha256": "a6831058605d7e7b5acaeda7bfbb7ea8c900699ed13ea336c2f2936c120e6e80"
+      "sha256": "84bdb201a6258c15cb8fcf285614fda64faf6715dec28a11df0faf265a9c3c8a"
     }
   },
   "localOverlays": [
@@ -479,5 +483,5 @@
     "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading",
     "Keep opt-in join retries and profile settings. Filter readable World messages locally without changing native channel subscriptions. Use Forever trait groups and guarded Shift-click report insertion."
   ],
-  "checkedAt": "2026-12-23"
+  "checkedAt": "2026-12-28"
 }

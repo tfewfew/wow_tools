@@ -223,3 +223,12 @@ Eight inputs changed across 71091, 71139, 71427 and 71619. DungeonsForeverProf
 item and vendor pairs for 948 items, 1,422 now use the current professional
 database. All areas and pairs are unchanged. The 25 current observations
 from Efficient Games retain priority.
+
+2026-12-28, Forever references
+QuestieDB 1.1.18 Forever (b300c29c62c069a65cb48708e72c2c3d031d1991)
+supplies Metadata.lua, Relations.lua and Locations.lua under the existing license.
+Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/1b1f86ee0ea517ec9c8110b1dba2870ca3dc7a37/data/wowf
+Across 22 builds, eight inputs changed. Build 71619 adds four trainer
+pairs and confirms 14 existing vendor links. The 948 items, 1,875 vendor
+links and areas are unchanged. There are now 39 current observations.

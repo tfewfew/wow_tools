@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official classic_titan 3.80.2.283 with host integration.
+-- BigFootChat by Terry, rebased on official classic_titan 3.80.2.284 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end
@@ -47,10 +47,11 @@ function BFChatAddOn:IsReportRestricted()
     return inCombat or combatRestricted or InCombatLockdown() or isChatRestricted()
 end
 
-local syncingWorldChannels = false
+local syncingWorldChannels, restoreOnDisable = false, false
+local restrictionEvents = CreateFrame("Frame")
 local function refreshRestrictions(_, eventName, changedType, changedState)
     if eventName == "CHANNEL_UI_UPDATE" or eventName == "UPDATE_CHAT_WINDOWS" then
-        if db.mute and not syncingWorldChannels then
+        if not restoreOnDisable and db.mute and not syncingWorldChannels then
             BFChatAddOn:ApplyWorldChannelMute(true, announceChannelSync)
         end
         return
@@ -73,6 +74,14 @@ local function refreshRestrictions(_, eventName, changedType, changedState)
         chatRestricted = restricted(types.Encounter) or restricted(types.ChallengeMode) or restricted(types.PvPMatch) or restricted(types.Chat)
         combatRestricted = restricted(types.Combat)
     end
+    if restoreOnDisable then
+        if not BFChatAddOn:IsReportRestricted() then
+            restoreOnDisable = false
+            restrictionEvents:UnregisterAllEvents()
+            BFChatAddOn:ApplyWorldChannelMute(false)
+        end
+        return
+    end
     BFChatAddOn:RefreshRestrictedButtons()
     if not BFChatAddOn:IsReportRestricted() then
         if pendingChannelSync then
@@ -83,7 +92,6 @@ local function refreshRestrictions(_, eventName, changedType, changedState)
     end
 end
 
-local restrictionEvents = CreateFrame("Frame")
 restrictionEvents:SetScript("OnEvent", refreshRestrictions)
 
 function BFChatAddOn:CanPrefillChat(text)
@@ -430,6 +438,7 @@ local function rememberChannelSelection(checked, name)
 end
 
 function BFChatAddOn:OnEnable()
+    restoreOnDisable = false
     if ToggleChatChannel then self:SecureHook("ToggleChatChannel", rememberChannelSelection) end
     restrictionEvents:RegisterEvent("PLAYER_ENTERING_WORLD")
     restrictionEvents:RegisterEvent("ZONE_CHANGED_NEW_AREA")
@@ -453,9 +462,11 @@ function BFChatAddOn:OnEnable()
     if db.mute then self:ApplyWorldChannelMute(true) end
 end
 function BFChatAddOn:OnDisable()
-    restrictionEvents:UnregisterAllEvents()
-    if db.mute and not self:IsReportRestricted() then
-        self:ApplyWorldChannelMute(false)
+    -- Keep the restriction listener until the main window can be restored.
+    restoreOnDisable = db.mute and self:IsReportRestricted()
+    if not restoreOnDisable then
+        restrictionEvents:UnregisterAllEvents()
+        if db.mute then self:ApplyWorldChannelMute(false) end
     end
     pendingChannelSync, announceChannelSync = false, false
     wipe(replyChannels)

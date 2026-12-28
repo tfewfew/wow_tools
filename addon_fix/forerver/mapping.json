@@ -188,9 +188,9 @@
         "id": "combat-only-display",
         "description": "在布局设置添加角色独立的仅战斗显示勾选项，按进战、脱战和布局编辑状态切换监控显示。",
         "variants": [
-          "combat-only-display/1.0.30/manifest.json",
           "combat-only-display/1.1.0/manifest.json",
-          "combat-only-display/1.2.1/manifest.json"
+          "combat-only-display/1.2.1/manifest.json",
+          "combat-only-display/1.2.5/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -199,9 +199,9 @@
         "id": "restore-cooldown-viewer",
         "description": "首次使用默认关闭 JTCM，启用前保存暴雪冷却管理器开关，停用时恢复原先关闭的状态。",
         "variants": [
-          "restore-cooldown-viewer/1.0.30/manifest.json",
           "restore-cooldown-viewer/1.1.0/manifest.json",
-          "restore-cooldown-viewer/1.2.1/manifest.json"
+          "restore-cooldown-viewer/1.2.1/manifest.json",
+          "restore-cooldown-viewer/1.2.5/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -214,9 +214,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.82/manifest.json",
           "background-scans/2.2.83/manifest.json",
-          "background-scans/2.2.86/manifest.json"
+          "background-scans/2.2.86/manifest.json",
+          "background-scans/2.3.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -225,9 +225,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.79/manifest.json",
           "tooltip-score-lines/2.2.83/manifest.json",
-          "tooltip-score-lines/2.2.86/manifest.json"
+          "tooltip-score-lines/2.2.86/manifest.json",
+          "tooltip-score-lines/2.3.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -242,7 +242,8 @@
           "dungeon-loot-audit/2.2.76/manifest.json",
           "dungeon-loot-audit/2.2.78/manifest.json",
           "dungeon-loot-audit/2.2.79/manifest.json",
-          "dungeon-loot-audit/2.2.86/manifest.json"
+          "dungeon-loot-audit/2.2.86/manifest.json",
+          "dungeon-loot-audit/2.3.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -259,10 +260,10 @@
           }
         ],
         "variants": [
-          "background-scans/2.0.3-20261214/manifest.json",
           "background-scans/2.0.3-20261219/manifest.json",
           "background-scans/2.0.3-20261219/manifest-cn.json",
-          "background-scans/2.0.3-20261227/manifest.json"
+          "background-scans/2.0.3-20261227/manifest.json",
+          "background-scans/2.0.3-20261228/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -279,9 +280,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261224/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261225/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261227/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261227/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261228/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -294,9 +295,9 @@
         "variants": [
           "background-scans/2.0.4-20261219-a/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest-cn.json",
-          "background-scans/2.0.4-20261220/manifest.json",
           "background-scans/2.0.4-20261222/manifest.json",
-          "background-scans/2.0.4-20261227/manifest.json"
+          "background-scans/2.0.4-20261227/manifest.json",
+          "background-scans/2.0.4-20261228/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -307,9 +308,9 @@
         "id": "background-scans",
         "description": "法术书状态检查1秒，技能等级入口战斗0.5秒、脱战2秒，进入战斗事件即时更新安全显示。",
         "variants": [
-          "background-scans/2.3.12-20261119/manifest.json",
           "background-scans/2.3.12-20261122/manifest.json",
-          "background-scans/2.3.12-20261227/manifest.json"
+          "background-scans/2.3.12-20261227/manifest.json",
+          "background-scans/2.3.12-20261228/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -459,14 +460,15 @@
     "Plater": [
       {
         "id": "initial-nameplate-refresh",
-        "description": "普通姓名板通过 Plater 现有逐帧处理器分摊绑定，每帧最多尝试 8 个，分配帧时长的 18% 并以 Plater 的采样帧时长抑制偶发长帧。未就绪的框体留待后续帧，首次完整刷新沿用现有预算。",
+        "description": "普通姓名板通过 Plater 现有逐帧处理器分摊绑定，每帧最多尝试 8 个，分配帧时长的 18% 并以 Plater 的采样帧时长抑制偶发长帧。未就绪的框体留待后续帧，首次完整刷新沿用现有预算。跳过未绑定单位或受限的刷新请求。",
         "variants": [
           "initial-nameplate-refresh/Plater-v664-Forever-bind-frame-budget-upgrade/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-upgrade/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-bind-retry-from-trial/manifest.json",
           "initial-nameplate-refresh/Plater-v664-Forever-restore-binding/manifest.json",
-          "initial-nameplate-refresh/Plater-v664-Forever/manifest.json"
+          "initial-nameplate-refresh/Plater-v664-Forever/manifest.json",
+          "initial-nameplate-refresh/Plater-v664-Forever-unit-upgrade/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -529,9 +531,9 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.20.0/manifest.json",
           "minimap-quest-icons-only/12.21.0/manifest.json",
-          "minimap-quest-icons-only/12.22.0/manifest.json"
+          "minimap-quest-icons-only/12.22.0/manifest.json",
+          "minimap-quest-icons-only/12.23.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -540,7 +542,8 @@
         "id": "mount-up-icon",
         "description": "让任务图标及姓名板使用安装包内的 Icons/mount_up.tga，修正指向缺失的 .blp 文件的路径。",
         "variants": [
-          "mount-up-icon/12.21.0/manifest.json"
+          "mount-up-icon/12.21.0/manifest.json",
+          "mount-up-icon/12.23.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -643,18 +646,29 @@
           }
         ]
       }
+    ],
+    "TinyTooltip": [
+      {
+        "id": "inspect-ready-unit",
+        "description": "收到检查结果后按当前单位与 GUID 核对装备评分，避免调用战斗中受限的距离接口。",
+        "variants": [
+          "inspect-ready-unit/1.1.5/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
     ]
   },
   "verifiedPackages": {
     "JTCM": {
-      "fileId": 10520060,
-      "filename": "JTCM_A261222v3.zip",
-      "version": "1.2.1",
-      "packageSha256": "8e117fdfe899aa0747fe1c0127cb786352a54525a7c7a6e1fb9a6b369a074f7f",
-      "filesSha256": "fbf17aaecdda079b87db8247374870c88e89964e12ab6279ecd4abd3dfb02662",
+      "fileId": 10669837,
+      "filename": "JTCM_A261228.zip",
+      "version": "1.2.5",
+      "packageSha256": "78a7c600efd72e343ae26e822980f43bcac792fb9da583846ba60212b5a8e4c7",
+      "filesSha256": "fa97c8246ec85ae025e05b7d6f094a7f02e77f3c7278ca67844555316b98fa2e",
       "manifests": [
-        "combat-only-display/1.2.1/manifest.json",
-        "restore-cooldown-viewer/1.2.1/manifest.json"
+        "combat-only-display/1.2.5/manifest.json",
+        "restore-cooldown-viewer/1.2.5/manifest.json"
       ]
     },
     "DialogueUI": {
@@ -687,18 +701,18 @@
       ]
     },
     "Questie": {
-      "fileId": 10610807,
-      "filename": "Questie-v12.22.1.zip",
-      "version": "12.22.1",
-      "packageSha256": "39cc27a25234050e6cf196ab305e78b7b79e7b2940e740aeee55ec74d032d970",
-      "filesSha256": "6d41c60c5e28281901e19d960ab7fad6ad2529d5067a454e81f41a594aaf889c",
+      "fileId": 10672398,
+      "filename": "Questie-v12.23.0.zip",
+      "version": "12.23.0",
+      "packageSha256": "6095b8230f8dc57ec837dfb32f3dd366a8962d48fda7897822e0b386f953c95e",
+      "filesSha256": "7fdb00b9f1ef53eba18aef4c015e09cdcc163d595484531983c7be432ff86f72",
       "manifests": [
         "profession-panel-close/12.22.0/manifest.json",
         "quest-log-coalesce/12.21.0/manifest.json",
         "tracker-details-on-open-map/12.22.0/manifest.json",
         "tracker-details-without-native-button/12.21.0/manifest.json",
-        "minimap-quest-icons-only/12.22.0/manifest.json",
-        "mount-up-icon/12.21.0/manifest.json",
+        "minimap-quest-icons-only/12.23.0/manifest.json",
+        "mount-up-icon/12.23.0/manifest.json",
         "combat-map-layer/12.22.0/manifest.json"
       ]
     }

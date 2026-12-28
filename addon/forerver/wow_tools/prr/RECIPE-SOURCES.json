@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "prrUpstreamMerge": {
     "auditBaselineCommit": "b2cc8f214ddd55f9e7b7c3071aa4f03136f6c4f9",
     "adoptedVersion": "1.10.1",
@@ -246,7 +246,7 @@
   },
   "efficientGames": {
     "repository": "https://github.com/JIVESCORP/eg-link-output-wowf",
-    "commit": "7ae4f66e7c4d73f371a40a4108e64f7e21739cb1",
+    "commit": "1b1f86ee0ea517ec9c8110b1dba2870ca3dc7a37",
     "license": "CC BY 4.0",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0.",
     "inputs": {
@@ -265,13 +265,13 @@
       "data/wowf/1.60.1.70938/trainers.json": "4d94357ea0fde25af338781e72c372489a6a0c5cf7a3c316b344953ced6420ad",
       "data/wowf/1.60.1.70959/trainers.json": "8bf2c52bc0e3dbeeedd562b0b8db9bf52df47f42fd8c7578032cb8d3220454f8",
       "data/wowf/1.60.1.71037/trainers.json": "71fd4341a65d9b5a645c4527578c765f0605a72e104cc05ec928a7744e00cfc4",
-      "data/wowf/1.60.1.71091/trainers.json": "1a3b3b6e4ae856d93b8330032c0f957c6f2b9427bcce295e63f6dbed7fbaafe2",
-      "data/wowf/1.60.1.71139/trainers.json": "acafc46c23f18ec95b823c399b282bce48e6f0ace459c5fc4913b1d91457940d",
+      "data/wowf/1.60.1.71091/trainers.json": "5d73a2caa8183fe67be1610eb875182a0550238046b399073086f2dc6ae4fc63",
+      "data/wowf/1.60.1.71139/trainers.json": "b71c7990165cbf0fc9fa6cbc11ae6ebad3839e6b94ce27c1b622a4be30ea9988",
       "data/wowf/1.60.1.71309/trainers.json": "d9d3bd50a60438d1c197fe7b6131c550b8abac51b25929df63f22be64191b394",
       "data/wowf/1.60.1.71346/trainers.json": "e20ec8b0b8670df77ec5f5034ad4c6c10335ae75a31987e0824c1385a22f105a",
-      "data/wowf/1.60.1.71427/trainers.json": "6de307b12471baf1015c2046e7e008c71911df87fa215757bdf90c20fab79477",
+      "data/wowf/1.60.1.71427/trainers.json": "cbe933344a4d4d088ce05f7756aa32ff0bbaba096cd7fa2c1785286c7afe8dcb",
       "data/wowf/1.60.1.71542/trainers.json": "221bedfd391dafacd866e532ba877dffdbd05b70ec632f33c0f7444aa8e978cb",
-      "data/wowf/1.60.1.71619/trainers.json": "6cdd22a60efd0d356787a682dec8f6545424e5893f9a580eb07ee6c09c26d5d1"
+      "data/wowf/1.60.1.71619/trainers.json": "8cf83d5df05c8a9fc466e542ff364fd54e6fab56c29af002bfb8dc961b0fec07"
     }
   },
   "skillAuditBaseline": {
@@ -28726,7 +28726,7 @@
     "baseline": "c998262c27b8d4c67f47d38b125a9db17723fb12",
     "client": "1.60.1.71619",
     "inputs": "skills/wow-tools/data/forever-databases.json",
-    "efficientGamesCommit": "7ae4f66e7c4d73f371a40a4108e64f7e21739cb1",
+    "efficientGamesCommit": "1b1f86ee0ea517ec9c8110b1dba2870ca3dc7a37",
     "addedTrainers": {
       "8483": [
         1346,
@@ -29326,6 +29326,7 @@
       ],
       "1249633": [
         1386,
+        1470,
         2132,
         2391,
         3184,
@@ -29362,6 +29363,7 @@
       ],
       "1249630": [
         1386,
+        1470,
         2132,
         2391,
         3184,
@@ -29468,6 +29470,7 @@
       ],
       "1230564": [
         1386,
+        1470,
         2132,
         2391,
         3184,
@@ -29925,6 +29928,7 @@
       ],
       "2329": [
         1386,
+        1470,
         2132,
         2391,
         3184,
@@ -30885,7 +30889,7 @@
       1277784,
       1294289
     ],
-    "questieVersion": "1.1.17",
+    "questieVersion": "1.1.18",
     "factionSource": "Npc fields 1 and 13, with PRR ProfessionTrainers neutral fallback for 256658"
   }
 }

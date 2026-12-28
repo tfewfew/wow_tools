@@ -29,9 +29,9 @@
         "id": "minimap-quest-icons-only",
         "description": "小地图设置新增「只显示任务标记」，勾选后隐藏 Questie 的城镇功能标记和手动标记。",
         "variants": [
-          "minimap-quest-icons-only/12.20.0/manifest.json",
           "minimap-quest-icons-only/12.21.0/manifest.json",
-          "minimap-quest-icons-only/12.22.0/manifest.json"
+          "minimap-quest-icons-only/12.22.0/manifest.json",
+          "minimap-quest-icons-only/12.23.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -40,7 +40,8 @@
         "id": "mount-up-icon",
         "description": "让任务图标及姓名板使用安装包内的 Icons/mount_up.tga，修正指向缺失的 .blp 文件的路径。",
         "variants": [
-          "mount-up-icon/12.21.0/manifest.json"
+          "mount-up-icon/12.21.0/manifest.json",
+          "mount-up-icon/12.23.0/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -205,6 +206,17 @@
           }
         ]
       }
+    ],
+    "Plater": [
+      {
+        "id": "scheduled-unit-check",
+        "description": "全量或延迟刷新前核对姓名板是否已绑定单位，跳过空令牌。",
+        "variants": [
+          "scheduled-unit-check/Plater-v648j-Titan/manifest.json"
+        ],
+        "skipFromVersion": null,
+        "fixedEvidence": []
+      }
     ]
   },
   "verifiedPackages": {
@@ -219,15 +231,15 @@
       ]
     },
     "Questie": {
-      "fileId": 10610807,
-      "filename": "Questie-v12.22.1.zip",
-      "version": "12.22.1",
-      "packageSha256": "39cc27a25234050e6cf196ab305e78b7b79e7b2940e740aeee55ec74d032d970",
-      "filesSha256": "6d41c60c5e28281901e19d960ab7fad6ad2529d5067a454e81f41a594aaf889c",
+      "fileId": 10672398,
+      "filename": "Questie-v12.23.0.zip",
+      "version": "12.23.0",
+      "packageSha256": "6095b8230f8dc57ec837dfb32f3dd366a8962d48fda7897822e0b386f953c95e",
+      "filesSha256": "7fdb00b9f1ef53eba18aef4c015e09cdcc163d595484531983c7be432ff86f72",
       "manifests": [
         "profession-panel-close/12.22.0/manifest.json",
-        "minimap-quest-icons-only/12.22.0/manifest.json",
-        "mount-up-icon/12.21.0/manifest.json"
+        "minimap-quest-icons-only/12.23.0/manifest.json",
+        "mount-up-icon/12.23.0/manifest.json"
       ]
     }
   }

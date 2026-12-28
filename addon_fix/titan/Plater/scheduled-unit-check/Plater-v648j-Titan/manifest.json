@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "plugin": "Plater",
+  "id": "scheduled-unit-check",
+  "version": "Plater-v648j-Titan",
+  "patch": "fix.patch",
+  "patchSha256": "2b4bc41659728fa0f5ff376daf52715caade12fc638340c2a452d7fa6ad38461",
+  "files": [
+    {
+      "path": "Plater/Plater.lua",
+      "originalSha256": "a6cb0ac80da213e7da86958d3444726580e4a16855a4a7a6acc41310d99eaa8d",
+      "patchedSha256": "e8149d0e18bf43431348dd83618013076526622ce773c721e9ba446295efaa04"
+    }
+  ]
+}

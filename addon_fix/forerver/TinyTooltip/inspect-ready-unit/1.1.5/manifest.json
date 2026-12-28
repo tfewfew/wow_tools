@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "plugin": "TinyTooltip",
+  "id": "inspect-ready-unit",
+  "version": "1.1.5",
+  "patch": "fix.patch",
+  "patchSha256": "340c849ececea46c4bed9dbaccd02495ece3e5f2792291afc240be7c98e6c0c6",
+  "files": [
+    {
+      "path": "TinyTooltip/libs/LibGearScore.lua",
+      "originalSha256": "4309a15c025847aefebf4d1048213968b6fd9d4ba0b46a803e77b77bd07cd1ba",
+      "patchedSha256": "cdd931126e243efbadbebe15449026d9c0573f7fcb3451fd794c42c8e65d8f48"
+    }
+  ]
+}

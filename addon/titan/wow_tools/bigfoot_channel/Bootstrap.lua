@@ -1,7 +1,7 @@
--- Extracted from the Forever chat-only BigFoot installation, including embedded Ace3.
+-- BigFootChat host integration for Classic Titan.
 local channel = {
-    sourceVersion = "3.80.2.283（整合包）",
-    sourceCommit = "3d7dc29b685597ef86a21713dd12a872f8048ca7",
+    sourceVersion = "3.80.2.284（整合包）",
+    sourceCommit = "1ec6d852052bb6f3364abd93b6e7c71d23de74b8",
 }
 WoWTools.bigfootChannel = channel
 

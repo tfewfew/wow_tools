@@ -1,7 +1,24 @@
 diff --git a/Plater/Plater.lua b/Plater/Plater.lua
 --- a/Plater/Plater.lua
 +++ b/Plater/Plater.lua
-@@ -4615,10 +4615,12 @@
+@@ -1409,13 +1409,14 @@
+ 	
+ 	--> run a scheduled update for a nameplate, functions can create schedules when some events are triggered when the client doesn't have the data yet
+ 	function Plater.RunScheduledUpdate (timerObject) --private
++		local unitId = timerObject.unitId
++		if (issecretvalue and issecretvalue(unitId)) or type(unitId) ~= "string" or unitId == "" then return end
+ 		Plater.StartLogPerformanceCore("Plater-Core", "Update", "RunScheduledUpdate")
+ 
+-		local unitId = timerObject.unitId
+ 		---@type plateframe
+ 		local plateFrame = C_NamePlate.GetNamePlateForUnit (unitId)
+ 		
+-		if (plateFrame) then
++		if (plateFrame and plateFrame.unitFrame) then
+ 			--save user input data (usualy set from scripts) before call the unit added event
+ 				local unitFrame = plateFrame.unitFrame
+ 				local customHealthBarWidth = unitFrame.customHealthBarWidth
+@@ -4615,10 +4616,12 @@
  			return true
  		end
  
@@ -15,7 +32,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  			local started = debugprofilestop()
  			for _ = 1, attempts do
  				if not nameplateBindQueue[1] then break end
-@@ -4627,7 +4629,7 @@
+@@ -4627,7 +4630,7 @@
  					local unit = table.remove (nameplateBindQueue, 1)
  					nameplateBindQueue[#nameplateBindQueue + 1] = unit
  				end
@@ -24,7 +41,16 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  			end
  		end
  
-@@ -7394,7 +7396,7 @@
+@@ -6989,7 +6992,7 @@
+ 		for _, plateFrame in ipairs (Plater.GetAllShownPlates()) do
+ 			---@cast plateFrame plateframe
+ 			--hack to call the update without overriding user settings from scripts
+-			Plater.RunScheduledUpdate ({unitId = plateFrame [MEMBER_UNITID] or plateFrame.unitFrame [MEMBER_UNITID], GUID = plateFrame [MEMBER_GUID]})
++			Plater.RunScheduledUpdate ({unitId = plateFrame [MEMBER_UNITID] or (plateFrame.unitFrame and plateFrame.unitFrame [MEMBER_UNITID]), GUID = plateFrame [MEMBER_GUID]})
+ 		end
+ 	end
+ 
+@@ -7394,7 +7397,7 @@
  	}
  	
  	platerInternal.EveryFrameFPSCheck = CreateFrame("Frame")
@@ -33,7 +59,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  		local curTime = GetTime()
  		local curFPSData = Plater.FPSData
  		if (curFPSData.startTime + 0.25) < curTime then
-@@ -7412,7 +7414,7 @@
+@@ -7412,7 +7415,7 @@
  		--ViragDevTool_AddData(curFPSData.platesUpdatedThisFrame, "platesUpdatedThisFrame")
  		curFPSData.platesUpdatedThisFrame = 0
  		if IS_WOW_PROJECT_FOREVER then

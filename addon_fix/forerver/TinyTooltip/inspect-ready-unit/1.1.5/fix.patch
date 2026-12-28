@@ -1,0 +1,33 @@
+diff --git a/TinyTooltip/libs/LibGearScore.lua b/TinyTooltip/libs/LibGearScore.lua
+--- a/TinyTooltip/libs/LibGearScore.lua
++++ b/TinyTooltip/libs/LibGearScore.lua
+@@ -90,7 +90,6 @@
+   return CreateColor(r or 1, g or 1, b or 1)
+ end
+ local CanInspect = _G.CanInspect
+-local CheckInteractDistance = _G.CheckInteractDistance
+ local UnitIsVisible = _G.UnitIsVisible
+ local GetServerTime = _G.GetServerTime
+ local UnitGUID = _G.UnitGUID
+@@ -700,13 +699,14 @@
+ function lib:INSPECT_READY(event,...)
+   local guid = ...
+   if issecretvalue(guid) then return end
+-  if self.inspecting and self.inspecting.guid == guid then
+-    if self.inspecting.unit and UnitIsVisible(self.inspecting.unit) then
+-      if CanInspect(self.inspecting.unit,false) and CheckInteractDistance(self.inspecting.unit,1) then
+-        CacheScore(self.inspecting.guid, self.inspecting.unit, self.inspecting.level)
+-      end
+-    end
+-  end
++  local pending = self.inspecting
++  if not guid or not pending or pending.guid ~= guid then return end
++  local unit = pending.unit
++  if not unit or not UnitIsVisible(unit) or not CanInspect(unit, false) then return end
++  -- INSPECT_READY already delivered the data. A mouseover token can be reused.
++  local current = UnitGUID(unit)
++  if issecretvalue(current) or current ~= guid then return end
++  CacheScore(guid, unit, pending.level)
+ end
+ function lib:PLAYER_ENTERING_WORLD(event,...)
+   local guid, level = UnitGUID("player"), UnitLevel("player")

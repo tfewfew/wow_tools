@@ -1,0 +1,12 @@
+diff --git a/Questie/Questie.lua b/Questie/Questie.lua
+--- a/Questie/Questie.lua
++++ b/Questie/Questie.lua
+@@ -245,7 +245,7 @@
+     ["complete"] = "Interface\\Addons\\Questie\\Icons\\complete.blp",
+     ["incomplete"] = "Interface\\Addons\\Questie\\Icons\\incomplete.blp",
+     ["interact"] = "Interface\\Addons\\Questie\\Icons\\interact.blp",
+-    ["mount_up"] = "Interface\\Addons\\Questie\\Icons\\mount_up.blp",
++    ["mount_up"] = "Interface\\Addons\\Questie\\Icons\\mount_up.tga",
+     ["glow"] = "Interface\\Addons\\Questie\\Icons\\glow.blp",
+     ["repeatable"] = "Interface\\Addons\\Questie\\Icons\\repeatable.blp",
+     ["repeatable_complete"] = "Interface\\Addons\\Questie\\Icons\\repeatable_complete.blp",

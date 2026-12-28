@@ -1,7 +1,24 @@
 diff --git a/Plater/Plater.lua b/Plater/Plater.lua
 --- a/Plater/Plater.lua
 +++ b/Plater/Plater.lua
-@@ -4366,8 +4366,14 @@
+@@ -1409,13 +1409,14 @@
+ 	
+ 	--> run a scheduled update for a nameplate, functions can create schedules when some events are triggered when the client doesn't have the data yet
+ 	function Plater.RunScheduledUpdate (timerObject) --private
++		local unitId = timerObject.unitId
++		if (issecretvalue and issecretvalue(unitId)) or type(unitId) ~= "string" or unitId == "" then return end
+ 		Plater.StartLogPerformanceCore("Plater-Core", "Update", "RunScheduledUpdate")
+ 
+-		local unitId = timerObject.unitId
+ 		---@type plateframe
+ 		local plateFrame = C_NamePlate.GetNamePlateForUnit (unitId)
+ 		
+-		if (plateFrame) then
++		if (plateFrame and plateFrame.unitFrame) then
+ 			--save user input data (usualy set from scripts) before call the unit added event
+ 				local unitFrame = plateFrame.unitFrame
+ 				local customHealthBarWidth = unitFrame.customHealthBarWidth
+@@ -4366,8 +4367,14 @@
  				end
  			end
  			
@@ -18,7 +35,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  			
  			unitFrame.PlaterOnScreen = true
  			
-@@ -4444,6 +4450,7 @@
+@@ -4444,6 +4451,7 @@
  					end
  				end
  				
@@ -26,7 +43,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  				plateFrame.OnTickFrame:SetScript ("OnUpdate", nil)
  				plateFrame.unitFrame.HighlightFrame:SetScript ("OnUpdate", nil)
  				
-@@ -4572,20 +4579,105 @@
+@@ -4572,20 +4580,105 @@
  		return eventFunctions[event]
  	end
  
@@ -140,7 +157,16 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  	Plater.EventHandlerFrame:RegisterEvent ("NAME_PLATE_CREATED")
  	Plater.EventHandlerFrame:RegisterEvent ("NAME_PLATE_UNIT_ADDED")
  	Plater.EventHandlerFrame:RegisterEvent ("FORBIDDEN_NAME_PLATE_UNIT_ADDED")
-@@ -7304,7 +7396,7 @@
+@@ -6899,7 +6992,7 @@
+ 		for _, plateFrame in ipairs (Plater.GetAllShownPlates()) do
+ 			---@cast plateFrame plateframe
+ 			--hack to call the update without overriding user settings from scripts
+-			Plater.RunScheduledUpdate ({unitId = plateFrame [MEMBER_UNITID] or plateFrame.unitFrame [MEMBER_UNITID], GUID = plateFrame [MEMBER_GUID]})
++			Plater.RunScheduledUpdate ({unitId = plateFrame [MEMBER_UNITID] or (plateFrame.unitFrame and plateFrame.unitFrame [MEMBER_UNITID]), GUID = plateFrame [MEMBER_GUID]})
+ 		end
+ 	end
+ 
+@@ -7304,7 +7397,7 @@
  	}
  	
  	platerInternal.EveryFrameFPSCheck = CreateFrame("Frame")
@@ -149,7 +175,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  		local curTime = GetTime()
  		local curFPSData = Plater.FPSData
  		if (curFPSData.startTime + 0.25) < curTime then
-@@ -7321,6 +7413,9 @@
+@@ -7321,6 +7414,9 @@
  		
  		--ViragDevTool_AddData(curFPSData.platesUpdatedThisFrame, "platesUpdatedThisFrame")
  		curFPSData.platesUpdatedThisFrame = 0
@@ -159,7 +185,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  	end)
  	
  	-- ~ontick ~onupdate ~tick
-@@ -7335,13 +7430,25 @@
+@@ -7335,13 +7431,25 @@
  		--throttle updates, things on this block update with the interval set in the advanced tab
  		local shouldUpdate = tickFrame.ThrottleUpdate < 0
  		local curFPSData = Plater.FPSData
@@ -186,7 +212,7 @@ diff --git a/Plater/Plater.lua b/Plater/Plater.lua
  			Plater.StartLogPerformanceCore("Plater-Core", "Update", "NameplateTick-Full")
  		
  			curFPSData.platesUpdatedThisFrame = curFPSData.platesUpdatedThisFrame + 1
-@@ -7538,7 +7645,7 @@
+@@ -7538,7 +7646,7 @@
  			end
  			
  			--perform a range check

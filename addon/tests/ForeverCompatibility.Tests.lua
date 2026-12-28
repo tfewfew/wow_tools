@@ -984,7 +984,7 @@ if flavor == "forerver" then
             "Bestiary current Forever vendor source binding failed")
         assert(hammer.recipeItem and observedVendor.kind == "Vendor" and observedVendor.npcID == 4553
             and observedVendor.details == "Area 1497"
-            and observedVendor.source == "Efficient Games earlier Forever vendor observations"
+            and observedVendor.source == "Efficient Games Forever vendor observations"
             and referenceVendor.details == "Area 17"
             and referenceVendor.source == "DungeonsForeverProf Forever vendor reference"
             and hammer.drops["vendor:256730"].details == "Area 44"
@@ -992,7 +992,7 @@ if flavor == "forerver" then
             and bestiary.ReferenceItem(21099).drops["vendor:5160"].source
                 == "DungeonsForeverProf earlier Forever vendor reference",
             "Bestiary recipe vendor identity, area or provenance binding failed")
-        assert(bestiary.BundledMetadata.sourceVersion == "1.1.17"
+        assert(bestiary.BundledMetadata.sourceVersion == "1.1.18"
             and bestiary.ReferenceItem(16302).drops["vendor:12776"].source
                 == "Efficient Games earlier Forever vendor observations"
             and bestiary.ReferenceItem(21099).drops["vendor:4223"].source
@@ -3190,7 +3190,7 @@ do
     assert(fields[2]:GetText() == "—", "A player without mana must retain the unavailable marker")
 end
 do
-    -- Vanilla-style browse frame in Titan 71312 and Forever 71542. The native
+    -- Vanilla-style browse frame in Titan 71312 and Forever 71619. The native
     -- list owns row construction, using a linear provider or tree respectively.
     local updateHook, timer, rendered, sorted
     local browse = widget()
@@ -3233,6 +3233,11 @@ do
             return {categoryID = id == 9 and 2 or 3}
         end,
     }
+    local originalResults, accessedTree = browse.results, false
+    if flavor == "forerver" then
+        C_LFGList.GetFilteredSearchResults = function() accessedTree = true error("Native tree data is restricted") end
+        browse.ScrollBox.GetDataProvider = function() accessedTree = true error("Native tree provider is private") end
+    end
     assert(groupFinderLoader, "Missing group finder TOC entry or load callback")()
     assert(updateHook and timer, "Missing browse update or timer binding")
     local listener
@@ -3243,7 +3248,12 @@ do
     end
     assert(type(listener) == "function", "Missing native search event bindings")
     timer()
-    assert(sorted and rendered, "Native sorting and display require valid, matching result IDs")
+    if flavor == "forerver" then
+        assert(not accessedTree and not sorted and not rendered and browse.results == originalResults and browse.totalResults == nil,
+            "Forever timeout recovery must preserve the native tree and its search results")
+    else
+        assert(sorted and rendered, "Native sorting and display require valid, matching result IDs")
+    end
 end
 print("PASS: " .. flavor .. " TOC initialization, third-party " .. (TEST_THIRD_PARTY_DISABLED and "disabled" or "enabled")
     .. " module exports, native templates and typed UI/API compatibility.")
