@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForever",
+  "id": "dungeon-loot-audit",
+  "version": "2.3.9",
+  "patch": "fix.patch",
+  "patchSha256": "fd5706d8c56c97fea536f4fa31bf962dfa724df3d213624bbd40f46275123ec7",
+  "files": [
+    {
+      "path": "DungeonsForever/Core/Data/Data_DungeonLoot.lua",
+      "originalSha256": "5eeda49588a006fa4b05b9ae16751523999db36d2b84dd57083e125848bb335b",
+      "patchedSha256": "b6257f762025050abc54645395f39b025ff61d498384bf7ea92aa3ad47e78017"
+    },
+    {
+      "path": "DungeonsForever/Core/DungeonUI.lua",
+      "originalSha256": "9ef34eee5dfb832e6d3570265b65187ffff345e9dae8ab58a274d22429c97301",
+      "patchedSha256": "6d021ab16167f99e9589f6c111bac4157dfa687f6a2672fdabe1eddc3bda0eb4"
+    }
+  ],
+  "loadOrder": [
+    "Core/Data/Data_DungeonLoot.lua",
+    "Core/Data/zhTW/Data_DungeonLoot.lua",
+    "Core/Data/enUS/Data_DungeonLoot.lua",
+    "Core/DungeonUI.lua"
+  ],
+  "lootGroupsSha256": "bb105601a84163a78b9a9dee3ac61e9fbe84382d5063257128320955886cac90"
+}

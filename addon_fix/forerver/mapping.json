@@ -214,9 +214,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.83/manifest.json",
           "background-scans/2.2.86/manifest.json",
-          "background-scans/2.3.0/manifest.json"
+          "background-scans/2.3.0/manifest.json",
+          "background-scans/2.3.9/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -225,9 +225,9 @@
         "id": "tooltip-score-lines",
         "description": "专精评分就绪后按原生顺序重建提示框，切换物品时丢弃旧回调，保留上游换装刷新。",
         "variants": [
-          "tooltip-score-lines/2.2.83/manifest.json",
           "tooltip-score-lines/2.2.86/manifest.json",
-          "tooltip-score-lines/2.3.0/manifest.json"
+          "tooltip-score-lines/2.3.0/manifest.json",
+          "tooltip-score-lines/2.3.9/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -243,7 +243,8 @@
           "dungeon-loot-audit/2.2.78/manifest.json",
           "dungeon-loot-audit/2.2.79/manifest.json",
           "dungeon-loot-audit/2.2.86/manifest.json",
-          "dungeon-loot-audit/2.3.0/manifest.json"
+          "dungeon-loot-audit/2.3.0/manifest.json",
+          "dungeon-loot-audit/2.3.9/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -263,7 +264,8 @@
           "background-scans/2.0.3-20261219/manifest.json",
           "background-scans/2.0.3-20261219/manifest-cn.json",
           "background-scans/2.0.3-20261227/manifest.json",
-          "background-scans/2.0.3-20261228/manifest.json"
+          "background-scans/2.0.3-20261228/manifest.json",
+          "background-scans/2.0.3-20261230/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -280,9 +282,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261225/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261227/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261228/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261228/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261230/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -295,9 +297,9 @@
         "variants": [
           "background-scans/2.0.4-20261219-a/manifest.json",
           "background-scans/2.0.4-20261219-a/manifest-cn.json",
-          "background-scans/2.0.4-20261222/manifest.json",
           "background-scans/2.0.4-20261227/manifest.json",
-          "background-scans/2.0.4-20261228/manifest.json"
+          "background-scans/2.0.4-20261228/manifest.json",
+          "background-scans/2.0.4-20261230/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -308,9 +310,9 @@
         "id": "background-scans",
         "description": "法术书状态检查1秒，技能等级入口战斗0.5秒、脱战2秒，进入战斗事件即时更新安全显示。",
         "variants": [
-          "background-scans/2.3.12-20261122/manifest.json",
           "background-scans/2.3.12-20261227/manifest.json",
-          "background-scans/2.3.12-20261228/manifest.json"
+          "background-scans/2.3.12-20261228/manifest.json",
+          "background-scans/2.3.12-20261230/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -584,9 +586,9 @@
         "id": "hide-library-books",
         "description": "在扫描设置新增「隐藏地图上的图书」，与世界地图的图书馆藏书过滤共用配置，切换后刷新地图。",
         "variants": [
-          "hide-library-books/1.60.1.24/manifest.json",
           "hide-library-books/1.60.1.26/manifest.json",
-          "hide-library-books/1.60.1.27/manifest.json"
+          "hide-library-books/1.60.1.27/manifest.json",
+          "hide-library-books/1.60.1.29/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -618,9 +620,9 @@
         "id": "quest-read-on-accept",
         "description": "在 QuestEcho 的朗读设置选择新任务正文的播放时机，默认成功接取时朗读，可切回任务窗口打开时朗读。",
         "variants": [
-          "quest-read-on-accept/5.3.1/manifest.json",
           "quest-read-on-accept/5.3.4/manifest.json",
-          "quest-read-on-accept/5.3.6/manifest.json"
+          "quest-read-on-accept/5.3.6/manifest.json",
+          "quest-read-on-accept/5.3.7/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []

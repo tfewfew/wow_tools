@@ -1,7 +1,7 @@
 -- BigFootChat host integration for Classic Titan.
 local channel = {
-    sourceVersion = "3.80.2.284（整合包）",
-    sourceCommit = "1ec6d852052bb6f3364abd93b6e7c71d23de74b8",
+    sourceVersion = "3.80.2.285（整合包）",
+    sourceCommit = "f50e9ec7b94381f613b7e1c5c1eb97719a15e1b0",
 }
 WoWTools.bigfootChannel = channel
 

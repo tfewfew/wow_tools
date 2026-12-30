@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForever",
+  "id": "tooltip-score-lines",
+  "version": "2.3.9",
+  "patch": "fix.patch",
+  "patchSha256": "998db5ee03bea982bbd47461a3b7515c9daa5ca4522360b4decb7c6cf2718cce",
+  "files": [
+    {
+      "path": "DungeonsForever/Core/TipLines.lua",
+      "originalSha256": "5643b689a352274392b1bd5889fa4c729a6b650f1605c3f25bfba42f4ad7d911",
+      "patchedSha256": "99b99c8f24d83835210e24f72020e8c768cabfdd52c53a960f05a82cb6fdbaf8"
+    }
+  ],
+  "loadOrder": [
+    "Core/Core.lua",
+    "Core/DungeonUI.lua",
+    "Core/TipLines.lua"
+  ]
+}

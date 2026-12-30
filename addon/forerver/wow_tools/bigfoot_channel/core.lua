@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official forever 1.60.1.11 with host integration.
+-- BigFootChat by Terry, rebased on official forever 1.60.1.12 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end

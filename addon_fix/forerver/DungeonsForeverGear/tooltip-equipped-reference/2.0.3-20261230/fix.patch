@@ -1,16 +1,16 @@
 diff --git a/DungeonsForeverGear/Core/BisUI.lua b/DungeonsForeverGear/Core/BisUI.lua
 --- a/DungeonsForeverGear/Core/BisUI.lua
 +++ b/DungeonsForeverGear/Core/BisUI.lua
-@@ -9409,7 +9409,7 @@
+@@ -9835,7 +9835,7 @@
  BG.ScoreVsBis = ScoreVsBis
  BG.SlotOfAny = SlotOfAny
  
--function BG.ScoreVsBisAll(id, link)
-+function BG.ScoreVsBisAll(id, link, referenceID, referenceLink)
+-function BG.ScoreVsBisAll(id, link, forCls)
++function BG.ScoreVsBisAll(id, link, forCls, referenceID, referenceLink)
      if type(id) ~= "number" then return nil end
      local slot = SlotOfAny(id)
      if type(slot) ~= "string" then return nil end
-@@ -9425,7 +9425,16 @@
+@@ -9852,7 +9852,16 @@
          return true
      end
      if not bisUsable(id) then return nil end

@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "1.60.1.11（整合包）",
+  "version": "1.60.1.12（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/forever",
-  "upstreamCommit": "ae779e1c43de0ebfb539b29bf0a183baff1facb4",
-  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.11",
-  "packageSHA256": "29705d1cff7ba2fe57a5aec16759f0b8f522db26de11d5ca36fdbc4915070d37",
-  "packageMD5": "98ee089e4825d54e57720f53e94c27ba",
+  "upstreamCommit": "9021ee10a839f26fb4a384af69c5646b5f7b0d23",
+  "release": "https://gitee.com/bigfoot-wow/forever/releases/tag/1.60.1.12",
+  "packageSHA256": "092a2b0e29ad35664cd458f3fc64a830a15135331c2815b1026e6be1a56aa79e",
+  "packageMD5": "0f0430fa45bb95c0b261cf6ec15866c1",
   "sourceFiles": {
     "chatframe.lua": {
       "path": "Interface/AddOns/BigFootChat/chatframe.lua",
@@ -483,5 +483,5 @@
     "Retain availability checks for GetCurrentRegionName in AceDB and issecretvalue in AceGUI Heading",
     "Keep opt-in join retries and profile settings. Filter readable World messages locally without changing native channel subscriptions. Use Forever trait groups and guarded Shift-click report insertion."
   ],
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-30"
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "plugin": "QuestEcho",
+  "id": "quest-read-on-accept",
+  "version": "5.3.7",
+  "patch": "fix.patch",
+  "patchSha256": "6617e1a6c6ba1cefefefe9eac27872a5913531265ed8826c75939fdf8a4e5e19",
+  "files": [
+    {
+      "path": "QuestEcho/Core.lua",
+      "originalSha256": "2e80a69b1ee2eba0031ef23386966d2ea008cf4c01a155d9e060ec4a80327799",
+      "patchedSha256": "c2ab01659d97e509bbb0b3bd4d36aac3545faffcd13db866fb9d25c448b331ba"
+    },
+    {
+      "path": "QuestEcho/OptionsUI.lua",
+      "originalSha256": "e89633a047044d561fbd35d5e2e84fb1307ed122fad0b36b7027900fab2b60a6",
+      "patchedSha256": "335b72e276a0863457342b8ec81e75c629a68c72fb966667a065ed1e7bf4198a"
+    }
+  ],
+  "loadOrder": [
+    "QuestEcho112.lua",
+    "Core.lua",
+    "OptionsUI.lua"
+  ]
+}

@@ -1,4 +1,4 @@
--- BigFootChat by Terry, rebased on official classic_titan 3.80.2.284 with host integration.
+-- BigFootChat by Terry, rebased on official classic_titan 3.80.2.285 with host integration.
 local issecretvalue = issecretvalue or function()
     return false
 end

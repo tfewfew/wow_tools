@@ -1,12 +1,12 @@
 {
   "name": "BigFoot chat components",
   "componentVersion": null,
-  "version": "3.80.2.284（整合包）",
+  "version": "3.80.2.285（整合包）",
   "repository": "https://gitee.com/bigfoot-wow/classic_titan",
-  "upstreamCommit": "1ec6d852052bb6f3364abd93b6e7c71d23de74b8",
-  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.284",
-  "packageSHA256": "cc9751e46d449d0d5951eb469bbbc6ad8dc9719b25f9914d4ddbaee460afb3ac",
-  "packageMD5": "45acf53b3f03d048b897f480a196b763",
+  "upstreamCommit": "f50e9ec7b94381f613b7e1c5c1eb97719a15e1b0",
+  "release": "https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.285",
+  "packageSHA256": "83b8cb6c7dedad6763f1340c0d627ea418d5fa21989b2b9fee464df06431538f",
+  "packageMD5": "b96b9adbccc9f84743dd14377c3ce5e3",
   "sourceFiles": {
     "ChannelFilter.lua": {
       "path": "Interface/AddOns/BigFootChat/ChannelFilter.lua",
@@ -480,5 +480,5 @@
     "Shared host Ace3 bindings with client-specific API guards. AceConfigDialog 95 and AceConfigRegistry 24 are from this release.",
     "Sync the main chat frame and numbered World channels with ToggleChatChannel. Keep profile settings, opt-in join retries and the host public-channel filter."
   ],
-  "checkedAt": "2026-12-28"
+  "checkedAt": "2026-12-30"
 }

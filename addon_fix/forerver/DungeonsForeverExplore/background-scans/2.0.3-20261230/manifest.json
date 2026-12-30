@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "plugin": "DungeonsForeverExplore",
+  "id": "background-scans",
+  "version": "2.0.3",
+  "patch": "fix.patch",
+  "patchSha256": "cb9b5438586d536d0117fbdd86fec3bfcd31b9e3f012b5cd652b53a843225432",
+  "files": [
+    {
+      "path": "DungeonsForeverExplore/Core/ExploreDarkmoon.lua",
+      "originalSha256": "142dd313b184ab4231cd8e042833d88a04d5460222017aa9d9adb8de3c668fb5",
+      "patchedSha256": "44eab77e9a3af49cee846bbbf205fe73e7514ee30870cccfdecd9c5827fc7f36"
+    },
+    {
+      "path": "DungeonsForeverExplore/Core/ExploreMap.lua",
+      "originalSha256": "465312f981dbd5c2f3e82dcd60e1dd26c4032d39e12801d63f726d6a38b43948",
+      "patchedSha256": "a1a0d75e88ebad8fa02898f01b3d4383adb01f0132cbaee5502a1c87e1864fed"
+    },
+    {
+      "path": "DungeonsForeverExplore/Core/ExploreUI.lua",
+      "originalSha256": "bc7afa8d74023ba1888742fde8c39c80e56a27f4e8bdd73a7552012a32d818c1",
+      "patchedSha256": "9022c39ade9496e16a4ff68dbadd97df59d293d5d66a0d14f5cc0aeb6e03d95d"
+    }
+  ],
+  "loadOrder": [
+    "Core/ExploreUI.lua",
+    "Core/ExploreDarkmoon.lua",
+    "Core/ExploreMap.lua"
+  ]
+}

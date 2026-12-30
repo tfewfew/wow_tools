@@ -6,7 +6,7 @@
 
 | 模块 | 插件 | 来源 | 当前版本 | 上游基线 | 上次更新 | 本地适配 | 上次核对依据 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.284（整合包） | 1ec6d852052bb6f3364abd93b6e7c71d23de74b8，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-28 | BF-01、BF-02、BF-03、BF-04 | 主窗口同步大脚世界频道分线，保留宿主公共频道过滤和角色设置，属性通报支持预览和追加 |
+| bigfoot_channel | 大脚聊天 | [大脚官方 classic_titan](https://gitee.com/bigfoot-wow/classic_titan) | 3.80.2.285（整合包） | f50e9ec7b94381f613b7e1c5c1eb97719a15e1b0，整包和原文件指纹见 bigfoot_channel/SOURCE.json | 2026-12-30 | BF-01、BF-02、BF-03、BF-04 | 主窗口同步大脚世界频道分线，保留宿主公共频道过滤和角色设置，属性通报支持预览和追加 |
 | ls_toasts | ls_Toasts | [ls-/ls_Toasts](https://github.com/ls-/ls_Toasts) | 120107.01 | 8ea01517cdb14d62d00ebdde07f2f0bbcc01d19a | 2026-12-14 | LS-01、LS-02、LS-03、LS-04、LS-05、LS-06 | 核对本服编辑模式磁吸和预览线接口，接入 LibEditMode 20 及锚点精度，保留宿主设置和本服拾取适配 |
 | forever_faces | Forever 3D Portraits | [sorrow8/forever-3d-portraits](https://github.com/sorrow8/forever-3d-portraits) | 1.0.13 | 50e69889cb16a016e80d9866cf54566f8d467962 | 2026-12-12 | FF-01、FF-02、FF-03、FF-04、FF-05 | 核对本服头像尺寸及模型布局入口，复用已核验的 GetSize 返回值 |
 | better_vendor_ui | Better Vendor UI | [Vaniron 官方发布包](https://www.curseforge.com/wow/addons/better-vendor-ui/files/10602593) | 1.3.5 | 上游未公布 Git commit，发布包 SHA256 和文件指纹见 better_vendor_ui/SOURCE.json | 2026-12-26 | BV-01、BV-02、BV-03 | 1.3.5 修正售卖确认、搜索与筛选，保留宿主入口、已学配方和中文设置 |
@@ -222,3 +222,10 @@
 - [XanDurability 6.27](https://www.curseforge.com/wow/addons/xandurability/files/10627900) 发布包 SHA-256 为 `27c0299c92dfd49a3e81e45c3af99248370062b8c3ce76ce3797f0f0436d3b97`。
 - QuestieTrace 1.17.0 随 Questie 更新。Questie 保留专业窗口、任务图标和骑乘提示适配。TitanBistooltip 保留渠道标记。新增的可选 Utility 默认自动售卖、修理和修改镜头，未安装。Plater v648j Titan 过滤无效单位及尚无 unitFrame 的姓名板。
 - [QuestieDB 1.1.18 Wrath](https://github.com/Questie/QuestieDB/releases/tag/v1.1.18) 发布包 SHA-256 为 `ede5c9c13fe0ac6c07d9ee55ba3c07367138b178e3d869a070cf9ea7d5733dc7`。
+
+## 2026-12-30 大脚聊天与插件适配
+
+- [大脚 3.80.2.285](https://gitee.com/bigfoot-wow/classic_titan/releases/tag/3.80.2.285) 核对整包 MD5、SHA-256 和 113 份上游文件。BigFootChat 代码、过滤和 Ace3 未变。沿用 BF-01 至 BF-04 的宿主配置、频道管理、受限聊天与属性通报适配，两张按钮材质仍使用 SOURCE.json 标注的旧包文件。
+- [QuestEcho 5.3.7](https://www.curseforge.com/wow/addons/questecho/files/10737181) 发布包 SHA-256 为 `39449d6c0652a815f5007640b84f06ccad3b49b92938f3e113bd06979d83a648`。Core.lua 与 OptionsUI.lua 保留成功接取时朗读和任务窗口朗读的切换。QEFont.lua 的选项文字修复继续停用。
+- [QuestieDB 1.1.19 Wrath](https://github.com/Questie/QuestieDB/releases/tag/v1.1.19) 发布包 SHA-256 为 `a36c854c63209e8dd0825901d6323b44f7b41b72bf83206b29639d985bdcf954`。[NoWCL 1.5.0.452](https://www.curseforge.com/wow/addons/nowcl/files/10709483) 发布包 SHA-256 为 `c422755ab6b2e8c56fa948970b36c4caa5bf14f24669c5e9b1833fbc068b6604`。[TitanBistooltip 4.46](https://www.curseforge.com/wow/addons/titanbistooltip/files/10683591) 发布包 SHA-256 为 `7834e9eeb489326c0d04af1626d55542d72b363ea8c2cef1017955cd6f99c1a4`。
+- 只更新与上一版整合包匹配的大脚核心和设置、MySlot 与 wMarker 文件。保留本机背包配置、独立任务插件和渠道标记。QuestEcho 已移除的 204 张图片按旧包指纹核对后备份。

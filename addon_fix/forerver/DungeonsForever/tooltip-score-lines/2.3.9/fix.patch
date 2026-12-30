@@ -1,0 +1,117 @@
+diff --git a/DungeonsForever/Core/TipLines.lua b/DungeonsForever/Core/TipLines.lua
+--- a/DungeonsForever/Core/TipLines.lua
++++ b/DungeonsForever/Core/TipLines.lua
+@@ -923,12 +923,17 @@
+     return out
+ end
+ 
+-local function ScoreRows(id, link)
++function TL.CanScore(id)
++    if C_Item and C_Item.IsItemDataCachedByID and not C_Item.IsItemDataCachedByID(id) then return true end
++    return not (C_Item and C_Item.IsEquippableItem) or C_Item.IsEquippableItem(id)
++end
++
++local function ScoreRows(id, link, opts)
+     local BG = ns.BisModule
+     if not (BG and BG.ScoreVsBisAll) then return nil end
+     local cfg = Cfg()
+     if cfg.bisScoreUsable and BG.CanEquip and not BG.CanEquip(id) then return nil end
+-    local all = BG.ScoreVsBisAll(id, link, ClassSlug())
++    local all = BG.ScoreVsBisAll(id, link, ClassSlug(), opts and opts.referenceID, opts and opts.referenceLink)
+     if type(all) ~= "table" or #all == 0 then return nil end
+     local onlyCur = false
+     if cfg.bisScoreCurSpec then
+@@ -1725,7 +1730,7 @@
+         end
+     end
+     if cfg.bisScore then
+-        local rows = ScoreRows(id, link)
++        local rows = ScoreRows(id, link, opts)
+         if rows then
+             scoreN = #rows
+             for i = 1, #rows do
+@@ -2038,7 +2043,20 @@
+     return nil
+ end
+ 
++function TL.ComparisonOptions(tt)
++    local manager = TooltipComparisonManager
++    local owner = manager and manager.tooltip
++    if not owner or not owner.shoppingTooltips or tt ~= owner.shoppingTooltips[1]
++        or not TipUsable(owner) or not owner:IsShown() or not tt:IsOwned(owner)
++        or not manager.compareInfo or not Enum.TooltipComparisonMethod
++        or manager.compareInfo.method ~= Enum.TooltipComparisonMethod.Single then return end
++    local id, link = TipItemID(owner)
++    if id then return { referenceID = id, referenceLink = link } end
++end
++
+ local function ScheduleRetry(tt, st, id, link)
++    if not TL.CanScore(id) then return end
++    local ref = st.reference
+     local myGen = st.gen
+     st.tries = 1
+     local function Tick()
+@@ -2051,22 +2069,24 @@
+         local okS, sh = pcall(tt.IsShown, tt)
+         if not okS or IsSecret(sh) or sh ~= true then return end
+         if not TipIsItem(tt) then return end
+-        local curId = TipItemID(tt)
+-        if curId and curId ~= id then return end
+-        local rows = ScoreRows(id, link)
++        local curId, curLink = TipItemID(tt)
++        if curId ~= id or (link and curLink ~= link) then return end
++        local current = TL.ComparisonOptions(tt)
++        if ref then
++            if not current or current.referenceID ~= ref.referenceID or current.referenceLink ~= ref.referenceLink then return end
++        elseif current then return end
++        local cfg = Cfg()
++        if not cfg.global or not cfg.bisScore then return end
++        local rows = ScoreRows(id, link, ref)
+         if type(rows) == "table" and #rows > 0 then
+-            if type(tt.RefreshData) == "function" then
++            if ref and type(GameTooltip_ShowCompareItem) == "function" then
++                cur.retrying = true
++                pcall(GameTooltip_ShowCompareItem, TooltipComparisonManager.tooltip, TooltipComparisonManager.anchorFrame)
++                cur.retrying = nil
++            elseif type(tt.RefreshData) == "function" then
+                 cur.retrying = true
+                 pcall(tt.RefreshData, tt)
+                 cur.retrying = nil
+-            else
+-                local added = 0
+-                for i = 1, #rows do
+-                    local r = rows[i]
+-                    _G.DF_NS.VisualComp.AddLine(tt, LOGO_GAP .. r[1], r[2][1], r[2][2], r[2][3], true)
+-                    added = added + 1
+-                end
+-                cur.scoreShown = added > 0
+             end
+         elseif (tonumber(cur.tries) or 1) < 3 then
+             cur.tries = (tonumber(cur.tries) or 1) + 1
+@@ -2077,8 +2097,11 @@
+ end
+ 
+ local function RunAugment(tt, data, st)
++    st.id, st.link, st.reference = nil, nil, nil
++    if IsSecret(data) then return false end
+     local id, link = TipItemID(tt)
+-    if type(data) == "table" and type(data.id) == "number" and not IsSecret(data.id) then
++    if type(data) == "table" and not IsSecret(data.id) and type(data.id) == "number" and (not link or id ~= data.id) then
++        link = nil
+         id = data.id
+         if type(data.hyperlink) == "string" and not IsSecret(data.hyperlink) then link = data.hyperlink end
+     end
+@@ -2092,7 +2115,12 @@
+         local sn = TL.StackCountOf(tt)
+         if sn and sn > 1 then stackN = sn end
+     end
+-    local tipOpts = (shiftOn and stackN > 1) and { stack = stackN } or nil
++    st.reference = TL.ComparisonOptions(tt)
++    local tipOpts = st.reference
++    if shiftOn and stackN > 1 then
++        tipOpts = tipOpts or {}
++        tipOpts.stack = stackN
++    end
+     local lines, scoreN = TL.TipLines(id, link, TipTitle(tt), tipOpts)
+     local _, appended = Append(tt, lines, 0, scoreN)
+     local n = type(lines) == "table" and #lines or 0

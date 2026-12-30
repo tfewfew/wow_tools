@@ -232,3 +232,13 @@ https://github.com/JIVESCORP/eg-link-output-wowf/tree/1b1f86ee0ea517ec9c8110b1db
 Across 22 builds, eight inputs changed. Build 71619 adds four trainer
 pairs and confirms 14 existing vendor links. The 948 items, 1,875 vendor
 links and areas are unchanged. There are now 39 current observations.
+
+2026-12-30, Forever references
+QuestieDB 1.1.19 Forever (406706f1feb5889460abeae028f288ff953b8122)
+supplies Metadata.lua, Relations.lua and Locations.lua under the existing license.
+Efficient Games (https://efficient.games, CC BY 4.0)
+https://github.com/JIVESCORP/eg-link-output-wowf/tree/317277ba6363a43dc1262854d7a3598a868e70a8/data/wowf
+Eight inputs changed across builds 71091, 71139, 71427 and 71619. These
+add 49 trainer pairs and confirm 95 existing vendor links on build 71619.
+There are now 134 current observations among 1,875 vendor links for
+948 items. The links and their areas have not changed.
