@@ -84,10 +84,22 @@ function module.GetPaletteDraft()
     local base = current.mode == "original" and "red" or "blue"
     return {base=base, color={1,1,1,1}, saturation=1}
 end
+-- Aura containers can pass a forbidden table to the CreateFrame hook.
+-- Even looking up a method on it can fail before IsForbidden can be called.
+local function Accessible(value)
+    if issecretvalue and issecretvalue(value) then return false end
+    if type(value) ~= "table" then return true end
+    if canaccesstable then return canaccesstable(value) end
+    return not (issecrettable and issecrettable(value))
+end
+local function Invoke(object, method, ...)
+    local fn = object[method]
+    if type(fn) == "function" then return fn(object, ...) end
+end
 local function Read(object, method, ...)
-    if not object or type(object[method]) ~= "function" then return nil end
-    local ok, value = pcall(object[method], object, ...)
-    if not ok or (issecretvalue and issecretvalue(value)) then return nil end
+    if not Accessible(object) or not object then return nil end
+    local ok, value = pcall(Invoke, object, method, ...)
+    if not ok or not Accessible(value) then return nil end
     return value
 end
 local function Media()
@@ -220,8 +232,6 @@ local function IsWindowControl(button)
     return IsClose(button) or WindowGlyph(button) ~= nil
 end
 local function Suitable(button)
-    if excluded[button] or Read(button,"IsForbidden") == true
-        or Read(button,"IsObjectType","Button") ~= true then return false end
     if IsWindowControl(button) then return true end
     local sliced = button.Left and button.Right
     if sliced and (Family(button.atlasName) or Family(button.buttonArtKit)) then return true end
@@ -311,8 +321,6 @@ local function BlueSources(button)
     return textures
 end
 local function SuitableForBlue(button)
-    if excluded[button] or Read(button,"IsForbidden") == true
-        or Read(button,"IsObjectType","Button") ~= true then return false end
     if IsWindowControl(button) then return true end
     for texture in pairs(BlueSources(button)) do
         local atlas, file = Read(texture,"GetAtlas"), Read(texture,"GetTexture")
@@ -934,7 +942,7 @@ local function Retry(record)
 end
 local function TryPaint(record)
     pendingRecords[record] = nil
-    if Read(record.button,"IsVisible") == false then
+    if not Accessible(record.button) or Read(record.button,"IsVisible") == false then
         record.deferred = true
         retryRecords[record] = nil
         return true
@@ -1014,7 +1022,8 @@ local function Watch(record)
     end
 end
 local function Track(button)
-    if records[button] then return end
+    if records[button] or excluded[button] or Read(button,"IsObjectType","Button") ~= true
+        or Read(button,"IsForbidden") == true then return end
     local suitable = (UsesLoginArtwork(current.mode) or palettes[PaletteName(current.mode)]) and SuitableForBlue or Suitable
     if not suitable(button) then return end
     local record = {button=button,layoutDirty=true}
@@ -1051,8 +1060,6 @@ local function BeginFullScan()
 end
 local function Discover(frame)
     seen[frame] = true
-    -- Skip non-buttons before inspecting artwork or installing any hooks.
-    if type(frame.GetNormalTexture) ~= "function" then return end
     local record = Track(frame)
     if record then
         record.refreshNative = true
@@ -1060,6 +1067,7 @@ local function Discover(frame)
     end
 end
 local function QueueChildren(parent, visibleOnly)
+    if not Accessible(parent) or Read(parent,"IsForbidden") == true then return true end
     local count = Read(parent,"GetNumChildren")
     if not Finite(count) then return false end
     if count == 0 then return true end
@@ -1073,7 +1081,7 @@ local function QueueChildren(parent, visibleOnly)
     local ok, children = pcall(function() return {parent:GetChildren()} end)
     if not ok then return false end
     for _, child in ipairs(children) do
-        if not (issecretvalue and issecretvalue(child)) then
+        if Accessible(child) then
             if visibleOnly then
                 shownRoots[child] = true
             elseif not seen[child] and scanRoots[child] == nil then
@@ -1084,7 +1092,7 @@ local function QueueChildren(parent, visibleOnly)
     return true
 end
 local function QueueShown(frame)
-    if current.mode == "original" or (issecretvalue and issecretvalue(frame)) then return end
+    if current.mode == "original" or not Accessible(frame) then return end
     if type(frame) ~= "table" or frame == UIParent then return end
     -- Once discovery has caught up, the buttons' own OnShow hooks suffice.
     if seen[frame] and not (scanRequest or fullScan or next(scanRoots)) then return end
@@ -1170,6 +1178,7 @@ local function QueueScan(name, parent)
     if issecretvalue and (issecretvalue(name) or issecretvalue(parent)) then return end
     local root = type(name) == "string" and _G[name]
     if type(parent) == "string" then parent = _G[parent] end
+    if not Accessible(root) or not Accessible(parent) then return end
     if root then
         scanRoots[root] = true
         ScheduleWork()
@@ -1237,7 +1246,7 @@ local function StepWork()
     local frame, force = next(scanRoots)
     if frame then
         scanRoots[frame] = nil
-        if (force or not seen[frame]) and Read(frame,"IsForbidden") ~= true then
+        if Accessible(frame) and (force or not seen[frame]) and Read(frame,"IsForbidden") ~= true then
             Discover(frame)
             if not QueueChildren(frame) then RequestScan(false) end
         end
@@ -1247,7 +1256,7 @@ local function StepWork()
     if fullScan then
         frame = fullScan.frame
         if frame then
-            if fullScan.recheck or not seen[frame] then Discover(frame) end
+            if Accessible(frame) and (fullScan.recheck or not seen[frame]) then Discover(frame) end
             fullScan.frame = EnumerateFrames(frame)
         else
             fullScan = nil

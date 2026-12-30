@@ -4,12 +4,12 @@
   "id": "tooltip-equipped-reference",
   "version": "2.0.3",
   "patch": "fix.patch",
-  "patchSha256": "534a34e8aaa8992293251362886f98f6279c81e8c772c3a5df636d8287d9d788",
+  "patchSha256": "62d21f6da90e2379a90cc66dd6a42f6b4912f0cacd817dfa2475408b611a159f",
   "files": [
     {
       "path": "DungeonsForeverGear/Core/BisUI.lua",
-      "originalSha256": "06bbe176353bdfb1d6ddbc1aa1516344d1dea757fa6e9e3f946b9e4070e53a89",
-      "patchedSha256": "9316e4fed790e4a3858aae77e1b5e13436b57faf62c5f09dc3a776e322a9b7a8"
+      "originalSha256": "4a25547e4d2a143e6d7f5a1393decadbbe099a6390d76a22fbbf6c588af5d4c7",
+      "patchedSha256": "c1ec0cec25885a27ad3d47f661427da365461f9974d7dc91b813a7bd77bdb611"
     }
   ],
   "loadOrder": [

@@ -793,6 +793,22 @@ do
         assert(type(chatMock.hooks[name]) == "function", "Missing button skin hook for " .. name)
     end
     chatMock.hooks.StaticPopup_Show("GENERIC_CONFIRMATION")
+    -- A forbidden parent may reject even a lookup of GetNumChildren.
+    local createHook = assert(chatMock.hooks.CreateFrame)
+    local oldAccess, indexed = canaccesstable, false
+    local forbidden = setmetatable({}, {__index = function()
+        indexed = true
+        error("Forbidden frame access")
+    end})
+    canaccesstable = function(value)
+        assert(type(value) == "table")
+        return not rawequal(value, forbidden)
+    end
+    createHook("Button", nil, forbidden, "AuraButtonTemplate")
+    assert(not indexed, "CreateFrame hook inspected a forbidden parent")
+    canaccesstable = nil
+    createHook("Button", nil, forbidden, "AuraButtonTemplate")
+    canaccesstable = oldAccess
     ShowUIPanel, UIPanelButton_OnShow = showPanel, showButton
     StaticPopup_Show, StaticPopup_ForEachShownDialog = showPopup, eachDialog
 end

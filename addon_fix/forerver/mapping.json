@@ -214,9 +214,9 @@
         "variants": [
           "background-scans/2.2.72/manifest.json",
           "background-scans/2.2.72/manifest-cn.json",
-          "background-scans/2.2.86/manifest.json",
           "background-scans/2.3.0/manifest.json",
-          "background-scans/2.3.9/manifest.json"
+          "background-scans/2.3.9/manifest.json",
+          "background-scans/2.3.11/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -282,9 +282,9 @@
           }
         ],
         "variants": [
-          "tooltip-equipped-reference/2.0.3-20261227/manifest.json",
           "tooltip-equipped-reference/2.0.3-20261228/manifest.json",
-          "tooltip-equipped-reference/2.0.3-20261230/manifest.json"
+          "tooltip-equipped-reference/2.0.3-20261230/manifest.json",
+          "tooltip-equipped-reference/2.0.3-20261231/manifest.json"
         ],
         "skipFromVersion": null,
         "fixedEvidence": []
@@ -674,11 +674,11 @@
       ]
     },
     "DialogueUI": {
-      "fileId": 10500427,
-      "filename": "DialogueUI-1.0.7-e.zip",
-      "version": "1.0.7 e",
-      "packageSha256": "5cc94a8325c662aaef56103c3f8dc87c08bfa76e382bcae5cb5f142074a7275b",
-      "filesSha256": "785912b2fd1b2c824e7a364c8f7f43b55297f9dd0660f4b365d6dde7baa475a4",
+      "fileId": 10739666,
+      "filename": "DialogueUI-1.0.7-f.zip",
+      "version": "1.0.7 f",
+      "packageSha256": "32f4f7a73a9743dd86165fe3e5027bf4211796446069d61716844cb593aa40f3",
+      "filesSha256": "f157a43dc2f2f5d9ebf58b4c9c382218a2d542c510b5294b7885b59dda48dee6",
       "manifests": []
     },
     "Plater": {
